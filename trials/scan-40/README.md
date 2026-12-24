@@ -66,6 +66,9 @@ the same author, so the numbers say little about other code.
 | `ht` `Nu_Yamagata` | leading constant 0.0138; should be 0.0135 | 2% too high | [IntechOpen 69637](https://www.intechopen.com/chapters/69637), quoting Yamagata |
 
 Most of these sources quote the original paper. We could not open the originals.
+All eight were reported on 24 December 2026, in
+[fluids 118](https://github.com/CalebBell/fluids/issues/118) and
+[ht 29](https://github.com/CalebBell/ht/issues/29). No answer yet.
 
 ## The other alarms
 
