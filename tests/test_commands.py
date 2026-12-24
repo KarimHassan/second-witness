@@ -9,6 +9,7 @@ import sys
 import pytest
 
 from secondwitness import evaluate, gen, run, witness
+from secondwitness.prompts import PROMPTS, witness_prompt
 from secondwitness.faults import Fault
 from secondwitness.shadow import build
 
@@ -57,6 +58,7 @@ def test_witness_reports_a_disagreement(toy, author, capsys):
     out = capsys.readouterr().out
     assert "1 agree, 1 disagree" in out
     assert "test_disagrees" in out and "12" in out and "7" in out
+    assert f"checked: {toy / 'toy.py'}" in out
 
 
 def test_the_author_never_sees_the_code(toy, author):
@@ -80,6 +82,63 @@ def test_no_documentation_is_refused(toy, author):
     with pytest.raises(SystemExit, match="no documentation"):
         witness.main(["toy.py", "", "bare", "--model", "any"])
     assert author == []
+
+
+def test_the_source_reaches_the_author(toy, author):
+    (toy / "paper.txt").write_text("Eq. 1: A = {w} h, in m2")
+    witness.main(["toy.py", "", "area", "--model", "any", "--source", "paper.txt"])
+    prompt, _ = author[0]
+    assert "Eq. 1: A = {w} h, in m2" in prompt and "Area of a rectangle" in prompt
+    assert "secret" not in prompt and "hidden" not in prompt
+
+
+def test_a_source_is_enough_without_documentation(toy, monkeypatch, capsys):
+    seen = []
+
+    def reply(prompt, *rest):
+        seen.append(prompt)
+        return REPLY.replace("area", "bare"), ""
+    monkeypatch.setitem(gen.BACKENDS, "claude", reply)
+    (toy / "paper.txt").write_text("A = w h")
+    assert witness.main(["toy.py", "", "bare", "--model", "any", "--source", "paper.txt"]) == 0
+    assert "A = w h" in seen[0] and "It has no documentation" in seen[0]
+    assert "w * h" not in seen[0]
+    assert "2 agree, 0 disagree" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("source, message", [
+    ("toy.py", "not independent"), ("empty.txt", "is empty"), ("missing.txt", "text file"),
+    ("witness_tests.py", "overwrite")])
+def test_a_source_that_cannot_be_used_is_refused(toy, author, source, message):
+    (toy / "empty.txt").write_text(" ")
+    (toy / "witness_tests.py").write_text("A = w h")
+    with pytest.raises(SystemExit, match=message):
+        witness.main(["toy.py", "", "area", "--model", "any", "--source", source])
+    assert author == []
+
+
+def test_open_points_are_listed_and_kept(toy, monkeypatch, capsys):
+    seen = []
+
+    def reply(prompt, *rest):
+        seen.append(prompt)
+        return REPLY.replace("== 12\n", "== 12\n\n# NOT SETTLED: the unit of w. Is it metres?\n"), ""
+    monkeypatch.setitem(gen.BACKENDS, "claude", reply)
+    witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
+    assert "NOT SETTLED" in seen[0]
+    assert "- the unit of w. Is it metres?" in capsys.readouterr().out
+    witness.main(["toy.py", "", "area", "--tests", "witness_tests.py"])
+    assert "- the unit of w. Is it metres?" in capsys.readouterr().out
+
+
+def test_no_open_points_is_said(toy, author, capsys):
+    witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
+    assert "named nothing that is left open" in capsys.readouterr().out
+
+
+def test_without_options_the_request_is_the_one_the_pilot_used():
+    names = dict(package="p", module="p.m", signature="def f(x):", usage="")
+    assert witness_prompt("x", **names) == PROMPTS["doc-only"].format(doc="x", **names)
 
 
 def test_the_copy_wins_over_an_installed_library(toy, tmp_path, monkeypatch):

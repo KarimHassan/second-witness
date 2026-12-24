@@ -62,7 +62,7 @@ secondwitness witness demo/fluids open_flow Q_weir_V_Shen --tests pilot/gen/test
   ...
 ```
 
-The first number is what the code returned. The second is what the test expected.
+It also prints which file it checked. The first number is what the code returned. The second is what the test expected.
 The saved test file shows how it was calculated.
 
 **3. Settle it.** Open the docstring, find the equation, and compare it with the
@@ -103,8 +103,52 @@ The assistant is a command you already have: `--backend claude` (default),
 `codex` or `opencode`. Only `claude` runs with its tools turned off. The other two
 start in an empty directory but keep their tools, so they could look the code up.
 
+Two options, from version 0.2.0. They need `--model`.
+
+**`--source FILE`** gives the author a text file with the equation or rule from the
+paper or standard as well. Copy it from the source, not from the code. With it, the
+function does not need a docstring.
+
+**`--gaps`** also lists what the documentation leaves open, or states in a way that
+looks wrong:
+
+```text
+The author said this is not settled by what it was given:
+  - The bands are given in whole units, so prices such as 999.50, 4999.50, 24999.50
+    or 99999.50 fall between them; can prices be fractional, and if so which
+    increment applies in those gaps?
+```
+
+These are a model's questions, not findings. Some will not matter. Settle them from
+the source, then improve the docstring.
+
 **This runs code written by a model, on your machine, as soon as it is written.**
 Use a container or a sandbox if that matters to you.
+
+#### A wrong docstring, and what the two options did with it
+
+While trying them out we met what looks like a real mistake in fluids 1.3.1, in the
+function from the worked example. The paper it cites
+([Shen, 1981](https://pubs.usgs.gov/wsp/1617b/report.pdf), equation 1, page B4) has
+
+    Q = C (8/15) sqrt(2 g) tan(theta/2) h^(5/2)
+
+and the function leaves out `(8/15) sqrt(2)`, so its flows are 33% too high. The
+docstring leaves it out too, so tests written from the docstring all pass. Nine runs
+with three models gave no disagreement. This is what each option added:
+
+- `--gaps` named the missing factor in 3 of 3 runs with `claude-opus-5-6`, 3 of 3
+  with `claude-sonnet-5-6` and 0 of 3 with `claude-haiku-5-5`.
+- `--source` with the paper's equation gave disagreements with all three models, one
+  run each. The same tests all pass on a copy with the factor put back.
+
+One function is an example, not a success rate. We have not checked the second
+source it cites, and the library's authors have not confirmed this. From a clone,
+without a model, this gives 8 agree, 9 disagree:
+
+```bash
+secondwitness witness "$(python -c 'import fluids, os; print(os.path.dirname(fluids.__file__))')" open_flow Q_weir_V_Shen --tests examples/test_weir_from_source.py
+```
 
 ### Audit: would these tests notice a mistake? (experimental)
 
@@ -144,11 +188,11 @@ For others, add it to the file they read, such as `AGENTS.md`.
 - It does not prove a function correct. No disagreement means only that these
   tests found nothing.
 - It does not decide who is right, and it does not save your decision.
-- It cannot work without documentation, and it refuses to try. If the docstring
-  is wrong, the tests will be wrong with it.
+- It cannot work without documentation or a source, and it refuses to try. If the
+  docstring is wrong and you give no source, the tests will be wrong with it.
 - It does not stop a model remembering a public library's code.
-- It handles top-level functions only, not methods, and reads only the docstring,
-  not the paper it cites.
+- It handles top-level functions only, not methods. It does not open the paper a
+  docstring cites: you copy the equation out with `--source`.
 - It does not handle packages that must be compiled in place.
 - It does not isolate the tests it runs.
 - It is not tested on Windows.
@@ -194,7 +238,8 @@ secondwitness pilot --check pilot/results.json
   documentation was present. It was not planned in advance.
 - These are public libraries, so models may remember the right equations. Private
   research code would not have that help.
-- "Correct" means the released version. Its answers were not checked separately.
+- "Correct" means the released version. Its answers were not checked separately, and
+  one of the 20 functions, `Q_weir_V_Shen`, now looks wrong itself (see above).
 - Seven of the 20 docstrings contain a worked numerical example.
 - An enforcing test can be an accident: one expects zero where the correct code
   divides by zero and the faulty code happens to return zero.

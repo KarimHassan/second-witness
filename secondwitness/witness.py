@@ -3,7 +3,8 @@
     secondwitness witness PACKAGE_DIR module function --model NAME
     secondwitness witness PACKAGE_DIR module function --tests SAVED.py
 
-An assistant gets the signature and docstring only. Its tests run against the
+An assistant gets the signature and docstring only, and the text of a paper or
+standard if you give it one. Its tests run against the
 code, and each disagreement is printed with the values and the line it came
 from. A disagreement is a question for a person, not a verdict: the code, the
 test or the documentation may be the one that is wrong.
@@ -21,7 +22,7 @@ import tempfile
 
 from .extract import pieces
 from .gen import BACKENDS, strip_fence
-from .prompts import PROMPTS
+from .prompts import witness_prompt
 from .run import run_detailed
 
 
@@ -30,6 +31,11 @@ def bare_signature(source):
     fn = ast.parse(source).body[0]
     fn.body, fn.decorator_list = [], []
     return ast.unparse(fn)
+
+
+def within(path, package):
+    path, package = os.path.realpath(path), os.path.realpath(package)
+    return path == package or path.startswith(package + os.sep)
 
 
 def main(argv=None):
@@ -43,10 +49,17 @@ def main(argv=None):
     ap.add_argument("--tests", help="run this saved file again; no model is called")
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--usage", default="", help="one line the author must know")
+    ap.add_argument("--source", metavar="FILE",
+                    help="a text file with the equation or rule from the paper or "
+                         "standard, for the author to follow as well")
+    ap.add_argument("--gaps", action="store_true",
+                    help="also list what the documentation leaves open")
     ap.add_argument("--keep", default="witness_tests.py", help="where to save the tests")
     a = ap.parse_args(argv)
     if bool(a.model) == bool(a.tests):
         ap.error("give either --model or --tests")
+    if a.tests and (a.source or a.gaps):
+        ap.error("--source and --gaps change what the model is asked, so they need --model")
 
     root, base = os.path.split(os.path.abspath(a.package))
     package = base.removesuffix(".py")
@@ -58,19 +71,31 @@ def main(argv=None):
     with open(source) as fh:
         _, doc, _, whole = pieces(module, a.function, fh.read())
     signature = bare_signature(whole)
-    if not doc.strip():
+    given = ""
+    if a.source:
+        if within(a.source, a.package):
+            sys.exit("--source is inside the package being checked, so it is not independent")
+        try:
+            with open(a.source, encoding="utf-8") as fh:
+                given = fh.read()
+        except (OSError, UnicodeDecodeError) as exc:
+            sys.exit(f"--source must be a text file: {exc}")
+        if not given.strip():
+            sys.exit(f"{a.source} is empty")
+    if a.model and not doc.strip() and not given:
         sys.exit(f"{a.function} has no documentation, so there is nothing "
-                 "independent to test it against.")
+                 "independent to test it against. Give the equation with --source.")
     path = a.tests or a.keep
     if a.model:
-        inside = os.path.realpath(a.package)
-        if os.path.realpath(path) == inside or os.path.realpath(path).startswith(inside + os.sep):
+        if within(path, a.package):
             sys.exit("--keep would write inside the package being checked")
+        if a.source and os.path.realpath(path) == os.path.realpath(a.source):
+            sys.exit("--keep would overwrite the source")
         if a.backend != "claude":
             print(f"note: {a.backend} keeps its own tools, so it could look the "
                   "code up. Only the claude backend turns them off.", file=sys.stderr)
-        prompt = PROMPTS["doc-only"].format(
-            package=package, module=module, signature=signature, doc=doc,
+        prompt = witness_prompt(
+            doc, given, a.gaps, package=package, module=module, signature=signature,
             usage=a.usage and a.usage + "\n")
         with tempfile.TemporaryDirectory(prefix="sw-empty-") as empty:
             try:
@@ -86,7 +111,8 @@ def main(argv=None):
             fh.write(code)
 
     with open(path) as fh:
-        if not re.search(rf"\b{re.escape(a.function)}\b", fh.read()):
+        text = fh.read()
+        if not re.search(rf"\b{re.escape(a.function)}\b", text):
             sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
     try:
         data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
@@ -103,6 +129,7 @@ def main(argv=None):
     bad = [t for t, ok in data["tests"].items() if not ok and t not in errors]
     print(f"{len(data['tests']) - len(bad) - len(errors)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
+    print(f"checked: {source}")
     for t in bad:
         said = [x[1:].strip() for x in data["detail"][t].splitlines()
                 if x.startswith("E ") and re.search(r"\d", x)]
@@ -111,5 +138,12 @@ def main(argv=None):
         if tests:
             print(f"\n{len(tests)} {what}, so they say nothing: "
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
+    gaps = re.findall(r"^# NOT SETTLED: *(.+)", text, re.M)
+    if gaps:
+        print("\nThe author said this is not settled by what it was given:")
+        for gap in gaps:
+            print("  - " + gap.strip())
+    elif a.gaps:
+        print("\nThe author named nothing that is left open.")
     return 1 if bad or errors else 0
 

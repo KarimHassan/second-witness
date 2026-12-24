@@ -23,6 +23,11 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
   tell the user that when you use them.
 - `--usage "..."` passes one line a caller must know, such as a unit system.
   Never use it to describe the code.
+- `--source FILE` gives the author a text file with the equation or rule from the
+  paper or standard as well. Use it when the docstring is thin, missing or in
+  doubt. The text must come from the source itself: ask the user for it, or copy it
+  from the document and cite the page. Never write it from the code or from memory.
+- `--gaps` also lists what the documentation leaves open or states wrongly.
 - The run calls a model on the user's account and then executes the tests it
   wrote. Tell the user both before the first run.
 - Tests are saved in `witness_tests.py`, or where `--keep` says, replacing any
@@ -38,7 +43,9 @@ failed: read the message.
    the arithmetic in the comment beside that value in the saved file.
 2. Say which of the three could be wrong: the code, the test, or the
    documentation. Give your reading as an opinion. The user decides.
-3. If nothing disagrees, say that these tests found nothing. Do not say the
+3. Show every point listed as not settled. They are questions for the user or for
+   the source. Do not answer them from the code.
+4. If nothing disagrees, say that these tests found nothing. Do not say the
    function is correct.
 
 ## Do not
@@ -48,4 +55,4 @@ failed: read the message.
   away unless the user has decided which one is wrong.
 - Do not write a docstring from the code and then run the tool. The tests would
   only repeat the code. If there is no documentation, ask for the paper,
-  standard or equation the function implements.
+  standard or equation the function implements and pass it with `--source`.

@@ -1,0 +1,3 @@
+Shen (1981), Discharge Characteristics of Triangular-Notch Thin-Plate Weirs, USGS Water-Supply Paper 1617-B, pages B4 and B6.
+Eq. 1: Q = C (8/15) sqrt(2 g) tan(theta/2) h^(5/2), with Q in m3/s, h in m, g in m/s2, and C nondimensional.
+Eq. 5: the effective head h_e = h + k_h is used in place of h.
