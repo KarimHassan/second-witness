@@ -38,8 +38,8 @@ def _pytest(testfile, pathdir, package, python, timeout):
     return (data["tests"] if data else None), err
 
 
-def run_detailed(testfile, pathdir, package, python, timeout):
-    """The same, with failure text."""
+def run_detailed(testfile, pathdir, package, python, timeout, beside=None):
+    """The same, with failure text. `beside` is searched after `pathdir`."""
     with tempfile.TemporaryDirectory() as tmp:
         report = os.path.join(tmp, "r.json")
         env = dict(os.environ)
@@ -48,10 +48,8 @@ def run_detailed(testfile, pathdir, package, python, timeout):
         # and the installed library would hide the copy under test.
         shutil.copy(collect.__file__, os.path.join(tmp, "_secondwitness_collect.py"))
         env["PYTHONPATH"] = os.pathsep.join(
-            x for x in (pathdir, tmp, env.get("PYTHONPATH")) if x)
+            x for x in (pathdir, tmp, beside, env.get("PYTHONPATH")) if x)
         env["MPLBACKEND"] = "Agg"
-        # a cached build of a file edited twice in one second would be stale
-        env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["SECONDWITNESS_OUT"] = report
         env["SECONDWITNESS_PACKAGE"] = package
         testfile = os.path.abspath(testfile)

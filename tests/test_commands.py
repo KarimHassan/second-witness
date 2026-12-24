@@ -2,6 +2,7 @@
 
 import json
 import os
+import py_compile
 import subprocess
 import sys
 
@@ -92,12 +93,22 @@ def test_the_copy_wins_over_an_installed_library(toy, tmp_path, monkeypatch):
     assert err is None and list(data["tests"].values()) == [True]
 
 
-def test_a_namesake_beside_the_file_is_noticed(toy):
+def test_a_namesake_beside_the_file_is_not_tested_instead(toy):
     (toy / "toy").mkdir()
     (toy / "toy" / "__init__.py").write_text("def area(w, h):\n    return w * h\n")
     (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 12\n")
-    with pytest.raises(SystemExit, match="the tests loaded"):
-        witness.main(["toy.py", "", "area", "--tests", "t.py"])
+    assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
+
+
+def test_stale_bytecode_is_not_tested_instead(toy):
+    source = toy / "toy.py"
+    source.write_text(DOCUMENTED.replace("w + h", "w * h"))
+    os.utime(source, (1_000_000_000, 1_000_000_000))
+    py_compile.compile(str(source))
+    source.write_text(DOCUMENTED)                   # same size, same second
+    os.utime(source, (1_000_000_000, 1_000_000_000))
+    (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 12\n")
+    assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
 
 
 def test_tests_that_did_not_run_are_not_counted(toy, capsys):
