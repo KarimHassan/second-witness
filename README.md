@@ -159,9 +159,11 @@ sample per cell. A fault is missed when no test in the file reveals it.
 | docstring only (`doc-only`) | 0 of 48 | 32 of 48 | 13 of 40 |
 
 Every one of the 16 misses had at least one test that passes only on the faulty
-code. They involve 8 distinct faults. `informed` against `doc-only` is the only
-pair that differs just in whether the code is shown, and there the gap is 1 to 0:
-too small to say that hiding the code helps.
+code. They involve 8 distinct faults. `informed` against `doc-only` is the
+closest pair: the same instruction, with and without the code. There the gap is 1
+to 0, too small to say that hiding the code helps. The pair is not perfectly
+matched. The `doc-only` prompt also says that the documentation states the
+equation, and that the code is being withheld.
 
 One `informed` file had a syntax error and was not scored.
 

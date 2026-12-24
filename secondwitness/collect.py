@@ -11,12 +11,17 @@ import sys
 
 _RESULTS = {}
 _DETAIL = {}
+_SKIPPED = []
+_ERRORS = []                 # failed in setup or teardown, not in the test
 
 
 def pytest_runtest_logreport(report):
     if report.outcome == "skipped":
-        return                                 # a skipped test says nothing
+        _SKIPPED.append(report.nodeid)         # a skipped test says nothing
+        return
     if report.outcome == "failed":
+        if report.when != "call" and _RESULTS.get(report.nodeid) is not False:
+            _ERRORS.append(report.nodeid)
         _RESULTS[report.nodeid] = False
         _DETAIL[report.nodeid] = str(report.longrepr)
     elif report.when == "call":
@@ -28,6 +33,7 @@ def pytest_sessionfinish(session, exitstatus):
     if path:
         with open(path, "w") as fh:
             json.dump({"tests": _RESULTS, "detail": _DETAIL,
+                       "skipped": _SKIPPED, "errors": _ERRORS,
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(
                            os.environ.get("SECONDWITNESS_PACKAGE")),

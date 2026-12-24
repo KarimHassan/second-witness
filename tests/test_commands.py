@@ -100,6 +100,31 @@ def test_a_namesake_beside_the_file_is_noticed(toy):
         witness.main(["toy.py", "", "area", "--tests", "t.py"])
 
 
+def test_tests_that_did_not_run_are_not_counted(toy, capsys):
+    (toy / "t.py").write_text(
+        "import pytest\nfrom toy import area\n\n"
+        "def test_ok():\n    assert area(3, 4) == 7\n\n"
+        "def test_setup(no_such_fixture):\n    pass\n\n"
+        "def test_skip():\n    pytest.skip('x')\n")
+    assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
+    out = capsys.readouterr().out
+    assert "1 agree, 0 disagree" in out
+    assert "1 could not run" in out and "1 were skipped" in out
+
+
+def test_tests_of_another_function_are_refused(toy):
+    (toy / "t.py").write_text("from toy import bare\n\ndef test_a():\n    assert bare(3, 4) == 12\n")
+    with pytest.raises(SystemExit, match="never mentions area"):
+        witness.main(["toy.py", "", "area", "--tests", "t.py"])
+
+
+def test_the_code_under_test_is_never_overwritten(toy, author):
+    with pytest.raises(SystemExit, match="inside the package"):
+        witness.main(["toy.py", "", "area", "--model", "any", "--keep", "toy.py"])
+    assert (toy / "toy.py").read_text() == DOCUMENTED
+    assert author == []
+
+
 def test_a_copy_shares_no_files_with_the_original(tmp_path):
     (tmp_path / "pkg" / "data").mkdir(parents=True)
     (tmp_path / "pkg" / "data" / "x.txt").write_text("original")

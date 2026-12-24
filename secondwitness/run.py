@@ -50,6 +50,8 @@ def run_detailed(testfile, pathdir, package, python, timeout):
         env["PYTHONPATH"] = os.pathsep.join(
             x for x in (pathdir, tmp, env.get("PYTHONPATH")) if x)
         env["MPLBACKEND"] = "Agg"
+        # a cached build of a file edited twice in one second would be stale
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["SECONDWITNESS_OUT"] = report
         env["SECONDWITNESS_PACKAGE"] = package
         testfile = os.path.abspath(testfile)

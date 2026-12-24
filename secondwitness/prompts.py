@@ -4,8 +4,10 @@ code-visible sees the code; asked simply for tests, as people usually ask.
 informed   sees the code; told to derive expected values from the documentation.
 doc-only   does not see the code; told the same thing in the same words.
 
-informed and doc-only differ only in whether the body is shown, so that pair
-isolates what seeing the code does. code-visible against informed isolates
+informed and doc-only give the same instruction with and without the body, so
+that pair is the closest look at what seeing the code does. It is not a perfect
+match: doc-only also says the documentation states the equation and that the
+implementation is withheld. code-visible against informed isolates
 what the instruction does.
 
 undocumented  the code-visible request with the docstring removed. Added after

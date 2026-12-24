@@ -51,7 +51,11 @@ def main(argv=None):
     root, base = os.path.split(os.path.abspath(a.package))
     package = base.removesuffix(".py")
     module = f"{package}.{a.module}" if a.module else package
-    with open(os.path.join(root, module.replace(".", "/") + ".py")) as fh:
+    source = os.path.join(root, module.replace(".", "/") + ".py")
+    if not os.path.isfile(source) or not (os.path.isdir(a.package) or base.endswith(".py")):
+        sys.exit("PACKAGE must be a package directory or a .py file, and MODULE a "
+                 f"module inside it: no {source}")
+    with open(source) as fh:
         _, doc, _, whole = pieces(module, a.function, fh.read())
     signature = bare_signature(whole)
     if not doc.strip():
@@ -59,6 +63,9 @@ def main(argv=None):
                  "independent to test it against.")
     path = a.tests or a.keep
     if a.model:
+        inside = os.path.realpath(a.package)
+        if os.path.realpath(path) == inside or os.path.realpath(path).startswith(inside + os.sep):
+            sys.exit("--keep would write inside the package being checked")
         if a.backend != "claude":
             print(f"note: {a.backend} keeps its own tools, so it could look the "
                   "code up. Only the claude backend turns them off.", file=sys.stderr)
@@ -78,6 +85,9 @@ def main(argv=None):
         with open(path, "w") as fh:
             fh.write(code)
 
+    with open(path) as fh:
+        if not re.search(rf"\b{re.escape(a.function)}\b", fh.read()):
+            sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
     try:
         data, err = run_detailed(path, root, package, sys.executable, 600)
     except RuntimeError as exc:
@@ -89,12 +99,17 @@ def main(argv=None):
         asked = os.path.join(asked, "__init__.py")
     if os.path.realpath(data["loaded"]) != os.path.realpath(asked):
         sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
-    bad = [t for t, ok in data["tests"].items() if not ok]
-    print(f"{len(data['tests']) - len(bad)} agree, {len(bad)} disagree "
+    errors = data["errors"]
+    bad = [t for t, ok in data["tests"].items() if not ok and t not in errors]
+    print(f"{len(data['tests']) - len(bad) - len(errors)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     for t in bad:
         said = [x[1:].strip() for x in data["detail"][t].splitlines()
                 if x.startswith("E ") and re.search(r"\d", x)]
         print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said[:3]))
-    return 1 if bad else 0
+    for what, tests in (("could not run", errors), ("were skipped", data["skipped"])):
+        if tests:
+            print(f"\n{len(tests)} {what}, so they say nothing: "
+                  + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
+    return 1 if bad or errors else 0
 
