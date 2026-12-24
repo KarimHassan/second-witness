@@ -61,6 +61,12 @@ def test_witness_reports_a_disagreement(toy, author, capsys):
     assert f"checked: {toy / 'toy.py'}" in out
 
 
+def test_an_error_in_the_code_is_named(toy, author, capsys):
+    (toy / "toy.py").write_text(DOCUMENTED.replace("w + h", "w.size"))
+    assert witness.main(["toy.py", "", "area", "--model", "any"]) == 1
+    assert "AttributeError: 'int' object has no attribute 'size'" in capsys.readouterr().out
+
+
 def test_the_author_never_sees_the_code(toy, author):
     witness.main(["toy.py", "", "area", "--model", "any"])
     prompt, directory = author[0]

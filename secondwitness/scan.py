@@ -1,0 +1,200 @@
+"""Scan mode: run witness mode over many functions of a package.
+
+    secondwitness scan PACKAGE_DIR --list
+    secondwitness scan PACKAGE_DIR --draw 20 --model NAME
+    secondwitness scan PACKAGE_DIR --all --model NAME
+
+Only public functions with documentation are used. Each one is checked several
+times, because one set of tests misses things that another names. Everything is
+saved under --out, with report.md on top. A scan that was stopped goes on where
+it was when the same command is given again.
+
+Each run is one call to the model, and its tests run on this machine.
+"""
+
+import argparse
+import ast
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+from .gen import BACKENDS
+from .witness import within
+
+COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
+LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
+         ("NOT SETTLED", "Not settled"))
+
+
+def functions(package, match=""):
+    """(module, function) for every public function with documentation."""
+    if os.path.isfile(package):
+        files = [("", package)]
+    else:
+        files = []
+        for folder, inside, names in os.walk(package):
+            inside[:] = sorted(d for d in inside if not d.startswith(("_", "."))
+                               and d not in ("test", "tests"))
+            for name in sorted(names):
+                if name.endswith(".py") and not name.startswith(("_", "test_")):
+                    path = os.path.join(folder, name)
+                    files.append((os.path.relpath(path, package)[:-3].replace(os.sep, "."), path))
+    found = []
+    for module, path in files:
+        with open(path, encoding="utf-8") as fh:
+            tree = ast.parse(fh.read())
+        found += [(module, node.name) for node in tree.body
+                  if isinstance(node, ast.FunctionDef) and not node.name.startswith("_")
+                  and (ast.get_docstring(node) or "").strip()
+                  and match in ast.get_docstring(node)]
+    return list(dict.fromkeys(found))
+
+
+def label(module, function):
+    return f"{module}.{function}" if module else function
+
+
+def read(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return fh.read()
+    except FileNotFoundError:
+        return ""
+
+
+def one(job):
+    package, module, function, stem, a = job
+    if not COUNT.search(read(stem + ".txt")):
+        p = subprocess.run(
+            [sys.executable, "-m", "secondwitness", "witness", package, module, function,
+             "--model", a.model, "--backend", a.backend, "--effort", a.effort,
+             "--usage", a.usage, "--gaps", "--keep", stem + ".py"],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        with open(stem + ".txt", "w", encoding="utf-8") as fh:
+            fh.write(p.stdout + p.stderr)
+    said = COUNT.search(read(stem + ".txt"))
+    return f"{label(module, function)}: {said[0] if said else 'no result'}"
+
+
+def report(package, chosen, runs, out, model):
+    """Write report.md: the functions to look at first on top."""
+    rows, failed = [], []
+    for module, function in chosen:
+        name, results = label(module, function), []
+        for n in range(1, runs + 1):
+            stem = os.path.join(out, name, f"run_{n}")
+            text = read(stem + ".txt")
+            said = COUNT.search(text)
+            if not said:
+                failed.append((name, n, (text.strip().splitlines() or ["nothing"])[-1]))
+                continue
+            tests = read(stem + ".py")
+            results.append((n, int(said[2]), text, {
+                mark: re.findall(rf"^# {mark}: *(.+)", tests, re.M) for mark, _ in LISTS}))
+        if results:
+            rows.append((sum(bool(r[1]) for r in results),
+                         sum(bool(r[3]["LOOKS WRONG"]) for r in results), name, results))
+    rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
+    lines = [f"# Scan of {os.path.basename(package)}", "",
+             f"{len(chosen)} functions, {runs} runs each, tests by {model}.", "",
+             "Every line is a question for a person, not a verdict: the code, the test or the",
+             "documentation may be wrong. What comes back in every run is worth reading first.",
+             "Agreement does not show that a function is correct.", "",
+             "| Function | Runs that disagree | Runs that suspect the documentation |",
+             "|---|---|---|"]
+    lines += [f"| `{name}` | {bad} of {len(results)} | {doubt} of {len(results)} |"
+              for bad, doubt, name, results in rows]
+    for bad, doubt, name, results in rows:
+        if not bad and not doubt:
+            continue
+        lines += ["", f"## `{name}`"]
+        for n, disagree, text, points in results:
+            if disagree or any(points.values()):
+                lines += ["", f"Run {n}: {COUNT.search(text)[0]} (`{name}/run_{n}.py`)"]
+            if disagree:
+                values = text.split("\n\n", 1)[1].split("\n\nThe author ")[0].strip("\n")
+                lines += ["", "```text", values, "```"]
+            for mark, title in LISTS:
+                if points[mark]:
+                    lines += ["", title + ":", ""] + [f"- {p}" for p in points[mark]]
+    if failed:
+        lines += ["", "## Runs without a result", ""]
+        lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
+    path = os.path.join(out, "report.md")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return path, rows, failed
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="secondwitness scan", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("package", help="path to the package directory or file")
+    which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("--list", action="store_true",
+                       help="print the functions and stop; no model is called")
+    which.add_argument("--draw", type=int, metavar="N", help="check N functions drawn at random")
+    which.add_argument("--all", action="store_true", help="check every function")
+    ap.add_argument("--model", help="the model that writes the tests")
+    ap.add_argument("--backend", choices=BACKENDS, default="claude")
+    ap.add_argument("--effort", default="medium")
+    ap.add_argument("--usage", default="", help="one line the author must know")
+    ap.add_argument("--match", default="", metavar="TEXT",
+                    help="only functions whose documentation contains TEXT, e.g. '.. math'")
+    ap.add_argument("--runs", type=int, default=3, help="runs per function (default 3)")
+    ap.add_argument("--seed", type=int, default=0, help="for --draw (default 0)")
+    ap.add_argument("--jobs", type=int, default=4, help="runs at the same time (default 4)")
+    ap.add_argument("--out", default="witness_scan", help="where to save everything")
+    a = ap.parse_args(argv)
+    if min(a.runs, a.jobs, 1 if a.draw is None else a.draw) < 1:
+        ap.error("--draw, --runs and --jobs must be at least 1")
+
+    package, out = os.path.abspath(a.package), os.path.abspath(a.out)
+    if not (os.path.isdir(package) or os.path.isfile(package) and package.endswith(".py")):
+        sys.exit("PACKAGE must be a package directory or a .py file")
+    found = functions(package, a.match)
+    if a.list:
+        print("\n".join(label(*f) for f in found))
+        print(f"\n{len(found)} functions. With --all and --runs {a.runs} that is "
+              f"{len(found) * a.runs} calls to the model.")
+        return 0
+    if not a.model:
+        ap.error("--draw and --all need --model")
+    if not found:
+        sys.exit("no public function with documentation was found")
+    if within(out, package):
+        sys.exit("--out would write inside the package being checked")
+    chosen = found if a.all else sorted(random.Random(a.seed).sample(found, min(a.draw, len(found))))
+
+    # one folder holds one scan: saved runs are used again, so they must match
+    asked = {k: getattr(a, k) for k in ("model", "backend", "effort", "usage")} | {"package": package}
+    os.makedirs(out, exist_ok=True)
+    before = read(os.path.join(out, "scan.json"))
+    if before and json.loads(before) != asked:
+        sys.exit(f"{out} holds a scan with other settings. Give another --out.")
+    with open(os.path.join(out, "scan.json"), "w", encoding="utf-8") as fh:
+        json.dump(asked, fh, indent=1)
+
+    jobs = []
+    for n in range(1, a.runs + 1):
+        for module, function in chosen:
+            folder = os.path.join(out, label(module, function))
+            os.makedirs(folder, exist_ok=True)
+            jobs.append((package, module, function, os.path.join(folder, f"run_{n}"), a))
+    left = sum(not COUNT.search(read(j[3] + ".txt")) for j in jobs)
+    print(f"{len(chosen)} functions, {a.runs} runs each: {left} calls to the model, "
+          f"{len(jobs) - left} already done", flush=True)
+    with ThreadPoolExecutor(a.jobs) as pool:
+        for i, line in enumerate(pool.map(one, jobs), 1):
+            print(f"[{i}/{len(jobs)}] {line}", flush=True)
+    path, rows, failed = report(package, chosen, a.runs, out, a.model)
+    print(f"\n{sum(bool(r[0]) for r in rows)} functions disagree with their tests in some run, "
+          f"{sum(bool(r[1]) for r in rows)} have documentation that looks wrong in some run")
+    if failed:
+        print(f"{len(failed)} runs gave no result. Give the same command again to repeat them.")
+    print(f"report: {path}")
+    return 1 if failed or any(r[0] for r in rows) else 0

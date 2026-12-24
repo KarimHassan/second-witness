@@ -7,6 +7,7 @@ USAGE = """\
 usage: secondwitness COMMAND [options]
 
   witness       check one function against tests written without seeing it
+  scan          do that for many functions of a package, with one report
   audit         see which planted mistakes a test file catches (experimental)
   pilot         rescore the saved pilot; needs a clone of the repository
   instructions  print the instruction file for coding assistants
@@ -18,6 +19,8 @@ def main():
     command, rest = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if command == "witness":
         from .witness import main as run
+    elif command == "scan":
+        from .scan import main as run
     elif command == "audit":
         from .run import main as run
     elif command == "pilot":

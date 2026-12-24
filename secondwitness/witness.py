@@ -132,8 +132,9 @@ def main(argv=None):
           f"(tests saved in {path})")
     print(f"checked: {source}")
     for t in bad:
-        said = [x[1:].strip() for x in data["detail"][t].splitlines()
-                if x.startswith("E ") and re.search(r"\d", x)]
+        said = [x[1:].strip() for x in data["detail"][t].splitlines() if x.startswith("E ")]
+        # the lines with values; when the code raised an error there may be none
+        said = [x for x in said if re.search(r"\d", x)] or [x for x in said if x]
         print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said[:3]))
     for what, tests in (("could not run", errors), ("were skipped", data["skipped"])):
         if tests:

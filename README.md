@@ -132,6 +132,32 @@ both kinds in one list.
 **This runs code written by a model, on your machine, as soon as it is written.**
 Use a container or a sandbox if that matters to you.
 
+#### Many functions at once
+
+From version 0.4.0. See what a scan would cover and what it would cost, without calling a
+model, then run it:
+
+```bash
+secondwitness scan PATH/TO/PACKAGE --list
+```
+
+```bash
+secondwitness scan PATH/TO/PACKAGE --draw 10 --model claude-haiku-5-5
+```
+
+`--draw N` takes N functions at random and `--all` takes every one. `--match ".. math"`
+keeps those whose documentation contains that text. Each function is checked three times
+with `--gaps` (`--runs` changes that), because one run is not enough: of 30 points named
+in [a trial](trials/wording-15/README.md), 13 came back in all three runs. Everything is
+saved in `witness_scan`, with `report.md` on top. Give the same command again to go on
+after a stop.
+
+The tests call the functions for real. Leave out functions that delete files, write
+settings or use the network: scan one module's file, or use `--match`.
+
+[The first scan](trials/scan-windpowerlib/README.md), of windpowerlib, found an equation
+printed with a product where the cited paper has a sum.
+
 #### A wrong docstring, and what the two options did with it
 
 While trying them out we met what looks like a real mistake in fluids 1.3.1, in the

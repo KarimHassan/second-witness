@@ -35,6 +35,12 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
   earlier file. Run them again without a model with `--tests FILE` in place of
   `--model`.
 
+To check many functions, run `secondwitness scan PATH/TO/PACKAGE --list` first. It calls
+no model and prints how many calls a scan would make. Tell the user that number and
+agree on `--draw N` or `--all`, and on `--match TEXT`, before you start: the tests call
+the functions for real, so leave out any that delete files or use the network. Read
+`report.md` from the top, and give more weight to what comes back in every run.
+
 Exit status 0 means no disagreement. 1 means at least one, or that the run
 failed: read the message.
 
