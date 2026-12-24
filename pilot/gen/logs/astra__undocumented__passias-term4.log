@@ -1,0 +1,337 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.shading`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def masking_angle_passias(surface_tilt, gcr):
+    beta = np.radians(np.array(surface_tilt))
+    sin_b = np.sin(beta)
+    cos_b = np.cos(beta)
+    # np.divide: a Python-scalar 1 / 0 would raise ZeroDivisionError
+    with np.errstate(divide='ignore'):  # ignore gcr=0
+        X = np.divide(1, gcr)
+
+    with np.errstate(divide='ignore', invalid='ignore'):  # ignore beta=0
+        term1 = -X * sin_b * np.log(np.abs(2 * X * cos_b - (X**2 + 1))) / 2
+        term2 = (X * cos_b - 1) * np.arctan((X * cos_b - 1) / (X * sin_b))
+        term3 = (1 - X * cos_b) * np.arctan(cos_b / sin_b)
+        term4 = X * np.log(X) * cos_b
+
+    psi_avg = term1 + term2 + term3 + term4
+    # when beta=0, divide by zero makes psi_avg NaN.  replace with 0,
+    # but keep NaN where the input tilt is itself NaN:
+    psi_avg = np.where(np.isfinite(psi_avg) | np.isnan(beta), psi_avg, 0)
+
+    if isinstance(surface_tilt, pd.Series):
+        psi_avg = pd.Series(psi_avg, index=surface_tilt.index)
+
+    return np.degrees(psi_avg)
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.shading import masking_angle_passias
+
+
+def _reference_masking_angle(surface_tilt, gcr):
+    # Independently integrate the geometric masking angle over the row.
+    nodes, weights = np.polynomial.legendre.leggauss(128)
+    u = (nodes + 1) / 2
+    beta = np.deg2rad(surface_tilt)
+    angles = np.arctan2(
+        gcr * u * np.sin(beta),
+        1 - gcr * u * np.cos(beta),
+    )
+    return np.rad2deg(np.dot(weights, angles) / 2)
+
+
+@pytest.mark.parametrize("surface_tilt", [1, 10, 30, 45, 60, 75, 89, 90])
+@pytest.mark.parametrize("gcr", [0.01, 0.1, 0.25, 0.5, 0.75, 0.95, 1.0])
+def test_masking_angle_matches_geometric_integral(surface_tilt, gcr):
+    expected = _reference_masking_angle(surface_tilt, gcr)
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-9, atol=1e-9)
+
+
+@pytest.mark.parametrize("gcr", [0.01, 0.2, 0.5, 0.8, 1.0])
+def test_vertical_surface(gcr):
+    # For a vertical row the integrand reduces to arctan(gcr * u).
+    expected = np.rad2deg(
+        np.arctan(gcr) - np.log1p(gcr**2) / (2 * gcr)
+    )
+    actual = masking_angle_passias(90, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+@pytest.mark.parametrize("gcr", [0.01, 0.25, 0.5, 0.99, 1.0])
+def test_horizontal_surface(gcr):
+    assert masking_angle_passias(0, gcr) == 0.0
+
+
+@pytest.mark.parametrize("surface_tilt", [0, 1, 30, 45, 60, 90])
+def test_zero_ground_coverage_ratio(surface_tilt):
+    with np.errstate(invalid="ignore"):
+        actual = masking_angle_passias(surface_tilt, 0)
+    assert actual == 0.0
+
+
+def test_array_of_surface_tilts():
+    tilts = np.array([0.0, 5.0, 20.0, 37.5, 55.0, 80.0, 90.0])
+    gcr = 0.4
+    expected = np.array([
+        _reference_masking_angle(tilt, gcr) for tilt in tilts
+    ])
+    actual = masking_angle_passias(tilts, gcr)
+    assert actual.shape == tilts.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_array_of_ground_coverage_ratios():
+    tilt = 35.0
+    gcrs = np.array([0.0, 0.05, 0.2, 0.5, 0.85, 1.0])
+    expected = np.array([
+        _reference_masking_angle(tilt, gcr) for gcr in gcrs
+    ])
+    with np.errstate(invalid="ignore"):
+        actual = masking_angle_passias(tilt, gcrs)
+    assert actual.shape == gcrs.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_broadcast_surface_tilt_and_gcr():
+    tilts = np.array([[0.0], [15.0], [45.0], [90.0]])
+    gcrs = np.array([0.1, 0.35, 0.7, 1.0])
+    expected = np.array([
+        [_reference_masking_angle(tilt, gcr) for gcr in gcrs]
+        for tilt in tilts[:, 0]
+    ])
+    actual = masking_angle_passias(tilts, gcrs)
+    assert actual.shape == (4, 4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_nan_surface_tilt_preserved():
+    tilts = np.array([0.0, np.nan, 30.0, np.nan, 90.0])
+    gcr = 0.5
+    expected = np.array([
+        0.0,
+        np.nan,
+        _reference_masking_angle(30.0, gcr),
+        np.nan,
+        _reference_masking_angle(90.0, gcr),
+    ])
+    actual = masking_angle_passias(tilts, gcr)
+    np.testing.assert_allclose(
+        actual, expected, rtol=1e-10, atol=1e-10, equal_nan=True
+    )
+
+
+def test_nan_scalar_surface_tilt():
+    assert np.isnan(masking_angle_passias(np.nan, 0.5))
+
+
+def test_masking_angle_increases_with_gcr():
+    gcrs = np.linspace(0.01, 1.0, 100)
+    for tilt in [5, 30, 45, 60, 90]:
+        angles = masking_angle_passias(tilt, gcrs)
+        assert np.all(np.diff(angles) > 0)
+
+
+def test_average_masking_angle_within_geometric_bounds():
+    tilts = np.array([1, 15, 30, 45, 60, 75, 90])[:, None]
+    gcrs = np.array([0.05, 0.2, 0.4, 0.6, 0.8, 1.0])
+    beta = np.deg2rad(tilts)
+    maximum = np.rad2deg(
+        np.arctan2(gcrs * np.sin(beta), 1 - gcrs * np.cos(beta))
+    )
+    actual = masking_angle_passias(tilts, gcrs)
+    assert np.all(actual > 0)
+    assert np.all(actual < maximum)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-7bx_m_rh
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a840-eb27-7352-91cf-31804c8340f8
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.shading`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def masking_angle_passias(surface_tilt, gcr):
+    beta = np.radians(np.array(surface_tilt))
+    sin_b = np.sin(beta)
+    cos_b = np.cos(beta)
+    # np.divide: a Python-scalar 1 / 0 would raise ZeroDivisionError
+    with np.errstate(divide='ignore'):  # ignore gcr=0
+        X = np.divide(1, gcr)
+
+    with np.errstate(divide='ignore', invalid='ignore'):  # ignore beta=0
+        term1 = -X * sin_b * np.log(np.abs(2 * X * cos_b - (X**2 + 1))) / 2
+        term2 = (X * cos_b - 1) * np.arctan((X * cos_b - 1) / (X * sin_b))
+        term3 = (1 - X * cos_b) * np.arctan(cos_b / sin_b)
+        term4 = X * np.log(X) * cos_b
+
+    psi_avg = term1 + term2 + term3 + term4
+    # when beta=0, divide by zero makes psi_avg NaN.  replace with 0,
+    # but keep NaN where the input tilt is itself NaN:
+    psi_avg = np.where(np.isfinite(psi_avg) | np.isnan(beta), psi_avg, 0)
+
+    if isinstance(surface_tilt, pd.Series):
+        psi_avg = pd.Series(psi_avg, index=surface_tilt.index)
+
+    return np.degrees(psi_avg)
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.shading import masking_angle_passias
+
+
+def _reference_masking_angle(surface_tilt, gcr):
+    # Independently integrate the geometric masking angle over the row.
+    nodes, weights = np.polynomial.legendre.leggauss(128)
+    u = (nodes + 1) / 2
+    beta = np.deg2rad(surface_tilt)
+    angles = np.arctan2(
+        gcr * u * np.sin(beta),
+        1 - gcr * u * np.cos(beta),
+    )
+    return np.rad2deg(np.dot(weights, angles) / 2)
+
+
+@pytest.mark.parametrize("surface_tilt", [1, 10, 30, 45, 60, 75, 89, 90])
+@pytest.mark.parametrize("gcr", [0.01, 0.1, 0.25, 0.5, 0.75, 0.95, 1.0])
+def test_masking_angle_matches_geometric_integral(surface_tilt, gcr):
+    expected = _reference_masking_angle(surface_tilt, gcr)
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-9, atol=1e-9)
+
+
+@pytest.mark.parametrize("gcr", [0.01, 0.2, 0.5, 0.8, 1.0])
+def test_vertical_surface(gcr):
+    # For a vertical row the integrand reduces to arctan(gcr * u).
+    expected = np.rad2deg(
+        np.arctan(gcr) - np.log1p(gcr**2) / (2 * gcr)
+    )
+    actual = masking_angle_passias(90, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+@pytest.mark.parametrize("gcr", [0.01, 0.25, 0.5, 0.99, 1.0])
+def test_horizontal_surface(gcr):
+    assert masking_angle_passias(0, gcr) == 0.0
+
+
+@pytest.mark.parametrize("surface_tilt", [0, 1, 30, 45, 60, 90])
+def test_zero_ground_coverage_ratio(surface_tilt):
+    with np.errstate(invalid="ignore"):
+        actual = masking_angle_passias(surface_tilt, 0)
+    assert actual == 0.0
+
+
+def test_array_of_surface_tilts():
+    tilts = np.array([0.0, 5.0, 20.0, 37.5, 55.0, 80.0, 90.0])
+    gcr = 0.4
+    expected = np.array([
+        _reference_masking_angle(tilt, gcr) for tilt in tilts
+    ])
+    actual = masking_angle_passias(tilts, gcr)
+    assert actual.shape == tilts.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_array_of_ground_coverage_ratios():
+    tilt = 35.0
+    gcrs = np.array([0.0, 0.05, 0.2, 0.5, 0.85, 1.0])
+    expected = np.array([
+        _reference_masking_angle(tilt, gcr) for gcr in gcrs
+    ])
+    with np.errstate(invalid="ignore"):
+        actual = masking_angle_passias(tilt, gcrs)
+    assert actual.shape == gcrs.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_broadcast_surface_tilt_and_gcr():
+    tilts = np.array([[0.0], [15.0], [45.0], [90.0]])
+    gcrs = np.array([0.1, 0.35, 0.7, 1.0])
+    expected = np.array([
+        [_reference_masking_angle(tilt, gcr) for gcr in gcrs]
+        for tilt in tilts[:, 0]
+    ])
+    actual = masking_angle_passias(tilts, gcrs)
+    assert actual.shape == (4, 4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_nan_surface_tilt_preserved():
+    tilts = np.array([0.0, np.nan, 30.0, np.nan, 90.0])
+    gcr = 0.5
+    expected = np.array([
+        0.0,
+        np.nan,
+        _reference_masking_angle(30.0, gcr),
+        np.nan,
+        _reference_masking_angle(90.0, gcr),
+    ])
+    actual = masking_angle_passias(tilts, gcr)
+    np.testing.assert_allclose(
+        actual, expected, rtol=1e-10, atol=1e-10, equal_nan=True
+    )
+
+
+def test_nan_scalar_surface_tilt():
+    assert np.isnan(masking_angle_passias(np.nan, 0.5))
+
+
+def test_masking_angle_increases_with_gcr():
+    gcrs = np.linspace(0.01, 1.0, 100)
+    for tilt in [5, 30, 45, 60, 90]:
+        angles = masking_angle_passias(tilt, gcrs)
+        assert np.all(np.diff(angles) > 0)
+
+
+def test_average_masking_angle_within_geometric_bounds():
+    tilts = np.array([1, 15, 30, 45, 60, 75, 90])[:, None]
+    gcrs = np.array([0.05, 0.2, 0.4, 0.6, 0.8, 1.0])
+    beta = np.deg2rad(tilts)
+    maximum = np.rad2deg(
+        np.arctan2(gcrs * np.sin(beta), 1 - gcrs * np.cos(beta))
+    )
+    actual = masking_angle_passias(tilts, gcrs)
+    assert np.all(actual > 0)
+    assert np.all(actual < maximum)
+tokens used
+5,835

@@ -1,0 +1,296 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.two_phase_voidage`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Thom(x: float, rhol: float, rhog: float, mul: float, mug: float) -> float:
+    """Calculates void fraction in two-phase flow according to the model of
+    [1]_ as given in [2]_.
+
+    .. math::
+        \alpha = \left[1 + \left(\frac{1-x}{x}\right)\left(\frac{\rho_g}
+        {\rho_l}\right)^{0.89}\left(\frac{\mu_l}{\mu_g}\right)^{0.18}
+        \right]^{-1}
+
+    Parameters
+    ----------
+    x : float
+        Quality at the specific tube interval []
+    rhol : float
+        Density of the liquid [kg/m^3]
+    rhog : float
+        Density of the gas [kg/m^3]
+    mul : float
+        Viscosity of liquid [Pa*s]
+    mug : float
+        Viscosity of gas [Pa*s]
+
+    Returns
+    -------
+    alpha : float
+        Void fraction (area of gas / total area of channel), [-]
+
+    Notes
+    -----
+    Based on experimental data for boiling of water. [3]_ presents a slightly
+    different model. However, its results are almost identical. A comparison can
+    be found in the unit tests. Neither expression was found in [1]_ in a brief
+    review.
+
+    Examples
+    --------
+    >>> Thom(.4, 800, 2.5, 1E-3, 1E-5)
+    0.9801482164042417
+
+    References
+    ----------
+    .. [1] Thom, J. R. S. "Prediction of Pressure Drop during Forced
+       Circulation Boiling of Water." International Journal of Heat and Mass
+       Transfer 7, no. 7 (July 1, 1964): 709-24.
+       doi:10.1016/0017-9310(64)90002-X.
+    .. [2] Xu, Yu, and Xiande Fang. "Correlations of Void Fraction for Two-
+       Phase Refrigerant Flow in Pipes." Applied Thermal Engineering 64, no.
+       1-2 (March 2014): 242-51. doi:10.1016/j.applthermaleng.2013.12.032.
+    .. [3] Dalkilic, A. S., S. Laohalertdecha, and S. Wongwises. "Effect of
+       Void Fraction Models on the Two-Phase Friction Factor of R134a during
+       Condensation in Vertical Downward Flow in a Smooth Tube." International
+       Communications in Heat and Mass Transfer 35, no. 8 (October 2008):
+       921-27. doi:10.1016/j.icheatmasstransfer.2008.04.001.
+    """
+    return 1.0/(1.0 + (1.0-x)/x * (rhog/rhol)**0.89 * (mug/mul)**0.18)
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from fluids.two_phase_voidage import Thom
+
+
+@pytest.mark.parametrize(
+    "x, rhol, rhog, mul, mug, expected",
+    [
+        # alpha = 1 / (1 + (0.6/0.4) * (2.5/800)^0.89 * (1e-3/1e-5)^0.18)
+        (0.4, 800.0, 2.5, 1e-3, 1e-5, 1.0 / (1.0 + 1.5 * (1.0 / 320.0)**0.89 * 100.0**0.18)),
+        # alpha = 1 / (1 + 1 * (1/1000)^0.89 * 100^0.18) = 1 / (1 + 10^-2.31)
+        (0.5, 1000.0, 1.0, 1e-3, 1e-5, 1.0 / (1.0 + 10.0**-2.31)),
+        # alpha = 1 / (1 + 3 * (1/100)^0.89 * 10^0.18) = 1 / (1 + 3 * 10^-1.60)
+        (0.25, 900.0, 9.0, 2e-4, 2e-5, 1.0 / (1.0 + 3.0 * 10.0**-1.60)),
+        # alpha = 1 / (1 + 9 * (1/10)^0.89 * 1000^0.18) = 1 / (1 + 9 * 10^-0.35)
+        (0.1, 700.0, 70.0, 1e-2, 1e-5, 1.0 / (1.0 + 9.0 * 10.0**-0.35)),
+        # alpha = 1 / (1 + 1 * 1^0.89 * 100^0.18) = 1 / (1 + 10^0.36)
+        (0.5, 100.0, 100.0, 1e-3, 1e-5, 1.0 / (1.0 + 10.0**0.36)),
+        # alpha = 1 / (1 + 1 * 1^0.89 * (1/100)^0.18) = 1 / (1 + 10^-0.36)
+        (0.5, 100.0, 100.0, 1e-5, 1e-3, 1.0 / (1.0 + 10.0**-0.36)),
+        # alpha = 1 / (1 + 4 * (1/100)^0.89 * 1^0.18) = 1 / (1 + 4 * 10^-1.78)
+        (0.2, 1000.0, 10.0, 1e-4, 1e-4, 1.0 / (1.0 + 4.0 * 10.0**-1.78)),
+        # alpha = 1 / (1 + 9999 * (1/1000)^0.89 * 100^0.18) = 1 / (1 + 9999 * 10^-2.31)
+        (0.0001, 1000.0, 1.0, 1e-3, 1e-5, 1.0 / (1.0 + 9999.0 * 10.0**-2.31)),
+        # alpha = 1 / (1 + (1/999) * (1/10)^0.89 * 10^0.18) = 1 / (1 + 10^-0.71 / 999)
+        (0.999, 800.0, 80.0, 1e-4, 1e-5, 1.0 / (1.0 + 10.0**-0.71 / 999.0)),
+    ],
+)
+def test_thom_documented_equation(x, rhol, rhog, mul, mug, expected):
+    actual = Thom(x, rhol, rhog, mul, mug)
+    np.testing.assert_allclose(actual, expected, rtol=1e-13, atol=0.0)
+
+
+@pytest.mark.parametrize("x", [0.001, 0.1, 0.25, 0.5, 0.75, 0.999])
+def test_thom_equal_phase_properties(x):
+    expected = x  # alpha = 1 / (1 + ((1-x)/x) * 1^0.89 * 1^0.18) = x
+    actual = Thom(x, 500.0, 500.0, 1e-4, 1e-4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-13, atol=0.0)
+
+
+def test_thom_pure_gas():
+    expected = 1.0  # alpha = 1 / (1 + ((1-1)/1) * (2.5/800)^0.89 * 100^0.18) = 1
+    assert Thom(1.0, 800.0, 2.5, 1e-3, 1e-5) == expected
+
+
+def test_thom_increasing_liquid_viscosity_decreases_void_fraction():
+    low = Thom(0.5, 1000.0, 10.0, 1e-4, 1e-5)
+    high = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-5)
+    # (1/alpha_high - 1) / (1/alpha_low - 1) = (1e-3/1e-4)^0.18 = 10^0.18
+    expected_ratio = 10.0**0.18
+    assert 0.0 < high < low < 1.0
+    actual_ratio = (1.0 / high - 1.0) / (1.0 / low - 1.0)
+    np.testing.assert_allclose(actual_ratio, expected_ratio, rtol=1e-13, atol=0.0)
+
+
+def test_thom_increasing_gas_viscosity_increases_void_fraction():
+    low = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-5)
+    high = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-4)
+    # (1/alpha_high - 1) / (1/alpha_low - 1) = (1e-5/1e-4)^0.18 = 10^-0.18
+    expected_ratio = 10.0**-0.18
+    assert 0.0 < low < high < 1.0
+    actual_ratio = (1.0 / high - 1.0) / (1.0 / low - 1.0)
+    np.testing.assert_allclose(actual_ratio, expected_ratio, rtol=1e-13, atol=0.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-7aguzgqx
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a840-46e7-77a3-9832-65ac9a3e5565
+--------
+user
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.two_phase_voidage`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Thom(x: float, rhol: float, rhog: float, mul: float, mug: float) -> float:
+    """Calculates void fraction in two-phase flow according to the model of
+    [1]_ as given in [2]_.
+
+    .. math::
+        \alpha = \left[1 + \left(\frac{1-x}{x}\right)\left(\frac{\rho_g}
+        {\rho_l}\right)^{0.89}\left(\frac{\mu_l}{\mu_g}\right)^{0.18}
+        \right]^{-1}
+
+    Parameters
+    ----------
+    x : float
+        Quality at the specific tube interval []
+    rhol : float
+        Density of the liquid [kg/m^3]
+    rhog : float
+        Density of the gas [kg/m^3]
+    mul : float
+        Viscosity of liquid [Pa*s]
+    mug : float
+        Viscosity of gas [Pa*s]
+
+    Returns
+    -------
+    alpha : float
+        Void fraction (area of gas / total area of channel), [-]
+
+    Notes
+    -----
+    Based on experimental data for boiling of water. [3]_ presents a slightly
+    different model. However, its results are almost identical. A comparison can
+    be found in the unit tests. Neither expression was found in [1]_ in a brief
+    review.
+
+    Examples
+    --------
+    >>> Thom(.4, 800, 2.5, 1E-3, 1E-5)
+    0.9801482164042417
+
+    References
+    ----------
+    .. [1] Thom, J. R. S. "Prediction of Pressure Drop during Forced
+       Circulation Boiling of Water." International Journal of Heat and Mass
+       Transfer 7, no. 7 (July 1, 1964): 709-24.
+       doi:10.1016/0017-9310(64)90002-X.
+    .. [2] Xu, Yu, and Xiande Fang. "Correlations of Void Fraction for Two-
+       Phase Refrigerant Flow in Pipes." Applied Thermal Engineering 64, no.
+       1-2 (March 2014): 242-51. doi:10.1016/j.applthermaleng.2013.12.032.
+    .. [3] Dalkilic, A. S., S. Laohalertdecha, and S. Wongwises. "Effect of
+       Void Fraction Models on the Two-Phase Friction Factor of R134a during
+       Condensation in Vertical Downward Flow in a Smooth Tube." International
+       Communications in Heat and Mass Transfer 35, no. 8 (October 2008):
+       921-27. doi:10.1016/j.icheatmasstransfer.2008.04.001.
+    """
+    return 1.0/(1.0 + (1.0-x)/x * (rhog/rhol)**0.89 * (mug/mul)**0.18)
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+ERROR: Reconnecting... 2/5
+codex
+import numpy as np
+import pytest
+
+from fluids.two_phase_voidage import Thom
+
+
+@pytest.mark.parametrize(
+    "x, rhol, rhog, mul, mug, expected",
+    [
+        # alpha = 1 / (1 + (0.6/0.4) * (2.5/800)^0.89 * (1e-3/1e-5)^0.18)
+        (0.4, 800.0, 2.5, 1e-3, 1e-5, 1.0 / (1.0 + 1.5 * (1.0 / 320.0)**0.89 * 100.0**0.18)),
+        # alpha = 1 / (1 + 1 * (1/1000)^0.89 * 100^0.18) = 1 / (1 + 10^-2.31)
+        (0.5, 1000.0, 1.0, 1e-3, 1e-5, 1.0 / (1.0 + 10.0**-2.31)),
+        # alpha = 1 / (1 + 3 * (1/100)^0.89 * 10^0.18) = 1 / (1 + 3 * 10^-1.60)
+        (0.25, 900.0, 9.0, 2e-4, 2e-5, 1.0 / (1.0 + 3.0 * 10.0**-1.60)),
+        # alpha = 1 / (1 + 9 * (1/10)^0.89 * 1000^0.18) = 1 / (1 + 9 * 10^-0.35)
+        (0.1, 700.0, 70.0, 1e-2, 1e-5, 1.0 / (1.0 + 9.0 * 10.0**-0.35)),
+        # alpha = 1 / (1 + 1 * 1^0.89 * 100^0.18) = 1 / (1 + 10^0.36)
+        (0.5, 100.0, 100.0, 1e-3, 1e-5, 1.0 / (1.0 + 10.0**0.36)),
+        # alpha = 1 / (1 + 1 * 1^0.89 * (1/100)^0.18) = 1 / (1 + 10^-0.36)
+        (0.5, 100.0, 100.0, 1e-5, 1e-3, 1.0 / (1.0 + 10.0**-0.36)),
+        # alpha = 1 / (1 + 4 * (1/100)^0.89 * 1^0.18) = 1 / (1 + 4 * 10^-1.78)
+        (0.2, 1000.0, 10.0, 1e-4, 1e-4, 1.0 / (1.0 + 4.0 * 10.0**-1.78)),
+        # alpha = 1 / (1 + 9999 * (1/1000)^0.89 * 100^0.18) = 1 / (1 + 9999 * 10^-2.31)
+        (0.0001, 1000.0, 1.0, 1e-3, 1e-5, 1.0 / (1.0 + 9999.0 * 10.0**-2.31)),
+        # alpha = 1 / (1 + (1/999) * (1/10)^0.89 * 10^0.18) = 1 / (1 + 10^-0.71 / 999)
+        (0.999, 800.0, 80.0, 1e-4, 1e-5, 1.0 / (1.0 + 10.0**-0.71 / 999.0)),
+    ],
+)
+def test_thom_documented_equation(x, rhol, rhog, mul, mug, expected):
+    actual = Thom(x, rhol, rhog, mul, mug)
+    np.testing.assert_allclose(actual, expected, rtol=1e-13, atol=0.0)
+
+
+@pytest.mark.parametrize("x", [0.001, 0.1, 0.25, 0.5, 0.75, 0.999])
+def test_thom_equal_phase_properties(x):
+    expected = x  # alpha = 1 / (1 + ((1-x)/x) * 1^0.89 * 1^0.18) = x
+    actual = Thom(x, 500.0, 500.0, 1e-4, 1e-4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-13, atol=0.0)
+
+
+def test_thom_pure_gas():
+    expected = 1.0  # alpha = 1 / (1 + ((1-1)/1) * (2.5/800)^0.89 * 100^0.18) = 1
+    assert Thom(1.0, 800.0, 2.5, 1e-3, 1e-5) == expected
+
+
+def test_thom_increasing_liquid_viscosity_decreases_void_fraction():
+    low = Thom(0.5, 1000.0, 10.0, 1e-4, 1e-5)
+    high = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-5)
+    # (1/alpha_high - 1) / (1/alpha_low - 1) = (1e-3/1e-4)^0.18 = 10^0.18
+    expected_ratio = 10.0**0.18
+    assert 0.0 < high < low < 1.0
+    actual_ratio = (1.0 / high - 1.0) / (1.0 / low - 1.0)
+    np.testing.assert_allclose(actual_ratio, expected_ratio, rtol=1e-13, atol=0.0)
+
+
+def test_thom_increasing_gas_viscosity_increases_void_fraction():
+    low = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-5)
+    high = Thom(0.5, 1000.0, 10.0, 1e-3, 1e-4)
+    # (1/alpha_high - 1) / (1/alpha_low - 1) = (1e-5/1e-4)^0.18 = 10^-0.18
+    expected_ratio = 10.0**-0.18
+    assert 0.0 < low < high < 1.0
+    actual_ratio = (1.0 / high - 1.0) / (1.0 / low - 1.0)
+    np.testing.assert_allclose(actual_ratio, expected_ratio, rtol=1e-13, atol=0.0)
+tokens used
+6,438

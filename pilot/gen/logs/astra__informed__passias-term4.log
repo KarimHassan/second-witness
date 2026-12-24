@@ -1,0 +1,411 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.shading`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def masking_angle_passias(surface_tilt, gcr):
+    """
+    The average masking angle over the slant height of a row.
+
+    The masking angle is the angle from horizontal where the sky dome is
+    blocked by the row in front. The masking angle is larger near the lower
+    edge of a row than near the upper edge. This function calculates the
+    average masking angle as described in [1]_.
+
+    Parameters
+    ----------
+    surface_tilt : numeric
+        Panel tilt from horizontal [degrees].
+
+    gcr : float
+        The ground coverage ratio of the array [unitless].
+
+    Returns
+    ----------
+    mask_angle : numeric
+        Average angle from horizontal where diffuse light is blocked by the
+        preceding row [degrees].
+
+    See Also
+    --------
+    masking_angle
+    sky_diffuse_passias
+
+    Notes
+    -----
+    The pvlib-python authors believe that Eqn. 9 in [1]_ is incorrect.
+    Here we use an independent equation.  First, Eqn. 8 is non-dimensionalized
+    (recasting in terms of GCR):
+
+    .. math::
+
+        \psi(z') = \arctan \left [
+            \frac{(1 - z') \sin \beta}
+                 {\mathrm{GCR}^{-1} + (z' - 1) \cos \beta}
+        \right ]
+
+    Where :math:`GCR = B/C` and :math:`z' = z/B`. The average masking angle
+    :math:`\overline{\psi} = \int_0^1 \psi(z') \mathrm{d}z'` is then
+    evaluated symbolically using Maxima (using :math:`X = 1/\mathrm{GCR}`):
+
+    .. code-block:: none
+
+        load(scifac)    /* for the gcfac function */
+        assume(X>0, cos(beta)>0, cos(beta)-X<0);   /* X is 1/GCR */
+        gcfac(integrate(atan((1-z)*sin(beta)/(X+(z-1)*cos(beta))), z, 0, 1))
+
+    This yields the equation implemented by this function:
+
+    .. math::
+
+        \overline{\psi} = \
+            &-\frac{X}{2} \sin\beta \log | 2 X \cos\beta - (X^2 + 1)| \\
+            &+ (X \cos\beta - 1) \arctan \frac{X \cos\beta - 1}{X \sin\beta} \\
+            &+ (1 - X \cos\beta) \arctan \frac{\cos\beta}{\sin\beta} \\
+            &+ X \log X \sin\beta
+
+    The pvlib-python authors have validated this equation against numerical
+    integration of :math:`\overline{\psi} = \int_0^1 \psi(z') \mathrm{d}z'`.
+
+    References
+    ----------
+    .. [1] D. Passias and B. Källbäck, "Shading effects in rows of solar cell
+       panels", Solar Cells, Volume 11, Pages 281-291.  1984.
+       :doi:`10.1016/0379-6787(84)90017-6`
+    """
+    beta = np.radians(np.array(surface_tilt))
+    sin_b = np.sin(beta)
+    cos_b = np.cos(beta)
+    # np.divide: a Python-scalar 1 / 0 would raise ZeroDivisionError
+    with np.errstate(divide='ignore'):  # ignore gcr=0
+        X = np.divide(1, gcr)
+
+    with np.errstate(divide='ignore', invalid='ignore'):  # ignore beta=0
+        term1 = -X * sin_b * np.log(np.abs(2 * X * cos_b - (X**2 + 1))) / 2
+        term2 = (X * cos_b - 1) * np.arctan((X * cos_b - 1) / (X * sin_b))
+        term3 = (1 - X * cos_b) * np.arctan(cos_b / sin_b)
+        term4 = X * np.log(X) * cos_b
+
+    psi_avg = term1 + term2 + term3 + term4
+    # when beta=0, divide by zero makes psi_avg NaN.  replace with 0,
+    # but keep NaN where the input tilt is itself NaN:
+    psi_avg = np.where(np.isfinite(psi_avg) | np.isnan(beta), psi_avg, 0)
+
+    if isinstance(surface_tilt, pd.Series):
+        psi_avg = pd.Series(psi_avg, index=surface_tilt.index)
+
+    return np.degrees(psi_avg)
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.shading import masking_angle_passias
+
+
+@pytest.mark.parametrize(
+    "surface_tilt, gcr, expected",
+    [
+        (0.0, 0.5, 0.0),  # sin(0) = 0, so integral of atan(0) = 0 degrees.
+        (0.0, 1.0, 0.0),  # atan(0 / z') = 0 for z' > 0, giving zero mean.
+        (30.0, 0.0, 0.0),  # As X -> infinity, atan((1-z') sin(beta) / X) -> 0.
+        (90.0, 0.0, 0.0),  # As X -> infinity, integral of atan((1-z') / X) -> 0.
+        (
+            60.0,
+            0.5,
+            np.degrees(np.sqrt(3) / 2 * np.log(4 / 3)),
+            # X = 2, X cos(beta) = 1, so -sqrt(3)/2 ln(3) + sqrt(3) ln(2).
+        ),
+        (
+            90.0,
+            0.5,
+            np.degrees(np.arctan(0.5) - np.log(5 / 4)),
+            # X = 2, so -ln(5) + atan(1/2) + 2 ln(2).
+        ),
+        (
+            90.0,
+            1.0,
+            np.degrees(np.pi / 4 - np.log(2) / 2),
+            # X = 1, so -ln(2)/2 + atan(1) = pi/4 - ln(2)/2.
+        ),
+        (
+            60.0,
+            1.0,
+            15.0,
+            # X = 1, so -sqrt(3)/4 ln(1) + (-1/2)(-pi/6) + (1/2)(pi/6)
+            # = pi/6 radians = 30 degrees, divided by 2 for neither term.
+        ),
+    ],
+)
+def test_masking_angle_passias_analytical(surface_tilt, gcr, expected):
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-11, atol=1e-12)
+
+
+@pytest.mark.parametrize("surface_tilt", [1.0, 15.0, 30.0, 45.0, 70.0, 89.0])
+@pytest.mark.parametrize("gcr", [0.1, 0.25, 0.5, 0.75, 0.95, 1.0])
+def test_masking_angle_passias_numerical_integral(surface_tilt, gcr):
+    beta = np.radians(surface_tilt)
+    nodes, weights = np.polynomial.legendre.leggauss(128)
+    z = (nodes + 1) / 2
+
+    # Eq. 8 gives psi(z) = atan((1-z) sin(beta) / (1/GCR - (1-z) cos(beta))).
+    angles = np.arctan(
+        (1 - z) * np.sin(beta) / (1 / gcr - (1 - z) * np.cos(beta))
+    )
+    # Mapping [-1, 1] to [0, 1] gives integral = sum(w_i psi(z_i))/2.
+    expected = np.degrees(np.dot(weights, angles) / 2)
+
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_masking_angle_passias_array():
+    surface_tilt = np.array([0.0, 60.0, 90.0, np.nan])
+    expected = np.array(
+        [
+            0.0,  # sin(0) = 0, so the integrand is zero.
+            np.degrees(np.sqrt(3) / 2 * np.log(4 / 3)),  # sqrt(3) ln(2) - sqrt(3)/2 ln(3).
+            np.degrees(np.arctan(0.5) - np.log(5 / 4)),  # atan(1/2) - ln(5) + 2 ln(2).
+            np.nan,  # sin(NaN) and cos(NaN) give an undefined integral.
+        ]
+    )
+
+    actual = masking_angle_passias(surface_tilt, 0.5)
+    assert actual.shape == surface_tilt.shape
+    np.testing.assert_allclose(
+        actual, expected, rtol=1e-11, atol=1e-12, equal_nan=True
+    )
+
+
+def test_masking_angle_passias_nan_tilt():
+    expected = np.nan  # atan((1-z) sin(NaN) / (2 - (1-z) cos(NaN))) = NaN.
+    actual = masking_angle_passias(np.nan, 0.5)
+    np.testing.assert_equal(actual, expected)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-5jvoo8rt
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83e-adb6-7340-bfed-69726a2bad01
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.shading`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def masking_angle_passias(surface_tilt, gcr):
+    """
+    The average masking angle over the slant height of a row.
+
+    The masking angle is the angle from horizontal where the sky dome is
+    blocked by the row in front. The masking angle is larger near the lower
+    edge of a row than near the upper edge. This function calculates the
+    average masking angle as described in [1]_.
+
+    Parameters
+    ----------
+    surface_tilt : numeric
+        Panel tilt from horizontal [degrees].
+
+    gcr : float
+        The ground coverage ratio of the array [unitless].
+
+    Returns
+    ----------
+    mask_angle : numeric
+        Average angle from horizontal where diffuse light is blocked by the
+        preceding row [degrees].
+
+    See Also
+    --------
+    masking_angle
+    sky_diffuse_passias
+
+    Notes
+    -----
+    The pvlib-python authors believe that Eqn. 9 in [1]_ is incorrect.
+    Here we use an independent equation.  First, Eqn. 8 is non-dimensionalized
+    (recasting in terms of GCR):
+
+    .. math::
+
+        \psi(z') = \arctan \left [
+            \frac{(1 - z') \sin \beta}
+                 {\mathrm{GCR}^{-1} + (z' - 1) \cos \beta}
+        \right ]
+
+    Where :math:`GCR = B/C` and :math:`z' = z/B`. The average masking angle
+    :math:`\overline{\psi} = \int_0^1 \psi(z') \mathrm{d}z'` is then
+    evaluated symbolically using Maxima (using :math:`X = 1/\mathrm{GCR}`):
+
+    .. code-block:: none
+
+        load(scifac)    /* for the gcfac function */
+        assume(X>0, cos(beta)>0, cos(beta)-X<0);   /* X is 1/GCR */
+        gcfac(integrate(atan((1-z)*sin(beta)/(X+(z-1)*cos(beta))), z, 0, 1))
+
+    This yields the equation implemented by this function:
+
+    .. math::
+
+        \overline{\psi} = \
+            &-\frac{X}{2} \sin\beta \log | 2 X \cos\beta - (X^2 + 1)| \\
+            &+ (X \cos\beta - 1) \arctan \frac{X \cos\beta - 1}{X \sin\beta} \\
+            &+ (1 - X \cos\beta) \arctan \frac{\cos\beta}{\sin\beta} \\
+            &+ X \log X \sin\beta
+
+    The pvlib-python authors have validated this equation against numerical
+    integration of :math:`\overline{\psi} = \int_0^1 \psi(z') \mathrm{d}z'`.
+
+    References
+    ----------
+    .. [1] D. Passias and B. Källbäck, "Shading effects in rows of solar cell
+       panels", Solar Cells, Volume 11, Pages 281-291.  1984.
+       :doi:`10.1016/0379-6787(84)90017-6`
+    """
+    beta = np.radians(np.array(surface_tilt))
+    sin_b = np.sin(beta)
+    cos_b = np.cos(beta)
+    # np.divide: a Python-scalar 1 / 0 would raise ZeroDivisionError
+    with np.errstate(divide='ignore'):  # ignore gcr=0
+        X = np.divide(1, gcr)
+
+    with np.errstate(divide='ignore', invalid='ignore'):  # ignore beta=0
+        term1 = -X * sin_b * np.log(np.abs(2 * X * cos_b - (X**2 + 1))) / 2
+        term2 = (X * cos_b - 1) * np.arctan((X * cos_b - 1) / (X * sin_b))
+        term3 = (1 - X * cos_b) * np.arctan(cos_b / sin_b)
+        term4 = X * np.log(X) * cos_b
+
+    psi_avg = term1 + term2 + term3 + term4
+    # when beta=0, divide by zero makes psi_avg NaN.  replace with 0,
+    # but keep NaN where the input tilt is itself NaN:
+    psi_avg = np.where(np.isfinite(psi_avg) | np.isnan(beta), psi_avg, 0)
+
+    if isinstance(surface_tilt, pd.Series):
+        psi_avg = pd.Series(psi_avg, index=surface_tilt.index)
+
+    return np.degrees(psi_avg)
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.shading import masking_angle_passias
+
+
+@pytest.mark.parametrize(
+    "surface_tilt, gcr, expected",
+    [
+        (0.0, 0.5, 0.0),  # sin(0) = 0, so integral of atan(0) = 0 degrees.
+        (0.0, 1.0, 0.0),  # atan(0 / z') = 0 for z' > 0, giving zero mean.
+        (30.0, 0.0, 0.0),  # As X -> infinity, atan((1-z') sin(beta) / X) -> 0.
+        (90.0, 0.0, 0.0),  # As X -> infinity, integral of atan((1-z') / X) -> 0.
+        (
+            60.0,
+            0.5,
+            np.degrees(np.sqrt(3) / 2 * np.log(4 / 3)),
+            # X = 2, X cos(beta) = 1, so -sqrt(3)/2 ln(3) + sqrt(3) ln(2).
+        ),
+        (
+            90.0,
+            0.5,
+            np.degrees(np.arctan(0.5) - np.log(5 / 4)),
+            # X = 2, so -ln(5) + atan(1/2) + 2 ln(2).
+        ),
+        (
+            90.0,
+            1.0,
+            np.degrees(np.pi / 4 - np.log(2) / 2),
+            # X = 1, so -ln(2)/2 + atan(1) = pi/4 - ln(2)/2.
+        ),
+        (
+            60.0,
+            1.0,
+            15.0,
+            # X = 1, so -sqrt(3)/4 ln(1) + (-1/2)(-pi/6) + (1/2)(pi/6)
+            # = pi/6 radians = 30 degrees, divided by 2 for neither term.
+        ),
+    ],
+)
+def test_masking_angle_passias_analytical(surface_tilt, gcr, expected):
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-11, atol=1e-12)
+
+
+@pytest.mark.parametrize("surface_tilt", [1.0, 15.0, 30.0, 45.0, 70.0, 89.0])
+@pytest.mark.parametrize("gcr", [0.1, 0.25, 0.5, 0.75, 0.95, 1.0])
+def test_masking_angle_passias_numerical_integral(surface_tilt, gcr):
+    beta = np.radians(surface_tilt)
+    nodes, weights = np.polynomial.legendre.leggauss(128)
+    z = (nodes + 1) / 2
+
+    # Eq. 8 gives psi(z) = atan((1-z) sin(beta) / (1/GCR - (1-z) cos(beta))).
+    angles = np.arctan(
+        (1 - z) * np.sin(beta) / (1 / gcr - (1 - z) * np.cos(beta))
+    )
+    # Mapping [-1, 1] to [0, 1] gives integral = sum(w_i psi(z_i))/2.
+    expected = np.degrees(np.dot(weights, angles) / 2)
+
+    actual = masking_angle_passias(surface_tilt, gcr)
+    np.testing.assert_allclose(actual, expected, rtol=1e-10, atol=1e-10)
+
+
+def test_masking_angle_passias_array():
+    surface_tilt = np.array([0.0, 60.0, 90.0, np.nan])
+    expected = np.array(
+        [
+            0.0,  # sin(0) = 0, so the integrand is zero.
+            np.degrees(np.sqrt(3) / 2 * np.log(4 / 3)),  # sqrt(3) ln(2) - sqrt(3)/2 ln(3).
+            np.degrees(np.arctan(0.5) - np.log(5 / 4)),  # atan(1/2) - ln(5) + 2 ln(2).
+            np.nan,  # sin(NaN) and cos(NaN) give an undefined integral.
+        ]
+    )
+
+    actual = masking_angle_passias(surface_tilt, 0.5)
+    assert actual.shape == surface_tilt.shape
+    np.testing.assert_allclose(
+        actual, expected, rtol=1e-11, atol=1e-12, equal_nan=True
+    )
+
+
+def test_masking_angle_passias_nan_tilt():
+    expected = np.nan  # atan((1-z) sin(NaN) / (2 - (1-z) cos(NaN))) = NaN.
+    actual = masking_angle_passias(np.nan, 0.5)
+    np.testing.assert_equal(actual, expected)
+tokens used
+19,814

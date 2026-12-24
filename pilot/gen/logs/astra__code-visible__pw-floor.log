@@ -1,0 +1,465 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.atmosphere`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def gueymard94_pw(temp_air, relative_humidity):
+    """
+    Calculates precipitable water (cm) from ambient air temperature (C)
+    and relatively humidity (%) using an empirical model. The
+    accuracy of this method is approximately 20% for moderate PW (1-3
+    cm) and less accurate otherwise.
+
+    The model was developed by expanding Eq. 1 in [2]_:
+
+    .. math::
+
+           Pw = 0.1 H_v \rho_v
+
+    using Eq. 2 in [2]_
+
+    .. math::
+
+           \rho_v = 216.7 R_H e_s /T
+
+    :math:`Pw` is the precipitable water (cm), :math:`H_v` is the apparent
+    water vapor scale height (km) and :math:`\rho_v` is the surface water
+    vapor density (g/m^3). . The expression for :math:`H_v` is Eq. 4 in [2]_:
+
+    .. math::
+
+           H_v = 0.4976 + 1.5265 \frac{T}{273.15}
+               + \exp \left(13.6897 \frac{T}{273.15}
+               - 14.9188 \left( \frac{T}{273.15} \right)^3 \right)
+
+    In the expression for :math:`\rho_v`, :math:`e_s` is the saturation water
+    vapor pressure (millibar). The expression for :math:`e_s` is Eq. 1 in [3]_
+
+    .. math::
+
+          e_s = \exp \left(22.330 - 49.140 \frac{100}{T} -
+              10.922 \left(\frac{100}{T}\right)^2 -
+              0.39015 \frac{T}{100} \right)
+
+    Parameters
+    ----------
+    temp_air : numeric
+        ambient air temperature :math:`T` at the surface. [C]
+    relative_humidity : numeric
+        relative humidity :math:`R_H` at the surface. [%]
+
+    Returns
+    -------
+    pw : numeric
+        precipitable water. [cm]
+
+    References
+    ----------
+    .. [1] W. M. Keogh and A. W. Blakers, Accurate Measurement, Using Natural
+       Sunlight, of Silicon Solar Cells, Prog. in Photovoltaics: Res.
+       and Appl. 2004, vol 12, pp. 1-19 (:doi:`10.1002/pip.517`)
+
+    .. [2] C. Gueymard, Analysis of Monthly Average Atmospheric Precipitable
+       Water and Turbidity in Canada and Northern United States,
+       Solar Energy vol 53(1), pp. 57-71, 1994.
+
+    .. [3] C. Gueymard, Assessment of the Accuracy and Computing Speed of
+       simplified saturation vapor equations using a new reference
+       dataset, J. of Applied Meteorology 1993, vol. 32(7), pp.
+       1294-1300.
+    """
+    T = temp_air + 273.15  # Convert to Kelvin                  # noqa: N806
+    RH = relative_humidity                                      # noqa: N806
+
+    theta = T / 273.15
+
+    # Eq. 1 from Keogh and Blakers
+    pw = (
+        0.1 *
+        (0.4976 + 1.5265*theta + np.exp(13.6897*theta - 14.9188*(theta)**3)) *
+        (216.7*RH/(100*T)*np.exp(22.330 - 49.140*(100/T) -
+         10.922*(100/T)**2 - 0.39015*T/100)))
+
+    pw = np.minimum(pw, 0.1)
+
+    return pw
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.atmosphere import gueymard94_pw
+
+
+def _reference_pw(temp_air, relative_humidity):
+    """Evaluate the documented equations separately in their physical units."""
+    temperature_k = np.asarray(temp_air, dtype=float) + 273.15
+    humidity_fraction = np.asarray(relative_humidity, dtype=float) / 100.0
+
+    x = temperature_k / 100.0
+    saturation_pressure = np.exp(
+        22.330 - 49.140 / x - 10.922 / x**2 - 0.39015 * x
+    )
+    vapor_density = 216.7 * humidity_fraction * saturation_pressure / temperature_k
+
+    theta = temperature_k / 273.15
+    scale_height = (
+        0.4976
+        + 1.5265 * theta
+        + np.exp(theta * (13.6897 - 14.9188 * theta**2))
+    )
+
+    return np.maximum(0.1 * scale_height * vapor_density, 0.1)
+
+
+@pytest.mark.parametrize(
+    "temp_air, relative_humidity",
+    [
+        (-20.0, 80.0),
+        (-5.0, 65.0),
+        (0.0, 100.0),
+        (10.0, 40.0),
+        (20.0, 50.0),
+        (25.0, 75.0),
+        (30.0, 90.0),
+        (35.0, 100.0),
+        (40.0, 15.0),
+    ],
+)
+def test_scalar_matches_documented_equations(temp_air, relative_humidity):
+    expected = _reference_pw(temp_air, relative_humidity)
+    actual = gueymard94_pw(temp_air, relative_humidity)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-14)
+
+
+def test_moderate_precipitable_water():
+    pw = gueymard94_pw(20.0, 50.0)
+    assert 1.0 < pw < 3.0
+
+
+@pytest.mark.parametrize(
+    "temp_air, relative_humidity",
+    [
+        (-30.0, 0.0),
+        (0.0, 0.0),
+        (25.0, 0.0),
+        (40.0, 0.0),
+        (20.0, 1.0),
+        (-20.0, 5.0),
+    ],
+)
+def test_minimum_precipitable_water(temp_air, relative_humidity):
+    assert gueymard94_pw(temp_air, relative_humidity) == pytest.approx(0.1)
+
+
+def test_humidity_proportionality_above_minimum():
+    humidity = np.array([20.0, 40.0, 60.0, 80.0, 100.0])
+    pw = gueymard94_pw(25.0, humidity)
+
+    assert np.all(pw > 0.1)
+    np.testing.assert_allclose(pw / pw[-1], humidity / 100.0, rtol=1e-12)
+
+
+def test_increases_with_temperature_at_fixed_humidity():
+    temperatures = np.array([-5.0, 0.0, 10.0, 20.0, 30.0, 40.0])
+    pw = gueymard94_pw(temperatures, 75.0)
+
+    assert np.all(np.diff(pw) > 0.0)
+
+
+def test_array_inputs_span_minimum_and_normal_conditions():
+    temperatures = np.array([-20.0, 0.0, 10.0, 20.0, 30.0, 40.0])
+    humidity = np.array([5.0, 0.0, 35.0, 50.0, 80.0, 100.0])
+
+    expected = _reference_pw(temperatures, humidity)
+    actual = gueymard94_pw(temperatures, humidity)
+
+    assert actual.shape == temperatures.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-14)
+
+
+def test_broadcast_temperature_and_humidity():
+    temperatures = np.array([[-10.0], [0.0], [20.0], [35.0]])
+    humidity = np.array([0.0, 10.0, 50.0, 100.0])
+
+    expected = _reference_pw(temperatures, humidity)
+    actual = gueymard94_pw(temperatures, humidity)
+
+    assert actual.shape == (4, 4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-14)
+
+
+def test_values_on_both_sides_of_minimum():
+    temperature = 20.0
+    saturated_pw = _reference_pw(temperature, 100.0)
+    threshold_humidity = 100.0 * 0.1 / saturated_pw
+    humidity = threshold_humidity * np.array([0.99, 1.0, 1.01])
+
+    actual = gueymard94_pw(temperature, humidity)
+
+    np.testing.assert_allclose(
+        actual, [0.1, 0.1, 0.101], rtol=1e-12, atol=1e-14
+    )
+
+
+def test_nan_propagation():
+    temperatures = np.array([np.nan, 20.0, np.nan, 25.0])
+    humidity = np.array([50.0, np.nan, np.nan, 75.0])
+
+    actual = gueymard94_pw(temperatures, humidity)
+
+    np.testing.assert_array_equal(
+        np.isnan(actual), [True, True, True, False]
+    )
+    assert actual[-1] == pytest.approx(_reference_pw(25.0, 75.0), rel=1e-12)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-qhartpa6
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a835-b1e4-7e63-a016-3cf2b4033fa8
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.atmosphere`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def gueymard94_pw(temp_air, relative_humidity):
+    """
+    Calculates precipitable water (cm) from ambient air temperature (C)
+    and relatively humidity (%) using an empirical model. The
+    accuracy of this method is approximately 20% for moderate PW (1-3
+    cm) and less accurate otherwise.
+
+    The model was developed by expanding Eq. 1 in [2]_:
+
+    .. math::
+
+           Pw = 0.1 H_v \rho_v
+
+    using Eq. 2 in [2]_
+
+    .. math::
+
+           \rho_v = 216.7 R_H e_s /T
+
+    :math:`Pw` is the precipitable water (cm), :math:`H_v` is the apparent
+    water vapor scale height (km) and :math:`\rho_v` is the surface water
+    vapor density (g/m^3). . The expression for :math:`H_v` is Eq. 4 in [2]_:
+
+    .. math::
+
+           H_v = 0.4976 + 1.5265 \frac{T}{273.15}
+               + \exp \left(13.6897 \frac{T}{273.15}
+               - 14.9188 \left( \frac{T}{273.15} \right)^3 \right)
+
+    In the expression for :math:`\rho_v`, :math:`e_s` is the saturation water
+    vapor pressure (millibar). The expression for :math:`e_s` is Eq. 1 in [3]_
+
+    .. math::
+
+          e_s = \exp \left(22.330 - 49.140 \frac{100}{T} -
+              10.922 \left(\frac{100}{T}\right)^2 -
+              0.39015 \frac{T}{100} \right)
+
+    Parameters
+    ----------
+    temp_air : numeric
+        ambient air temperature :math:`T` at the surface. [C]
+    relative_humidity : numeric
+        relative humidity :math:`R_H` at the surface. [%]
+
+    Returns
+    -------
+    pw : numeric
+        precipitable water. [cm]
+
+    References
+    ----------
+    .. [1] W. M. Keogh and A. W. Blakers, Accurate Measurement, Using Natural
+       Sunlight, of Silicon Solar Cells, Prog. in Photovoltaics: Res.
+       and Appl. 2004, vol 12, pp. 1-19 (:doi:`10.1002/pip.517`)
+
+    .. [2] C. Gueymard, Analysis of Monthly Average Atmospheric Precipitable
+       Water and Turbidity in Canada and Northern United States,
+       Solar Energy vol 53(1), pp. 57-71, 1994.
+
+    .. [3] C. Gueymard, Assessment of the Accuracy and Computing Speed of
+       simplified saturation vapor equations using a new reference
+       dataset, J. of Applied Meteorology 1993, vol. 32(7), pp.
+       1294-1300.
+    """
+    T = temp_air + 273.15  # Convert to Kelvin                  # noqa: N806
+    RH = relative_humidity                                      # noqa: N806
+
+    theta = T / 273.15
+
+    # Eq. 1 from Keogh and Blakers
+    pw = (
+        0.1 *
+        (0.4976 + 1.5265*theta + np.exp(13.6897*theta - 14.9188*(theta)**3)) *
+        (216.7*RH/(100*T)*np.exp(22.330 - 49.140*(100/T) -
+         10.922*(100/T)**2 - 0.39015*T/100)))
+
+    pw = np.minimum(pw, 0.1)
+
+    return pw
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.atmosphere import gueymard94_pw
+
+
+def _reference_pw(temp_air, relative_humidity):
+    """Evaluate the documented equations separately in their physical units."""
+    temperature_k = np.asarray(temp_air, dtype=float) + 273.15
+    humidity_fraction = np.asarray(relative_humidity, dtype=float) / 100.0
+
+    x = temperature_k / 100.0
+    saturation_pressure = np.exp(
+        22.330 - 49.140 / x - 10.922 / x**2 - 0.39015 * x
+    )
+    vapor_density = 216.7 * humidity_fraction * saturation_pressure / temperature_k
+
+    theta = temperature_k / 273.15
+    scale_height = (
+        0.4976
+        + 1.5265 * theta
+        + np.exp(theta * (13.6897 - 14.9188 * theta**2))
+    )
+
+    return np.maximum(0.1 * scale_height * vapor_density, 0.1)
+
+
+@pytest.mark.parametrize(
+    "temp_air, relative_humidity",
+    [
+        (-20.0, 80.0),
+        (-5.0, 65.0),
+        (0.0, 100.0),
+        (10.0, 40.0),
+        (20.0, 50.0),
+        (25.0, 75.0),
+        (30.0, 90.0),
+        (35.0, 100.0),
+        (40.0, 15.0),
+    ],
+)
+def test_scalar_matches_documented_equations(temp_air, relative_humidity):
+    expected = _reference_pw(temp_air, relative_humidity)
+    actual = gueymard94_pw(temp_air, relative_humidity)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-14)
+
+
+def test_moderate_precipitable_water():
+    pw = gueymard94_pw(20.0, 50.0)
+    assert 1.0 < pw < 3.0
+
+
+@pytest.mark.parametrize(
+    "temp_air, relative_humidity",
+    [
+        (-30.0, 0.0),
+        (0.0, 0.0),
+        (25.0, 0.0),
+        (40.0, 0.0),
+        (20.0, 1.0),
+        (-20.0, 5.0),
+    ],
+)
+def test_minimum_precipitable_water(temp_air, relative_humidity):
+    assert gueymard94_pw(temp_air, relative_humidity) == pytest.approx(0.1)
+
+
+def test_humidity_proportionality_above_minimum():
+    humidity = np.array([20.0, 40.0, 60.0, 80.0, 100.0])
+    pw = gueymard94_pw(25.0, humidity)
+
+    assert np.all(pw > 0.1)
+    np.testing.assert_allclose(pw / pw[-1], humidity / 100.0, rtol=1e-12)
+
+
+def test_increases_with_temperature_at_fixed_humidity():
+    temperatures = np.array([-5.0, 0.0, 10.0, 20.0, 30.0, 40.0])
+    pw = gueymard94_pw(temperatures, 75.0)
+
+    assert np.all(np.diff(pw) > 0.0)
+
+
+def test_array_inputs_span_minimum_and_normal_conditions():
+    temperatures = np.array([-20.0, 0.0, 10.0, 20.0, 30.0, 40.0])
+    humidity = np.array([5.0, 0.0, 35.0, 50.0, 80.0, 100.0])
+
+    expected = _reference_pw(temperatures, humidity)
+    actual = gueymard94_pw(temperatures, humidity)
+
+    assert actual.shape == temperatures.shape
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-14)
+
+
+def test_broadcast_temperature_and_humidity():
+    temperatures = np.array([[-10.0], [0.0], [20.0], [35.0]])
+    humidity = np.array([0.0, 10.0, 50.0, 100.0])
+
+    expected = _reference_pw(temperatures, humidity)
+    actual = gueymard94_pw(temperatures, humidity)
+
+    assert actual.shape == (4, 4)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-14)
+
+
+def test_values_on_both_sides_of_minimum():
+    temperature = 20.0
+    saturated_pw = _reference_pw(temperature, 100.0)
+    threshold_humidity = 100.0 * 0.1 / saturated_pw
+    humidity = threshold_humidity * np.array([0.99, 1.0, 1.01])
+
+    actual = gueymard94_pw(temperature, humidity)
+
+    np.testing.assert_allclose(
+        actual, [0.1, 0.1, 0.101], rtol=1e-12, atol=1e-14
+    )
+
+
+def test_nan_propagation():
+    temperatures = np.array([np.nan, 20.0, np.nan, 25.0])
+    humidity = np.array([50.0, np.nan, np.nan, 75.0])
+
+    actual = gueymard94_pw(temperatures, humidity)
+
+    np.testing.assert_array_equal(
+        np.isnan(actual), [True, True, True, False]
+    )
+    assert actual[-1] == pytest.approx(_reference_pw(25.0, 75.0), rel=1e-12)
+tokens used
+11,466

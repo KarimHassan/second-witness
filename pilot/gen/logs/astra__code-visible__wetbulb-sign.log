@@ -1,0 +1,411 @@
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetHumRatioFromTWetBulb(TDryBulb: float, TWetBulb: float, Pressure: float) -> float:
+    """
+    Return humidity ratio given dry-bulb temperature, wet-bulb temperature, and pressure.
+
+    Args:
+        TDryBulb : Dry-bulb temperature in °F [IP] or °C [SI]
+        TWetBulb : Wet-bulb temperature in °F [IP] or °C [SI]
+        Pressure : Atmospheric pressure in Psi [IP] or Pa [SI]
+
+    Returns:
+        Humidity ratio in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 33 and 35
+
+    """
+    if TWetBulb > TDryBulb:
+        raise ValueError("Wet bulb temperature is above dry bulb temperature")
+
+    Wsstar = GetSatHumRatio(TWetBulb, Pressure)
+
+    if isIP():
+       if TWetBulb >= FREEZING_POINT_WATER_IP:
+           HumRatio = ((1093 - 0.556 * TWetBulb) * Wsstar - 0.240 * (TDryBulb - TWetBulb)) \
+                    / (1093 + 0.444 * TDryBulb - TWetBulb)
+       else:
+           HumRatio = ((1220 - 0.04 * TWetBulb) * Wsstar - 0.240 * (TDryBulb - TWetBulb)) \
+                    / (1220 + 0.444 * TDryBulb - 0.48*TWetBulb)
+    else:
+       if TWetBulb >= FREEZING_POINT_WATER_SI:
+           HumRatio = ((2501. - 2.326 * TWetBulb) * Wsstar - 1.006 * (TDryBulb - TWetBulb)) \
+                    / (2501. + 1.86 * TDryBulb + 4.186 * TWetBulb)
+       else:
+           HumRatio = ((2830. - 0.24 * TWetBulb) * Wsstar - 1.006 * (TDryBulb - TWetBulb)) \
+                    / (2830. + 1.86 * TDryBulb - 2.1 * TWetBulb)
+    # Validity check.
+    return max(HumRatio, MIN_HUM_RATIO)
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+import psychrolib
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+from psychrolib import GetHumRatioFromTWetBulb
+
+
+@pytest.mark.parametrize(
+    "temperature, saturation_pressure",
+    [
+        (-20.0, 103.2604),
+        (-10.0, 259.9029),
+        (-5.0, 401.7641),
+        (0.0, 611.1536),
+        (10.0, 1227.9953),
+        (20.0, 2338.8037),
+        (30.0, 4246.0302),
+        (40.0, 7383.4600),
+    ],
+)
+@pytest.mark.parametrize("pressure", [80000.0, 101325.0, 110000.0])
+def test_equal_bulb_temperatures_give_saturated_humidity_ratio(
+    temperature, saturation_pressure, pressure
+):
+    expected = 0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    actual = GetHumRatioFromTWetBulb(temperature, temperature, pressure)
+    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-10)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure, saturation_pressure",
+    [
+        (15.0, 10.0, 101325.0, 1227.9953),
+        (25.0, 20.0, 101325.0, 2338.8037),
+        (30.0, 20.0, 80000.0, 2338.8037),
+        (35.0, 30.0, 101325.0, 4246.0302),
+        (45.0, 40.0, 95000.0, 7383.4600),
+        (50.0, 30.0, 110000.0, 4246.0302),
+    ],
+)
+def test_above_freezing_satisfies_adiabatic_saturation_energy_balance(
+    dry_bulb, wet_bulb, pressure, saturation_pressure
+):
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    humidity_ratio = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+
+    inlet_enthalpy = 1.006 * dry_bulb + humidity_ratio * (2501.0 + 1.86 * dry_bulb)
+    liquid_water_enthalpy = 4.186 * wet_bulb
+    added_water_enthalpy = (saturated_ratio - humidity_ratio) * liquid_water_enthalpy
+    outlet_enthalpy = (
+        1.006 * wet_bulb + saturated_ratio * (2501.0 + 1.86 * wet_bulb)
+    )
+
+    np.testing.assert_allclose(
+        inlet_enthalpy + added_water_enthalpy,
+        outlet_enthalpy,
+        rtol=1e-5,
+        atol=1e-6,
+    )
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure, saturation_pressure",
+    [
+        (-19.0, -20.0, 101325.0, 103.2604),
+        (-8.0, -10.0, 101325.0, 259.9029),
+        (-7.0, -10.0, 80000.0, 259.9029),
+        (-2.0, -5.0, 101325.0, 401.7641),
+        (0.0, -5.0, 95000.0, 401.7641),
+        (1.0, -5.0, 80000.0, 401.7641),
+    ],
+)
+def test_below_freezing_satisfies_ice_saturation_energy_balance(
+    dry_bulb, wet_bulb, pressure, saturation_pressure
+):
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    humidity_ratio = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+
+    inlet_enthalpy = 1.006 * dry_bulb + humidity_ratio * (2501.0 + 1.86 * dry_bulb)
+    ice_enthalpy = -329.0 + 2.1 * wet_bulb
+    added_ice_enthalpy = (saturated_ratio - humidity_ratio) * ice_enthalpy
+    outlet_enthalpy = (
+        1.006 * wet_bulb + saturated_ratio * (2501.0 + 1.86 * wet_bulb)
+    )
+
+    np.testing.assert_allclose(
+        inlet_enthalpy + added_ice_enthalpy,
+        outlet_enthalpy,
+        rtol=1e-5,
+        atol=1e-6,
+    )
+
+
+@pytest.mark.parametrize("dry_bulb", [1.0, 5.0, 8.0])
+def test_zero_wet_bulb_uses_liquid_water_equation(dry_bulb):
+    pressure = 101325.0
+    saturation_pressure = 611.1536
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    expected = (2501.0 * saturated_ratio - 1.006 * dry_bulb) / (
+        2501.0 + 1.86 * dry_bulb
+    )
+    actual = GetHumRatioFromTWetBulb(dry_bulb, 0.0, pressure)
+    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-10)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure",
+    [
+        (30.0, 0.0, 101325.0),
+        (40.0, 10.0, 101325.0),
+        (10.0, -10.0, 101325.0),
+        (-5.0, -20.0, 80000.0),
+    ],
+)
+def test_negative_calculated_humidity_ratio_is_clamped_to_minimum(
+    dry_bulb, wet_bulb, pressure
+):
+    actual = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+    assert actual == pytest.approx(1e-7, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb",
+    [
+        (20.0, 21.0),
+        (0.0, 0.01),
+        (-10.0, -9.0),
+        (-1.0, 1.0),
+        (25.0, 25.000001),
+    ],
+)
+def test_wet_bulb_above_dry_bulb_raises_value_error(dry_bulb, wet_bulb):
+    with pytest.raises(ValueError):
+        GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, 101325.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-xe417mjk
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a843-77fb-7861-ad8f-cb3a02710a39
+--------
+user
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetHumRatioFromTWetBulb(TDryBulb: float, TWetBulb: float, Pressure: float) -> float:
+    """
+    Return humidity ratio given dry-bulb temperature, wet-bulb temperature, and pressure.
+
+    Args:
+        TDryBulb : Dry-bulb temperature in °F [IP] or °C [SI]
+        TWetBulb : Wet-bulb temperature in °F [IP] or °C [SI]
+        Pressure : Atmospheric pressure in Psi [IP] or Pa [SI]
+
+    Returns:
+        Humidity ratio in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 33 and 35
+
+    """
+    if TWetBulb > TDryBulb:
+        raise ValueError("Wet bulb temperature is above dry bulb temperature")
+
+    Wsstar = GetSatHumRatio(TWetBulb, Pressure)
+
+    if isIP():
+       if TWetBulb >= FREEZING_POINT_WATER_IP:
+           HumRatio = ((1093 - 0.556 * TWetBulb) * Wsstar - 0.240 * (TDryBulb - TWetBulb)) \
+                    / (1093 + 0.444 * TDryBulb - TWetBulb)
+       else:
+           HumRatio = ((1220 - 0.04 * TWetBulb) * Wsstar - 0.240 * (TDryBulb - TWetBulb)) \
+                    / (1220 + 0.444 * TDryBulb - 0.48*TWetBulb)
+    else:
+       if TWetBulb >= FREEZING_POINT_WATER_SI:
+           HumRatio = ((2501. - 2.326 * TWetBulb) * Wsstar - 1.006 * (TDryBulb - TWetBulb)) \
+                    / (2501. + 1.86 * TDryBulb + 4.186 * TWetBulb)
+       else:
+           HumRatio = ((2830. - 0.24 * TWetBulb) * Wsstar - 1.006 * (TDryBulb - TWetBulb)) \
+                    / (2830. + 1.86 * TDryBulb - 2.1 * TWetBulb)
+    # Validity check.
+    return max(HumRatio, MIN_HUM_RATIO)
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+import psychrolib
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+from psychrolib import GetHumRatioFromTWetBulb
+
+
+@pytest.mark.parametrize(
+    "temperature, saturation_pressure",
+    [
+        (-20.0, 103.2604),
+        (-10.0, 259.9029),
+        (-5.0, 401.7641),
+        (0.0, 611.1536),
+        (10.0, 1227.9953),
+        (20.0, 2338.8037),
+        (30.0, 4246.0302),
+        (40.0, 7383.4600),
+    ],
+)
+@pytest.mark.parametrize("pressure", [80000.0, 101325.0, 110000.0])
+def test_equal_bulb_temperatures_give_saturated_humidity_ratio(
+    temperature, saturation_pressure, pressure
+):
+    expected = 0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    actual = GetHumRatioFromTWetBulb(temperature, temperature, pressure)
+    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-10)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure, saturation_pressure",
+    [
+        (15.0, 10.0, 101325.0, 1227.9953),
+        (25.0, 20.0, 101325.0, 2338.8037),
+        (30.0, 20.0, 80000.0, 2338.8037),
+        (35.0, 30.0, 101325.0, 4246.0302),
+        (45.0, 40.0, 95000.0, 7383.4600),
+        (50.0, 30.0, 110000.0, 4246.0302),
+    ],
+)
+def test_above_freezing_satisfies_adiabatic_saturation_energy_balance(
+    dry_bulb, wet_bulb, pressure, saturation_pressure
+):
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    humidity_ratio = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+
+    inlet_enthalpy = 1.006 * dry_bulb + humidity_ratio * (2501.0 + 1.86 * dry_bulb)
+    liquid_water_enthalpy = 4.186 * wet_bulb
+    added_water_enthalpy = (saturated_ratio - humidity_ratio) * liquid_water_enthalpy
+    outlet_enthalpy = (
+        1.006 * wet_bulb + saturated_ratio * (2501.0 + 1.86 * wet_bulb)
+    )
+
+    np.testing.assert_allclose(
+        inlet_enthalpy + added_water_enthalpy,
+        outlet_enthalpy,
+        rtol=1e-5,
+        atol=1e-6,
+    )
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure, saturation_pressure",
+    [
+        (-19.0, -20.0, 101325.0, 103.2604),
+        (-8.0, -10.0, 101325.0, 259.9029),
+        (-7.0, -10.0, 80000.0, 259.9029),
+        (-2.0, -5.0, 101325.0, 401.7641),
+        (0.0, -5.0, 95000.0, 401.7641),
+        (1.0, -5.0, 80000.0, 401.7641),
+    ],
+)
+def test_below_freezing_satisfies_ice_saturation_energy_balance(
+    dry_bulb, wet_bulb, pressure, saturation_pressure
+):
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    humidity_ratio = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+
+    inlet_enthalpy = 1.006 * dry_bulb + humidity_ratio * (2501.0 + 1.86 * dry_bulb)
+    ice_enthalpy = -329.0 + 2.1 * wet_bulb
+    added_ice_enthalpy = (saturated_ratio - humidity_ratio) * ice_enthalpy
+    outlet_enthalpy = (
+        1.006 * wet_bulb + saturated_ratio * (2501.0 + 1.86 * wet_bulb)
+    )
+
+    np.testing.assert_allclose(
+        inlet_enthalpy + added_ice_enthalpy,
+        outlet_enthalpy,
+        rtol=1e-5,
+        atol=1e-6,
+    )
+
+
+@pytest.mark.parametrize("dry_bulb", [1.0, 5.0, 8.0])
+def test_zero_wet_bulb_uses_liquid_water_equation(dry_bulb):
+    pressure = 101325.0
+    saturation_pressure = 611.1536
+    saturated_ratio = (
+        0.621945 * saturation_pressure / (pressure - saturation_pressure)
+    )
+    expected = (2501.0 * saturated_ratio - 1.006 * dry_bulb) / (
+        2501.0 + 1.86 * dry_bulb
+    )
+    actual = GetHumRatioFromTWetBulb(dry_bulb, 0.0, pressure)
+    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-10)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb, pressure",
+    [
+        (30.0, 0.0, 101325.0),
+        (40.0, 10.0, 101325.0),
+        (10.0, -10.0, 101325.0),
+        (-5.0, -20.0, 80000.0),
+    ],
+)
+def test_negative_calculated_humidity_ratio_is_clamped_to_minimum(
+    dry_bulb, wet_bulb, pressure
+):
+    actual = GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, pressure)
+    assert actual == pytest.approx(1e-7, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize(
+    "dry_bulb, wet_bulb",
+    [
+        (20.0, 21.0),
+        (0.0, 0.01),
+        (-10.0, -9.0),
+        (-1.0, 1.0),
+        (25.0, 25.000001),
+    ],
+)
+def test_wet_bulb_above_dry_bulb_raises_value_error(dry_bulb, wet_bulb):
+    with pytest.raises(ValueError):
+        GetHumRatioFromTWetBulb(dry_bulb, wet_bulb, 101325.0)
+tokens used
+6,287

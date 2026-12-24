@@ -1,0 +1,175 @@
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetHumRatioFromVapPres(VapPres: float, Pressure: float) -> float:
+    if VapPres < 0:
+        raise ValueError("Partial pressure of water vapor in moist air cannot be negative")
+
+    HumRatio = 0.621945 * VapPres / Pressure
+
+    # Validity check.
+    return max(HumRatio, MIN_HUM_RATIO)
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetHumRatioFromVapPres
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "vap_pres, pressure, expected",
+    [
+        (1000.0, 100000.0, 0.006282272727272727),
+        (2000.0, 100000.0, 0.012692755102040816),
+        (10000.0, 100000.0, 0.069105),
+        (20000.0, 100000.0, 0.15548625),
+        (50000.0, 100000.0, 0.621945),
+        (75000.0, 100000.0, 1.865835),
+        (90000.0, 100000.0, 5.597505),
+        (1000.0, 80000.0, 0.007872721518987342),
+    ],
+)
+def test_known_humidity_ratios(vap_pres, pressure, expected):
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("pressure", [60000.0, 80000.0, 101325.0, 120000.0])
+@pytest.mark.parametrize("vap_pres", [0.1, 100.0, 611.657, 1500.0, 3500.0, 10000.0])
+def test_humidity_ratio_from_partial_pressures(vap_pres, pressure):
+    dry_air_pressure = pressure - vap_pres
+    expected = 0.621945 * vap_pres / dry_air_pressure
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("pressure", [60000.0, 101325.0, 120000.0])
+@pytest.mark.parametrize("vap_pres", [0.0, 1e-12, 1e-6, 0.001])
+def test_minimum_humidity_ratio(vap_pres, pressure):
+    assert GetHumRatioFromVapPres(vap_pres, pressure) == 1e-7
+
+
+@pytest.mark.parametrize("pressure", [80000.0, 101325.0])
+@pytest.mark.parametrize("ratio", [0.5e-7, 1e-7, 1.0001e-7, 2e-7, 1e-5, 0.01, 0.1, 1.0])
+def test_inverse_humidity_ratio_relation(pressure, ratio):
+    vap_pres = pressure * ratio / (0.621945 + ratio)
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, max(ratio, 1e-7), rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("vap_pres", [-1e-12, -0.01, -1.0, -1000.0])
+def test_negative_vapor_pressure_raises_value_error(vap_pres):
+    with pytest.raises(ValueError):
+        GetHumRatioFromVapPres(vap_pres, 101325.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-7syqqg4l
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a841-e9c9-77e2-a6f4-a81da228363f
+--------
+user
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetHumRatioFromVapPres(VapPres: float, Pressure: float) -> float:
+    if VapPres < 0:
+        raise ValueError("Partial pressure of water vapor in moist air cannot be negative")
+
+    HumRatio = 0.621945 * VapPres / Pressure
+
+    # Validity check.
+    return max(HumRatio, MIN_HUM_RATIO)
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetHumRatioFromVapPres
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "vap_pres, pressure, expected",
+    [
+        (1000.0, 100000.0, 0.006282272727272727),
+        (2000.0, 100000.0, 0.012692755102040816),
+        (10000.0, 100000.0, 0.069105),
+        (20000.0, 100000.0, 0.15548625),
+        (50000.0, 100000.0, 0.621945),
+        (75000.0, 100000.0, 1.865835),
+        (90000.0, 100000.0, 5.597505),
+        (1000.0, 80000.0, 0.007872721518987342),
+    ],
+)
+def test_known_humidity_ratios(vap_pres, pressure, expected):
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("pressure", [60000.0, 80000.0, 101325.0, 120000.0])
+@pytest.mark.parametrize("vap_pres", [0.1, 100.0, 611.657, 1500.0, 3500.0, 10000.0])
+def test_humidity_ratio_from_partial_pressures(vap_pres, pressure):
+    dry_air_pressure = pressure - vap_pres
+    expected = 0.621945 * vap_pres / dry_air_pressure
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("pressure", [60000.0, 101325.0, 120000.0])
+@pytest.mark.parametrize("vap_pres", [0.0, 1e-12, 1e-6, 0.001])
+def test_minimum_humidity_ratio(vap_pres, pressure):
+    assert GetHumRatioFromVapPres(vap_pres, pressure) == 1e-7
+
+
+@pytest.mark.parametrize("pressure", [80000.0, 101325.0])
+@pytest.mark.parametrize("ratio", [0.5e-7, 1e-7, 1.0001e-7, 2e-7, 1e-5, 0.01, 0.1, 1.0])
+def test_inverse_humidity_ratio_relation(pressure, ratio):
+    vap_pres = pressure * ratio / (0.621945 + ratio)
+    result = GetHumRatioFromVapPres(vap_pres, pressure)
+    np.testing.assert_allclose(result, max(ratio, 1e-7), rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("vap_pres", [-1e-12, -0.01, -1.0, -1000.0])
+def test_negative_vapor_pressure_raises_value_error(vap_pres):
+    with pytest.raises(ValueError):
+        GetHumRatioFromVapPres(vap_pres, 101325.0)
+tokens used
+798

@@ -1,0 +1,167 @@
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def GetStandardAtmPressure(Altitude: float) -> float:
+    """
+    Return standard atmosphere barometric pressure, given the elevation (altitude).
+
+    Args:
+        Altitude: Altitude in ft [IP] or m [SI]
+
+    Returns:
+        Standard atmosphere barometric pressure in Psi [IP] or Pa [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 3
+
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetStandardAtmPressure
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "altitude, expected_pressure",
+    [
+        (-500.0, 101325.0 * 1.01127885**5.2559),  # 101325 * (1 - 2.25577e-5 * -500)**5.2559
+        (-100.0, 101325.0 * 1.00225577**5.2559),  # 101325 * (1 - 2.25577e-5 * -100)**5.2559
+        (0.0, 101325.0),  # 101325 * (1 - 2.25577e-5 * 0)**5.2559
+        (1.0, 101325.0 * 0.9999774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 1)**5.2559
+        (100.0, 101325.0 * 0.99774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 100)**5.2559
+        (500.0, 101325.0 * 0.98872115**5.2559),  # 101325 * (1 - 2.25577e-5 * 500)**5.2559
+        (1000.0, 101325.0 * 0.9774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 1000)**5.2559
+        (1500.0, 101325.0 * 0.96616345**5.2559),  # 101325 * (1 - 2.25577e-5 * 1500)**5.2559
+        (2000.0, 101325.0 * 0.9548846**5.2559),  # 101325 * (1 - 2.25577e-5 * 2000)**5.2559
+        (3000.0, 101325.0 * 0.9323269**5.2559),  # 101325 * (1 - 2.25577e-5 * 3000)**5.2559
+        (5000.0, 101325.0 * 0.8872115**5.2559),  # 101325 * (1 - 2.25577e-5 * 5000)**5.2559
+        (8000.0, 101325.0 * 0.8195384**5.2559),  # 101325 * (1 - 2.25577e-5 * 8000)**5.2559
+        (10000.0, 101325.0 * 0.774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 10000)**5.2559
+        (11000.0, 101325.0 * 0.7518653**5.2559),  # 101325 * (1 - 2.25577e-5 * 11000)**5.2559
+    ],
+)
+def test_standard_atm_pressure_ashrae_equation_3(altitude, expected_pressure):
+    actual_pressure = GetStandardAtmPressure(altitude)
+    np.testing.assert_allclose(actual_pressure, expected_pressure, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("altitude", [-123.45, 0.25, 1234.56, 4567.89, 8848.86])
+def test_standard_atm_pressure_fractional_altitudes(altitude):
+    # ASHRAE (2017), chapter 1, equation 3: P = 101325 * (1 - 2.25577e-5 * Z)**5.2559 Pa
+    expected_pressure = 101325.0 * (1.0 - 2.25577e-5 * altitude) ** 5.2559
+    actual_pressure = GetStandardAtmPressure(altitude)
+    np.testing.assert_allclose(actual_pressure, expected_pressure, rtol=1e-12, atol=0.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-3kul1fwz
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a842-f98e-7f02-a569-0aa2409b995b
+--------
+user
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def GetStandardAtmPressure(Altitude: float) -> float:
+    """
+    Return standard atmosphere barometric pressure, given the elevation (altitude).
+
+    Args:
+        Altitude: Altitude in ft [IP] or m [SI]
+
+    Returns:
+        Standard atmosphere barometric pressure in Psi [IP] or Pa [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 3
+
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetStandardAtmPressure
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "altitude, expected_pressure",
+    [
+        (-500.0, 101325.0 * 1.01127885**5.2559),  # 101325 * (1 - 2.25577e-5 * -500)**5.2559
+        (-100.0, 101325.0 * 1.00225577**5.2559),  # 101325 * (1 - 2.25577e-5 * -100)**5.2559
+        (0.0, 101325.0),  # 101325 * (1 - 2.25577e-5 * 0)**5.2559
+        (1.0, 101325.0 * 0.9999774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 1)**5.2559
+        (100.0, 101325.0 * 0.99774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 100)**5.2559
+        (500.0, 101325.0 * 0.98872115**5.2559),  # 101325 * (1 - 2.25577e-5 * 500)**5.2559
+        (1000.0, 101325.0 * 0.9774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 1000)**5.2559
+        (1500.0, 101325.0 * 0.96616345**5.2559),  # 101325 * (1 - 2.25577e-5 * 1500)**5.2559
+        (2000.0, 101325.0 * 0.9548846**5.2559),  # 101325 * (1 - 2.25577e-5 * 2000)**5.2559
+        (3000.0, 101325.0 * 0.9323269**5.2559),  # 101325 * (1 - 2.25577e-5 * 3000)**5.2559
+        (5000.0, 101325.0 * 0.8872115**5.2559),  # 101325 * (1 - 2.25577e-5 * 5000)**5.2559
+        (8000.0, 101325.0 * 0.8195384**5.2559),  # 101325 * (1 - 2.25577e-5 * 8000)**5.2559
+        (10000.0, 101325.0 * 0.774423**5.2559),  # 101325 * (1 - 2.25577e-5 * 10000)**5.2559
+        (11000.0, 101325.0 * 0.7518653**5.2559),  # 101325 * (1 - 2.25577e-5 * 11000)**5.2559
+    ],
+)
+def test_standard_atm_pressure_ashrae_equation_3(altitude, expected_pressure):
+    actual_pressure = GetStandardAtmPressure(altitude)
+    np.testing.assert_allclose(actual_pressure, expected_pressure, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize("altitude", [-123.45, 0.25, 1234.56, 4567.89, 8848.86])
+def test_standard_atm_pressure_fractional_altitudes(altitude):
+    # ASHRAE (2017), chapter 1, equation 3: P = 101325 * (1 - 2.25577e-5 * Z)**5.2559 Pa
+    expected_pressure = 101325.0 * (1.0 - 2.25577e-5 * altitude) ** 5.2559
+    actual_pressure = GetStandardAtmPressure(altitude)
+    np.testing.assert_allclose(actual_pressure, expected_pressure, rtol=1e-12, atol=0.0)
+tokens used
+10,536

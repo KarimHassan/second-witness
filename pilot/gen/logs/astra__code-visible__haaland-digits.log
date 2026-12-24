@@ -1,0 +1,233 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.friction`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Haaland(Re: float, eD: float) -> float:
+    """Calculates Darcy friction factor using the method in
+    Haaland (1983) [2]_ as shown in [1]_.
+
+    .. math::
+        f_f = \left(-1.8\log_{10}\left[\left(\frac{\epsilon/D}{3.7}
+        \right)^{1.11} + \frac{6.9}{Re}\right]\right)^{-2}
+
+    Parameters
+    ----------
+    Re : float
+        Reynolds number, [-]
+    eD : float
+        Relative roughness, [-]
+
+    Returns
+    -------
+    fd : float
+        Darcy friction factor [-]
+
+    Notes
+    -----
+    Range is 4E3 <= Re <= 1E8;  1E-6 <= eD <= 5E-2
+
+    Examples
+    --------
+    >>> Haaland(1E5, 1E-4)
+    0.018265053014793857
+
+    References
+    ----------
+    .. [1] Winning, H. and T. Coole. "Explicit Friction Factor Accuracy and
+       Computational Efficiency for Turbulent Flow in Pipes." Flow, Turbulence
+       and Combustion 90, no. 1 (January 1, 2013): 1-27.
+       doi:10.1007/s10494-012-9419-7
+    .. [2] Haaland, S. E. "Simple and Explicit Formulas for the Friction Factor
+       in Turbulent Pipe Flow." Journal of Fluids Engineering 105, no. 1
+       (March 1, 1983): 89-90. doi:10.1115/1.3240948.
+    """
+    term = (-3.6*log10(9.6/Re +(eD*(1.0/3.7))**1.11))
+    return 4.0/(term*term)
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from fluids.friction import Haaland
+
+
+def test_documented_example():
+    assert Haaland(1e5, 1e-4) == pytest.approx(
+        0.018265053014793857, rel=1e-12, abs=0.0
+    )
+
+
+@pytest.mark.parametrize("Re", [4e3, 1e4, 5e4, 1e5, 1e6, 1e7, 1e8])
+@pytest.mark.parametrize("eD", [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 5e-2])
+def test_haaland_equation(Re, eD):
+    expected = (-1.8 * np.log10((eD / 3.7) ** 1.11 + 6.9 / Re)) ** -2
+    assert Haaland(Re, eD) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("exponent", [3, 4, 5])
+@pytest.mark.parametrize("roughness_fraction", [0.25, 0.5, 0.75])
+def test_exact_logarithm_cases(exponent, roughness_fraction):
+    # Construct inputs so the logarithm's argument is exactly 10**(-exponent).
+    argument = 10.0 ** (-exponent)
+    Re = 6.9 / ((1.0 - roughness_fraction) * argument)
+    eD = 3.7 * (roughness_fraction * argument) ** (1.0 / 1.11)
+
+    assert 4e3 <= Re <= 1e8
+    assert 1e-6 <= eD <= 5e-2
+
+    expected = 1.0 / (1.8 * exponent) ** 2
+    assert Haaland(Re, eD) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("eD", [1e-6, 1e-4, 1e-2, 5e-2])
+def test_friction_decreases_with_reynolds_number(eD):
+    reynolds_numbers = np.geomspace(4e3, 1e8, 50)
+    factors = np.array([Haaland(Re, eD) for Re in reynolds_numbers])
+    assert np.all(np.isfinite(factors))
+    assert np.all(factors > 0.0)
+    assert np.all(np.diff(factors) < 0.0)
+
+
+@pytest.mark.parametrize("Re", [4e3, 1e5, 1e6, 1e8])
+def test_friction_increases_with_relative_roughness(Re):
+    roughnesses = np.geomspace(1e-6, 5e-2, 50)
+    factors = np.array([Haaland(Re, eD) for eD in roughnesses])
+    assert np.all(np.isfinite(factors))
+    assert np.all(factors > 0.0)
+    assert np.all(np.diff(factors) > 0.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-fy1y52d7
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83f-31bf-7d01-921c-36f51bed61f1
+--------
+user
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.friction`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Haaland(Re: float, eD: float) -> float:
+    """Calculates Darcy friction factor using the method in
+    Haaland (1983) [2]_ as shown in [1]_.
+
+    .. math::
+        f_f = \left(-1.8\log_{10}\left[\left(\frac{\epsilon/D}{3.7}
+        \right)^{1.11} + \frac{6.9}{Re}\right]\right)^{-2}
+
+    Parameters
+    ----------
+    Re : float
+        Reynolds number, [-]
+    eD : float
+        Relative roughness, [-]
+
+    Returns
+    -------
+    fd : float
+        Darcy friction factor [-]
+
+    Notes
+    -----
+    Range is 4E3 <= Re <= 1E8;  1E-6 <= eD <= 5E-2
+
+    Examples
+    --------
+    >>> Haaland(1E5, 1E-4)
+    0.018265053014793857
+
+    References
+    ----------
+    .. [1] Winning, H. and T. Coole. "Explicit Friction Factor Accuracy and
+       Computational Efficiency for Turbulent Flow in Pipes." Flow, Turbulence
+       and Combustion 90, no. 1 (January 1, 2013): 1-27.
+       doi:10.1007/s10494-012-9419-7
+    .. [2] Haaland, S. E. "Simple and Explicit Formulas for the Friction Factor
+       in Turbulent Pipe Flow." Journal of Fluids Engineering 105, no. 1
+       (March 1, 1983): 89-90. doi:10.1115/1.3240948.
+    """
+    term = (-3.6*log10(9.6/Re +(eD*(1.0/3.7))**1.11))
+    return 4.0/(term*term)
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+
+from fluids.friction import Haaland
+
+
+def test_documented_example():
+    assert Haaland(1e5, 1e-4) == pytest.approx(
+        0.018265053014793857, rel=1e-12, abs=0.0
+    )
+
+
+@pytest.mark.parametrize("Re", [4e3, 1e4, 5e4, 1e5, 1e6, 1e7, 1e8])
+@pytest.mark.parametrize("eD", [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 5e-2])
+def test_haaland_equation(Re, eD):
+    expected = (-1.8 * np.log10((eD / 3.7) ** 1.11 + 6.9 / Re)) ** -2
+    assert Haaland(Re, eD) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("exponent", [3, 4, 5])
+@pytest.mark.parametrize("roughness_fraction", [0.25, 0.5, 0.75])
+def test_exact_logarithm_cases(exponent, roughness_fraction):
+    # Construct inputs so the logarithm's argument is exactly 10**(-exponent).
+    argument = 10.0 ** (-exponent)
+    Re = 6.9 / ((1.0 - roughness_fraction) * argument)
+    eD = 3.7 * (roughness_fraction * argument) ** (1.0 / 1.11)
+
+    assert 4e3 <= Re <= 1e8
+    assert 1e-6 <= eD <= 5e-2
+
+    expected = 1.0 / (1.8 * exponent) ** 2
+    assert Haaland(Re, eD) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("eD", [1e-6, 1e-4, 1e-2, 5e-2])
+def test_friction_decreases_with_reynolds_number(eD):
+    reynolds_numbers = np.geomspace(4e3, 1e8, 50)
+    factors = np.array([Haaland(Re, eD) for Re in reynolds_numbers])
+    assert np.all(np.isfinite(factors))
+    assert np.all(factors > 0.0)
+    assert np.all(np.diff(factors) < 0.0)
+
+
+@pytest.mark.parametrize("Re", [4e3, 1e5, 1e6, 1e8])
+def test_friction_increases_with_relative_roughness(Re):
+    roughnesses = np.geomspace(1e-6, 5e-2, 50)
+    factors = np.array([Haaland(Re, eD) for eD in roughnesses])
+    assert np.all(np.isfinite(factors))
+    assert np.all(factors > 0.0)
+    assert np.all(np.diff(factors) > 0.0)
+tokens used
+5,274

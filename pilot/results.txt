@@ -1,0 +1,18 @@
+model  condition     compared caught endorsed clean | wrong files
+astra  undocumented        24     18        7    15 | 9 of 24
+astra  code-visible        24     24        0    23 | 1 of 24
+astra  informed            24     23        2    19 | 5 of 24
+astra  doc-only            24     24        1    18 | 5 of 20
+haiku  undocumented        24     18        7    14 | 10 of 24
+haiku  code-visible        24     21        4    16 | 8 of 24
+haiku  informed            23     23        1    16 | 7 of 23
+haiku  doc-only            24     24        2    14 | 8 of 20
+all    undocumented        48     36       14    29 | 19 of 48
+all    code-visible        48     45        4    39 | 9 of 48
+all    informed            47     46        3    35 | 12 of 47
+all    doc-only            48     48        3    32 | 13 of 40
+ERROR haiku informed haaland-digits hort test summary info ============================
+ERROR gen/test_haiku__informed__haaland_digits.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s
+

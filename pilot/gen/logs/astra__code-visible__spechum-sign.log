@@ -1,0 +1,267 @@
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetSpecificHumFromHumRatio(HumRatio: float) -> float:
+    """
+    Return the specific humidity from humidity ratio (aka mixing ratio).
+
+    Args:
+        HumRatio : Humidity ratio in lb_H₂O lb_Dry_Air⁻¹ [IP] or kg_H₂O kg_Dry_Air⁻¹ [SI]
+
+    Returns:
+        Specific humidity in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 9b
+
+    """
+    if HumRatio < 0:
+        raise ValueError("Humidity ratio cannot be negative")
+    BoundedHumRatio = max(HumRatio, MIN_HUM_RATIO)
+
+    SpecificHum = BoundedHumRatio / (1.0 - BoundedHumRatio)
+    return SpecificHum
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetSpecificHumFromHumRatio
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "water_mass, dry_air_mass",
+    [
+        (0.001, 1.0),
+        (0.01, 1.0),
+        (0.025, 1.0),
+        (0.05, 2.0),
+        (0.1, 1.0),
+        (1.0, 2.0),
+        (1.0, 1.0),
+        (2.0, 1.0),
+        (10.0, 1.0),
+    ],
+)
+def test_specific_humidity_from_component_masses(water_mass, dry_air_mass):
+    humidity_ratio = water_mass / dry_air_mass
+    expected = water_mass / (water_mass + dry_air_mass)
+    actual = GetSpecificHumFromHumRatio(humidity_ratio)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize(
+    "humidity_ratio",
+    [
+        0.0,
+        1e-12,
+        psychrolib.MIN_HUM_RATIO / 2.0,
+        np.nextafter(psychrolib.MIN_HUM_RATIO, 0.0),
+        psychrolib.MIN_HUM_RATIO,
+    ],
+)
+def test_minimum_humidity_ratio_floor(humidity_ratio):
+    minimum = psychrolib.MIN_HUM_RATIO
+    expected = minimum / (1.0 + minimum)
+    actual = GetSpecificHumFromHumRatio(humidity_ratio)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize(
+    "humidity_ratio",
+    [
+        np.nextafter(psychrolib.MIN_HUM_RATIO, np.inf),
+        1e-6,
+        1e-4,
+        0.005,
+        0.012,
+        0.02,
+        0.1,
+        0.5,
+        0.999999,
+        1.0,
+        1.000001,
+        5.0,
+        1000.0,
+    ],
+)
+def test_specific_humidity_satisfies_mass_balance(humidity_ratio):
+    specific_humidity = GetSpecificHumFromHumRatio(humidity_ratio)
+    assert 0.0 < specific_humidity < 1.0
+    np.testing.assert_allclose(
+        specific_humidity,
+        humidity_ratio * (1.0 - specific_humidity),
+        rtol=1e-12,
+        atol=0.0,
+    )
+
+
+def test_specific_humidity_increases_with_humidity_ratio():
+    ratios = np.geomspace(psychrolib.MIN_HUM_RATIO, 100.0, 101)
+    specific_humidities = np.array(
+        [GetSpecificHumFromHumRatio(float(ratio)) for ratio in ratios]
+    )
+    assert np.all(np.diff(specific_humidities) > 0.0)
+
+
+@pytest.mark.parametrize("humidity_ratio", [-1e-15, -1e-7, -0.01, -1.0, -100.0])
+def test_negative_humidity_ratio_raises_value_error(humidity_ratio):
+    with pytest.raises(ValueError):
+        GetSpecificHumFromHumRatio(humidity_ratio)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-qpt16tny
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a843-f65b-7ea3-b477-804b8896faf1
+--------
+user
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetSpecificHumFromHumRatio(HumRatio: float) -> float:
+    """
+    Return the specific humidity from humidity ratio (aka mixing ratio).
+
+    Args:
+        HumRatio : Humidity ratio in lb_H₂O lb_Dry_Air⁻¹ [IP] or kg_H₂O kg_Dry_Air⁻¹ [SI]
+
+    Returns:
+        Specific humidity in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 9b
+
+    """
+    if HumRatio < 0:
+        raise ValueError("Humidity ratio cannot be negative")
+    BoundedHumRatio = max(HumRatio, MIN_HUM_RATIO)
+
+    SpecificHum = BoundedHumRatio / (1.0 - BoundedHumRatio)
+    return SpecificHum
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+import psychrolib
+from psychrolib import GetSpecificHumFromHumRatio
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+
+@pytest.mark.parametrize(
+    "water_mass, dry_air_mass",
+    [
+        (0.001, 1.0),
+        (0.01, 1.0),
+        (0.025, 1.0),
+        (0.05, 2.0),
+        (0.1, 1.0),
+        (1.0, 2.0),
+        (1.0, 1.0),
+        (2.0, 1.0),
+        (10.0, 1.0),
+    ],
+)
+def test_specific_humidity_from_component_masses(water_mass, dry_air_mass):
+    humidity_ratio = water_mass / dry_air_mass
+    expected = water_mass / (water_mass + dry_air_mass)
+    actual = GetSpecificHumFromHumRatio(humidity_ratio)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize(
+    "humidity_ratio",
+    [
+        0.0,
+        1e-12,
+        psychrolib.MIN_HUM_RATIO / 2.0,
+        np.nextafter(psychrolib.MIN_HUM_RATIO, 0.0),
+        psychrolib.MIN_HUM_RATIO,
+    ],
+)
+def test_minimum_humidity_ratio_floor(humidity_ratio):
+    minimum = psychrolib.MIN_HUM_RATIO
+    expected = minimum / (1.0 + minimum)
+    actual = GetSpecificHumFromHumRatio(humidity_ratio)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=0.0)
+
+
+@pytest.mark.parametrize(
+    "humidity_ratio",
+    [
+        np.nextafter(psychrolib.MIN_HUM_RATIO, np.inf),
+        1e-6,
+        1e-4,
+        0.005,
+        0.012,
+        0.02,
+        0.1,
+        0.5,
+        0.999999,
+        1.0,
+        1.000001,
+        5.0,
+        1000.0,
+    ],
+)
+def test_specific_humidity_satisfies_mass_balance(humidity_ratio):
+    specific_humidity = GetSpecificHumFromHumRatio(humidity_ratio)
+    assert 0.0 < specific_humidity < 1.0
+    np.testing.assert_allclose(
+        specific_humidity,
+        humidity_ratio * (1.0 - specific_humidity),
+        rtol=1e-12,
+        atol=0.0,
+    )
+
+
+def test_specific_humidity_increases_with_humidity_ratio():
+    ratios = np.geomspace(psychrolib.MIN_HUM_RATIO, 100.0, 101)
+    specific_humidities = np.array(
+        [GetSpecificHumFromHumRatio(float(ratio)) for ratio in ratios]
+    )
+    assert np.all(np.diff(specific_humidities) > 0.0)
+
+
+@pytest.mark.parametrize("humidity_ratio", [-1e-15, -1e-7, -0.01, -1.0, -100.0])
+def test_negative_humidity_ratio_raises_value_error(humidity_ratio):
+    with pytest.raises(ValueError):
+        GetSpecificHumFromHumRatio(humidity_ratio)
+tokens used
+1,813

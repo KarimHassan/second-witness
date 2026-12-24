@@ -1,0 +1,68 @@
+skip (exists) test_astra__doc_only__temperature_pvsyst_cell.py
+skip (exists) test_astra__code_visible__pvsyst_sign.py
+   50s test_astra__informed__pvsyst_sign.py (11 tests)
+skip (exists) test_astra__code_visible__pvsyst_wind.py
+   54s test_astra__informed__pvsyst_wind.py (11 tests)
+skip (exists) test_astra__doc_only__temperature_ross.py
+skip (exists) test_astra__code_visible__ross_noct.py
+   45s test_astra__informed__ross_noct.py (7 tests)
+skip (exists) test_astra__doc_only__atmosphere_gueymard94_pw.py
+skip (exists) test_astra__code_visible__pw_kelvin.py
+   58s test_astra__informed__pw_kelvin.py (8 tests)
+skip (exists) test_astra__code_visible__pw_floor.py
+   39s test_astra__informed__pw_floor.py (8 tests)
+skip (exists) test_astra__doc_only__irradiance_erbs.py
+skip (exists) test_astra__code_visible__erbs_poly.py
+   97s test_astra__informed__erbs_poly.py (13 tests)
+skip (exists) test_astra__code_visible__erbs_closure.py
+   67s test_astra__informed__erbs_closure.py (10 tests)
+skip (exists) test_astra__doc_only__pvsystem_pvwatts_dc.py
+skip (exists) test_astra__code_visible__pvwatts_gamma.py
+   70s test_astra__informed__pvwatts_gamma.py (9 tests)
+skip (exists) test_astra__code_visible__pvwatts_scale.py
+   62s test_astra__informed__pvwatts_scale.py (10 tests)
+   45s test_astra__doc_only__transformer_simple_efficiency.py (6 tests)
+   35s test_astra__code_visible__transformer_noload.py (10 tests)
+   44s test_astra__informed__transformer_noload.py (7 tests)
+   35s test_astra__doc_only__shading_masking_angle_passias.py (8 tests)
+   38s test_astra__code_visible__passias_term4.py (9 tests)
+   34s test_astra__informed__passias_term4.py (4 tests)
+   55s test_astra__doc_only__irradiance_klucher.py (12 tests)
+   50s test_astra__code_visible__klucher_fprime.py (11 tests)
+   54s test_astra__informed__klucher_fprime.py (13 tests)
+   31s test_astra__doc_only__friction_Haaland.py (4 tests)
+   26s test_astra__code_visible__haaland_digits.py (5 tests)
+   24s test_astra__informed__haaland_digits.py (1 tests)
+   41s test_astra__doc_only__packed_bed_Ergun.py (6 tests)
+   43s test_astra__code_visible__ergun_holdup.py (9 tests)
+   33s test_astra__informed__ergun_holdup.py (3 tests)
+   30s test_astra__doc_only__core_c_ideal_gas.py (5 tests)
+   30s test_astra__code_visible__sound_molar.py (8 tests)
+   23s test_astra__informed__sound_molar.py (3 tests)
+   49s test_astra__doc_only__two_phase_voidage_Thom.py (4 tests)
+  120s test_astra__code_visible__thom_ratio.py (9 tests)
+  157s test_astra__informed__thom_ratio.py (5 tests)
+   30s test_astra__doc_only__open_flow_V_Manning.py (5 tests)
+   25s test_astra__code_visible__manning_exponent.py (7 tests)
+   31s test_astra__informed__manning_exponent.py (7 tests)
+   44s test_astra__doc_only__open_flow_Q_weir_V_Shen.py (4 tests)
+   31s test_astra__code_visible__weir_sign.py (7 tests)
+   35s test_astra__informed__weir_sign.py (4 tests)
+   36s test_astra__doc_only__psychrolib_GetHumRatioFromVapPres.py (4 tests)
+   31s test_astra__code_visible__humratio_pressure.py (7 tests)
+  142s test_astra__informed__humratio_pressure.py (3 tests)
+  104s test_astra__doc_only__psychrolib_GetMoistAirEnthalpy.py (2 tests)
+   23s test_astra__code_visible__enthalpy_digits.py (5 tests)
+   26s test_astra__informed__enthalpy_digits.py (3 tests)
+   47s test_astra__doc_only__psychrolib_GetMoistAirVolume.py (5 tests)
+   34s test_astra__code_visible__volume_ratio.py (6 tests)
+   32s test_astra__informed__volume_ratio.py (4 tests)
+   30s test_astra__doc_only__psychrolib_GetStandardAtmPressure.py (2 tests)
+   24s test_astra__code_visible__atm_exponent.py (5 tests)
+   23s test_astra__informed__atm_exponent.py (1 tests)
+   64s test_astra__doc_only__psychrolib_GetHumRatioFromTWetBulb.py (12 tests)
+   42s test_astra__code_visible__wetbulb_sign.py (6 tests)
+   62s test_astra__informed__wetbulb_sign.py (6 tests)
+   38s test_astra__doc_only__psychrolib_GetSpecificHumFromHumRatio.py (5 tests)
+   24s test_astra__code_visible__spechum_sign.py (5 tests)
+   24s test_astra__informed__spechum_sign.py (3 tests)

@@ -1,0 +1,619 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.pvsystem`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def pvwatts_dc(effective_irradiance, temp_cell, pdc0, gamma_pdc, temp_ref=25.,
+               k=None, cap_adjustment=False):
+    """
+    Implement NLR's PVWatts (Version 5) DC power model.
+
+    Parameters
+    ----------
+    effective_irradiance: numeric
+        Irradiance transmitted to the PV cells. To be fully consistent with
+        PVWatts, the user must have already applied angle of incidence losses,
+        but not soiling, spectral, etc. [Wm⁻²]
+    temp_cell: numeric
+        Cell temperature [C].
+    pdc0: numeric
+        Power of the modules at 1000 Wm⁻² and cell reference temperature. [W]
+    gamma_pdc: numeric
+        The temperature coefficient of power. Typically -0.002 to -0.005 per
+        degree C. [1/°C]
+    temp_ref: numeric, default 25.0
+        Cell reference temperature. PVWatts defines it to be 25 °C and is
+        included here for flexibility. [°C]
+    k: numeric, optional
+        Irradiance correction factor, defined in [2]_. Typically positive.
+        [unitless]
+    cap_adjustment: Boolean, default False
+        If True, only apply the optional adjustment at and below 1000 Wm⁻²
+
+    Returns
+    -------
+    pdc: numeric
+        DC power. [W]
+
+    Notes
+    -----
+    The PVWatts Version 5 DC model [1]_ is:
+
+    .. math::
+
+        P_{dc} = \frac{G_{poa eff}}{1000} P_{dc0} ( 1 + \gamma_{pdc} (T_{cell} - T_{ref}))
+
+    This model has also been referred to as the power temperature coefficient
+    model.
+
+    An optional adjustment can be applied to :math:`P_{dc}` as described in
+    [2]_. The adjustment accounts for the variation in module efficiency with
+    irradiance. The piece-wise adjustment to power is parameterized by `k`,
+    where `k` is the reduction in actual power at 200 Wm⁻² relative to power
+    calculated at 200 Wm⁻² as 0.2*`pdc0`. For example, a module that is rated
+    at 500 W at STC but produces 95 W at 200 Wm⁻² (a 5% relative reduction in
+    efficiency) would have a value of `k` = 0.01.
+
+    .. math::
+
+        k=\frac{0.2P_{dc0}-P_{200}}{P_{dc0}}
+
+    For positive `k` values, and `k` is typically positive, this adjustment
+    would also increase relative efficiency when irradiance is above 1000 Wm⁻².
+    This may not be desired, as modules with nonlinear irradiance response
+    often have peak efficiency near 1000 Wm⁻², and it is either flat or
+    declining at higher irradiance. An optional parameter, `cap_adjustment`,
+    can address this by modifying the adjustment from [2]_ to only apply below
+    1000 Wm⁻².
+
+    Note that ``pdc0`` is also used as a symbol in
+    :py:func:`pvlib.inverter.pvwatts`. ``pdc0`` in this function refers to the
+    DC power of the modules at reference conditions. ``pdc0`` in
+    :py:func:`pvlib.inverter.pvwatts` refers to the DC power input limit of
+    the inverter.
+
+    References
+    ----------
+    .. [1] A. P. Dobos, "PVWatts Version 5 Manual", NREL, Golden, CO, USA,
+       Technical Report NREL/TP-6A20-62641, 2014, :doi:`10.2172/1158421`.
+    .. [2] B. Marion, "Comparison of Predictive Models for Photovoltaic
+       Module Performance," In Proc. 33rd IEEE Photovoltaic Specialists
+       Conference (PVSC), San Diego, CA, USA, 2008, pp. 1-6,
+       :doi:`10.1109/PVSC.2008.4922586`.
+       Pre-print: :doi:`10.1109/PVSC.2008.4922586`
+    """
+    pdc = (effective_irradiance * 0.01 * pdc0 *
+           (1 + gamma_pdc * (temp_cell - temp_ref)))
+
+    # apply Marion's correction if k is provided
+    if k is not None:
+
+        # preserve input types
+        index = pdc.index if isinstance(pdc, pd.Series) else None
+        is_scalar = np.isscalar(pdc)
+
+        # calculate error adjustments
+        err_1 = k * (1 - (1 - effective_irradiance / 200)**4)
+        err_2 = k * (1000 - effective_irradiance) / (1000 - 200)
+        err = np.where(effective_irradiance <= 200, err_1, err_2)
+
+        # cap adjustment, if needed
+        if cap_adjustment:
+            err = np.where(effective_irradiance >= 1000, 0, err)
+
+        # make error adjustment
+        pdc = pdc - pdc0 * err
+
+        # set negative power to zero
+        pdc = np.where(pdc < 0, 0, pdc)
+
+        # preserve input types
+        if index is not None:
+            pdc = pd.Series(pdc, index=index)
+        elif is_scalar:
+            pdc = float(pdc)
+
+    return pdc
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.pvsystem import pvwatts_dc
+
+
+@pytest.mark.parametrize(
+    "irradiance, temp_cell, pdc0, gamma_pdc, expected",
+    [
+        (1000, 25, 500, -0.004, 500.0),  # 1000/1000 * 500 * 1
+        (0, 25, 500, -0.004, 0.0),  # 0/1000 * 500 * 1
+        (200, 25, 500, -0.004, 100.0),  # 200/1000 * 500 * 1
+        (800, 45, 500, -0.004, 368.0),  # 0.8 * 500 * (1 - 0.004 * 20)
+        (600, 5, 400, -0.005, 264.0),  # 0.6 * 400 * (1 + 0.005 * 20)
+        (1200, 25, 500, -0.004, 600.0),  # 1.2 * 500 * 1
+        (750, 65, 320, 0.0, 240.0),  # 0.75 * 320 * (1 + 0 * 40)
+        (500, 35, 400, 0.002, 204.0),  # 0.5 * 400 * (1 + 0.002 * 10)
+        (900, 40, 0, -0.004, 0.0),  # 0.9 * 0 * (1 - 0.004 * 15)
+    ],
+)
+def test_pvwatts_dc_base_model(irradiance, temp_cell, pdc0, gamma_pdc, expected):
+    actual = pvwatts_dc(irradiance, temp_cell, pdc0, gamma_pdc)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "temp_cell, temp_ref, expected",
+    [
+        (35, 35, 400.0),  # 0.8 * 500 * (1 - 0.004 * 0)
+        (45, 35, 384.0),  # 0.8 * 500 * (1 - 0.004 * 10)
+        (15, 35, 432.0),  # 0.8 * 500 * (1 + 0.004 * 20)
+        (25, 0, 360.0),  # 0.8 * 500 * (1 - 0.004 * 25)
+    ],
+)
+def test_pvwatts_dc_custom_reference_temperature(temp_cell, temp_ref, expected):
+    actual = pvwatts_dc(800, temp_cell, 500, -0.004, temp_ref=temp_ref)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, expected",
+    [
+        (0, 0.0),  # 0 * 500 - 500 * 0.01 * (1 - 1**4)
+        (50, 21.58203125),  # 0.05 * 500 - 5 * (1 - 0.75**4)
+        (100, 45.3125),  # 0.1 * 500 - 5 * (1 - 0.5**4)
+        (150, 70.01953125),  # 0.15 * 500 - 5 * (1 - 0.25**4)
+        (200, 95.0),  # 0.2 * 500 - 0.01 * 500
+        (400, 196.25),  # 0.4 * 500 - 5 * (1000 - 400)/800
+        (600, 297.5),  # 0.6 * 500 - 5 * (1000 - 600)/800
+        (800, 398.75),  # 0.8 * 500 - 5 * (1000 - 800)/800
+        (1000, 500.0),  # 1 * 500 - 5 * (1000 - 1000)/800
+        (1200, 601.25),  # 1.2 * 500 - 5 * (1000 - 1200)/800
+    ],
+)
+def test_pvwatts_dc_marion_adjustment(irradiance, expected):
+    actual = pvwatts_dc(irradiance, 25, 500, -0.004, k=0.01)
+    assert np.isscalar(actual)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "pdc0, k, expected",
+    [
+        (500, 0.01, 95.0),  # (0.2 - 0.01) * 500
+        (400, 0.025, 70.0),  # (0.2 - 0.025) * 400
+        (350, 0.0, 70.0),  # (0.2 - 0) * 350
+        (500, -0.01, 105.0),  # (0.2 + 0.01) * 500
+    ],
+)
+def test_pvwatts_dc_k_definition_at_200(pdc0, k, expected):
+    actual = pvwatts_dc(200, 25, pdc0, -0.004, k=k)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, expected",
+    [
+        (100, 45.3125),  # 0.1 * 500 - 5 * (1 - 0.5**4)
+        (200, 95.0),  # 0.2 * 500 - 5
+        (600, 297.5),  # 0.6 * 500 - 5 * 400/800
+        (999, 499.49375),  # 0.999 * 500 - 5 * 1/800
+        (1000, 500.0),  # 1 * 500 - 0
+        (1001, 500.5),  # 1.001 * 500 - 0
+        (1200, 600.0),  # 1.2 * 500 - 0
+    ],
+)
+def test_pvwatts_dc_capped_adjustment(irradiance, expected):
+    actual = pvwatts_dc(
+        irradiance, 25, 500, -0.004, k=0.01, cap_adjustment=True
+    )
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, temp_cell, temp_ref, expected",
+    [
+        (100, 45, 25, 41.3125),  # 0.1 * 500 * 0.92 - 5 * (1 - 0.5**4)
+        (200, 45, 25, 87.0),  # 0.2 * 500 * 0.92 - 5
+        (600, 5, 25, 321.5),  # 0.6 * 500 * 1.08 - 5 * 400/800
+        (800, 45, 35, 382.75),  # 0.8 * 500 * 0.96 - 5 * 200/800
+        (1200, 45, 25, 553.25),  # 1.2 * 500 * 0.92 + 5 * 200/800
+    ],
+)
+def test_pvwatts_dc_temperature_and_adjustment(
+    irradiance, temp_cell, temp_ref, expected
+):
+    actual = pvwatts_dc(
+        irradiance, temp_cell, 500, -0.004, temp_ref=temp_ref, k=0.01
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_pvwatts_dc_negative_adjusted_power_is_clipped():
+    actual = pvwatts_dc(100, 25, 500, -0.004, k=0.12)
+    expected = 0.0  # max(0, 0.1 * 500 - 500 * 0.12 * (1 - 0.5**4))
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("k", [None, 0.0])
+@pytest.mark.parametrize("cap_adjustment", [False, True])
+def test_pvwatts_dc_no_effective_adjustment(k, cap_adjustment):
+    irradiance = np.array([0, 100, 200, 800, 1000, 1200])
+    expected = np.array([
+        0.0,  # 0 * 500 * 0.96
+        48.0,  # 0.1 * 500 * 0.96
+        96.0,  # 0.2 * 500 * 0.96
+        384.0,  # 0.8 * 500 * 0.96
+        480.0,  # 1 * 500 * 0.96
+        576.0,  # 1.2 * 500 * 0.96
+    ])
+    actual = pvwatts_dc(
+        irradiance, 35, 500, -0.004, k=k, cap_adjustment=cap_adjustment
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_pvwatts_dc_array_inputs():
+    irradiance = np.array([0, 200, 500, 800, 1000, 1200])
+    temp_cell = np.array([10, 25, 45, 5, 35, 25])
+    expected = np.array([
+        0.0,  # 0 * 500 * 1.06
+        100.0,  # 0.2 * 500 * 1
+        230.0,  # 0.5 * 500 * 0.92
+        432.0,  # 0.8 * 500 * 1.08
+        480.0,  # 1 * 500 * 0.96
+        600.0,  # 1.2 * 500 * 1
+    ])
+    actual = pvwatts_dc(irradiance, temp_cell, 500, -0.004)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_pvwatts_dc_broadcast_temperature_with_capped_adjustment():
+    irradiance = np.array([100, 600, 1200])
+    temp_cell = np.array([[25], [45]])
+    expected = np.array([
+        [
+            45.3125,  # 0.1 * 500 - 5 * (1 - 0.5**4)
+            297.5,  # 0.6 * 500 - 5 * 400/800
+            600.0,  # 1.2 * 500 - 0
+        ],
+        [
+            41.3125,  # 0.1 * 500 * 0.92 - 5 * (1 - 0.5**4)
+            273.5,  # 0.6 * 500 * 0.92 - 5 * 400/800
+            552.0,  # 1.2 * 500 * 0.92 - 0
+        ],
+    ])
+    actual = pvwatts_dc(
+        irradiance, temp_cell, 500, -0.004, k=0.01, cap_adjustment=True
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-59gsd7e1
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83d-6de2-72b0-a9e1-021fab303504
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.pvsystem`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def pvwatts_dc(effective_irradiance, temp_cell, pdc0, gamma_pdc, temp_ref=25.,
+               k=None, cap_adjustment=False):
+    """
+    Implement NLR's PVWatts (Version 5) DC power model.
+
+    Parameters
+    ----------
+    effective_irradiance: numeric
+        Irradiance transmitted to the PV cells. To be fully consistent with
+        PVWatts, the user must have already applied angle of incidence losses,
+        but not soiling, spectral, etc. [Wm⁻²]
+    temp_cell: numeric
+        Cell temperature [C].
+    pdc0: numeric
+        Power of the modules at 1000 Wm⁻² and cell reference temperature. [W]
+    gamma_pdc: numeric
+        The temperature coefficient of power. Typically -0.002 to -0.005 per
+        degree C. [1/°C]
+    temp_ref: numeric, default 25.0
+        Cell reference temperature. PVWatts defines it to be 25 °C and is
+        included here for flexibility. [°C]
+    k: numeric, optional
+        Irradiance correction factor, defined in [2]_. Typically positive.
+        [unitless]
+    cap_adjustment: Boolean, default False
+        If True, only apply the optional adjustment at and below 1000 Wm⁻²
+
+    Returns
+    -------
+    pdc: numeric
+        DC power. [W]
+
+    Notes
+    -----
+    The PVWatts Version 5 DC model [1]_ is:
+
+    .. math::
+
+        P_{dc} = \frac{G_{poa eff}}{1000} P_{dc0} ( 1 + \gamma_{pdc} (T_{cell} - T_{ref}))
+
+    This model has also been referred to as the power temperature coefficient
+    model.
+
+    An optional adjustment can be applied to :math:`P_{dc}` as described in
+    [2]_. The adjustment accounts for the variation in module efficiency with
+    irradiance. The piece-wise adjustment to power is parameterized by `k`,
+    where `k` is the reduction in actual power at 200 Wm⁻² relative to power
+    calculated at 200 Wm⁻² as 0.2*`pdc0`. For example, a module that is rated
+    at 500 W at STC but produces 95 W at 200 Wm⁻² (a 5% relative reduction in
+    efficiency) would have a value of `k` = 0.01.
+
+    .. math::
+
+        k=\frac{0.2P_{dc0}-P_{200}}{P_{dc0}}
+
+    For positive `k` values, and `k` is typically positive, this adjustment
+    would also increase relative efficiency when irradiance is above 1000 Wm⁻².
+    This may not be desired, as modules with nonlinear irradiance response
+    often have peak efficiency near 1000 Wm⁻², and it is either flat or
+    declining at higher irradiance. An optional parameter, `cap_adjustment`,
+    can address this by modifying the adjustment from [2]_ to only apply below
+    1000 Wm⁻².
+
+    Note that ``pdc0`` is also used as a symbol in
+    :py:func:`pvlib.inverter.pvwatts`. ``pdc0`` in this function refers to the
+    DC power of the modules at reference conditions. ``pdc0`` in
+    :py:func:`pvlib.inverter.pvwatts` refers to the DC power input limit of
+    the inverter.
+
+    References
+    ----------
+    .. [1] A. P. Dobos, "PVWatts Version 5 Manual", NREL, Golden, CO, USA,
+       Technical Report NREL/TP-6A20-62641, 2014, :doi:`10.2172/1158421`.
+    .. [2] B. Marion, "Comparison of Predictive Models for Photovoltaic
+       Module Performance," In Proc. 33rd IEEE Photovoltaic Specialists
+       Conference (PVSC), San Diego, CA, USA, 2008, pp. 1-6,
+       :doi:`10.1109/PVSC.2008.4922586`.
+       Pre-print: :doi:`10.1109/PVSC.2008.4922586`
+    """
+    pdc = (effective_irradiance * 0.01 * pdc0 *
+           (1 + gamma_pdc * (temp_cell - temp_ref)))
+
+    # apply Marion's correction if k is provided
+    if k is not None:
+
+        # preserve input types
+        index = pdc.index if isinstance(pdc, pd.Series) else None
+        is_scalar = np.isscalar(pdc)
+
+        # calculate error adjustments
+        err_1 = k * (1 - (1 - effective_irradiance / 200)**4)
+        err_2 = k * (1000 - effective_irradiance) / (1000 - 200)
+        err = np.where(effective_irradiance <= 200, err_1, err_2)
+
+        # cap adjustment, if needed
+        if cap_adjustment:
+            err = np.where(effective_irradiance >= 1000, 0, err)
+
+        # make error adjustment
+        pdc = pdc - pdc0 * err
+
+        # set negative power to zero
+        pdc = np.where(pdc < 0, 0, pdc)
+
+        # preserve input types
+        if index is not None:
+            pdc = pd.Series(pdc, index=index)
+        elif is_scalar:
+            pdc = float(pdc)
+
+    return pdc
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.pvsystem import pvwatts_dc
+
+
+@pytest.mark.parametrize(
+    "irradiance, temp_cell, pdc0, gamma_pdc, expected",
+    [
+        (1000, 25, 500, -0.004, 500.0),  # 1000/1000 * 500 * 1
+        (0, 25, 500, -0.004, 0.0),  # 0/1000 * 500 * 1
+        (200, 25, 500, -0.004, 100.0),  # 200/1000 * 500 * 1
+        (800, 45, 500, -0.004, 368.0),  # 0.8 * 500 * (1 - 0.004 * 20)
+        (600, 5, 400, -0.005, 264.0),  # 0.6 * 400 * (1 + 0.005 * 20)
+        (1200, 25, 500, -0.004, 600.0),  # 1.2 * 500 * 1
+        (750, 65, 320, 0.0, 240.0),  # 0.75 * 320 * (1 + 0 * 40)
+        (500, 35, 400, 0.002, 204.0),  # 0.5 * 400 * (1 + 0.002 * 10)
+        (900, 40, 0, -0.004, 0.0),  # 0.9 * 0 * (1 - 0.004 * 15)
+    ],
+)
+def test_pvwatts_dc_base_model(irradiance, temp_cell, pdc0, gamma_pdc, expected):
+    actual = pvwatts_dc(irradiance, temp_cell, pdc0, gamma_pdc)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "temp_cell, temp_ref, expected",
+    [
+        (35, 35, 400.0),  # 0.8 * 500 * (1 - 0.004 * 0)
+        (45, 35, 384.0),  # 0.8 * 500 * (1 - 0.004 * 10)
+        (15, 35, 432.0),  # 0.8 * 500 * (1 + 0.004 * 20)
+        (25, 0, 360.0),  # 0.8 * 500 * (1 - 0.004 * 25)
+    ],
+)
+def test_pvwatts_dc_custom_reference_temperature(temp_cell, temp_ref, expected):
+    actual = pvwatts_dc(800, temp_cell, 500, -0.004, temp_ref=temp_ref)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, expected",
+    [
+        (0, 0.0),  # 0 * 500 - 500 * 0.01 * (1 - 1**4)
+        (50, 21.58203125),  # 0.05 * 500 - 5 * (1 - 0.75**4)
+        (100, 45.3125),  # 0.1 * 500 - 5 * (1 - 0.5**4)
+        (150, 70.01953125),  # 0.15 * 500 - 5 * (1 - 0.25**4)
+        (200, 95.0),  # 0.2 * 500 - 0.01 * 500
+        (400, 196.25),  # 0.4 * 500 - 5 * (1000 - 400)/800
+        (600, 297.5),  # 0.6 * 500 - 5 * (1000 - 600)/800
+        (800, 398.75),  # 0.8 * 500 - 5 * (1000 - 800)/800
+        (1000, 500.0),  # 1 * 500 - 5 * (1000 - 1000)/800
+        (1200, 601.25),  # 1.2 * 500 - 5 * (1000 - 1200)/800
+    ],
+)
+def test_pvwatts_dc_marion_adjustment(irradiance, expected):
+    actual = pvwatts_dc(irradiance, 25, 500, -0.004, k=0.01)
+    assert np.isscalar(actual)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "pdc0, k, expected",
+    [
+        (500, 0.01, 95.0),  # (0.2 - 0.01) * 500
+        (400, 0.025, 70.0),  # (0.2 - 0.025) * 400
+        (350, 0.0, 70.0),  # (0.2 - 0) * 350
+        (500, -0.01, 105.0),  # (0.2 + 0.01) * 500
+    ],
+)
+def test_pvwatts_dc_k_definition_at_200(pdc0, k, expected):
+    actual = pvwatts_dc(200, 25, pdc0, -0.004, k=k)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, expected",
+    [
+        (100, 45.3125),  # 0.1 * 500 - 5 * (1 - 0.5**4)
+        (200, 95.0),  # 0.2 * 500 - 5
+        (600, 297.5),  # 0.6 * 500 - 5 * 400/800
+        (999, 499.49375),  # 0.999 * 500 - 5 * 1/800
+        (1000, 500.0),  # 1 * 500 - 0
+        (1001, 500.5),  # 1.001 * 500 - 0
+        (1200, 600.0),  # 1.2 * 500 - 0
+    ],
+)
+def test_pvwatts_dc_capped_adjustment(irradiance, expected):
+    actual = pvwatts_dc(
+        irradiance, 25, 500, -0.004, k=0.01, cap_adjustment=True
+    )
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "irradiance, temp_cell, temp_ref, expected",
+    [
+        (100, 45, 25, 41.3125),  # 0.1 * 500 * 0.92 - 5 * (1 - 0.5**4)
+        (200, 45, 25, 87.0),  # 0.2 * 500 * 0.92 - 5
+        (600, 5, 25, 321.5),  # 0.6 * 500 * 1.08 - 5 * 400/800
+        (800, 45, 35, 382.75),  # 0.8 * 500 * 0.96 - 5 * 200/800
+        (1200, 45, 25, 553.25),  # 1.2 * 500 * 0.92 + 5 * 200/800
+    ],
+)
+def test_pvwatts_dc_temperature_and_adjustment(
+    irradiance, temp_cell, temp_ref, expected
+):
+    actual = pvwatts_dc(
+        irradiance, temp_cell, 500, -0.004, temp_ref=temp_ref, k=0.01
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_pvwatts_dc_negative_adjusted_power_is_clipped():
+    actual = pvwatts_dc(100, 25, 500, -0.004, k=0.12)
+    expected = 0.0  # max(0, 0.1 * 500 - 500 * 0.12 * (1 - 0.5**4))
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("k", [None, 0.0])
+@pytest.mark.parametrize("cap_adjustment", [False, True])
+def test_pvwatts_dc_no_effective_adjustment(k, cap_adjustment):
+    irradiance = np.array([0, 100, 200, 800, 1000, 1200])
+    expected = np.array([
+        0.0,  # 0 * 500 * 0.96
+        48.0,  # 0.1 * 500 * 0.96
+        96.0,  # 0.2 * 500 * 0.96
+        384.0,  # 0.8 * 500 * 0.96
+        480.0,  # 1 * 500 * 0.96
+        576.0,  # 1.2 * 500 * 0.96
+    ])
+    actual = pvwatts_dc(
+        irradiance, 35, 500, -0.004, k=k, cap_adjustment=cap_adjustment
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_pvwatts_dc_array_inputs():
+    irradiance = np.array([0, 200, 500, 800, 1000, 1200])
+    temp_cell = np.array([10, 25, 45, 5, 35, 25])
+    expected = np.array([
+        0.0,  # 0 * 500 * 1.06
+        100.0,  # 0.2 * 500 * 1
+        230.0,  # 0.5 * 500 * 0.92
+        432.0,  # 0.8 * 500 * 1.08
+        480.0,  # 1 * 500 * 0.96
+        600.0,  # 1.2 * 500 * 1
+    ])
+    actual = pvwatts_dc(irradiance, temp_cell, 500, -0.004)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_pvwatts_dc_broadcast_temperature_with_capped_adjustment():
+    irradiance = np.array([100, 600, 1200])
+    temp_cell = np.array([[25], [45]])
+    expected = np.array([
+        [
+            45.3125,  # 0.1 * 500 - 5 * (1 - 0.5**4)
+            297.5,  # 0.6 * 500 - 5 * 400/800
+            600.0,  # 1.2 * 500 - 0
+        ],
+        [
+            41.3125,  # 0.1 * 500 * 0.92 - 5 * (1 - 0.5**4)
+            273.5,  # 0.6 * 500 * 0.92 - 5 * 400/800
+            552.0,  # 1.2 * 500 * 0.92 - 0
+        ],
+    ])
+    actual = pvwatts_dc(
+        irradiance, temp_cell, 500, -0.004, k=0.01, cap_adjustment=True
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+tokens used
+8,014

@@ -1,0 +1,537 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.temperature`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def pvsyst_cell(poa_global, temp_air, wind_speed=1.0, u_c=29.0, u_v=0.0,
+                module_efficiency=0.1, alpha_absorption=0.9):
+    """
+    Calculate cell temperature using an empirical heat loss factor model
+    as implemented in PVsyst.
+
+    Parameters
+    ----------
+    poa_global : numeric
+        Total incident irradiance. [Wm⁻²]
+
+    temp_air : numeric
+        Ambient dry bulb temperature. [°C]
+
+    wind_speed : numeric, default 1.0
+        Wind speed measured at the same height for which the wind loss factor
+        was determined. [m/s] The default value 1.0 m/s is the wind speed at
+        module height used to determine NOCT.
+
+    u_c : float, default 29.0
+        Combined heat loss factor coefficient. [Wm⁻²°C⁻¹] The default value is
+        representative of freestanding modules with the rear surfaces exposed
+        to open air (e.g., rack mounted). Parameter :math:`U_{c}` in
+        :eq:`pvsyst`.
+
+    u_v : float, default 0.0
+        Combined heat loss factor influenced by wind. [Wm⁻²°C⁻¹(m/s)⁻¹]
+        Parameter :math:`U_{v}` in :eq:`pvsyst`.
+
+    module_efficiency : numeric, default 0.1
+        Module external efficiency as a fraction. [unitless] Parameter
+        :math:`\eta_{m}` in :eq:`pvsyst`. Calculate as
+        :math:`\eta_{m} = DC\ power / (POA\ irradiance \times module\ area)`.
+
+    alpha_absorption : numeric, default 0.9
+        Absorption coefficient. [unitless] Parameter :math:`\alpha` in
+        :eq:`pvsyst`.
+
+    Returns
+    -------
+    numeric
+        Cell temperature. [°C]
+
+    Notes
+    -----
+    The Pvsyst model for cell temperature :math:`T_{C}` is given by
+
+    .. math::
+       :label: pvsyst
+
+        T_{C} = T_{a} + \frac{\alpha E (1 - \eta_{m})}{U_{c} + U_{v} \times WS}
+
+    Inputs to the model are plane-of-array irradiance :math:`E` (Wm⁻²), ambient
+    air temperature :math:`T_{a}` (°C) and wind speed :math:`WS` (m/s). Model
+    output is cell temperature :math:`T_{C}`. Model parameters depend both on
+    the module construction and its mounting. Parameters are provided in
+    [1]_ for open (freestanding), close (insulated), and intermediate
+    (semi_integrated) mounting configurations, and are coded for convenience in
+    :data:`~pvlib.temperature.TEMPERATURE_MODEL_PARAMETERS`. The heat loss
+    factors provided represent the combined effect of convection, radiation and
+    conduction, and their values are experimentally determined.
+
+    +-----------------+---------------+---------------+
+    | Mounting        | :math:`U_{c}` | :math:`U_{v}` |
+    +=================+===============+===============+
+    | freestanding    | 29.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | insulated       | 15.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | semi_integrated | 20.0          | 0.0           |
+    +-----------------+---------------+---------------+
+
+    Mounting cases can be described in terms of air flow across and around the
+    rear-facing surface of the module:
+
+    * "freestanding" refers to mounting that allows relatively free air
+      circulation around the modules. This case is typical of ground-mounted
+      systems on tilted, fixed racking or single axis trackers.
+    * "insulated" refers to mounting with air flow across only the front
+      surface. This case is typical of roof-mounted systems with no gap
+      behind the module.
+
+    References
+    ----------
+    .. [1] "PVsyst 7 Help", [Online]. Available:
+       https://www.pvsyst.com/help/index.html?thermal_loss.htm.
+       [Accessed: 30-Jan-2024].
+
+    .. [2] Faiman, D. (2008). "Assessing the outdoor operating temperature of
+       photovoltaic modules." Progress in Photovoltaics 16(4): 307-315.
+
+    Examples
+    --------
+    >>> from pvlib.temperature import pvsyst_cell, TEMPERATURE_MODEL_PARAMETERS
+    >>> params = TEMPERATURE_MODEL_PARAMETERS['pvsyst']['freestanding']
+    >>> pvsyst_cell(1000, 10, **params)
+    37.93103448275862
+    """
+    total_loss_factor = u_c + u_v / wind_speed
+    heat_input = poa_global * alpha_absorption * (1 - module_efficiency)
+    temp_difference = heat_input / total_loss_factor
+    return temp_air + temp_difference
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.temperature import pvsyst_cell
+
+
+def test_default_parameters():
+    expected = 37.93103448275862  # 10 + 0.9 * 1000 * (1 - 0.1) / 29
+    assert pvsyst_cell(1000, 10) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "u_c, expected",
+    [
+        (29.0, 47.93103448275862),  # 20 + 0.9 * 1000 * (1 - 0.1) / 29
+        (15.0, 74.0),  # 20 + 0.9 * 1000 * (1 - 0.1) / 15
+        (20.0, 60.5),  # 20 + 0.9 * 1000 * (1 - 0.1) / 20
+    ],
+)
+def test_mounting_configurations(u_c, expected):
+    assert pvsyst_cell(1000, 20, u_c=u_c, u_v=0.0) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "wind_speed, expected",
+    [
+        (0.0, 56.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 0)
+        (0.5, 52.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 0.5)
+        (1.0, 48.8),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 1)
+        (2.0, 44.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 2)
+        (4.0, 38.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+        (8.0, 32.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 8)
+    ],
+)
+def test_wind_dependent_heat_loss(wind_speed, expected):
+    actual = pvsyst_cell(
+        1000, 20, wind_speed=wind_speed, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2, alpha_absorption=0.9,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_default_wind_speed_with_nonzero_wind_coefficient():
+    expected = 50.92  # 25 + 0.9 * 800 * (1 - 0.1) / (20 + 5 * 1)
+    assert pvsyst_cell(800, 25, u_c=20.0, u_v=5.0) == pytest.approx(expected)
+
+
+def test_zero_wind_with_default_loss_coefficients():
+    expected = 28.1  # 20 + 0.9 * 290 * (1 - 0.1) / (29 + 0 * 0)
+    assert pvsyst_cell(290, 20, wind_speed=0.0) == pytest.approx(expected)
+
+
+def test_zero_irradiance_returns_ambient_temperature():
+    expected = -12.5  # -12.5 + 0.9 * 0 * (1 - 0.1) / (20 + 5 * 3)
+    actual = pvsyst_cell(0, -12.5, wind_speed=3.0, u_c=20.0, u_v=5.0)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "efficiency, absorption, expected",
+    [
+        (0.0, 1.0, 65.0),  # 25 + 1.0 * 800 * (1 - 0.0) / 20
+        (0.2, 0.75, 49.0),  # 25 + 0.75 * 800 * (1 - 0.2) / 20
+        (0.25, 0.8, 49.0),  # 25 + 0.8 * 800 * (1 - 0.25) / 20
+        (1.0, 0.9, 25.0),  # 25 + 0.9 * 800 * (1 - 1.0) / 20
+        (0.1, 0.0, 25.0),  # 25 + 0.0 * 800 * (1 - 0.1) / 20
+    ],
+)
+def test_efficiency_and_absorption(efficiency, absorption, expected):
+    actual = pvsyst_cell(
+        800, 25, u_c=20.0, module_efficiency=efficiency,
+        alpha_absorption=absorption,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_combined_nondefault_parameters():
+    expected = 12.0  # -5 + 0.8 * 750 * (1 - 0.15) / (18 + 4 * 3)
+    actual = pvsyst_cell(
+        poa_global=750, temp_air=-5, wind_speed=3.0,
+        u_c=18.0, u_v=4.0, module_efficiency=0.15, alpha_absorption=0.8,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_vectorized_weather_inputs():
+    irradiance = np.array([0.0, 400.0, 800.0, 1000.0])
+    ambient = np.array([-5.0, 10.0, 20.0, 30.0])
+    wind = np.array([1.0, 0.5, 2.0, 4.0])
+    expected = np.array([
+        -5.0,  # -5 + 0.9 * 0 * (1 - 0.2) / (20 + 5 * 1)
+        22.8,  # 10 + 0.9 * 400 * (1 - 0.2) / (20 + 5 * 0.5)
+        39.2,  # 20 + 0.9 * 800 * (1 - 0.2) / (20 + 5 * 2)
+        48.0,  # 30 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+    ])
+    actual = pvsyst_cell(
+        irradiance, ambient, wind_speed=wind, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_vectorized_efficiency_and_absorption():
+    efficiency = np.array([0.0, 0.1, 0.2, 0.25])
+    absorption = np.array([0.9, 0.8, 0.75, 1.0])
+    expected = np.array([
+        56.0,  # 20 + 0.9 * 800 * (1 - 0.0) / 20
+        48.8,  # 20 + 0.8 * 800 * (1 - 0.1) / 20
+        44.0,  # 20 + 0.75 * 800 * (1 - 0.2) / 20
+        50.0,  # 20 + 1.0 * 800 * (1 - 0.25) / 20
+    ])
+    actual = pvsyst_cell(
+        800, 20, u_c=20.0, module_efficiency=efficiency,
+        alpha_absorption=absorption,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_broadcast_irradiance_and_wind_speed():
+    irradiance = np.array([[500.0], [1000.0]])
+    wind = np.array([1.0, 2.0, 4.0])
+    expected = np.array([
+        [
+            34.4,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 1)
+            32.0,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 2)
+            29.0,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 4)
+        ],
+        [
+            48.8,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 1)
+            44.0,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 2)
+            38.0,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+        ],
+    ])
+    actual = pvsyst_cell(
+        irradiance, 20, wind_speed=wind, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-udlputvv
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83c-9bf8-7271-9e68-df243abe64d5
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.temperature`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def pvsyst_cell(poa_global, temp_air, wind_speed=1.0, u_c=29.0, u_v=0.0,
+                module_efficiency=0.1, alpha_absorption=0.9):
+    """
+    Calculate cell temperature using an empirical heat loss factor model
+    as implemented in PVsyst.
+
+    Parameters
+    ----------
+    poa_global : numeric
+        Total incident irradiance. [Wm⁻²]
+
+    temp_air : numeric
+        Ambient dry bulb temperature. [°C]
+
+    wind_speed : numeric, default 1.0
+        Wind speed measured at the same height for which the wind loss factor
+        was determined. [m/s] The default value 1.0 m/s is the wind speed at
+        module height used to determine NOCT.
+
+    u_c : float, default 29.0
+        Combined heat loss factor coefficient. [Wm⁻²°C⁻¹] The default value is
+        representative of freestanding modules with the rear surfaces exposed
+        to open air (e.g., rack mounted). Parameter :math:`U_{c}` in
+        :eq:`pvsyst`.
+
+    u_v : float, default 0.0
+        Combined heat loss factor influenced by wind. [Wm⁻²°C⁻¹(m/s)⁻¹]
+        Parameter :math:`U_{v}` in :eq:`pvsyst`.
+
+    module_efficiency : numeric, default 0.1
+        Module external efficiency as a fraction. [unitless] Parameter
+        :math:`\eta_{m}` in :eq:`pvsyst`. Calculate as
+        :math:`\eta_{m} = DC\ power / (POA\ irradiance \times module\ area)`.
+
+    alpha_absorption : numeric, default 0.9
+        Absorption coefficient. [unitless] Parameter :math:`\alpha` in
+        :eq:`pvsyst`.
+
+    Returns
+    -------
+    numeric
+        Cell temperature. [°C]
+
+    Notes
+    -----
+    The Pvsyst model for cell temperature :math:`T_{C}` is given by
+
+    .. math::
+       :label: pvsyst
+
+        T_{C} = T_{a} + \frac{\alpha E (1 - \eta_{m})}{U_{c} + U_{v} \times WS}
+
+    Inputs to the model are plane-of-array irradiance :math:`E` (Wm⁻²), ambient
+    air temperature :math:`T_{a}` (°C) and wind speed :math:`WS` (m/s). Model
+    output is cell temperature :math:`T_{C}`. Model parameters depend both on
+    the module construction and its mounting. Parameters are provided in
+    [1]_ for open (freestanding), close (insulated), and intermediate
+    (semi_integrated) mounting configurations, and are coded for convenience in
+    :data:`~pvlib.temperature.TEMPERATURE_MODEL_PARAMETERS`. The heat loss
+    factors provided represent the combined effect of convection, radiation and
+    conduction, and their values are experimentally determined.
+
+    +-----------------+---------------+---------------+
+    | Mounting        | :math:`U_{c}` | :math:`U_{v}` |
+    +=================+===============+===============+
+    | freestanding    | 29.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | insulated       | 15.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | semi_integrated | 20.0          | 0.0           |
+    +-----------------+---------------+---------------+
+
+    Mounting cases can be described in terms of air flow across and around the
+    rear-facing surface of the module:
+
+    * "freestanding" refers to mounting that allows relatively free air
+      circulation around the modules. This case is typical of ground-mounted
+      systems on tilted, fixed racking or single axis trackers.
+    * "insulated" refers to mounting with air flow across only the front
+      surface. This case is typical of roof-mounted systems with no gap
+      behind the module.
+
+    References
+    ----------
+    .. [1] "PVsyst 7 Help", [Online]. Available:
+       https://www.pvsyst.com/help/index.html?thermal_loss.htm.
+       [Accessed: 30-Jan-2024].
+
+    .. [2] Faiman, D. (2008). "Assessing the outdoor operating temperature of
+       photovoltaic modules." Progress in Photovoltaics 16(4): 307-315.
+
+    Examples
+    --------
+    >>> from pvlib.temperature import pvsyst_cell, TEMPERATURE_MODEL_PARAMETERS
+    >>> params = TEMPERATURE_MODEL_PARAMETERS['pvsyst']['freestanding']
+    >>> pvsyst_cell(1000, 10, **params)
+    37.93103448275862
+    """
+    total_loss_factor = u_c + u_v / wind_speed
+    heat_input = poa_global * alpha_absorption * (1 - module_efficiency)
+    temp_difference = heat_input / total_loss_factor
+    return temp_air + temp_difference
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.temperature import pvsyst_cell
+
+
+def test_default_parameters():
+    expected = 37.93103448275862  # 10 + 0.9 * 1000 * (1 - 0.1) / 29
+    assert pvsyst_cell(1000, 10) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "u_c, expected",
+    [
+        (29.0, 47.93103448275862),  # 20 + 0.9 * 1000 * (1 - 0.1) / 29
+        (15.0, 74.0),  # 20 + 0.9 * 1000 * (1 - 0.1) / 15
+        (20.0, 60.5),  # 20 + 0.9 * 1000 * (1 - 0.1) / 20
+    ],
+)
+def test_mounting_configurations(u_c, expected):
+    assert pvsyst_cell(1000, 20, u_c=u_c, u_v=0.0) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "wind_speed, expected",
+    [
+        (0.0, 56.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 0)
+        (0.5, 52.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 0.5)
+        (1.0, 48.8),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 1)
+        (2.0, 44.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 2)
+        (4.0, 38.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+        (8.0, 32.0),  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 8)
+    ],
+)
+def test_wind_dependent_heat_loss(wind_speed, expected):
+    actual = pvsyst_cell(
+        1000, 20, wind_speed=wind_speed, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2, alpha_absorption=0.9,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_default_wind_speed_with_nonzero_wind_coefficient():
+    expected = 50.92  # 25 + 0.9 * 800 * (1 - 0.1) / (20 + 5 * 1)
+    assert pvsyst_cell(800, 25, u_c=20.0, u_v=5.0) == pytest.approx(expected)
+
+
+def test_zero_wind_with_default_loss_coefficients():
+    expected = 28.1  # 20 + 0.9 * 290 * (1 - 0.1) / (29 + 0 * 0)
+    assert pvsyst_cell(290, 20, wind_speed=0.0) == pytest.approx(expected)
+
+
+def test_zero_irradiance_returns_ambient_temperature():
+    expected = -12.5  # -12.5 + 0.9 * 0 * (1 - 0.1) / (20 + 5 * 3)
+    actual = pvsyst_cell(0, -12.5, wind_speed=3.0, u_c=20.0, u_v=5.0)
+    assert actual == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "efficiency, absorption, expected",
+    [
+        (0.0, 1.0, 65.0),  # 25 + 1.0 * 800 * (1 - 0.0) / 20
+        (0.2, 0.75, 49.0),  # 25 + 0.75 * 800 * (1 - 0.2) / 20
+        (0.25, 0.8, 49.0),  # 25 + 0.8 * 800 * (1 - 0.25) / 20
+        (1.0, 0.9, 25.0),  # 25 + 0.9 * 800 * (1 - 1.0) / 20
+        (0.1, 0.0, 25.0),  # 25 + 0.0 * 800 * (1 - 0.1) / 20
+    ],
+)
+def test_efficiency_and_absorption(efficiency, absorption, expected):
+    actual = pvsyst_cell(
+        800, 25, u_c=20.0, module_efficiency=efficiency,
+        alpha_absorption=absorption,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_combined_nondefault_parameters():
+    expected = 12.0  # -5 + 0.8 * 750 * (1 - 0.15) / (18 + 4 * 3)
+    actual = pvsyst_cell(
+        poa_global=750, temp_air=-5, wind_speed=3.0,
+        u_c=18.0, u_v=4.0, module_efficiency=0.15, alpha_absorption=0.8,
+    )
+    assert actual == pytest.approx(expected)
+
+
+def test_vectorized_weather_inputs():
+    irradiance = np.array([0.0, 400.0, 800.0, 1000.0])
+    ambient = np.array([-5.0, 10.0, 20.0, 30.0])
+    wind = np.array([1.0, 0.5, 2.0, 4.0])
+    expected = np.array([
+        -5.0,  # -5 + 0.9 * 0 * (1 - 0.2) / (20 + 5 * 1)
+        22.8,  # 10 + 0.9 * 400 * (1 - 0.2) / (20 + 5 * 0.5)
+        39.2,  # 20 + 0.9 * 800 * (1 - 0.2) / (20 + 5 * 2)
+        48.0,  # 30 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+    ])
+    actual = pvsyst_cell(
+        irradiance, ambient, wind_speed=wind, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_vectorized_efficiency_and_absorption():
+    efficiency = np.array([0.0, 0.1, 0.2, 0.25])
+    absorption = np.array([0.9, 0.8, 0.75, 1.0])
+    expected = np.array([
+        56.0,  # 20 + 0.9 * 800 * (1 - 0.0) / 20
+        48.8,  # 20 + 0.8 * 800 * (1 - 0.1) / 20
+        44.0,  # 20 + 0.75 * 800 * (1 - 0.2) / 20
+        50.0,  # 20 + 1.0 * 800 * (1 - 0.25) / 20
+    ])
+    actual = pvsyst_cell(
+        800, 20, u_c=20.0, module_efficiency=efficiency,
+        alpha_absorption=absorption,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+
+
+def test_broadcast_irradiance_and_wind_speed():
+    irradiance = np.array([[500.0], [1000.0]])
+    wind = np.array([1.0, 2.0, 4.0])
+    expected = np.array([
+        [
+            34.4,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 1)
+            32.0,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 2)
+            29.0,  # 20 + 0.9 * 500 * (1 - 0.2) / (20 + 5 * 4)
+        ],
+        [
+            48.8,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 1)
+            44.0,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 2)
+            38.0,  # 20 + 0.9 * 1000 * (1 - 0.2) / (20 + 5 * 4)
+        ],
+    ])
+    actual = pvsyst_cell(
+        irradiance, 20, wind_speed=wind, u_c=20.0, u_v=5.0,
+        module_efficiency=0.2,
+    )
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
+tokens used
+7,313

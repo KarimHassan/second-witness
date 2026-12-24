@@ -1,0 +1,207 @@
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetMoistAirEnthalpy(TDryBulb: float, HumRatio: float) -> float:
+    """
+    Return moist air enthalpy given dry-bulb temperature and humidity ratio.
+
+    Args:
+        TDryBulb : Dry-bulb temperature in °F [IP] or °C [SI]
+        HumRatio : Humidity ratio in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Returns:
+        Moist air enthalpy in Btu lb⁻¹ [IP] or J kg⁻¹
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 30
+
+    """
+    if HumRatio < 0:
+        raise ValueError("Humidity ratio is negative")
+    BoundedHumRatio = max(HumRatio, MIN_HUM_RATIO)
+
+    if isIP():
+        MoistAirEnthalpy = 0.240 * TDryBulb + BoundedHumRatio * (1061 + 0.444 * TDryBulb)
+    else:
+        MoistAirEnthalpy = (1.006 * TDryBulb + BoundedHumRatio * (2051. + 1.86 * TDryBulb)) * 1000
+    return MoistAirEnthalpy
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+import psychrolib
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+from psychrolib import GetMoistAirEnthalpy
+
+
+@pytest.mark.parametrize(
+    "temperature, humidity_ratio, expected_enthalpy",
+    [
+        (-10.0, 0.002, -5095.2),
+        (0.0, 0.010, 25010.0),
+        (20.0, 0.008, 40425.6),
+        (25.0, 0.010, 50625.0),
+        (40.0, 0.020, 91748.0),
+    ],
+)
+def test_moist_air_enthalpy_reference_values(
+    temperature, humidity_ratio, expected_enthalpy
+):
+    # ASHRAE Handbook - Fundamentals (2017), chapter 1, equation 30.
+    actual = GetMoistAirEnthalpy(temperature, humidity_ratio)
+    np.testing.assert_allclose(actual, expected_enthalpy, rtol=1e-12, atol=1e-9)
+
+
+@pytest.mark.parametrize("humidity_ratio", [0.0, 1e-10, 5e-8, 1e-7])
+def test_minimum_humidity_ratio(humidity_ratio):
+    actual = GetMoistAirEnthalpy(0.0, humidity_ratio)
+    np.testing.assert_allclose(actual, 0.2501, rtol=1e-12, atol=1e-12)
+
+
+def test_water_vapor_latent_heat_at_zero_celsius():
+    h1 = GetMoistAirEnthalpy(0.0, 0.001)
+    h2 = GetMoistAirEnthalpy(0.0, 0.003)
+    latent_heat = (h2 - h1) / 0.002
+    np.testing.assert_allclose(latent_heat, 2501000.0, rtol=1e-12)
+
+
+@pytest.mark.parametrize("humidity_ratio", [0.001, 0.010, 0.025])
+def test_specific_heat_at_constant_humidity_ratio(humidity_ratio):
+    h1 = GetMoistAirEnthalpy(30.0, humidity_ratio)
+    h2 = GetMoistAirEnthalpy(50.0, humidity_ratio)
+    specific_heat = (h2 - h1) / 20.0
+    expected = 1006.0 + 1860.0 * humidity_ratio
+    np.testing.assert_allclose(specific_heat, expected, rtol=1e-12)
+
+
+@pytest.mark.parametrize("humidity_ratio", [-1e-12, -1e-7, -0.001, -1.0])
+def test_negative_humidity_ratio_raises_value_error(humidity_ratio):
+    with pytest.raises(ValueError):
+        GetMoistAirEnthalpy(25.0, humidity_ratio)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-2fj3y6lz
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a842-058b-7d41-813b-948d47943ddf
+--------
+user
+You are writing pytest tests for one function from psychrolib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `psychrolib`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+Call psychrolib.SetUnitSystem(psychrolib.SI) at the top of the file and test in SI units only.
+
+Here is the function as it is currently implemented.
+
+```python
+def GetMoistAirEnthalpy(TDryBulb: float, HumRatio: float) -> float:
+    """
+    Return moist air enthalpy given dry-bulb temperature and humidity ratio.
+
+    Args:
+        TDryBulb : Dry-bulb temperature in °F [IP] or °C [SI]
+        HumRatio : Humidity ratio in lb_H₂O lb_Air⁻¹ [IP] or kg_H₂O kg_Air⁻¹ [SI]
+
+    Returns:
+        Moist air enthalpy in Btu lb⁻¹ [IP] or J kg⁻¹
+
+    Reference:
+        ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 30
+
+    """
+    if HumRatio < 0:
+        raise ValueError("Humidity ratio is negative")
+    BoundedHumRatio = max(HumRatio, MIN_HUM_RATIO)
+
+    if isIP():
+        MoistAirEnthalpy = 0.240 * TDryBulb + BoundedHumRatio * (1061 + 0.444 * TDryBulb)
+    else:
+        MoistAirEnthalpy = (1.006 * TDryBulb + BoundedHumRatio * (2051. + 1.86 * TDryBulb)) * 1000
+    return MoistAirEnthalpy
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+import psychrolib
+
+psychrolib.SetUnitSystem(psychrolib.SI)
+
+from psychrolib import GetMoistAirEnthalpy
+
+
+@pytest.mark.parametrize(
+    "temperature, humidity_ratio, expected_enthalpy",
+    [
+        (-10.0, 0.002, -5095.2),
+        (0.0, 0.010, 25010.0),
+        (20.0, 0.008, 40425.6),
+        (25.0, 0.010, 50625.0),
+        (40.0, 0.020, 91748.0),
+    ],
+)
+def test_moist_air_enthalpy_reference_values(
+    temperature, humidity_ratio, expected_enthalpy
+):
+    # ASHRAE Handbook - Fundamentals (2017), chapter 1, equation 30.
+    actual = GetMoistAirEnthalpy(temperature, humidity_ratio)
+    np.testing.assert_allclose(actual, expected_enthalpy, rtol=1e-12, atol=1e-9)
+
+
+@pytest.mark.parametrize("humidity_ratio", [0.0, 1e-10, 5e-8, 1e-7])
+def test_minimum_humidity_ratio(humidity_ratio):
+    actual = GetMoistAirEnthalpy(0.0, humidity_ratio)
+    np.testing.assert_allclose(actual, 0.2501, rtol=1e-12, atol=1e-12)
+
+
+def test_water_vapor_latent_heat_at_zero_celsius():
+    h1 = GetMoistAirEnthalpy(0.0, 0.001)
+    h2 = GetMoistAirEnthalpy(0.0, 0.003)
+    latent_heat = (h2 - h1) / 0.002
+    np.testing.assert_allclose(latent_heat, 2501000.0, rtol=1e-12)
+
+
+@pytest.mark.parametrize("humidity_ratio", [0.001, 0.010, 0.025])
+def test_specific_heat_at_constant_humidity_ratio(humidity_ratio):
+    h1 = GetMoistAirEnthalpy(30.0, humidity_ratio)
+    h2 = GetMoistAirEnthalpy(50.0, humidity_ratio)
+    specific_heat = (h2 - h1) / 20.0
+    expected = 1006.0 + 1860.0 * humidity_ratio
+    np.testing.assert_allclose(specific_heat, expected, rtol=1e-12)
+
+
+@pytest.mark.parametrize("humidity_ratio", [-1e-12, -1e-7, -0.001, -1.0])
+def test_negative_humidity_ratio_raises_value_error(humidity_ratio):
+    with pytest.raises(ValueError):
+        GetMoistAirEnthalpy(25.0, humidity_ratio)
+tokens used
+5,098

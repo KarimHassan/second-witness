@@ -1,0 +1,140 @@
+"""The commands, run as a user runs them. No test here calls a model."""
+
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+from secondwitness import evaluate, gen, run, witness
+from secondwitness.faults import Fault
+
+DOCUMENTED = '''def area(w, h):
+    """Area of a rectangle: w * h."""
+    secret = w + h
+    return secret
+
+
+def bare(w, h):
+    return w * h
+'''
+REPLY = '''```python
+from toy import area
+
+def test_agrees():
+    assert area(2, 2) == 4
+
+def test_disagrees():
+    # 3 * 4 = 12
+    assert area(3, 4) == 12
+```'''
+
+
+@pytest.fixture
+def toy(tmp_path, monkeypatch):
+    (tmp_path / "toy.py").write_text(DOCUMENTED)
+    monkeypatch.chdir(tmp_path)
+    return tmp_path
+
+
+@pytest.fixture
+def author(monkeypatch):
+    """Stands in for the assistant and keeps what it was shown."""
+    seen = []
+
+    def reply(prompt, model, effort, cwd, timeout):
+        seen.append((prompt, os.listdir(cwd)))
+        return REPLY, ""
+    monkeypatch.setitem(gen.BACKENDS, "claude", reply)
+    return seen
+
+
+def test_witness_reports_a_disagreement(toy, author, capsys):
+    assert witness.main(["toy.py", "", "area", "--model", "any"]) == 1
+    out = capsys.readouterr().out
+    assert "1 agree, 1 disagree" in out
+    assert "test_disagrees" in out and "12" in out and "7" in out
+
+
+def test_the_author_never_sees_the_code(toy, author):
+    witness.main(["toy.py", "", "area", "--model", "any"])
+    prompt, directory = author[0]
+    assert "Area of a rectangle" in prompt
+    assert "secret" not in prompt
+    assert directory == []
+
+
+def test_saved_tests_run_again_without_a_model(toy, author, capsys):
+    witness.main(["toy.py", "", "area", "--model", "any"])
+    (toy / "toy.py").write_text(DOCUMENTED.replace("w + h", "w * h"))
+    assert witness.main(["toy.py", "", "area", "--tests", "witness_tests.py"]) == 0
+    assert len(author) == 1
+    assert "2 agree, 0 disagree" in capsys.readouterr().out
+
+
+def test_no_documentation_is_refused(toy, author):
+    with pytest.raises(SystemExit, match="no documentation"):
+        witness.main(["toy.py", "", "bare", "--model", "any"])
+    assert author == []
+
+
+def test_the_copy_wins_over_an_installed_library(toy, tmp_path, monkeypatch):
+    """The library under test usually sits in the same site-packages as this tool."""
+    installed = tmp_path / "installed"
+    installed.mkdir()
+    (installed / "toy.py").write_text("def area(w, h):\n    return -1\n")
+    monkeypatch.setenv("PYTHONPATH", str(installed))
+    (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 7\n")
+    data, err = run.run_detailed("t.py", str(toy), "toy", sys.executable, 60)
+    assert err is None and list(data["tests"].values()) == [True]
+
+
+@pytest.fixture
+def catalogue(toy, monkeypatch):
+    fault = Fault("area-minus", "", "area", "w + h", "w - h", "sign", "", "toy")
+    monkeypatch.setattr(run, "FAULTS", [fault])
+    monkeypatch.setattr(evaluate, "FAULTS", [fault])
+    return toy
+
+
+def test_audit(catalogue, capsys):
+    (catalogue / "t.py").write_text(
+        "from toy import area\n\ndef test_a():\n    assert area(3, 4) == 7\n")
+    args = ["t.py", "--package", "toy", "--site-packages", str(catalogue)]
+    assert run.main(args + ["--json", "out.json"]) == 0
+    assert "mistakes caught: 1/1" in capsys.readouterr().out
+    assert json.loads((catalogue / "out.json").read_text())["rows"][0]["verdict"] == "revealing"
+    with pytest.raises(SystemExit):
+        run.main(args + ["--faults", "no-such-mistake"])
+
+
+def test_audit_refuses_a_library_that_does_not_match(catalogue):
+    (catalogue / "toy.py").write_text(DOCUMENTED.replace("w + h", "h + w"))
+    (catalogue / "t.py").write_text(
+        "from toy import area\n\ndef test_a():\n    assert area(3, 4) == 7\n")
+    with pytest.raises(SystemExit, match="could not audit"):
+        run.main(["t.py", "--package", "toy", "--site-packages", str(catalogue)])
+
+
+def test_pilot_check_notices_a_changed_verdict(catalogue, capsys):
+    (catalogue / "gen").mkdir()
+    (catalogue / "gen" / "test_x.py").write_text(
+        "# generated: m / informed / area-minus\n"
+        "from toy import area\n\ndef test_a():\n    assert area(3, 4) == 7\n")
+    args = ["--gen", "gen", "--site-packages", str(catalogue)]
+    assert evaluate.main(args + ["--out", "saved.json"]) == 0
+    assert evaluate.main(args + ["--check", "saved.json"]) == 0
+    cells = json.loads((catalogue / "saved.json").read_text())
+    cells[0]["revealing"] = []
+    (catalogue / "saved.json").write_text(json.dumps(cells))
+    assert evaluate.main(args + ["--check", "saved.json"]) == 1
+
+
+def test_the_command_and_its_instruction_file():
+    def sw(*args):
+        return subprocess.run([sys.executable, "-m", "secondwitness", *args],
+                              capture_output=True, text=True)
+    assert sw("--help").returncode == 0
+    assert sw("nonsense").returncode == 2
+    assert "name: second-witness" in sw("instructions").stdout

@@ -1,0 +1,301 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.irradiance`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def erbs(ghi, zenith, datetime_or_doy, min_cos_zenith=0.065, max_zenith=87):
+    """
+    Estimate DNI and DHI from GHI using the Erbs model.
+
+    The Erbs model [1]_ estimates the diffuse fraction DF from global
+    horizontal irradiance through an empirical relationship between DF
+    and the ratio of GHI to extraterrestrial irradiance, Kt. The
+    function uses the diffuse fraction to compute DHI as
+
+    .. math::
+
+        DHI = DF \times GHI
+
+    DNI is then estimated as
+
+    .. math::
+
+        DNI = (GHI - DHI)/\cos(Z)
+
+    where Z is the zenith angle.
+
+    Parameters
+    ----------
+    ghi: numeric
+        Global horizontal irradiance. See :term:`ghi`. [Wm⁻²]
+    zenith: numeric
+        True (not refraction-corrected) zenith angles. See
+        :term:`solar_zenith`. [°]
+    datetime_or_doy : int, float, array, pd.DatetimeIndex
+        Day of year or array of days of year e.g.
+        pd.DatetimeIndex.day_of_year, or pd.DatetimeIndex.
+    min_cos_zenith : numeric, default 0.065
+        Minimum value of cos(zenith) to allow when calculating global
+        clearness index `kt`. Equivalent to zenith = 86.273°.
+    max_zenith : numeric, default 87
+        Maximum value of zenith to allow in DNI calculation. DNI will be
+        set to 0 for times with zenith values greater than ``max_zenith``. [°]
+
+    Returns
+    -------
+    data : dict or DataFrame
+        Contains the following keys/columns:
+
+        * ``dni``: the modeled direct normal irradiance. [Wm⁻²]
+        * ``dhi``: the modeled diffuse horizontal irradiance [Wm⁻²].
+        * ``kt``: Ratio of global to extraterrestrial irradiance
+          on a horizontal plane. [unitless]
+
+    References
+    ----------
+    .. [1] D. G. Erbs, S. A. Klein and J. A. Duffie, Estimation of the
+       diffuse radiation fraction for hourly, daily and monthly-average
+       global radiation, Solar Energy 28(4), pp 293-302, 1982. Eq. 1
+
+    See also
+    --------
+    dirint
+    disc
+    orgill_hollands
+    boland
+    """
+    dni_extra = get_extra_radiation(datetime_or_doy)
+
+    kt = clearness_index(ghi, zenith, dni_extra, min_cos_zenith=min_cos_zenith,
+                         max_clearness_index=1)
+
+    # For Kt <= 0.22, set the diffuse fraction
+    df = 1 - 0.09*kt
+
+    # For Kt > 0.22 and Kt <= 0.8, set the diffuse fraction
+    df = np.where((kt > 0.22) & (kt <= 0.8),
+                  0.9511 - 0.1604*kt + 4.388*kt**2 -
+                  16.638*kt**3 + 12.636*kt**4,
+                  df)
+
+    # For Kt > 0.8, set the diffuse fraction
+    df = np.where(kt > 0.8, 0.165, df)
+
+    dhi = df * ghi
+
+    dni = (ghi - dhi) / tools.cosd(zenith)
+    bad_values = (zenith > max_zenith) | (ghi < 0) | (dni < 0)
+    dni = np.where(bad_values, 0, dni)
+    # ensure that closure relationship remains valid
+    dhi = np.where(bad_values, ghi, dhi)
+
+    data = {}
+    data['dni'] = dni
+    data['dhi'] = dhi
+    data['kt'] = kt
+
+    if isinstance(datetime_or_doy, pd.DatetimeIndex):
+        data = pd.DataFrame(data, index=datetime_or_doy)
+
+    return data
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+```python
+import numpy as np
+import pytest
+
+from pvlib.irradiance import erbs
+
+SOLAR_CONSTANT = 1366.1
+
+
+def _extra_radiation(doy):
+    # Spencer (1971) extraterrestrial irradiance, independent of the library.
+    b = 2.0 * np.pi * (np.asarray(doy, dtype=float) - 1.0) / 365.0
+    e0 = (1.00011 + 0.034221 * np.cos(b) + 0.00128 * np.sin(b)
+          + 0.000719 * np.cos(2.0 * b) + 0.000077 * np.sin(2.0 * b))
+    return SOLAR_CONSTANT * e0
+
+
+def _ghi_for_kt(kt, zenith, doy):
+    return kt * _extra_radiation(doy) * np.cos(np.radians(zenith))
+
+
+def _df_reference(kt):
+    # Erbs et al. (1982), Eq. 1, written independently of the implementation.
+    kt = np.asarray(kt, dtype=float)
+    low = 1.0 - 0.09 * kt
+    mid = (0.9511 - 0.1604 * kt + 4.388 * kt**2
+           - 16.638 * kt**3 + 12.636 * kt**4)
+    high = np.full_like(kt, 0.165)
+    return np.where(kt <= 0.22, low, np.where(kt <= 0.8, mid, high))
+
+
+DOY = 172
+
+
+def test_returns_dict_with_expected_keys():
+    ghi = _ghi_for_kt(0.5, 30.0, DOY)
+    out = erbs(ghi, 30.0, DOY)
+    assert isinstance(out, dict)
+    assert set(out.keys()) == {"dni", "dhi", "kt"}
+
+
+@pytest.mark.parametrize("zenith", [0.0, 30.0, 60.0, 75.0])
+def test_kt_matches_definition(zenith):
+    ghi = _ghi_for_kt(0.5, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    expected = ghi / (_extra_radiation(DOY) * np.cos(np.radians(zenith)))
+    assert float(out["kt"]) == pytest.approx(float(expected), rel=1e-4)
+
+
+@pytest.mark.parametrize("kt_target", [0.1, 0.5, 0.9])
+def test_kt_recovers_target_value(kt_target):
+    zenith = 30.0
+    ghi = _ghi_for_kt(kt_target, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    assert float(out["kt"]) == pytest.approx(kt_target, rel=1e-3)
+
+
+@pytest.mark.parametrize("kt_target", [0.1, 0.5, 0.9])
+def test_diffuse_fraction_branch(kt_target):
+    zenith = 30.0
+    ghi = _ghi_for_kt(kt_target, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    kt = float(out["kt"])
+    expected_dhi = float(_df_reference(kt)) * ghi
+    assert float(out["dhi"]) == pytest.approx(expected_dhi, rel=1e-9)
+
+
+def test_low_kt_branch_formula():
+    zenith = 30.0
+    ghi = _ghi_for_kt(0.1, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    kt = float(out["kt"])
+    assert float(out["dhi"]) == pytest.approx((1.0 - 0.09 * kt) * ghi, rel=1e-9)
+
+
+def test_high_kt_branch_is_constant_df():
+    zenith = 30.0
+    ghi = _ghi_for_kt(0.9, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    assert float(out["dhi"]) == pytest.approx(0.165 * ghi, rel=1e-9)
+
+
+def test_polynomial_branch_over_range():
+    zenith = 40.0
+    kt_targets = np.linspace(0.25, 0.79, 25)
+    ghi = _ghi_for_kt(kt_targets, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    kt = np.asarray(out["kt"], dtype=float)
+    np.testing.assert_allclose(out["dhi"], _df_reference(kt) * ghi, rtol=1e-9)
+
+
+def test_dhi_equals_df_times_ghi():
+    zenith = np.full(50, 35.0)
+    kt_targets = np.linspace(0.05, 0.95, 50)
+    ghi = _ghi_for_kt(kt_targets, 35.0, DOY)
+    out = erbs(ghi, zenith, DOY)
+    kt = np.asarray(out["kt"], dtype=float)
+    np.testing.assert_allclose(out["dhi"], _df_reference(kt) * ghi, rtol=1e-9)
+
+
+def test_dni_formula():
+    zenith = 50.0
+    ghi = _ghi_for_kt(0.6, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    expected = (ghi - float(out["dhi"])) / np.cos(np.radians(zenith))
+    assert float(out["dni"]) == pytest.approx(expected, rel=1e-9)
+
+
+def test_closure_relation():
+    zenith = np.linspace(10.0, 80.0, 40)
+    kt_targets = np.linspace(0.1, 0.95, 40)
+    ghi = _ghi_for_kt(kt_targets, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    recon = np.asarray(out["dni"]) * np.cos(np.radians(zenith)) + np.asarray(out["dhi"])
+    np.testing.assert_allclose(recon, ghi, rtol=1e-9, atol=1e-9)
+
+
+def test_default_max_zenith_zeroes_dni():
+    zenith = 88.0
+    ghi = 400.0
+    out = erbs(ghi, zenith, DOY)
+    assert float(out["dni"]) == 0.0
+    assert float(out["dhi"]) == pytest.approx(ghi, rel=1e-12)
+
+
+def test_custom_max_zenith_zeroes_dni():
+    zenith = 70.0
+    ghi = _ghi_for_kt(0.5, zenith, DOY)
+    out = erbs(ghi, zenith, DOY, max_zenith=60)
+    assert float(out["dni"]) == 0.0
+    assert float(out["dhi"]) == pytest.approx(ghi, rel=1e-12)
+
+
+def test_dni_retained_below_max_zenith():
+    zenith = 70.0
+    ghi = _ghi_for_kt(0.5, zenith, DOY)
+    out = erbs(ghi, zenith, DOY, max_zenith=80)
+    assert float(out["dni"]) > 0.0
+
+
+def test_negative_ghi_gives_zero_dni_and_dhi_equal_ghi():
+    zenith = 30.0
+    ghi = -5.0
+    out = erbs(ghi, zenith, DOY)
+    assert float(out["dni"]) == 0.0
+    assert float(out["dhi"]) == pytest.approx(ghi, rel=1e-12)
+
+
+def test_min_cos_zenith_clamp():
+    # cos(89 deg) is below 0.065, so kt must use the clamped denominator.
+    zenith = 89.0
+    ghi = _ghi_for_kt(0.3, 0.0, DOY) * 0.065
+    out = erbs(ghi, zenith, DOY, max_zenith=90)
+    assert float(out["kt"]) == pytest.approx(0.3, rel=1e-3)
+    assert float(out["dhi"]) == pytest.approx(float(_df_reference(0.3)) * ghi, rel=1e-9)
+
+
+def test_max_clearness_index_cap():
+    zenith = 30.0
+    ghi = 1.5 * _extra_radiation(DOY) * np.cos(np.radians(zenith))
+    out = erbs(ghi, zenith, DOY)
+    assert float(out["kt"]) == pytest.approx(1.0, rel=1e-12)
+    assert float(out["dhi"]) == pytest.approx(0.165 * ghi, rel=1e-9)
+
+
+def test_array_matches_scalar_calls():
+    zeniths = np.array([20.0, 45.0, 65.0, 85.0])
+    kts = np.array([0.15, 0.4, 0.7, 0.9])
+    ghi = _ghi_for_kt(kts, zeniths, DOY)
+    out = erbs(ghi, zeniths, DOY)
+    for i in range(len(kts)):
+        single = erbs(float(ghi[i]), float(zeniths[i]), DOY)
+        assert float(out["dni"][i]) == pytest.approx(float(single["dni"]), rel=1e-12)
+        assert float(out["dhi"][i]) == pytest.approx(float(single["dhi"]), rel=1e-12)
+        assert float(out["kt"][i]) == pytest.approx(float(single["kt"]), rel=1e-12)
+
+
+def test_outputs_finite_and_nonnegative_for_valid_inputs():
+    zenith = np.linspace(5.0, 85.0, 60)
+    kt_targets = np.linspace(0.05, 0.95, 60)
+    ghi = _ghi_for_kt(kt_targets, zenith, DOY)
+    out = erbs(ghi, zenith, DOY)
+    for key in ("dni", "dhi", "kt"):
+        assert np.all(np.isfinite(np.asarray(out[key], dtype=float)))
+    assert np.all(np.asarray(out["dni"]) >= 0.0)
+    assert np.all(np.asarray(out["dhi"]) >= 0.0)
+```
+
+=====STDERR=====

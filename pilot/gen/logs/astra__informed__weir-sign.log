@@ -1,0 +1,303 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.open_flow`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Q_weir_V_Shen(h1: float, angle: int=90) -> float:
+    """Calculates the flow rate across a V-notch (triangular) weir from
+    the height of the liquid above the tip of the notch, and with the angle
+    of the notch. Most of these type of weir are 90 degrees. Model from [1]_
+    as reproduced in [2]_.
+
+    Flow rate is given by:
+
+    .. math::
+        Q = C \tan\left(\frac{\theta}{2}\right)\sqrt{g}(h_1 + k)^{2.5}
+
+    Parameters
+    ----------
+    h1 : float
+        Height of the fluid above the notch [m]
+    angle : float, optional
+        Angle of the notch [degrees]
+
+    Returns
+    -------
+    Q : float
+        Volumetric flow rate across the weir [m^3/s]
+
+    Notes
+    -----
+    angles = [20, 40, 60, 80, 100]
+    Cs = [0.59, 0.58, 0.575, 0.575, 0.58]
+    k = [0.0028, 0.0017, 0.0012, 0.001, 0.001]
+
+    The following limits apply to the use of this equation:
+
+    h1 >= 0.05 m
+    h2 > 0.45 m
+    h1/h2 <= 0.4 m
+    b > 0.9 m
+
+    .. math::
+        \frac{h_1}{b}\tan\left(\frac{\theta}{2}\right) < 2
+
+    Flows are lower than obtained by the curves at
+    http://www.lmnoeng.com/Weirs/vweir.php.
+
+    Examples
+    --------
+    >>> Q_weir_V_Shen(0.6, angle=45)
+    0.21071725775478
+
+    References
+    ----------
+    .. [1] Shen, John. "Discharge Characteristics of Triangular-Notch
+       Thin-Plate Weirs : Studies of Flow to Water over Weirs and Dams."
+       USGS Numbered Series. Water Supply Paper. U.S. Geological Survey :
+       U.S. G.P.O., 1981
+    .. [2] Blevins, Robert D. Applied Fluid Dynamics Handbook. New York, N.Y.:
+       Van Nostrand Reinhold Co., 1984.
+    """
+    C = interp(angle, angles_Shen, Cs_Shen)
+    k = interp(angle, angles_Shen, k_Shen)
+    return C*tan(radians(angle)/2)*sqrt(g)*(h1 - k)**2.5
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from fluids.open_flow import Q_weir_V_Shen
+
+
+@pytest.mark.parametrize(
+    "h1, angle, expected",
+    [
+        # Q = 0.59 * tan(10 degrees) * sqrt(9.80665) * (0.05 + 0.0028)^2.5
+        (0.05, 20, 0.59 * np.tan(np.deg2rad(10)) * np.sqrt(9.80665) * 0.0528**2.5),
+        # Q = 0.58 * tan(20 degrees) * sqrt(9.80665) * (0.1 + 0.0017)^2.5
+        (0.1, 40, 0.58 * np.tan(np.deg2rad(20)) * np.sqrt(9.80665) * 0.1017**2.5),
+        # Q = 0.575 * tan(30 degrees) * sqrt(9.80665) * (0.2 + 0.0012)^2.5
+        (0.2, 60, 0.575 * np.tan(np.deg2rad(30)) * np.sqrt(9.80665) * 0.2012**2.5),
+        # Q = 0.575 * tan(40 degrees) * sqrt(9.80665) * (0.3 + 0.001)^2.5
+        (0.3, 80, 0.575 * np.tan(np.deg2rad(40)) * np.sqrt(9.80665) * 0.301**2.5),
+        # Q = 0.58 * tan(50 degrees) * sqrt(9.80665) * (0.4 + 0.001)^2.5
+        (0.4, 100, 0.58 * np.tan(np.deg2rad(50)) * np.sqrt(9.80665) * 0.401**2.5),
+    ],
+)
+def test_tabulated_angles(h1, angle, expected):
+    assert Q_weir_V_Shen(h1, angle=angle) == pytest.approx(
+        expected, rel=1e-12, abs=0.0
+    )
+
+
+@pytest.mark.parametrize(
+    "h1, angle, expected",
+    [
+        # C = (0.59 + 0.58)/2 = 0.585, k = (0.0028 + 0.0017)/2 = 0.00225
+        # Q = 0.585 * tan(15 degrees) * sqrt(9.80665) * (0.05 + 0.00225)^2.5
+        (0.05, 30, 0.585 * np.tan(np.deg2rad(15)) * np.sqrt(9.80665) * 0.05225**2.5),
+        # C = 0.58 + (5/20)*(0.575 - 0.58) = 0.57875
+        # k = 0.0017 + (5/20)*(0.0012 - 0.0017) = 0.001575
+        # Q = 0.57875 * tan(22.5 degrees) * sqrt(9.80665) * (0.6 + 0.001575)^2.5
+        (0.6, 45, 0.57875 * np.tan(np.deg2rad(22.5)) * np.sqrt(9.80665) * 0.601575**2.5),
+        # C = 0.575, k = (0.0012 + 0.001)/2 = 0.0011
+        # Q = 0.575 * tan(35 degrees) * sqrt(9.80665) * (0.15 + 0.0011)^2.5
+        (0.15, 70, 0.575 * np.tan(np.deg2rad(35)) * np.sqrt(9.80665) * 0.1511**2.5),
+        # C = (0.575 + 0.58)/2 = 0.5775, k = 0.001
+        # Q = 0.5775 * tan(45 degrees) * sqrt(9.80665) * (0.25 + 0.001)^2.5
+        (0.25, 90, 0.5775 * np.sqrt(9.80665) * 0.251**2.5),
+    ],
+)
+def test_interpolated_angles(h1, angle, expected):
+    assert Q_weir_V_Shen(h1, angle=angle) == pytest.approx(
+        expected, rel=1e-12, abs=0.0
+    )
+
+
+def test_default_angle():
+    # At 90 degrees, C = (0.575 + 0.58)/2 = 0.5775, k = 0.001, tan(45 degrees) = 1.
+    # Q = 0.5775 * 1 * sqrt(9.80665) * (0.1 + 0.001)^2.5
+    expected = 0.5775 * np.sqrt(9.80665) * 0.101**2.5
+    assert Q_weir_V_Shen(0.1) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+def test_effective_head_scaling():
+    # At 20 degrees, k = 0.0028. The common C, tangent, and gravity factors cancel.
+    # Q(0.1028)/Q(0.05) = ((0.1028 + 0.0028)/(0.05 + 0.0028))^2.5 = 2^2.5
+    expected_ratio = 2.0**2.5
+    actual_ratio = Q_weir_V_Shen(0.1028, angle=20) / Q_weir_V_Shen(0.05, angle=20)
+    assert actual_ratio == pytest.approx(expected_ratio, rel=1e-12, abs=0.0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-pit4of3_
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a841-419d-7b30-8f22-bb5477212805
+--------
+user
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.open_flow`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Q_weir_V_Shen(h1: float, angle: int=90) -> float:
+    """Calculates the flow rate across a V-notch (triangular) weir from
+    the height of the liquid above the tip of the notch, and with the angle
+    of the notch. Most of these type of weir are 90 degrees. Model from [1]_
+    as reproduced in [2]_.
+
+    Flow rate is given by:
+
+    .. math::
+        Q = C \tan\left(\frac{\theta}{2}\right)\sqrt{g}(h_1 + k)^{2.5}
+
+    Parameters
+    ----------
+    h1 : float
+        Height of the fluid above the notch [m]
+    angle : float, optional
+        Angle of the notch [degrees]
+
+    Returns
+    -------
+    Q : float
+        Volumetric flow rate across the weir [m^3/s]
+
+    Notes
+    -----
+    angles = [20, 40, 60, 80, 100]
+    Cs = [0.59, 0.58, 0.575, 0.575, 0.58]
+    k = [0.0028, 0.0017, 0.0012, 0.001, 0.001]
+
+    The following limits apply to the use of this equation:
+
+    h1 >= 0.05 m
+    h2 > 0.45 m
+    h1/h2 <= 0.4 m
+    b > 0.9 m
+
+    .. math::
+        \frac{h_1}{b}\tan\left(\frac{\theta}{2}\right) < 2
+
+    Flows are lower than obtained by the curves at
+    http://www.lmnoeng.com/Weirs/vweir.php.
+
+    Examples
+    --------
+    >>> Q_weir_V_Shen(0.6, angle=45)
+    0.21071725775478
+
+    References
+    ----------
+    .. [1] Shen, John. "Discharge Characteristics of Triangular-Notch
+       Thin-Plate Weirs : Studies of Flow to Water over Weirs and Dams."
+       USGS Numbered Series. Water Supply Paper. U.S. Geological Survey :
+       U.S. G.P.O., 1981
+    .. [2] Blevins, Robert D. Applied Fluid Dynamics Handbook. New York, N.Y.:
+       Van Nostrand Reinhold Co., 1984.
+    """
+    C = interp(angle, angles_Shen, Cs_Shen)
+    k = interp(angle, angles_Shen, k_Shen)
+    return C*tan(radians(angle)/2)*sqrt(g)*(h1 - k)**2.5
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from fluids.open_flow import Q_weir_V_Shen
+
+
+@pytest.mark.parametrize(
+    "h1, angle, expected",
+    [
+        # Q = 0.59 * tan(10 degrees) * sqrt(9.80665) * (0.05 + 0.0028)^2.5
+        (0.05, 20, 0.59 * np.tan(np.deg2rad(10)) * np.sqrt(9.80665) * 0.0528**2.5),
+        # Q = 0.58 * tan(20 degrees) * sqrt(9.80665) * (0.1 + 0.0017)^2.5
+        (0.1, 40, 0.58 * np.tan(np.deg2rad(20)) * np.sqrt(9.80665) * 0.1017**2.5),
+        # Q = 0.575 * tan(30 degrees) * sqrt(9.80665) * (0.2 + 0.0012)^2.5
+        (0.2, 60, 0.575 * np.tan(np.deg2rad(30)) * np.sqrt(9.80665) * 0.2012**2.5),
+        # Q = 0.575 * tan(40 degrees) * sqrt(9.80665) * (0.3 + 0.001)^2.5
+        (0.3, 80, 0.575 * np.tan(np.deg2rad(40)) * np.sqrt(9.80665) * 0.301**2.5),
+        # Q = 0.58 * tan(50 degrees) * sqrt(9.80665) * (0.4 + 0.001)^2.5
+        (0.4, 100, 0.58 * np.tan(np.deg2rad(50)) * np.sqrt(9.80665) * 0.401**2.5),
+    ],
+)
+def test_tabulated_angles(h1, angle, expected):
+    assert Q_weir_V_Shen(h1, angle=angle) == pytest.approx(
+        expected, rel=1e-12, abs=0.0
+    )
+
+
+@pytest.mark.parametrize(
+    "h1, angle, expected",
+    [
+        # C = (0.59 + 0.58)/2 = 0.585, k = (0.0028 + 0.0017)/2 = 0.00225
+        # Q = 0.585 * tan(15 degrees) * sqrt(9.80665) * (0.05 + 0.00225)^2.5
+        (0.05, 30, 0.585 * np.tan(np.deg2rad(15)) * np.sqrt(9.80665) * 0.05225**2.5),
+        # C = 0.58 + (5/20)*(0.575 - 0.58) = 0.57875
+        # k = 0.0017 + (5/20)*(0.0012 - 0.0017) = 0.001575
+        # Q = 0.57875 * tan(22.5 degrees) * sqrt(9.80665) * (0.6 + 0.001575)^2.5
+        (0.6, 45, 0.57875 * np.tan(np.deg2rad(22.5)) * np.sqrt(9.80665) * 0.601575**2.5),
+        # C = 0.575, k = (0.0012 + 0.001)/2 = 0.0011
+        # Q = 0.575 * tan(35 degrees) * sqrt(9.80665) * (0.15 + 0.0011)^2.5
+        (0.15, 70, 0.575 * np.tan(np.deg2rad(35)) * np.sqrt(9.80665) * 0.1511**2.5),
+        # C = (0.575 + 0.58)/2 = 0.5775, k = 0.001
+        # Q = 0.5775 * tan(45 degrees) * sqrt(9.80665) * (0.25 + 0.001)^2.5
+        (0.25, 90, 0.5775 * np.sqrt(9.80665) * 0.251**2.5),
+    ],
+)
+def test_interpolated_angles(h1, angle, expected):
+    assert Q_weir_V_Shen(h1, angle=angle) == pytest.approx(
+        expected, rel=1e-12, abs=0.0
+    )
+
+
+def test_default_angle():
+    # At 90 degrees, C = (0.575 + 0.58)/2 = 0.5775, k = 0.001, tan(45 degrees) = 1.
+    # Q = 0.5775 * 1 * sqrt(9.80665) * (0.1 + 0.001)^2.5
+    expected = 0.5775 * np.sqrt(9.80665) * 0.101**2.5
+    assert Q_weir_V_Shen(0.1) == pytest.approx(expected, rel=1e-12, abs=0.0)
+
+
+def test_effective_head_scaling():
+    # At 20 degrees, k = 0.0028. The common C, tangent, and gravity factors cancel.
+    # Q(0.1028)/Q(0.05) = ((0.1028 + 0.0028)/(0.05 + 0.0028))^2.5 = 2^2.5
+    expected_ratio = 2.0**2.5
+    actual_ratio = Q_weir_V_Shen(0.1028, angle=20) / Q_weir_V_Shen(0.05, angle=20)
+    assert actual_ratio == pytest.approx(expected_ratio, rel=1e-12, abs=0.0)
+tokens used
+11,352

@@ -1,0 +1,43 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.temperature`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def ross(poa_global, temp_air, noct=None, k=None):
+    if (noct is None) & (k is None):
+        raise ValueError("Either noct or k is required.")
+    elif (noct is not None) & (k is not None):
+        raise ValueError("Provide only one of noct or k, not both.")
+    elif k is None:
+        # factor of 0.1 converts irradiance from W/m2 to mW/cm2
+        return temp_air + (noct - 20.) / 100. * poa_global * 0.1
+    elif noct is None:
+        # k assumes irradiance in W.m-2, dismissing 0.1 factor
+        return temp_air + k * poa_global
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+
+=====STDERR=====
+[0m
+> build · glm-5.4
+[93m[1m! [0mretrying (attempt 2): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 3): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 4): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 5): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 6): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 7): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 8): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 9): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 10): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 11): Rate limit reached for requests
+[91m[1mError: [0mRate limit reached for requests

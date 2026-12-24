@@ -1,0 +1,411 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.temperature`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def pvsyst_cell(poa_global, temp_air, wind_speed=1.0, u_c=29.0, u_v=0.0,
+                module_efficiency=0.1, alpha_absorption=0.9):
+    """
+    Calculate cell temperature using an empirical heat loss factor model
+    as implemented in PVsyst.
+
+    Parameters
+    ----------
+    poa_global : numeric
+        Total incident irradiance. [Wm⁻²]
+
+    temp_air : numeric
+        Ambient dry bulb temperature. [°C]
+
+    wind_speed : numeric, default 1.0
+        Wind speed measured at the same height for which the wind loss factor
+        was determined. [m/s] The default value 1.0 m/s is the wind speed at
+        module height used to determine NOCT.
+
+    u_c : float, default 29.0
+        Combined heat loss factor coefficient. [Wm⁻²°C⁻¹] The default value is
+        representative of freestanding modules with the rear surfaces exposed
+        to open air (e.g., rack mounted). Parameter :math:`U_{c}` in
+        :eq:`pvsyst`.
+
+    u_v : float, default 0.0
+        Combined heat loss factor influenced by wind. [Wm⁻²°C⁻¹(m/s)⁻¹]
+        Parameter :math:`U_{v}` in :eq:`pvsyst`.
+
+    module_efficiency : numeric, default 0.1
+        Module external efficiency as a fraction. [unitless] Parameter
+        :math:`\eta_{m}` in :eq:`pvsyst`. Calculate as
+        :math:`\eta_{m} = DC\ power / (POA\ irradiance \times module\ area)`.
+
+    alpha_absorption : numeric, default 0.9
+        Absorption coefficient. [unitless] Parameter :math:`\alpha` in
+        :eq:`pvsyst`.
+
+    Returns
+    -------
+    numeric
+        Cell temperature. [°C]
+
+    Notes
+    -----
+    The Pvsyst model for cell temperature :math:`T_{C}` is given by
+
+    .. math::
+       :label: pvsyst
+
+        T_{C} = T_{a} + \frac{\alpha E (1 - \eta_{m})}{U_{c} + U_{v} \times WS}
+
+    Inputs to the model are plane-of-array irradiance :math:`E` (Wm⁻²), ambient
+    air temperature :math:`T_{a}` (°C) and wind speed :math:`WS` (m/s). Model
+    output is cell temperature :math:`T_{C}`. Model parameters depend both on
+    the module construction and its mounting. Parameters are provided in
+    [1]_ for open (freestanding), close (insulated), and intermediate
+    (semi_integrated) mounting configurations, and are coded for convenience in
+    :data:`~pvlib.temperature.TEMPERATURE_MODEL_PARAMETERS`. The heat loss
+    factors provided represent the combined effect of convection, radiation and
+    conduction, and their values are experimentally determined.
+
+    +-----------------+---------------+---------------+
+    | Mounting        | :math:`U_{c}` | :math:`U_{v}` |
+    +=================+===============+===============+
+    | freestanding    | 29.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | insulated       | 15.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | semi_integrated | 20.0          | 0.0           |
+    +-----------------+---------------+---------------+
+
+    Mounting cases can be described in terms of air flow across and around the
+    rear-facing surface of the module:
+
+    * "freestanding" refers to mounting that allows relatively free air
+      circulation around the modules. This case is typical of ground-mounted
+      systems on tilted, fixed racking or single axis trackers.
+    * "insulated" refers to mounting with air flow across only the front
+      surface. This case is typical of roof-mounted systems with no gap
+      behind the module.
+
+    References
+    ----------
+    .. [1] "PVsyst 7 Help", [Online]. Available:
+       https://www.pvsyst.com/help/index.html?thermal_loss.htm.
+       [Accessed: 30-Jan-2024].
+
+    .. [2] Faiman, D. (2008). "Assessing the outdoor operating temperature of
+       photovoltaic modules." Progress in Photovoltaics 16(4): 307-315.
+
+    Examples
+    --------
+    >>> from pvlib.temperature import pvsyst_cell, TEMPERATURE_MODEL_PARAMETERS
+    >>> params = TEMPERATURE_MODEL_PARAMETERS['pvsyst']['freestanding']
+    >>> pvsyst_cell(1000, 10, **params)
+    37.93103448275862
+    """
+    total_loss_factor = u_c + u_v * wind_speed
+    heat_input = poa_global * alpha_absorption * (1 + module_efficiency)
+    temp_difference = heat_input / total_loss_factor
+    return temp_air + temp_difference
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+
+=====STDERR=====
+[0m
+> build · glm-5.4
+[0m$ [0mls -la ~/Project/Challanges/catalyst-fund/second-witness && python -c "import pvlib, inspect; print(pvlib.__version__); print(pvlib.__file__); print(inspect.getsource(pvlib.temperature.pvsyst_cell))"
+total 48
+drwxr-xr-x@ 13 user  staff   416 Dec 24 15:27 .
+drwxr-xr-x@  5 user  staff   160 Dec 24 15:14 ..
+-rw-r--r--@  1 user  staff  6148 Dec 24 15:14 .DS_Store
+drwxr-xr-x@ 10 user  staff   320 Dec 24 15:03 .git
+-rw-r--r--@  1 user  staff    39 Dec 24 15:27 .gitignore
+-rw-r--r--@  1 user  staff   108 Dec 24 15:10 .pkgpath
+drwxr-xr-x@  8 user  staff   256 Dec 24 15:03 .venv
+drwxr-xr-x@ 23 user  staff   736 Dec 24 15:28 gen
+-rw-r--r--@  1 user  staff   824 Dec 24 15:28 gen-astra.log
+drwxr-xr-x@  9 user  staff   288 Dec 24 15:15 gen-discarded-leaky-cwd
+-rw-r--r--@  1 user  staff    61 Dec 24 15:27 gen-glm.log
+drwxr-xr-x@ 10 user  staff   320 Dec 24 15:10 secondwitness
+drwxr-xr-x@  3 user  staff    96 Dec 24 15:07 tests
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pvlib'
+> build · glm-5.4
+[0m$ [0mcat .pkgpath; echo; cat .gitignore; echo; ls .venv/bin | head -30; .venv/bin/python -c "import pvlib, inspect; print(pvlib.__version__); print(pvlib.__file__); print(inspect.getsource(pvlib.temperature.pvsyst_cell))"
+~/Project/Challanges/catalyst-fund/second-witness/.venv/lib/python3.14/site-packages/pvlib
+
+.venv/
+.pkgpath
+.DS_Store
+__pycache__/
+
+activate
+activate.bat
+activate.csh
+activate.fish
+activate.nu
+activate.ps1
+activate_this.py
+deactivate.bat
+f2py
+idna
+normalizer
+numpy-config
+py.test
+pydoc.bat
+pygmentize
+pytest
+python
+python3
+python3.14
+0.16.2
+~/Project/Challanges/catalyst-fund/second-witness/.venv/lib/python3.14/site-packages/pvlib/__init__.py
+def pvsyst_cell(poa_global, temp_air, wind_speed=1.0, u_c=29.0, u_v=0.0,
+                module_efficiency=0.1, alpha_absorption=0.9):
+    r"""
+    Calculate cell temperature using an empirical heat loss factor model
+    as implemented in PVsyst.
+
+    Parameters
+    ----------
+    poa_global : numeric
+        Total incident irradiance. [Wm⁻²]
+
+    temp_air : numeric
+        Ambient dry bulb temperature. [°C]
+
+    wind_speed : numeric, default 1.0
+        Wind speed measured at the same height for which the wind loss factor
+        was determined. [m/s] The default value 1.0 m/s is the wind speed at
+        module height used to determine NOCT.
+
+    u_c : float, default 29.0
+        Combined heat loss factor coefficient. [Wm⁻²°C⁻¹] The default value is
+        representative of freestanding modules with the rear surfaces exposed
+        to open air (e.g., rack mounted). Parameter :math:`U_{c}` in
+        :eq:`pvsyst`.
+
+    u_v : float, default 0.0
+        Combined heat loss factor influenced by wind. [Wm⁻²°C⁻¹(m/s)⁻¹]
+        Parameter :math:`U_{v}` in :eq:`pvsyst`.
+
+    module_efficiency : numeric, default 0.1
+        Module external efficiency as a fraction. [unitless] Parameter
+        :math:`\eta_{m}` in :eq:`pvsyst`. Calculate as
+        :math:`\eta_{m} = DC\ power / (POA\ irradiance \times module\ area)`.
+
+    alpha_absorption : numeric, default 0.9
+        Absorption coefficient. [unitless] Parameter :math:`\alpha` in
+        :eq:`pvsyst`.
+
+    Returns
+    -------
+    numeric
+        Cell temperature. [°C]
+
+    Notes
+    -----
+    The Pvsyst model for cell temperature :math:`T_{C}` is given by
+
+    .. math::
+       :label: pvsyst
+
+        T_{C} = T_{a} + \frac{\alpha E (1 - \eta_{m})}{U_{c} + U_{v} \times WS}
+
+    Inputs to the model are plane-of-array irradiance :math:`E` (Wm⁻²), ambient
+    air temperature :math:`T_{a}` (°C) and wind speed :math:`WS` (m/s). Model
+    output is cell temperature :math:`T_{C}`. Model parameters depend both on
+    the module construction and its mounting. Parameters are provided in
+    [1]_ for open (freestanding), close (insulated), and intermediate
+    (semi_integrated) mounting configurations, and are coded for convenience in
+    :data:`~pvlib.temperature.TEMPERATURE_MODEL_PARAMETERS`. The heat loss
+    factors provided represent the combined effect of convection, radiation and
+    conduction, and their values are experimentally determined.
+
+    +-----------------+---------------+---------------+
+    | Mounting        | :math:`U_{c}` | :math:`U_{v}` |
+    +=================+===============+===============+
+    | freestanding    | 29.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | insulated       | 15.0          | 0.0           |
+    +-----------------+---------------+---------------+
+    | semi_integrated | 20.0          | 0.0           |
+    +-----------------+---------------+---------------+
+
+    Mounting cases can be described in terms of air flow across and around the
+    rear-facing surface of the module:
+
+    * "freestanding" refers to mounting that allows relatively free air
+      circulation around the modules. This case is typical of ground-mounted
+      systems on tilted, fixed racking or single axis trackers.
+    * "insulated" refers to mounting with air flow across only the front
+      surface. This case is typical of roof-mounted systems with no gap
+      behind the module.
+
+    References
+    ----------
+    .. [1] "PVsyst 7 Help", [Online]. Available:
+       https://www.pvsyst.com/help/index.html?thermal_loss.htm.
+       [Accessed: 30-Jan-2024].
+
+    .. [2] Faiman, D. (2008). "Assessing the outdoor operating temperature of
+       photovoltaic modules." Progress in Photovoltaics 16(4): 307-315.
+
+    Examples
+    --------
+    >>> from pvlib.temperature import pvsyst_cell, TEMPERATURE_MODEL_PARAMETERS
+    >>> params = TEMPERATURE_MODEL_PARAMETERS['pvsyst']['freestanding']
+    >>> pvsyst_cell(1000, 10, **params)
+    37.93103448275862
+    """  # noQA: E501
+
+    total_loss_factor = u_c + u_v * wind_speed
+    heat_input = poa_global * alpha_absorption * (1 - module_efficiency)
+    temp_difference = heat_input / total_loss_factor
+    return temp_air + temp_difference
+> build · glm-5.4
+[0m← [0mWrite /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
+Created file successfully: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
+[0m← [0mWrite /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/conftest.py
+Created file successfully: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/conftest.py
+> build · glm-5.4
+[0m$ [0mVENV=~/Project/Challanges/catalyst-fund/second-witness/.venv/bin/python
+BASE=/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check
+cp "$BASE/clean/test_pvsyst_cell.py" "$BASE/buggy/test_pvsyst_cell.py"
+"$VENV" -m pytest "$BASE/clean/test_pvsyst_cell.py" -q -p no:cacheprovider 2>&1 | tail -n 15
+"$VENV" -m pytest "$BASE/buggy/test_pvsyst_cell.py" -q -p no:cacheprovider 2>&1 | tail -n 60
+...................................................................      [100%]
+67 passed in 2.09s
+E       Mismatch at indices:
+E        [0]: 64.5 (ACTUAL), 55.5 (DESIRED)
+E        [1]: 56.25000000000001 (ACTUAL), 48.75 (DESIRED)
+E        [2]: 50.35714285714286 (ACTUAL), 43.92857142857143 (DESIRED)
+E        [3]: 45.9375 (ACTUAL), 40.3125 (DESIRED)
+E        [4]: 42.5 (ACTUAL), 37.5 (DESIRED)
+E       Max absolute difference among violations: 9.
+E       Max relative difference among violations: 0.16216216
+E        ACTUAL: array([64.5     , 56.25    , 50.357143, 45.9375  , 42.5     ])
+E        DESIRED: array([55.5     , 48.75    , 43.928571, 40.3125  , 37.5     ])
+
+/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py:327: AssertionError
+___________________________ test_integer_array_input ___________________________
+
+    def test_integer_array_input():
+        poa = np.array([0, 500, 1000], dtype=int)
+        result = pvsyst_cell(poa, 10)
+>       np.testing.assert_allclose(
+            result, [10.0, 10.0 + 405.0 / 29.0, 10.0 + 810.0 / 29.0], rtol=1e-12)
+E       AssertionError: 
+E       Not equal to tolerance rtol=1e-12, atol=0
+E       
+E       Mismatched elements: 2 / 3 (66.7%)
+E       Mismatch at indices:
+E        [1]: 27.06896551724138 (ACTUAL), 23.96551724137931 (DESIRED)
+E        [2]: 44.13793103448276 (ACTUAL), 37.93103448275862 (DESIRED)
+E       Max absolute difference among violations: 6.20689655
+E       Max relative difference among violations: 0.16363636
+E        ACTUAL: array([10.      , 27.068966, 44.137931])
+E        DESIRED: array([10.      , 23.965517, 37.931034])
+
+/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py:333: AssertionError
+=========================== short test summary info ============================
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_docstring_example
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1000-10-1.0-29.0-0.0-0.1-0.9-37.93103448275862]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1000-10-1.0-15.0-0.0-0.1-0.9-64.0]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1000-10-1.0-20.0-0.0-0.1-0.9-50.5]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[800-25-2.0-20.0-5.0-0.15-0.9-45.4]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[500--5-0.0-20.0-5.0-0.1-0.9-15.25]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1200-30-3.0-25.0-2.0-0.2-0.85-56.322580645161295]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[650--20-10.0-20.0-1.5-0.25-0.95--6.767857142857142]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1000-10-1.0-29.0-0.0-1.0-0.9-10.0]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_hand_computed_values[1000-10-1-29-0-0.1-0.9-37.93103448275862]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_matches_documented_equation_on_random_inputs
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_positional_and_keyword_arguments_agree
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_temperature_rise_is_proportional_to_irradiance
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_more_efficient_module_runs_cooler
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_temperature_rise_is_proportional_to_absorption
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_wind_cools_the_cell_when_u_v_is_positive
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_wind_term_adds_u_v_times_wind_speed_to_loss_factor
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_documented_mounting_configurations[freestanding-37.93103448275862]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_documented_mounting_configurations[insulated-64.0]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_documented_mounting_configurations[semi_integrated-50.5]
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_noct_conditions_reproduce_the_noct_temperature
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_array_inputs_return_elementwise_results_with_same_shape
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_array_irradiance_with_scalar_remaining_arguments
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_array_ambient_temperature_with_scalar_remaining_arguments
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_array_wind_speed_with_scalar_remaining_arguments
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_integer_array_input
+26 failed, 41 passed in 0.20s
+> build · glm-5.4
+[93m[1m! [0mretrying (attempt 2): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 3): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 4): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 5): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 6): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 7): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 8): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 9): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 10): Rate limit reached for requests
+[0m← [0mEdit /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
+Index: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
+===================================================================
+--- /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
++++ /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/clean/test_pvsyst_cell.py
+@@ -52,11 +52,18 @@
+     assert result == pytest.approx(10 + HEAT_INPUT_1000 / 29.0, rel=1e-12)
+ 
+ 
+ def test_default_arguments_are_the_documented_defaults():
+-    assert pvsyst_cell(1000, 10) == pytest.approx(
+-        pvsyst_cell(1000, 10, wind_speed=1.0, u_c=29.0, u_v=0.0,
+-                    module_efficiency=0.1, alpha_absorption=0.9), rel=1e-12)
++    explicit = pvsyst_cell(1000, 10, wind_speed=1.0, u_c=29.0, u_v=0.0,
++                           module_efficiency=0.1, alpha_absorption=0.9)
++    assert pvsyst_cell(1000, 10) == pytest.approx(explicit, rel=1e-12)
++    assert explicit == pytest.approx(10 + 810.0 / 29.0, rel=1e-12)
++    # default wind speed 1.0 m/s and default u_c 29.0: loss factor 29 + 4*1
++    assert pvsyst_cell(1000, 10, u_v=4.0) == pytest.approx(
++        10 + 810.0 / 33.0, rel=1e-12)
++    # default u_c 29.0 when only the wind speed is overridden: 29 + 2*3
++    assert pvsyst_cell(1000, 10, wind_speed=3.0, u_v=2.0) == pytest.approx(
++        10 + 810.0 / 35.0, rel=1e-12)
+ 
+ 
+ @pytest.mark.parametrize(
+     "poa_global, temp_air, wind_speed, u_c, u_v, eta, alpha, expected",
+
+> build · glm-5.4
+[0m$ [0mVENV=~/Project/Challanges/catalyst-fund/second-witness/.venv/bin/python
+BASE=/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check
+cp "$BASE/clean/test_pvsyst_cell.py" "$BASE/buggy/test_pvsyst_cell.py"
+"$VENV" -m pytest "$BASE/clean/test_pvsyst_cell.py" -q -p no:cacheprovider 2>&1 | tail -n 5
+"$VENV" -m pytest "$BASE/buggy/test_pvsyst_cell.py" -q -p no:cacheprovider 2>&1 | tail -n 3
+awk 'length > 79 {print FILENAME": line "NR" has "length" chars"}' "$BASE/clean/test_pvsyst_cell.py"
+"$VENV" -m pyflakes "$BASE/clean/test_pvsyst_cell.py" 2>&1 | head -n 5
+...................................................................      [100%]
+67 passed in 1.78s
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_array_wind_speed_with_scalar_remaining_arguments
+FAILED ../../../../../../private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/opencode/pvsyst_check/buggy/test_pvsyst_cell.py::test_integer_array_input
+27 failed, 40 passed in 0.20s
+~/Project/Challanges/catalyst-fund/second-witness/.venv/bin/python: No module named pyflakes
+> build · glm-5.4
+[93m[1m! [0mretrying (attempt 2): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 3): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 4): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 5): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 6): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 7): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 8): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 9): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 10): Rate limit reached for requests
+[93m[1m! [0mretrying (attempt 11): Rate limit reached for requests
+[91m[1mError: [0mRate limit reached for requests

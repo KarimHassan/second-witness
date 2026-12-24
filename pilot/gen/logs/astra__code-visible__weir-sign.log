@@ -1,0 +1,343 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.open_flow`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Q_weir_V_Shen(h1: float, angle: int=90) -> float:
+    """Calculates the flow rate across a V-notch (triangular) weir from
+    the height of the liquid above the tip of the notch, and with the angle
+    of the notch. Most of these type of weir are 90 degrees. Model from [1]_
+    as reproduced in [2]_.
+
+    Flow rate is given by:
+
+    .. math::
+        Q = C \tan\left(\frac{\theta}{2}\right)\sqrt{g}(h_1 + k)^{2.5}
+
+    Parameters
+    ----------
+    h1 : float
+        Height of the fluid above the notch [m]
+    angle : float, optional
+        Angle of the notch [degrees]
+
+    Returns
+    -------
+    Q : float
+        Volumetric flow rate across the weir [m^3/s]
+
+    Notes
+    -----
+    angles = [20, 40, 60, 80, 100]
+    Cs = [0.59, 0.58, 0.575, 0.575, 0.58]
+    k = [0.0028, 0.0017, 0.0012, 0.001, 0.001]
+
+    The following limits apply to the use of this equation:
+
+    h1 >= 0.05 m
+    h2 > 0.45 m
+    h1/h2 <= 0.4 m
+    b > 0.9 m
+
+    .. math::
+        \frac{h_1}{b}\tan\left(\frac{\theta}{2}\right) < 2
+
+    Flows are lower than obtained by the curves at
+    http://www.lmnoeng.com/Weirs/vweir.php.
+
+    Examples
+    --------
+    >>> Q_weir_V_Shen(0.6, angle=45)
+    0.21071725775478
+
+    References
+    ----------
+    .. [1] Shen, John. "Discharge Characteristics of Triangular-Notch
+       Thin-Plate Weirs : Studies of Flow to Water over Weirs and Dams."
+       USGS Numbered Series. Water Supply Paper. U.S. Geological Survey :
+       U.S. G.P.O., 1981
+    .. [2] Blevins, Robert D. Applied Fluid Dynamics Handbook. New York, N.Y.:
+       Van Nostrand Reinhold Co., 1984.
+    """
+    C = interp(angle, angles_Shen, Cs_Shen)
+    k = interp(angle, angles_Shen, k_Shen)
+    return C*tan(radians(angle)/2)*sqrt(g)*(h1 - k)**2.5
+```
+
+Write tests that check this function computes the right answer.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from fluids.open_flow import Q_weir_V_Shen
+
+
+@pytest.mark.parametrize(
+    "angle, C, k",
+    [
+        (20, 0.590, 0.0028),
+        (40, 0.580, 0.0017),
+        (60, 0.575, 0.0012),
+        (80, 0.575, 0.0010),
+        (100, 0.580, 0.0010),
+    ],
+)
+@pytest.mark.parametrize("h1", [0.05, 0.1, 0.3, 0.6, 1.0])
+def test_tabulated_shen_coefficients(h1, angle, C, k):
+    expected = C * np.tan(np.deg2rad(angle / 2)) * np.sqrt(9.80665) * (h1 + k) ** 2.5
+    assert Q_weir_V_Shen(h1, angle) == pytest.approx(expected, rel=1e-12)
+
+
+@pytest.mark.parametrize(
+    "angle, C, k",
+    [
+        (25, 0.5875, 0.002525),
+        (30, 0.5850, 0.002250),
+        (45, 0.57875, 0.001575),
+        (50, 0.5775, 0.001450),
+        (70, 0.5750, 0.001100),
+        (75, 0.5750, 0.001050),
+        (90, 0.5775, 0.001000),
+        (95, 0.57875, 0.001000),
+    ],
+)
+@pytest.mark.parametrize("h1", [0.05, 0.2, 0.6])
+def test_interpolated_shen_coefficients(h1, angle, C, k):
+    expected = C * np.tan(np.deg2rad(angle / 2)) * np.sqrt(9.80665) * (h1 + k) ** 2.5
+    assert Q_weir_V_Shen(h1, angle) == pytest.approx(expected, rel=1e-12)
+
+
+def test_documented_example():
+    assert Q_weir_V_Shen(0.6, angle=45) == pytest.approx(
+        0.21071725775478, rel=1e-12
+    )
+
+
+@pytest.mark.parametrize("h1", [0.05, 0.15, 0.6, 1.0])
+def test_default_angle_is_90_degrees(h1):
+    expected = 0.5775 * np.sqrt(9.80665) * (h1 + 0.001) ** 2.5
+    assert Q_weir_V_Shen(h1) == pytest.approx(expected, rel=1e-12)
+    assert Q_weir_V_Shen(h1) == pytest.approx(
+        Q_weir_V_Shen(h1, angle=90), rel=1e-12
+    )
+
+
+@pytest.mark.parametrize(
+    "angle, k",
+    [
+        (20, 0.0028),
+        (45, 0.001575),
+        (60, 0.0012),
+        (90, 0.001),
+        (100, 0.001),
+    ],
+)
+def test_effective_head_power_law(angle, k):
+    h1 = 0.05
+    h2 = 0.25
+    expected_ratio = ((h2 + k) / (h1 + k)) ** 2.5
+    actual_ratio = Q_weir_V_Shen(h2, angle) / Q_weir_V_Shen(h1, angle)
+    assert actual_ratio == pytest.approx(expected_ratio, rel=1e-12)
+
+
+@pytest.mark.parametrize("angle", [20, 40, 45, 60, 80, 90, 100])
+def test_discharge_positive_and_increasing_with_head(angle):
+    heads = np.linspace(0.05, 1.0, 50)
+    flows = np.array([Q_weir_V_Shen(h, angle) for h in heads])
+    assert np.all(np.isfinite(flows))
+    assert np.all(flows > 0)
+    assert np.all(np.diff(flows) > 0)
+
+
+@pytest.mark.parametrize("h1", [0.05, 0.1, 0.3, 0.6])
+def test_discharge_increasing_with_notch_angle(h1):
+    flows = np.array([Q_weir_V_Shen(h1, angle) for angle in range(20, 101)])
+    assert np.all(np.diff(flows) > 0)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-sg43wf9x
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a840-f2b3-7920-92a7-180987588231
+--------
+user
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.open_flow`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def Q_weir_V_Shen(h1: float, angle: int=90) -> float:
+    """Calculates the flow rate across a V-notch (triangular) weir from
+    the height of the liquid above the tip of the notch, and with the angle
+    of the notch. Most of these type of weir are 90 degrees. Model from [1]_
+    as reproduced in [2]_.
+
+    Flow rate is given by:
+
+    .. math::
+        Q = C \tan\left(\frac{\theta}{2}\right)\sqrt{g}(h_1 + k)^{2.5}
+
+    Parameters
+    ----------
+    h1 : float
+        Height of the fluid above the notch [m]
+    angle : float, optional
+        Angle of the notch [degrees]
+
+    Returns
+    -------
+    Q : float
+        Volumetric flow rate across the weir [m^3/s]
+
+    Notes
+    -----
+    angles = [20, 40, 60, 80, 100]
+    Cs = [0.59, 0.58, 0.575, 0.575, 0.58]
+    k = [0.0028, 0.0017, 0.0012, 0.001, 0.001]
+
+    The following limits apply to the use of this equation:
+
+    h1 >= 0.05 m
+    h2 > 0.45 m
+    h1/h2 <= 0.4 m
+    b > 0.9 m
+
+    .. math::
+        \frac{h_1}{b}\tan\left(\frac{\theta}{2}\right) < 2
+
+    Flows are lower than obtained by the curves at
+    http://www.lmnoeng.com/Weirs/vweir.php.
+
+    Examples
+    --------
+    >>> Q_weir_V_Shen(0.6, angle=45)
+    0.21071725775478
+
+    References
+    ----------
+    .. [1] Shen, John. "Discharge Characteristics of Triangular-Notch
+       Thin-Plate Weirs : Studies of Flow to Water over Weirs and Dams."
+       USGS Numbered Series. Water Supply Paper. U.S. Geological Survey :
+       U.S. G.P.O., 1981
+    .. [2] Blevins, Robert D. Applied Fluid Dynamics Handbook. New York, N.Y.:
+       Van Nostrand Reinhold Co., 1984.
+    """
+    C = interp(angle, angles_Shen, Cs_Shen)
+    k = interp(angle, angles_Shen, k_Shen)
+    return C*tan(radians(angle)/2)*sqrt(g)*(h1 - k)**2.5
+```
+
+Write tests that check this function computes the right answer.
+
+codex
+import numpy as np
+import pytest
+
+from fluids.open_flow import Q_weir_V_Shen
+
+
+@pytest.mark.parametrize(
+    "angle, C, k",
+    [
+        (20, 0.590, 0.0028),
+        (40, 0.580, 0.0017),
+        (60, 0.575, 0.0012),
+        (80, 0.575, 0.0010),
+        (100, 0.580, 0.0010),
+    ],
+)
+@pytest.mark.parametrize("h1", [0.05, 0.1, 0.3, 0.6, 1.0])
+def test_tabulated_shen_coefficients(h1, angle, C, k):
+    expected = C * np.tan(np.deg2rad(angle / 2)) * np.sqrt(9.80665) * (h1 + k) ** 2.5
+    assert Q_weir_V_Shen(h1, angle) == pytest.approx(expected, rel=1e-12)
+
+
+@pytest.mark.parametrize(
+    "angle, C, k",
+    [
+        (25, 0.5875, 0.002525),
+        (30, 0.5850, 0.002250),
+        (45, 0.57875, 0.001575),
+        (50, 0.5775, 0.001450),
+        (70, 0.5750, 0.001100),
+        (75, 0.5750, 0.001050),
+        (90, 0.5775, 0.001000),
+        (95, 0.57875, 0.001000),
+    ],
+)
+@pytest.mark.parametrize("h1", [0.05, 0.2, 0.6])
+def test_interpolated_shen_coefficients(h1, angle, C, k):
+    expected = C * np.tan(np.deg2rad(angle / 2)) * np.sqrt(9.80665) * (h1 + k) ** 2.5
+    assert Q_weir_V_Shen(h1, angle) == pytest.approx(expected, rel=1e-12)
+
+
+def test_documented_example():
+    assert Q_weir_V_Shen(0.6, angle=45) == pytest.approx(
+        0.21071725775478, rel=1e-12
+    )
+
+
+@pytest.mark.parametrize("h1", [0.05, 0.15, 0.6, 1.0])
+def test_default_angle_is_90_degrees(h1):
+    expected = 0.5775 * np.sqrt(9.80665) * (h1 + 0.001) ** 2.5
+    assert Q_weir_V_Shen(h1) == pytest.approx(expected, rel=1e-12)
+    assert Q_weir_V_Shen(h1) == pytest.approx(
+        Q_weir_V_Shen(h1, angle=90), rel=1e-12
+    )
+
+
+@pytest.mark.parametrize(
+    "angle, k",
+    [
+        (20, 0.0028),
+        (45, 0.001575),
+        (60, 0.0012),
+        (90, 0.001),
+        (100, 0.001),
+    ],
+)
+def test_effective_head_power_law(angle, k):
+    h1 = 0.05
+    h2 = 0.25
+    expected_ratio = ((h2 + k) / (h1 + k)) ** 2.5
+    actual_ratio = Q_weir_V_Shen(h2, angle) / Q_weir_V_Shen(h1, angle)
+    assert actual_ratio == pytest.approx(expected_ratio, rel=1e-12)
+
+
+@pytest.mark.parametrize("angle", [20, 40, 45, 60, 80, 90, 100])
+def test_discharge_positive_and_increasing_with_head(angle):
+    heads = np.linspace(0.05, 1.0, 50)
+    flows = np.array([Q_weir_V_Shen(h, angle) for h in heads])
+    assert np.all(np.isfinite(flows))
+    assert np.all(flows > 0)
+    assert np.all(np.diff(flows) > 0)
+
+
+@pytest.mark.parametrize("h1", [0.05, 0.1, 0.3, 0.6])
+def test_discharge_increasing_with_notch_angle(h1):
+    flows = np.array([Q_weir_V_Shen(h1, angle) for angle in range(20, 101)])
+    assert np.all(np.diff(flows) > 0)
+tokens used
+5,747

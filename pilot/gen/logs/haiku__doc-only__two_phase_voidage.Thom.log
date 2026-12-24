@@ -1,0 +1,150 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.two_phase_voidage`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def Thom(x: float, rhol: float, rhog: float, mul: float, mug: float) -> float:
+    """Calculates void fraction in two-phase flow according to the model of
+    [1]_ as given in [2]_.
+
+    .. math::
+        \alpha = \left[1 + \left(\frac{1-x}{x}\right)\left(\frac{\rho_g}
+        {\rho_l}\right)^{0.89}\left(\frac{\mu_l}{\mu_g}\right)^{0.18}
+        \right]^{-1}
+
+    Parameters
+    ----------
+    x : float
+        Quality at the specific tube interval []
+    rhol : float
+        Density of the liquid [kg/m^3]
+    rhog : float
+        Density of the gas [kg/m^3]
+    mul : float
+        Viscosity of liquid [Pa*s]
+    mug : float
+        Viscosity of gas [Pa*s]
+
+    Returns
+    -------
+    alpha : float
+        Void fraction (area of gas / total area of channel), [-]
+
+    Notes
+    -----
+    Based on experimental data for boiling of water. [3]_ presents a slightly
+    different model. However, its results are almost identical. A comparison can
+    be found in the unit tests. Neither expression was found in [1]_ in a brief
+    review.
+
+    Examples
+    --------
+    >>> Thom(.4, 800, 2.5, 1E-3, 1E-5)
+    0.9801482164042417
+
+    References
+    ----------
+    .. [1] Thom, J. R. S. "Prediction of Pressure Drop during Forced
+       Circulation Boiling of Water." International Journal of Heat and Mass
+       Transfer 7, no. 7 (July 1, 1964): 709-24.
+       doi:10.1016/0017-9310(64)90002-X.
+    .. [2] Xu, Yu, and Xiande Fang. "Correlations of Void Fraction for Two-
+       Phase Refrigerant Flow in Pipes." Applied Thermal Engineering 64, no.
+       1-2 (March 2014): 242-51. doi:10.1016/j.applthermaleng.2013.12.032.
+    .. [3] Dalkilic, A. S., S. Laohalertdecha, and S. Wongwises. "Effect of
+       Void Fraction Models on the Two-Phase Friction Factor of R134a during
+       Condensation in Vertical Downward Flow in a Smooth Tube." International
+       Communications in Heat and Mass Transfer 35, no. 8 (October 2008):
+       921-27. doi:10.1016/j.icheatmasstransfer.2008.04.001.
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import pytest
+from fluids.two_phase_voidage import Thom
+
+
+def test_unit_density_and_viscosity_ratio_gives_alpha_equal_to_quality():
+    # rhog/rhol = 1 and mul/mug = 1, so both power terms are 1.
+    # alpha = [1 + (1-x)/x]^-1 = [1/x]^-1 = x
+    for x in (0.1, 0.3, 0.5, 0.9):
+        assert Thom(x, 1000.0, 1000.0, 1e-3, 1e-3) == pytest.approx(x, rel=1e-12)
+
+
+def test_quality_one_gives_unit_void_fraction():
+    # x = 1 -> (1-x)/x = 0 -> bracket = 1 -> alpha = 1
+    assert Thom(1.0, 800.0, 2.5, 1e-3, 1e-5) == pytest.approx(1.0, rel=1e-12)
+
+
+def test_density_ratio_term_hand_computed():
+    # x = 0.5 -> (1-x)/x = 1
+    # rhog/rhol = 10/1000 = 0.01, mul/mug = 1 -> F = 0.01^0.89 = 10^(2*-0.89) = 10^-1.78 ≈ 0.0165959
+    # alpha = 1/(1 + 0.0165959) = 1/1.0165959 ≈ 0.983675
+    assert Thom(0.5, 1000.0, 10.0, 1e-3, 1e-3) == pytest.approx(0.983675, abs=1e-5)
+
+
+def test_viscosity_ratio_term_hand_computed():
+    # x = 0.5 -> (1-x)/x = 1
+    # rhog/rhol = 1 -> density term = 1
+    # mul/mug = 1e-2/1e-6 = 1e4 -> F = (1e4)^0.18 = 10^0.72 ≈ 5.24807
+    # alpha = 1/(1 + 5.24807) = 1/6.24807 ≈ 0.160049
+    assert Thom(0.5, 1000.0, 1000.0, 1e-2, 1e-6) == pytest.approx(0.160049, abs=1e-5)
+
+
+def test_docstring_example_value_hand_computed():
+    # x = 0.4 -> (1-x)/x = 0.6/0.4 = 1.5
+    # rhog/rhol = 2.5/800 = 0.003125 -> (0.003125)^0.89 ≈ 0.0058965
+    # mul/mug = 1e-3/1e-5 = 100 -> 100^0.18 = 10^0.36 ≈ 2.290868
+    # F = 1.5 * 0.0058965 * 2.290868 ≈ 0.020261
+    # alpha = 1/1.020261 ≈ 0.98015
+    assert Thom(0.4, 800.0, 2.5, 1e-3, 1e-5) == pytest.approx(0.98015, abs=1e-4)
+
+
+def test_void_fraction_increases_with_quality():
+    # Holding fluid properties fixed, (1-x)/x decreases as x increases,
+    # so the bracket decreases and alpha increases.
+    xs = [0.05, 0.2, 0.4, 0.6, 0.8, 0.95]
+    vals = [Thom(x, 800.0, 2.5, 1e-3, 1e-5) for x in xs]
+    assert all(b > a for a, b in zip(vals, vals[1:]))
+
+
+def test_void_fraction_decreases_with_gas_to_liquid_density_ratio():
+    # Bracket grows with (rhog/rhol)^0.89, so alpha falls as rhog rises.
+    rhogs = [1.0, 10.0, 100.0]
+    vals = [Thom(0.5, 1000.0, rg, 1e-3, 1e-3) for rg in rhogs]
+    assert all(b < a for a, b in zip(vals, vals[1:]))
+
+
+def test_void_fraction_decreases_with_liquid_to_gas_viscosity_ratio():
+    # Bracket grows with (mul/mug)^0.18, so alpha falls as mul rises.
+    muls = [1e-4, 1e-3, 1e-2]
+    vals = [Thom(0.5, 1000.0, 1000.0, ml, 1e-5) for ml in muls]
+    assert all(b < a for a, b in zip(vals, vals[1:]))
+
+
+def test_void_fraction_bounded_between_zero_and_one():
+    # Bracket >= 1 for 0 < x <= 1 with positive properties, so 0 < alpha <= 1.
+    for x in (0.001, 0.1, 0.5, 0.9, 1.0):
+        alpha = Thom(x, 800.0, 2.5, 1e-3, 1e-5)
+        assert 0.0 < alpha <= 1.0
+
+
+def test_returns_float():
+    result = Thom(0.4, 800.0, 2.5, 1e-3, 1e-5)
+    assert isinstance(result, float)
+
+=====STDERR=====

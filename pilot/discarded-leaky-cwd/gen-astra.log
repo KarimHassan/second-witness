@@ -1,0 +1,5 @@
+   53s test_astra__doc_only__temperature_pvsyst_cell.py (9 tests)
+   40s test_astra__code_visible__pvsyst_sign.py (12 tests)
+   41s test_astra__code_visible__pvsyst_wind.py (11 tests)
+   47s test_astra__doc_only__temperature_ross.py (7 tests)
+   40s test_astra__code_visible__ross_noct.py (11 tests)

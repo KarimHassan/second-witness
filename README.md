@@ -1,0 +1,218 @@
+# Second Witness
+
+An AI assistant that has read a function can write tests that repeat its
+mistakes. The tests pass, and prove nothing.
+
+Second Witness gives an assistant only the function's signature and docstring,
+runs the tests it writes against the code, and lists where the two disagree. You
+decide which one is wrong. It is for documented numerical functions in Python,
+and it runs on your own machine with the assistant you already have.
+
+This is an early prototype.
+
+## Install
+
+Python 3.10 or later, on macOS or Linux.
+
+```bash
+git clone https://github.com/KarimHassan/second-witness && cd second-witness
+```
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate && pip install '.[pilot]'
+```
+
+`[pilot]` adds the three libraries used below. Leave it out to check only your
+own code, and install the tool in the same environment as that code.
+
+## A worked example, in ten minutes
+
+This needs no model. It uses tests saved during the pilot.
+
+**1. Make a faulty copy of a library.** `Q_weir_V_Shen` in
+[fluids](https://github.com/CalebBell/fluids) gives the flow of water over a
+V-notch weir. The docstring adds a correction `k` to the measured head `h1`.
+Change that plus to a minus, in a copy:
+
+```bash
+mkdir demo && cp -R "$(python -c 'import fluids, os; print(os.path.dirname(fluids.__file__))')" demo/fluids
+```
+
+```bash
+sed -i.bak 's/(h1 + k)/(h1 - k)/' demo/fluids/open_flow.py
+```
+
+**2. Run tests whose author saw only the docstring.**
+
+```bash
+secondwitness witness demo/fluids open_flow Q_weir_V_Shen --tests pilot/gen/test_haiku__doc_only__open_flow_Q_weir_V_Shen.py
+```
+
+```text
+9 agree, 18 disagree (tests saved in pilot/gen/test_haiku__doc_only__open_flow_Q_weir_V_Shen.py)
+
+  test_matches_equation_at_tabulated_angles[0.05-20]
+    assert 0.0001576834513189695 == 0.00020873250...8783 ± 2.1e-07
+  ...
+```
+
+The first number is what the code returned. The second is what the test expected.
+The saved test file shows how it was calculated.
+
+**3. Settle it.** Open the docstring, find the equation, and compare it with the
+code. Here the code is wrong. On your own code it may be the test, or the
+documentation. Undo the change and run step 2 again: 27 agree, 0 disagree.
+
+```bash
+mv demo/fluids/open_flow.py.bak demo/fluids/open_flow.py
+```
+
+**4. Compare with an author who saw the faulty code** and no docstring:
+
+```bash
+secondwitness audit pilot/gen/test_haiku__undocumented__weir_sign.py --package fluids --faults weir-sign
+```
+
+```text
+reference: 3/10 tests pass
+mistakes caught: 0/1
+  revealing  0
+  enforcing  3
+  silent     3
+  broken     4
+  weir-sign              MISSED  enforcing=3 silent=3 broken=4
+```
+
+Three of its tests pass only while the mistake is there.
+
+## Two modes
+
+### Witness: is this function right?
+
+```bash
+secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model claude-haiku-5-5
+```
+
+The assistant is a command you already have: `--backend claude` (default),
+`codex` or `opencode`. Only `claude` runs with its tools turned off. The other two
+start in an empty directory but keep their tools, so they could look the code up.
+
+**This runs code written by a model, on your machine, as soon as it is written.**
+Use a container or a sandbox if that matters to you.
+
+### Audit: would these tests notice a mistake? (experimental)
+
+```bash
+secondwitness audit TESTFILE --package fluids
+```
+
+Audit plants a mistake in a copy of a library and runs your tests on the original
+and on the copy.
+
+| On correct code | On faulty code | Verdict | Meaning |
+|---|---|---|---|
+| pass | fail | revealing | the test caught the mistake |
+| fail | pass | enforcing | the test endorses the mistake |
+| pass | pass | silent | says nothing about this mistake |
+| fail | fail | broken | disagrees with both versions |
+
+It knows only the 24 mistakes of the pilot, in pvlib 0.16.2, fluids 1.3.1 and
+psychrolib 2.5.0. `secondwitness audit --list` shows them. It cannot audit other
+code yet.
+
+## For coding assistants
+
+`secondwitness instructions` prints a short file that tells an assistant how to
+run the tool and what it must leave to you. For Claude Code:
+
+```bash
+mkdir -p .claude/skills/second-witness && secondwitness instructions > .claude/skills/second-witness/SKILL.md
+```
+
+For others, add it to the file they read, such as `AGENTS.md`.
+
+## What the tool does not do
+
+- It does not prove a function correct. No disagreement means only that these
+  tests found nothing.
+- It does not decide who is right, and it does not save your decision.
+- It cannot work without documentation, and it refuses to try. If the docstring
+  is wrong, the tests will be wrong with it.
+- It does not stop a model remembering a public library's code.
+- It handles top-level functions only, not methods, and reads only the docstring,
+  not the paper it cites.
+- It does not handle packages that must be compiled in place.
+- It does not isolate the tests it runs.
+- It is not tested on Windows.
+
+## Pilot, 24 December 2026
+
+24 seeded faults in 20 functions from pvlib 0.16.2, fluids 1.3.1 and psychrolib
+2.5.0. Two models: `gpt-6.3-astra` (medium effort) and `claude-haiku-5-5`. One
+sample per cell. A fault is missed when no test in the file reveals it.
+
+| What the test author saw | Faults missed | Caught, with no test failing on correct code | Files with a test that fails on correct code |
+|---|---|---|---|
+| faulty code, docstring removed (`undocumented`) | 12 of 48 | 29 of 48 | 19 of 48 |
+| faulty code and docstring (`code-visible`) | 3 of 48 | 39 of 48 | 9 of 48 |
+| the same, told to derive values from the docstring (`informed`) | 1 of 47 | 35 of 47 | 12 of 47 |
+| docstring only (`doc-only`) | 0 of 48 | 32 of 48 | 13 of 40 |
+
+Every one of the 16 misses had at least one test that passes only on the faulty
+code. They involve 8 distinct faults. `informed` against `doc-only` is the only
+pair that differs just in whether the code is shown, and there the gap is 1 to 0:
+too small to say that hiding the code helps.
+
+One `informed` file had a syntax error and was not scored.
+
+### Reproduce this table
+
+From a clone, with `[pilot]` installed. It uses the saved test files and no model,
+and takes a few minutes:
+
+```bash
+secondwitness pilot --check pilot/results.json
+```
+
+[pilot/README.md](https://github.com/KarimHassan/second-witness/blob/main/pilot/README.md) says what each saved file is.
+
+### What the pilot does not show
+
+- The faults were written by us. They are not a sample of real bugs.
+- One sample per cell, two models, three libraries. The counts are small.
+- `undocumented` was added after the first results showed few misses when the
+  documentation was present. It was not planned in advance.
+- These are public libraries, so models may remember the right equations. Private
+  research code would not have that help.
+- "Correct" means the released version. Its answers were not checked separately.
+- Seven of the 20 docstrings contain a worked numerical example.
+- An enforcing test can be an accident: one expects zero where the correct code
+  divides by zero and the faulty code happens to return zero.
+- Codex ran in an empty directory with a read-only sandbox, not with tools
+  removed. None of its 92 logs shows it running a command.
+- A `doc-only` file is written once per function and scored against each of its
+  faults, so those 48 cells come from 40 files.
+- Without documentation some faults cannot be known to be faults. In
+  `sound-molar` the faulty code is right if molar mass is in kg/mol. The finding
+  is that the tests pass anyway, not that the model should have known.
+- A test that fails on correct code is not always the model's error. Several
+  exposed limits the documentation does not mention, such as psychrolib raising
+  every humidity ratio to at least 1e-7.
+- `glm-5.4` was started as a second model and dropped at a rate limit after two
+  files. It is not in the table.
+- A first batch was discarded because the model could have reached the fault list
+  from its working directory.
+
+## Run the project's own tests
+
+```bash
+pytest
+```
+
+They call no model and need no network.
+
+## Licence
+
+MIT. The files in `pilot/` quote documentation and code from pvlib, fluids and
+psychrolib, which keep their own licences: see
+[THIRD_PARTY_LICENSES.md](https://github.com/KarimHassan/second-witness/blob/main/THIRD_PARTY_LICENSES.md).

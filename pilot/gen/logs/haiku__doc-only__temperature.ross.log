@@ -1,0 +1,175 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.temperature`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def ross(poa_global, temp_air, noct=None, k=None):
+    """
+    Calculate cell temperature using the Ross model.
+
+    The Ross model [1]_ assumes the difference between cell temperature
+    and ambient temperature is proportional to the plane of array irradiance,
+    and assumes wind speed of 1 m/s. The model implicitly assumes steady or
+    slowly changing irradiance conditions.
+
+    Parameters
+    ----------
+    poa_global : numeric
+        Total incident irradiance. [Wm⁻²]
+
+    temp_air : numeric
+        Ambient dry bulb temperature. [°C]
+
+    noct : numeric, optional
+        Nominal operating cell temperature. [°C] Determined at conditions of
+        800 Wm⁻² irradiance, 20 °C ambient air temperature and 1 m/s wind.
+        If ``noct`` is not provided, ``k`` is required.
+    k : numeric, optional
+        Ross coefficient, which is an alternative to employing NOCT in Ross's
+        equation. [Km²W⁻¹] If ``k`` is not provided, ``noct`` is required.
+
+    Returns
+    -------
+    cell_temperature : numeric
+        Cell temperature. [°C]
+
+    Notes
+    -----
+    The Ross model for cell temperature :math:`T_{C}` is given in [1]_ as
+
+    .. math::
+
+        T_{C} = T_{a} + \frac{NOCT - 20}{80} S = T_{a} + k × S
+
+    where :math:`S` is the plane of array irradiance in mWcm⁻².
+    This function expects irradiance in Wm⁻².
+
+    Representative values for k are provided in [2]_, covering different types
+    of mounting and degrees of back ventialtion. The naming designations,
+    however, are adapted from [3]_ to enhance clarity and usability.
+
+    +--------------------------------------+-----------+
+    | Mounting                             | :math:`k` |
+    +======================================+===========+
+    | Sloped roof, well ventilated         | 0.02      |
+    +--------------------------------------+-----------+
+    | Free-standing system                 | 0.0208    |
+    +--------------------------------------+-----------+
+    | Flat roof, well ventilated           | 0.026     |
+    +--------------------------------------+-----------+
+    | Sloped roof, poorly ventilated       | 0.0342    |
+    +--------------------------------------+-----------+
+    | Facade integrated, semi-ventilated   | 0.0455    |
+    +--------------------------------------+-----------+
+    | Facade integrated, poorly ventilated | 0.0538    |
+    +--------------------------------------+-----------+
+    | Sloped roof, non-ventilated          | 0.0563    |
+    +--------------------------------------+-----------+
+
+    It is also worth noting that the semi-ventilated facade case refers to
+    partly transparent compound glass insulation modules, while the non-
+    ventilated case corresponds to opaque, insulated PV-cladding elements.
+    However, the emphasis in [3]_ appears to be on ventilation conditions
+    rather than module construction.
+
+    References
+    ----------
+    .. [1] Ross, R. G. Jr., (1981). "Design Techniques for Flat-Plate
+       Photovoltaic Arrays". 15th IEEE Photovoltaic Specialist Conference,
+       Orlando, FL.
+    .. [2] E. Skoplaki and J. A. Palyvos, "Operating temperature of
+       photovoltaic modules: A survey of pertinent correlations," Renewable
+       Energy, vol. 34, no. 1, pp. 23–29, Jan. 2009,
+       :doi:`10.1016/j.renene.2008.04.009`
+    .. [3] T. Nordmann and L. Clavadetscher, "Understanding temperature
+       effects on PV system performance," Proceedings of 3rd World Conference
+       on Photovoltaic Energy Conversion, May 2003.
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.temperature import ross
+
+
+def test_k_form_matches_equation():
+    # T_C = T_a + k * S = 25 + 0.02 * 1000 = 25 + 20 = 45
+    assert ross(1000, 25, k=0.02) == pytest.approx(45.0, rel=1e-12)
+
+
+def test_noct_form_at_noct_conditions():
+    # k = (NOCT - 20) / 800 = (45 - 20) / 800 = 0.03125
+    # T_C = 20 + 0.03125 * 800 = 20 + 25 = 45
+    assert ross(800, 20, noct=45) == pytest.approx(45.0, rel=1e-12)
+
+
+def test_noct_form_general_case():
+    # k = (60 - 20) / 800 = 0.05
+    # T_C = 10 + 0.05 * 1000 = 10 + 50 = 60
+    assert ross(1000, 10, noct=60) == pytest.approx(60.0, rel=1e-12)
+
+
+def test_zero_irradiance_returns_ambient():
+    # T_C = 17.5 + 0.03 * 0 = 17.5
+    assert ross(0, 17.5, k=0.03) == pytest.approx(17.5, rel=1e-12)
+
+
+def test_noct_and_equivalent_k_agree():
+    # k = (50 - 20) / 800 = 0.0375
+    # T_C = 12 + 0.0375 * 650 = 12 + 24.375 = 36.375
+    noct_result = ross(650, 12, noct=50)
+    k_result = ross(650, 12, k=0.0375)
+    assert noct_result == pytest.approx(36.375, rel=1e-12)
+    assert k_result == pytest.approx(36.375, rel=1e-12)
+
+
+def test_temperature_rise_is_linear_in_irradiance():
+    # rise = k * S; k = 0.02
+    # S = 400: rise = 0.02 * 400 = 8   -> T = 20 + 8 = 28
+    # S = 800: rise = 0.02 * 800 = 16  -> T = 20 + 16 = 36
+    rise_400 = ross(400, 20, k=0.02) - 20
+    rise_800 = ross(800, 20, k=0.02) - 20
+    assert rise_400 == pytest.approx(8.0, rel=1e-12)
+    assert rise_800 == pytest.approx(16.0, rel=1e-12)
+    assert rise_800 == pytest.approx(2 * rise_400, rel=1e-12)
+
+
+def test_free_standing_table_value():
+    # k = 0.0208 (table entry)
+    # T_C = 30 + 0.0208 * 1000 = 30 + 20.8 = 50.8
+    assert ross(1000, 30, k=0.0208) == pytest.approx(50.8, rel=1e-12)
+
+
+def test_negative_ambient_temperature():
+    # T_C = -5 + 0.04 * 500 = -5 + 20 = 15
+    assert ross(500, -5, k=0.04) == pytest.approx(15.0, rel=1e-12)
+
+
+def test_array_inputs_are_elementwise():
+    # k = (45 - 20) / 800 = 0.03125
+    # S = 0:    T = 20 + 0 = 20
+    # S = 800:  T = 20 + 0.03125 * 800 = 20 + 25 = 45
+    # S = 1000: T = 10 + 0.03125 * 1000 = 10 + 31.25 = 41.25
+    poa = np.array([0.0, 800.0, 1000.0])
+    ta = np.array([20.0, 20.0, 10.0])
+    expected = np.array([20.0, 45.0, 41.25])
+    result = np.asarray(ross(poa, ta, noct=45))
+    np.testing.assert_allclose(result, expected, rtol=1e-12)
+
+=====STDERR=====

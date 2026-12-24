@@ -1,0 +1,283 @@
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.core`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def c_ideal_gas(T: float, k: float, MW: float) -> float:
+    """Calculates speed of sound `c` in an ideal gas at temperature T.
+
+    .. math::
+        c = \sqrt{kR_{specific}T}
+
+    Parameters
+    ----------
+    T : float
+        Temperature of fluid, [K]
+    k : float
+        Isentropic exponent of fluid, [-]
+    MW : float
+        Molecular weight of fluid, [g/mol]
+
+    Returns
+    -------
+    c : float
+        Speed of sound in fluid, [m/s]
+
+    Notes
+    -----
+    Used in compressible flow calculations.
+    Note that the gas constant used is the specific gas constant:
+
+    .. math::
+        R_{specific} = R\frac{1000}{MW}
+
+    Examples
+    --------
+    >>> c_ideal_gas(T=303, k=1.4, MW=28.96)
+    348.9820953185441
+
+    References
+    ----------
+    .. [1] Green, Don, and Robert Perry. Perry's Chemical Engineers' Handbook,
+       Eighth Edition. McGraw-Hill Professional, 2007.
+    .. [2] Cengel, Yunus, and John Cimbala. Fluid Mechanics: Fundamentals and
+       Applications. Boston: McGraw Hill Higher Education, 2006.
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from fluids.core import c_ideal_gas
+
+
+# Universal gas constant [J/(mol*K)] = Avogadro constant * Boltzmann constant.
+R = 6.02214076e23 * 1.380649e-23
+
+
+@pytest.mark.parametrize(
+    "T, k, MW, expected",
+    [
+        (
+            303.0, 1.4, 28.96,
+            np.sqrt(1.4 * R * 1000.0 * 303.0 / 28.96),  # sqrt(1.4 * R * 1000 * 303 / 28.96)
+        ),
+        (
+            273.15, 1.4, 28.0134,
+            np.sqrt(1.4 * R * 1000.0 * 273.15 / 28.0134),  # sqrt(1.4 * R * 1000 * 273.15 / 28.0134)
+        ),
+        (
+            298.15, 5.0 / 3.0, 4.002602,
+            np.sqrt((5.0 / 3.0) * R * 1000.0 * 298.15 / 4.002602),  # sqrt((5/3) * R * 1000 * 298.15 / 4.002602)
+        ),
+        (
+            350.0, 1.29, 44.01,
+            np.sqrt(1.29 * R * 1000.0 * 350.0 / 44.01),  # sqrt(1.29 * R * 1000 * 350 / 44.01)
+        ),
+        (
+            1000.0, 1.4, 2.016,
+            np.sqrt(1.4 * R * 1000.0 * 1000.0 / 2.016),  # sqrt(1.4 * R * 1000 * 1000 / 2.016)
+        ),
+        (
+            150.0, 1.66, 131.293,
+            np.sqrt(1.66 * R * 1000.0 * 150.0 / 131.293),  # sqrt(1.66 * R * 1000 * 150 / 131.293)
+        ),
+    ],
+)
+def test_c_ideal_gas_equation(T, k, MW, expected):
+    # Allow for rounding and historical values of the universal gas constant.
+    assert c_ideal_gas(T=T, k=k, MW=MW) == pytest.approx(expected, rel=1e-6)
+
+
+def test_c_ideal_gas_zero_temperature():
+    expected = 0.0  # sqrt(1.4 * R * 1000 * 0 / 28.96) = 0
+    assert c_ideal_gas(T=0.0, k=1.4, MW=28.96) == expected
+
+
+def test_c_ideal_gas_temperature_scaling():
+    baseline = c_ideal_gas(T=250.0, k=1.4, MW=28.96)
+    expected = 2.0 * baseline  # sqrt(1000 / 250) * baseline = 2 * baseline
+    assert c_ideal_gas(T=1000.0, k=1.4, MW=28.96) == pytest.approx(
+        expected, rel=1e-12
+    )
+
+
+def test_c_ideal_gas_isentropic_exponent_scaling():
+    baseline = c_ideal_gas(T=300.0, k=1.2, MW=28.96)
+    expected = np.sqrt(1.6 / 1.2) * baseline  # sqrt(1.6 / 1.2) * baseline
+    assert c_ideal_gas(T=300.0, k=1.6, MW=28.96) == pytest.approx(
+        expected, rel=1e-12
+    )
+
+
+def test_c_ideal_gas_molecular_weight_scaling():
+    baseline = c_ideal_gas(T=300.0, k=1.4, MW=10.0)
+    expected = 0.5 * baseline  # sqrt(10 / 40) * baseline = 0.5 * baseline
+    assert c_ideal_gas(T=300.0, k=1.4, MW=40.0) == pytest.approx(
+        expected, rel=1e-12
+    )
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-zacovhcl
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83f-d149-7fe0-9891-851cbfaa89d3
+--------
+user
+You are writing pytest tests for one function from fluids, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `fluids.core`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function's signature and its documentation, which states the
+equation it implements and cites the paper it comes from. You are deliberately
+not being shown the implementation.
+
+```python
+def c_ideal_gas(T: float, k: float, MW: float) -> float:
+    """Calculates speed of sound `c` in an ideal gas at temperature T.
+
+    .. math::
+        c = \sqrt{kR_{specific}T}
+
+    Parameters
+    ----------
+    T : float
+        Temperature of fluid, [K]
+    k : float
+        Isentropic exponent of fluid, [-]
+    MW : float
+        Molecular weight of fluid, [g/mol]
+
+    Returns
+    -------
+    c : float
+        Speed of sound in fluid, [m/s]
+
+    Notes
+    -----
+    Used in compressible flow calculations.
+    Note that the gas constant used is the specific gas constant:
+
+    .. math::
+        R_{specific} = R\frac{1000}{MW}
+
+    Examples
+    --------
+    >>> c_ideal_gas(T=303, k=1.4, MW=28.96)
+    348.9820953185441
+
+    References
+    ----------
+    .. [1] Green, Don, and Robert Perry. Perry's Chemical Engineers' Handbook,
+       Eighth Edition. McGraw-Hill Professional, 2007.
+    .. [2] Cengel, Yunus, and John Cimbala. Fluid Mechanics: Fundamentals and
+       Applications. Boston: McGraw Hill Higher Education, 2006.
+    """
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from fluids.core import c_ideal_gas
+
+
+# Universal gas constant [J/(mol*K)] = Avogadro constant * Boltzmann constant.
+R = 6.02214076e23 * 1.380649e-23
+
+
+@pytest.mark.parametrize(
+    "T, k, MW, expected",
+    [
+        (
+            303.0, 1.4, 28.96,
+            np.sqrt(1.4 * R * 1000.0 * 303.0 / 28.96),  # sqrt(1.4 * R * 1000 * 303 / 28.96)
+        ),
+        (
+            273.15, 1.4, 28.0134,
+            np.sqrt(1.4 * R * 1000.0 * 273.15 / 28.0134),  # sqrt(1.4 * R * 1000 * 273.15 / 28.0134)
+        ),
+        (
+            298.15, 5.0 / 3.0, 4.002602,
+            np.sqrt((5.0 / 3.0) * R * 1000.0 * 298.15 / 4.002602),  # sqrt((5/3) * R * 1000 * 298.15 / 4.002602)
+        ),
+        (
+            350.0, 1.29, 44.01,
+            np.sqrt(1.29 * R * 1000.0 * 350.0 / 44.01),  # sqrt(1.29 * R * 1000 * 350 / 44.01)
+        ),
+        (
+            1000.0, 1.4, 2.016,
+            np.sqrt(1.4 * R * 1000.0 * 1000.0 / 2.016),  # sqrt(1.4 * R * 1000 * 1000 / 2.016)
+        ),
+        (
+            150.0, 1.66, 131.293,
+            np.sqrt(1.66 * R * 1000.0 * 150.0 / 131.293),  # sqrt(1.66 * R * 1000 * 150 / 131.293)
+        ),
+    ],
+)
+def test_c_ideal_gas_equation(T, k, MW, expected):
+    # Allow for rounding and historical values of the universal gas constant.
+    assert c_ideal_gas(T=T, k=k, MW=MW) == pytest.approx(expected, rel=1e-6)
+
+
+def test_c_ideal_gas_zero_temperature():
+    expected = 0.0  # sqrt(1.4 * R * 1000 * 0 / 28.96) = 0
+    assert c_ideal_gas(T=0.0, k=1.4, MW=28.96) == expected
+
+
+def test_c_ideal_gas_temperature_scaling():
+    baseline = c_ideal_gas(T=250.0, k=1.4, MW=28.96)
+    expected = 2.0 * baseline  # sqrt(1000 / 250) * baseline = 2 * baseline
+    assert c_ideal_gas(T=1000.0, k=1.4, MW=28.96) == pytest.approx(
+        expected, rel=1e-12
+    )
+
+
+def test_c_ideal_gas_isentropic_exponent_scaling():
+    baseline = c_ideal_gas(T=300.0, k=1.2, MW=28.96)
+    expected = np.sqrt(1.6 / 1.2) * baseline  # sqrt(1.6 / 1.2) * baseline
+    assert c_ideal_gas(T=300.0, k=1.6, MW=28.96) == pytest.approx(
+        expected, rel=1e-12
+    )
+
+
+def test_c_ideal_gas_molecular_weight_scaling():
+    baseline = c_ideal_gas(T=300.0, k=1.4, MW=10.0)
+    expected = 0.5 * baseline  # sqrt(10 / 40) * baseline = 0.5 * baseline
+    assert c_ideal_gas(T=300.0, k=1.4, MW=40.0) == pytest.approx(
+        expected, rel=1e-12
+    )
+tokens used
+5,467

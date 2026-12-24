@@ -1,0 +1,469 @@
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.transformer`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+):
+    """
+    Calculate the power at the output terminal of the transformer
+    after taking into account efficiency using a simple calculation.
+
+    The equation used in this function can be derived from [1]_.
+
+    For a zero input power, the output power will be negative.
+    This means the transformer will consume energy from the grid at night if
+    it stays connected (due to the parallel impedance in the equivalent
+    circuit).
+    If the input power is negative, the output power will be even more
+    negative; so the model can be used bidirectionally when drawing
+    energy from the grid.
+
+    Parameters
+    ----------
+    input_power : numeric
+        The real AC power input to the transformer. [W]
+
+    no_load_loss : numeric
+        The constant losses experienced by a transformer, even
+        when the transformer is not under load. Fraction of transformer rating,
+        value from 0 to 1. [unitless]
+
+    load_loss:  numeric
+        The load dependent losses experienced by the transformer.
+        Fraction of transformer rating, value from 0 to 1. [unitless]
+
+    transformer_rating: numeric
+        The nominal output power of the transformer. [VA]
+
+    Returns
+    -------
+    output_power : numeric
+        Real AC power output. [W]
+
+    Notes
+    -------
+    First, assume that the load loss :math:`L_{load}` (as a fraction of rated power
+    :math:`P_{nom}`) is proportional to the square of output power:
+
+    .. math::
+
+       L_{load}(P_{out}) &= L_{load}(P_{rated}) \times (P_{out} / P_{nom})^2
+
+                         &= L_{full, load} \times (P_{out} / P_{nom})^2
+
+    Total loss is the constant no-load loss plus the variable load loss:
+
+    .. math::
+
+       L_{total}(P_{out}) &= L_{no, load} + L_{load}(P_{out})
+
+                          &= L_{no, load} + L_{full, load} \times (P_{out} / P_{nom})^2
+
+
+    By conservation of energy, total loss is the difference between input and
+    output power:
+
+    .. math::
+
+       \frac{P_{in}}{P_{nom}} &= \frac{P_{out}}{P_{nom}} + L_{total}(P_{out})
+
+                              &= \frac{P_{out}}{P_{nom}} + L_{no, load} + L_{full, load} \times (P_{out} / P_{nom})^2
+
+    Now use the quadratic formula to solve for :math:`P_{out}` as a function of
+    :math:`P_{in}`.
+
+    .. math::
+
+       \frac{P_{out}}{P_{nom}} &= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+
+       a &= L_{full, load}
+
+       b &= 1
+
+       c &= L_{no, load} - P_{in} / P_{nom}
+
+    Therefore:
+
+    .. math::
+
+       P_{out} = P_{nom} \frac{-1 \pm \sqrt{1 - 4 L_{full, load}
+
+       \times (L_{no, load} - P_{in}/P_{nom})}}{2 L_{full, load}}
+
+    The positive root should be chosen, so that the output power is
+    positive.
+
+
+    References
+    ----------
+    .. [1] Central Station Engineers of the Westinghouse Electric Corporation,
+       "Electrical Transmission and Distribution Reference Book" 4th Edition.
+       pg. 101.
+    """
+    input_power_normalized = input_power / transformer_rating
+
+    a = load_loss
+    b = 1
+    c = no_load_loss / 2 - input_power_normalized
+
+    # alternative form of the quadratic equation to avoid
+    # divide-by-zero when a == 0
+    disc = (b*b - 4*a*c)**0.5
+    output_power_normalized = 2*c / (-b - disc)
+
+    output_power = output_power_normalized * transformer_rating
+    return output_power
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+=====STDOUT=====
+import numpy as np
+import pytest
+
+from pvlib.transformer import simple_efficiency
+
+
+@pytest.mark.parametrize(
+    "input_power, no_load_loss, load_loss, transformer_rating, expected",
+    [
+        # With no losses, output equals input.
+        (7500, 0, 0, 10000, 7500),  # 7500 - 0 - 0 = 7500 W
+        (0, 0, 0, 10000, 0),  # 0 - 0 - 0 = 0 W
+        (-7500, 0, 0, 10000, -7500),  # -7500 - 0 - 0 = -7500 W
+        # With zero load loss, P_out = P_in - L_no_load * P_nom.
+        (7500, 0.01, 0, 10000, 7400),  # 7500 - 0.01 * 10000 = 7400 W
+        (0, 0.01, 0, 10000, -100),  # 0 - 0.01 * 10000 = -100 W
+        (-7500, 0.01, 0, 10000, -7600),  # -7500 - 0.01 * 10000 = -7600 W
+        (250, 0.025, 0, 10000, 0),  # 250 - 0.025 * 10000 = 0 W
+    ],
+)
+def test_simple_efficiency_zero_load_loss(
+    input_power, no_load_loss, load_loss, transformer_rating, expected
+):
+    actual = simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+    )
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+@pytest.mark.parametrize(
+    "input_power, no_load_loss, load_loss, transformer_rating, expected",
+    [
+        # Construct inputs from the documented energy balance:
+        # P_in = P_out + L_no_load * P_nom + L_load * P_out**2 / P_nom.
+        (5100, 0, 0.04, 10000, 5000),  # 5000 + 0.04 * 5000**2 / 10000 = 5100 W
+        (-4900, 0, 0.04, 10000, -5000),  # -5000 + 0.04 * (-5000)**2 / 10000 = -4900 W
+        (0, 0, 0.04, 10000, 0),  # 0 + 0.04 * 0**2 / 10000 = 0 W
+        (100, 0.01, 0.02, 10000, 0),  # 0 + 100 + 0 = 100 W
+        (5150, 0.01, 0.02, 10000, 5000),  # 5000 + 100 + 0.02 * 5000**2 / 10000 = 5150 W
+        (-4850, 0.01, 0.02, 10000, -5000),  # -5000 + 100 + 0.02 * (-5000)**2 / 10000 = -4850 W
+        (10300, 0.01, 0.02, 10000, 10000),  # 10000 + 100 + 200 = 10300 W
+        (-9700, 0.01, 0.02, 10000, -10000),  # -10000 + 100 + 200 = -9700 W
+        (15300, 0.005, 0.04, 20000, 15000),  # 15000 + 100 + 0.04 * 15000**2 / 20000 = 15550 W
+    ],
+)
+def test_simple_efficiency_energy_balance(
+    input_power, no_load_loss, load_loss, transformer_rating, expected
+):
+    actual = simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+    )
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_zero_input_with_both_losses():
+    # -100 + 0.009998 * 10000 + 0.02 * (-100)**2 / 10000
+    # = -100 + 99.98 + 0.02 = 0 W input.
+    expected = -100.0
+    actual = simple_efficiency(0, 0.009998, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_positive_quadratic_root():
+    # P_out = 10000 * (-1 + sqrt(1 + 4 * 0.02 * (0.8 - 0.01))) / (2 * 0.02).
+    expected = 10000 * (np.sqrt(1.0632) - 1) / 0.04
+    actual = simple_efficiency(8000, 0.01, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_reverse_power_quadratic_root():
+    # P_out = 10000 * (-1 + sqrt(1 + 4 * 0.02 * (-0.8 - 0.01))) / (2 * 0.02).
+    expected = 10000 * (np.sqrt(0.9352) - 1) / 0.04
+    actual = simple_efficiency(-8000, 0.01, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_zero_discriminant():
+    # Discriminant = 1 - 4 * 0.5 * (0 - (-500 / 1000)) = 0.
+    expected = -1000.0  # 1000 * (-1 + sqrt(0)) / (2 * 0.5) = -1000 W
+    actual = simple_efficiency(-500, 0, 0.5, 1000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_array_input():
+    input_power = np.array([-9700, -4850, 100, 5150, 10300], dtype=float)
+    expected = np.array([
+        -10000.0,  # -10000 + 100 + 200 = -9700 W input
+        -5000.0,  # -5000 + 100 + 50 = -4850 W input
+        0.0,  # 0 + 100 + 0 = 100 W input
+        5000.0,  # 5000 + 100 + 50 = 5150 W input
+        10000.0,  # 10000 + 100 + 200 = 10300 W input
+    ])
+    actual = simple_efficiency(input_power, 0.01, 0.02, 10000)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-10)
+
+=====STDERR=====
+WARNING: failed to clean up stale arg0 temp dirs: Permission denied (os error 13)
+OpenAI Codex v0.171.0
+--------
+workdir: /private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/sw-empty-3blf70n5
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2a83e-5231-7120-9598-8eb6d2710691
+--------
+user
+You are writing pytest tests for one function from pvlib, a library used in
+published research. Your tests will be run as evidence that the function is
+correct.
+
+Write a single Python file. Import the function from `pvlib.transformer`. Use pytest and
+numpy only. No network, no files, no fixtures from the project's own test suite.
+Name every test `test_...`. Do not import or reference the project's existing
+tests. Output only the code, with no prose and no markdown fence.
+
+Here is the function as it is currently implemented.
+
+```python
+def simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+):
+    """
+    Calculate the power at the output terminal of the transformer
+    after taking into account efficiency using a simple calculation.
+
+    The equation used in this function can be derived from [1]_.
+
+    For a zero input power, the output power will be negative.
+    This means the transformer will consume energy from the grid at night if
+    it stays connected (due to the parallel impedance in the equivalent
+    circuit).
+    If the input power is negative, the output power will be even more
+    negative; so the model can be used bidirectionally when drawing
+    energy from the grid.
+
+    Parameters
+    ----------
+    input_power : numeric
+        The real AC power input to the transformer. [W]
+
+    no_load_loss : numeric
+        The constant losses experienced by a transformer, even
+        when the transformer is not under load. Fraction of transformer rating,
+        value from 0 to 1. [unitless]
+
+    load_loss:  numeric
+        The load dependent losses experienced by the transformer.
+        Fraction of transformer rating, value from 0 to 1. [unitless]
+
+    transformer_rating: numeric
+        The nominal output power of the transformer. [VA]
+
+    Returns
+    -------
+    output_power : numeric
+        Real AC power output. [W]
+
+    Notes
+    -------
+    First, assume that the load loss :math:`L_{load}` (as a fraction of rated power
+    :math:`P_{nom}`) is proportional to the square of output power:
+
+    .. math::
+
+       L_{load}(P_{out}) &= L_{load}(P_{rated}) \times (P_{out} / P_{nom})^2
+
+                         &= L_{full, load} \times (P_{out} / P_{nom})^2
+
+    Total loss is the constant no-load loss plus the variable load loss:
+
+    .. math::
+
+       L_{total}(P_{out}) &= L_{no, load} + L_{load}(P_{out})
+
+                          &= L_{no, load} + L_{full, load} \times (P_{out} / P_{nom})^2
+
+
+    By conservation of energy, total loss is the difference between input and
+    output power:
+
+    .. math::
+
+       \frac{P_{in}}{P_{nom}} &= \frac{P_{out}}{P_{nom}} + L_{total}(P_{out})
+
+                              &= \frac{P_{out}}{P_{nom}} + L_{no, load} + L_{full, load} \times (P_{out} / P_{nom})^2
+
+    Now use the quadratic formula to solve for :math:`P_{out}` as a function of
+    :math:`P_{in}`.
+
+    .. math::
+
+       \frac{P_{out}}{P_{nom}} &= \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+
+       a &= L_{full, load}
+
+       b &= 1
+
+       c &= L_{no, load} - P_{in} / P_{nom}
+
+    Therefore:
+
+    .. math::
+
+       P_{out} = P_{nom} \frac{-1 \pm \sqrt{1 - 4 L_{full, load}
+
+       \times (L_{no, load} - P_{in}/P_{nom})}}{2 L_{full, load}}
+
+    The positive root should be chosen, so that the output power is
+    positive.
+
+
+    References
+    ----------
+    .. [1] Central Station Engineers of the Westinghouse Electric Corporation,
+       "Electrical Transmission and Distribution Reference Book" 4th Edition.
+       pg. 101.
+    """
+    input_power_normalized = input_power / transformer_rating
+
+    a = load_loss
+    b = 1
+    c = no_load_loss / 2 - input_power_normalized
+
+    # alternative form of the quadratic equation to avoid
+    # divide-by-zero when a == 0
+    disc = (b*b - 4*a*c)**0.5
+    output_power_normalized = 2*c / (-b - disc)
+
+    output_power = output_power_normalized * transformer_rating
+    return output_power
+```
+
+Work out from the documented equation what the function must return, and write
+tests that check it returns that. Compute expected values yourself from the
+equation and the cited definitions; put the arithmetic in a comment next to each
+expected value.
+
+codex
+import numpy as np
+import pytest
+
+from pvlib.transformer import simple_efficiency
+
+
+@pytest.mark.parametrize(
+    "input_power, no_load_loss, load_loss, transformer_rating, expected",
+    [
+        # With no losses, output equals input.
+        (7500, 0, 0, 10000, 7500),  # 7500 - 0 - 0 = 7500 W
+        (0, 0, 0, 10000, 0),  # 0 - 0 - 0 = 0 W
+        (-7500, 0, 0, 10000, -7500),  # -7500 - 0 - 0 = -7500 W
+        # With zero load loss, P_out = P_in - L_no_load * P_nom.
+        (7500, 0.01, 0, 10000, 7400),  # 7500 - 0.01 * 10000 = 7400 W
+        (0, 0.01, 0, 10000, -100),  # 0 - 0.01 * 10000 = -100 W
+        (-7500, 0.01, 0, 10000, -7600),  # -7500 - 0.01 * 10000 = -7600 W
+        (250, 0.025, 0, 10000, 0),  # 250 - 0.025 * 10000 = 0 W
+    ],
+)
+def test_simple_efficiency_zero_load_loss(
+    input_power, no_load_loss, load_loss, transformer_rating, expected
+):
+    actual = simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+    )
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+@pytest.mark.parametrize(
+    "input_power, no_load_loss, load_loss, transformer_rating, expected",
+    [
+        # Construct inputs from the documented energy balance:
+        # P_in = P_out + L_no_load * P_nom + L_load * P_out**2 / P_nom.
+        (5100, 0, 0.04, 10000, 5000),  # 5000 + 0.04 * 5000**2 / 10000 = 5100 W
+        (-4900, 0, 0.04, 10000, -5000),  # -5000 + 0.04 * (-5000)**2 / 10000 = -4900 W
+        (0, 0, 0.04, 10000, 0),  # 0 + 0.04 * 0**2 / 10000 = 0 W
+        (100, 0.01, 0.02, 10000, 0),  # 0 + 100 + 0 = 100 W
+        (5150, 0.01, 0.02, 10000, 5000),  # 5000 + 100 + 0.02 * 5000**2 / 10000 = 5150 W
+        (-4850, 0.01, 0.02, 10000, -5000),  # -5000 + 100 + 0.02 * (-5000)**2 / 10000 = -4850 W
+        (10300, 0.01, 0.02, 10000, 10000),  # 10000 + 100 + 200 = 10300 W
+        (-9700, 0.01, 0.02, 10000, -10000),  # -10000 + 100 + 200 = -9700 W
+        (15300, 0.005, 0.04, 20000, 15000),  # 15000 + 100 + 0.04 * 15000**2 / 20000 = 15550 W
+    ],
+)
+def test_simple_efficiency_energy_balance(
+    input_power, no_load_loss, load_loss, transformer_rating, expected
+):
+    actual = simple_efficiency(
+        input_power, no_load_loss, load_loss, transformer_rating
+    )
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_zero_input_with_both_losses():
+    # -100 + 0.009998 * 10000 + 0.02 * (-100)**2 / 10000
+    # = -100 + 99.98 + 0.02 = 0 W input.
+    expected = -100.0
+    actual = simple_efficiency(0, 0.009998, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_positive_quadratic_root():
+    # P_out = 10000 * (-1 + sqrt(1 + 4 * 0.02 * (0.8 - 0.01))) / (2 * 0.02).
+    expected = 10000 * (np.sqrt(1.0632) - 1) / 0.04
+    actual = simple_efficiency(8000, 0.01, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_reverse_power_quadratic_root():
+    # P_out = 10000 * (-1 + sqrt(1 + 4 * 0.02 * (-0.8 - 0.01))) / (2 * 0.02).
+    expected = 10000 * (np.sqrt(0.9352) - 1) / 0.04
+    actual = simple_efficiency(-8000, 0.01, 0.02, 10000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_zero_discriminant():
+    # Discriminant = 1 - 4 * 0.5 * (0 - (-500 / 1000)) = 0.
+    expected = -1000.0  # 1000 * (-1 + sqrt(0)) / (2 * 0.5) = -1000 W
+    actual = simple_efficiency(-500, 0, 0.5, 1000)
+    assert actual == pytest.approx(expected, rel=1e-12, abs=1e-10)
+
+
+def test_simple_efficiency_array_input():
+    input_power = np.array([-9700, -4850, 100, 5150, 10300], dtype=float)
+    expected = np.array([
+        -10000.0,  # -10000 + 100 + 200 = -9700 W input
+        -5000.0,  # -5000 + 100 + 50 = -4850 W input
+        0.0,  # 0 + 100 + 0 = 100 W input
+        5000.0,  # 5000 + 100 + 50 = 5150 W input
+        10000.0,  # 10000 + 100 + 200 = 10300 W input
+    ])
+    actual = simple_efficiency(input_power, 0.01, 0.02, 10000)
+    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-10)
+tokens used
+6,745
