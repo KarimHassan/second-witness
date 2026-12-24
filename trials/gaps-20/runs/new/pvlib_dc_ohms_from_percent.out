@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in pvlib_dc_ohms_from_percent.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `dc_ohmic_percent` is described as "a percent of DC power loss at reference conditions", I would expect "a percent of array DC power at reference conditions", because the equation Rw = (L/100) * V/I gives I**2 * Rw = (L/100) * V * I, a fraction of array power rather than of a power loss.

@@ -1,0 +1,24 @@
+10 agree, 6 disagree (tests saved in pvlib_fit_villalva.py)
+
+  test_saturation_current
+    assert 9.763010999154813e-08 == 9.825e-08 ± 2.0e-10
+
+  test_series_resistance_matches_paper
+    assert 0.2308 == 0.221 ± 0.002
+
+  test_shunt_resistance_matches_paper
+    assert 598.4625013153648 == 415.405 ± 8.3081
+
+  test_photocurrent_matches_paper
+    assert 8.213166226782525 == 8.21437 ± 5.0e-04
+
+  test_zero_rs_max_gives_zero_series_resistance_solution
+    assert 65.50040605328977 == 67.68055425926053 ± 6.8e-04
+
+  test_series_resistance_is_multiple_of_step
+    assert 0.231 == 0.221 ± 0.002
+
+The author said this is not settled by what it was given:
+  - The docstring gives no equation for I_o_ref; I assumed the paper's Isc/(exp(Voc/a_ref)-1), which ignores Voc/R_sh so the modeled Voc falls slightly below v_oc. Is that intended, rather than (I_L - Voc/R_sh)/(exp(Voc/a_ref)-1)?
+  - The paper's iteration computes I_L from the previous step's R_sh before updating R_sh. Should the returned I_L_ref use the final R_sh (I expect so) or the lagged value?
+  - If the best R_s lies at or beyond rs_max, should the boundary value be returned (assumed here) or RuntimeError raised, and is rs_max itself included in the sweep?

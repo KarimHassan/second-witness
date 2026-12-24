@@ -1,0 +1,10 @@
+25 agree, 0 disagree (tests saved in ht_Gorenflo.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example states a heat flux of "2E4 W/m^2/K", I would expect W/m^2, because W/m^2/K is the unit of a heat transfer coefficient.
+  - the Notes refer to "reference heat fluxes", I would expect "reference heat transfer coefficients", because the values listed (h0) are in W/m^2/K and the reference heat flux is the single value q0 = 20000 W/m^2.
+  - the water pressure function ends in "p^2", I would expect "p^{*2}", because every other term uses the reduced pressure and p is otherwise undefined.
+
+The author said this is not settled by what it was given:
+  - both q and Te may be passed, and the documentation does not say which wins; should this use q, use Te, or raise an error?
+  - both h0 and CASRN may be passed, and the documentation does not say how they combine; does h0 override the tabulated value, and does a water CASRN still select the water equations?

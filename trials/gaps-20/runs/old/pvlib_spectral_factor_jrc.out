@@ -1,0 +1,8 @@
+20 agree, 0 disagree (tests saved in pvlib_spectral_factor_jrc.py)
+
+The author said this is not settled by what it was given:
+  - The a1, a2, a3 values for 'cdte' and 'multisi' are not given, so their absolute outputs are untested; what are they, and which Huld et al. k_n and I_sc0* values produce them?
+  - It is not stated what happens when both module_type and coefficients are passed; should the coefficients override the module type, or should this raise an error?
+  - No valid range is given for clearsky_index, and values above 1 occur with cloud enhancement; should the equation extrapolate (as I would expect from its form), or should kc be clipped?
+  - No airmass limit is given, although the linear a3 term grows without bound near the horizon; should large airmass be extrapolated, clipped or returned as NaN?
+  - "Relative airmass" does not say whether pressure correction is excluded, and the source's airmass model is unstated (ESRA applies an altitude correction); which airmass were the coefficients fitted with?

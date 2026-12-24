@@ -1,0 +1,10 @@
+9 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `ghi` is described as "Pandas series of dni data", but it should say GHI data, since the equation and the parameter name treat it as global horizontal irradiance.
+  - the return value is typed as a Dataframe but described as a "Pandas series", but it should say DataFrame, since it holds three columns.
+  - the task says the documentation cites its source paper, but no citation appears, so a reference for the closure equation and the clear-sky limit would be expected.
+
+The author said this is not settled by what it was given:
+  - the effect of `dni_clear` is not defined here. When calculated DNI exceeds it, should DNI be kept, clipped or set to NaN, and with what tolerance?
+  - the handling of night and very low sun is not stated. For zenith near or above 90 degrees, or GHI below DHI, should derived values be the raw equation result, zero or NaN?

@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in fluids_Bond.py)
+
+The author said this is not settled by what it was given:
+  - At zero surface tension (e.g. at the critical point), should the function raise, or return infinity (or NaN when the densities are also equal)?

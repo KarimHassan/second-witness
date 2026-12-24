@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+The author said this is not settled by what it was given:
+  - The assisted example (203.897) matches 0.15*(Ra*f2)**(1/3) only with f2 = [1+(0.322/Pr)**(11/20)]**(+20/11). I expect the VDI exponent -20/11, which gives about 161.97, so is the example and the code behind it wrong?
+  - No Nusselt equations or laminar-turbulent switch point are documented. I expect the switch at Ra*f2 = 7e4 (not at Ra = 7e4), so which criterion is intended?

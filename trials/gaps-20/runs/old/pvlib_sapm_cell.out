@@ -1,0 +1,4 @@
+8 agree, 0 disagree (tests saved in pvlib_sapm_cell.py)
+
+The author said this is not settled by what it was given:
+  - Small negative poa_global (such as night-time sensor offsets) is not addressed; should it be used as is, as the equations imply, or clipped to zero?

@@ -1,0 +1,7 @@
+9 agree, 0 disagree (tests saved in fluids_A_multiple_hole_cylinder.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - "holes ... must be perpendicular to the axis of the cylinder", I would expect "parallel to the axis", because the terms pi*D_i*L and -2*pi*D_i**2/4 describe holes running axially through the full length L and opening on both end faces.
+  - the equation sums (pi*D_i*L - 2*pi*D_i**2/4) with no count factor, I would expect each term to be multiplied by n_i (with i running over the (diameter, count) pairs), because `holes` supplies a count for each size.
+  - "Holes may be of different shapes", I would expect "different sizes", because each hole is described only by a diameter and the equation treats every hole as circular.
+  - "if the number of cylinders added is physically impossible", I would expect "number of holes", because there is only one cylinder and the counts refer to holes.

@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author said this is not settled by what it was given:
+  - The equation appears to omit (8/15)*sqrt(2) = 0.7542 for these C values; I would expect Q = (8/15)*sqrt(2*g)*C*tan(angle/2)*(h1+k)**2.5, about 24.6% lower, so passing these tests does not validate the prefactor. Can the author check it against Shen?
+  - The table covers only 20 to 100 degrees; for angles outside it, should the function clamp C and k, extrapolate them, or raise an error?
+  - The equation gives a nonzero flow at h1 = 0 because of k; should zero head return 0, and should heads below the 0.05 m limit be computed or rejected?

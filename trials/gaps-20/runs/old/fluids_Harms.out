@@ -1,0 +1,7 @@
+14 agree, 0 disagree (tests saved in fluids_Harms.py)
+
+The author said this is not settled by what it was given:
+  - The equation is attributed to Tandon et al. (1985), whose model I recall as a different piecewise correlation in Re_l; I would expect the source to be Harms et al. (2003), so which paper are the constants and the outer square to be checked against?
+  - X_tt is not defined in the docstring and the tests assume ((1-x)/x)^0.9 (rho_g/rho_l)^0.5 (mu_l/mu_g)^0.1; is this the intended form, including when the liquid or gas is laminar?
+  - At low Re_l with large X_tt the bracket can go negative and squaring turns it into a positive, spurious void fraction; should the function raise, clip to 0, or return the squared value?
+  - At x = 0 the limit of the equation is generally not zero, and the x = 0 and x = 1 evaluations involve division by zero; what should the function return at these endpoints?

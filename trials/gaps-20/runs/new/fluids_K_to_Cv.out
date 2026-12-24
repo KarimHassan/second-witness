@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in fluids_K_to_Cv.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation's left side is "K_v", I would expect "C_v", because the factor 1.156 converts Kv to Cv and the function returns Cv.
+  - the factor 4e4 is presented without saying it is rounded, I would expect about 39985.95 for water at 1000 kg/m^3 and 1 bar, because sqrt(2*1e5/1000)*(pi/4)*3600 = 39985.95, about 0.035% lower.
+  - Cv is given units of [gallons/minute], I would expect gpm/psi^0.5 (or a stated 1 psi reference only), because a flow coefficient is flow rate divided by the square root of pressure drop per unit specific gravity.

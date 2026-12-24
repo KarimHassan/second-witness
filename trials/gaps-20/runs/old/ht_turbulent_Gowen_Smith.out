@@ -1,0 +1,4 @@
+33 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author said this is not settled by what it was given:
+  - The notes give a roughness range (0.0021 ≤ eD ≤ 0.095), but neither the equation nor the signature uses eD; should the 0.54-power term use a roughness Reynolds number, (e/D)·Re·(f/8)^0.5, as I would expect for a rough-surface correlation, or is Re·(f/8)^0.5 really what Gowen and Smith give? Check the 1968 paper.

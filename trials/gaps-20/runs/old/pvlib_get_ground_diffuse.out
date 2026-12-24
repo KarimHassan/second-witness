@@ -1,0 +1,5 @@
+37 agree, 0 disagree (tests saved in pvlib_get_ground_diffuse.py)
+
+The author said this is not settled by what it was given:
+  - The albedo for each `surface_type` is only referred to in `SURFACE_ALBEDOS` and not given, so exact outputs are untested; what value should each of the 12 types have, according to the cited sources?
+  - Small negative `ghi` (e.g. night-time sensor offset) gives a negative result under the literal equation; should it be returned as is or clipped to zero?

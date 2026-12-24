@@ -1,0 +1,12 @@
+17 agree, 3 disagree (tests saved in pvlib_martin_ruiz.py)
+
+  test_negative_aoi_is_zero[-0.5]
+    assert array(0.99999954) == 0.0
+
+  test_negative_aoi_is_zero[-30.0]
+    assert array(0.9974658) == 0.0
+
+  test_negative_aoi_is_zero[-89.0]
+    assert array(0.10353899) == 0.0
+
+The author named nothing that looks wrong or is left open.

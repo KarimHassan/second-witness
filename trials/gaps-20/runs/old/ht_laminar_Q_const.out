@@ -1,0 +1,4 @@
+4 agree, 0 disagree (tests saved in ht_laminar_Q_const.py)
+
+The author said this is not settled by what it was given:
+  - The documented Nu = 4.354 conflicts with the analytical result 48/11 = 4.3636, and 4.354 does not round to the 4.36 the notes mention; I would expect 48/11 (4.364), so is 4.354 a typo, or does [3] really give it, and which value should be returned?

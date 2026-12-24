@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in fluids_A_multiple_hole_cylinder.py)
+
+The author said this is not settled by what it was given:
+  - The text says holes are perpendicular to the cylinder axis, but the equation (hole length L, openings removed from both end caps) describes holes parallel to the axis, which is what these tests assume; should the text say "parallel", or is a different formula intended for perpendicular holes?

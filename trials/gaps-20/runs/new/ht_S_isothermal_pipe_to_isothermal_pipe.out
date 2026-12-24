@@ -1,0 +1,4 @@
+12 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_isothermal_pipe.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - "L can be set to 1 to obtain a dimensionless shape factor", I would expect S/L to be called the dimensionless factor, because setting L = 1 m leaves S in metres (only its numerical value equals S/L).

@@ -109,18 +109,25 @@ Two options, from version 0.2.0. They need `--model`.
 paper or standard as well. Copy it from the source, not from the code. With it, the
 function does not need a docstring.
 
-**`--gaps`** also lists what the documentation leaves open, or states in a way that
-looks wrong:
+**`--gaps`** also lists what the documentation seems to state wrongly, and then what
+it leaves open. Part of what it printed for `Nu_Yamagata` in ht 1.2.0:
 
 ```text
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, I would expect 0.0135, because that is
+    the value I recall for Yamagata et al. (1972); check the paper, since these tests
+    and the docstring example follow 0.0138.
+
 The author said this is not settled by what it was given:
-  - The bands are given in whole units, so prices such as 999.50, 4999.50, 24999.50
-    or 99999.50 fall between them; can prices be fractional, and if so which
-    increment applies in those gaps?
+  - only some of the correction inputs may be supplied (e.g. T_b, T_w, T_pc without
+    Cp_avg, Cp_b or Pr_pc); should the function then return the uncorrected value or
+    reject the call?
 ```
 
-These are a model's questions, not findings. Some will not matter. Settle them from
-the source, then improve the docstring.
+These come from a model's memory, so check them against the source. On 20 functions
+drawn at random, 12 of 18 suspicions were right, all about the documentation and most
+about its wording ([trials/gaps-20](trials/gaps-20/README.md)). Version 0.2.0 printed
+both kinds in one list.
 
 **This runs code written by a model, on your machine, as soon as it is written.**
 Use a container or a sandbox if that matters to you.

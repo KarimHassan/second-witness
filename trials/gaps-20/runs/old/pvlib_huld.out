@@ -1,0 +1,6 @@
+28 agree, 0 disagree (tests saved in pvlib_huld.py)
+
+The author said this is not settled by what it was given:
+  - The default coefficient values are not given, so default-coefficient power away from reference conditions is untested; what are the six k' values for each cell_type and k_version?
+  - At zero irradiance (night) the equation contains log(0) and 0 * inf; should the result be 0 (the limit, which I would expect) or NaN?
+  - Slightly negative irradiance from sensor offset has no real logarithm; should it return 0, NaN or raise an error?

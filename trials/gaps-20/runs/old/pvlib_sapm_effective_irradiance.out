@@ -1,0 +1,7 @@
+8 agree, 0 disagree (tests saved in pvlib_sapm_effective_irradiance.py)
+
+The author said this is not settled by what it was given:
+  - The docstring returns W/m2, but King et al. (SAND2004-3535) define Ee in suns, dividing by E0 = 1000 W/m2; is W/m2 intended (as tested here), and should the docs state this departure from the source?
+  - The behaviour for aoi above 90 degrees (or below 0) is not stated; should the direct term be zero there, as I would expect, rather than the raw polynomial value?
+  - The result when airmass_absolute is NaN (e.g. sun below the horizon) is not stated; should it be NaN, zero, or should f1 be zero while other inputs stay as given?
+  - It is not stated whether negative values of f1 or f2, possible at high airmass or aoi, are clipped to zero; I would expect clipping, so should it be documented?

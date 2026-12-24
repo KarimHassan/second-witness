@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in ht_calc_Cr.py)
+
+The author said this is not settled by what it was given:
+  - When both flow rates are zero, Cmin/Cmax is 0/0; should the function raise, return NaN, or return a chosen limiting value?

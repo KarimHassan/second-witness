@@ -1,0 +1,4 @@
+16 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_isothermal_pipe.py)
+
+The author said this is not settled by what it was given:
+  - Touching pipes, W = (D1 + D2)/2, make acosh(1) = 0 and the documented S divide by zero; should the function raise an error, return infinity, or do something else?

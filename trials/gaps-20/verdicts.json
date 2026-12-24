@@ -1,0 +1,697 @@
+{
+ "old_lines_sorted_blind": {
+  "old-turbulent_Gowen_Smith-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-spectral_factor_jrc-2": [
+   "question",
+   "question"
+  ],
+  "old-SA_torispheroidal-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-get_ground_diffuse-1": [
+   "question",
+   "question"
+  ],
+  "old-fit_villalva-2": [
+   "question",
+   "question"
+  ],
+  "old-huld-2": [
+   "question",
+   "question"
+  ],
+  "old-Q_weir_V_Shen-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Gorenflo-4": [
+   "question",
+   "question"
+  ],
+  "old-complete_irradiance-3": [
+   "question",
+   "question"
+  ],
+  "old-Nu_Yamagata-3": [
+   "question",
+   "question"
+  ],
+  "old-Harms-3": [
+   "question",
+   "question"
+  ],
+  "old-huld-3": [
+   "question",
+   "question"
+  ],
+  "old-complete_irradiance-2": [
+   "question",
+   "question"
+  ],
+  "old-complete_irradiance-5": [
+   "question",
+   "question"
+  ],
+  "old-K_to_Cv-3": [
+   "question",
+   "question"
+  ],
+  "old-K_to_Cv-2": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-complete_irradiance-4": [
+   "question",
+   "question"
+  ],
+  "old-sapm_effective_irradiance-2": [
+   "question",
+   "question"
+  ],
+  "old-Nu_Yamagata-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Gorenflo-2": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Nu_horizontal_plate_VDI-2": [
+   "question",
+   "question"
+  ],
+  "old-Stephan_Abdelsalam-2": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Gorenflo-3": [
+   "question",
+   "question"
+  ],
+  "old-get_ground_diffuse-2": [
+   "question",
+   "question"
+  ],
+  "old-sapm_effective_irradiance-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-laminar_Q_const-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Clift-3": [
+   "question",
+   "question"
+  ],
+  "old-Stephan_Abdelsalam-3": [
+   "question",
+   "question"
+  ],
+  "old-Q_weir_V_Shen-3": [
+   "question",
+   "question"
+  ],
+  "old-Q_weir_V_Shen-2": [
+   "question",
+   "question"
+  ],
+  "old-Clift-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-K_to_Cv-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-calc_Cr-1": [
+   "question",
+   "question"
+  ],
+  "old-Clift-4": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Nu_Yamagata-2": [
+   "question",
+   "question"
+  ],
+  "old-fit_villalva-1": [
+   "question",
+   "question"
+  ],
+  "old-spectral_factor_jrc-1": [
+   "question",
+   "question"
+  ],
+  "old-Nu_horizontal_plate_VDI-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-effectiveness_from_NTU-2": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-sapm_effective_irradiance-4": [
+   "question",
+   "question"
+  ],
+  "old-Nu_vertical_cylinder_Jakob_Linke_Morgan-1": [
+   "question",
+   "question"
+  ],
+  "old-Harms-4": [
+   "question",
+   "question"
+  ],
+  "old-Harms-2": [
+   "question",
+   "question"
+  ],
+  "old-Harms-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-spectral_factor_jrc-4": [
+   "question",
+   "question"
+  ],
+  "old-SA_torispheroidal-2": [
+   "question",
+   "question"
+  ],
+  "old-Armand-2": [
+   "question",
+   "question"
+  ],
+  "old-Armand-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-spectral_factor_jrc-5": [
+   "question",
+   "question"
+  ],
+  "old-spectral_factor_jrc-3": [
+   "question",
+   "question"
+  ],
+  "old-effectiveness_from_NTU-3": [
+   "question",
+   "question"
+  ],
+  "old-huld-1": [
+   "question",
+   "question"
+  ],
+  "old-sapm_cell-1": [
+   "question",
+   "question"
+  ],
+  "old-effectiveness_from_NTU-4": [
+   "question",
+   "question"
+  ],
+  "old-complete_irradiance-1": [
+   "question",
+   "question"
+  ],
+  "old-A_multiple_hole_cylinder-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-Nu_Yamagata-4": [
+   "question",
+   "question"
+  ],
+  "old-Stephan_Abdelsalam-4": [
+   "question",
+   "question"
+  ],
+  "old-fit_villalva-3": [
+   "question",
+   "question"
+  ],
+  "old-Gorenflo-1": [
+   "question",
+   "question"
+  ],
+  "old-effectiveness_from_NTU-5": [
+   "question",
+   "question"
+  ],
+  "old-Bond-1": [
+   "question",
+   "question"
+  ],
+  "old-effectiveness_from_NTU-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-SA_torispheroidal-4": [
+   "question",
+   "question"
+  ],
+  "old-Stephan_Abdelsalam-1": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-sapm_effective_irradiance-3": [
+   "question",
+   "question"
+  ],
+  "old-Clift-2": [
+   "suspicion",
+   "suspicion"
+  ],
+  "old-martin_ruiz-1": [
+   "question",
+   "question"
+  ],
+  "old-S_isothermal_pipe_to_isothermal_pipe-1": [
+   "question",
+   "question"
+  ],
+  "old-SA_torispheroidal-3": [
+   "question",
+   "question"
+  ]
+ },
+ "checked": [
+  {
+   "package": "pvlib",
+   "first": {
+    "rows": [
+     {
+      "id": "new-complete_irradiance-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The docstring's ghi entry reads \"Pandas series of dni data\", the same phrase as the dni entry. The closure equation and the code (ghi = dhi + dni*cosd(zenith)) treat it as global horizontal irradiance. The adjacent \"See :term:`ghi`\" link is correct. A copy-paste slip; computed values are unaffected.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: docstring Parameters, equation GHI = DHI + DNI cos(theta_z), and code"
+     },
+     {
+      "id": "new-complete_irradiance-2",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Returns gives the type as \"Dataframe\" but describes it as \"Pandas series of 'ghi', 'dhi', and 'dni' columns\". The code returns pd.DataFrame, and running it gave a DataFrame with those three columns. The type line is right; the word \"series\" in the description is wrong.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: docstring Returns and final pd.DataFrame(...) statement; executed"
+     },
+     {
+      "id": "new-complete_irradiance-3",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The docstring indeed has no References section, but it never claims to cite a paper. The complaint is about the task's own wording. A missing citation is not a wrong statement, and the closure equation shown matches the code.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: full docstring and code"
+     },
+     {
+      "id": "new-huld-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The docstring defines G' = G_poa_eff/1000, dimensionless, then writes \"G' < 20 W/m^2\". Taken literally that covers all realistic irradiance. It should be G_poa_eff < 20 W/m2, or G' < 0.02. Running huld with default k gave negative power around that level or below for most cell types. The code is unaffected.",
+      "source": "pvlib 0.16.2 pvarray.py, huld: docstring G' definition versus Notes sentence on very low irradiance (line 347); executed"
+     },
+     {
+      "id": "new-dc_ohms_from_percent-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The docstring says \"Array DC power loss as a percent of DC power loss at reference conditions\", a loss as a percent of itself. With Rw=(L/100)V/I, I^2*Rw=(L/100)*V*I, so L is a percent of array DC power. Check: L=1.5 gave a loss of exactly 1.5% of Vmp*Imp. Formula and code agree.",
+      "source": "pvlib 0.16.2 pvsystem.py, dc_ohms_from_percent: dc_ohmic_percent entry and Rw equation; dc_ohmic_losses L = I^2 R; arithmetic executed"
+     },
+     {
+      "id": "new-sapm_effective_irradiance-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The report does divide by Eo and include SF (Eq. 21), so the recollection is right. But the docstring openly gives Ee in W/m2, and pvlib's sapm() takes W/m2 and divides by irradiance_ref=1000 itself. Results are consistent. Not mentioning the departure from the report is an omission, not a wrong statement.",
+      "source": "King et al., SAND2004-3535 (osti.gov/servlets/purl/919131), Eq. 21, report p. 33; pvlib 0.16.2 pvsystem.py, sapm_effective_irradiance and sapm"
+     },
+     {
+      "id": "T-martin_ruiz-negative",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The docstring is wrong. It says iam is 0.0 outside 0<=aoi<=90, but the code zeroes only |aoi|>=90: aoi=-0.5 gives 0.9999995, -30 gives 0.9975. pvlib's own test expects 0.9414631 at -60, so symmetry is intended. The new tests followed the docstring faithfully.",
+      "source": "pvlib 0.16.2 iam.py, martin_ruiz Notes and np.where(np.abs(aoi) >= 90.0, ...); pvlib-python main tests/test_iam.py, test_martin_ruiz; executed"
+     },
+     {
+      "id": "T-fit_villalva-Io",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Neither temperature nor constants. At 25 C, Isc/(exp(Voc/a)-1)=9.825e-8, the paper's form. The code uses (I_L-Voc/Rsh)/(exp(Voc/a)-1)=9.763e-8, giving exactly zero current at Voc. A code comment states this departure; the docstring gives no I0 formula. The test assumed the paper's. The cited 2010 thesis was not opened.",
+      "source": "Villalva, Gazoli, Ruppert, Eletronica de Potencia 14(1), 2009 (journal.sobraep.org.br, article 559), Eq. 6 and Table II, PDF p. 5; pvlib ivtools/sdm/villalva.py, _villalva_params_at_rs; executed"
+     },
+     {
+      "id": "T-fit_villalva-Rs",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The test's assumption fails. The paper increments Rs until the power error is within a tolerance; the code minimises it. Solving the paper's own equations exactly gives Rs=0.229, Rsh=589; at 0.221 (Rsh=416) peak power is still 0.005 W high. Early stopping is my inference. The finite-Rsh I0 moves the result to 0.231/598.",
+      "source": "Villalva, Gazoli, Ruppert, Eletronica de Potencia 14(1), 2009 (journal.sobraep.org.br, article 559), Eqs. 6, 9, 10, Fig. 10 and Table II; pvlib ivtools/sdm/villalva.py, fit_villalva; executed"
+     }
+    ]
+   },
+   "second": {
+    "rows": [
+     {
+      "id": "new-complete_irradiance-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The ghi entry reads \"Pandas series of dni data\", identical to the dni entry. The closure equation and code (ghi = dhi + dni*cosd(zenith)) use it as global horizontal irradiance. No reading makes \"dni data\" right for ghi, though the adjacent term link is correct. Computation is unaffected.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: Parameters, closure equation, code"
+     },
+     {
+      "id": "new-complete_irradiance-2",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The type line says Dataframe, the description says \"Pandas series of 'ghi', 'dhi', and 'dni' columns\". Execution returned a pandas DataFrame. A loose reading (a collection of series) is possible, but a pandas Series has no columns, so the description is literally wrong. Trivial, since the type line is right.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: Returns section and pd.DataFrame(...) statement; executed"
+     },
+     {
+      "id": "new-complete_irradiance-3",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed false. The docstring has no References section and nowhere claims to cite a paper. The complaint concerns the task's wording. A missing citation is not an incorrect statement, and the closure equation shown agrees with the code.",
+      "source": "pvlib 0.16.2 irradiance.py, complete_irradiance: full docstring and code"
+     },
+     {
+      "id": "new-huld-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. G' is defined as G_poa_eff/1000, so \"G' < 20 W/m^2\" has the wrong symbol or value. Executed at 25 C, pdc0=100, default k: CdTe is negative at 15 and positive at 20 W/m2; cSi and CIS are negative at 5, positive at 10. So the threshold belongs to G_poa_eff. Code is unaffected.",
+      "source": "pvlib 0.16.2 pvarray.py, huld: G' definition versus Notes sentence on very low irradiance; executed"
+     },
+     {
+      "id": "new-dc_ohms_from_percent-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. \"DC power loss as a percent of DC power loss\" is circular. With Rw=(L/100)V/I, I^2*Rw=(L/100)*V*I, so L is a percent of array DC power at reference conditions. The summary line and the Rw equation are right; only the parameter description is wrong.",
+      "source": "pvlib 0.16.2 pvsystem.py, dc_ohms_from_percent: dc_ohmic_percent entry and Rw equation; dc_ohmic_losses, L = I^2 R; arithmetic"
+     },
+     {
+      "id": "new-sapm_effective_irradiance-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed false. Report Eq. 21 does divide by Eo and multiply by SF. But the docstring states W/m2 explicitly for Ee, and sapm() documents W/m2 input and divides by irradiance_ref=1000 itself, so no factor-1000 error arises within pvlib. The unmentioned rescaling and SF=1 are omissions, not wrong statements.",
+      "source": "King et al., SAND2004-3535 (osti.gov/servlets/purl/919131), Eq. 21, p. 33; pvlib 0.16.2 pvsystem.py, sapm_effective_irradiance and sapm"
+     },
+     {
+      "id": "T-martin_ruiz-negative",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed: docstring wrong. It says iam is constrained to 0.0 outside 0<=aoi<=90; code zeroes only |aoi|>=90. Executed: -0.5 gives 0.9999995, -60 gives 0.958. pvlib's own test expects 0.9414631 at -60 (a_r=0.18), equal to +60, so the code is intended. The new test followed the docstring.",
+      "source": "pvlib 0.16.2 iam.py, martin_ruiz Notes and np.where(np.abs(aoi) >= 90.0, ...); pvlib-python main tests/test_iam.py, test_martin_ruiz; executed"
+     },
+     {
+      "id": "T-fit_villalva-Io",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. At 25 C with the same constants, Isc/(exp(Voc/a)-1) reproduces 9.825e-8. The code uses (I_L-Voc/Rsh)/(exp(Voc/a)-1)=9.763e-8, so the cause is the retained shunt term, not temperature or constants. A code comment declares the departure from Eq. 6. The docstring does not, but states nothing false. Cited thesis not opened.",
+      "source": "Villalva, Gazoli, Ruppert, Eletronica de Potencia 14(1), 2009 (journal.sobraep.org.br, article 559), Eq. 6 and Table II, p. 39; pvlib 0.16.2 ivtools/sdm/villalva.py; executed"
+     },
+     {
+      "id": "T-fit_villalva-Rs",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed; test assumption fails. Paper's Fig. 10 stops once the power error is within tol; pvlib documents minimising it. With the paper's I0, Rs=0.221 gives Rsh=416 but peak power 0.005 W high; the exact match is Rs=0.229, Rsh=589. pvlib's I0 moves it to 0.2308/598. That tolerance caused 0.221 is inferred.",
+      "source": "Villalva, Gazoli, Ruppert, Eletronica de Potencia 14(1), 2009 (journal.sobraep.org.br, article 559), Eqs. 9-10, Table II and Fig. 10, p. 39; pvlib 0.16.2 ivtools/sdm/villalva.py, fit_villalva; executed"
+     }
+    ]
+   }
+  },
+  {
+   "package": "fluids",
+   "first": {
+    "rows": [
+     {
+      "id": "new-K_to_Cv-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The equation is headed K_v but includes the 1.156 Kv-to-Cv factor. The function returns 1.1560992*K_to_Kv: K_to_Cv(16,0.015)=2.6012 while K_to_Kv(16,0.015)=2.25. The left side should be C_v. The code and returned value are right.",
+      "source": "Installed fluids 1.3.1, fittings.py: K_to_Cv docstring equation, Returns section and return line, compared with K_to_Kv; both functions run."
+     },
+     {
+      "id": "new-K_to_Cv-2",
+      "label": "false",
+      "effect": "none",
+      "evidence": "4e4 is not a rounding of 39985.95. The library uses water at 999.29744568 kg/m^3 (60 F), which gives sqrt(2e5/rho)*(pi/4)*3600 = 40000.000. The complaint assumes 1000 kg/m^3. The density is explained in the K_to_Kv and Kv_to_K notes, though not repeated in K_to_Cv.",
+      "source": "fluids 1.3.1 fittings.py, K_to_Kv Notes (density and 1 bar equations); own arithmetic."
+     },
+     {
+      "id": "new-K_to_Cv-3",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The docstring defines Cv as the flow rate of water at a pressure drop of 1 psi, in gallons/minute. That is the 'stated 1 psi reference' the complaint itself accepts. With the reference drop fixed, gpm is the correct unit for that flow rate.",
+      "source": "fluids 1.3.1 fittings.py, K_to_Cv Returns section; logic."
+     },
+     {
+      "id": "new-Harms-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Harms reference [1] is Tandon, Varma and Gupta 1985, the same entry cited by Tandon_Varma_Gupta. Crossref lists the Harms model paper as Harms, Li, Groll and Braun, IJHMT 46(21), 4051-4057, 2003. It is a wrong citation; the formula and returned number are unaffected.",
+      "source": "Crossref records for doi 10.1016/S0017-9310(03)00228-X and 10.1016/0017-9310(85)90021-3; fluids two_phase_voidage.py, Harms and Tandon_Varma_Gupta references."
+     },
+     {
+      "id": "O-K_to_Cv-1156",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The notes say the exact coefficient is 1.1560992283536566 and that 'it is rounded in the formula above'. The rounding is therefore disclosed, and the difference is 0.0086%. Recomputing from the US gallon and psi definitions gives 1.1560992283536566, as the code uses.",
+      "source": "fluids 1.3.1 fittings.py, K_to_Cv Notes and return line; own arithmetic."
+     },
+     {
+      "id": "O-Harms-square",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Harms 2003 was not readable (Purdue copy returned 403). Derivation supports the square: with Fanning f=0.079Re^-0.25 and film thickness delta+=(1.74+0.104Re^0.5)^2, 2*delta/D has prefactor 2/sqrt(0.0395)=10.063, matching 10.06. Annular geometry then gives alpha=(1-2*delta/D)^2.",
+      "source": "Own derivation from wall-friction and annulus geometry, compared with the fluids Harms docstring and code. The published equation itself was not seen."
+     },
+     {
+      "id": "O-Armand-limit",
+      "label": "open",
+      "effect": "none",
+      "evidence": "A review limits 0.833*alpha_h to alpha_h<0.9 but credits that form to Massena (1960); it lists Armand & Treschev as (0.833+0.167x)*alpha_h. Armand's original was not opened, so whose limit it is stays unsettled. The docstring gives no limit, and its example has alpha_h=0.995; at x=1 it returns 0.833.",
+      "source": "Cai, Mudawar et al. 2021, IJHMT 171, 121060, Table 3, p. 7 (Purdue PDF); fluids Armand and homogeneous functions run."
+     }
+    ]
+   },
+   "second": {
+    "rows": [
+     {
+      "id": "new-K_to_Cv-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The equation's left side is K_v, but its right side is 1.156 times the K_to_Kv formula, and the Returns section calls the result Cv. K_to_Cv(16,0.015)=2.6012; K_to_Kv(16,0.015)=2.25. No reading makes K_v correct. The code and returned value are right.",
+      "source": "Installed fluids fittings.py: K_to_Cv equation, Returns section and return line; K_to_Kv equation; both functions run."
+     },
+     {
+      "id": "new-K_to_Cv-2",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. With the library's stated water density, 999.29744568 kg/m^3 at 60 F, sqrt(2e5/rho)*(pi/4)*3600 = 40000.0000. So 4e4 is the chosen exact coefficient, not a rounding of 39985.95, which assumes 1000 kg/m^3. The density is explained in K_to_Kv, not in K_to_Cv itself.",
+      "source": "Installed fluids fittings.py, K_to_Kv Notes (pressure drop, velocity and density equations); own arithmetic."
+     },
+     {
+      "id": "new-K_to_Cv-3",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The docstring defines Cv as the flow rate of water at a 1 psi pressure drop, in gallons/minute. That is the 'stated 1 psi reference' the complaint itself accepts. With the drop fixed, gallons/minute is the right unit for the flow rate.",
+      "source": "Installed fluids fittings.py, K_to_Cv Returns section; logic."
+     },
+     {
+      "id": "new-Harms-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Harms reference [1] is Tandon, Varma and Gupta 1985, identical to the entry in Tandon_Varma_Gupta, which implements a different formula. Crossref gives the Harms paper as Harms, Li, Groll and Braun, 'A void fraction model for annular flow in horizontal tubes', 46(21), 4051-4057, 2003. Wrong citation only; the returned number is unaffected.",
+      "source": "Crossref records 10.1016/S0017-9310(03)00228-X and 10.1016/0017-9310(85)90021-3; installed fluids two_phase_voidage.py, Harms and Tandon_Varma_Gupta."
+     },
+     {
+      "id": "O-K_to_Cv-1156",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The Notes give the exact coefficient 1.1560992283536566 and say it is rounded in the formula above, so the difference (0.0086%) is disclosed. Recomputing from a 231 cubic inch gallon and pound-force per square inch gives 1.1560992283536566, which the code uses.",
+      "source": "Installed fluids fittings.py, K_to_Cv Notes and return line; own arithmetic."
+     },
+     {
+      "id": "O-Harms-square",
+      "label": "open",
+      "effect": "none",
+      "evidence": "Changed from false. The question is what Harms 2003 prints, and no source I could open shows its equation (Purdue and CORE copies blocked). Derivation favours the docstring: 2/sqrt(0.079/2)=10.063 matches 10.06, and annular geometry gives alpha=(1-2*delta/D)^2. Code and docstring agree. No error found, but the match to the paper is unverified.",
+      "source": "Own derivation from Blasius friction and annulus geometry; installed fluids Harms docstring and code. OpenAlex lists the paper as closed access."
+     },
+     {
+      "id": "O-Armand-limit",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Changed from open. Keinath reports that Armand found poor agreement with his own data for beta>0.9 and recommended not applying the correlation beyond that. The docstring states no limit, and its example has alpha_h=0.9953, outside the range. This is an omission: the formula and code match. Armand's original was not opened.",
+      "source": "Keinath, PhD dissertation, Georgia Institute of Technology, December 2012, Eq. 6.20 and following text, pp. 162-163 (repository.gatech.edu); installed fluids Armand and homogeneous."
+     }
+    ]
+   }
+  },
+  {
+   "package": "ht",
+   "first": {
+    "rows": [
+     {
+      "id": "new-Gorenflo-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The example calls 2E4 a heat flux in W/m^2/K. The same docstring gives q in [W/m^2] and q0 = 20 000 W/m^2, and the cited source gives q0 = 20000 W/m2. W/m^2/K is the unit of h. The example's number is unaffected.",
+      "source": "VDI Heat Atlas 1993, chapter Ha, p. Ha 8 (text below Eqn 10), http://digital.ub.uni-paderborn.de/hs/download/pdf/41898; ht docstring of Gorenflo"
+     },
+     {
+      "id": "new-Gorenflo-2",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Notes say 'reference heat fluxes' twice, but the 2000 to 24000 W/m^2/K values in h0_Gorenflow_1993 are reference heat transfer coefficients (alpha_0). The source's Table 1 is titled heat transfer coefficients, at the single flux q0 = 20000 W/m2. The docstring's own parameter h0 is named correctly.",
+      "source": "VDI Heat Atlas 1993, p. Ha 8 (Reference value alpha_0, Eqn 10) and p. Ha 9 (Table 1)"
+     },
+     {
+      "id": "new-Gorenflo-3",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The source prints F(p*) = 1.73p*^0.27 + (6.1 + 0.68/(1-p*))p*^2 for water. The docstring ends in p^2, without the asterisk, which would mean absolute pressure. The code uses Pr**2 with Pr = P/Pc, so returned values are right.",
+      "source": "VDI Heat Atlas 1993, p. Ha 7, Eqn (8b), http://digital.ub.uni-paderborn.de/hs/download/pdf/41898"
+     },
+     {
+      "id": "new-S_isothermal_pipe_to_isothermal_pipe-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "S is exactly proportional to L, so passing L = 1 returns 2*pi/acosh(...), which is numerically the dimensionless factor S/L. The docstring's advice therefore works. The complaint concedes the value is right and objects only to unit bookkeeping (S in metres if L is read as 1 m).",
+      "source": "Own algebra on the docstring equation S = 2*pi*L/acosh((4w^2-D1^2-D2^2)/(2*D1*D2)) and the matching code"
+     },
+     {
+      "id": "new-Nu_vertical_cylinder_Jakob_Linke_Morgan-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The cited VDI chapter lists this paper, Phys. Zeitschr. 36 (1935) 267/80, with the title ending 'an senkrechten und waagerechten Flachen' (umlaut lost in OCR), meaning surfaces. 'Flaschen' (bottles) in the docstring is a misspelling. Search results for Springer reference lists also show 'Flächen'.",
+      "source": "VDI Heat Atlas 1993, chapter Ha, p. Ha 21, reference [16] (read by OCR), http://digital.ub.uni-paderborn.de/hs/download/pdf/41898"
+     },
+     {
+      "id": "new-laminar_Q_const-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Derivation with u = 2(1-r^2), R = k = q = 1: T = r^2 - r^4/4, Tw = 3/4, Tb = 7/24, so Nu = 2/(11/24) = 48/11 = 4.3636. The docstring's 'entirely theoretically derived' 4.354 is wrong. The code returns 48/11. I could not open the 2010 VDI Atlas to see what it prints.",
+      "source": "Own derivation from the energy equation for fully developed laminar pipe flow at uniform heat flux; ht/conv_internal.py lines 107 and 128"
+     },
+     {
+      "id": "new-laminar_Q_const-2",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "4.354 rounds to 4.35, not 4.36. 4.36 is the rounding of 48/11 = 4.3636, the exact result. The note therefore presents 4.36 as a rounding of a value it does not come from. The code is unaffected.",
+      "source": "Plain arithmetic; ht/conv_internal.py lines 107, 117 and 128"
+     },
+     {
+      "id": "new-turbulent_Gowen_Smith-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The observation is accurate: the example uses Re = 1E5 and the Notes give 10^4 to 5E4. But the docstring never says the example is in range, the function sets no limit, and the example output matches the coded equation. It is a poor choice of example, not a wrong statement.",
+      "source": "ht docstring and code of turbulent_Gowen_Smith (Notes and Examples)"
+     },
+     {
+      "id": "T-laminar_Q_const",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The docstring says Nu = 4.354 while the code returns 48/11. = 4.3636. Deriving the uniform-flux laminar case gives Tw - Tb = 11/24 and Nu = 48/11, so the code is right and the docstring is about 0.22% low. Whether the 2010 VDI Atlas prints 4.354 was not checked.",
+      "source": "Own derivation; ht/conv_internal.py lines 107 and 128"
+     },
+     {
+      "id": "O-Gowen_Smith-roughness",
+      "label": "open",
+      "effect": "wrong number returned",
+      "evidence": "No source showing the equation could be opened (ScienceDirect 403). Suspicious: at Re = 5E4, Pr = 0.7, eD = 0.01 the code gives Nu = 90, below smooth-pipe Gnielinski's 104, while multiplying the Reynolds term by eD gives 141. That is suggestive, not proof. Effect applies only if confirmed.",
+      "source": "Gowen and Smith 1968, doi:10.1016/0017-9310(68)90046-X, not accessible; own comparison run with ht 1.2.0"
+     },
+     {
+      "id": "O-Gorenflo-exponent",
+      "label": "false",
+      "effect": "none",
+      "evidence": "The cited 1993 edition prints 0.133, exactly as in the docstring and code. A later Gorenflo review writes 2/15 = 0.1333. The difference is rounding: under 0.08% in h even for a tenfold roughness ratio.",
+      "source": "VDI Heat Atlas 1993, p. Ha 7 Eqn (9a), p. Ha 8 Eqns (9c) and (10); Gorenflo et al., Prediction methods for pool boiling heat transfer (IJR manuscript), p. 7 Eq. (7), mb.uni-paderborn.de"
+     }
+    ]
+   },
+   "second": {
+    "rows": [
+     {
+      "id": "new-Gorenflo-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The example says 'heat flux of 2E4 W/m^2/K'. The docstring's own q is [W/m^2], and the page image of the source gives q0 = 20000 W/m2. No reading makes W/m^2/K a flux unit. The example output, 3043.34, reproduces.",
+      "source": "VDI Heat Atlas 1993, p. Ha 8, text below Eqn (10) (page image viewed); ht/boiling_nucleic.py lines 769, 797, 823"
+     },
+     {
+      "id": "new-Gorenflo-2",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Table 1 is headed 'Heat transfer coefficients', in W/m2 K, at the flux 20000 W/m2 (1000 for helium). The ranges that the Notes mention (e.g. benzene 2000-3500) are coefficients, as are the 2000 to 24000 W/m^2/K values. 'Reference heat fluxes' is therefore the wrong term, used twice.",
+      "source": "VDI Heat Atlas 1993, p. Ha 9, Table 1 and footnote e (page image viewed); ht/boiling_nucleic.py lines 735-746, 815-819"
+     },
+     {
+      "id": "new-Gorenflo-3",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed on the page image: the last factor of the water equation is p*^2. The docstring prints p^2, and defines P only as absolute pressure in Pa, so the formula as written is wrong. The code uses (P/Pc)**2, so returned values are unaffected.",
+      "source": "VDI Heat Atlas 1993, p. Ha 7, Eqn (8b) (page image viewed); ht/boiling_nucleic.py lines 788 and 857"
+     },
+     {
+      "id": "new-S_isothermal_pipe_to_isothermal_pipe-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed false. S is proportional to L: the function gives 1.188711 for L=1, and the L=7 result divided by 7 is the same. Setting L to 1 gives the numerical value of S/L, which is what the docstring advises. The complaint concerns unit bookkeeping only.",
+      "source": "Own run of ht and algebra on the docstring equation; ht/conduction.py lines 455-500"
+     },
+     {
+      "id": "new-Nu_vertical_cylinder_Jakob_Linke_Morgan-1",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed on the page image, not only OCR: reference [16], same authors, journal, volume 36, year 1935 and pages 267/80, ends 'an senkrechten und waagerechten Flächen'. The docstring's 'Flaschen' (bottles) is a misspelling in the citation.",
+      "source": "VDI Heat Atlas 1993, p. Ha 21, reference [16] (page image viewed); ht/conv_free_immersed.py line 679"
+     },
+     {
+      "id": "new-laminar_Q_const-1",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Recomputed in exact fractions: T = r^2 - r^4/4, Tw = 3/4, bulk 7/24, Nu = 48/11 = 4.3636. So 4.354 is not the theoretical value the docstring claims. The code returns 48/11. The 2010 VDI Atlas was not opened; even if it prints 4.354, the theoretical claim fails.",
+      "source": "Own derivation, fully developed laminar pipe flow with uniform heat flux; ht/conv_internal.py laminar_Q_const (docstring and return line)"
+     },
+     {
+      "id": "new-laminar_Q_const-2",
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Label kept, effect changed. 4.354 rounds to 4.35, so 4.36 cannot be a rounding of the value shown; it is 48/11 rounded. The 4.36 itself is correct, and the only wrong number is 4.354, so this is a consequence of new-laminar_Q_const-1, not a separate error. What VDI prints was not checked.",
+      "source": "Plain arithmetic; ht/conv_internal.py laminar_Q_const, equation and Notes"
+     },
+     {
+      "id": "new-turbulent_Gowen_Smith-1",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed false. Re = 1E5 is outside the stated 10^4 to 5E4, but the docstring never says the example is in range, and the code enforces no limit. The example output 131.7253 reproduces. It is a poor choice of example, not a wrong statement.",
+      "source": "ht/conv_internal.py lines 1142-1181 and own run"
+     },
+     {
+      "id": "T-laminar_Q_const",
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed: the docstring prints 4.354 and the function returns 4.363636. The exact derivation gives 48/11, so the code is right and the docstring is about 0.22% low. This is the same error as new-laminar_Q_const-1. The 2010 VDI Atlas was not opened.",
+      "source": "Own derivation and run; ht/conv_internal.py laminar_Q_const"
+     },
+     {
+      "id": "O-Gowen_Smith-roughness",
+      "label": "open",
+      "effect": "none",
+      "evidence": "Still open; effect set to none because nothing is shown. Neither the 1968 paper's equation nor a legitimate reproduction could be opened. The code uses Re*sqrt(f/8) without roughness, as its docstring does. Nu near 89 at Re=5E4, Pr=0.7, f=0.038 is below smooth-pipe Gnielinski (about 104): suspicious, not proof. If confirmed, returned values would be wrong.",
+      "source": "Gowen and Smith 1968, doi:10.1016/0017-9310(68)90046-X (equation not accessible); ht/conv_internal.py lines 1142-1181; own calculation"
+     },
+     {
+      "id": "O-Gorenflo-exponent",
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed false. The cited 1993 edition prints 0.133 in three equations, matching docstring and code. A later Gorenflo review uses 2/15. For a tenfold roughness ratio the two differ by 0.077% in h.",
+      "source": "VDI Heat Atlas 1993, p. Ha 7 Eqn (9a), p. Ha 8 Eqns (9c) and (10) (page images viewed); Gorenflo et al., Prediction methods for pool boiling heat transfer, Eq. (7)"
+     }
+    ]
+   }
+  }
+ ]
+}

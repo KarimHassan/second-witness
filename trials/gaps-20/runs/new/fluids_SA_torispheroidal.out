@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha is stated, I expect S_1 = 2*pi*D^2*f_d*alpha_1, because the crown cap height is alpha_1*D, and by hand alpha_1 reproduces the 6.0039 example while the full depth gives about 8.35.
+  - alpha = a/D_i is stated with "a" never defined, I expect alpha = alpha_2 for a full head, because alpha_2 is the total head depth divided by D.

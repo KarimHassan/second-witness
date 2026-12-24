@@ -1,0 +1,13 @@
+21 agree, 3 disagree (tests saved in pvlib_martin_ruiz.py)
+
+  test_negative_aoi_is_zero[-0.001]
+    assert array(1.) == 0.0
+
+  test_negative_aoi_is_zero[-30.0]
+    assert array(0.9974658) == 0.0
+
+  test_array_input
+    
+
+The author said this is not settled by what it was given:
+  - A missing AOI (NaN) could give NaN under the equation or 0.0 under the "outside the interval" rule; should NaN propagate (which I would expect)?

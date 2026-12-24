@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in fluids_K_to_Cv.py)
+
+The author said this is not settled by what it was given:
+  - The equation uses 4e4, but SI units with water at 1000 kg/m^3 and 1 bar give 3600*pi/4*sqrt(200) = 39985.9 (about 0.035% lower); is the rounded 4e4 intended? These tests assume it is, as documented.
+  - The equation shows 1.156, while the Notes and example imply 1.1560992283536566 is used; which is normative? These tests take the unrounded factor for tight tolerances.
+  - For K = 0 the equation diverges; should the function raise an error or return infinity?

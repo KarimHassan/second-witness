@@ -1,0 +1,7 @@
+19 agree, 0 disagree (tests saved in pvlib_sapm_effective_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring attributes Ee = f1*(Eb*f2 + fd*Ed) in W/m2 to SAND2004-3535, but I recall the report dividing by E0 = 1000 W/m2 (and including a soiling factor SF), giving Ee in "suns"; the docstring should state this departure, since passing W/m2 where suns are expected is a factor-of-1000 error.
+
+The author said this is not settled by what it was given:
+  - the treatment of AOI above 90 degrees or of a negative f1 or f2 polynomial value is not stated; should the polynomial be used as is, or should the factor or beam term be set to zero?

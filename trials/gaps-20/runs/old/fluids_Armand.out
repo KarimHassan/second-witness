@@ -1,0 +1,5 @@
+12 agree, 0 disagree (tests saved in fluids_Armand.py)
+
+The author said this is not settled by what it was given:
+  - As x approaches 1 the documented equation gives 0.833 rather than 1 for pure gas, and Armand's factor is usually limited to about alpha_h < 0.9 (the docstring example has alpha_h of about 0.995); should high values be left as 0.833*alpha_h, corrected, or rejected? I would expect a documented validity limit and alpha = 1 at x = 1.
+  - At x = 0 the form (1-x)/x divides by zero although the limit is alpha = 0; should the function return 0 or raise? I would expect it to return 0.

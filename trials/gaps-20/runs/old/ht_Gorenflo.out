@@ -1,0 +1,7 @@
+15 agree, 0 disagree (tests saved in ht_Gorenflo.py)
+
+The author said this is not settled by what it was given:
+  - The docstring does not say which wins when both h0 and CASRN are given, or whether water's CASRN still selects the water equations then; should h0 replace only the tabulated value, as I would expect?
+  - The roughness exponent is documented as 0.133, but I recall the VDI Heat Atlas using 2/15 (0.13333); which is intended?
+  - The reference h0 values for fluids other than water are not given, and the notes mention both a newer set and second-edition values; which table and values should CASRN lookups use?
+  - The docstring says either q or Te may be specified but not what happens if both are; should that raise an error, or which one takes precedence?

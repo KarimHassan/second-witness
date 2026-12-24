@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author said this is not settled by what it was given:
+  - The leading constant is documented as 0.0138 (the tests follow it), but I recall Yamagata et al. (1972) giving 0.0135, which I would expect and have not verified here; which does the paper print?
+  - The strict inequalities leave E = (T_pc-T_b)/(T_w-T_b) exactly 0 or 1 unassigned, and the neighbouring branches give different values; which branch includes each endpoint?
+  - If only some of Pr_pc, Cp_avg, Cp_b, T_b, T_w and T_pc are given, should the function return the uncorrected value, apply what it can, or raise an error?
+  - T_w = T_b makes E undefined (and the documented Cp_avg formula 0/0); should this return the uncorrected value, pick a branch based on the sign of T_pc-T_b, or raise an error?

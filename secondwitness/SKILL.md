@@ -27,7 +27,8 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
   paper or standard as well. Use it when the docstring is thin, missing or in
   doubt. The text must come from the source itself: ask the user for it, or copy it
   from the document and cite the page. Never write it from the code or from memory.
-- `--gaps` also lists what the documentation leaves open or states wrongly.
+- `--gaps` also lists what the documentation seems to state wrongly, and what it
+  leaves open.
 - The run calls a model on the user's account and then executes the tests it
   wrote. Tell the user both before the first run.
 - Tests are saved in `witness_tests.py`, or where `--keep` says, replacing any
@@ -43,8 +44,9 @@ failed: read the message.
    the arithmetic in the comment beside that value in the saved file.
 2. Say which of the three could be wrong: the code, the test, or the
    documentation. Give your reading as an opinion. The user decides.
-3. Show every point listed as not settled. They are questions for the user or for
-   the source. Do not answer them from the code.
+3. Show what the author thinks is stated wrongly first, then what is not settled.
+   Check the first against the source: some will be false and some only wording.
+   The second are questions for the user or for the source. Do not answer them from the code.
 4. If nothing disagrees, say that these tests found nothing. Do not say the
    function is correct.
 

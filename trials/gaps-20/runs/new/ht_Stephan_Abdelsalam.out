@@ -1,0 +1,46 @@
+15 agree, 12 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[1000.0-water]
+    assert 469.56563967471925 == 3862.597725544688 ± 3.9e-06
+
+  test_heat_flux_form[1000.0-cryogenic]
+    assert 635.4677512587822 == 399.7715725283415 ± 4.0e-07
+
+  test_heat_flux_form[20000.0-water]
+    assert 3526.0583685967654 == 29004.986489459585 ± 2.9e-05
+
+  test_heat_flux_form[20000.0-cryogenic]
+    assert 4120.370158390766 == 2592.1171520597495 ± 2.6e-06
+
+  test_heat_flux_form[300000.0-water]
+    assert 21817.195056668672 == 179465.95935347828 ± 1.8e-04
+
+  test_heat_flux_form[300000.0-cryogenic]
+    assert 22326.321730929554 == 14045.447199275222 ± 1.4e-05
+
+  test_excess_temperature_form[water-0.673]
+    assert 16484.67515251141 == 10370643.01774411 ± 0.0103706
+
+  test_excess_temperature_form[cryogenic-0.624]
+    assert 18505.217100859274 == 5394.743007226485 ± 5.4e-06
+
+  test_default_contact_angle[water-45]
+    assert 3526.0583685967654 == 22747.305776331723 ± 2.3e-05
+
+  test_default_contact_angle[cryogenic-1]
+    assert 4120.370158390766 == 7165.691164422097 ± 7.2e-06
+
+  test_explicit_angle_overrides_automatic_angle
+    assert 3526.0583685967654 == 17223.214376969456 ± 1.7e-05
+
+  test_default_wall_is_copper
+    assert 1836.2687067974548 == 7165.691164422097 ± 7.2e-06
+
+The author thinks this is stated wrongly. Check it first:
+  - the general correlation is printed with X3^0.371, I would expect X4^0.371, because only X4 (latent heat) reproduces the documented example of 26722.44, while X3 gives a value several times larger.
+  - the default rhow is 8.96 and described as copper in kg/m^3, I would expect 8960, because 8.96 is copper's density in g/cm^3.
+  - Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature.
+  - an unknown correlation is said to raise IndexError from a dictionary lookup, I would expect KeyError, because that is what a missing dictionary key raises.
+
+The author said this is not settled by what it was given:
+  - the documentation gives no automatic contact angle for 'general', so what angle should be used when correlation='general' and angle is omitted?

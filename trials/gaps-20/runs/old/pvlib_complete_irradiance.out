@@ -1,0 +1,8 @@
+8 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author said this is not settled by what it was given:
+  - When DNI is derived at large zenith angles (near or above 90°), dividing by cos(zenith) blows up or changes sign; should it return the raw quotient, NaN or zero, and beyond what zenith limit?
+  - When GHI < DHI, the equation gives a negative DNI; should it be returned as is, set to NaN or set to zero?
+  - dni_clear is accepted, but the equation does not use it and "See dni for details" states no rule here; what limit, tolerance and replacement value apply when the derived DNI exceeds it?
+  - For zenith > 90°, the literal equation makes GHI less than DHI (and DHI greater than GHI); should cos(zenith) be clipped to zero, as I would expect physically for the horizontal beam component?
+  - When DNI*cos(zenith) exceeds GHI, the derived DHI is negative; should it be returned as is, set to NaN or clipped to zero?

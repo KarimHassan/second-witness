@@ -1,0 +1,9 @@
+10 agree, 2 disagree (tests saved in pvlib_fit_villalva.py)
+
+  test_saturation_current
+    assert 9.763010999154813e-08 == 9.82501025781...e-08 ± 2.0e-10
+
+  test_published_kc200gt_parameters
+    assert 0.2308 == 0.221 ± 0.005
+
+The author named nothing that looks wrong or is left open.

@@ -1,0 +1,4 @@
+8 agree, 0 disagree (tests saved in ht_calc_Cr.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the signature annotates `Cpc` as `int`, I would expect `float`, because the docstring calls it a float in J/kg/K, `Cph` is annotated `float`, and the example passes 4400.0.

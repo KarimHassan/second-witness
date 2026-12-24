@@ -1,0 +1,25 @@
+9 agree, 6 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[10000.0-water-fluid0-45.0-extra0-water_h-0.673]
+    assert 2976.797324617169 == 1889.6317674001393 ± 3.77926
+
+  test_heat_flux_form[10000.0-cryogenic-fluid2-1.0-extra2-cryogenic_h-0.624]
+    assert 5645.318285515342 == 5177.35785355979 ± 10.3547
+
+  test_heat_flux_form[50000.0-water-fluid0-45.0-extra0-water_h-0.673]
+    assert 8793.384825066816 == 5581.92496714821 ± 11.1638
+
+  test_heat_flux_form[50000.0-cryogenic-fluid2-1.0-extra2-cryogenic_h-0.624]
+    assert 15411.528557577309 == 14134.01235810923 ± 28.268
+
+  test_excess_temperature_form[water-fluid0-45.0-extra0-water_h-0.673]
+    assert 28104.412806292028 == 7001.484912807701 ± 42.0089
+
+  test_excess_temperature_form[cryogenic-fluid2-1.0-extra2-cryogenic_h-0.624]
+    assert 99809.38129619368 == 79290.99972747297 ± 475.746
+
+The author said this is not settled by what it was given:
+  - The general equation uses X3 (Cp*Tsat) with exponent 0.371, but the documented example 26722.44 matches X4 (Hvap) instead (X3 gives a result several times larger); I would expect X4, so should the equation be corrected, or the code and example?
+  - The default rhow=8.96 is copper's density in g/cm^3 although the unit given is kg/m^3; I would expect 8960, so which value should the cryogenic correlation use by default?
+  - The automatic contact angles are not stated, including the one for 'general'; what are they (I would expect water 45, hydrocarbon and refrigerant 35, cryogenic 1 degrees)?
+  - The result when both Te and q are supplied is not stated; which takes precedence, or should this raise an error?
