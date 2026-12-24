@@ -73,6 +73,8 @@ Two calls that the documentation allows crash, and both were rerun by hand:
 - `ht.hx.NTU_from_P_basic(0.5, 1, 'counterflow')` raises `ZeroDivisionError`. The answer
   is 1. Every one of the six runs caught it.
 - `pvlib.iam.convert('physical', ..., 'physical')` raises `UnboundLocalError`.
+  (Added 25 December: pvlib's own tests say in a comment that this pair is not handled,
+  so its authors know. The docstring does not say it.)
 
 A third point, that `API520_A_g` ignores `Kb` for balanced valves in sub-critical flow,
 rests on secondary sources only. In `Nu_plate_Martin` the tests for `variant='VDI'`
