@@ -28,4 +28,4 @@ The scan also showed a fault in this tool: when the code under test raised an er
 report named the test and not the error. That is fixed, and `report.md` was written
 again from the saved tests with no new model calls.
 
-Nothing has been reported to the library.
+The four points were reported on 24 December 2026: [windpowerlib#151](https://github.com/wind-python/windpowerlib/issues/151).
