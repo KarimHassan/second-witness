@@ -213,6 +213,13 @@ secondwitness pilot --check pilot/results.json
 - A first batch was discarded because the model could have reached the fault list
   from its working directory.
 
+## What comes next
+
+The pilot used planted mistakes. The next step is real ones, from the public
+histories of research libraries. The
+[draft study plan and the first 15 candidates](https://github.com/KarimHassan/second-witness/tree/main/study)
+are in `study/`. No results have been collected.
+
 ## Run the project's own tests
 
 ```bash
