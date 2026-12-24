@@ -112,7 +112,7 @@ BUGS = [
         "def Nu_vertical_plate_Churchill(Pr, Gr):\n"
         "    return (0.825 + 0.387*(Pr*Gr)**(1/6.)/(1 + (0.492/Pr)**(9/16.))**(8/27.))**2\n"),
     Bug("dlnpws-ip", "psychrometrics/psychrolib", "05600ec", "src/python/psychrolib.py",
-        "dLnPws_", "(SetUnitSystem(IP), dLnPws_(10.))[1]", "correct",
+        "dLnPws_", "(SetUnitSystem(IP), dLnPws_(10.))[1]", "silent",
         "Derivative of the vapour-pressure equation over ice, in IP units: a cubic term was "
         "multiplied by 2 instead of 3.", "module",
         independent="(SetUnitSystem(IP), (math.log(GetSatVapPres(10.001)) - math.log(GetSatVapPres(9.999))) / .002)[1]"),
@@ -151,7 +151,7 @@ BUGS = [
         "repeats", "Natural logarithm instead of base 10 in the pupil-size formula.", COLOUR,
         independent="5 - 3 * np.tanh(0.4 * np.log10(100 * 60 * 60 / 1600))"),
     Bug("air-co2-ppm", "colour-science/colour", "68342cb8", "colour/phenomena/rayleigh.py",
-        "F_air_Bodhaine1999", "float(F_air_Bodhaine1999(0.555, 360.))", "repeats",
+        "F_air_Bodhaine1999", "float(F_air_Bodhaine1999(0.555, 360.))", "mixed",
         "CO2 in parts per million was used in a formula that needs percent.",
         COLOUR + "CONSTANT_STANDARD_CO2_CONCENTRATION = 300\n",
         ("N2_depolarisation", "O2_depolarisation")),
@@ -202,7 +202,7 @@ BUGS = [
     Bug("ammonia-triple", "jjgomera/iapws", "72a9e1b", "iapws/ammonia.py", "Ttr", "Ttr(.3)",
         "silent", "An exponent was 3 where the published equation has 7."),
     Bug("supercooled-gibbs", "jjgomera/iapws", "a323c9b", "iapws/_iapws.py", "_Supercooled",
-        "_Supercooled(273.15, .101325)['g']", "silent",
+        "_Supercooled(273.15, .101325)['g']", "correct",
         "The Gibbs energy was returned without its scale factor.",
         "from math import exp, log\nfrom scipy.optimize import newton\n"),
     Bug("shape-of-peak", "scikit-image/scikit-image", "2dc7c192a",

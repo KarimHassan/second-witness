@@ -1,0 +1,684 @@
+{
+ "sapm-ixx": {
+  "gpt-6.3-astra": {
+   "source": "King et al., Photovoltaic Array Performance Model, SAND2004-3535, Eq. 10",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Ixx = Ixx0(C6 Ee + C7 Ee²)[1 + αImp(Tc − T0)], with current in A, Ee dimensionless, temperatures in °C and αImp in °C⁻¹.",
+   "result": "3 × (1 − 0.001 × 25) = 2.925 A",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Equation 10 explicitly specifies the maximum-power current temperature coefficient."
+  },
+  "glm-5.4": {
+   "source": "King, Kratochvil & Boyson 2004, Sandia Photovoltaic Array Performance Model, SAND2004-3535, module model Eq. (10) and parameter-derivation Eq. (20)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Ixx = IXXO (C6 Ee + C7 Ee^2) (1 + Aimp (Tc - To)); Ee in suns (Ee = 1 at 1000 W/m2), Tc and To = 25 C in C, Ixx in A, Aimp in 1/C",
+   "result": "Ixx = 3 A x 1 x (1 - 0.001 x 25) = 2.925 A",
+   "realistic": "not sure",
+   "documentation": "does not say",
+   "comment": "Report uses alpha_Imp for Ixx in both Eq. (10) and Eq. (20); no doubt on that. Negative Aimp is atypical for real modules, so the input is only formally plausible."
+  }
+ },
+ "deltat-1860": {
+  "gpt-6.3-astra": {
+   "source": "NASA, Polynomial Expressions for Delta T, 1860–1900 and 2150 boundary",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "y = year + (month − 0.5)/12, t = y − 1860 in years. ΔT = 7.62 + 0.5737t − 0.251754t² + 0.01680668t³ − 0.0004473624t⁴ + t⁵/233174 seconds.",
+   "result": "t = 20.45833333 years, ΔT = −5.10087051 s",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "NASA gives 7.62 explicitly. The additional 2150 boundary change is consistent with fractional years after 2150 and the two expressions coincide at exactly 2150."
+  },
+  "glm-5.4": {
+   "source": "Espenak & Meeus, NASA Five Millennium Canon, Polynomial Expressions for Delta T, 1860-1900 polynomial (and 2050-2150 / after 2150 expressions)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "1860-1900: dT = 7.62 + 0.5737 t - 0.251754 t^2 + 0.01680668 t^3 - 0.0004473624 t^4 + t^5/233174 (seconds), t = y - 1860, y = year + (month - 0.5)/12",
+   "result": "June 1880: y = 1880.4583, t = 20.4583 -> dT = -5.1009 s",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "NASA page prints 7.62; no doubt. The >= 2150 boundary change is numerically neutral because the 2050-2150 and post-2150 polynomials agree at 2150."
+  }
+ },
+ "schlick-180": {
+  "gpt-6.3-astra": {
+   "source": "Xie et al., The Fresnel Equations for Diffuse Radiation on Inclined Photovoltaic Surfaces, PVPMC 2022, slide 6",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For normalized Schlick transmission T(μ) = 1 − (1 − μ)⁵, μ = cos θ, isotropic diffuse IAM = ∫T(μ)μ dΩ/∫μ dΩ over the visible region, dimensionless.",
+   "result": "[0, 2∫₀¹ μ[1 − (1 − μ)⁵]dμ] = [0, 20/21] = [0, 0.952381]",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "The sky value is a continuous extension at zero visible sky area. The ground sees the full hemisphere. The replacement helper itself was not supplied."
+  },
+  "glm-5.4": {
+   "source": "Xie, Sengupta, Habte & Andreas 2022, RSER 161, 112362 (FEDIS), Eqs. (4) and (6), Appendix A Eqs. (A11)-(A15)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "cuk = 2w/(pi(1+cos b)) [30pi/7 - 160b/21 - (10pi/3)cos b + (160/21)cos b sin b - (5pi/3)cos b sin^2 b + (20/7)cos b sin^3 b - (5pi/16)cos b sin^4 b + (16/105)cos b sin^5 b]; cug = 40w/(21(1-cos b)) - (1+cos b)/(1-cos b) cuk; b in radians, cuk and cug dimensionless",
+   "result": "limit b -> 180 deg: sky cuk -> 0; ground = full-hemisphere integral = 20w/21 = 0.952381 for w = 1",
+   "realistic": "no",
+   "documentation": "does not say",
+   "comment": "Paper restricts tilt to 0-90 deg; 180 deg values are the continuous limits of Eqs. (4),(6), matching the integral definitions. A downward-facing PV plane is not a practical input."
+  }
+ },
+ "hsu-pm25": {
+  "gpt-6.3-astra": {
+   "source": "Becker, §2.1.1 Coello model, Eqs. 2.1–2.2, reproducing Coello and Boyle (2019)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "m = [v₂.₅C₂.₅ + vcoarse(C₁₀ − C₂.₅)]Δt cos θ in g/m², with concentrations in g/m³, velocities in m/s and Δt in s. SR = 1 − 0.3437 erf(0.17ω^0.8473), where ω accumulates m since cleaning.",
+   "result": "ω = 23 × 3600 × 0.0009 × 0.00005 = 0.003726 g/m², SR = 0.99942297",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Assumes the first rainfall triggers cleaning. The documented units require elapsed seconds for both particle fractions. The new timestep calculation also assumes at least two timestamps."
+  },
+  "glm-5.4": {
+   "source": "Coello & Boyle 2019, IEEE J. Photovoltaics 9(5), 1382-1387, p. 1383, Eqs. (1) and (7)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "m = (v_10-2.5 C_10-2.5 + v_2.5 C_2.5) t cos(theta); m in g/m2 per step, v in m/s, C in g/m3, t in s; 1 - SR = 34.37 erf(0.17 w^0.8473) in %, w = accumulated mass in g/m2",
+   "result": "m = 5e-5 x 0.0009 x 3600 = 1.62e-4 g/m2 per hour; after first-hour cleaning w = 23 x 1.62e-4 = 3.726e-3 g/m2; loss 0.0577 %, SR = 0.999423",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Eq. (1) multiplies both size fractions by the time step. Result assumes the first-hour rain exceeds the cleaning threshold (1 mm in the paper), leaving 23 h of deposition."
+  }
+ },
+ "dirint-ends": {
+  "gpt-6.3-astra": {
+   "source": "Perez et al., Dynamic Global-to-Direct Irradiance Conversion Models, Eqs. 2–3",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "ΔKt′ᵢ = (|Kt′ᵢ − Kt′ᵢ₊₁| + |Kt′ᵢ − Kt′ᵢ₋₁|)/2. With one missing adjacent hourly record, ΔKt′ᵢ = |Kt′ᵢ − Kt′ᵢ±₁| using the available neighbour. All quantities are dimensionless.",
+   "result": "[0.2, (0.2 + 0.3)/2, 0.3] = [0.2, 0.25, 0.3]",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Equation 3 explicitly covers endpoints. The patch still halves differences beside internal missing observations and assumes at least two records."
+  },
+  "glm-5.4": {
+   "source": "Perez, Ineichen, Seals, Zelenka & Maxwell 1992, Dynamic Global-to-Direct Irradiance Conversion Models, ASHRAE Transactions 98(1), 354-369, p. 355, Eqs. (2) and (3)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "dKt' = 0.5 (|Kt'_i - Kt'_(i+1)| + |Kt'_i - Kt'_(i-1)|); if either the preceding or following record is missing, dKt' = |Kt'_i - Kt'_(i+-1)| (dimensionless)",
+   "result": "[0.2, 0.25, 0.3]",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Eq. (3) explicitly prescribes the single available difference when one neighbour is missing, so the unhalved endpoint values follow directly; no doubt."
+  }
+ },
+ "pvwatts-ac-zero": {
+  "gpt-6.3-astra": {
+   "source": "Dobos, PVWatts Version 5 Manual, §12, Eqs. 10–11",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "ζ = Pdc/Pdc0, η = (ηnom/ηref)(−0.0162ζ − 0.0059/ζ + 0.9858). Pac = 0 at Pdc = 0, ηPdc for 0 < Pdc < Pdc0, and Pac0 at Pdc ≥ Pdc0. Powers use consistent units, efficiencies are dimensionless.",
+   "result": "[0, 50 × (0.96/0.9637) × 0.9659] = [0, 48.10958] in input power units",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "The manual explicitly defines zero AC output at zero DC input. The documented minimum expression omits that branch. The patched intermediate efficiency at zero lacks physical significance."
+  },
+  "glm-5.4": {
+   "source": "Dobos 2014, PVWatts Version 5 Manual, NREL/TP-6A20-62641, p. 11, Eqns. (10) and (11)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "eta = (eta_nom/eta_ref)(-0.0162 z - 0.0059/z + 0.9858), z = Pdc/Pdc0, Pdc0 = Pac0/eta_nom; Pac = eta Pdc for 0 < Pdc < Pdc0, Pac0 for Pdc >= Pdc0, 0 for Pdc = 0 (W)",
+   "result": "Pdc = 0 -> 0 W; Pdc = 50 W: eta(0.5) = 0.9622 -> 48.11 W",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Eq. (11) defines zero output at zero input explicitly. Manual is silent for 0 < Pdc < about 0.006 Pdc0, where its efficiency is negative."
+  }
+ },
+ "papaevangelo-log": {
+  "gpt-6.3-astra": {
+   "source": "Papaevangelou et al. (2010), A New Explicit Relation for Friction Coefficient F in the Darcy-Weisbach Equation, Eq. (12)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "f_D = [0.2479 − 0.0000947(7 − log10(Re))^4]/[log10(ε/(3.615D) + 7.366/Re^0.9142)]². All quantities dimensionless except ε and D, which share length units.",
+   "result": "0.0185251284",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "The original uses the same logarithm notation in both places. Base 10 is consistent with its Colebrook reference and reported accuracy."
+  },
+  "glm-5.4": {
+   "source": "Papaevangelou, Evangelides & Tzimopoulos (2010), A New Explicit Relation for the Friction Coefficient in the Darcy-Weisbach Equation, eq. (12), p. 5; Winning & Coole (2013) repeat it",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "f = [0.2479 − 0.0000947(7 − log10 Re)^4] / [log10(e/(3.615D) + 7.366/Re^0.9142)]^2; f, Re, e/D dimensionless; paper: 'Logarithms in this graph are decimal'",
+   "result": "f_D = 0.018525 (dimensionless); Colebrook gives 0.018514 for the same input",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "Fig. 4 axis log(Re) 4 to 8 and sub-1% Colebrook error confirm decimal logarithms; 0.018525 matches Colebrook (0.018514)."
+  }
+ },
+ "api520-limit": {
+  "gpt-6.3-astra": {
+   "source": "API Standard 520 Part I, 10th edition (2020), Figure 31, Notes 1 and 3, p. 59",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "At 21% overpressure, Kb = 1.0 through 50% gauge backpressure, calculated as 100(Pback − Patm)/(Pset − Patm). Kb is dimensionless. Chart requires set pressure ≥50 psig and critical flow.",
+   "result": "1.0 by the endpoint rule, outside the chart's pressure range",
+   "realistic": "no",
+   "documentation": "same mistake",
+   "comment": "The inclusive endpoint is correct. With only 14.7 psig set pressure, API requires manufacturer consultation. The documentation contradicts itself about inclusion of 50%."
+  },
+  "glm-5.4": {
+   "source": "API Standard 520 Part I (2020, 10th ed.) §5.3.3.2.2–5.3.3.2.3 and Figure 31 NOTE 3, p. 59",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For 21 % overpressure, Kb equals 1.0 up to PB/PS = 50 %; PB backpressure [psig], PS set pressure [psig], Kb dimensionless",
+   "result": "PB/PS = 0.5 atm/1.0 atm (gauge) = 50 % → Kb = 1.0",
+   "realistic": "no",
+   "documentation": "mixed",
+   "comment": "Docstring says both 'up to 50%' and 'less than 50%'. Figure 31 NOTE 1 restricts curves to set pressures ≥ 50 psig; this input is 14.7 psig."
+  }
+ },
+ "popiel-32": {
+  "gpt-6.3-astra": {
+   "source": "Popiel, Wojtkowiak and Bober (2007), Laminar free convective heat transfer from isothermal vertical slender cylinder, p. 607, abstract and Eq. (9)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Nu/Nu_fp = 1 + Bξ^C, ξ = √32 Gr_L^(−1/4)L/D, B = 0.0571322 + 0.20305Pr^(−0.43), C = 0.9165 − 0.0043√Pr + 0.01333 ln Pr + 0.0004809/Pr. L,D in m, all groups dimensionless.",
+   "result": "228.897901 using Nu_fp = 224.973424, extrapolated",
+   "realistic": "no",
+   "documentation": "same mistake",
+   "comment": "The original abstract explicitly gives √32. Gr = 10^10 exceeds the stated laminar limit of 4×10^9, so this numerical prediction is outside its validated range."
+  },
+  "glm-5.4": {
+   "source": "Popiel, Wojtkowiak & Bober (2007), Exp. Thermal and Fluid Science 32:607–613, doi:10.1016/j.expthermflusci.2007.07.003, abstract (laminar Gr_H ≤ 4×10^9, 3 % slenderness criterion); form quoted in Day et al. (2011) J. Heat Transfer 135:022505 eq. (4) and Dehbi (2022) eq. (2)",
+   "access": "memory",
+   "agrees": "new",
+   "equation": "Nu_H/Nu_H-FP = 1 + B[32^0.5 · Gr_H^(−0.25) · H/D]^C, B = 0.0571322 + 0.20305 Pr^(−0.43), C = 0.9165 − 0.0043 Pr^0.5 + 0.01333 ln Pr + 0.0004809/Pr; all dimensionless; laminar Gr_H ≤ 4×10^9",
+   "result": "ξ = √32·(10^10)^(−0.25)·2.5 = 0.0447 → Nu/Nu_fp = 1.0174; Nu_fp = 224.97 (Churchill–Chu, Ra = 7×10^9) → Nu ≈ 229",
+   "realistic": "no",
+   "documentation": "same mistake",
+   "comment": "Original paper paywalled; form taken from Day et al. 2011 and Dehbi 2022 quoting Popiel, and matches its 3% slenderness criterion. Input Gr exceeds laminar limit."
+  }
+ },
+ "dlnpws-ip": {
+  "gpt-6.3-astra": {
+   "source": "ASHRAE Handbook—Fundamentals (2017), I-P, Chapter 1, Psychrometrics, Eq. (5)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "d ln(Pws)/dt = 10214.165/T² − 0.0053765794 + 2(1.9202377×10^−7)T + 3(3.5575832×10^−10)T² − 4(9.0344688×10^−14)T³ + 4.1635019/T, with T = t + 459.67 in °R, t in °F, derivative in °F⁻¹.",
+   "result": "0.0501703881 °F⁻¹",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Differentiating the cubic term gives the factor three. The documentation separately misstates derivative units as pressure."
+  },
+  "glm-5.4": {
+   "source": "ASHRAE Handbook—Fundamentals (2017), ch. 1, eqn. (5) with IP coefficients, p. 1.8",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "ln pws = C1/T + C2 + C3T + C4T² + C5T³ + C6T⁴ + C7 ln T; T in °R (= °F + 459.67), pws in psia, −148 to 32 °F; so d ln pws/dT = 10214.165/T² − 5.3765794E−3 + 2·1.9202377E−7·T + 3·3.5575832E−10·T² − 4·9.0344688E−14·T³ + 4.1635019/T [1/°R]",
+   "result": "T = 469.67 °R (10 °F): d ln pws/dT = 0.05017 per °F (0.09031 per K)",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Derivative of C5T³ is 3C5T²; numerical differentiation of eq. (5) at 469.67 °R gives 0.0501704/°F. Docstring misstates return unit (psi)."
+  }
+ },
+ "tke-sqrt": {
+  "gpt-6.3-astra": {
+   "source": "Stull (1988), An Introduction to Boundary Layer Meteorology, Chapter 5, §5.1, definition preceding Eq. (5.1a)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "TKE per unit mass = 0.5[mean(u′²) + mean(v′²) + mean(w′²)], with velocities in m/s and energy in m²/s² or J/kg.",
+   "result": "0.5(4 + 1 + 4) = 4.5 J/kg",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "The two observations suffice for this arithmetic check, although they would provide a poor statistical estimate of atmospheric turbulence."
+  },
+  "glm-5.4": {
+   "source": "Stull, Practical Meteorology (2017) §18.6.4, eq. (18.28a); also Holton (2004) An Introduction to Dynamic Meteorology, eq. (5.14)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "TKE = 0.5·[mean(u'²) + mean(v'²) + mean(w'²)]; u', v', w' perturbation velocities [m/s]; TKE per unit mass [m²/s²]",
+   "result": "0.5·(4 + 1 + 4) = 4.5 m²/s²",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "Instantaneous TKE = 0.5(4+1+4) = 4.5 m²/s²; strong convection, plausible. No doubt about the definition."
+  }
+ },
+ "wind-from": {
+  "gpt-6.3-astra": {
+   "source": "ECMWF, ERA5: How to calculate wind speed and wind direction from u and v components of the wind?, meteorological direction definition and equations",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Meteorological wind direction is measured clockwise from true north toward the origin of the wind. θ = [270° − atan2(v,u)×180°/π] mod 360°, with eastward u and northward v in m/s.",
+   "result": "270°",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "An eastward velocity represents a westerly wind. The displayed replacement still requires angle normalization for some quadrants."
+  },
+  "glm-5.4": {
+   "source": "NCAR/EOL Wind Direction Quick Reference; WMO No. 8 (CIMO Guide, Appendix 4.B): wind direction is the direction opposite to the wind vector, clockwise from north",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Dir = atan2(−U, −V)·(180/π) = 270° − atan2(V, U)·(180/π); U eastward, V northward [m/s]; Dir in degrees clockwise from north, direction the wind comes from",
+   "result": "atan2(0, 1) = 0 → 270° (wind from the west)",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Positive u alone is a westerly (from 270°). Old docstring never states from/to convention. No doubt."
+  }
+ },
+ "mixing-epsilon": {
+  "gpt-6.3-astra": {
+   "source": "Jacobson, Fundamentals of Atmospheric Modeling, Chapter 2, Eqs. (2.23) and (2.26)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "r = εe/(p − e), where ε = Mwater/Mdry air ≈ 0.622, e and p share pressure units, and r is kg water vapor/kg dry air.",
+   "result": "0.01269347 kg/kg using ε = 0.62198, or 0.01269388 kg/kg using rounded ε = 0.622",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "The reported result agrees with a conventional molar-mass ratio. Other constituent gases require their own molar-mass ratios."
+  },
+  "glm-5.4": {
+   "source": "Stull, Practical Meteorology (2017) eq. (4.4); Wallace & Hobbs (2006) Atmospheric Science eq. (3.59); ASHRAE Fundamentals (2017) ch. 1 eq. (8)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "r = ε·e/(P − e), ε = M_w/M_da = 0.622 (0.621945); e and P in the same pressure units [hPa]; r in kg vapour per kg dry air",
+   "result": "0.622·20/980 = 0.012694 kg/kg (12.69 g/kg)",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "ε = 18.015/28.966; 0.621945 gives 0.012693. Old docstring correctly says mass mixing ratio. No doubt."
+  }
+ },
+ "heat-index-dry": {
+  "gpt-6.3-astra": {
+   "source": "Peroutka, Zylstra and Wagner, Probability distributions of apparent temperature from ensemble MOS, Eqs. (1)–(2)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For RH < 13% and 80–112°F, HI = HI_Rothfusz − [(13 − RH)/4]√[(17 − |T − 95|)/17], with T in °F, RH in percentage points and adjustment in Fahrenheit degrees.",
+   "result": "94.1842951°F − 1.6803361°F = 92.5039590°F",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "The revised expression produces the correct Fahrenheit difference. Its reciprocal-temperature denominator is unconventional but dimensionally equivalent when evaluated in Fahrenheit."
+  },
+  "glm-5.4": {
+   "source": "NWS/WPC 'The Heat Index Equation' (Rothfusz 1990, NWS Technical Attachment SR 90-23)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "HI = −42.379 + 2.04901523T + 10.14333127RH − 0.22475541T·RH − 0.00683783T² − 0.05481717RH² + 0.00122874T²·RH + 0.00085282T·RH² − 0.00000199T²·RH² [°F, RH in %]; for RH < 13 % and 80–112 °F subtract [(13 − RH)/4]·sqrt([17 − |T − 95|]/17) [°F]",
+   "result": "HI = 94.184 − 1.680 = 92.504 °F",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Regression 94.184 °F, adjustment 1.680 °F subtracted; average-with-temperature test (99.97 °F) passes. No doubt."
+  }
+ },
+ "tracker-azimuth": {
+  "gpt-6.3-astra": {
+   "source": "Anderson and Mikofski, Slope-Aware Backtracking for Single-Axis Trackers, Eq. 1 and Fig. 5",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "In east-north-up coordinates, project the solar unit vector s onto the plane perpendicular to the downhill tracker unit axis a. The normal is proportional to n = s − (s·a)a. Surface azimuth = atan2(nEast,nNorth) modulo 360°, clockwise from north.",
+   "result": "160° + atan2(−0.75, sin(20°)[sin(60°)cos(60°)sin(20°) + cos(60°)cos(20°)]) = 85.73782°",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Independent vector projection confirms the new azimuth using the downhill axis convention. The documentation correctly defines azimuth through the horizontal projection of the panel normal."
+  },
+  "glm-5.4": {
+   "source": "Lorenzo, Narvarte & Munoz 2011, Tracking and back-tracking, Prog. Photovolt. 19, 747-753, p. 749, Eq. (11) (sun coordinates in tilted, deviated axis frame) and Eq. (12)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "x' = x cos a - y sin a; y' = x cos b sin a + y cos b cos a - z sin b; z' = x sin b sin a + y sin b cos a + z cos b (x west, y south, z zenith; b = axis tilt, a = axis azimuth deviation); panel normal lies in the x'-z' plane along the sun projection (x', z'); angles in rad",
+   "result": "axis_azimuth 160 deg -> a = -20 deg: normal (0.7996, 0.0596, 0.5975) in ENU -> surface azimuth 85.74 deg, tilt 53.3 deg, AOI 13.6 deg",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Eq. (11) makes the axis_azimuth end of the axis the low one; with the opposite tilt sign the azimuth would be 61.65 deg, so this convention is the only doubt."
+  }
+ },
+ "pupil-log": {
+  "gpt-6.3-astra": {
+   "source": "Watson and Yellott (2012), A Unified Formula for Light-Adapted Pupil Size, Eq. 11 and Figure 7",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "D = 5 − 3 tanh[0.4 log₁₀(La/40²)] mm, with luminance L in cd/m² and angular field area a in square degrees.",
+   "result": "2.793130708 mm",
+   "realistic": "yes",
+   "documentation": "same mistake",
+   "comment": "Watson and Yellott write log. Their luminance conversion in Eqs. 5–6 establishes the decimal convention. I did not independently open Barten’s book."
+  },
+  "glm-5.4": {
+   "source": "Barten (1999), Contrast Sensitivity of the Human Eye and its Effects on Image Quality, Ch. 3 p. 28, Eqs. (3.8)-(3.9); Watson & Yellott (2012) J. Vis. 12(10):12, Eq. (11)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "d = 5 − 3·tanh(0.4·log10(L·X₀·Y₀/40²)) (d in mm, L in cd/m², X₀, Y₀ in degrees; base-10 log per Watson & Yellott's notation)",
+   "result": "L·X₀·Y₀/40² = 100 × 60 × 60/1600 = 225; d = 5 − 3·tanh(0.4 × 2.3522) = 2.793 mm",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "Page prints log without base; Barten uses ln elsewhere, Watson & Yellott state base 10, and Crawford/Moon–Spencer formulas agree. Read in the TU/e thesis edition of the book."
+  }
+ },
+ "air-co2-ppm": {
+  "gpt-6.3-astra": {
+   "source": "Bodhaine et al. (1999), On Rayleigh Optical Depth Calculations, Eqs. 5, 6 and 23",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "F = [78.084F_N₂ + 20.946F_O₂ + 0.934 + 1.15C]/[78.084 + 20.946 + 0.934 + C], where C is CO₂ volume percent = ppm × 10⁻⁴, F_N₂ = 1.034 + 0.000317/λ² and F_O₂ = 1.096 + 0.001385/λ² + 0.0001448/λ⁴, with λ in µm. F is dimensionless.",
+   "result": "1.048775792",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "Equation 23 explicitly requires volume percent. The documented ppm interface is appropriate, but its numerical example reflects the missing conversion."
+  },
+  "glm-5.4": {
+   "source": "Bodhaine, Wood, Dutton & Slusser (1999), On Rayleigh Optical Depth Calculations, J. Atmos. Oceanic Technol. 16, 1854-1861, Eqs. (5), (6), (23) and Table 3",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "F(air) = [78.084·F(N₂) + 20.946·F(O₂) + 0.934·1.00 + C_CO2·1.15] / [78.084 + 20.946 + 0.934 + C_CO2], C_CO2 in percent by volume (0.036 for 360 ppm); F(N₂) = 1.034 + 3.17e−4/λ², F(O₂) = 1.096 + 1.385e−3/λ² + 1.448e−4/λ⁴, λ in µm; F dimensionless",
+   "result": "F(air) at 0.555 µm, 360 ppm = (78.084×1.03503 + 20.946×1.10202 + 0.934 + 0.036×1.15)/100 = 1.04878 (paper's Table 3: 1.04878)",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "Paper's Table 3 gives 1.04878 at 0.555 µm for 360 ppm, matching. Documentation example 1.1246916 is the uncorrected value at 300 ppm."
+  }
+ },
+ "hsl-saturation": {
+  "gpt-6.3-astra": {
+   "source": "W3C, CSS Color Module Level 4, §7.1",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For dimensionless S,L in [0,1], a=S min(L,1−L). At hue 0°, RGB=(L+a,L−a,L−a). At S=0, RGB=(L,L,L).",
+   "result": "[1, 0, 0]",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Fully saturated red is a standard colour. The documentation gives the domain but omits the achromatic condition."
+  },
+  "glm-5.4": {
+   "source": "Smith, A. R. (1978) Color Gamut Transform Pairs, SIGGRAPH '78 (alvyray.com/Papers/CG/color78.pdf): hexcone remarks 'singular points S = 0 - ie, where R = G = B, the gray, or achromatic axis'; 'HSL to RGB Algorithm (Triangle Model)': S = 1 - min(r',g',b'), 'if S = 0 return'; bi-hexagon form per EasyRGB/Wikipedia",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "S = 0 => R = G = B = L (achromatic, dimensionless); otherwise C = (1 - |2L - 1|)·S, X = C·(1 - |H' mod 2 - 1|), RGB = sextant triple (C, X, 0) + m with m = L - C/2; S = 1 => pure hue",
+   "result": "[1, 0, 0] (H' = 0, C = 1, X = 0, m = 0)",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Grey only at S=0; S=1 is the pure hue. Smith's triangle formula gives R=1.5 (out of gamut) here; bi-hexagon form gives 1. Old doc silent."
+  }
+ },
+ "gaussian-fwhm": {
+  "gpt-6.3-astra": {
+   "source": "Wolfram MathWorld, Gaussian Function, equations (1)–(7)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "G(λ)=exp[−(λ−μ)²/(2σ²)], FWHM=2√(2 ln 2)σ. Wavelengths and widths in nm, peak-normalized G dimensionless.",
+   "result": "σ=8.493218 nm, G(565 nm)=exp(−ln 2)=0.5",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "The definition correctly specifies the half-maximum width. The documented example at one full width from the peak should give 0.0625."
+  },
+  "glm-5.4": {
+   "source": "Wikipedia, Gaussian function, Properties: 'FWHM = 2 sqrt(2 ln 2) c ≈ 2.35482 c'; 'f(x) = a exp(-4(ln 2)(x - b)^2/w^2)' (same relation in any spectroscopy text)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "f(x) = a·exp[-(x - μ)²/(2σ²)], FWHM = 2√(2 ln 2)·σ ≈ 2.3548·σ, i.e. f = a·exp[-4 ln 2·(x - μ)²/FWHM²] (x, μ, σ, FWHM in nm)",
+   "result": "σ = 20/2.3548 = 8.4932 nm; exp(-10²/(2·8.4932²)) = 2^(-1) = 0.5",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "Half maximum must fall at ±FWHM/2, so 0.5 exactly. Old doc text right; its example (FWHM 25, sd[530] = 0.3679) should be 1/16 = 0.0625."
+  }
+ },
+ "ellipsoid-equator": {
+  "gpt-6.3-astra": {
+   "source": "Burtch, A Comparison of Methods Used in Rectangular to Geodetic Coordinate Transformations, pp. 2–3, coordinate relationships",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "p = √(x² + y²) = (N + h)cos φ, N = a/√(1 − e²sin²φ), λ = atan2(y,x). At φ = 0, h = p − a. Lengths in km and angles in radians.",
+   "result": "[0, π/2, 6478 − 6378] = [0 rad, 1.57079633 rad, 100 km]",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Equatorial height is invariant under rotation about the polar axis. The new expression satisfies this requirement for every longitude."
+  },
+  "glm-5.4": {
+   "source": "Burtch 2006, A Comparison of Methods Used in Rectangular to Geodetic Coordinate Transformations (ACSM), p. 2 (p = sqrt(X^2+Y^2) = (N+h) cos phi) and Bowring section eq. (18), citing Bowring 1976",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "p = sqrt(X^2 + Y^2) = (N + h) cos(phi); lambda = atan2(Y, X); h = p/cos(phi) - N = Z/sin(phi) - N + e^2 N; N = a/sqrt(1 - e^2 sin^2 phi); lengths in km, angles in rad",
+   "result": "phi = 0, lambda = pi/2 = 1.5708 rad, h = 6478 - 6378 = 100 km",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Bowring 1976 itself is paywalled; Burtch p. 2 and Bowring section reproduce its eq. (8) with p = sqrt(X^2+Y^2). No doubt on the new value."
+  }
+ },
+ "hub-pressure": {
+  "gpt-6.3-astra": {
+   "source": "University of Washington, Atmospheric Sciences 501, Hydrostatic Equation, Eqs. 1.17–1.18",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "ρ = p/(R_d T), with p in Pa, R_d ≈ 287.058 J/(kg·K), T in K and ρ in kg/m³. Hydrostatic balance gives dp/dz = −ρg, approximately −1 hPa per 8 m near sea level.",
+   "result": "1.212889 kg/m³ using the stated pressure approximation, 1.213415 kg/m³ using isothermal hydrostatic integration",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "The pressure conversion is correct. The 8 m rule is a reasonable local approximation whose accuracy depends on temperature, pressure and elevation."
+  },
+  "glm-5.4": {
+   "source": "U.S. Standard Atmosphere 1976 (NOAA/NASA/USAF), Sec. 1.2.2, Eqs. (1), (4), (5); Table 2 constants",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "p = ρ·R*·T/M (p in Pa, ρ in kg/m³, T in K) with R* = 8314.32 J/(kmol·K), M0 = 28.9644 kg/kmol, so R_s = 287.053 J/(kg·K); dP = −g·ρ·dZ with g0 = 9.80665 m/s²; ρ_hub = p_hub/(R_s·T_hub)",
+   "result": "p_hub = 101325 Pa − 80 m × 100 Pa/8 m = 100325 Pa; ρ_hub = 100325/(287.053 × 288.15) = 1.2129 kg/m³ (standard-atmosphere profile at 80 m: 1.2134 kg/m³)",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Rule is a sea-level approximation (standard atmosphere: 8.3 m/hPa at 0 m, 9.2 m/hPa at 1 km); acceptable at 80 m. Pressure-unit fix certain."
+  }
+ },
+ "power-coefficient": {
+  "gpt-6.3-astra": {
+   "source": "US Department of Energy, Small Wind Guidebook, How Much Energy Will My System Generate?, turbine power equation",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "P = ½ρAv³Cp(v) = πρD²v³Cp(v)/8, with P in W, ρ in kg/m³, D in m, v in m/s and dimensionless Cp.",
+   "result": "153938.040 W assuming linear interpolation of Cp",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "The new result follows the documented coefficient-curve model. The physical equation alone does not prescribe interpolation. I could not verify the cited German textbook pages."
+  },
+  "glm-5.4": {
+   "source": "Gasch & Twele (2010) Windkraftanlagen, 6th ed., pp. 35ff, 208; Hau (2008) Windkraftanlagen, 4th ed., p. 542",
+   "access": "memory",
+   "agrees": "new",
+   "equation": "P = (1/8)·ρ_hub·π·d_rot²·v³·c_p(v), i.e. P = ½·ρ·A·v³·c_p with A = π·d²/4 (P in W, ρ in kg/m³, d in m, v in m/s, c_p dimensionless)",
+   "result": "c_p(5 m/s) = 0.4; P = 0.125 × 1.225 × π × 80² × 5³ × 0.4 = 153.9 kW",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Books prescribe the equation, not interpolation. Interpolating c_p then applying the equation is the consistent reading; linear interpolation of power implies c_p(5) = 0.448."
+  }
+ },
+ "relative-air-speed": {
+  "gpt-6.3-astra": {
+   "source": "ANSI/ASHRAE Addendum f to Standard 55-2020, Computer Program for Calculation of PMV-PPD, p. 2",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "v_relative = v_average + v_ag, where v_ag = 0.3(M−1) m/s for M > 1 met and zero otherwise. Both velocities are in m/s.",
+   "result": "0.500 m/s",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "ASHRAE explicitly requires addition of activity-generated and average air speeds. Three-decimal rounding is an implementation choice."
+  },
+  "glm-5.4": {
+   "source": "ANSI/ASHRAE Addendum f to Standard 55-2020, Normative Appendix B (same rule in ISO 7730:2005 Annex A.2)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "relative air speed = average air speed V + activity-generated air speed V_ag; V_ag = 0 for M ≤ 1 met, V_ag = 0.3·(M − 1) m/s for M > 1 met (V in m/s)",
+   "result": "v_r = 0.2 m/s + 0.3 m/s × (2 − 1) = 0.5 m/s",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Fix right for met above 1. Doubt: standard sets activity term to zero for met ≤ 1, but the linear term goes negative below 1 met."
+  }
+ },
+ "en-lower-limits": {
+  "gpt-6.3-astra": {
+   "source": "BS EN 16798-1:2019, Annex B, formulae for Figure B.1",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "θcomfort = 0.33θrm + 18.8 °C, with θrm expressed in °C. Category I, II and III lower limits are respectively θcomfort − 3 K, − 4 K and − 5 K.",
+   "result": "22.4 °C for category I, 21.4 °C for II and 20.4 °C for III",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "The 2019 standard explicitly gives asymmetric comfort bands. The documentation examples omit the numerical lower limits."
+  },
+  "glm-5.4": {
+   "source": "EN 16798-1:2019, Annex B.2.2 (default acceptable operative temperatures, buildings without mechanical cooling); same equations in CEN TC156 draft TR 16798-2, Fig. B1.2",
+   "access": "memory",
+   "agrees": "new",
+   "equation": "θ_c = 0.33·θ_rm + 18.8 (°C); lower limits θ_op,lower = 0.33·θ_rm + 18.8 − ΔT with ΔT = 3 K (Cat I), 4 K (II), 5 K (III); upper limits use +2, +3, +4 K; valid for 10 °C ≤ θ_rm ≤ 30 °C",
+   "result": "θ_c = 0.33 × 20 + 18.8 = 25.4 °C; Cat I lower limit = 25.4 − 3 = 22.4 °C",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Old offsets equal the withdrawn EN 15251:2007 limits; EN 16798-1 widened the lower side by 1 K. Confirmed via CEN TR 16798-2 draft and review papers, not the standard itself."
+  }
+ },
+ "known-sign-root": {
+  "gpt-6.3-astra": {
+   "source": "OpenStax, Precalculus, §8.5, Finding Roots of Complex Numbers in Polar Form",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For w=r exp(iθ), its square roots are √r exp[i(θ+2πk)/2], k=0,1. Angles in radians, values dimensionless here.",
+   "result": "Roots ±(2−i). Choosing −2+i gives |(−2+i)²−(3−4i)|=0.",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Negation preserves the square. Comparing phase signs alone can still select the less accurate branch when the approximate root is near the real axis."
+  },
+  "glm-5.4": {
+   "source": "Wikipedia, Square root, 'Square roots of negative and complex numbers': 'For every non-zero complex number z there exist precisely two numbers w such that w² = z: the principal square root of z, and its negative' (standard in any complex-analysis text)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "w² = z => (−w)² = z; the root set of z ≠ 0 is exactly {w, −w} (dimensionless complex)",
+   "result": "root −2 + i; |(−2 + i)² − (3 − 4i)| = 0",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Only ±w are roots, so negation is forced. Doubt: sign(angle) is 0 for real positive z, so a near-real z_approx can still select the wrong branch."
+  }
+ },
+ "exp-gaussian": {
+  "gpt-6.3-astra": {
+   "source": "Potin et al., A model of the 3-µm hydration band with Exponentially Modified Gaussian profiles, §2a and Wikipedia, Exponentially modified Gaussian distribution, PDF",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "f(x)=(Aγ/2) exp[γ(μ−x)+γ²σ²/2] erfc[(μ+γσ²−x)/(√2σ)]. For x,μ,σ in units U, γ is in U⁻¹ and f in A/U.",
+   "result": "0.25 erfc(1/(2√2))=0.1542687694 U⁻¹",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "The paper uses τ=1/γ and Gaussian peak height instead of integrated amplitude. Both sources agree on the dimensionless erfc argument."
+  },
+  "glm-5.4": {
+   "source": "Wikipedia, Exponentially modified Gaussian distribution, Definition (opened); Morrow & Ma, arXiv:2201.03561, eq. 8 (opened); Kalambet et al. (2011) J. Chemometrics 25, 352, eq. 2 (formula seen in search snippet only)",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "f(x; μ, σ, λ) = (λ/2)·exp[(λ/2)(2μ + λσ² − 2x)]·erfc[(μ + λσ² − x)/(√2·σ)], λ = γ (x, μ, σ in one unit, λ its reciprocal)",
+   "result": "γσ² = 2; arg1 = 0.5·(0 + 1 − 1) = 0; arg2 = (2 − 1)/(√2·2) = 0.35355; 0.25·erfc(0.35355) = 0.154269",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Old doc formula already divides by sqrt(2)·sigma, matching the sources. New is the same expression; old value equals it with sigma = 1 inside erfc."
+  }
+ },
+ "ammonia-triple": {
+  "gpt-6.3-astra": {
+   "source": "IAPWS Formulation 2001 for the Thermodynamic Properties of Ammonia-Water Mixtures, Eq. 9, p. 7",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Ttr = 273.16 K × (1 − 0.3439823x − 1.3274271x² − 274.973x⁷), for ammonia mole fraction 0 ≤ x ≤ 0.33367.",
+   "result": "195.910427 K",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "The published first branch explicitly specifies the seventh power. The input lies within that branch."
+  },
+  "glm-5.4": {
+   "source": "IAPWS G4-01, Guideline on the IAPWS Formulation 2001 for the Thermodynamic Properties of Ammonia-Water Mixtures, Sec. 6, Eq. (9) first piece and Table 5",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "T_tr(x)/(273.16 K) − 1 = c11·x + c12·x² + c13·x⁷ for 0 ≤ x ≤ 0.33367 (x in mol/mol), c11 = −0.3439823, c12 = −1.3274271, c13 = −274.973",
+   "result": "T_tr(0.3) = 273.16 K × (1 − 0.103195 − 0.119468 − 0.060137) = 195.91 K",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Eq. 9 first piece covers 0 ≤ x ≤ 0.33367; result sits between the water (273.16 K) and ammonia (195.495 K) triple points. Documentation gives no coefficients."
+  }
+ },
+ "supercooled-gibbs": {
+  "gpt-6.3-astra": {
+   "source": "IAPWS Guideline on Thermodynamic Properties of Supercooled Water, Eqs. 1–7 and Tables 1–2",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "g = RT_LL[ψʳ + (1+τ)(xL + x ln x + (1−x)ln(1−x) + ωx(1−x))], R = 0.461523087 kJ/(kg·K), T_LL = 228.2 K. u = h − 1000P/ρ in kJ/kg for P in MPa and ρ in kg/m³.",
+   "result": "0.101342822 kJ/kg",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Independent evaluation of the published coefficients gives x = 0.0966547155 and dimensionless Gibbs energy 0.000962241143. Both changes are correct."
+  },
+  "glm-5.4": {
+   "source": "IAPWS Guideline on Thermodynamic Properties of Supercooled Water (2015), Sec. 2, Eqs. (1)-(2) and Table 1",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "ψ = g/(R·T_LL) = ψr(τ,π) + (τ+1)·[x·L + x·ln x + (1−x)·ln(1−x) + ω·x·(1−x)], τ = T/T_LL − 1, π = p/(ρ0·R·T_LL); g in J/kg, R = 461.523087 J/(kg·K), T_LL = 228.2 K",
+   "result": "g = R·T_LL·ψ = 461.523087 J/(kg·K) × 228.2 K × 0.000962241 = 0.10134 kJ/kg (cross-check p/ρ = 0.101325 MPa / 999.84 kg/m³ = 0.1013 kJ/kg)",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "Scale factor confirmed by Table 1; result also equals p/ρ because u≈0, s≈0 at the triple point. Docstring example matches Guideline Table 5."
+  }
+ },
+ "shape-of-peak": {
+  "gpt-6.3-astra": {
+   "source": "Koenderink and van Doorn, Surface shape and curvature scales (1992), pp. 559–560",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "s=(2/π) arctan[(κ₂+κ₁)/(κ₂−κ₁)], κ₁≥κ₂. Equal negative curvatures give the spherical-cap endpoint +1 by continuity. Curvatures have inverse-length units, s is dimensionless.",
+   "result": "κ₁=κ₂=−4 gives s=+1.",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "The paper explicitly assigns +1 to the outside of a sphere. The documentation table agrees, but its bright central pixel example gives −1."
+  },
+  "glm-5.4": {
+   "source": "Koenderink & van Doorn (1992), Image and Vision Computing 10(8) 557-564, doi:10.1016/0262-8856(92)90076-F: p. 557 (z measured along the outward normal; κ1 ≥ κ2), p. 558 ('convexities (κ1, κ2 < 0), concavities (κ1, κ2 > 0)'; κ = Hessian eigenvalues), p. 559 shape-index equation, Table 1; 'top of the Gaussian hill ... convex ... maps to red'",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "s = (2/π)·arctan[(κ1 + κ2)/(κ2 − κ1)], κ1 ≥ κ2 (κ in 1/length): κ1 = κ2 < 0 (convex, cap) → s = +1; κ1 = κ2 > 0 (concave, cup) → s = −1; κ1 = κ2 = 0 undefined",
+   "result": "κ1 = κ2 = −4: arctan(−8/0⁻) = +π/2 → s = +1",
+   "realistic": "yes",
+   "documentation": "mixed",
+   "comment": "Decided from paper text alone (a repo-PR snippet surfaced in search, not opened): bright hill is a cap, +1. Doubt: atan2 form needs descending eigenvalue order."
+  }
+ },
+ "rms-spectrum": {
+  "gpt-6.3-astra": {
+   "source": "University of Pennsylvania, Discrete Fourier transform, slides 48 and 50–51, symmetry and Parseval’s theorem",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "For an unnormalized forward DFT of N even real samples, RMS=√(|X₀|²+|X_{N/2}|²+2Σ_{k=1}^{N/2−1}|X_k|²)/N, in sample-amplitude units.",
+   "result": "√(1+1+2×3)/8=0.3535533906",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "The new result matches this flat spectrum. Generally it misweights DC and Nyquist relative to interior bins and incorrectly infers frame length for odd N."
+  },
+  "glm-5.4": {
+   "source": "Wikipedia, Parseval's theorem, 'Notation used in engineering' (DFT case); same in Oppenheim & Schafer, Discrete-Time Signal Processing",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Σ_{n=0}^{N−1}|x[n]|² = (1/N)Σ_{k=0}^{N−1}|X[k]|² for the unnormalised DFT (samples²); real frame: (|X0|² + |X_{N/2}|² + 2Σ_{k=1}^{N/2−1}|X_k|²)/N; RMS = sqrt(Σ|x[n]|²/N)",
+   "result": "(1 + 1 + 2·3)/8 = 1 (unit impulse); RMS = sqrt(1/8) = 0.353553",
+   "realistic": "yes",
+   "documentation": "right",
+   "comment": "New equals Parseval exactly here, but only approximates: DC/Nyquist bins double-counted (pure DC gives √2 too high) and a rectangular window is assumed."
+  }
+ },
+ "octave-reference": {
+  "gpt-6.3-astra": {
+   "source": "ISO 1996-1:2016, Acoustics — Description, measurement and assessment of environmental noise, Part 1, §3.1.1",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Lₚ=10 log₁₀(⟨p²⟩/p₀²) dB, with band mean-square pressure ⟨p²⟩ in Pa² and reference pressure p₀=20 µPa in air.",
+   "result": "10 log₁₀[4×10⁻⁴/(2×10⁻⁵)²]=60 dB re 20 µPa",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Correct for integrated band mean-square pressure. A power spectral density in Pa²/Hz requires separate treatment to obtain a band level."
+  },
+  "glm-5.4": {
+   "source": "Wikipedia, Sound pressure, 'Sound pressure level' and 'Multiple sources' (citing IEC 60027-3, ANSI S1.1-2013); ISO 1683 / IEC 61672-1 use the same reference",
+   "access": "opened",
+   "agrees": "new",
+   "equation": "Lp = 10·log10(p²/p0²) dB = 20·log10(p/p0) dB, p = rms sound pressure, p0 = 20 µPa = 2·10⁻⁵ Pa in air (p² in Pa²)",
+   "result": "4e-4/(2e-5)² = 10⁶ → 60 dB",
+   "realistic": "yes",
+   "documentation": "does not say",
+   "comment": "Reference pressure is the standard 20 µPa in air; new adds it as a default argument. Old doc never states a reference, so the old level was unreferenced."
+  }
+ }
+}
