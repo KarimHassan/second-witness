@@ -100,12 +100,12 @@ BUGS = [
         independent="(0.2479 - 0.0000947 * (7 - 5)**4) / "
                     "__import__('math').log10(1e-4 / 3.615 + 7.366 / 1e5**0.9142)**2"),
     Bug("api520-limit", "CalebBell/fluids", "b975b7c", "fluids/safety_valve.py", "API520_B",
-        "API520_B(2 * atm, 1.5 * atm, 0.21)", "silent",
+        "API520_B(11 * atm, 6 * atm, 0.21)", "silent",
         "No value was assigned at exactly 50% backpressure, where the documentation contradicts itself.",
         "atm = 101325.0\n", independent="1.0"),
     Bug("popiel-32", "CalebBell/ht", "da342ea", "ht/conv_free_immersed.py",
         "Nu_vertical_cylinder_Popiel_Churchill",
-        "Nu_vertical_cylinder_Popiel_Churchill(0.7, 1E10, 2.5, 1)", "repeats",
+        "Nu_vertical_cylinder_Popiel_Churchill(0.7, 1E9, 2.5, 1)", "repeats",
         "32 squared instead of its square root. Two later review papers print the same mistake; "
         "the original paper is right.",
         "from math import *\n"

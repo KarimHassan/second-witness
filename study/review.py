@@ -87,12 +87,12 @@ FIELDS = {
             "doi:10.1007/s10494-012-9419-7"),
         "api520-limit": (
             "At exactly 50% backpressure no value was assigned. The fix assigns one.",
-            "set pressure 2 atm and backpressure 1.5 atm, both absolute, which is 50% as gauge "
+            "set pressure 11 atm and backpressure 6 atm, both absolute, which is 50% as gauge "
             "pressures; overpressure 0.21; result is the correction factor Kb",
             "API Standard 520, Part 1, Sizing and Selection"),
         "popiel-32": (
             "The number 32 was squared. The fix takes its square root.",
-            "Pr = 0.7, Gr = 1e10, height 2.5 m, diameter 1 m; result is the Nusselt number, using "
+            "Pr = 0.7, Gr = 1e9, height 2.5 m, diameter 1 m; result is the Nusselt number, using "
             "the Churchill-Chu correlation for a vertical plate",
             "Popiel, C. O., Wojtkowiak, J. and Bober, K. (2007), Experimental Thermal and Fluid "
             "Science 32, 607-613, doi:10.1016/j.expthermflusci.2007.07.003"),
