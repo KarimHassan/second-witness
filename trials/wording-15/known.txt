@@ -1,0 +1,10 @@
+known fluids drag Clift | 0.19 should be 0.1
+known fluids open_flow Q_weir_V_Shen | the factor (8/15) sqrt(2) is missing
+known fluids geometry SA_torispheroidal | S1 needs alpha_1
+known ht conv_free_immersed Nu_horizontal_plate_VDI | the example or the Prandtl correction is inverted
+known ht conv_supercritical Nu_Yamagata | 0.0138 should be 0.0135
+known ht boiling_nucleic Stephan_Abdelsalam | the default density 8.96 should be 8960
+known ht hx effectiveness_from_NTU | the sign in the approximate crossflow equation
+known ht conv_internal laminar_Q_const | 4.354 should be 4.364
+known pvlib pvarray huld | G' < 20 W/m^2 has the wrong symbol or value
+known ht conv_internal turbulent_Gowen_Smith | a roughness term may be missing (not confirmed)

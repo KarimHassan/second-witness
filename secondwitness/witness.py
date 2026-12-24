@@ -141,7 +141,8 @@ def main(argv=None):
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
     named = False
     for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
-                        ("NOT SETTLED", "The author said this is not settled by what it was given:")):
+                        ("NOT SETTLED", "The author said this is not settled by what it was given:"),
+                        ("WORDING", "Wording only:")):
         points = re.findall(rf"^# {mark}: *(.+)", text, re.M)
         if points:
             named = True
