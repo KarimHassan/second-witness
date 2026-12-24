@@ -93,20 +93,29 @@ def test_the_copy_wins_over_an_installed_library(toy, tmp_path, monkeypatch):
     assert err is None and list(data["tests"].values()) == [True]
 
 
-def test_a_namesake_beside_the_file_is_not_tested_instead(toy):
+def test_a_namesake_beside_the_file_is_noticed(toy):
     (toy / "toy").mkdir()
     (toy / "toy" / "__init__.py").write_text("def area(w, h):\n    return w * h\n")
     (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 12\n")
-    assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
+    with pytest.raises(SystemExit, match="the tests loaded"):
+        witness.main(["toy.py", "", "area", "--tests", "t.py"])
 
 
-def test_stale_bytecode_is_not_tested_instead(toy):
-    source = toy / "toy.py"
-    source.write_text(DOCUMENTED.replace("w + h", "w * h"))
-    os.utime(source, (1_000_000_000, 1_000_000_000))
-    py_compile.compile(str(source))
-    source.write_text(DOCUMENTED)                   # same size, same second
-    os.utime(source, (1_000_000_000, 1_000_000_000))
+@pytest.mark.parametrize("stale", ["toy.py", "helper.py"])
+def test_stale_bytecode_is_not_tested_instead(toy, stale):
+    """The file, or a module beside it, edited within a second of being compiled."""
+    if stale == "helper.py":
+        (toy / "toy.py").write_text(
+            'from helper import f\n\ndef area(w, h):\n    """w * h"""\n    return f(w, h)\n')
+    good, bad = "return w * h", "return w + h"
+    text = {"toy.py": 'def area(w, h):\n    """w * h"""\n    ' + good + "\n",
+            "helper.py": "def f(w, h):\n    " + good + "\n"}[stale]
+    source = toy / stale
+    for body in (text, text.replace(good, bad)):
+        source.write_text(body)
+        os.utime(source, (1_000_000_000, 1_000_000_000))
+        if body is text:
+            py_compile.compile(str(source))
     (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 12\n")
     assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
 

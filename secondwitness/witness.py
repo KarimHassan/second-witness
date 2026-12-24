@@ -23,7 +23,6 @@ from .extract import pieces
 from .gen import BACKENDS, strip_fence
 from .prompts import PROMPTS
 from .run import run_detailed
-from .shadow import build
 
 
 def bare_signature(source):
@@ -89,16 +88,17 @@ def main(argv=None):
     with open(path) as fh:
         if not re.search(rf"\b{re.escape(a.function)}\b", fh.read()):
             sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
-    # Run a fresh copy, without __pycache__: Python can load stale bytecode for a
-    # file edited within the second it was compiled, and would test the old code.
-    with tempfile.TemporaryDirectory(prefix="sw-copy-") as copy:
-        build(os.path.abspath(a.package), copy)
-        try:
-            data, err = run_detailed(path, copy, package, sys.executable, 600, beside=root)
-        except RuntimeError as exc:
-            sys.exit(str(exc))
+    try:
+        data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
+    except RuntimeError as exc:
+        sys.exit(str(exc))
     if data is None:
         sys.exit("the tests did not run: " + err)
+    asked = os.path.abspath(a.package)
+    if os.path.isdir(asked):
+        asked = os.path.join(asked, "__init__.py")
+    if os.path.realpath(data["loaded"]) != os.path.realpath(asked):
+        sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
     errors = data["errors"]
     bad = [t for t, ok in data["tests"].items() if not ok and t not in errors]
     print(f"{len(data['tests']) - len(bad) - len(errors)} agree, {len(bad)} disagree "

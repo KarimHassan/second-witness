@@ -12,7 +12,14 @@ This is an early prototype.
 
 ## Install
 
-Python 3.10 or later, on macOS or Linux. The pilot libraries need 3.11.
+Python 3.10 or later, on macOS or Linux. To check your own code, install the tool
+in the same environment as that code:
+
+```bash
+pip install secondwitness
+```
+
+For the worked example and the pilot data you also need a clone, and Python 3.11:
 
 ```bash
 git clone https://github.com/KarimHassan/second-witness && cd second-witness
@@ -22,8 +29,7 @@ git clone https://github.com/KarimHassan/second-witness && cd second-witness
 python3 -m venv .venv && . .venv/bin/activate && pip install '.[pilot]'
 ```
 
-`[pilot]` adds the three libraries used below. Leave it out to check only your
-own code, and install the tool in the same environment as that code.
+`[pilot]` adds the three libraries used below.
 
 ## A worked example, in ten minutes
 
@@ -115,6 +121,8 @@ and on the copy.
 | fail | pass | enforcing | the test endorses the mistake |
 | pass | pass | silent | says nothing about this mistake |
 | fail | fail | broken | disagrees with both versions |
+
+A test whose fixture fails counts as failing.
 
 It knows only the 24 mistakes of the pilot, in pvlib 0.16.2, fluids 1.3.1 and
 psychrolib 2.5.0. `secondwitness audit --list` shows them. It cannot audit other

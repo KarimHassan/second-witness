@@ -38,8 +38,8 @@ def _pytest(testfile, pathdir, package, python, timeout):
     return (data["tests"] if data else None), err
 
 
-def run_detailed(testfile, pathdir, package, python, timeout, beside=None):
-    """The same, with failure text. `beside` is searched after `pathdir`."""
+def run_detailed(testfile, pathdir, package, python, timeout, fresh=False):
+    """The same, with failure text. `fresh` ignores all bytecode compiled earlier."""
     with tempfile.TemporaryDirectory() as tmp:
         report = os.path.join(tmp, "r.json")
         env = dict(os.environ)
@@ -48,8 +48,13 @@ def run_detailed(testfile, pathdir, package, python, timeout, beside=None):
         # and the installed library would hide the copy under test.
         shutil.copy(collect.__file__, os.path.join(tmp, "_secondwitness_collect.py"))
         env["PYTHONPATH"] = os.pathsep.join(
-            x for x in (pathdir, tmp, beside, env.get("PYTHONPATH")) if x)
+            x for x in (pathdir, tmp, env.get("PYTHONPATH")) if x)
         env["MPLBACKEND"] = "Agg"
+        # Python trusts bytecode compiled in the same second as an edit of the
+        # same length, and would test the old code or run the old test.
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        if fresh:
+            env["PYTHONPYCACHEPREFIX"] = os.path.join(tmp, "pycache")
         env["SECONDWITNESS_OUT"] = report
         env["SECONDWITNESS_PACKAGE"] = package
         testfile = os.path.abspath(testfile)
