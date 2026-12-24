@@ -129,9 +129,9 @@ Use a container or a sandbox if that matters to you.
 
 While trying them out we met what looks like a real mistake in fluids 1.3.1, in the
 function from the worked example. The paper it cites
-([Shen, 1981](https://pubs.usgs.gov/wsp/1617b/report.pdf), equation 1, page B4) has
+([Shen, 1981](https://pubs.usgs.gov/wsp/1617b/report.pdf), equation 6, page B7) has
 
-    Q = C (8/15) sqrt(2 g) tan(theta/2) h^(5/2)
+    Q = C (8/15) sqrt(2 g) tan(theta/2) (h + k)^(5/2)
 
 and the function leaves out `(8/15) sqrt(2)`, so its flows are 33% too high. The
 docstring leaves it out too, so tests written from the docstring all pass. Nine runs
@@ -143,7 +143,9 @@ with three models gave no disagreement. This is what each option added:
   run each. The same tests all pass on a copy with the factor put back.
 
 One function is an example, not a success rate. We have not checked the second
-source it cites, and the library's authors have not confirmed this. From a clone,
+source it cites. We
+[reported it](https://github.com/CalebBell/fluids/issues/117) on 24 December 2026, and
+the library's authors have not confirmed it yet. From a clone,
 without a model, this gives 8 agree, 9 disagree:
 
 ```bash
