@@ -5,6 +5,8 @@
 | [PLAN.md](PLAN.md) | what will be tested and how it will be judged. A draft: no result has been collected |
 | `bugs.py` | 31 candidate real bugs, and what was left out and why |
 | `verify.py` | runs each function as it was before and after its fix |
+| [review-form.docx](review-form.docx) | the form for scientific reviewers, by field. Not filled in by anyone yet |
+| `review.py` | writes that form from `bugs.py` |
 
 ```bash
 python study/verify.py CLONES
