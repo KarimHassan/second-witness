@@ -104,18 +104,26 @@ values yourself; put the arithmetic in a comment next to each expected value.
 """
 
 GAPS = """
-Some of what a caller needs may not be settled by what you were given: a unit, a
-sign or direction convention, a limit, a special case, or the value of a constant.
-Two statements may contradict each other. An equation or a constant may look wrong
-for the method or the source it names. Do not guess, and do not write a test
-that depends on a guess. After the last test, write one line for each such point,
-at most five, the most important first, in exactly this form:
+After the last test, add up to two short lists. Do not guess, and do not write a
+test that depends on a guess.
+
+First, what looks wrong. An equation, a constant, a unit, an example or another
+statement you were given may look wrong for the method or the source it names, or
+two statements may contradict each other. Write one line for each, at most five, the
+most important first, in exactly this form:
+
+# LOOKS WRONG: what is stated, what you would expect instead, and why
+
+Then, what is missing. Write one line, at most two, only where an ordinary input has
+two or more sensible answers and nothing you were given says which one is meant: an
+unstated unit, sign, direction, reference point or definition. Use exactly this form:
 
 # NOT SETTLED: the point, and the question its author should answer
 
-List only points that change the number returned for an input a caller could
-reasonably pass. Leave out inputs that make no sense, such as a negative length.
-Where something looks wrong, say what you would expect instead. If there are none, write no such line.
+Leave out of the second list: inputs outside the stated range; zero, infinite or
+empty inputs; the exact boundary between two ranges; which error to raise; and
+choices your tests have already confirmed from an example. If a list has nothing in
+it, write no line for it.
 """
 
 

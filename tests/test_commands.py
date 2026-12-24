@@ -122,18 +122,20 @@ def test_open_points_are_listed_and_kept(toy, monkeypatch, capsys):
 
     def reply(prompt, *rest):
         seen.append(prompt)
-        return REPLY.replace("== 12\n", "== 12\n\n# NOT SETTLED: the unit of w. Is it metres?\n"), ""
+        return REPLY.replace("== 12\n", "== 12\n\n# NOT SETTLED: the unit of w. Is it metres?\n"
+                             "# LOOKS WRONG: the sum. I expect a product.\n"), ""
     monkeypatch.setitem(gen.BACKENDS, "claude", reply)
     witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
     assert "NOT SETTLED" in seen[0]
-    assert "- the unit of w. Is it metres?" in capsys.readouterr().out
+    first = capsys.readouterr().out
+    assert first.index("- the sum. I expect") < first.index("- the unit of w. Is it metres?")
     witness.main(["toy.py", "", "area", "--tests", "witness_tests.py"])
-    assert "- the unit of w. Is it metres?" in capsys.readouterr().out
+    assert capsys.readouterr().out == first
 
 
 def test_no_open_points_is_said(toy, author, capsys):
     witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
-    assert "named nothing that is left open" in capsys.readouterr().out
+    assert "named nothing that looks wrong or is left open" in capsys.readouterr().out
 
 
 def test_without_options_the_request_is_the_one_the_pilot_used():

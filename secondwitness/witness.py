@@ -53,7 +53,8 @@ def main(argv=None):
                     help="a text file with the equation or rule from the paper or "
                          "standard, for the author to follow as well")
     ap.add_argument("--gaps", action="store_true",
-                    help="also list what the documentation leaves open")
+                    help="also list what the documentation seems to state wrongly or "
+                         "leaves open")
     ap.add_argument("--keep", default="witness_tests.py", help="where to save the tests")
     a = ap.parse_args(argv)
     if bool(a.model) == bool(a.tests):
@@ -138,12 +139,16 @@ def main(argv=None):
         if tests:
             print(f"\n{len(tests)} {what}, so they say nothing: "
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
-    gaps = re.findall(r"^# NOT SETTLED: *(.+)", text, re.M)
-    if gaps:
-        print("\nThe author said this is not settled by what it was given:")
-        for gap in gaps:
-            print("  - " + gap.strip())
-    elif a.gaps:
-        print("\nThe author named nothing that is left open.")
+    named = False
+    for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
+                        ("NOT SETTLED", "The author said this is not settled by what it was given:")):
+        points = re.findall(rf"^# {mark}: *(.+)", text, re.M)
+        if points:
+            named = True
+            print("\n" + title)
+            for point in points:
+                print("  - " + point.strip())
+    if a.gaps and not named:
+        print("\nThe author named nothing that looks wrong or is left open.")
     return 1 if bad or errors else 0
 
