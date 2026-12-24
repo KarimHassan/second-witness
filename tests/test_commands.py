@@ -209,6 +209,29 @@ def test_tests_that_did_not_run_are_not_counted(toy, capsys):
     assert "1 could not run" in out and "1 were skipped" in out
 
 
+def test_a_test_that_is_itself_wrong_is_no_disagreement(toy, capsys):
+    (toy / "t.py").write_text(
+        "from numpy.testing import assert_allclose\nfrom toy import area\n\n"
+        "def test_helper():\n    assert_allclose(area(3, 4), 12, rel=1e-3)\n\n"
+        "def test_name():\n    assert area(3, 4) == approx(12)\n\n"
+        "def test_call():\n    assert area(3, 4, depth=1) == 12\n\n"
+        "def test_kind():\n    assert area(3, 4).size == 1\n")
+    assert witness.main(["toy.py", "", "area", "--tests", "t.py"]) == 1
+    out = capsys.readouterr().out
+    # a call the function refuses, or a result of another kind, may be its fault
+    assert "0 agree, 2 disagree" in out and "test_call" in out and "test_kind" in out
+    assert "2 are written wrongly" in out and "'rel'" in out
+
+
+def test_an_error_inside_the_code_is_never_put_on_the_test(toy, capsys):
+    (toy / "toy.py").write_text(
+        'def area(w, h):\n    """w * h."""\n    return sorted(w, wrong=h) + missing\n')
+    (toy / "t.py").write_text(
+        "from toy import area\n\ndef test_x():\n    assert area([3], 4) == 12\n")
+    witness.main(["toy.py", "", "area", "--tests", "t.py"])
+    assert "0 agree, 1 disagree" in capsys.readouterr().out
+
+
 def test_tests_of_another_function_are_refused(toy):
     (toy / "t.py").write_text("from toy import bare\n\ndef test_a():\n    assert bare(3, 4) == 12\n")
     with pytest.raises(SystemExit, match="never mentions area"):

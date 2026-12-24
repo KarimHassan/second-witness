@@ -11,6 +11,7 @@ import sys
 
 _RESULTS = {}
 _DETAIL = {}
+_FILES = {}                  # the files the error passed through
 _SKIPPED = []
 _ERRORS = []                 # failed in setup or teardown, not in the test
 
@@ -28,11 +29,15 @@ def pytest_runtest_logreport(report):
         _RESULTS[report.nodeid] = True
 
 
+def pytest_exception_interact(node, call, report):
+    _FILES[report.nodeid] = [str(entry.path) for entry in call.excinfo.traceback]
+
+
 def pytest_sessionfinish(session, exitstatus):
     path = os.environ.get("SECONDWITNESS_OUT")
     if path:
         with open(path, "w") as fh:
-            json.dump({"tests": _RESULTS, "detail": _DETAIL,
+            json.dump({"tests": _RESULTS, "detail": _DETAIL, "files": _FILES,
                        "skipped": _SKIPPED, "errors": _ERRORS,
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(

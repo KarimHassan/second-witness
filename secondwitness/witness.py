@@ -38,6 +38,32 @@ def within(path, package):
     return path == package or path.startswith(package + os.sep)
 
 
+def miswritten(detail, files, package):
+    """True when the test itself is wrong Python: a helper called with arguments it
+    does not take, or a name that was never defined, and the package not involved.
+    Any doubt counts as a disagreement."""
+    if any(within(f, package) for f in files):
+        return False
+    said = re.search(r"^E +(?:NameError: name '\w+' is not defined"
+                     r"|TypeError: ([\w.<>]+)\(\) (?:got |missing |takes ))", detail, re.M)
+    if not said:
+        return False
+    names = {n for n in (said[1] or "").split(".") if n.isidentifier()}
+    return not names & defined(package)
+
+
+def defined(package):
+    """Every function and class name in the package."""
+    files = [package] if os.path.isfile(package) else [
+        os.path.join(folder, f) for folder, _, names in os.walk(package)
+        for f in names if f.endswith(".py")]
+    found = set()
+    for path in files:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            found |= set(re.findall(r"^\s*(?:async\s+)?(?:def|class)\s+(\w+)", fh.read(), re.M))
+    return found
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="secondwitness witness", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -127,8 +153,11 @@ def main(argv=None):
     if os.path.realpath(data["loaded"]) != os.path.realpath(asked):
         sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
     errors = data["errors"]
-    bad = [t for t, ok in data["tests"].items() if not ok and t not in errors]
-    print(f"{len(data['tests']) - len(bad) - len(errors)} agree, {len(bad)} disagree "
+    failed = [t for t, ok in data["tests"].items() if not ok and t not in errors]
+    wrong = [t for t in failed if miswritten(data["detail"][t], data["files"].get(t, []),
+                                             os.path.abspath(a.package))]
+    bad = [t for t in failed if t not in wrong]
+    print(f"{len(data['tests']) - len(failed) - len(errors)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     print(f"checked: {source}")
     for t in bad:
@@ -144,6 +173,9 @@ def main(argv=None):
         if tests:
             print(f"\n{len(tests)} {what}, so they say nothing: "
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
+    if wrong:
+        why = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
+        print(f"\n{len(wrong)} are written wrongly, so they say nothing: {why}")
     named = False
     for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
                         ("NOT SETTLED", "The author said this is not settled by what it was given:")):
@@ -155,5 +187,5 @@ def main(argv=None):
                 print("  - " + point.strip())
     if a.gaps and not named:
         print("\nThe author named nothing that looks wrong or is left open.")
-    return 1 if bad or errors else 0
+    return 1 if failed or errors else 0
 

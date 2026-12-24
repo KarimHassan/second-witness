@@ -26,6 +26,7 @@ from .gen import BACKENDS
 from .merge import points
 from .witness import within
 
+WRONG = re.compile(r"^(\d+) are written wrongly, so they say nothing: (.+)", re.M)
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
 LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
          ("NOT SETTLED", "Not settled"))
@@ -84,7 +85,7 @@ def one(job):
 def failures(text):
     """{what went wrong: [tests]} from what witness mode printed."""
     block = text.split("\n\n", 1)[1] if "\n\n" in text else ""
-    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped))", "\n\n" + block)[0]
+    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped|are written))", "\n\n" + block)[0]
     found = {}
     for part in re.split(r"\n\n(?=  \S)", block):
         if part.strip():
@@ -95,7 +96,7 @@ def failures(text):
 
 def report(package, chosen, runs, out, model):
     """Write report.md: the functions to look at first on top."""
-    rows, failed = [], []
+    rows, failed, spoilt = [], [], []
     for module, function in chosen:
         name, results, wrong = label(module, function), [], {}
         remarks = {mark: [] for mark, _ in LISTS}
@@ -107,6 +108,9 @@ def report(package, chosen, runs, out, model):
                 failed.append((name, n, (text.strip().splitlines() or ["nothing"])[-1]))
                 continue
             results.append((n, int(said[2])))
+            lost = WRONG.search(text)
+            if lost:
+                spoilt.append((name, n, f"{lost[1]} tests, {lost[2]}"))
             if int(said[2]):
                 for what, tests in failures(text).items():
                     wrong.setdefault(what, []).append((n, tests))
@@ -151,6 +155,10 @@ def report(package, chosen, runs, out, model):
     if failed:
         lines += ["", "## Runs without a result", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
+    if spoilt:
+        lines += ["", "## Tests that were written wrongly", "",
+                  "These say nothing about the code and are not counted above.", ""]
+        lines += [f"- `{name}`, run {n}: {why}" for name, n, why in spoilt]
     path = os.path.join(out, "report.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

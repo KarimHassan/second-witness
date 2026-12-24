@@ -122,6 +122,15 @@ def test_two_remarks_of_one_run_stay_apart():
     assert merge.points([]) == []
 
 
+def test_tests_that_are_wrong_are_listed_apart(toy, capsys):
+    (toy / "bin" / "claude").write_text(CLAUDE.replace("== 14", "== approx(14)"))
+    scan.main(["toy", "--all", "--model", "any", "--runs", "1", "--out", "o"])
+    text = (toy / "o" / "report.md").read_text()
+    apart = text.split("## Tests that were written wrongly")[1]
+    assert "`shapes.edge`, run 1: 1 tests, NameError" in apart
+    assert "| `shapes.edge` | 0 of 1 |" in text
+
+
 def test_failures_with_one_message_are_put_together():
     text = ("0 agree, 3 disagree (tests saved in x)\nchecked: y\n\n  test_a\n    boom 1\n\n"
             "  test_b\n    boom 1\n\n  test_c\n    other\n\nThe author named nothing.\n")

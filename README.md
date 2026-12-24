@@ -156,6 +156,9 @@ From version 0.5.0 the report shows each remark once, with the number of runs th
 it. On 25 functions drawn at random, 19 of the 22 points named in all three runs were
 right, and 7 of the 15 named only once ([trials/repeats](trials/repeats/README.md)).
 
+From 0.5.1 a test that is itself wrong Python, such as a helper called with an argument it
+does not take, is listed apart and not counted as a disagreement.
+
 The tests call the functions for real. Leave out functions that delete files, write
 settings or use the network: scan one module's file, or use `--match`.
 

@@ -46,6 +46,13 @@ Rerun on the development version of 20 December 2026 (b6dff66) and reported as
 - NaN at exactly 0 °C in `turc`, `haude` and `hamon`, and a crash when `r_s` is a Series.
   The checking agents found these by reading the code. The scan did not.
 
+## What it changed in this tool
+
+In two of the 63 runs the tests called a numpy helper with an argument it does not have,
+and the report counted those 21 tests as disagreements. From version 0.5.1 such tests are
+listed apart. All 63 saved files were run again with no new model calls: those 21 moved,
+and no other count changed. `report.md` is still the one version 0.5.0 wrote.
+
 ## Points that did not hold
 
 - `romanenko`: k = 4.5 was doubted in three of three runs. It is a published value.
