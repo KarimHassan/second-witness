@@ -127,10 +127,17 @@ it, write no line for it.
 """
 
 
+CLAIM = """, which states the
+equation it implements and cites the paper it comes from."""
+
+
 def witness_prompt(doc, source="", gaps=False, **names):
     """With neither option this is the pilot's doc-only prompt, word for word."""
     if not source:
         text = PROMPTS["doc-only"]
     else:
         text = (UNSEEN if doc.strip() else SOURCE_ONLY) + SOURCE + DERIVE_SOURCE
-    return (text + (GAPS if gaps else "")).format(doc=doc, source=source.strip(), **names)
+    if gaps:
+        # not true of every function, and the author then reports it as a mistake
+        text = text.replace(CLAIM, ".") + GAPS
+    return text.format(doc=doc, source=source.strip(), **names)

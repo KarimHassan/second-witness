@@ -142,6 +142,7 @@ def test_open_points_are_listed_and_kept(toy, monkeypatch, capsys):
     monkeypatch.setitem(gen.BACKENDS, "claude", reply)
     witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
     assert "NOT SETTLED" in seen[0]
+    assert "cites the paper" not in seen[0] and "its documentation. You are" in seen[0]
     first = capsys.readouterr().out
     assert first.index("- the sum. I expect") < first.index("- the unit of w. Is it metres?")
     witness.main(["toy.py", "", "area", "--tests", "witness_tests.py"])
