@@ -1,0 +1,13 @@
+18 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the temperature option defaults to 0.11 and 0.25, described as turbulent-liquid values; I would expect gas-specific exponents or no default, since temperature-ratio corrections are normally used for gases.
+  - the text says coefficients "must be provided", but every coefficient has a default; it should say the defaults apply only to turbulent liquid heat transfer, or momentum transfer users may silently get heat transfer exponents.
+  - the only equation shown uses viscosity, while the default option is Prandtl; the Prandtl and temperature forms should be written out, since the direction of the temperature ratio is otherwise left to "substitute the property".
+  - no paper or reference appears in the documentation supplied; a source for the equation and the 0.11 and 0.25 exponents is needed to verify them.
+
+The author said this is not settled by what it was given:
+  - how is heating or cooling decided for the viscosity and Prandtl options, especially for gases, whose viscosity rises with temperature, and does a supplied T and T_wall override the property comparison?
+
+Wording only:
+  - mu, mu_wall, T and T_wall are annotated `int` in the signature; they should be `float`, as the parameter descriptions say.

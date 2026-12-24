@@ -1,0 +1,37 @@
+6 agree, 9 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_documented_inputs
+    assert 203.89681224927565 == 161.97 ± 0.016197
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749 ± 0.003749
+
+  test_assisted_turbulent_air
+    assert 83.8138217752503 == 45.6 ± 0.0456
+
+  test_assisted_regime_is_selected_by_Ra_times_f2
+    assert 8.76286847431489 == 6.103 ± 0.006103
+
+  test_assisted_turbulent_prandtl_dependence[0.02]
+    assert 249.4851449596093 == 30.843085913154887 ± 3.1e-09
+
+  test_assisted_turbulent_prandtl_dependence[0.7]
+    assert 389.02929925441333 == 211.64055929286857 ± 2.1e-08
+
+  test_assisted_turbulent_prandtl_dependence[7.0]
+    assert 684.780166712548 == 558.0803158903818 ± 5.6e-08
+
+  test_assisted_turbulent_prandtl_dependence[1000.0]
+    assert 3255.10722841591 == 3208.3658518097673 ± 3.2e-07
+
+  test_default_is_buoyancy_assisted
+    assert 5.402109720315176 == 3.749 ± 0.003749
+
+The author thinks this is stated wrongly. Check it first:
+  - the buoyancy=True example gives 203.897, but VDI's 0.15*(Ra*f2)^(1/3) gives 161.97; 203.897 equals 0.15*(Ra/f2)^(1/3), so the Prandtl correction appears to be inverted.
+  - the buoyancy enhanced cases are attributed to Stewartson (1958), but that is a laminar boundary-layer analysis, so I would not expect it to be the source of a turbulent correlation or of the VDI forms.
+  - the documentation is described as stating its equation, but it gives no Nusselt correlation, constants, Prandtl functions, regime switch or validity range; these are needed to check the function against its source.
+
+Wording only:
+  - "recommened" should be "recommended".
+  - "the equations there not quite the same" should be "the equations there are not quite the same".

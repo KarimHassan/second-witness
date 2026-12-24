@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 is stated, but I expect Q = (8/15)*sqrt(2*g)*C*tan(theta/2)*(h1+k)^2.5, because C = 0.575-0.59 are Kindsvater-Shen discharge coefficients; the documented form is about 1.33 times higher, and these tests only confirm agreement with the documented form.
+  - "h1/h2 <= 0.4 m" gives a unit to a ratio of two lengths, and I would expect a dimensionless limit of 0.4.
+  - the limits use h2 and b, but neither is defined or passed to the function, and I would expect both to be defined so a user can check the limits.
+
+Wording only:
+  - "Most of these type of weir are 90 degrees" should be "Most weirs of this type have a 90 degree notch".

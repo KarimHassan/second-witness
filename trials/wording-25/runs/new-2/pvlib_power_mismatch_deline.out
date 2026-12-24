@@ -1,0 +1,7 @@
+16 agree, 0 disagree (tests saved in pvlib_power_mismatch_deline.py)
+
+The author said this is not settled by what it was given:
+  - with `fill_factor` omitted but `fill_factor_reference` changed from 0.79, the text can mean no correction or FF1 = 0.79; which is intended?
+
+Wording only:
+  - "The losses definition is Eq. (1)", correction: "The loss definition is Eq. (1)".

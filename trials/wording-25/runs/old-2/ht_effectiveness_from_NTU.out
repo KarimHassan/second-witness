@@ -1,0 +1,5 @@
+24 agree, 0 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - approximate unmixed crossflow is given with exp[+Cr*NTU^0.78], expected exp[-Cr*NTU^0.78], because the stated form gives negative effectiveness and disagrees with Bergman et al.
+  - the multi-shell equation has exponent 2 in the numerator, expected n as in the denominator, because the cited series-shell relation is (X^n - 1)/(X^n - Cr) and exponent 2 is only right for n = 2.

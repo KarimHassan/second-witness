@@ -1,0 +1,53 @@
+15 agree, 14 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_with_explicit_angle[general]
+    assert 5294.883779700126 == 4742.036007326334 ± 4.74204
+
+  test_heat_flux_form_with_explicit_angle[water]
+    assert 8793.384825066816 == 5041.229871576601 ± 5.04123
+
+  test_heat_flux_form_with_explicit_angle[hydrocarbon]
+    assert 3271.3054932871037 == 3470.841873422328 ± 3.47084
+
+  test_heat_flux_form_with_explicit_angle[cryogenic]
+    assert 15417.744217228437 == 4617.747758018125 ± 4.61775
+
+  test_heat_flux_form_with_explicit_angle[refrigerant]
+    assert 667.2366457052933 == 609.2280496935391 ± 0.609228
+
+  test_automatic_contact_angle[general]
+    assert 2855.2547725988866 == 2497.6394886935227 ± 2.49764
+
+  test_automatic_contact_angle[water]
+    assert 4746.160862741606 == 3012.800456806775 ± 3.0128
+
+  test_automatic_contact_angle[cryogenic]
+    assert 8703.747250096341 == 7980.33388511359 ± 7.98033
+
+  test_excess_temperature_form[general]
+    assert 3757.9307595782216 == 2492.766232914076 ± 12.4638
+
+  test_excess_temperature_form[water]
+    assert 17755.120857103168 == 4423.227471888477 ± 22.1161
+
+  test_excess_temperature_form[cryogenic]
+    assert 68993.42859729442 == 54774.838762989864 ± 273.874
+
+  test_default_correlation_is_general
+    assert 3752.5835871314325 == 3282.5795588502256 ± 3.28258
+
+  test_cryogenic_wall_properties[wall0]
+    assert 3943.046771961534 == 3615.3197997016828 ± 3.61532
+
+  test_cryogenic_wall_properties[wall1]
+    assert 5098.828001629521 == 4675.038084925969 ± 4.67504
+
+The author thinks this is stated wrongly. Check it first:
+  - rhow defaults to 8.96 [kg/m^3], expected 8960 kg/m^3, because the Notes say the defaults are copper and 8.96 is its density in g/cm^3.
+  - Tsat is given in [Pa], expected [K], because it is a saturation temperature and the X1 and X3 groups need a temperature.
+  - the bubble diameter is written D_d, d_B and D_b, expected one symbol, because only D_b is defined although all three appear to mean the departure diameter.
+  - alpha appears in X2, X3 and X4 without a definition, expected alpha = k_L/(rho_L C_{p,L}), because the groups cannot be evaluated without it.
+  - the contact angle is said to be selected automatically but no values are given, expected 45 degrees for water, 1 for cryogenics and 35 otherwise to be stated, because h depends on them.
+
+The author said this is not settled by what it was given:
+  - When both Te and q are supplied, which one should determine h, or should the call be rejected?

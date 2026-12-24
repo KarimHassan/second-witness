@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the sine form (n + 284) is stated as equal to -23.45*cos(2*pi/365*(n + 10)), but I would expect "approximately equal" or an offset of 10.25, because the cosine form equals a sine with n + 283.75 and differs by up to about 0.1 deg.
+  - the equation gives delta with amplitude 23.45, which is in degrees, while the return value is stated to be radians; I would expect the equation to include the factor pi/180.

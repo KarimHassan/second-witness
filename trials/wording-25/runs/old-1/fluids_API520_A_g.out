@@ -1,0 +1,5 @@
+24 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as "built-up backpressure; the increase in pressure during flow", I would expect total absolute backpressure (superimposed plus built-up), because the equations use P2/P1 and P1-P2 with absolute P1 and the default P2 is atmospheric.
+  - Kd of 0.62 is said to apply "when used with a rupture disc", I would expect 0.975 for a relief valve with a rupture disk (with Kc applied) and 0.62 only for sizing a rupture disk with no relief valve, per API 520 Part 1.

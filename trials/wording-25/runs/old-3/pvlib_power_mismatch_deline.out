@@ -1,0 +1,4 @@
+16 agree, 0 disagree (tests saved in pvlib_power_mismatch_deline.py)
+
+The author said this is not settled by what it was given:
+  - fill_factor omitted with a non-default fill_factor_reference could mean no correction (FF1 = FF0) or FF1 = 0.79 scaled by 0.79/FF0; which is intended?

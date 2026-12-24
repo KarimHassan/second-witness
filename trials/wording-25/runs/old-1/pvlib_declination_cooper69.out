@@ -1,0 +1,4 @@
+11 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring states that 23.45 sin(2π/365 (n+284)) equals -23.45 cos(2π/365 (n+10)), but the cosine form equals a sine with offset n+283.75, so they should not be presented as identical (at n=81 the sine form gives 0 and the cosine form about -0.10 degrees); these tests follow the sine form.

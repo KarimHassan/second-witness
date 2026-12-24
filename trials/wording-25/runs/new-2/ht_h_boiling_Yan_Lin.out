@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example is presented as normal use, but it gives Re_eq of about 3.6 and Bo_eq of about 0.39; I would expect an example inside the claimed 2000 < Re_eq < 10000, since this one is three orders of magnitude below it.
+  - A_channel_flow is given in [m]; it should be [m^2], since it is a flow area (2*width*amplitude) and m/A_flow must be a mass flux.
+  - the hydraulic diameter is stated as Dh = 4*lambda/phi; I would expect 4*amplitude/phi if lambda denotes the corrugation wavelength, to agree with the amplitude-based flow area 2*width*amplitude.
+
+Wording only:
+  - "in a PHD with 2 channels", it should be "in a PHE (plate heat exchanger) with 2 channels".

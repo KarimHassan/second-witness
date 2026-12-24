@@ -1,0 +1,70 @@
+14 agree, 19 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[1000.0-general-props0-35.0-0.674]
+    assert 446.63062402884805 == 773.2904306267372 ± 7.7e-04
+
+  test_heat_flux_form[1000.0-water-props1-45.0-0.673]
+    assert 632.0622065722771 == 401.2247708753922 ± 4.0e-04
+
+  test_heat_flux_form[1000.0-cryogenic-props3-1.0-0.624]
+    assert 1342.468197351487 == 1230.94824838...7 ± 0.00123095
+
+  test_heat_flux_form[20000.0-general-props0-35.0-0.674]
+    assert 3363.89719716185 == 5824.20768354958 ± 0.00582421
+
+  test_heat_flux_form[20000.0-water-props1-45.0-0.673]
+    assert 4746.27622775335 == 3012.873688998042 ± 0.00301287
+
+  test_heat_flux_form[20000.0-cryogenic-props3-1.0-0.624]
+    assert 8704.558001564312 == 7981.463133468004 ± 0.00798146
+
+  test_heat_flux_form[150000.0-general-props0-35.0-0.674]
+    assert 13080.790994510728 == 22647.910727299783 ± 0.0226479
+
+  test_heat_flux_form[150000.0-water-props1-45.0-0.673]
+    assert 18419.135395462978 == 11692.224755606201 ± 0.0116922
+
+  test_heat_flux_form[150000.0-cryogenic-props3-1.0-0.624]
+    assert 30604.47626753297 == 28062.136986681337 ± 0.0280621
+
+  test_excess_temperature_form[5.0-general-props0-35.0-0.674]
+    assert 2351.430515235899 == 12664.921772811047 ± 0.0126649
+
+  test_excess_temperature_form[5.0-water-props1-45.0-0.673]
+    assert 6749.253916725517 == 1681.401415370706 ± 0.0016814
+
+  test_excess_temperature_form[5.0-cryogenic-props3-1.0-0.624]
+    assert 31634.64770739484 == 25118.414746423252 ± 0.0251184
+
+  test_excess_temperature_form[16.2-general-props0-35.0-0.674]
+    assert 26722.441071108373 == 143928.39743775647 ± 0.143928
+
+  test_excess_temperature_form[16.2-water-props1-45.0-0.673]
+    assert 75859.58848052486 == 18898.447297190505 ± 0.0188984
+
+  test_excess_temperature_form[16.2-cryogenic-props3-1.0-0.624]
+    assert 222561.71854836718 == 176717.55364191442 ± 0.176718
+
+  test_automatic_contact_angle[water-props0-45.0]
+    assert 4746.27622775335 == 3012.873688998042 ± 0.00301287
+
+  test_automatic_contact_angle[cryogenic-props2-1.0]
+    assert 8704.558001564312 == 7981.463133468004 ± 0.00798146
+
+  test_default_correlation_is_general
+    assert 3363.89719716185 == 5824.20768354958 ± 0.00582421
+
+  test_explicit_angle_overrides_automatic_angle
+    assert 4746.27622775335 == 2281.209473621988 ± 0.00228121
+
+The author thinks this is stated wrongly. Check it first:
+  - the default `rhow` is 8.96 with unit kg/m^3 and described as copper, but I would expect 8960 kg/m^3, since 8.96 is the value in g/cm^3 and would distort X7 in the cryogenic correlation.
+  - `Tsat` is given in [Pa], but I would expect [K], since it is a saturation temperature and X1 and X3 require one.
+  - an IndexError is documented for a correlation missing from a dictionary, but I would expect a KeyError, which is what a failed dictionary lookup raises.
+  - the bubble diameter is written as D_d, d_B and D_b, and vapor density as rho_V and rho_g, but I would expect one symbol for each, since the equations do not say these are the same.
+
+The author said this is not settled by what it was given:
+  - the automatic contact angle for the 'general' correlation is not stated; which angle should it use when `angle` is omitted?
+
+Wording only:
+  - "a evaporator" and "A IndexError", and the correction is "an evaporator" and "An IndexError".

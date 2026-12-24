@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in ht_laminar_Q_const.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring states Nu = 4.354, I would expect 48/11 = 4.3636 (4.364), because that is the analytical solution for uniform heat flux; 4.354 is possibly a transcription error, so check it against the VDI Heat Atlas.
+  - the Notes say many sources round to 4.36, but 4.354 rounds to 4.35, so 4.36 cannot be a rounding of the stated value.

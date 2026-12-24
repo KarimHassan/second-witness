@@ -1,0 +1,14 @@
+33 agree, 0 disagree (tests saved in pvlib_spectral_factor_firstsolar.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `max_airmass_absolute` is described as the "minimum absolute airmass", but it should say maximum, since larger air mass values are set to it.
+  - the accepted `module_type` values are listed as 'cdte', 'monosi', 'xsi', 'multisi' and 'polysi', but the list should include 'cigs' and 'asi', which are documented just below.
+  - the default limits (Pw 0.1 to 8 cm, AMa 0.58 to 10) go well beyond the stated fitting ranges (Pw 0.5 to 5 cm, AMa 1 to 5), so results can be extrapolations with no stated accuracy.
+  - the multicrystalline module is called "anonymous" and also identified as Manufacturer 2 Model C from [3]; one consistent description would be expected.
+
+The author said this is not settled by what it was given:
+  - both `module_type` and `coefficients` may be supplied; should one take precedence (which one), or is the combination invalid?
+
+Wording only:
+  - "short circuit current :math:`M`  is estimated from" is a run-on with a stray symbol; it should read "short circuit current. :math:`M` is estimated from".
+  - "spectrums are simulated" should be "spectra are simulated".

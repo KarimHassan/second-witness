@@ -1,0 +1,8 @@
+14 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], because it is width times amplitude and m/A must be a mass flux.
+  - the example has Re_eq of about 3.6, I would expect a value within the claimed 2000 < Re_eq < 10000, because it otherwise illustrates extrapolation far outside the correlation.
+
+The author said this is not settled by what it was given:
+  - m is only "mass flow rate" while A_channel_flow appears to be the area of one channel; should m be the flow per channel or the total for the fluid across all its channels?

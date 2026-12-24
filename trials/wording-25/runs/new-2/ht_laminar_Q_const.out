@@ -1,0 +1,15 @@
+1 agree, 2 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_returns_documented_value
+    assert 4.363636363636363 == 4.354 ± 4.4e-12
+
+  test_repeated_calls_give_same_value
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated as entirely theoretically derived, but I expect 48/11 = 4.363636..., because that is the analytical result for developed laminar pipe flow with constant heat flux (the tests above only confirm the documented 4.354, which is about 0.22% lower).
+  - "Many sources round to 4.36, but [3] does not" presents 4.354 as the unrounded form of 4.36, but 4.354 rounds to 4.35, whereas 48/11 rounds to 4.36.
+
+Wording only:
+  - "developed and flows" should be "developed flows".
+  - "Perry`s" uses a backtick and should be "Perry's".

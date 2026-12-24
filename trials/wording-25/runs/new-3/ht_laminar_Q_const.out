@@ -1,0 +1,12 @@
+3 agree, 1 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_matches_documented_constant
+    assert 4.363636363636363 == 4.354 ± 1.0e-12
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated, but 48/11 = 4.3636 (about 4.364) is expected, because that is the exact solution for fully developed laminar flow in a circular tube with constant heat flux.
+  - The notes say other sources round this value to 4.36, but 4.354 rounds to 4.35, so the two statements contradict each other.
+  - The notes say VDI [3] does not round to 4.36, apparently offering it as support for 4.354, but I recall VDI giving 4.364; check the cited page.
+
+Wording only:
+  - "fully thermally and hydraulically developed and flows" should be "fully thermally and hydraulically developed flows".

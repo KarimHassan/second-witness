@@ -1,0 +1,7 @@
+11 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring equates 23.45 sin(2*pi/365*(n+284)) with -23.45 cos(2*pi/365*(n+10)), but these are not identical; the cosine form matching the sine needs (n+10) replaced by (n+9.75), since a quarter period is 91.25 days, and as written they differ by up to about 0.1 degrees.
+
+Wording only:
+  - the summary attributes the equation to Cooper (1969), but the reference list has no Cooper entry; add the Cooper (1969) citation.

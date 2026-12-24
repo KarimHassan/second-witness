@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining and gives a total loss of 1 when every loss is 0.
+  - the documentation is said to cite the source paper, I would expect a reference in it, but none appears in the text provided.
+
+The author said this is not settled by what it was given:
+  - target times with no value in the fill direction (e.g. before a series starts under ffill), should the total there be NaN or treat that loss as zero?
+  - "resampled" onto a coarser index could mean sampling at each target time or aggregating over each interval, which is intended?

@@ -1,0 +1,9 @@
+26 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], since it is a flow area (2*width*amplitude) and m/A_flow must be a mass flux.
+  - the example has Re_eq of about 3.6, G = 0.1 kg/m^2/s and q = 100 kW/m^2, I would expect inputs near the stated 2000 < Re_eq < 10000, 55-70 kg/m^2/s and 11-15 kW/m^2.
+  - Dh is given as 4*lambda/phi, I would expect 4*amplitude/phi (or lambda defined as the amplitude), since lambda usually means wavelength and A_ch = 2*width*amplitude implies Dh = 4*amplitude/phi.
+
+Wording only:
+  - "in a PHD" should be "in a PHE" (plate heat exchanger).

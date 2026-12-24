@@ -1,0 +1,9 @@
+26 agree, 0 disagree (tests saved in pvlib_huld.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes say "G' < 20 W/m^2", I would expect "G_poa_eff < 20 W/m^2" or "G' < 0.02", because G' = G_poa_eff/1000 is dimensionless.
+  - the equations write "log", I would expect "ln" (natural logarithm) as in the Huld model, because "log" can be read as base 10.
+
+Wording only:
+  - "If ``'pvgis6'`` values are from [2]_", should be "If ``'pvgis6'``, values are from [2]_".
+  - "temp_mod: numeric", should be "temp_mod : numeric".

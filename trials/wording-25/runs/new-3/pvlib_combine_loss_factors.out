@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - L_total = 1 - [1 - prod(1 - L_i)] is stated, expected L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining (a single 10 % loss would give 0.9).
+
+The author said this is not settled by what it was given:
+  - a requested time where a series has no value to fill from (e.g. before its first sample with 'ffill'), should that loss count as zero or should the total be NaN?

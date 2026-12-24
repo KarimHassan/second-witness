@@ -1,0 +1,12 @@
+9 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], since it is width times amplitude and m/A_flow must be a mass flux.
+  - the example has Re_eq of about 3.6, I would expect a value within the claimed 2000 < Re_eq < 10000, since it lies far outside the correlation's range.
+  - Dh is given as 4*lambda/phi while the flow area uses amplitude, I would expect 4*amplitude/phi, since lambda usually denotes corrugation wavelength.
+
+The author said this is not settled by what it was given:
+  - whether m is the flow through one channel or the whole exchanger; should m be per channel to match the single-channel area 2*width*amplitude?
+
+Wording only:
+  - "in a PHD with 2 channels", and the correction is "in a PHE with 2 channels".

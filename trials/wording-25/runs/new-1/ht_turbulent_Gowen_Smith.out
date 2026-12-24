@@ -1,0 +1,9 @@
+40 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation and signature have no relative roughness although the Notes limit eD and the source covers rough surfaces, I would expect eD as an input, likely in a roughness Reynolds number eD*Re*(f/8)^0.5 raised to 0.54, so check the equation against the paper.
+  - the example gives Nu = 131.7 at Re=1e5, Pr=1.2, fd=0.0185, but I would expect about 250 (Gnielinski about 255, Dittus-Boelter about 247 for a smooth pipe), and roughness should not lower it, which also casts doubt on the equation.
+  - the example uses Re=1E5, but the stated range is 10^4 to 5E4, so the example should lie inside the range or the range should be corrected.
+
+Wording only:
+  - "turbulent flows in pipe", should be "turbulent flows in a pipe".

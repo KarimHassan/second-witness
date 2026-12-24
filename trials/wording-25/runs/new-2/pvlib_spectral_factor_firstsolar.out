@@ -1,0 +1,13 @@
+32 agree, 0 disagree (tests saved in pvlib_spectral_factor_firstsolar.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - max_airmass_absolute is described as the "minimum absolute airmass", expected "maximum", since larger values are set to it.
+  - module_type values are listed as 'cdte', 'monosi', 'xsi', 'multisi' and 'polysi', expected 'cigs' and 'asi' too, since the bullets below offer them.
+  - default limits (Pw 0.1 to 8 cm, AMa 0.58 to 10) extend well beyond the fitted data (Pw 0.5 to 5 cm, AMa 1 to 5), so results there are unvalidated extrapolations.
+
+The author said this is not settled by what it was given:
+  - passing both module_type and coefficients could raise or let one take precedence; which is intended?
+
+Wording only:
+  - "short circuit current :math:`M`  is estimated" repeats the symbol and lacks a period, and should read "short circuit current. :math:`M` is estimated".
+  - "spectrums are simulated" should be "spectra are simulated".

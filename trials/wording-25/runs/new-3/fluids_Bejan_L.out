@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in fluids_Bejan_L.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `mu` is documented as "float, optional", but I would expect it to be required, because the signature gives it no default.
+
+Wording only:
+  - "Termed a dimensionless number by someone in 1988" leaves a placeholder-like attribution, and it should name the authors and cite their work.

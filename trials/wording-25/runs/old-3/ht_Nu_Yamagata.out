@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I would expect 0.0135, as I recall Yamagata et al. (1972) giving Nu = 0.0135 Re^0.85 Pr^0.8 Fc; these tests and the example follow 0.0138, so check it against the paper.
+  - the Notes say [2] reported no results for this correlation and also that it was second best in [2] with a MAD of 11.5%; these contradict each other, so one statement or citation is likely misattributed.
+  - the Notes say [3] considered but did not test this correlation and also that it was second best in [3]; these cannot both be true, so the source should be checked.

@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], since it is 2*width*amplitude and G = m/A_flow must be a mass flux.
+  - the example has G = 0.1 kg/m^2/s, Re_eq = 3.6 and q = 100 kW/m^2, I would expect inputs near the stated 55-70 kg/m^2/s, 11-15 kW/m^2 and 2000 < Re_eq < 10000, since it is far outside the correlation's basis.
+  - D_h is given as 4*lambda/phi with lambda undefined, I would expect 4*amplitude/phi (phi being the enlargement factor), since the flow area is defined using the amplitude and lambda usually denotes wavelength.

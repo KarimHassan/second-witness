@@ -1,0 +1,20 @@
+2 agree, 5 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-06
+
+  test_assisted_turbulent_air
+    assert 83.8138217752503 == 45.59657627583059 ± 4.6e-05
+
+  test_assisted_turbulent_docstring_inputs
+    assert 203.89681224927565 == 161.97523306530175 ± 1.6e-04
+
+  test_assisted_regime_uses_ra_times_f2
+    assert 9.59428755089556 == 6.443941755648383 ± 6.4e-06
+
+  test_default_is_buoyancy_assisted
+    assert 83.8138217752503 == 45.59657627583059 ± 4.6e-05
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives 203.897 for buoyancy=True, I would expect 161.97, because 203.9 is what results if f2 uses the exponent +20/11 instead of -20/11.
+  - Stewartson (1958) is cited as the source of the buoyancy-enhanced cases, I would expect VDI or an experimental correlation source, because that paper is a laminar boundary-layer analysis and does not give these f2-based laminar and turbulent correlations.

@@ -1,0 +1,7 @@
+30 agree, 0 disagree (tests saved in ht_Forster_Zuber.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - dPsat is described as the saturation pressure difference "at Te and T", I would expect "at the wall temperature (T + Te) and T", because Te is a temperature difference and not a temperature.
+
+The author said this is not settled by what it was given:
+  - both Te and q supplied, since they can imply different h: should one take precedence (which one), or should the call be rejected?

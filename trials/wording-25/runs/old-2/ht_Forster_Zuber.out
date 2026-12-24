@@ -1,0 +1,7 @@
+33 agree, 0 disagree (tests saved in ht_Forster_Zuber.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - dPsat is described as the saturation pressure difference "at Te and T", I would expect "at Tsat + Te and at Tsat", because Te is an excess temperature and not an absolute one.
+
+The author said this is not settled by what it was given:
+  - both Te and q may be supplied and need not agree through q = h*Te; which should take precedence, or should this be rejected?

@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha is stated, I would expect S_1 = 2*pi*D^2*f_d*alpha_1, because the dish cap height is alpha_1; using the full depth alpha gives about 8.35 m^2 for the example instead of 6.0039 m^2.
+  - alpha = a/D_i is stated with `a` never defined, I would expect alpha = alpha_2 to be stated for a full head, because alpha_2 is the total head depth divided by D and is the value that makes S_2 the whole knuckle area.

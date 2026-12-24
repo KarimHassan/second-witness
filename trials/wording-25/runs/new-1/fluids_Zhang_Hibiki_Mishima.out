@@ -1,0 +1,10 @@
+15 agree, 0 disagree (tests saved in fluids_Zhang_Hibiki_Mishima.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the C equations use `Co`, which is never defined; expected a stated definition such as the confinement (Laplace) number sqrt(sigma/(g(rhol-rhog)))/D, since `Co` can be read as a different dimensionless group.
+
+The author said this is not settled by what it was given:
+  - the friction factor for turbulent single-phase flow is not given; which correlation and laminar-turbulent transition Reynolds number should be used for dP_l and dP_g?
+
+Wording only:
+  - "Zhang, Hibiki, Mishima and (2010) correlation" has a misplaced "and"; it should read "Zhang, Hibiki, and Mishima (2010) correlation".

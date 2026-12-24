@@ -1,0 +1,8 @@
+13 agree, 0 disagree (tests saved in ht_h_kinetic.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example is "Water at 1 bar and 300 K" as a condensing vapor, I would expect a saturated state (about 3.5 kPa at 300 K, or about 373 K at 1 bar), because water at 1 bar and 300 K is liquid and Hvap is documented as the value at P.
+  - the summary calls this the heat transfer coefficient for condensation inside a vertical tube or tube bundle, I would expect the interfacial (molecular-kinetic) resistance coefficient, because no geometry, film or flow quantity enters the equation.
+
+Wording only:
+  - reference [3] is listed but never cited in the text, so it should be cited where it is used or removed.

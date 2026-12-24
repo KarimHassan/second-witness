@@ -1,0 +1,4 @@
+30 agree, 0 disagree (tests saved in fluids_Clift.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - C_D = 0.19*log10(Re) - 0.49 for 400000 < Re < 1000000, I would expect 0.1*log10(Re) - 0.49, as I recall from Clift et al.; 0.19 makes C_D jump from about 0.09 to 0.57 at Re = 400000, so passing tests in this range only show agreement with the docstring, not with the source.

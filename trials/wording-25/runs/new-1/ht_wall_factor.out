@@ -1,0 +1,10 @@
+16 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are stated as turbulent-liquid defaults, but I would expect temperature-ratio exponents of their own, because heating a liquid gives a factor above 1 with the viscosity ratio and below 1 with (T/T_wall)^0.11.
+
+The author said this is not settled by what it was given:
+  - with property_option='Viscosity', mu_wall < mu means heating for a liquid but cooling for a gas, so should the function always assume liquid behavior when choosing the coefficient?
+
+Wording only:
+  - mu, mu_wall, T and T_wall are annotated `int | None`, and the annotation should be `float | None`.

@@ -1,0 +1,30 @@
+2 agree, 8 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_turbulent_water
+    assert 203.89681224927565 == 161.97523306530175 ± 1.6e-04
+
+  test_assisted_turbulent_air
+    assert 180.57140513674892 == 98.23484567533423 ± 9.8e-05
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-06
+
+  test_default_is_buoyancy_assisted
+    assert 180.57140513674892 == 98.23484567533423 ± 9.8e-05
+
+  test_assisted_turbulent_prandtl_dependence[0.01]
+    assert 1117.903386822762 == 93.42108628287502 ± 9.3e-05
+
+  test_assisted_turbulent_prandtl_dependence[0.7]
+    assert 438.14342371574435 == 238.3597313194927 ± 2.4e-04
+
+  test_assisted_turbulent_prandtl_dependence[7.0]
+    assert 357.9742820231013 == 291.7409266555855 ± 2.9e-04
+
+  test_assisted_turbulent_prandtl_dependence[1000.0]
+    assert 325.510722841591 == 320.8365851809769 ± 3.2e-04
+
+The author thinks this is stated wrongly. Check it first:
+  - the buoyancy=True example gives 203.897, I expect about 161.98, because 203.897 is reproduced by using exponent +20/11 in the Prandtl function f2 where VDI has -20/11.
+  - the documentation is said to state the implemented equation, but it gives no formula, constants or laminar/turbulent limit, so these expected values rest on my knowledge of the VDI correlations.
+  - the buoyancy enhanced cases are attributed to Stewartson (1958), but I expect the VDI Heat Atlas or its underlying correlation work, because Stewartson's paper is a laminar theoretical analysis and not a source for a turbulent correlation.

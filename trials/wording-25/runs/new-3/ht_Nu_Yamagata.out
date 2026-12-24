@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is 0.0138, I would expect 0.0135, because that is the value I recall reviews giving for the Yamagata et al. (1972) correlation; check it against the paper (these tests and the example follow 0.0138).
+  - the notes say [3] did not test the correlation and [2] reported no results, then say it ranked second best in both (MAD 11.5% in [2]), and these statements contradict each other.
+  - the example uses T_pc=600 K, I would expect a value above water's critical temperature of about 647 K, because the correlation is for supercritical water and its pseudocritical temperature lies above that point.
+
+Wording only:
+  - "decrees Celsius" should be "degrees Celsius".
+  - T_b and T_w are typed as int in the signature, but should be float, as the parameter list says.

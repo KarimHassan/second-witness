@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha, expected 2*pi*D^2*f_d*alpha_1, because the spherical crown's depth is alpha_1 and using the full head depth does not reproduce the 6.0039 m^2 example.
+  - alpha = a/D_i with a never defined and alpha_2 given separately, expected a statement that a is the inside head depth and that alpha equals alpha_2, because S_2 only gives the knuckle area under that reading.
+  - the equations use f_d, f_k and D_i while the parameters are f, k and D, expected matching symbols or a stated mapping, because the correspondence is left to the reader.

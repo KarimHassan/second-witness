@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the sine form (n+284) is stated to equal the cosine form -cos(2*pi*(n+10)/365), but I would expect an offset of n+283.75 for equality (or n+9.75 in the cosine), since they differ by 0.25 day, up to about 0.1 degree.
+  - the equation sets delta = 23.45*sin(...), which is in degrees, while the function is documented to return radians; the equation should include the factor pi/180.

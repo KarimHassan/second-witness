@@ -1,0 +1,4 @@
+17 agree, 0 disagree (tests saved in pvlib_power_mismatch_deline.py)
+
+The author said this is not settled by what it was given:
+  - with fill_factor omitted and fill_factor_reference not 0.79, the text "the default fill_factor_reference of 0.79 is used" can mean no correction or FF1 = 0.79; should the loss be left unscaled or multiplied by 0.79/FF0?

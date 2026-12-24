@@ -1,0 +1,14 @@
+32 agree, 0 disagree (tests saved in pvlib_spectral_factor_firstsolar.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `max_airmass_absolute` is described as "minimum absolute airmass", expected "maximum absolute airmass", since larger values are set to it.
+  - `module_type` values are listed as 'cdte', 'monosi', 'xsi', 'multisi', 'polysi', expected 'cigs' and 'asi' too, since the list below offers them.
+  - default limits are Pw 0.1-8 cm and AMa 0.58-10, but the fit used Pw 0.5-5 cm and AMa 1-5, so the defaults permit unflagged extrapolation.
+  - "The module used to calculate the coefficients" is Multi-crystalline Model C, expected this to be limited to 'multisi'/'polysi', since other types use other modules.
+
+The author said this is not settled by what it was given:
+  - passing both `module_type` and `coefficients` could raise or let one take precedence; which is intended?
+
+Wording only:
+  - "short circuit current :math:`M`  is estimated" is a run-on with a stray symbol; it should read "short circuit current. :math:`M` is estimated".
+  - the "Notes" heading underline "----" is shorter than the heading; it should be "-----".

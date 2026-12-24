@@ -1,0 +1,4 @@
+12 agree, 0 disagree (tests saved in ht_h_kinetic.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example pairs "Water at 1 bar and 300 K" with Hvap = 2441674 J/kg "at P", but I would expect about 2.26e6 J/kg at 1 bar, or a saturation pressure near 3.5 kPa at 300 K, because water at 1 bar and 300 K is liquid and the given Hvap corresponds to a temperature near 300 K rather than to 1 bar.

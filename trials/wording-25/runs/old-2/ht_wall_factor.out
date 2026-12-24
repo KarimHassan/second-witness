@@ -1,0 +1,8 @@
+19 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are offered as temperature-ratio defaults, I would expect separate temperature exponents or none, because 0.11/0.25 are Petukhov-type liquid viscosity-ratio exponents and a (T/T_wall)^n correction is normally a gas correlation with different values.
+  - mu, mu_wall, T and T_wall are annotated as int, I would expect float, because viscosities such as 8E-4 Pa*s in the documented example are not integers.
+
+The author said this is not settled by what it was given:
+  - heating versus cooling under the 'Viscosity' option for a gas, whose viscosity rises with temperature: should mu_wall > mu be treated as cooling (the liquid convention) or as heating, particularly when T and T_wall are also supplied?

@@ -1,0 +1,10 @@
+13 agree, 0 disagree (tests saved in fluids_Zhang_Hibiki_Mishima.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equations use `Co` without ever defining it, so it should be stated as the Laplace constant over diameter, sqrt(sigma/(g*(rhol-rhog)))/D, because C cannot be computed from the documentation alone and `Co` is easily read as a different dimensionless group.
+
+The author said this is not settled by what it was given:
+  - turbulent single-phase pressure drops depend on the friction factor model and laminar transition Reynolds number; which correlation and transition should be used for dP_l and dP_g?
+
+Wording only:
+  - "Zhang, Hibiki, Mishima and (2010) correlation" has a stray "and", and it should read "Zhang, Hibiki, and Mishima (2010) correlation".

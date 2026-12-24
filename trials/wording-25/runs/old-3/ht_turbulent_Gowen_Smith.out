@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the roughness term is 0.155*(Re*(f/8)^0.5)^0.54 with no e/D, I would expect a roughness Reynolds number (e/D)*Re*(f/8)^0.5, because the source covers rough surfaces and the Notes give an e/D range that no input represents; check against the paper.
+  - the example uses Re=1E5, I would expect a value within the Notes' range 10^4 to 5E4, because the example is otherwise an extrapolation.

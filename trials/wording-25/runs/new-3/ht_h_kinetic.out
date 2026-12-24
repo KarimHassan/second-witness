@@ -1,0 +1,8 @@
+12 agree, 0 disagree (tests saved in ht_h_kinetic.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example describes water vapor at 1 bar and 300 K with Hvap = 2441674 J/kg, but I would expect a saturated state (about 373 K and 2.26e6 J/kg at 1 bar, or about 3.5 kPa at 300 K), because water at 1 bar and 300 K is subcooled liquid and Hvap is documented as the value at P.
+  - the summary limits the coefficient to condensation inside a vertical tube or tube bundle, but I would expect a general interfacial resistance, because no geometry or orientation enters the equation.
+
+Wording only:
+  - reference [3] is listed but never cited in the text, so it should be cited where it applies or removed.

@@ -1,0 +1,4 @@
+17 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the sine form (n+284) is stated equal to the cosine form -cos(2*pi*(n+10)/365), but these are not identical; expected "approximately equal" or n+283.75 in the sine form, since -cos(2*pi*(n+10)/365) = sin(2*pi*(n+283.75)/365), a difference of up to about 0.10 degrees.

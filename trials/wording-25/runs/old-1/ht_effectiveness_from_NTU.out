@@ -1,0 +1,17 @@
+24 agree, 4 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_zero_capacity_ratio[crossflow]
+    
+
+  test_zero_capacity_ratio[crossflow approximate]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the approximate unmixed crossflow equation has {exp[C_r NTU^0.78] - 1}; expected {exp[-C_r NTU^0.78] - 1}, because as written the outer exponent is positive and the effectiveness is negative.
+  - the multi-shell equation raises the numerator ratio to the power 2; expected power n, as in the denominator, otherwise it is only right for two shells and does not approach counterflow as the documentation says.

@@ -1,0 +1,41 @@
+15 agree, 9 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[fluid0-water-45.0-0.673]
+    assert 8793.663523447296 == 5582.101881212505 ± 2.79105
+
+  test_heat_flux_form[fluid2-cryogenic-1.0-0.624]
+    assert 15411.528557577309 == 14134.01235810923 ± 7.06701
+
+  test_excess_temperature_form[fluid0-water-45.0-0.673]
+    assert 28107.136882750372 == 7002.163545745379 ± 14.0043
+
+  test_excess_temperature_form[fluid2-cryogenic-1.0-0.624]
+    assert 99809.38129619368 == 79290.99972747297 ± 158.582
+
+  test_automatic_contact_angle[fluid0-water-45.0]
+    assert 4746.311288018363 == 3012.8959447928837 ± 1.50645
+
+  test_automatic_contact_angle[fluid2-cryogenic-1.0]
+    assert 8700.238336611088 == 7979.04475917135 ± 3.98952
+
+  test_supplied_angle_overrides_automatic_angle
+    assert 8793.663523447296 == 4226.510968795335 ± 2.11326
+
+  test_default_wall_properties_are_copper
+    assert 3877.3155772582304 == 7979.04475917135 ± 3.98952
+
+  test_unknown_correlation_raises_index_error
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the general equation uses X3^0.371, I would expect X4^0.371, because only X4 (Hvap) reproduces the documented example of 26722 W/m^2/K, while X3 gives about 46300.
+  - rhow defaults to 8.96 kg/m^3, I would expect 8960 kg/m^3, because the stated copper density of 8.96 is in g/cm^3.
+  - Tsat is given in [Pa], I would expect [K], because it is a saturation temperature.
+  - the bubble diameter is written as D_d in X1 to X4, d_B in the h equations and D_b in its definition, I would expect one symbol, because all three appear to be the same quantity.
+
+The author said this is not settled by what it was given:
+  - the automatic contact angle for the 'general' correlation is not stated, so which angle should apply when correlation='general' and angle is omitted?
+
+Wording only:
+  - "a evaporator" should be "an evaporator".
+  - "A IndexError exception" should be "An IndexError exception".

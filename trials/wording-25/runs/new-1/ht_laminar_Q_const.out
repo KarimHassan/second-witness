@@ -1,0 +1,9 @@
+4 agree, 0 disagree (tests saved in ht_laminar_Q_const.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring states Nu = 4.354, but I expect 4.364 (48/11 = 4.363636...), because that is the analytical constant-heat-flux solution; 4.354 looks like a digit error.
+  - the note says others round to 4.36 but [3] does not, yet 4.354 rounds to 4.35; I expect [3] to be checked, as I recall the VDI Heat Atlas giving 4.364.
+
+Wording only:
+  - "developed and flows" should be "developed flows".
+  - "Perry`s" uses a backtick and should be "Perry's".

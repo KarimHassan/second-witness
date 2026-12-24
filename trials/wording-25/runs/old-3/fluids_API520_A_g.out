@@ -1,0 +1,5 @@
+30 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as built-up backpressure, "the increase in pressure during flow", but it should be the total absolute backpressure (superimposed plus built-up plus atmospheric), because the equation uses P1-P2, the default is 101325 Pa and P1 is absolute.
+  - Kd of 0.62 is said to apply "when used with a rupture disc", but API 520 uses 0.62 for sizing a rupture disk without a PRV; a PRV with an upstream disk keeps Kd = 0.975 and applies Kc.

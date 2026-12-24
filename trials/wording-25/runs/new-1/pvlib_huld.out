@@ -1,0 +1,8 @@
+28 agree, 0 disagree (tests saved in pvlib_huld.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes state "G' < 20 W/m^2", but I would expect "G_eff < 20 W/m^2" or "G' < 0.02", because G' = G_eff/1000 is dimensionless.
+
+Wording only:
+  - "temp_mod: numeric" lacks the space before the colon, and should be "temp_mod : numeric".
+  - "If 'pvgis6' values are from" is missing a comma, and should be "If 'pvgis6', values are from".

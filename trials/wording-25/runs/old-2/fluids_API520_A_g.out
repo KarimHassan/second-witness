@@ -1,0 +1,5 @@
+37 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd is "0.62 when used with a rupture disc", I would expect 0.62 for sizing a rupture disk on its own, because a PRV with an upstream disk keeps the valve's Kd (0.975 preliminary) and applies Kc (0.9 if uncertified).
+  - P2 is described as "built-up backpressure", I would expect total absolute backpressure (superimposed plus built-up), because the sub-critical equation needs the actual outlet pressure and the default 101325 Pa is atmospheric.

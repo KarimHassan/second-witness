@@ -1,0 +1,64 @@
+3 agree, 18 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_correlation_with_heat_flux[10000.0-cryogenic]
+    assert 5653.442349098297 == 1804.839558503562 ± 1.80484
+
+  test_correlation_with_heat_flux[10000.0-general]
+    assert 1788.3031556271228 == 1804.1332533747345 ± 1.80413
+
+  test_correlation_with_heat_flux[10000.0-hydrocarbon]
+    assert 1111.8856166546093 == 1136.8070950090926 ± 1.13681
+
+  test_correlation_with_heat_flux[10000.0-refrigerant]
+    assert 199.75893749760561 == 193.07154543417937 ± 0.193072
+
+  test_correlation_with_heat_flux[10000.0-water]
+    assert 2976.8916715165587 == 2117.6561069117893 ± 2.11766
+
+  test_correlation_with_heat_flux[100000.0-cryogenic]
+    assert 23785.537383019575 == 7593.440622240725 ± 7.59344
+
+  test_correlation_with_heat_flux[100000.0-general]
+    assert 8441.918263466156 == 8516.646304328533 ± 8.51665
+
+  test_correlation_with_heat_flux[100000.0-hydrocarbon]
+    assert 5200.679760011472 == 5317.246272003674 ± 5.31725
+
+  test_correlation_with_heat_flux[100000.0-refrigerant]
+    assert 1110.4684378273146 == 1073.2929406463647 ± 1.07329
+
+  test_correlation_with_heat_flux[100000.0-water]
+    assert 14020.484804242253 == 9973.680114614948 ± 9.97368
+
+  test_correlation_with_excess_temperature[cryogenic]
+    assert 31713.974034407278 == 1522.0743303034794 ± 1.52207
+
+  test_correlation_with_excess_temperature[general]
+    assert 1419.0066641051747 == 1457.8912720181145 ± 1.45789
+
+  test_correlation_with_excess_temperature[hydrocarbon]
+    assert 337.59342935282024 == 361.0486221324625 ± 0.361049
+
+  test_correlation_with_excess_temperature[refrigerant]
+    assert 0.23845549978133182 == 0.20864856230866538 ± 2.1e-04
+
+  test_correlation_with_excess_temperature[water]
+    assert 6749.406382898859 == 2382.0384662389392 ± 2.38204
+
+  test_contact_angle_from_paper_selected_automatically[water-45.0]
+    assert 8793.663523447296 == 5582.101881212505 ± 5.5821
+
+  test_contact_angle_from_paper_selected_automatically[cryogenic-1.0]
+    assert 15433.706977212834 == 14150.931917491318 ± 14.1509
+
+  test_default_correlation_is_general
+    assert 5291.111649558079 == 5417.144934375842 ± 5.41714
+
+The author thinks this is stated wrongly. Check it first:
+  - the general correlation uses X3^0.371, I would expect X4^0.371 (X4 = Hvap*Db^2/alpha^2), because only X4 reproduces the documented example of 26722 (X3 gives about 144000).
+  - rhow defaults to 8.96 with unit kg/m^3, I would expect 8960, because the text says the defaults are copper properties and 8.96 is copper's density in g/cm^3.
+  - Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature and X1 and X3 need kelvin.
+  - an unknown correlation is said to raise IndexError from a dictionary lookup, I would expect KeyError, because that is what a missing dictionary key raises.
+
+The author said this is not settled by what it was given:
+  - the contact angle for the 'general' correlation when angle is omitted is not stated; which value in degrees should be used?

@@ -1,0 +1,8 @@
+20 agree, 1 disagree (tests saved in pvlib_windspeed_powerlaw.py)
+
+  test_negative_reference_height_gives_nan
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the Sandia test site is said to be in Albuquerque, but the cited title says "Las Cruses"; I would expect one location, spelled "Las Cruces" if that is the site, since the two statements conflict.
+  - "the equation returns a value of NaN" for negative wind speed; I would expect this to be described as an added rule, since the stated power law gives a negative speed for a negative reference speed and positive heights.

@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.575-0.59, I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C values match the discharge coefficient Ce of the Kindsvater-Shen form, so the documented equation (and the example, which these tests follow) appears to overpredict flow by about 33% (factor 1/0.754).
+  - "h1/h2 <= 0.4 m" gives a unit to a ratio of two lengths, I would expect "h1/h2 <= 0.4" because the ratio is dimensionless.

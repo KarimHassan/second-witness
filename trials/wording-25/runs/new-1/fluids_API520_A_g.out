@@ -1,0 +1,10 @@
+33 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd is "0.62 when used with a rupture disc", but I expect 0.975 for a PRV with or without an upstream disk (Kc covers the combination) and 0.62 only for sizing a rupture disk with no PRV, per API 520.
+  - P2 is defined as the "built-up backpressure", but I expect total absolute backpressure (superimposed plus built-up), since both set the outlet pressure and the default is atmospheric.
+  - C and F2 appear in the equations but are never defined, so the stated method shows no dependence on k or P2/P1 through them; I expect both formulas to be given.
+  - no criterion separates critical from sub-critical flow, but I expect P2 compared with Pcf = P1*(2/(k+1))^(k/(k-1)) to be stated.
+
+Wording only:
+  - "interlally" should be "internally".

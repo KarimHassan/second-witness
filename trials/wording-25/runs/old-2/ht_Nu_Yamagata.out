@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I recall Yamagata et al. (1972) giving 0.0135; check the paper, because these tests and the example follow 0.0138 and do not validate it against the source.
+  - the Notes say [2] reported no results and [3] did not test the correlation, then say it was second best in both; these statements contradict each other.
+
+The author said this is not settled by what it was given:
+  - with only some optional inputs given (e.g. T_b, T_w, T_pc and Pr_pc but no Cp values), should the result be uncorrected, partly corrected (0.67 Pr_pc^-0.05), or an error?

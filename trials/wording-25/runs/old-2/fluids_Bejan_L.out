@@ -1,0 +1,4 @@
+13 agree, 0 disagree (tests saved in fluids_Bejan_L.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `mu : float, optional` in the Parameters section, I would expect `mu : float`, because the signature gives no default and the equation requires viscosity.

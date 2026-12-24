@@ -1,0 +1,17 @@
+19 agree, 2 disagree (tests saved in pvlib_windspeed_powerlaw.py)
+
+  test_negative_reference_height_returns_nan
+    
+
+  test_both_heights_negative_returns_nan
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes place the Sandia test site in Albuquerque but the title of [3] says Las Cruces, so I would expect both to name the same site.
+
+The author said this is not settled by what it was given:
+  - the NaN rule names "reference heights" and wind speed; should a negative height_desired with a positive height_reference also return NaN?
+
+Wording only:
+  - "Las Cruses" should be "Las Cruces".
+  - the table caption's "[1_]" is a broken citation and should be "[1]_".

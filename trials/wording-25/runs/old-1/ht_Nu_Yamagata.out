@@ -1,0 +1,7 @@
+13 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is 0.0138 (the example reproduces it), I would expect 0.0135, because that is the value I recall for the Yamagata et al. (1972) correlation; check it against the paper, as these tests follow the documented 0.0138.
+  - the Notes say [2] considered the correlation but reported no results, and also that it was second best in [2] with a MAD of 11.5%; I would expect only one of these, or different citations, because they contradict each other.
+  - the Notes say the correlation was not tested on the database in [3], and also that it was second best there; I would expect one of these to cite another source, because an untested correlation cannot be ranked.
+  - T_b and T_w are annotated as int, I would expect float, because they are documented as float temperatures in K and are usually non-integer.

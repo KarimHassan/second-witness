@@ -1,0 +1,7 @@
+18 agree, 0 disagree (tests saved in pvlib_power_mismatch_deline.py)
+
+The author said this is not settled by what it was given:
+  - fill_factor omitted with a non-default fill_factor_reference; should no correction apply, or should fill_factor be taken as 0.79 and scaled by 0.79/fill_factor_reference?
+
+Wording only:
+  - "The losses definition is Eq. (1)", and it should read "The loss definition is Eq. (1)".

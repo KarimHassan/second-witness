@@ -1,0 +1,15 @@
+12 agree, 0 disagree (tests saved in ht_laminar_entry_Seider_Tate.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example uses Re=100000 in a laminar correlation, I would expect a laminar value such as Re=1000, because this flow is turbulent and also exceeds the stated limit of 10000.
+  - "Reynolds number should be less than 10000", I would expect a limit of about 2100-2300, because pipe flow above that is not laminar.
+  - the range "0.7 < Pr < 16700", I would expect 0.48 < Pr < 16700 for the laminar correlation, because 0.7 is the lower limit usually quoted for the turbulent Sieder-Tate equation.
+  - Pr is to be "no more than liquid metals", I would expect no such statement, because liquid metals have very low Pr (about 0.01) and this contradicts the upper limit of 16700.
+  - no lower limit on the entry-region group is stated, I would expect (Re*Pr*D/L)^(1/3)*(mu_b/mu_s)^0.14 >= 2, because in long pipes the equation falls below the fully developed value of about 3.66.
+
+The author said this is not settled by what it was given:
+  - only one of mu and mu_w may be supplied; should the function then omit the viscosity correction or reject the input?
+
+Wording only:
+  - "Seider_Tate" in the function name and "Prandlt" in the Notes are misspelled, and should be "Sieder_Tate" and "Prandtl".
+  - "this equation is provides very false results", should be "this equation provides very inaccurate results".

@@ -1,0 +1,11 @@
+24 agree, 0 disagree (tests saved in ht_Forster_Zuber.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - dPsat is described as the saturation pressure difference "at Te and T", I would expect it between the wall temperature (Tsat + Te) and Tsat, because Te is an excess temperature rather than a temperature at which to evaluate pressure.
+
+The author said this is not settled by what it was given:
+  - Te and q are both optional and may both be supplied; which one should take precedence, or should that be rejected?
+
+Wording only:
+  - "for a evaporator" should be "for an evaporator".
+  - "Hvap ... at P" refers to a pressure P that is not defined; it should say "at the saturation pressure".

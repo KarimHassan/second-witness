@@ -1,0 +1,11 @@
+28 agree, 0 disagree (tests saved in ht_Forster_Zuber.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - dPsat is described as the saturation pressure difference "at Te and T", but Te is defined as an excess temperature, so it should be between the wall temperature (Tsat + Te) and Tsat.
+  - Hvap is described as evaluated "at P", but no P is defined or passed; the text should say at the saturation pressure or temperature of the boiling liquid.
+
+The author said this is not settled by what it was given:
+  - both Te and q may be supplied, so which one takes precedence, or should supplying both be rejected?
+
+Wording only:
+  - "a evaporator" should be "an evaporator".

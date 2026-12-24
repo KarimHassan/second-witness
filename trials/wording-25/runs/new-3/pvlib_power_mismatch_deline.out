@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in pvlib_power_mismatch_deline.py)
+
+The author said this is not settled by what it was given:
+  - fill_factor omitted with a non-default fill_factor_reference could mean no correction or a module fill factor of 0.79; which is intended?
+
+Wording only:
+  - "The losses definition is Eq. (1)", should be "The loss definition is Eq. (1)".
+  - "equation (11) [1]_", should be "equation (11) of [1]_".

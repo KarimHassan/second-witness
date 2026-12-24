@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha with alpha = a/D_i, I would expect alpha_1 in S_1 for a full head (alpha = alpha_2 only in S_2), because the spherical crown ends at depth alpha_1 and using the full depth overstates the area and contradicts the example.
+  - alpha = a/D_i leaves "a" undefined although the function takes no fill height, I would expect alpha = alpha_2 (full head depth over diameter) to be stated, because the documented equations cannot otherwise be evaluated from D, f and k.

@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, I would expect 0.0135, because that is my recollection of Yamagata et al. (1972) as quoted in reviews (check the paper); the example output and these tests follow 0.0138.
+  - the Notes say the correlation was "considered but not tested" in [3] and also "was the second best" in [3], I would expect one of these to cite a different source, because they contradict each other.
+
+Wording only:
+  - "decrees Celsius", should be "degrees Celsius".
+  - T_b and T_w are typed as int in the signature, should be float.

@@ -1,0 +1,8 @@
+34 agree, 0 disagree (tests saved in pvlib_spectral_factor_firstsolar.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `max_airmass_absolute` is described as "minimum absolute airmass"; it should say "maximum", since larger values are set to this limit.
+  - `module_type` lists only 'cdte', 'monosi', 'xsi', 'multisi' and 'polysi' as values, but the list below it also offers 'cigs' and 'asi', so all seven should be named.
+
+The author said this is not settled by what it was given:
+  - supplying both `module_type` and `coefficients` has no documented result; should one take precedence (which one), or should the call be rejected?

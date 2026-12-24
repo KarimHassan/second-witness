@@ -1,0 +1,9 @@
+11 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - Pi(1 - L_i)], I would expect L_total = 1 - Pi(1 - L_i), because the printed form gives the remaining fraction and turns a single 10% loss into 90%.
+  - the request says the documentation cites the source paper, I would expect a reference there, but none appears, so the method could only be checked against the docstring's own text.
+
+The author said this is not settled by what it was given:
+  - a target time with no fill value (e.g. before a loss's first sample under ffill), should the total there be NaN or treat that loss as zero?
+  - when a loss series is finer than the target index, should "resampled" mean picking a sample by fill_method or aggregating over each target interval?

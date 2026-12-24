@@ -1,0 +1,7 @@
+29 agree, 1 disagree (tests saved in pvlib_windspeed_powerlaw.py)
+
+  test_negative_reference_height_gives_nan
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes place the Sandia test site in Albuquerque but the cited report title says "Las Cruses, New Mexico"; I would expect Las Cruces in both, since the title names the southwest residential experiment station there (also misspelled "Cruses").

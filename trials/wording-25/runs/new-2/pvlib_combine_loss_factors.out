@@ -1,0 +1,11 @@
+12 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation reads L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the remaining fraction prod(1 - L_i) rather than the total loss (the tests use the expected form).
+
+The author said this is not settled by what it was given:
+  - target times with no sample to fill from (before the first under ffill, after the last under bfill), should the result be NaN or should that loss count as zero?
+  - NaN values already present in an input Series, should fill_method fill them or should they propagate to the result?
+
+Wording only:
+  - "must each be a series" should be "must each be a Series".

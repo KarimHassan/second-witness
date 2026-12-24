@@ -1,0 +1,10 @@
+21 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are defaults, but I would expect gas-specific exponents (commonly about 0.5 heating and 0 cooling for turbulent flow in (T/T_wall)^n), because 0.11 and 0.25 are liquid viscosity-ratio exponents and give a factor below 1 for heating here, opposite to the viscosity option.
+
+The author said this is not settled by what it was given:
+  - with only mu and mu_wall (or Pr and Pr_wall), is heating inferred assuming liquid behaviour, and how should gases, whose viscosity rises with temperature, or supplied T and T_wall be treated?
+
+Wording only:
+  - mu, mu_wall, T and T_wall are annotated as int, and should be float.

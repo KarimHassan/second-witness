@@ -1,0 +1,9 @@
+35 agree, 0 disagree (tests saved in pvlib_spectral_factor_firstsolar.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `max_airmass_absolute` is described as "minimum absolute airmass", expected "maximum absolute airmass", since larger values are lowered to it.
+  - the accepted `module_type` values are listed as 'cdte', 'monosi', 'xsi', 'multisi', 'polysi', expected 'cigs' and 'asi' too, since the bullets below offer them.
+  - the multi-Si module is called "anonymous" and also identified as "Manufacturer 2 Model C" from [3], expected one or the other, since the two statements conflict.
+
+The author said this is not settled by what it was given:
+  - passing both `module_type` and `coefficients` could be an error or one could take precedence; which should happen?

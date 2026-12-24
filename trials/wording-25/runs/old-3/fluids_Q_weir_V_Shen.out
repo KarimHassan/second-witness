@@ -1,0 +1,6 @@
+17 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C values look like the discharge coefficient Ce of the Kindsvater-Shen form, so the documented equation would overpredict flow by about 33% and passing these tests would not show the flows are physically correct.
+  - "h2 > 0.45 m" and "h1/h2 <= 0.4" use an undefined h2 that is not an argument, I would expect it to be defined as the height of the notch apex above the channel bed, since h2 usually suggests a downstream head.
+  - "h1/h2 <= 0.4 m" gives a unit, I would expect no unit, because a ratio of two lengths is dimensionless.

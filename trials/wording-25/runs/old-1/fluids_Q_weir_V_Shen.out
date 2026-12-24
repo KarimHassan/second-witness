@@ -1,0 +1,7 @@
+16 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C about 0.58, I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because the tabulated C matches the Kindsvater-Shen discharge coefficient Ce and omitting (8/15)*sqrt(2) = 0.754 overpredicts flow by about 33% (the example and these tests follow the documented form).
+  - "Flows are lower than obtained by the curves at lmnoeng", I would expect agreement or an explained difference, because the documented equation gives higher flows than the standard Kindsvater-Shen relation (about 1.81*h^2.5 against the usual 1.38*h^2.5 at 90 degrees).
+  - "h1/h2 <= 0.4 m", I would expect "h1/h2 <= 0.4", because a ratio of two lengths is dimensionless.
+  - the limits use h2 and b without defining them, I would expect definitions (such as notch height above the channel bed and channel width), because users cannot otherwise check the limits.

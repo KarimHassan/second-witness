@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in ht_h_kinetic.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example says "Water at 1 bar and 300 K" is a vapor state with Hvap = 2441674 J/kg, but I would expect about 3.5 kPa at 300 K or about 373 K at 1 bar, because water at 1 bar and 300 K is liquid and Hvap at 1 bar is about 2.26e6 J/kg.
+  - the summary says this is the coefficient for condensation inside a vertical tube or tube bundle, but I would expect the interfacial (molecular-kinetic) coefficient, because the equation has no tube geometry, flow or condensate film terms.

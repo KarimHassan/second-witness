@@ -1,0 +1,9 @@
+23 agree, 0 disagree (tests saved in pvlib_windspeed_powerlaw.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes place the Sandia test site in Albuquerque, but the title of reference [3] places the station in Las Cruces, so I would expect both to name the same site.
+  - NaN is promised for negative "reference heights or wind speed", but I would expect height_desired to be covered too, since a negative value also gives no physical result and there is only one reference height.
+
+Wording only:
+  - "Las Cruses" should be "Las Cruces"; "([1_], Table 2.3)" should be "([1]_, Table 2.3)".
+  - "If neither of ``exponent`` nor a ``surface_type`` is given" should drop "of", and "both ... is given" should be "both ... are given".

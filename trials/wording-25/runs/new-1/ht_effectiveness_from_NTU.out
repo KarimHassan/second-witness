@@ -1,0 +1,41 @@
+65 agree, 10 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_multiple_shells_balanced_streams[2]
+    
+
+  test_multiple_shells_balanced_streams[4]
+    
+
+  test_zero_capacity_ratio[0.3-crossflow]
+    
+
+  test_zero_capacity_ratio[0.3-crossflow approximate]
+    
+
+  test_zero_capacity_ratio[0.3-crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[0.3-crossflow, mixed Cmax]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow approximate]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the approximate unmixed crossflow equation has exp[Cr NTU^0.78] - 1, but it should be exp[-Cr NTU^0.78] - 1, because the printed form gives a negative effectiveness (the tests use the corrected sign).
+  - the multi-shell equation raises the first bracketed ratio to the power 2, but it should be the power n as in the denominator, because the printed form is only right for two shells.
+  - the multi-shell equation is given with no Cr = 1 case, but it is 0/0 there and should be stated as n e1/(1 + (n-1) e1).
+  - n denotes both the tube passes ("2n tube passes") and the number of shells in the exponent, but these need separate symbols because they are independent quantities.
+
+Wording only:
+  - "at a specified heat capacity rate" should be "at a specified heat capacity rate ratio".
+  - in the subtype list, a comma is missing between 'crossflow' and 'crossflow approximate'.

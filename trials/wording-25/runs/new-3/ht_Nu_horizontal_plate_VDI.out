@@ -1,0 +1,46 @@
+6 agree, 12 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_turbulent_docstring_inputs
+    assert 203.89681224927565 == 161.97 ± 0.16197
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749 ± 0.003749
+
+  test_assisted_turbulent_air
+    assert 83.8138217752503 == 45.6 ± 0.0456
+
+  test_assisted_turbulent_prandtl_range[0.025-100000000.0]
+    assert 54.50466028856349 == 7.604001958783083 ± 7.6e-10
+
+  test_assisted_turbulent_prandtl_range[0.7-1000000.0]
+    assert 18.057140513674895 == 9.823484567533425 ± 9.8e-10
+
+  test_assisted_turbulent_prandtl_range[7.0-10000000.0]
+    assert 68.47801667125479 == 55.8080315890382 ± 5.6e-09
+
+  test_assisted_turbulent_prandtl_range[100.0-100000.0]
+    assert 33.14384037090035 == 31.509851479969125 ± 3.2e-09
+
+  test_assisted_laminar_prandtl_range[0.025-100000.0]
+    assert 6.61354322694808 == 2.028613663212523 ± 2.0e-10
+
+  test_assisted_laminar_prandtl_range[0.7-10000.0]
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-10
+
+  test_assisted_laminar_prandtl_range[7.0-1000.0]
+    assert 4.78525095084296 == 4.232451956571746 ± 4.2e-10
+
+  test_assisted_laminar_prandtl_range[100.0-100.0]
+    assert 4.906996083756211 == 4.760382257865547 ± 4.8e-10
+
+  test_default_is_buoyancy_assisted
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-10
+
+The author thinks this is stated wrongly. Check it first:
+  - the buoyancy=True example gives 203.897, but VDI gives 161.97; 203.897 equals 0.15*(Ra/f2)^(1/3), which suggests the f2 exponent is +20/11 instead of -20/11.
+  - the documentation is said to state the implemented equation, but it gives no Nu correlation, f1, f2 or laminar-turbulent limit; these are needed to verify the function.
+  - buoyancy=True is described as a "hot plate", but it should mean a hot surface facing up or a cold surface facing down, since orientation also decides whether buoyancy assists.
+
+Wording only:
+  - "recommened" should be "recommended".
+  - "the equations there not quite the same" should be "the equations there are not quite the same".

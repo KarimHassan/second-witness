@@ -1,0 +1,10 @@
+14 agree, 0 disagree (tests saved in fluids_Zhang_Hibiki_Mishima.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equations use Co but never define it, I would expect Co = sqrt(sigma/(g*(rhol-rhog)))/D to be stated, because every value of C depends on it.
+
+The author said this is not settled by what it was given:
+  - turbulent friction factor for dP_l and dP_g: which correlation and which laminar-turbulent transition Reynolds number should be used?
+
+Wording only:
+  - "Zhang, Hibiki, Mishima and (2010)", should be "Zhang, Hibiki, and Mishima (2010)".

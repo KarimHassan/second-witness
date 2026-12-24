@@ -1,0 +1,12 @@
+20 agree, 1 disagree (tests saved in pvlib_windspeed_powerlaw.py)
+
+  test_negative_reference_height_returns_nan
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - NaN is said to follow from "the equation" for negative wind speed or reference heights, I would expect an explicit masking rule, since the equation gives a finite negative speed for negative WS_ref and a finite value when both heights are negative.
+  - the Sandia test site is given as Albuquerque, I would expect Las Cruces, since the cited report's title places the southwest residential experiment station there.
+
+Wording only:
+  - "Las Cruses" should be "Las Cruces".
+  - the table caption reference "[1_]" should be "[1]_".

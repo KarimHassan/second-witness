@@ -1,0 +1,9 @@
+24 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as the built-up backpressure, an "increase in pressure", I would expect the total absolute backpressure (superimposed plus built-up), because P1-P2 needs both on the same basis and the default is atmospheric.
+  - Kd is said to be 0.62 when used with a rupture disc, I would expect 0.975 for a relief valve with an upstream disk (with Kc applied) and 0.62 for sizing a rupture disk without a relief valve, as API 520 distinguishes these.
+  - C and F2 appear in the equations but are never defined, and the critical-flow criterion is not given, I would expect all three because k and P2 act only through them.
+
+Wording only:
+  - "interlally" should be "internally".

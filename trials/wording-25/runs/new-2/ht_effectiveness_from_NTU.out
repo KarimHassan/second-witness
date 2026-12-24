@@ -1,0 +1,28 @@
+63 agree, 6 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_multiple_shells_balanced_limit[2]
+    
+
+  test_multiple_shells_balanced_limit[4]
+    
+
+  test_zero_capacity_ratio[crossflow]
+    
+
+  test_zero_capacity_ratio[crossflow approximate]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the approximate unmixed crossflow equation has exp[C_r NTU^0.78], expected exp[-C_r NTU^0.78] (Bergman et al.), since the printed sign gives negative effectiveness.
+  - the multi-shell numerator has ((1-e1*Cr)/(1-e1))^2 - 1, expected exponent n as in the denominator, since otherwise it does not reduce to e1 at n=1 or approach counterflow for many shells.
+  - the multi-shell equation is given for all Cr, expected a separate Cr = 1 case n*e1/(1+(n-1)*e1), since the printed form is 0/0 there.
+
+Wording only:
+  - "at a specified heat capacity rate" should read "at a specified heat capacity rate ratio".
+  - in the subtype list, "'crossflow' 'crossflow approximate'" lacks a comma between the two names.

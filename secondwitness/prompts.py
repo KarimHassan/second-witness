@@ -104,14 +104,13 @@ values yourself; put the arithmetic in a comment next to each expected value.
 """
 
 GAPS = """
-After the last test, add up to three short lists. Do not guess, and do not write a
+After the last test, add up to two short lists. Do not guess, and do not write a
 test that depends on a guess.
 
-First, what looks wrong. An equation, a constant, a sign, a unit, a symbol, a default,
-a range or an example may not fit the method or the source it names, a quantity the
-method should depend on may be missing, or two statements may contradict each other.
-Name it even if you can tell what was meant. Write one line for each, at most five,
-the most important first, in exactly this form:
+First, what looks wrong. An equation, a constant, a unit, an example or another
+statement you were given may look wrong for the method or the source it names, or
+two statements may contradict each other. Write one line for each, at most five, the
+most important first, in exactly this form:
 
 # LOOKS WRONG: what is stated, what you would expect instead, and why
 
@@ -123,15 +122,8 @@ unstated unit, sign, direction, reference point or definition. Use exactly this 
 
 Leave out of the second list: inputs outside the stated range; zero, infinite or
 empty inputs; the exact boundary between two ranges; which error to raise; and
-choices your tests have already confirmed from an example.
-
-Last, slips in the language only: a misspelling, grammar, a wrong reference, a type
-label. Anything about an equation, a number, a unit, a symbol or a range belongs in the
-first list, not here. At most two, in exactly this form:
-
-# WORDING: the slip, and the correction
-
-If a list has nothing in it, write no line for it.
+choices your tests have already confirmed from an example. If a list has nothing in
+it, write no line for it.
 """
 
 

@@ -1,0 +1,5 @@
+21 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha is stated, but S_1 = 2*pi*D^2*f_d*alpha_1 is expected, because the spherical cap ends at depth alpha_1 and only alpha_1 is consistent with S_2 and the example.
+  - alpha = a/D_i is stated with a and D_i never defined, but a should be identified as the head depth (so alpha = alpha_2 for a full head) and D_i as D, because the result depends on it.

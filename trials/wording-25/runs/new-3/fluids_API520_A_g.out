@@ -1,0 +1,10 @@
+44 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as "built-up backpressure, the increase in pressure during flow", expected total absolute backpressure (atmospheric plus superimposed plus built-up), as the 101325 Pa default and the 532E3 example imply.
+  - Kd of 0.62 is given for use "with a rupture disc", expected it for sizing a rupture disk with no relief valve installed, since API 520 treats a valve with an upstream disk using the valve's Kd and Kc.
+  - C and F2 appear in the equations but are never defined, expected their API 520 expressions in k and P2/P1, without which the dependence on k is not stated.
+  - no criterion separates critical from sub-critical flow, expected critical when P2 <= P1*(2/(k+1))^(k/(k-1)).
+
+Wording only:
+  - "Units are interlally", and it should be "Units are internally".

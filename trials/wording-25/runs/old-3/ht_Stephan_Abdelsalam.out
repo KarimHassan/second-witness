@@ -1,0 +1,67 @@
+3 agree, 19 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[10000.0-general]
+    assert 2108.378107005133 == 2127.0415150619797 ± 4.25408
+
+  test_heat_flux_form[10000.0-water]
+    assert 2211.5476954187425 == 15988.262414535573 ± 31.9765
+
+  test_heat_flux_form[10000.0-hydrocarbon]
+    assert 1977.0559026093697 == 2021.3690542002023 ± 4.04274
+
+  test_heat_flux_form[10000.0-cryogenic]
+    assert 2673.5820443415205 == 1618.9230691610892 ± 3.23785
+
+  test_heat_flux_form[10000.0-refrigerant]
+    assert 2165.0435512229933 == 2092.563715062499 ± 4.18513
+
+  test_heat_flux_form[200000.0-general]
+    assert 15879.715413902906 == 16020.282994078198 ± 32.0406
+
+  test_heat_flux_form[200000.0-water]
+    assert 16606.935431613063 == 120058.92621348344 ± 240.118
+
+  test_heat_flux_form[200000.0-hydrocarbon]
+    assert 14713.264642732316 == 15043.04344445913 ± 30.0861
+
+  test_heat_flux_form[200000.0-cryogenic]
+    assert 17335.49444435625 == 10497.09019802845 ± 20.9942
+
+  test_heat_flux_form[200000.0-refrigerant]
+    assert 20171.304418369396 == 19496.023388312973 ± 38.992
+
+  test_excess_temperature_form[general]
+    assert 14368.553873045223 == 14762.290983491897 ± 147.623
+
+  test_excess_temperature_form[water]
+    assert 16484.67515251141 == 6987352.927378177 ± 7.0e+04
+
+  test_excess_temperature_form[hydrocarbon]
+    assert 11423.23321493065 == 12216.892433170335 ± 122.169
+
+  test_excess_temperature_form[cryogenic]
+    assert 18505.217100859274 == 4873.7120321792 ± 48.7371
+
+  test_excess_temperature_form[refrigerant]
+    assert 35228.072633502234 == 30824.563554314453 ± 308.246
+
+  test_default_contact_angle_from_paper[water-45.0]
+    assert 6532.856565002334 == 42144.76062010374 ± 84.2895
+
+  test_default_contact_angle_from_paper[cryogenic-1.0]
+    assert 7298.788827038456 == 12693.244683948147 ± 25.3865
+
+  test_default_wall_properties_are_copper
+    assert 3252.7508465035708 == 12693.244683948147 ± 25.3865
+
+  test_unknown_correlation_raises_index_error
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the general correlation uses X3^0.371, I would expect X4^0.371 (Hvap, not Cpl*Tsat), because by hand X4 gives the example's 26722 W/m^2/K while X3 gives about 1.44e5.
+  - rhow defaults to 8.96 kg/m^3, I would expect 8960 kg/m^3, because 8.96 is the density of copper in g/cm^3 and the other inputs are SI.
+  - Tsat is given in [Pa], I would expect [K], because it is a saturation temperature and X1 and X3 need kelvin.
+  - an unknown correlation is said to raise IndexError from a dictionary lookup, I would expect KeyError, because that is what a missing dictionary key raises.
+
+The author said this is not settled by what it was given:
+  - the default contact angle for correlation='general' is not stated (the example passes 35 explicitly), so which angle should apply when it is omitted?

@@ -1,0 +1,4 @@
+14 agree, 0 disagree (tests saved in ht_h_kinetic.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example is "water at 1 bar and 300 K" with Hvap=2441674 J/kg "at P", I would expect a vapor state near saturation (about 3.5 kPa at 300 K, or about 373 K and 2.26e6 J/kg at 1 bar), because water at 300 K and 1 bar is liquid and that Hvap does not correspond to 1 bar.

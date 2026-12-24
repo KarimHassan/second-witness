@@ -1,0 +1,10 @@
+27 agree, 0 disagree (tests saved in ht_Forster_Zuber.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - dPsat is described as the saturation pressure difference "at Te and T", but I would expect "at the wall temperature and the saturation temperature", because Te is defined as an excess temperature and not as an absolute one.
+
+The author said this is not settled by what it was given:
+  - both Te and q may be supplied, and they can disagree; should one take precedence, or should this be rejected?
+
+Wording only:
+  - "a evaporator" should be "an evaporator".

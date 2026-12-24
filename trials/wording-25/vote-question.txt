@@ -1,0 +1,27 @@
+You are one of two independent voters on a decision in a small open source tool. Answer from the text below only. Use no tools.
+
+The tool asks an AI model to read a function's documentation, without its code, and write tests. It also prints remarks about the documentation, in lists. Version OLD prints two lists: "looks wrong", then "not settled" (questions). Version NEW adds a third list, "wording only", printed last, so that the first list holds what matters to a number.
+
+Rule written before the trial: "Keep the new version only if, over all runs, a smaller share of its 'looks wrong' lines is wording, and it names the known point in 'looks wrong' in at most two runs fewer than the old one, out of 45."
+
+Trial: same model, 3 runs of each version on 25 functions (10 new ones drawn at random, 15 with a known documentation mistake). Two AI models sorted the lines without knowing the version.
+
+All 25 functions, 75 runs per version:
+- "looks wrong" lines: OLD 133, NEW 159
+- of these, wording only: OLD 40 (30%), NEW 37 (23%)
+- "wording only" lines, printed last: OLD none, NEW 89
+- known point named in "looks wrong": OLD 43 of 45, NEW 44 of 45
+
+"Looks wrong" lines on the 10 new functions, checked against sources:
+- real and touching a number or formula: OLD 6, NEW 6
+- real but wording only: OLD 21, NEW 15
+- false: OLD 5, NEW 15
+- open: OLD 0, NEW 1
+
+Both conditions in the rule are met. The rule says "only if"; it does not say what to do about the length of the list or about false lines.
+
+Which should become the released version?
+A: OLD
+B: NEW
+
+Reply with the letter on the first line, then at most 80 words of reasons.

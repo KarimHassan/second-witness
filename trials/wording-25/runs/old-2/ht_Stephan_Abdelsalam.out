@@ -1,0 +1,36 @@
+14 agree, 10 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_with_explicit_angle[general]
+    assert 6238.127986603033 == 6293.348028842126 ± 6.29335
+
+  test_heat_flux_form_with_explicit_angle[water]
+    assert 6532.856565002334 == 47228.927187121786 ± 47.2289
+
+  test_heat_flux_form_with_explicit_angle[hydrocarbon]
+    assert 5812.043450068641 == 5942.312888639134 ± 5.94231
+
+  test_heat_flux_form_with_explicit_angle[cryogenic]
+    assert 7298.788827038456 == 4419.605388222893 ± 4.41961
+
+  test_heat_flux_form_with_explicit_angle[refrigerant]
+    assert 7181.237500606755 == 6940.828979873047 ± 6.94083
+
+  test_default_contact_angle[water]
+    assert 6532.856565002334 == 42144.76062010374 ± 42.1448
+
+  test_default_contact_angle[cryogenic]
+    assert 7298.788827038456 == 12693.244683948147 ± 12.6932
+
+  test_excess_temperature_form[water]
+    assert 16484.67515251141 == 4932250.53619333 ± 2.5e+04
+
+  test_excess_temperature_form[cryogenic]
+    assert 18505.217100859274 == 80620.9756981948 ± 403.105
+
+  test_default_wall_properties_are_copper_in_si_units
+    assert 3252.7508465035708 == 12693.244683948147 ± 12.6932
+
+The author thinks this is stated wrongly. Check it first:
+  - the general correlation is written with X3^0.371, I would expect X4^0.371, because the paper uses the latent heat group and only X4 reproduces the example (X3 gives about 1.4e5 instead of 26722).
+  - rhow defaults to 8.96 with unit kg/m^3, I would expect 8960, because copper is 8.96 g/cm^3, which is 8960 kg/m^3.
+  - Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature and X1 and X3 need kelvin.

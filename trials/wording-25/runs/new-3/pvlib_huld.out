@@ -1,0 +1,8 @@
+36 agree, 0 disagree (tests saved in pvlib_huld.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes say "G' < 20 W/m^2", but it should be G < 20 W/m^2 (or G' < 0.02), because G' = G/1000 is dimensionless.
+  - the equations are written with "log" and no base, but I would expect "ln" as in the Huld model, because a base-10 reading gives different power.
+
+Wording only:
+  - "If 'pvgis6' values are from [2]_" is missing a comma, and should read "If 'pvgis6', values are from [2]_".

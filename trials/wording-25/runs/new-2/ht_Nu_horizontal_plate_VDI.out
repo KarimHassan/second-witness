@@ -1,0 +1,34 @@
+2 agree, 8 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_upper_laminar_air
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-08
+
+  test_upper_turbulent_air
+    assert 180.57140513674892 == 98.23484567533423 ± 9.8e-07
+
+  test_upper_turbulent_water
+    assert 203.89681224927565 == 161.97523306530175 ± 1.6e-06
+
+  test_default_is_buoyancy_assisted
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-08
+
+  test_upper_laminar_prandtl_dependence[0.02]
+    assert 5.709457309838613 == 1.6287810549580932 ± 1.6e-08
+
+  test_upper_laminar_prandtl_dependence[0.7]
+    assert 3.660528501872383 == 2.5404681033354626 ± 2.5e-08
+
+  test_upper_laminar_prandtl_dependence[7.0]
+    assert 3.242538267651218 == 2.8679556362162333 ± 2.9e-08
+
+  test_upper_laminar_prandtl_dependence[100.0]
+    assert 3.096105218381527 == 3.003598148133472 ± 3.0e-08
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives 203.897 for buoyancy=True at Pr=5.54, Gr=3.21e8, but VDI gives 161.97; 203.897 matches f2 with exponent +20/11 instead of -20/11, which suggests a sign error.
+  - the documentation is said to state the implemented equation but gives no Nusselt equations, Prandtl functions, transition value or validity range; these should be written out so the results can be checked.
+  - the buoyancy-enhanced correlations are attributed to Stewartson (1958), a theoretical laminar boundary-layer analysis; I would expect the VDI Heat Atlas or its underlying correlation source, since that paper does not fit a laminar/turbulent empirical pair.
+
+Wording only:
+  - "recommened" should be "recommended".
+  - "the equations there not quite the same" should be "the equations there are not quite the same".

@@ -1,0 +1,9 @@
+17 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Temperature exponents default to +0.11 (heating) and +0.25 (cooling) for a turbulent liquid, but I would expect other values or signs, because (T/T_wall)^0.11 is below 1 for heating while the viscosity and Prandtl forms give above 1.
+  - mu, mu_wall, T and T_wall are annotated as int, but I would expect float, since viscosities such as 8E-4 Pa*s in the example are not integers.
+  - The task says the documentation cites the source paper, but the docstring shown has no reference, so the default exponents and their range of validity cannot be traced to a source.
+
+The author said this is not settled by what it was given:
+  - For the Viscosity and Prandtl options with a gas, or with T and T_wall contradicting the property ratio, should heating versus cooling be decided by the temperatures or by the property values assuming liquid behaviour?
