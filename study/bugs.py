@@ -5,7 +5,9 @@ returns. `verify.py` runs the function as it was before and after that commit.
 
 documentation   what the docstring said BEFORE the fix, on the point that was wrong
                   correct   it states the right equation or behaviour
-                  repeats   it contains the same mistake as the code
+                  repeats   it contains the same mistake as the code, in its text or in an
+                            example's output
+                  mixed     its text is right and an example's output is wrong
                   silent    it does not settle the point
 independent     a value worked out without the library, where that is simple.
                 It is not a substitute for a reviewer checking the cited source.
@@ -35,6 +37,17 @@ NP = "import numpy as np, pandas as pd\n"
 PINT = ("import numpy as np, pint\nunits = pint.UnitRegistry()\n"
         "atleast_1d = np.atleast_1d\n")
 HOURS = "pd.date_range('2020-01-01', periods=%d, freq='h')"
+
+COLOUR = """
+import numpy as np
+from typing import Any
+ArrayLike = NDArrayFloat = Any
+as_float_array = lambda x: np.asarray(x, dtype=float)
+as_float = to_domain_1 = from_range_1 = np.asarray
+tsplit = lambda a: np.array([a[..., i] for i in range(a.shape[-1])])
+tstack = lambda a: np.stack(a, axis=-1)
+"""
+SKRF = "import numpy as np\nnpy = np\nfrom typing import Any\nNumberLike = Any\n"
 
 # The panel faces the part of the sun's direction that is perpendicular to its axis.
 TRACKER = """
@@ -133,10 +146,93 @@ BUGS = [
         "pd.util.testing = types.SimpleNamespace(assert_index_equal=lambda *a, **k: None)\n"
         "cosd = lambda x: np.cos(np.radians(x))\nsind = lambda x: np.sin(np.radians(x))\n" + TRACKER,
         independent="tilted_axis_azimuth(60., 100., 20., 160.)"),
+    Bug("pupil-log", "colour-science/colour", "fd8a562b", "colour/contrast/barten1999.py",
+        "pupil_diameter_Barten1999", "float(pupil_diameter_Barten1999(100., 60., 60.))",
+        "repeats", "Natural logarithm instead of base 10 in the pupil-size formula.", COLOUR,
+        independent="5 - 3 * np.tanh(0.4 * np.log10(100 * 60 * 60 / 1600))"),
+    Bug("air-co2-ppm", "colour-science/colour", "68342cb8", "colour/phenomena/rayleigh.py",
+        "F_air_Bodhaine1999", "float(F_air_Bodhaine1999(0.555, 360.))", "repeats",
+        "CO2 in parts per million was used in a formula that needs percent.",
+        COLOUR + "CONSTANT_STANDARD_CO2_CONCENTRATION = 300\n",
+        ("N2_depolarisation", "O2_depolarisation")),
+    Bug("hsl-saturation", "colour-science/colour", "e5133495", "colour/models/rgb/cylindrical.py",
+        "HSL_to_RGB", "HSL_to_RGB(np.array([0., 1., .5])).tolist()", "silent",
+        "The rule for grey was applied at full saturation, so pure red came out grey.", COLOUR,
+        independent="list(__import__('colorsys').hls_to_rgb(0., .5, 1.))"),
+    Bug("gaussian-fwhm", "colour-science/colour", "708ded0d", "colour/colorimetry/generation.py",
+        "sd_gaussian_fwhm", "sd_gaussian_fwhm(555, 20, Shape())[1]", "mixed",
+        "The curve was not at half its height at half its stated width.",
+        COLOUR + "SpectralShape = SpectralDistribution = object\nSPECTRAL_SHAPE_DEFAULT = None\n"
+        "class Shape:\n    wavelengths = np.array([555., 565.])\n"
+        "SpectralDistribution = lambda values, *a, **k: values.tolist()\n", independent=".5"),
+    Bug("ellipsoid-equator", "poliastro/poliastro", "8968371",
+        "src/poliastro/core/spheroid_location.py", "cartesian_to_ellipsoidal",
+        "[float(x) for x in cartesian_to_ellipsoidal(6378., 6357., 0., 6478., 0.)]", "silent",
+        "Height above the equator used only one of the two horizontal coordinates.", NP,
+        independent="[0., np.pi / 2, 100.]"),
+    Bug("hub-pressure", "wind-python/windpowerlib", "fb4430d", "windpowerlib/density.py",
+        "rho_ideal_gas", "float(rho_ideal_gas(pd.DataFrame({'pressure': [101325.]}), "
+        "{'pressure': 0.}, 80., 288.15).iloc[0])", "correct",
+        "Pressure stayed in hPa in a formula that needs Pa, so air was 100 times too thin.", NP,
+        independent="(101325. - 80 / 8 * 100) / (287.058 * 288.15)"),
+    Bug("power-coefficient", "wind-python/windpowerlib", "5b9e936", "windpowerlib/power_output.py",
+        "power_coefficient_curve", "float(power_coefficient_curve(np.array([5.]), "
+        "np.array([4., 6.]), np.array([.4, .4]), 80., np.array([1.225]))[0])", "correct",
+        "Power was interpolated between table points instead of the power coefficient.", NP,
+        ("power_curve", "power_curve_density_correction"),
+        independent="1.225 / 8 * 80**2 * np.pi * 5**3 * .4"),
+    Bug("relative-air-speed", "CenterForTheBuiltEnvironment/pythermalcomfort", "0a179bc",
+        "src/pythermalcomfort/psychrometrics.py", "v_relative", "v_relative(.2, 2.)", "silent",
+        "Air speed caused by moving replaced the room's own air speed instead of adding to it.",
+        "import math\n", independent=".2 + .3 * (2 - 1)"),
+    Bug("en-lower-limits", "CenterForTheBuiltEnvironment/pythermalcomfort", "432528b",
+        "src/pythermalcomfort/models.py", "adaptive_en",
+        "adaptive_en(25., 25., 20., .1)['tmp_cmf_cat_i_low']", "silent",
+        "The lower comfort limits were one degree too high.",
+        "def to_calc(ta, tr, v):\n    return (ta + tr) / 2\n"),
+    Bug("known-sign-root", "scikit-rf/scikit-rf", "d88126a4", "skrf/mathFunctions.py",
+        "sqrt_known_sign", "abs(sqrt_known_sign(np.array([3 - 4j]), np.array([-2 + 1j]))[0]**2 "
+        "- (3 - 4j))", "correct",
+        "Returned the conjugate of the root, which is not a root.", SKRF, independent="0."),
+    Bug("exp-gaussian", "lmfit/lmfit-py", "89dd562", "lmfit/lineshapes.py", "expgaussian",
+        "float(expgaussian(1., 1., 0., 2., .5))", "correct",
+        "A division by the width was missing inside the error function.",
+        "from numpy import exp, sqrt\nfrom scipy.special import erfc\ns2 = sqrt(2.0)\n",
+        independent="float(__import__('scipy.stats').stats.exponnorm.pdf(1., 1., 0., 2.))"),
+    Bug("ammonia-triple", "jjgomera/iapws", "72a9e1b", "iapws/ammonia.py", "Ttr", "Ttr(.3)",
+        "silent", "An exponent was 3 where the published equation has 7."),
+    Bug("supercooled-gibbs", "jjgomera/iapws", "a323c9b", "iapws/_iapws.py", "_Supercooled",
+        "_Supercooled(273.15, .101325)['g']", "silent",
+        "The Gibbs energy was returned without its scale factor.",
+        "from math import exp, log\nfrom scipy.optimize import newton\n"),
+    Bug("shape-of-peak", "scikit-image/scikit-image", "2dc7c192a",
+        "src/_skimage2/feature/corner.py", "shape_index",
+        "float(shape_index(None)[0])", "mixed",
+        "A round peak was labelled as a pit.",
+        NP + "hessian_matrix = lambda *a, **k: None\n"
+        "hessian_matrix_eigvals = lambda H: np.array([[-4.], [-4.]])\n", independent="1."),
+    Bug("rms-spectrum", "librosa/librosa", "3ae385e", "librosa/feature/spectral.py", "rms",
+        "float(rms(S=np.ones((5, 1)))[0, 0])", "correct",
+        "Loudness from a spectrum was not divided by the frame length.",
+        NP + "_spectrogram = lambda y, S, n_fft, hop_length: (S, n_fft)\n",
+        independent="np.sqrt(np.mean(np.eye(8)[0]**2))"),
+    Bug("octave-reference", "python-acoustics/python-acoustics", "aa24759",
+        "acoustics/signal.py", "fractional_octaves", "float(fractional_octaves(4e-4, 1)[1])",
+        "silent", "Sound level was given without dividing by the reference pressure.",
+        NP + "REFERENCE_PRESSURE = 2e-5\nOctaveBand = lambda **k: None\n"
+        "EqualBand = lambda f: None\npower_spectrum = lambda p, fs: (None, p)\n"
+        "integrate_bands = lambda p, a, b: p\n", independent="60."),
 ]
 
 # Looked at and left out, so that the selection can be checked.
 EXCLUDED = {
+    "pyet 09772a8 (sunshine hours)": "the fix also changed which arguments are required",
+    "scikit-rf abd78d44 (coaxial conductance)": "the fixed version looks wrong too: 2 pi twice",
+    "colour ffa6f013 (sCAM Q)": "the paper gives two formulas; its author had to settle it",
+    "colour 07172512 (CIE 1994)": "rounding noise under a square root",
+    "PlasmaPy 686d514, f5d4b51 (gyroradius, Debye number)": "only the documentation was wrong",
+    "PlasmaPy fa967f1 (Spitzer), pythermalcomfort dca7d94, 659d8da, 4185700, thermo 477cca9, "
+    "chemicals 2f13f0b, poliastro 2c4e74c, colour 5d1e2c7f": "real, but not yet run on their own",
     "pvlib 7274e0a (Klucher)": "only the documentation was wrong",
     "pvlib 2eaea2c (dEgdT)": "only the documented unit was wrong",
     "pvlib 8fe6a43 (clear-sky slope)": "a private step inside a detector; signature changed",

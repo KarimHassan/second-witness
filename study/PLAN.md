@@ -36,9 +36,17 @@ dropped before any model sees it.
 | `code-visible` | yes | yes | no |
 | `informed` | yes | yes | yes |
 | `doc-only` | no | yes | yes |
+| `doc-and-source` | no | yes, plus the source's equation | yes |
 
 The code shown is always the faulty version. The docstring is the one that shipped
 with it, including any mistake it contained.
+
+`doc-and-source` is `doc-only` with the equation or rule from the source the
+reviewer used. It is there because the docstring alone often cannot reveal the
+mistake: it settled the point in 8 of the first 31 real bugs. The reviewer writes
+the addition from the source, without copying the library's code, and it is fixed
+before any model is run. It names the equation and its units. It does not say that
+there is a mistake, or where.
 
 In the pilot, the `informed` and `doc-only` prompts also differed in a sentence
 about the documentation. In the study they will be word for word the same, except
@@ -76,9 +84,14 @@ Both are reported with 95% intervals from resampling whole functions, because
 mistakes in one function are not independent. Everything else is secondary and will
 be labelled so.
 
+The first secondary comparison is `doc-and-source` against `doc-only`: how much is
+gained by giving the source as well. `informed` does not see the source, so
+`doc-and-source` against `informed` changes two things at once and will not be
+used as evidence that hiding the code helps.
+
 Results are also split by what the docstring said about the mistake: correct,
-silent, or the same mistake. The first 15 real bugs suggest this may matter more
-than whether the code is shown. The labels are made by two people before any model
+silent, the same mistake, or right in its text and wrong in an example. The first
+31 real bugs suggest this may matter more than whether the code is shown. The labels are made by two people before any model
 is run.
 
 ## What would count against the idea
@@ -98,7 +111,7 @@ the report will say so in its first paragraph.
 ## To settle before freezing
 
 - The number of repeats and the models.
-- A fifth condition for bugs whose docstring is silent or wrong: the same as
-  `doc-only`, plus the equation from the source the reviewer used. Without it the
-  study may only show that docstrings are not enough.
+- Whether to add a sixth condition, the code plus the source's equation. It would
+  separate the effect of the source from the effect of hiding the code, at the cost
+  of a fifth more runs.
 - The reviewers. None is recruited yet.

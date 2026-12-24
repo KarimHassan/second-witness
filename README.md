@@ -217,7 +217,7 @@ secondwitness pilot --check pilot/results.json
 
 The pilot used planted mistakes. The next step is real ones, from the public
 histories of research libraries. The
-[draft study plan and the first 15 candidates](https://github.com/KarimHassan/second-witness/tree/main/study)
+[draft study plan and 31 candidate bugs](https://github.com/KarimHassan/second-witness/tree/main/study)
 are in `study/`. No results have been collected.
 
 ## Run the project's own tests
