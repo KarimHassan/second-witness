@@ -161,6 +161,8 @@ settings or use the network: scan one module's file, or use `--match`.
 
 [The first scan](trials/scan-windpowerlib/README.md), of windpowerlib, found an equation
 printed with a product where the cited paper has a sum.
+[The second](trials/scan-pyet/README.md), of pyet, named seven faults that other people had
+reported that month, each in three of three runs, and some that nobody had.
 
 #### A wrong docstring, and what the two options did with it
 
