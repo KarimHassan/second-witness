@@ -14,9 +14,9 @@ looked for the source and a second tried to refute it.
 
 ## Faults that other people had already found
 
-In December 2026 other people had reported or proposed fixes for these faults in pyet 1.5.0.
-The model that wrote the tests saw only the signature and docstring, and the reports are
-newer than the version scanned. All of them were named in three of three runs.
+Between October and December 2026 other people reported these faults in pyet 1.5.0, or
+proposed fixes. The model that wrote the tests was given only the signature and docstring.
+Whether its training data held any of the reports is not known. All of them were named in three of three runs.
 
 | Function | Reported | What the scan said |
 |---|---|---|
