@@ -1,0 +1,4 @@
+11 agree, 0 disagree (tests saved in ht_thermal_resistivity_to_k.py)
+
+The author said this is not settled by what it was given:
+  - The documentation does not say what r = 0 (an idealised perfect conductor) gives; should it return infinity or raise an error such as ZeroDivisionError?

@@ -152,6 +152,14 @@ without a model, this gives 8 agree, 9 disagree:
 secondwitness witness "$(python -c 'import fluids, os; print(os.path.dirname(fluids.__file__))')" open_flow Q_weir_V_Shen --tests examples/test_weir_from_source.py
 ```
 
+#### 40 functions drawn at random
+
+One run each on 20 functions of fluids and 20 of ht gave 29 alarms. Checked against
+published sources by an AI model, 20 were real, 2 false and 7 could not be settled.
+Eight of the real ones give wrong numbers for ordinary inputs. No person has checked
+them and the authors have not confirmed them. The rules were fixed before the runs:
+[trials/scan-40](trials/scan-40/README.md).
+
 ### Audit: would these tests notice a mistake? (experimental)
 
 ```bash

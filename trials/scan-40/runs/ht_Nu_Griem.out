@@ -1,0 +1,4 @@
+26 agree, 0 disagree (tests saved in ht_Nu_Griem.py)
+
+The author said this is not settled by what it was given:
+  - The omega thresholds are tied to a 1967-IFC reference point, but the required enthalpy datum for H is not stated; should a caller using IAPWS-95 or IF97 enthalpies pass them unchanged, or apply an offset (and if so, what value)?

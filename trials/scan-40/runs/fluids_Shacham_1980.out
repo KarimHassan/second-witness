@@ -1,0 +1,4 @@
+13 agree, 0 disagree (tests saved in fluids_Shacham_1980.py)
+
+The author said this is not settled by what it was given:
+  - The stated range is 4E3 <= Re <= 4E8, but behaviour outside it is not given. Should a call such as Re=1000 extrapolate the equation, switch to a laminar formula, or raise?

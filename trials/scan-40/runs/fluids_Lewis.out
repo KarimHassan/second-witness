@@ -1,0 +1,4 @@
+18 agree, 0 disagree (tests saved in fluids_Lewis.py)
+
+The author said this is not settled by what it was given:
+  - When alpha and all of k, rho and Cp are given but alpha differs from k/(rho*Cp), should the function use alpha, use k/(rho*Cp), or raise an error?

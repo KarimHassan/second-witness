@@ -1,0 +1,7 @@
+41 agree, 0 disagree (tests saved in ht_Nu_plate_Kumar.py)
+
+The author said this is not settled by what it was given:
+  - For angles between the tabulated rows (such as 35, 55 or 62 degrees), should the function use the next higher row, the next lower or nearest row, or interpolate?
+  - The C1 and m values are not in the documentation and these tests use values recalled from memory; do they match the table in Ayub (2003), apart from the 30 degree high-Re pair that the examples confirm?
+  - At an exact range boundary (Re = 10, 20, 100, 300, 400 or 500, depending on angle), which side's coefficients apply, given that Nu jumps there?
+  - If only one of mu and mu_wall is given, should the correction be silently omitted (my expectation) or should an error be raised?

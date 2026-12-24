@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in fluids_Chen_Friedel.py)
+
+The author said this is not settled by what it was given:
+  - Is Re_g (Bo < 2.5) G*x*D/mug or the gas-only G*D/mug? I would expect G*x*D/mug; the two differ by a factor of x^-0.09 in the result for x < 1, so low-Bo cases are tested only at x = 1.
+  - What should be returned at x = 0 with Bo < 2.5? With Re_g = G*x*D/mug, Omega diverges as x goes to 0 instead of tending to a single-phase liquid result.
+  - Which friction factor and laminar-turbulent transition does dP_Friedel use? This changes results near or above transition; absolute values here use only clearly laminar flow, and other tests rely on the library's Friedel.

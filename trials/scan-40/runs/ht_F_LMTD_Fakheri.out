@@ -1,0 +1,8 @@
+26 agree, 1 disagree (tests saved in ht_F_LMTD_Fakheri.py)
+
+  test_R_one_within_rounding_error
+    assert 0.9378779483844848 == 0.9925689447100824 ± 9.9e-07
+
+The author said this is not settled by what it was given:
+  - For temperatures that the given number of shells cannot achieve (a logarithm argument is zero or negative), should the function raise, return NaN, or return something else? I would expect a clear error.
+  - With an isothermal cold side (Tco == Tci, Thi != Tho), R is infinite and the equation cannot be evaluated directly; should the function return the limit of 1 (as the documented hot/cold symmetry implies) or raise?

@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in ht_calc_Cr.py)
+
+The author said this is not settled by what it was given:
+  - With both flows zero, Cmin/Cmax is 0/0; should the function raise, return NaN, or return a particular limiting value?
+  - The signature annotates Cpc as int but the docstring says float; I expect float with no truncation (as tested), so should the annotation be corrected?

@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in ht_Nu_vertical_cylinder_McAdams_Weiss_Saunders.py)
+
+The author said this is not settled by what it was given:
+  - At exactly Ra = 1e9 both documented ranges are strict (laminar gives about 104.92, turbulent 130); which branch should automatic selection use?
+  - For Ra < 1e4 the notes refer to a graph that is not included, and Ra > 1e12 is also outside the range; should the function extrapolate the nearest power law (as I would expect, since no warning is given) or return something else?

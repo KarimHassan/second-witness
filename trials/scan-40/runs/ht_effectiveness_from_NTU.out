@@ -1,0 +1,45 @@
+52 agree, 13 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_shell_and_tube_two_shells_balanced
+    
+
+  test_zero_capacity_ratio[0.2-crossflow]
+    
+
+  test_zero_capacity_ratio[0.2-crossflow approximate]
+    
+
+  test_zero_capacity_ratio[0.2-crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[0.2-crossflow, mixed Cmax]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow approximate]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[2.0-crossflow, mixed Cmax]
+    
+
+  test_zero_capacity_ratio[5.0-crossflow]
+    
+
+  test_zero_capacity_ratio[5.0-crossflow approximate]
+    
+
+  test_zero_capacity_ratio[5.0-crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[5.0-crossflow, mixed Cmax]
+    
+
+The author said this is not settled by what it was given:
+  - The approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], which gives negative effectiveness; I expect 1 - exp[(1/Cr)*NTU^0.22*(exp(-Cr*NTU^0.78) - 1)], so can you confirm and correct the documentation?
+  - The multi-shell equation raises the first ratio to the power 2 but the second to n; I expect n in both (as needed to approach counterflow for many shells), so can you confirm? Only n = 1 and 2 are tested.
+  - For subtype 'boiler' or 'condenser' with a nonzero Cr, should the function ignore Cr and return 1 - exp(-NTU), or reject the input?

@@ -1,0 +1,5 @@
+20 agree, 0 disagree (tests saved in ht_Nu_horizontal_plate_laminar_Baehr.py)
+
+The author said this is not settled by what it was given:
+  - No equation is given for 0.05 <= Pr <= 0.6 (e.g. liquid metals or gas mixtures), so which formula, interpolation or error should apply there?
+  - The strict inequalities leave Pr = 0.005, 0.05, 0.6 and 10 unassigned (0.05 and 0.6 also border the gap), so which coefficient and exponent apply at each of these values?

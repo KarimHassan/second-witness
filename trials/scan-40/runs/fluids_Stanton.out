@@ -1,0 +1,4 @@
+16 agree, 0 disagree (tests saved in fluids_Stanton.py)
+
+The author said this is not settled by what it was given:
+  - The equation is undefined at V = 0 (still fluid), a value a caller could pass; should the function raise an error, return infinity, or do something else?

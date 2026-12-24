@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in fluids_A_multiple_hole_cylinder.py)
+
+The author said this is not settled by what it was given:
+  - The text says holes must be perpendicular to the cylinder's axis, but the equation (bore area pi*Di*L, openings removed from both end faces) describes holes parallel to it; I would expect "parallel", so is that wording wrong?
+  - The displayed sum has no count factor although `holes` supplies (diameter, count) pairs; these tests assume each term is multiplied by its count, so should the equation read sum of n_i*(pi*D_i*L - 2*pi*D_i^2/4)?

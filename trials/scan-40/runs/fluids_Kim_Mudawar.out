@@ -1,0 +1,25 @@
+7 agree, 7 disagree (tests saved in fluids_Kim_Mudawar.py)
+
+  test_laminar_liquid_laminar_gas
+    assert 45134.789497090045 == 16921.322939603564 ± 1.7e-05
+
+  test_laminar_liquid_turbulent_gas_blasius
+    assert 69698.55835719574 == 32716.85457285095 ± 3.3e-05
+
+  test_turbulent_liquid_laminar_gas
+    assert 696781.6677421482 == 475635.58570580994 ± 4.8e-04
+
+  test_turbulent_liquid_turbulent_gas
+    assert 4575870.470621994 == 2620011.745263329 ± 0.00262001
+
+  test_both_phases_above_re_20000
+    assert 445637449.6194511 == 268191149.74343023 ± 0.268191
+
+  test_zero_quality_is_liquid_only
+    
+
+  test_unit_quality_is_gas_only
+    
+
+The author said this is not settled by what it was given:
+  - "up to Re=2000" and "above Re = 20000" do not clearly assign the exact boundary values; which friction factor and C apply at Re exactly 2000 (I would expect turbulent, Re >= 2000), and which friction factor at exactly 20000?

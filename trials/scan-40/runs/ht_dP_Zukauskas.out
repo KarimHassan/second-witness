@@ -1,0 +1,7 @@
+27 agree, 0 disagree (tests saved in ht_dP_Zukauskas.py)
+
+The author said this is not settled by what it was given:
+  - No argument or rule says whether the bank is aligned or staggered (ST == SL meaning aligned is only an inference), so how should a caller specify an aligned bank with ST != SL or a staggered bank with ST == SL?
+  - The chi and f chart values, digitization and interpolation scheme are not given, so what reference values of chi and f should the absolute pressure drop be checked against, and to what tolerance?
+  - Behaviour for Re or pitch ratios beyond the charted curves is unstated, so should the function clamp, extrapolate or raise an error?
+  - The note says "Example 2" matches [2] to 0.3%, but I recall the textbook's staggered case as about 246 Pa against 235.2 (first example) and 161.1 (second), so which example and published value are meant?

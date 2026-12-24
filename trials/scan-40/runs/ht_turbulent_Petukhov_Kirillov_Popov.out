@@ -1,0 +1,4 @@
+7 agree, 0 disagree (tests saved in ht_turbulent_Petukhov_Kirillov_Popov.py)
+
+The author said this is not settled by what it was given:
+  - From memory, C = 1.07 + 900/Re - 0.63/(1+10Pr) is Petukhov's 1970 review form, while the cited 1963 Petukhov-Popov work uses other coefficients (1 + 3.4f and 11.7 + 1.8/Pr^(1/3), f Darcy) and 1958 Petukhov-Kirillov a constant 1.07; which source and form is intended?

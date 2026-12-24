@@ -1,0 +1,4 @@
+11 agree, 0 disagree (tests saved in ht_Nu_vertical_cylinder_Hanesian_Kalish_Morgan.py)
+
+The author said this is not settled by what it was given:
+  - The equation uses Nu_H and Ra_H, but the Gr parameter does not state its characteristic length; should callers base Gr (and read Nu) on cylinder height H rather than diameter? I would expect height.

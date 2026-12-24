@@ -1,0 +1,38 @@
+19 agree, 10 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_matches_equation[1000.0-water-props0-45.0-0.673]
+    
+
+  test_heat_flux_form_matches_equation[1000.0-cryogenic-props2-1.0-0.624]
+    
+
+  test_heat_flux_form_matches_equation[20000.0-water-props0-45.0-0.673]
+    
+
+  test_heat_flux_form_matches_equation[20000.0-cryogenic-props2-1.0-0.624]
+    
+
+  test_heat_flux_form_matches_equation[100000.0-water-props0-45.0-0.673]
+    
+
+  test_heat_flux_form_matches_equation[100000.0-cryogenic-props2-1.0-0.624]
+    
+
+  test_excess_temperature_form_matches_equation[water-props0-45.0-0.673]
+    
+
+  test_excess_temperature_form_matches_equation[cryogenic-props2-1.0-0.624]
+    
+
+  test_general_contact_angle_exponent
+    
+
+  test_unknown_correlation_raises_index_error
+    
+
+The author said this is not settled by what it was given:
+  - The general equation uses X3^0.371, which gives about 1.44e5 for the docstring example, while the example's 26722 matches X4^0.371 (Hvap instead of Cpl*Tsat); I would expect X4, so should the equation be corrected and the code checked against it?
+  - The default rhow = 8.96 is copper's density in g/cm^3, although the unit given is kg/m^3; I would expect 8960, which changes the cryogenic h by a factor of about 2.24, so which is intended?
+  - The default contact angles used when angle is omitted are not stated for any correlation, so what value in degrees should each of the five use?
+  - The documentation does not say what happens when both Te and q are given, so which takes precedence, or should this raise an error?
+  - Tsat is documented in Pa, but X1 and X3 require a temperature; I would expect K (as the tests assume), so can the author confirm and correct the unit?

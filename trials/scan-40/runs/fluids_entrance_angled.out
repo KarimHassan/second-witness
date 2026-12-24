@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in fluids_entrance_angled.py)
+
+The author said this is not settled by what it was given:
+  - The documented constant 0.57 appears to be Rennels and Hudson's, while the Idelchik formula named by `method` is, as I recall it, 0.5 + 0.3cos(theta) + 0.2cos^2(theta); should 'Idelchik' use 0.5 (K=0.50 rather than 0.57 at 90 degrees), or should the 0.57 be attributed to Rennels? The value tests here follow the documented 0.57.
+  - For angles from 90 to 180 degrees the equation gives K below the straight-entrance value (0.460 at 150 degrees); should these be rejected, or mirrored to 180 - angle (0.980 at 150 degrees, which I would expect by geometry)?
+  - Below 20 degrees the method is called unreliable but no behavior is stated; should the function return the equation's value (1.07 at 0 degrees), warn, raise, or clamp?

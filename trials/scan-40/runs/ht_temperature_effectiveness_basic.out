@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in ht_temperature_effectiveness_basic.py)
+
+The author said this is not settled by what it was given:
+  - The text offers an exact integral and a separate 'crossflow approximate' key, but the Notes say the crossflow case is only an approximation; should 'crossflow' (the default) return the exact integral, as I would expect, or the approximation?
+  - At R1 = 0 the crossflow, mixed 1, mixed 2 and mixed 1&2 equations divide by zero; should these return the limit 1 - exp(-NTU1), as I would expect, or raise an error?
+  - At NTU1 = 0 the mixed 1&2 equation (and the exact crossflow integral form) divides by zero; should these return the limit P1 = 0, as I would expect, or raise an error?

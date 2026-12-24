@@ -1,0 +1,5 @@
+9 agree, 0 disagree (tests saved in fluids_current_ideal.py)
+
+The author said this is not settled by what it was given:
+  - The documentation does not say whether `V` for three-phase is line-to-line or line-to-neutral; the sqrt(3) formula implies line-to-line (for line-to-neutral I would expect P/(3*V*PF)), so should the docstring state line-to-line?
+  - "Power of the motor" may mean electrical input power or nameplate shaft output; the equation applies to electrical real input power (shaft output would also need division by efficiency), so which should a caller pass as `P`?

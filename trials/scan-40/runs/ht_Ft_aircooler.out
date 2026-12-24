@@ -1,0 +1,76 @@
+48 agree, 23 disagree (tests saved in ht_Ft_aircooler.py)
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-0.5-1]
+    assert 0.97198528384 == 0.9745280233506954 ± 9.7e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-0.5-2]
+    assert 0.9720473708799999 == 0.9774154207397229 ± 9.8e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-0.5-3]
+    assert 0.976452529984 == 0.977942602994017 ± 9.8e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-1.0-1]
+    assert 0.969589 == 0.9715856334252048 ± 9.7e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-1.0-2]
+    assert 0.9695521 == 0.9741277424568748 ± 9.7e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-2.0-1]
+    assert 0.9710419801600001 == 0.9764659219432448 ± 9.8e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.7-2.0-2]
+    assert 0.9748074707200001 == 0.9778903171953865 ± 9.8e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.8-0.5-1]
+    assert 0.9894669414399999 == 0.9911665021729016 ± 9.9e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.8-0.5-2]
+    assert 0.9956525004799999 == 0.9917368997595718 ± 9.9e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.8-1.0-1]
+    assert 0.985024 == 0.9901002003380811 ± 9.9e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.8-1.0-2]
+    assert 0.9883416 == 0.9905942789528801 ± 9.9e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.8-2.0-2]
+    assert 0.99062093312 == 0.9918315976763806 ± 9.9e-04
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-0.5-1]
+    assert 1.00902390144 == 0.9982144888752752 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-0.5-2]
+    assert 1.0147270636799999 == 0.9982648076404469 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-0.5-3]
+    assert 1.001801593664 == 0.9982741191445732 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-0.5-4]
+    assert 0.999841520448 == 0.9982773776703376 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-1.0-1]
+    assert 1.002449 == 0.9979939584577382 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-1.0-2]
+    assert 1.0041581 == 0.9980369307131294 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-1.0-3]
+    assert 0.99961917 == 0.9980448850650863 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-2.0-1]
+    assert 1.01086352256 == 0.9982480476965803 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-2.0-2]
+    assert 1.00130755392 == 0.9982731884710049 ± 1.0e-03
+
+  test_single_pass_matches_exact_crossflow_solution[0.9-2.0-3]
+    assert 0.999316686656 == 0.9982778432281633 ± 1.0e-03
+
+  test_one_row_hand_calculation
+    assert 0.985024 == 0.9901 ± 9.9e-04
+
+The author said this is not settled by what it was given:
+  - The a_ik coefficients are not given, so multi-pass values and the exact 4-decimal results cannot be derived independently; which published table supplies each of the 8 cases?
+  - Combinations outside the 8 listed (such as rows=5, rows=6, or Ntp=2 with rows=3) have only unspecified "approximations"; which coefficient set should each use, or should they raise an error?
+  - The "< 0.1%" error has no stated range of R and r (the documented example has r = 0.247); over what range does it hold, and what should happen outside it?
+  - The multi-pass circuit arrangement is not stated (counter-cross or co-current-cross, mixing between passes); which arrangement do the multi-pass coefficients represent? I would expect counter-cross.

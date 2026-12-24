@@ -1,0 +1,4 @@
+22 agree, 0 disagree (tests saved in fluids_Tallmadge.py)
+
+The author said this is not settled by what it was given:
+  - At vs = 0 the documented equation divides by Re = 0, although the limit of dP is zero; should the function return 0 or raise an error?

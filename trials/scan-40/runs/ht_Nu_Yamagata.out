@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author said this is not settled by what it was given:
+  - The leading constant is documented as 0.0138, but I recall Yamagata et al. (1972) giving 0.0135, which I would expect (about 2.2% lower, and the docstring example follows 0.0138). Which does the paper print? No test here depends on it.
+  - The inequalities leave E = (T_pc - T_b)/(T_w - T_b) exactly 0 (T_b = T_pc) and exactly 1 (T_w = T_pc) unassigned, and the neighbouring branches give different F. Which branch applies at each?

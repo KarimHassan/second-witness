@@ -1,0 +1,5 @@
+76 agree, 0 disagree (tests saved in fluids_V_horiz_torispherical.py)
+
+The author said this is not settled by what it was given:
+  - f = k = 0.5 (a hemispherical head) makes alpha = asin(0/0) in the documented equation; should the function return the hemisphere volume (which I would expect) or raise an error?
+  - the piecewise equation stops at h = D and no overfill behaviour is stated; should h > D raise an error, be clamped to the full volume, or return something else?

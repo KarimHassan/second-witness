@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+The author said this is not settled by what it was given:
+  - The upper-surface example 203.897 matches 0.15*(Ra*f2)**(1/3) only with f2 = (1+(0.322/Pr)**(11/20))**(+20/11); I recall VDI using exponent -20/11, giving about 162 instead. Is the positive exponent a sign error?
+  - The docstring states no Nusselt equation, so can the author supply and verify against VDI the constants and exponents (0.6, 0.492, 9/16; 0.766, 0.15, 0.322, 11/20) that these tests and any upper-surface value rely on?
+  - The laminar-turbulent transition for the upper surface is not documented; I recall Ra*f2 = 7e4, so what is the threshold, on which variable, and which branch applies at equality?

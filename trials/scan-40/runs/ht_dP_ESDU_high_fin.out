@@ -1,0 +1,5 @@
+19 agree, 0 disagree (tests saved in ht_dP_ESDU_high_fin.py)
+
+The author said this is not settled by what it was given:
+  - K_acc = 1 + sigma^2 adds a loss even though a single bulk density implies no flow acceleration (I would expect a density-change factor in an acceleration term). Does the cited source intend this full term for isothermal flow?
+  - At m = 0, Re_D^-0.242 is undefined although the pressure drop tends to zero. Should the function return 0 or raise an error?
