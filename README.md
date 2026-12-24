@@ -12,7 +12,7 @@ This is an early prototype.
 
 ## Install
 
-Python 3.10 or later, on macOS or Linux.
+Python 3.10 or later, on macOS or Linux. The pilot libraries need 3.11.
 
 ```bash
 git clone https://github.com/KarimHassan/second-witness && cd second-witness

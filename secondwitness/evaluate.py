@@ -79,7 +79,13 @@ def main(argv=None):
     ap.add_argument("--check", metavar="JSON",
                     help="compare with saved results; exit 1 if a verdict differs")
     a = ap.parse_args(argv)
+    saved = None
+    if a.check:                     # read first: --out may name the same file
+        with open(a.check) as fh:
+            saved = json.load(fh)
 
+    if os.sep in a.python:
+        a.python = os.path.abspath(a.python)
     jobs = list(plan(a.gen))
     if not jobs:
         sys.exit(f"no saved test files in {a.gen}; run this from a clone of the repository")
@@ -97,8 +103,7 @@ def main(argv=None):
             print("not scored:", c["model"], c["condition"], c["fault"])
     table(cells)
     if a.check:
-        with open(a.check) as fh:
-            same = verdicts(cells) == verdicts(json.load(fh))
+        same = verdicts(cells) == verdicts(saved)
         print(f"\nevery verdict matches {a.check}" if same
               else f"\nDIFFERENT from {a.check}")
         return 0 if same else 1
@@ -107,9 +112,10 @@ def main(argv=None):
 
 def verdicts(cells):
     """What a rerun must reproduce: everything except the text of an error."""
-    return {(c["model"], c["condition"], c["fault"]):
-            "error" if "error" in c else [sorted(c[v]) for v in VERDICTS]
-            for c in cells}
+    return sorted(json.dumps(
+        [c["model"], c["condition"], c["fault"],
+         "error" if "error" in c else [sorted(c[v]) for v in VERDICTS]])
+        for c in cells)
 
 
 def table(cells):

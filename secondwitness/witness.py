@@ -12,8 +12,10 @@ The tests are code written by a model, and they run on this machine.
 """
 
 import argparse
+import ast
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -21,6 +23,13 @@ from .extract import pieces
 from .gen import BACKENDS, strip_fence
 from .prompts import PROMPTS
 from .run import run_detailed
+
+
+def bare_signature(source):
+    """The def line without comments or decorators, which can describe the code."""
+    fn = ast.parse(source).body[0]
+    fn.body, fn.decorator_list = [], []
+    return ast.unparse(fn)
 
 
 def main(argv=None):
@@ -43,7 +52,8 @@ def main(argv=None):
     package = base.removesuffix(".py")
     module = f"{package}.{a.module}" if a.module else package
     with open(os.path.join(root, module.replace(".", "/") + ".py")) as fh:
-        signature, doc, _, _ = pieces(module, a.function, fh.read())
+        _, doc, _, whole = pieces(module, a.function, fh.read())
+    signature = bare_signature(whole)
     if not doc.strip():
         sys.exit(f"{a.function} has no documentation, so there is nothing "
                  "independent to test it against.")
@@ -56,16 +66,29 @@ def main(argv=None):
             package=package, module=module, signature=signature, doc=doc,
             usage=a.usage and a.usage + "\n")
         with tempfile.TemporaryDirectory(prefix="sw-empty-") as empty:
-            out, err = BACKENDS[a.backend](prompt, a.model, a.effort, empty, 600)
+            try:
+                out, err = BACKENDS[a.backend](prompt, a.model, a.effort, empty, 600)
+            except FileNotFoundError:
+                sys.exit(f"the {a.backend} command is not installed")
+            except subprocess.TimeoutExpired:
+                sys.exit(f"{a.backend} did not answer within 10 minutes")
         code = strip_fence(out)
         if "def test" not in code:
             sys.exit("no tests came back: " + (err or out)[-300:])
         with open(path, "w") as fh:
             fh.write(code)
 
-    data, err = run_detailed(path, root, package, sys.executable, 600)
+    try:
+        data, err = run_detailed(path, root, package, sys.executable, 600)
+    except RuntimeError as exc:
+        sys.exit(str(exc))
     if data is None:
         sys.exit("the tests did not run: " + err)
+    asked = os.path.abspath(a.package)
+    if os.path.isdir(asked):
+        asked = os.path.join(asked, "__init__.py")
+    if os.path.realpath(data["loaded"]) != os.path.realpath(asked):
+        sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
     bad = [t for t, ok in data["tests"].items() if not ok]
     print(f"{len(data['tests']) - len(bad)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")

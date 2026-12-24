@@ -2,8 +2,7 @@
 
 The edit is scoped to the target function's own source span, so an identical
 line elsewhere in the module is left alone. Nothing in the real installation
-is touched: each variant is a separate tree on sys.path, and the package's
-bulky data directory is symlinked rather than copied.
+is touched: each variant is a separate tree on sys.path.
 """
 
 import ast
@@ -35,7 +34,7 @@ def apply_fault(source, fault):
     return source[:start] + body.replace(fault.old, fault.new) + source[end:]
 
 
-def build(pkg_dir, out_dir, fault=None, data_dirs=("data",)):
+def build(pkg_dir, out_dir, fault=None):
     """Copy pkg_dir to out_dir/<pkgname>, optionally with one fault applied.
 
     Returns the directory to put on sys.path.
@@ -51,19 +50,8 @@ def build(pkg_dir, out_dir, fault=None, data_dirs=("data",)):
         _edit(out_dir, fault)
         return out_dir
 
-    def ignore(d, names):
-        rel = os.path.relpath(d, pkg_dir)
-        skip = {"__pycache__"}
-        if rel == ".":
-            skip |= {x for x in data_dirs if os.path.isdir(os.path.join(pkg_dir, x))}
-        return [n for n in names if n in skip]
-
-    shutil.copytree(pkg_dir, dest, ignore=ignore)
-    for d in data_dirs:
-        src = os.path.join(pkg_dir, d)
-        if os.path.isdir(src):
-            os.symlink(src, os.path.join(dest, d))
-
+    # data included: a link to it would let a test write to the installation
+    shutil.copytree(pkg_dir, dest, ignore=shutil.ignore_patterns("__pycache__"))
     _edit(out_dir, fault)
     return out_dir
 

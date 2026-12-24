@@ -154,6 +154,8 @@ The installed library is treated as correct and is never modified.""")
         return 0
     if not a.testfile or not a.package:
         ap.error("a test file and --package are required")
+    if os.sep in a.python:           # the tests run from another directory
+        a.python = os.path.abspath(a.python)
     if a.faults:
         wanted = a.faults.split(",")
         unknown = set(wanted) - {f.fid for f in faults}

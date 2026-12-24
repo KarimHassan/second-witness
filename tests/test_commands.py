@@ -9,8 +9,9 @@ import pytest
 
 from secondwitness import evaluate, gen, run, witness
 from secondwitness.faults import Fault
+from secondwitness.shadow import build
 
-DOCUMENTED = '''def area(w, h):
+DOCUMENTED = '''def area(w, h):  # hidden: adds
     """Area of a rectangle: w * h."""
     secret = w + h
     return secret
@@ -61,7 +62,8 @@ def test_the_author_never_sees_the_code(toy, author):
     witness.main(["toy.py", "", "area", "--model", "any"])
     prompt, directory = author[0]
     assert "Area of a rectangle" in prompt
-    assert "secret" not in prompt
+    assert "def area(w, h):" in prompt
+    assert "secret" not in prompt and "hidden" not in prompt
     assert directory == []
 
 
@@ -88,6 +90,22 @@ def test_the_copy_wins_over_an_installed_library(toy, tmp_path, monkeypatch):
     (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 7\n")
     data, err = run.run_detailed("t.py", str(toy), "toy", sys.executable, 60)
     assert err is None and list(data["tests"].values()) == [True]
+
+
+def test_a_namesake_beside_the_file_is_noticed(toy):
+    (toy / "toy").mkdir()
+    (toy / "toy" / "__init__.py").write_text("def area(w, h):\n    return w * h\n")
+    (toy / "t.py").write_text("from toy import area\n\ndef test_a():\n    assert area(3, 4) == 12\n")
+    with pytest.raises(SystemExit, match="the tests loaded"):
+        witness.main(["toy.py", "", "area", "--tests", "t.py"])
+
+
+def test_a_copy_shares_no_files_with_the_original(tmp_path):
+    (tmp_path / "pkg" / "data").mkdir(parents=True)
+    (tmp_path / "pkg" / "data" / "x.txt").write_text("original")
+    build(str(tmp_path / "pkg"), str(tmp_path / "out"))
+    (tmp_path / "out" / "pkg" / "data" / "x.txt").write_text("changed")
+    assert (tmp_path / "pkg" / "data" / "x.txt").read_text() == "original"
 
 
 @pytest.fixture
@@ -129,6 +147,8 @@ def test_pilot_check_notices_a_changed_verdict(catalogue, capsys):
     cells[0]["revealing"] = []
     (catalogue / "saved.json").write_text(json.dumps(cells))
     assert evaluate.main(args + ["--check", "saved.json"]) == 1
+    # writing over the baseline must not make it agree with itself
+    assert evaluate.main(args + ["--check", "saved.json", "--out", "saved.json"]) == 1
 
 
 def test_the_command_and_its_instruction_file():
