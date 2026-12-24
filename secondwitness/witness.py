@@ -132,9 +132,13 @@ def main(argv=None):
           f"(tests saved in {path})")
     print(f"checked: {source}")
     for t in bad:
-        said = [x[1:].strip() for x in data["detail"][t].splitlines() if x.startswith("E ")]
-        # the lines with values; when the code raised an error there may be none
-        said = [x for x in said if re.search(r"\d", x)] or [x for x in said if x]
+        detail = data["detail"][t].splitlines()
+        said = [x[1:].strip() for x in detail if x.startswith("E ")]
+        # the lines with values; numpy puts them further down, and when the code
+        # raised an error there may be none
+        said = ([x for x in said if re.search(r"\d", x)]
+                or [x.strip() for x in detail if re.search(r"\b(ACTUAL|DESIRED)\b", x)]
+                or [x for x in said if x])
         print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said[:3]))
     for what, tests in (("could not run", errors), ("were skipped", data["skipped"])):
         if tests:

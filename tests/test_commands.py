@@ -67,6 +67,15 @@ def test_an_error_in_the_code_is_named(toy, author, capsys):
     assert "AttributeError: 'int' object has no attribute 'size'" in capsys.readouterr().out
 
 
+def test_the_values_of_a_numpy_check_are_shown(toy, monkeypatch, capsys):
+    monkeypatch.setitem(gen.BACKENDS, "claude", lambda *_: (
+        "from numpy.testing import assert_allclose\nfrom toy import area\n\n"
+        "def test_product():\n    assert_allclose(area(3, 4), 12)\n", ""))
+    witness.main(["toy.py", "", "area", "--model", "any"])
+    out = capsys.readouterr().out
+    assert "ACTUAL: " in out and "DESIRED: " in out and "12" in out
+
+
 def test_the_author_never_sees_the_code(toy, author):
     witness.main(["toy.py", "", "area", "--model", "any"])
     prompt, directory = author[0]

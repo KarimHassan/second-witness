@@ -23,6 +23,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from .gen import BACKENDS
+from .merge import points
 from .witness import within
 
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
@@ -80,11 +81,24 @@ def one(job):
     return f"{label(module, function)}: {said[0] if said else 'no result'}"
 
 
+def failures(text):
+    """{what went wrong: [tests]} from what witness mode printed."""
+    block = text.split("\n\n", 1)[1] if "\n\n" in text else ""
+    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped))", "\n\n" + block)[0]
+    found = {}
+    for part in re.split(r"\n\n(?=  \S)", block):
+        if part.strip():
+            test, _, what = part.strip("\n").partition("\n")
+            found.setdefault(what.rstrip(), []).append(test.strip())
+    return found
+
+
 def report(package, chosen, runs, out, model):
     """Write report.md: the functions to look at first on top."""
     rows, failed = [], []
     for module, function in chosen:
-        name, results = label(module, function), []
+        name, results, wrong = label(module, function), [], {}
+        remarks = {mark: [] for mark, _ in LISTS}
         for n in range(1, runs + 1):
             stem = os.path.join(out, name, f"run_{n}")
             text = read(stem + ".txt")
@@ -92,35 +106,48 @@ def report(package, chosen, runs, out, model):
             if not said:
                 failed.append((name, n, (text.strip().splitlines() or ["nothing"])[-1]))
                 continue
-            tests = read(stem + ".py")
-            results.append((n, int(said[2]), text, {
-                mark: re.findall(rf"^# {mark}: *(.+)", tests, re.M) for mark, _ in LISTS}))
+            results.append((n, int(said[2])))
+            if int(said[2]):
+                for what, tests in failures(text).items():
+                    wrong.setdefault(what, []).append((n, tests))
+            for mark in remarks:
+                remarks[mark] += [(n, x.strip()) for x in
+                                  re.findall(rf"^# {mark}: *(.+)", read(stem + ".py"), re.M)]
         if results:
-            rows.append((sum(bool(r[1]) for r in results),
-                         sum(bool(r[3]["LOOKS WRONG"]) for r in results), name, results))
-    rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
+            merged = {mark: points(r) for mark, r in remarks.items()}
+            rows.append((sum(bool(bad) for _, bad in results),
+                         sum(len(p) == len(results) for p in merged["LOOKS WRONG"]),
+                         sum(len(p) < len(results) for p in merged["LOOKS WRONG"]),
+                         name, len(results), wrong, merged))
+    rows.sort(key=lambda r: (-r[0], -r[1], -r[2], r[3]))
     lines = [f"# Scan of {os.path.basename(package)}", "",
              f"{len(chosen)} functions, {runs} runs each, tests by {model}.", "",
              "Every line is a question for a person, not a verdict: the code, the test or the",
-             "documentation may be wrong. What comes back in every run is worth reading first.",
-             "Agreement does not show that a function is correct.", "",
-             "| Function | Runs that disagree | Runs that suspect the documentation |",
-             "|---|---|---|"]
-    lines += [f"| `{name}` | {bad} of {len(results)} | {doubt} of {len(results)} |"
-              for bad, doubt, name, results in rows]
-    for bad, doubt, name, results in rows:
-        if not bad and not doubt:
+             "documentation may be wrong. Read first what comes back in every run. Remarks that",
+             "seem to make the same point are shown once, in the words of the first run; the",
+             "saved test files hold all of them. Agreement does not show that a function is",
+             "correct.", "",
+             "| Function | Runs that disagree | Suspicions in every run | In some runs |",
+             "|---|---|---|---|"]
+    lines += [f"| `{name}` | {bad} of {ran} | {every} | {some} |"
+              for bad, every, some, name, ran, _, _ in rows]
+    for bad, every, some, name, ran, wrong, merged in rows:
+        if not bad and not every and not some:
             continue
         lines += ["", f"## `{name}`"]
-        for n, disagree, text, points in results:
-            if disagree or any(points.values()):
-                lines += ["", f"Run {n}: {COUNT.search(text)[0]} (`{name}/run_{n}.py`)"]
-            if disagree:
-                values = text.split("\n\n", 1)[1].split("\n\nThe author ")[0].strip("\n")
-                lines += ["", "```text", values, "```"]
-            for mark, title in LISTS:
-                if points[mark]:
-                    lines += ["", title + ":", ""] + [f"- {p}" for p in points[mark]]
+        if bad:
+            lines += ["", f"Tests disagree in {bad} of {ran} runs:", "", "```text"]
+            for what, found in wrong.items():
+                shown = [f"run {n}: {t}" for n, tests in found for t in tests]
+                lines += shown[:3]
+                if len(shown) > 3:
+                    lines.append(f"and {len(shown) - 3} more tests with the same message")
+                lines += [what, ""]
+            lines[-1] = "```"
+        for mark, title in LISTS:
+            if merged[mark]:
+                lines += ["", title + ":", ""]
+                lines += [f"- **{len(p)} of {ran}** {p[0][1]}" for p in merged[mark]]
     if failed:
         lines += ["", "## Runs without a result", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
@@ -193,7 +220,7 @@ def main(argv=None):
             print(f"[{i}/{len(jobs)}] {line}", flush=True)
     path, rows, failed = report(package, chosen, a.runs, out, a.model)
     print(f"\n{sum(bool(r[0]) for r in rows)} functions disagree with their tests in some run, "
-          f"{sum(bool(r[1]) for r in rows)} have documentation that looks wrong in some run")
+          f"{sum(bool(r[1]) for r in rows)} have documentation that looks wrong in every run")
     if failed:
         print(f"{len(failed)} runs gave no result. Give the same command again to repeat them.")
     print(f"report: {path}")

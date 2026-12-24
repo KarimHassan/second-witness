@@ -4,7 +4,7 @@ import os
 
 import pytest
 
-from secondwitness import scan
+from secondwitness import merge, scan
 
 PACKAGE = {
     "__init__.py": "",
@@ -68,8 +68,9 @@ def test_a_scan_is_reported_and_goes_on_where_it_stopped(toy, capsys):
     assert scan.main(ask) == 1
     assert calls(toy) == 4
     report = (toy / "witness_scan" / "report.md").read_text()
-    assert report.index("`shapes.area` | 2 of 2 | 2 of 2") < report.index("`shapes.edge` | 0 of 2 | 0 of 2")
-    assert "assert 7 == 12" in report and "- the word Area. I would expect Size." in report
+    assert report.index("`shapes.area` | 2 of 2 | 1 | 0") < report.index("`shapes.edge` | 0 of 2 | 0 | 0")
+    assert "run 1: test_product\nrun 2: test_product\n    assert 7 == 12" in report
+    assert report.count("**2 of 2** the word Area. I would expect Size.") == 1
     assert "## `shapes.edge`" not in report
 
     (toy / "witness_scan" / "shapes.edge" / "run_2.txt").unlink()
@@ -104,3 +105,24 @@ def test_what_cannot_work_is_refused_before_any_call(toy, ask):
     with pytest.raises(SystemExit):
         scan.main(ask)
     assert calls(toy) == 0
+
+
+def test_remarks_on_one_point_are_put_together():
+    found = merge.points([
+        (1, "the unit of A_flow is m, I would expect m^2, because it is an area"),
+        (1, "the example uses Re = 100000, which is turbulent"),
+        (2, "A_flow is given in m, but an area needs m^2"),
+        (3, "reference [2] is dated 2004 and 2000"),
+        (3, "A_flow in [m] should be [m^2] as it is an area")])
+    assert [[run for run, _ in point] for point in found] == [[1, 2, 3], [1], [3]]
+
+
+def test_two_remarks_of_one_run_stay_apart():
+    assert len(merge.points([(1, "the unit of w"), (1, "the unit of w")])) == 2
+    assert merge.points([]) == []
+
+
+def test_failures_with_one_message_are_put_together():
+    text = ("0 agree, 3 disagree (tests saved in x)\nchecked: y\n\n  test_a\n    boom 1\n\n"
+            "  test_b\n    boom 1\n\n  test_c\n    other\n\nThe author named nothing.\n")
+    assert scan.failures(text) == {"    boom 1": ["test_a", "test_b"], "    other": ["test_c"]}
