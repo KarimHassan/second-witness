@@ -1,0 +1,13 @@
+14 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], expected [m^2], since it is width times amplitude and m/A must be a mass flux.
+  - Dh is stated as 4*lambda/phi with lambda undefined, expected 4*amplitude/phi to match A_ch = 2*width*amplitude; reading lambda as the corrugation wavelength gives a wrong Dh.
+  - the example has Re_eq of about 3.6 and q = 100 kW/m^2, expected inputs within 2000 < Re_eq < 10000 and near 11-15 kW/m^2, since its result is an extrapolation far outside the correlation's basis.
+
+The author said this is not settled by what it was given:
+  - the area basis of q, and whether the heat flux should be per projected plate area or per developed (corrugated) area.
+  - the basis of m and A_channel_flow, and whether both are per single channel or totals over all parallel channels of this fluid.
+
+Wording only:
+  - "in a PHD with 2 channels", should be "in a PHE (plate heat exchanger) with 2 channels".

@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes give a range of 0.0021 ≤ eD ≤ 0.095, but neither the equation nor the signature uses roughness except through fd; I would expect the source to be checked on whether the 0.54-power term takes the roughness Reynolds number (e/D)·Re·(f/8)^0.5 instead of Re·(f/8)^0.5.
+  - the example uses Re=1E5, but the stated range is 10^4 ≤ Re ≤ 5E4; I would expect an in-range example, because this one demonstrates extrapolation.

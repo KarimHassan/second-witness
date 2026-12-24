@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+Wording only:
+  - the Notes describe Po as "Power / Rotational inertia", and rotational inertia has units of kg*m^2; it should read as power divided by the characteristic inertial power, rho*N^3*D^5.
+  - the equation uses D while the signature and parameter list use L; state that D = L or write the equation with L.

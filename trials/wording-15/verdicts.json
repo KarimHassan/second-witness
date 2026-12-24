@@ -1,0 +1,4083 @@
+{
+ "lines": {
+  "new-2-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S_1 is stated as 2*pi*D^2*f_d*alpha, but it should use alpha_1, because the dish cap depth is alpha_1*D; using the full-head alpha gives about 8.35 instead of 6.004 m^2 for the documented example.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-laminar_entry_Seider_Tate-5": {
+   "list": "WORDING",
+   "text": "\"this equation is provides very false results\" should be \"this equation provides very false results\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-S_isothermal_pipe_to_plane-1": {
+   "list": "LOOKS WRONG",
+   "text": "L=1 is said to give a \"dimensionless shape factor\" while S is documented in [m], I would expect S/L to be called the dimensionless (per unit length) value, because setting L to 1 m does not remove the unit.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-Q_weir_V_Shen-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Flows are lower than obtained by the curves at lmnoeng.com\", but I would expect the documented equation to give higher flows, because that calculator uses, as I recall, the Kindsvater-Shen form with the 8/15*sqrt(2) factor (about 0.754) that is absent here.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "Pr is bounded as \"no more than liquid metals\" with 0.7 < Pr < 16700, I would expect no such wording, because liquid metals have very low Pr (about 0.01) and high Pr corresponds to viscous oils.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-Nu_plate_Martin-0": {
+   "list": "LOOKS WRONG",
+   "text": "the 0.374 power is said to be regressed with the Martin (1999) friction factor, I would expect the 1996 formulation, because reference [1], which the function cites for the method, was published in 1996.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining and gives a total loss of 1 when every loss is 0.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Nu_Yamagata-0": {
+   "list": "LOOKS WRONG",
+   "text": "the leading constant is stated as 0.0138, I would expect 0.0135, because that is the value I recall for Yamagata et al. (1972); check the paper, since the example and these tests follow 0.0138 and passing them does not validate it.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-laminar_Q_const-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Many sources round to 4.36\" is stated alongside 4.354, but I would expect a value that rounds to 4.36 such as 48/11, because 4.354 rounds to 4.35.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-NTU_from_P_basic-2": {
+   "list": "WORDING",
+   "text": "\"a bounded solver is first use\" should be \"a bounded solver is first used\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-Nu_horizontal_plate_VDI-2": {
+   "list": "WORDING",
+   "text": "\"the equations there not quite the same\" should be \"the equations there are not quite the same\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-Nu_plate_Martin-0": {
+   "list": "LOOKS WRONG",
+   "text": "the VDI variant is said to increase the calculated friction slightly, but I would expect slightly lower values for Re >= 2000, because (1.8 log10(Re) - 1.5)^-2 is below 4*(1.56 ln(Re) - 3)^-2 and the other turbulent terms are equivalent; only the laminar branch (597 vs 4*149) is slightly higher.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Stokes-0": {
+   "list": "WORDING",
+   "text": "\"Stoke's law\" should be \"Stokes' law\" (or \"Stokes's law\"), since the name is Stokes.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Nu_plate_Martin-1": {
+   "list": "WORDING",
+   "text": "\"increases the calculated heat transfer friction slightly\", and the correction is \"increases the calculated friction factor, and so the heat transfer, slightly\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, but the Notes limit the method to 10^4 ≤ Re ≤ 5E4; I would expect an example inside that range or a wider stated range, since the example shows an extrapolation as normal use.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example has Re_eq of about 3.6 and G of 0.1 kg/m^2/s, I would expect inputs near 2000 < Re_eq < 10000 and G of 55 to 70, because it is far outside the stated validity and test conditions.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "C_D = 0.19*log10(Re) - 0.49 for 400000 < Re < 1000000; I expect 0.1*log10(Re) - 0.49 (from recollection of Clift's table, please check the book), because the documented form jumps from about 0.089 to 0.574 at Re = 400000, so passing tests in this range only show agreement with the docstring.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_plate_Martin-0": {
+   "list": "LOOKS WRONG",
+   "text": "chevron_angle is stated as valid from 0 to 90 degrees, but I would expect a narrower interior range, because sin(2*phi) makes the documented equation give Nu = 0 at both ends although a real channel still transfers heat.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "the multi-shell equation raises the first bracketed ratio to the power 2, but I expect the power n in both places, as in Bergman, because a fixed 2 is inconsistent with n shells and with the stated approach to counterflow as n grows.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-7": {
+   "list": "WORDING",
+   "text": "\"this equation is provides very false results\" should be \"this equation provides very false results\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is described as \"built-up backpressure; the increase in pressure during flow\", but the equations and the 101325 Pa default need the total absolute backpressure (superimposed plus built-up, plus atmospheric), and passing only the increase would undersize sub-critical cases.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Power_number-0": {
+   "list": "WORDING",
+   "text": "the Notes describe Po as \"Power / Rotational inertia\", and rotational inertia has units of kg*m^2; it should read as power divided by the characteristic inertial power, rho*N^3*D^5.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation is stated as L_total = 1 - [1 - prod(1 - L_i)], expected L_total = 1 - prod(1 - L_i), because the stated form returns the remaining fraction (two 10% losses give 0.81 instead of 0.19).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "for 400000 < Re < 1000000 the docstring states C_D = 0.19*log10(Re) - 0.49, but I would expect 0.1*log10(Re) - 0.49, because the stated form jumps from about 0.089 to 0.574 at Re = 400000, while 0.1 gives about 0.070 there.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354 is stated as theoretically derived, but I would expect 48/11 = 4.3636, the analytical result for fully developed laminar flow with uniform heat flux (4.354 may follow the VDI correlation constant, but it is not the exact solution).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is defined as built-up backpressure, the pressure increase during flow, but it should be the total absolute backpressure (superimposed plus built-up), as the atmospheric default implies; passing only the increase can give the wrong flow regime and area.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-laminar_entry_Seider_Tate-4": {
+   "list": "WORDING",
+   "text": "\"Seider\" in the function name, and \"Prandlt\" in the notes, should be \"Sieder\" and \"Prandtl\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, but I would expect the Kindsvater-Shen form Q = (8/15)*sqrt(2g)*C*tan(theta/2)*(h1+k)^2.5, because these C values appear to be discharge coefficients for that form, so the documented equation (and its example) would give flows about 33% too high; passing these tests does not show the flow is physically correct.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-S_isothermal_pipe_to_plane-1": {
+   "list": "WORDING",
+   "text": "\"an infinite plane\" does not say the plane's thermal condition, and it should read \"an infinite isothermal plane\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Nu_Yamagata-2": {
+   "list": "WORDING",
+   "text": "the Notes say [2] and [3] did not test or report the correlation, then say it ranked second best in them; the first two statements should cite the intended sources or be removed.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "\"Reynolds number should be less than 10000\", I would expect a laminar limit of about 2100-2300, because flows from there up to 10000 are transitional and this laminar correlation would give wrong Nu.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], but I would expect [m^2], since it is 2*width*amplitude and m/A must be a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-3": {
+   "list": "LOOKS WRONG",
+   "text": "\"no less than air and no more than liquid metals; 0.7 < Pr < 16700\" is stated; expected the upper end to refer to viscous liquids such as oils, because liquid metals have Pr far below 1 and are outside this range.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Nu_horizontal_plate_VDI-2": {
+   "list": "WORDING",
+   "text": "\"recommened\" should be \"recommended\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "Kd is 0.62 \"when used with a rupture disc\", but I would expect 0.975 for a relief valve with or without an upstream disc (with Kc for the combination), because API 520 uses 0.62 for sizing a rupture disk with no relief valve installed.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Nu_Yamagata-2": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes say [2] reported no results for the correlation, then give it a MAD of 11.5% in [2]; the two statements need reconciling or the database distinction made explicit.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Power_number-1": {
+   "list": "WORDING",
+   "text": "the equation uses D while the signature and parameter list use L; write the equation with L or state that D = L.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "Pr is bounded by \"no less than air and no more than liquid metals\", I would expect the upper end to be described as viscous oils, because liquid metals have very low Pr (of order 0.01), far below air.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], I would expect [m^2], because it is width times amplitude and m/A_flow must be a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-spectral_factor_sapm-0": {
+   "list": "LOOKS WRONG",
+   "text": "NaN airmass is documented to give 0, I would expect NaN, because the stated polynomial of NaN is undefined and 0 makes missing data look like a real total spectral loss.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], I would expect [m^2], because it is width times amplitude and G = m/A_flow is a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_Yamagata-2": {
+   "list": "WORDING",
+   "text": "the Notes say the correlation was \"not tested\" or had \"no results reported\" in [3] and [2], then report its ranking in both; the database citations should be corrected.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-h_boiling_Yan_Lin-2": {
+   "list": "LOOKS WRONG",
+   "text": "The example has Re_eq of about 3.6, G = 0.1 kg/m^2/s and q = 100 kW/m^2, I would expect inputs near 2000 < Re_eq < 10000, G of 55-70 and q of 11-15 kW/m^2, because its output is far outside the correlation's basis.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-SA_torispheroidal-1": {
+   "list": "LOOKS WRONG",
+   "text": "alpha = a/D_i is stated without defining a or saying how it relates to alpha_2, but I expect a to be defined as the full head depth (so alpha = alpha_2 for a full head), because S_1 and S_2 cannot otherwise be evaluated from D, f and k.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-convert-1": {
+   "list": "LOOKS WRONG",
+   "text": "`fix_n=True` \"often returns unrealistic values\", but I would expect \"always\" for n when b > 0, because a physical model reaches zero before 90 degrees only if n < 1.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "the approximate unmixed crossflow equation has exp[+Cr*NTU^0.78] - 1, I would expect exp[-Cr*NTU^0.78] - 1, because the stated sign makes the effectiveness negative for positive NTU and Cr.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-huld-0": {
+   "list": "WORDING",
+   "text": "\"G' < 20 W/m^2\" gives units to the dimensionless G', and should read \"G_{poa eff} < 20 W/m^2\" (that is, G' < 0.02).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_horizontal_plate_VDI-2": {
+   "list": "WORDING",
+   "text": "\"recommened\" should be \"recommended\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-effectiveness_from_NTU-2": {
+   "list": "WORDING",
+   "text": "\"at a specified heat capacity rate\" should be \"at a specified heat capacity rate ratio\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses inputs giving Re_eq of about 3.6 and Bo_eq of about 0.39, I would expect an example with Re_eq within 2000-10000 and a far smaller Bo_eq, because this one is far outside the stated validity of the method.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives Nu = 203.897 for buoyancy=True, but I expect 161.98; 203.897 is reproduced by using exponent +20/11 in f2 instead of -20/11, which points to a sign error in the Prandtl correction.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "the multi-shell equation squares the ratio in the numerator, I would expect the exponent n in both numerator and denominator, because the square is only right for n = 2 and does not tend to counterflow as n grows.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives Nu = 203.897 for Pr=5.54, Gr=3.21e8, buoyancy=True, I expect about 161.98, because VDI uses f2 = [1+(0.322/Pr)^(11/20)]^(-20/11) and 203.897 corresponds to an exponent of +20/11.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Xu_Fang-0": {
+   "list": "LOOKS WRONG",
+   "text": "the term 0.00775*x^-0.475*Fr^0.535*We^0.188 is inside (1-x^2.59)^0.632*[...], so phi_lo^2 grows without bound as x -> 0; I would expect it to approach 1 (liquid-only flow), so the exponent or form should be checked against the paper.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in [Pa], expected [K], because it is a saturation temperature and X1 and X3 are dimensionless only with kelvin.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-API520_A_g-2": {
+   "list": "LOOKS WRONG",
+   "text": "the equations use C and F2 without defining them, so the dependence on k and on P2/P1 is missing; the API 520 expressions for C and F2 and the critical pressure criterion should be stated.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is defined as the built-up backpressure, the increase in outlet pressure during flow; expected the total absolute backpressure (atmospheric plus superimposed plus built-up), as the 101325 Pa default and the P1-P2 term require.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-S_isothermal_pipe_to_plane-1": {
+   "list": "WORDING",
+   "text": "setting L = 1 is said to give a \"dimensionless shape factor\", and it would be clearer to call this the shape factor per unit length (S/L).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "\"Reynolds number should be less than 10000\", I would expect a laminar limit of about 2100-2300, because Re near 10000 is not laminar flow in a pipe.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "No lower limit on the entry-length group is stated; expected a condition such as (Re*Pr*D/L)^(1/3)*(mu/mu_w)^0.14 >= 2, because for long pipes the formula falls toward zero instead of the fully developed Nu (about 3.66 at constant wall temperature).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Clift-1": {
+   "list": "LOOKS WRONG",
+   "text": "C_D = 24/Re + 3/16 for Re < 0.01, Oseen's correction would be 24/Re*(1 + 3*Re/16) = 24/Re + 4.5, so check the constant against the book, although the effect is below 0.2% in this range.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-NTU_from_P_basic-1": {
+   "list": "LOOKS WRONG",
+   "text": "the counterflow equation is given for all R1, but it should also state NTU1 = P1/(1 - P1) at R1 = 1, because the written form divides by zero there.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-spectral_factor_sapm-1": {
+   "list": "WORDING",
+   "text": "\"SAPM spectral correction functions parameterises\" should be \"SAPM spectral correction function parameterises\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-API520_A_g-2": {
+   "list": "LOOKS WRONG",
+   "text": "the sub-critical equation is stated for every valve and has no Kb, but API 520 sizes balanced bellows valves in sub-critical flow with the critical equation and a manufacturer's Kb; following the text ignores that correction.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example is presented as a normal use, but it gives Fr_lo of about 1.06e-4 and rhog/rhol of 0.003125, and I would expect it to lie within the stated ranges (0.02 to 145 and 0.004 to 0.153) because both values fall below them.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "approximate unmixed crossflow is given with exp[+Cr NTU^0.78] - 1, expected exp[-Cr NTU^0.78] - 1, because the stated sign makes effectiveness negative and contradicts Incropera.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_plate_Martin-4": {
+   "list": "WORDING",
+   "text": "the 0.374 power is attributed to regression with the \"Martin (1999)\" friction factor, while reference [1], the source of the method, dates from 1996; the text should say how the two relate.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example has Re_eq of about 3.6 and G = 0.1 kg/m^2/s, but I would expect inputs within 2000 < Re_eq < 10000 and near the tested 55-70 kg/m^2/s, since it is far outside the correlation's stated basis.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_plate_Martin-0": {
+   "list": "LOOKS WRONG",
+   "text": "chevron_angle is allowed \"between 0 and 90\", but sin(2*phi) makes Nu go to zero at both ends; a narrower validity range (about 10 to 80 degrees) should be stated, since straight or fully transverse corrugations still transfer heat.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=100000, I would expect a laminar value, because it is turbulent and exceeds even the documented limit of 10000.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-laminar_entry_Seider_Tate-4": {
+   "list": "WORDING",
+   "text": "\"no less than air and no more than liquid metals\" should refer to viscous liquids such as oils at the upper end, since liquid metals have very low Pr.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354, described as theoretically derived and rounding to 4.36, should be Nu = 48/11 = 4.3636 because that is the analytical result for fully developed laminar pipe flow with constant heat flux, while 4.354 is about 0.22% lower and rounds to 4.35 (check the value printed in the cited VDI Heat Atlas against this derivation).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C about 0.58, I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C and k values are Kindsvater-Shen discharge coefficients, so the documented form (and the example built on it) gives flows about 1.33 times too high; these tests check agreement with the documented equation, not its physical correctness.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Nu_horizontal_plate_VDI-2": {
+   "list": "LOOKS WRONG",
+   "text": "the documentation is said to state the implemented equation, but it gives no Nusselt equation, coefficients or laminar-turbulent limit; these should be written out so the code can be checked against them.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-Nu_horizontal_plate_VDI-1": {
+   "list": "LOOKS WRONG",
+   "text": "the buoyancy-enhanced correlations are attributed to Stewartson (1958), but I understand that paper to be a theoretical laminar boundary-layer analysis, so I would not expect it to be the source of the VDI laminar and turbulent fits.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-API520_A_g-2": {
+   "list": "WORDING",
+   "text": "\"interlally\" should be \"internally\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in [Pa], expected [K], because it is a saturation temperature and the example passes 437.5 K.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "the general equation uses X3^0.371 (Cp*Tsat), I would expect X4^0.371 (Hvap), because X4 reproduces the 26722 example (X3 gives about 1.44e5) and matches the Stephan-Abdelsalam general correlation.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Nu_Yamagata-2": {
+   "list": "LOOKS WRONG",
+   "text": "T_b and T_w are annotated as int, but I would expect float, because they are temperatures in K and T_pc is annotated as float.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "for 400000 < Re < 1000000 the docstring gives C_D = 0.19 log10(Re) - 0.49, but I expect 0.1 log10(Re) - 0.49 (Clift et al.'s table as I recall it, not checked here), because at Re = 4e5 the preceding branch gives 0.089, against 0.070 with 0.1 and 0.574 with 0.19.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "default rhow=8.96 with unit kg/m^3 \"copper\", I would expect 8960 kg/m^3, because 8.96 is copper's density in g/cm^3 and it lowers the cryogenic X7^0.117 factor.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-effectiveness_from_NTU-2": {
+   "list": "WORDING",
+   "text": "\"at a specified heat capacity rate\" should read \"at a specified heat capacity rate ratio\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Power_number-0": {
+   "list": "WORDING",
+   "text": "the Notes describe Po as power divided by \"rotational inertia\", but rho*N^3*D^5 has units of power, so it should read as the ratio of applied power to the characteristic inertial power.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Nu_Yamagata-3": {
+   "list": "WORDING",
+   "text": "\"decrees Celsius\" should be \"degrees Celsius\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "rhow defaults to 8.96 kg/m^3, I would expect 8960 kg/m^3, because the stated copper density 8.96 is in g/cm^3.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_Yamagata-0": {
+   "list": "WORDING",
+   "text": "the Notes say [2] and [3] considered the correlation without testing it or reporting results, yet also rank it second best in them; correct the statements or their reference numbers.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-combine_loss_factors-1": {
+   "list": "LOOKS WRONG",
+   "text": "the documentation is said to cite the source paper, but the text given contains no citation, so the equation cannot be checked against a named source.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "\"Reynolds number should be less than 10000\" for a laminar correlation, I would expect a limit near 2300, since pipe flow above that is transitional or turbulent.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in [Pa], expected [K], because it is a saturation temperature and someone could pass a pressure.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Xu_Fang-0": {
+   "list": "LOOKS WRONG",
+   "text": "the term 0.00775*x^-0.475*Fr^0.535*We^0.188 grows without bound as x -> 0, so phi_lo^2 does not tend to 1; I would expect the all-liquid limit to recover dP_lo, so the exponent or form should be checked against the paper.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in Pa, I would expect K, because it is a saturation temperature.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Power_number-0": {
+   "list": "LOOKS WRONG",
+   "text": "Notes state Po = Power / \"Rotational inertia\", I would expect Power / (rho*N^3*D^5), or a ratio of resistance force to inertial force, because rotational inertia (kg*m^2) divided into power does not give a dimensionless number.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354 is stated as entirely theoretically derived, but I would expect 48/11 = 4.363636..., because that is the analytical solution for fully developed laminar pipe flow with constant heat flux (4.354 may come from the VDI developing-flow correlation).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Q_weir_V_Shen-2": {
+   "list": "WORDING",
+   "text": "\"h1/h2 <= 0.4 m\", should be \"h1/h2 <= 0.4\" because a ratio of heights has no unit (h2 and b should also be defined).",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "new-3-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes give a range 0.0021 ≤ eD ≤ 0.095, but neither the equation nor the signature includes eD; I would expect the roughness term to use e/D, likely as 0.155[(e/D) Re (f/8)^0.5]^0.54, because otherwise relative roughness enters only through fd.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-spectral_factor_sapm-3": {
+   "list": "WORDING",
+   "text": "\"The SAPM spectral correction functions parameterises\" should be \"The SAPM spectral correction function parameterises\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-API520_A_g-3": {
+   "list": "WORDING",
+   "text": "\"interlally\" should be \"internally\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "Kd = 0.62 is said to apply \"when used with a rupture disc\", but API 520 uses 0.975 for a PRV with or without a rupture disk (with Kc for the combination) and 0.62 for sizing a rupture disk with no PRV installed.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-NTU_from_P_basic-0": {
+   "list": "LOOKS WRONG",
+   "text": "the counterflow equation is given as the only analytical form, expected an added case NTU1 = P1/(1 - P1) for R1 = 1, because the stated expression is 0/0 there.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C about 0.58, I would expect Q = (8/15)*sqrt(2*g)*C*tan(theta/2)*(h1+k)^2.5, because the tabulated C and k match the Kindsvater-Shen effective discharge coefficients, so the documented form (and the example) is about 33% too high; passing these tests only shows agreement with the docstring, not physical correctness.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "the multi-shell equation raises the first bracket to the power 2, I would expect n, because Bergman et al. use n in both brackets and only that tends to counterflow as n grows, as the docstring claims.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Q_weir_V_Shen-1": {
+   "list": "WORDING",
+   "text": "\"h1/h2 <= 0.4 m\" gives a unit to a dimensionless ratio, and it should read \"h1/h2 <= 0.4\".",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "new-2-Stephan_Abdelsalam-4": {
+   "list": "WORDING",
+   "text": "the bubble diameter is written as D_d, d_B and D_b, and alpha is never defined; use one symbol and state alpha = k_L/(rho_L*C_p,L).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives 203.897 for buoyancy=True, but I expect 161.97 from 0.15*(Ra*f2)^(1/3); 203.9 is what results if f2 uses exponent +20/11 instead of -20/11, which suggests a sign error in the code.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Power_number-1": {
+   "list": "LOOKS WRONG",
+   "text": "the equation uses D while the signature and parameter list use L; I would expect one symbol (or a statement that D = L), because D is never defined.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "the notes say Re should be less than 10000, I would expect a laminar limit of about 2100-2300, because pipe flow above that is not laminar and the method is stated to be for laminar flow.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-laminar_entry_Seider_Tate-5": {
+   "list": "WORDING",
+   "text": "\"no more than liquid metals\" is misleading because liquid metals have very low Pr; the upper end of 16700 corresponds to very viscous liquids such as heavy oils.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example (x=0.4, rhol=800, rhog=2.5, m=1, D=0.3) is shown as ordinary use, but I would expect inputs inside the stated limits, since it gives Frlo of about 1.1e-4 (minimum 0.02) and rhog/rhol of 0.0031 (minimum 0.004).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-h_boiling_Yan_Lin-2": {
+   "list": "LOOKS WRONG",
+   "text": "D_h is written as 4*lambda/phi with lambda undefined, I would expect the amplitude symbol used for A_ch, because lambda commonly denotes corrugation wavelength.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Xu_Fang_voidage-1": {
+   "list": "LOOKS WRONG",
+   "text": "suitability is claimed for x from 0 to 1, but I would expect x = 0 to be excluded or defined as the limit alpha = 0, because the documented equation divides by x.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-6": {
+   "list": "WORDING",
+   "text": "\"Seider_Tate\" in the function name (and \"Prandlt\" in the Notes) are misspelled; they should be \"Sieder_Tate\" and \"Prandtl\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S_1 = 2*pi*D^2*f_d*alpha is stated, I expect S_1 = 2*pi*D^2*f_d*alpha_1, because the dish is a spherical cap of depth alpha_1*D, and using the full head depth gives about 8.35 m^2 for the example instead of 6.004 m^2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-estimate_voc-0": {
+   "list": "WORDING",
+   "text": "\"searches for ``i`` of ``v``\" reads as a slip, and should probably be \"searches for ``i`` or ``v``\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation L_total = 1 - [1 - prod(1 - L_i)], expected L_total = 1 - prod(1 - L_i), because the stated form reduces to the remaining fraction (a single 10% loss would give 0.9).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "Dh is given as 4*lambda/phi, I would expect 4*amplitude/phi, because A_ch = 2*width*amplitude gives that hydraulic diameter and lambda conventionally means the corrugation wavelength.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Nu_Yamagata-4": {
+   "list": "LOOKS WRONG",
+   "text": "T_b and T_w are annotated as int, but I would expect float, since they are temperatures in kelvin like T_pc.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-Q_weir_V_Shen-2": {
+   "list": "LOOKS WRONG",
+   "text": "the limit is written \"h1/h2 <= 0.4 m\", but I would expect \"h1/h2 <= 0.4\" with no unit, because a ratio of two lengths is dimensionless.",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "old-2-Q_weir_V_Shen-2": {
+   "list": "LOOKS WRONG",
+   "text": "\"h1/h2 <= 0.4 m\", I would expect \"h1/h2 <= 0.4\" with no unit, because a ratio of two lengths is dimensionless.",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "new-1-Q_weir_V_Shen-1": {
+   "list": "WORDING",
+   "text": "\"h1/h2 <= 0.4 m\" gives a unit to a dimensionless ratio (and h2 is undefined), it should read \"h1/h2 <= 0.4\", with h2 defined.",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "old-3-Xu_Fang_voidage-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses rhog=2.5 and rhol=800, I would expect a density ratio of at least 0.004, because rhog/rhol = 0.003125 is below the stated 0.004-0.153 range.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes allow Re < 10000 for a laminar correlation, I would expect a limit of about 2300 (pipe diameter basis), because flow above that is generally no longer laminar.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-S_isothermal_pipe_to_plane-0": {
+   "list": "WORDING",
+   "text": "the equation writes the distance as lowercase z, while the signature and parameter list call it Z.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation is Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, but I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because the listed C of about 0.58 matches the Kindsvater-Shen discharge coefficient Ce; as documented, flow is about 33% too high (1/0.754), and passing these tests does not show physical correctness.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-huld-0": {
+   "list": "WORDING",
+   "text": "\"G' < 20 W/m^2\" gives units to the dimensionless G'; it should read \"G < 20 W/m^2\" (that is, G' < 0.02).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_plate_Martin-3": {
+   "list": "WORDING",
+   "text": "\"increases the calculated heat transfer friction slightly\" should read \"increases the calculated heat transfer and friction slightly\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "Dh = 4*lambda/phi leaves lambda undefined (usually wavelength), I would expect 4*amplitude/phi, matching A_ch = 2*width*amplitude, or a wavelength could be passed in and give a wrong Dh.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-NTU_from_P_basic-1": {
+   "list": "WORDING",
+   "text": "\"subtype : float\" should be \"subtype : str\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-API520_A_g-3": {
+   "list": "WORDING",
+   "text": "C and F2 appear in the equations without definitions; give their formulas in terms of k and P2/P1, with the critical-flow criterion.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Stephan_Abdelsalam-4": {
+   "list": "WORDING",
+   "text": "the bubble diameter is written d_B, D_d and D_b, and these should be one symbol.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-combine_loss_factors-1": {
+   "list": "LOOKS WRONG",
+   "text": "the request says the documentation cites the source paper, expected a reference in the docstring, but none appears, so the equation cannot be checked against a named source.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354 is stated as theoretically derived, but I would expect 48/11 = 4.363636..., because solving the fully developed energy equation with a parabolic velocity profile and uniform wall heat flux gives that value (about 0.22% higher).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-spectral_factor_sapm-0": {
+   "list": "LOOKS WRONG",
+   "text": "NaN airmass is documented to give 0, but I would expect NaN, because the polynomial is undefined there and 0 makes missing data look like a real spectral factor.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation states L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the stated form reduces to the fraction remaining rather than the total loss (losses of 0.1 and 0.2 give 0.72 instead of 0.28).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S_1 = 2*pi*D^2*f_d*alpha is stated, but I expect 2*pi*D^2*f_d*alpha_1, because the spherical cap depth is alpha_1 and using the full depth gives about 8.35 m^2 for the example instead of 6.0039 m^2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the docstring equates 23.45 sin(2*pi/365*(n+284)) with -23.45 cos(2*pi/365*(n+10)), but they are not identical; the cosine form equals a sine with n+283.75, so it should use n+10.25 or be called approximate (they differ by up to about 0.1 degrees).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-NTU_from_P_basic-1": {
+   "list": "WORDING",
+   "text": "\"subtype : float\" should be \"subtype : str\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-h_boiling_Yan_Lin-5": {
+   "list": "WORDING",
+   "text": "\"in a PHD with 2 channels\", should be \"in a PHE (plate heat exchanger) with 2 channels\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-Nu_Yamagata-1": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes say [3] considered but did not test the correlation and also ranked it second best there, and say [2] reported no results while also giving an 11.5% MAD ranking from [2]; I would expect one consistent account of each source, possibly with different reference numbers.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Power_number-0": {
+   "list": "WORDING",
+   "text": "the Notes describe Po as power divided by \"rotational inertia\", which is not the denominator rho*N^3*D^5 (units of W); it should say \"characteristic inertial power\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S1 = 2*pi*D^2*f_d*alpha is stated, but the full head needs S1 = 2*pi*D^2*f_d*alpha_1 (with alpha = alpha_2 in S2), because the spherical dish ends at alpha_1 and using the total depth gives about 8.35 m^2 instead of 6.00 m^2 for the documented example.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_horizontal_plate_VDI-3": {
+   "list": "WORDING",
+   "text": "\"the equations there not quite the same\" should be \"the equations there are not quite the same\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "the general equation is stated with X3^0.371 (Cpl*Tsat), expected X4^0.371 (Hvap), because at q = h*Te the printed form gives about 46300 for the example instead of 26722.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Nu_Yamagata-3": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses T_pc = 600 K, but for supercritical water I would expect a value above the critical temperature of about 647 K, so the example is not a physical water state.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Power_number-1": {
+   "list": "WORDING",
+   "text": "the equation uses D while the signature and parameter list use L; state that D = L or write the equation with L.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-huld-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes give the low-irradiance limit as \"G' < 20 W/m^2\", I would expect \"G_poa_eff < 20 W/m^2\" or \"G' < 0.02\", because G' is defined as G/1000 and is dimensionless.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Clift-1": {
+   "list": "LOOKS WRONG",
+   "text": "for Re < 0.01 the docstring states C_D = 24/Re + 3/16, but I would expect 24/Re*(1 + 3*Re/16) = 24/Re + 4.5, because that is the Oseen correction and it meets the next range at Re = 0.01 (about 2404.5, versus 2400.19 as stated).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives 203.897 for buoyancy=True, I expect about 161.97; 203.897 matches 0.15*(Ra/f2)^(1/3), which suggests the Prandtl correction is inverted (exponent +20/11 instead of -20/11).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Q_weir_V_Shen-2": {
+   "list": "LOOKS WRONG",
+   "text": "\"h1/h2 <= 0.4 m\" gives a unit of metres, but I would expect no unit, because a ratio of two lengths is dimensionless.",
+   "sorted": [
+    "number",
+    "wording"
+   ]
+  },
+  "old-2-laminar_Q_const-2": {
+   "list": "LOOKS WRONG",
+   "text": "Bergman et al. [2] is cited for Nu = 4.354, but I would expect that text to give Nu = 48/11, printed as 4.36, so it would not support the stated constant; VDI [3] may be the only source of 4.354 and should be checked.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-laminar_Q_const-1": {
+   "list": "WORDING",
+   "text": "\"fully thermally and hydraulically developed and flows\" should be \"fully thermally and hydraulically developed flows\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=100000, I would expect a laminar value, because it breaks both the stated limit of 10000 and the laminar regime.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, I would expect a value within the stated range 10^4 ≤ Re ≤ 5E4, because as written the example extrapolates to twice the upper limit.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes give a range of 0.0021 ≤ eD ≤ 0.095, but neither the equation nor the signature uses roughness except through fd; I would expect the source to be checked on whether the 0.54-power term takes the roughness Reynolds number (e/D)·Re·(f/8)^0.5 instead of Re·(f/8)^0.5.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Nu_Yamagata-1": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes say [3] considered the correlation but did not test it, then say it was second best in that database; one of these statements (or its reference number) should be corrected.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is described as \"built-up backpressure; the increase in pressure\", but it should be the total absolute backpressure (atmospheric + superimposed + built-up), as the 101325 Pa default and P1 - P2 imply; passing only the increase gives a wrong flow regime and area.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-NTU_from_P_basic-2": {
+   "list": "WORDING",
+   "text": "the counterflow equation is shown without its R1 = 1 case; add the limit NTU1 = P1/(1 - P1).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Q_weir_V_Shen-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Flows are lower than obtained by the curves\" at lmnoeng, expected agreement with the Kindsvater-Shen method or an explained difference, because the documented equation omits the factor (8/15)*sqrt(2) = 0.754 and so should give higher flows than that method, not lower.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the sine form (n+284) is stated equal to -23.45 cos(2*pi/365*(n+10)), but I would expect \"approximately equal\" or n+283.75 in the sine form, because they differ by a 0.25-day phase, up to about 0.10 degrees (at n=81 sine gives 0, cosine gives -0.101 degrees).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the docstring states 23.45 sin(2π(n+284)/365) equals -23.45 cos(2π(n+10)/365), but the cosine form equals a sine with offset 283.75, not 284, so the two differ by a quarter day (up to about 0.1 degree); they should be described as approximations, and these tests use the sine form.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_Yamagata-1": {
+   "list": "WORDING",
+   "text": "\"decrees Celsius\" should be \"degrees Celsius\", and the signature's `int` hint for T_b and T_w should be `float`, as documented.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-SA_torispheroidal-1": {
+   "list": "LOOKS WRONG",
+   "text": "alpha = a/D_i is stated with \"a\" never defined, I expect alpha = alpha_2 for a full head, because alpha is the liquid-depth variable of the partial-fill equations and the full head depth is alpha_2*D.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example (m=1, D=0.3, rhol=800) is presented as normal use, I would expect inputs inside the claimed range, because its Fr_lo is about 1.06e-4, far below the stated minimum of 0.02.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], I would expect [m^2], because it is a flow area (2*width*amplitude) and m/A_flow must be a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "C_D = 0.19*log10(Re) - 0.49 for 400000 < Re < 1000000, I would expect a value continuing from about 0.09 (I recall 0.19 - 4e4/Re, so check the book), because the stated form jumps from 0.089 to 0.574 at Re = 400000 and undoes the drag crisis.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives 203.897 for buoyancy=True, but VDI gives 161.97; 203.897 is reproduced by using exponent +20/11 in f2 instead of -20/11, so the code behind the example likely has this sign error.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-API520_A_g-4": {
+   "list": "WORDING",
+   "text": "\"Units are interlally kg/hr\" should read \"Units are internally kg/hr\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=100000, I would expect a laminar value, since this is above both the stated limit of 10000 and the laminar range.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-SA_torispheroidal-1": {
+   "list": "LOOKS WRONG",
+   "text": "alpha = a/D_i is stated with \"a\" never defined, I would expect alpha = alpha_2 for a full head, because the equations were adapted to the whole head, whose depth ratio is alpha_2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Power_number-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes state Po = Power / Rotational inertia, I would expect power divided by the characteristic inertial power rho*N^3*D^5 (or drag force over inertial force), because rotational inertia has units kg*m^2 and that ratio is not dimensionless.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation is L_total = 1 - [1 - Π(1 - L_i)], I would expect L_total = 1 - Π(1 - L_i), because the stated form reduces to the remaining fraction Π(1 - L_i), not the total loss (the tests use the expected form).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-laminar_Q_const-1": {
+   "list": "WORDING",
+   "text": "\"thermally and hydraulically developed and flows\", should be \"thermally and hydraulically developed flows\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-NTU_from_P_basic-1": {
+   "list": "LOOKS WRONG",
+   "text": "`subtype : float` is stated, expected `str`, because every listed value is a string.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-SA_torispheroidal-1": {
+   "list": "LOOKS WRONG",
+   "text": "alpha = a/D_i is given without defining a, but a full head needs a = alpha_2*D_i (the total head depth), which the documentation should state.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "C_D = 0.19*log10(Re) - 0.49 for 4e5 < Re < 1e6, I would expect 0.1*log10(Re) - 0.49 (Clift et al. as I recall it), since at Re=4e5 the stated form jumps from about 0.089 to 0.574; the tests for this range follow the documentation, so passing them does not show it is right.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "the multi-shell equation raises the numerator ratio to the power 2, expected the power n as in the denominator, because as printed it is only right for two shells.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "Kd is 0.62 \"when used with a rupture disc\", I would expect 0.62 only when no relief valve is installed and the rupture disk alone is sized, because API 520 keeps 0.975 for a valve with a disk (which is covered by Kc).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_Yamagata-3": {
+   "list": "WORDING",
+   "text": "\"decrees Celsius\" should be \"degrees Celsius\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-convert-0": {
+   "list": "LOOKS WRONG",
+   "text": "fix_n=True is said to give the physical model the same x-intercept as ASHRAE, but I expect no such match, since ASHRAE reaches zero at arccos(b/(1+b)) (87.3 deg for b=0.05) while the physical model with n>1 reaches zero only at 90 deg.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses x=0.4, rhol=800, rhog=2.5, m=1, D=0.3 as an illustration of the method, I would expect inputs inside the stated ranges, because these give Frlo of about 1.06e-4 (range 0.02 to 145) and rhog/rhol of 0.0031 (range 0.004 to 0.153).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-NTU_from_P_basic-1": {
+   "list": "WORDING",
+   "text": "\"a bounded solver is first use\" in the Notes, it should be \"a bounded solver is first used\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-Nu_Yamagata-1": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes say [3] considered the correlation but did not test it, then say it was second best in [3]'s database; I would expect only one of these, because they contradict each other.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "the default rhow is 8.96 kg/m^3, I would expect 8960 kg/m^3, because 8.96 is the density of copper in g/cm^3 and this changes X7 in the cryogenic correlation.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-huld-1": {
+   "list": "WORDING",
+   "text": "\"\\log\" does not name its base; it should be written \"\\ln\", the natural logarithm used by Huld et al.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-SA_torispheroidal-1": {
+   "list": "WORDING",
+   "text": "the equations use f_d and f_k while the parameters are named f and k, so the docstring should state that f_d = f and f_k = k.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Nu_Yamagata-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses T_pc=600 K and Pr_pc=1.5 for a method built on supercritical water, but water's pseudocritical temperature lies above its critical temperature of 647 K and Pr there is well above 1.5, so these inputs should not be copied as typical values.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-spectral_factor_sapm-2": {
+   "list": "WORDING",
+   "text": "\"Potovoltaic\" in reference [3] should be \"Photovoltaic\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "the multiple-shell equation raises the numerator ratio to the power 2, expected power n as in the denominator, because the stated form is only right for n = 2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Q_weir_V_Shen-1": {
+   "list": "LOOKS WRONG",
+   "text": "the notes say flows are lower than the LMNO Engineering curves, but I would expect the documented equation to give higher flows if those curves use Kindsvater-Shen with the 8/15*sqrt(2) factor.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_Yamagata-0": {
+   "list": "LOOKS WRONG",
+   "text": "the leading constant is stated as 0.0138, but I expect 0.0135 from my recollection of Yamagata et al. (1972) as quoted in reviews; if so, every Nu is about 2.2% high, so check the paper (these tests follow the documented 0.0138).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-spectral_factor_sapm-2": {
+   "list": "WORDING",
+   "text": "\"The SAPM spectral correction functions parameterises\" should read \"The SAPM spectral correction function parameterises\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S_1 = 2*pi*D^2*f_d*alpha with alpha = a/D_i, expected S_1 = 2*pi*D^2*f_d*alpha_1 and alpha = alpha_2 in S_2 for a full head, because the crown ends at depth alpha_1 and using the full depth for S_1 counts too much area.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_horizontal_plate_VDI-3": {
+   "list": "WORDING",
+   "text": "\"the equations there not quite the same\" should be \"the equations there are not quite the same\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=100000, I would expect a laminar value such as Re=1000, because it is turbulent and also exceeds the documented limit of 10000.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "Pr is to be \"no more than liquid metals\" yet below 16700, I would expect that phrase to be removed or replaced with viscous oils, since liquid metals have very low Pr (well below 0.7).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-huld-0": {
+   "list": "WORDING",
+   "text": "\"G' < 20 W/m^2\" gives units to the dimensionless G', and should read \"G_poa eff < 20 W/m^2\" (that is, G' < 0.02).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-NTU_from_P_basic-0": {
+   "list": "LOOKS WRONG",
+   "text": "`subtype : float` is stated in the Parameters section, but it should be `str`, since the signature and the listed values are all strings.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-Q_weir_V_Shen-2": {
+   "list": "WORDING",
+   "text": "\"Most of these type of weir are 90 degrees\", it should read \"Most weirs of this type are 90 degrees\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Stokes-0": {
+   "list": "WORDING",
+   "text": "\"Stoke's law\", it should read \"Stokes' law\" (the law is named after George Stokes).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "The example uses Re=100000 for this laminar method; expected a laminar value such as Re=1000, because the documented input is turbulent and exceeds even the stated limit of 10000.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-turbulent_Gowen_Smith-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, but the stated range is 10^4 ≤ Re ≤ 5E4; I would expect an in-range example or a different upper limit, since the two do not agree.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-laminar_Q_const-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Many sources round to 4.36\" is stated about 4.354, but 4.354 rounds to 4.35; 4.36 is the rounding of 48/11 = 4.3636.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "The approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], but it should be exp[-Cr*NTU^0.78]; as written the effectiveness is negative for positive NTU and Cr.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-spectral_factor_sapm-0": {
+   "list": "LOOKS WRONG",
+   "text": "reference [3] says \"Potovoltaic Specialists Conference\", I would expect \"Photovoltaic Specialists Conference\", as this is a misspelling in the conference name.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Q_weir_V_Shen-2": {
+   "list": "WORDING",
+   "text": "h2 and b appear in the limits without definitions, and they should be defined (presumably the notch height above the channel bed and the channel width).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "Kd = 0.62 is given for use \"with a rupture disc\", but API 520 uses 0.62 for sizing a rupture disk device without a PRV; a PRV with an upstream disk keeps Kd = 0.975 and uses Kc, so following the text oversizes the area by about 57%.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Power_number-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes give Po = Power / \"Rotational inertia\"; I would expect power divided by a characteristic inertial power (rho*N^3*D^5), because rotational inertia has units of kg*m^2 and the ratio would not be dimensionless.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354 is stated, but 48/11 = 4.364 is expected, because that is the analytical uniform-heat-flux result (and it rounds to the 4.36 the Notes mention, whereas 4.354 rounds to 4.35).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "rhow defaults to 8.96 and is labelled kg/m^3 copper, expected 8960, because 8.96 is in g/cm^3 and lowers cryogenic h by a factor of 1000^0.117 = 2.24.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-S_isothermal_pipe_to_plane-0": {
+   "list": "WORDING",
+   "text": "\"Length `L` must be provided, but can be set to 1\" conflicts with the signature's default, and should read \"Length `L` is optional and defaults to 1\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-convert-1": {
+   "list": "LOOKS WRONG",
+   "text": "fixing n is said to improve the fit, but minimizing the same sum with n held fixed cannot reach a lower value than minimizing with n free, so at most it could help the numerical optimizer.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example is presented as ordinary use, I would expect inputs inside the stated range, because it gives Re_eq of about 3.6 (claimed range 2000-10000) and G = 0.1 kg/m^2/s (data taken at 55 and 70).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses x=0.4, rhol=800, rhog=2.5, m=1, D=0.3, but I would expect inputs within the stated ranges, because it gives Frlo of about 1.1e-4 (minimum 0.02) and rhog/rhol of 0.0031 (minimum 0.004).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the docstring states 23.45 sin(2*pi/365 (n+284)) = -23.45 cos(2*pi/365 (n+10)), but these are not equal; the cosine form equals a sine with n+283.75 (a shift of 365/4 = 91.25 days), so the two differ by up to about 0.1 degrees and should be described as approximations of each other or made consistent.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-h_boiling_Yan_Lin-2": {
+   "list": "LOOKS WRONG",
+   "text": "Dh is given as 4*lambda/phi, I would expect 4*amplitude/phi (or an explicit definition of lambda as the amplitude), because lambda commonly denotes corrugation wavelength and A_ch is written in terms of amplitude.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Xu_Fang-0": {
+   "list": "WORDING",
+   "text": "\"Calculates two-phase pressure drop\", the cited correlation and equation give the two-phase frictional pressure drop only.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, expected Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C values are Kindsvater-Shen discharge coefficients, so the stated form (and the example built on it) gives flows about 33% too high and conflicts with the note that flows are lower than the lmnoeng curves.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Nu_horizontal_plate_VDI-1": {
+   "list": "WORDING",
+   "text": "\"recommened\" should be \"recommended\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is called the built-up backpressure, \"the increase in pressure during flow\", but I would expect total absolute backpressure (superimposed plus built-up), because the equation uses P1 - P2 with absolute P1 and the default P2 is atmospheric pressure.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Clift-0": {
+   "list": "LOOKS WRONG",
+   "text": "Cd = 0.19*log10(Re) - 0.49 for 400000 < Re < 1e6, I would expect 0.1*log10(Re) - 0.49 (Clift et al. Table 5.2 as I recall it), because at Re = 4e5 the documented form jumps from 0.089 to 0.574 while 0.1 gives 0.070; a pass of the last test shows agreement with the docstring only, so check the source.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Stephan_Abdelsalam-4": {
+   "list": "WORDING",
+   "text": "the diameter is written as D_d, D_b and d_B, and K_L appears for k_L; use one symbol for each quantity.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-laminar_Q_const-2": {
+   "list": "WORDING",
+   "text": "\"Perry`s\" should be \"Perry's\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-S_isothermal_pipe_to_plane-0": {
+   "list": "WORDING",
+   "text": "the parameter is named `Z` but the equation writes `z`, and the equation should use the same symbol (or state that they are the same).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-S_isothermal_pipe_to_plane-0": {
+   "list": "LOOKS WRONG",
+   "text": "the description says length L \"must be provided\", but the signature and parameter list make it optional with default 1; I would expect it to be described as optional, since the two statements contradict each other.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-1-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "the approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], I would expect exp[-Cr*NTU^0.78], because as written the outer exponent is positive and the effectiveness is negative (Incropera has the minus sign).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-h_boiling_Yan_Lin-0": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], expected [m^2], since it is width times amplitude and m/A must be a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "No lower limit is given on (Re*Pr*Di/L)^(1/3)*(mu/mu_w)^0.14, I would expect the usual condition that it be at least about 2, because for long pipes the formula falls below the fully developed value (3.66 at constant wall temperature).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-combine_loss_factors-0": {
+   "list": "LOOKS WRONG",
+   "text": "the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining (a single 0.1 loss would give 0.9 instead of 0.1).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-API520_A_g-2": {
+   "list": "LOOKS WRONG",
+   "text": "the sub-critical F2 equation is presented for any valve, but API 520 applies it to conventional and pilot-operated valves, while balanced bellows valves in sub-critical flow are sized with the critical-flow equation and Kb.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "Kd is said to be 0.62 \"when used with a rupture disc\", but I expect 0.975 for a relief valve with or without a disk (with Kc applied) and 0.62 only for sizing a rupture disk with no relief valve, so following the text oversizes the area by a factor of 0.975/0.62.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-convert-0": {
+   "list": "LOOKS WRONG",
+   "text": "`xtol` is \"passed to scipy.optimize.minimize\", but I would expect it to be described as a solver option (`options={'xtol': ...}`), because `minimize` has no `xtol` argument and not every method accepts that option.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Q_weir_V_Shen-0": {
+   "list": "LOOKS WRONG",
+   "text": "Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, expected Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because the tabulated C and k are Kindsvater-Shen effective discharge coefficients and head corrections, so the documented form (and the example) gives flows about 1.33 times too high.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature used in q*Dd/(kl*Tsat) and Cpl*Tsat*Dd^2/alpha^2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-convert-0": {
+   "list": "LOOKS WRONG",
+   "text": "`fix_n=True` is said to give the physical model the same x-intercept as ASHRAE, but I would expect this to be impossible, since ASHRAE reaches zero at arccos(b/(1+b)) (87.3 deg for b=0.05) while the Fresnel physical model with n>1 reaches zero only at 90 deg.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "the general equation uses X3^0.371 (Cp*Tsat), expected X4^0.371 (Hvap), because only X4 reproduces the documented example of 26722 while X3 gives about 46270.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-h_boiling_Yan_Lin-2": {
+   "list": "LOOKS WRONG",
+   "text": "the example has Re_eq of about 3.6 and q = 100 kW/m^2, expected inputs within 2000 < Re_eq < 10000 and near 11-15 kW/m^2, since its result is an extrapolation far outside the correlation's basis.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Xu_Fang_voidage-2": {
+   "list": "LOOKS WRONG",
+   "text": "x is said to be valid from 0 to 1, but the equation divides by x, so x = 0 needs a stated limit (alpha = 0) or should be excluded.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Nu_Yamagata-0": {
+   "list": "LOOKS WRONG",
+   "text": "the leading constant is stated as 0.0138, but I would expect 0.0135, the value I recall for Yamagata et al. (1972) in published reviews; the example and these tests follow 0.0138, so passing them does not validate it against the paper, which should be checked.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "rhow defaults to 8.96 kg/m^3, expected 8960 kg/m^3 for copper, because 8.96 is the value in g/cm^3 and lowers cryogenic h by a factor of 1000^0.117, about 2.24.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-S_isothermal_pipe_to_plane-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses D=1, Z=100, L=3, I would expect a length far greater than the diameter and depth, because the Notes require L much larger than D and this two-dimensional result neglects end effects.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-spectral_factor_sapm-1": {
+   "list": "LOOKS WRONG",
+   "text": "reference [3] says \"Potovoltaic Specialists Conference\", where \"Photovoltaic Specialists Conference\" is expected, because it is a misspelling of the conference name.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-Nu_horizontal_plate_VDI-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives Nu = 203.897 for buoyancy=True, but I expect 161.97 from 0.15*(Ra*f2)^(1/3); 203.897 is what results if f2 has exponent +20/11 instead of -20/11, which points to a sign error.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-NTU_from_P_basic-0": {
+   "list": "LOOKS WRONG",
+   "text": "`subtype : float` is stated in Parameters, but it should be `str`, because the signature and the listed options are strings.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-estimate_voc-0": {
+   "list": "WORDING",
+   "text": "\"bounding searches for ``i`` of ``v``\" reads as a slip, and should be \"bounding searches for ``i`` or ``v``\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-laminar_Q_const-0": {
+   "list": "LOOKS WRONG",
+   "text": "Nu = 4.354 is stated as theoretically derived, but I expect 48/11 = 4.363636 for fully developed laminar pipe flow at constant heat flux (about 0.22% higher; it rounds to 4.36, whereas 4.354 rounds to 4.35), so the constant should be checked against the derivation and the cited VDI text even though the tests above assert the documented 4.354.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Xu_Fang_voidage-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example has rhog/rhol = 2.5/800 = 0.003125, but the stated range is 0.004 to 0.153, so an example inside that range would be expected.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-laminar_entry_Seider_Tate-2": {
+   "list": "LOOKS WRONG",
+   "text": "no lower limit is given for the entry-region group, I would expect (Re*Pr*D/L)^(1/3)*(mu/mu_w)^0.14 of at least about 2, because for long pipes the equation falls below the fully developed laminar value (Nu = 3.66 at constant wall temperature).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-API520_A_g-0": {
+   "list": "LOOKS WRONG",
+   "text": "Kd is said to be 0.62 \"when used with a rupture disc\"; expected 0.975 for a relief valve with or without an upstream disc (with Kc for the combination) and 0.62 only for sizing a rupture disk without a relief valve, otherwise the area is heavily oversized and the disc is penalised twice.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Nu_horizontal_plate_VDI-1": {
+   "list": "LOOKS WRONG",
+   "text": "the buoyancy-enhanced correlations are attributed to Stewartson (1958), but I understand that paper to be a laminar boundary-layer analysis, so it would not be the source of the turbulent equation or the VDI Prandtl correction.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-huld-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes say power may be negative for \"G' < 20 W/m^2\", but I would expect \"G_poa_eff < 20 W/m^2\" (G' < 0.02), because G' = G/1000 is dimensionless.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-API520_A_g-3": {
+   "list": "LOOKS WRONG",
+   "text": "C and F2 are used but never defined, so k appears in neither equation; their formulas in k and P2/P1, and the critical pressure criterion that selects the equation, should be stated, since the area cannot be computed without them.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-SA_torispheroidal-0": {
+   "list": "LOOKS WRONG",
+   "text": "S_1 = 2*pi*D^2*f_d*alpha is stated, I would expect S_1 = 2*pi*D^2*f_d*alpha_1 for a full head, because the spherical crown ends at alpha_1 and using the full depth counts part of the knuckle height as sphere.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-huld-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes state \"G' < 20 W/m^2\", but I would expect \"G_poa eff < 20 W/m^2\" (or G' < 0.02), because G' is defined as G_poa eff / 1000 and is dimensionless.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Nu_Yamagata-2": {
+   "list": "LOOKS WRONG",
+   "text": "T_b and T_w are annotated as int, I would expect float, because they are temperatures in kelvin and T_pc is annotated as float.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-turbulent_Gowen_Smith-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, I would expect a value within the stated 10^4 ≤ Re ≤ 5E4, because the example as given extrapolates to twice the upper limit.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_plate_Martin-0": {
+   "list": "LOOKS WRONG",
+   "text": "chevron_angle is stated as valid between 0 and 90, I would expect a narrower usable range or a warning about the ends, because sin(2*phi) in the documented equation drives Nu to zero at both 0 and 90 degrees, although a flowing channel still transfers heat.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Nu_Yamagata-0": {
+   "list": "LOOKS WRONG",
+   "text": "the leading constant is stated as 0.0138, but I would expect 0.0135, as I recall it from Yamagata et al. (1972); the docstring example and these tests follow 0.0138, so passing them does not verify it against the paper.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Nu_plate_Martin-2": {
+   "list": "WORDING",
+   "text": "\"increases the calculated heat transfer friction slightly\", it should read \"increases the calculated friction factor, and so the heat transfer, slightly\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-Power_number-1": {
+   "list": "WORDING",
+   "text": "the equation uses D while the signature and parameter list use L, so it should state that D = L or use one symbol.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-convert-0": {
+   "list": "LOOKS WRONG",
+   "text": "fix_n=True is said to give the physical model the ASHRAE x-intercept, but I expect this to be impossible: ASHRAE with b > 0 reaches zero at acos(b/(1+b)) < 90 deg, while the physical equations with n > 1 stay positive until 90 deg.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "the approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], but I expect exp[-Cr*NTU^0.78], as in Bergman, because the positive sign makes the outer exponent positive and the effectiveness negative.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-NTU_from_P_basic-0": {
+   "list": "WORDING",
+   "text": "\"subtype : float\" in the Parameters section, it should be \"subtype : str\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-1-laminar_entry_Seider_Tate-1": {
+   "list": "LOOKS WRONG",
+   "text": "The example uses Re=100000, I would expect a laminar Re such as 1000, because this input is turbulent and exceeds even the documented limit of 10000.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-S_isothermal_pipe_to_plane-0": {
+   "list": "LOOKS WRONG",
+   "text": "setting L = 1 is said to give a dimensionless shape factor, but S is documented in metres; I would expect \"S per unit length, S/L, is dimensionless\", since L = 1 m leaves the unit unchanged.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Nu_Yamagata-0": {
+   "list": "LOOKS WRONG",
+   "text": "the leading constant is stated as 0.0138, but I recall Yamagata et al. (1972) and reviews quoting it giving 0.0135; if so, every Nu is about 2.2% high (the docstring example and these tests use 0.0138, so check the paper).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-Q_weir_V_Shen-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Flows are lower than obtained by the curves at lmnoeng.com\", I would expect agreement if those curves use Kindsvater-Shen, and the documented equation without 8/15*sqrt(2) would give higher flows than that standard form, not lower.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-Stephan_Abdelsalam-2": {
+   "list": "LOOKS WRONG",
+   "text": "an IndexError is documented for an unknown correlation in a dictionary, I would expect KeyError (or ValueError), because a failed dictionary lookup does not raise IndexError.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-combine_loss_factors-2": {
+   "list": "WORDING",
+   "text": "\"resampled to match the index\" suggests aggregation over intervals, but the fill methods describe reindexing; say \"reindexed to the index parameter\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-laminar_entry_Seider_Tate-0": {
+   "list": "LOOKS WRONG",
+   "text": "\"Reynolds number should be less than 10000\" for a laminar correlation; expected a limit of about 2100-2300, because pipe flow above this is no longer laminar.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-3-turbulent_Gowen_Smith-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, but the stated range is 10^4 ≤ Re ≤ 5E4; I would expect an in-range example, because this one demonstrates extrapolation.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the docstring equates 23.45 sin(2π(n+284)/365) with -23.45 cos(2π(n+10)/365), but I would expect an exact identity to need n+10.25 in the cosine (or to be labelled approximate), because the phases differ by 0.25 day, up to about 0.10 degrees; these tests follow the sine form.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-spectral_factor_sapm-2": {
+   "list": "WORDING",
+   "text": "\"Potovoltaic\" in reference [3] should be \"Photovoltaic\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-spectral_factor_sapm-1": {
+   "list": "WORDING",
+   "text": "\"IEEE Potovoltaic Specialists Conference\" should read \"IEEE Photovoltaic Specialists Conference\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-3-laminar_Q_const-1": {
+   "list": "LOOKS WRONG",
+   "text": "\"Many sources round to 4.36\" presents 4.36 as a rounding of 4.354, but 4.354 rounds to 4.35, while 4.36 is the rounding of 48/11.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-combine_loss_factors-1": {
+   "list": "LOOKS WRONG",
+   "text": "the task says the documentation cites the source paper, I would expect a reference in the docstring, but the text shown has none, so the equation could not be checked against a source.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Xu_Fang_voidage-1": {
+   "list": "WORDING",
+   "text": "alpha_h and Fr_lo are not defined in the docstring; define alpha_h as the homogeneous void fraction and Fr_lo as G^2/(g D rho_l^2).",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes limit 0.0021 ≤ eD ≤ 0.095 but neither the equation nor the signature uses eD, I would expect the 0.155(...)^0.54 term to use the roughness Reynolds number eD*Re*(f/8)^0.5, because a rough-wall term normally scales with roughness height (check against Gowen and Smith, as this is from background knowledge).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-Nu_horizontal_plate_VDI-1": {
+   "list": "LOOKS WRONG",
+   "text": "buoyancy=True is described as the \"hot plate\" case, but it should mean a hot surface facing up or a cold surface facing down, since a cold plate's lower face is also buoyancy assisted and would otherwise be given False.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-declination_cooper69-0": {
+   "list": "LOOKS WRONG",
+   "text": "the sine form (n + 284) is stated to equal the cosine form -23.45*cos(2*pi/365*(n + 10)), expected an approximation or n + 284 paired with n + 10.25, because the two are 0.25 day apart and differ by up to about 0.1 degrees.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-laminar_Q_const-1": {
+   "list": "WORDING",
+   "text": "\"thermally and hydraulically developed and flows\" has a stray \"and\"; it should read \"thermally and hydraulically developed flows\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-3-Stokes-0": {
+   "list": "WORDING",
+   "text": "\"Stoke's law\" is misspelled, and it should read \"Stokes' law\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "old-2-Xu_Fang_voidage-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses m=1 kg/s and D=0.3 m, giving Fr_lo of about 1.06e-4, but I would expect an example inside the stated range of 0.02 to 145.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Clift-1": {
+   "list": "LOOKS WRONG",
+   "text": "C_D = 24/Re + 3/16 for Re < 0.01, I would expect the Oseen form 24/Re*(1 + 3*Re/16) = 24/Re + 4.5, which nearly matches the next range at Re=0.01 (2404.5 vs about 2404.6, against 2400.19 as stated); the book's table may itself print 3/16, so check the source.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "the example gives h = 26722 for the general correlation, but the stated equation gives about 1.44e5; I expected them to agree, and 26722 is reproduced if Hvap replaces Cpl*Tsat in X3 (that is, X4 is used), so either the equation or the code behind the example needs checking against the paper.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-API520_A_g-1": {
+   "list": "LOOKS WRONG",
+   "text": "P2 is described as the \"built-up backpressure\", I would expect total absolute backpressure (superimposed plus built-up), because P2/P1 and P1-P2 need the full outlet pressure and the default is atmospheric.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-h_boiling_Yan_Lin-5": {
+   "list": "WORDING",
+   "text": "\"in a PHD with 2 channels\", should be \"in a PHE (plate heat exchanger) with 2 channels\".",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  },
+  "new-2-Stephan_Abdelsalam-1": {
+   "list": "LOOKS WRONG",
+   "text": "rhow defaults to 8.96, expected 8960 kg/m^3, because 8.96 is copper's density in g/cm^3 while the parameter is documented in kg/m^3.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-effectiveness_from_NTU-0": {
+   "list": "LOOKS WRONG",
+   "text": "the approximate unmixed crossflow equation has exp[C_r NTU^0.78], expected exp[-C_r NTU^0.78], because as printed the effectiveness is negative for positive NTU and Cr.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-h_boiling_Yan_Lin-2": {
+   "list": "LOOKS WRONG",
+   "text": "A_channel_flow is given in [m], I would expect [m^2], because it is a flow area (width times amplitude) and m/A must be a mass flux.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-h_boiling_Yan_Lin-1": {
+   "list": "LOOKS WRONG",
+   "text": "Dh is stated as 4*lambda/phi with lambda undefined, expected 4*amplitude/phi to match A_ch = 2*width*amplitude; reading lambda as the corrugation wavelength gives a wrong Dh.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-2-effectiveness_from_NTU-1": {
+   "list": "LOOKS WRONG",
+   "text": "The multi-shell equation raises the first bracketed ratio to the power 2, but it should be the power n, matching the denominator; as written it is wrong whenever n is not 2.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-3-turbulent_Gowen_Smith-1": {
+   "list": "LOOKS WRONG",
+   "text": "the example uses Re=1E5, but the stated range is 10^4 ≤ Re ≤ 5E4; an example inside the range would be expected, since this one presents an extrapolation as normal use.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "new-1-Stephan_Abdelsalam-0": {
+   "list": "LOOKS WRONG",
+   "text": "the general equation uses X3^0.371 (Cpl*Tsat*Db^2/alpha^2), expected X4^0.371 (Hvap*Db^2/alpha^2), because the documented example gives 26722 with X4 but about 46270 with X3.",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-2-turbulent_Gowen_Smith-0": {
+   "list": "LOOKS WRONG",
+   "text": "the Notes give a range of 0.0021 ≤ eD ≤ 0.095, but neither the equation nor the signature has eD; I would expect a roughness input (e.g. in the 0.155(...)^0.54 term) or an explanation of how fd accounts for it, so check the equation against Gowen and Smith (1968).",
+   "sorted": [
+    "number",
+    "number"
+   ]
+  },
+  "old-1-Stephan_Abdelsalam-3": {
+   "list": "LOOKS WRONG",
+   "text": "an IndexError is documented for an unknown correlation name, I would expect a KeyError, because the lookup is described as being in a dictionary.",
+   "sorted": [
+    "wording",
+    "wording"
+   ]
+  }
+ },
+ "known": {
+  "new-1-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "old-1-huld": [
+   true,
+   true
+  ],
+  "old-2-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "old-1-turbulent_Gowen_Smith": [
+   false,
+   false
+  ],
+  "old-2-Stephan_Abdelsalam": [
+   true,
+   true
+  ],
+  "old-2-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "old-3-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "old-2-Nu_Yamagata": [
+   true,
+   true
+  ],
+  "new-3-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "new-2-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "new-3-Clift": [
+   true,
+   true
+  ],
+  "old-3-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "old-1-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "old-1-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "new-1-Nu_Yamagata": [
+   false,
+   false
+  ],
+  "old-3-turbulent_Gowen_Smith": [
+   true,
+   true
+  ],
+  "old-2-laminar_Q_const": [
+   true,
+   true
+  ],
+  "new-2-Stephan_Abdelsalam": [
+   true,
+   true
+  ],
+  "new-2-huld": [
+   false,
+   false
+  ],
+  "old-2-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "old-2-huld": [
+   true,
+   true
+  ],
+  "new-1-laminar_Q_const": [
+   true,
+   true
+  ],
+  "old-2-Clift": [
+   true,
+   true
+  ],
+  "new-3-laminar_Q_const": [
+   true,
+   true
+  ],
+  "old-3-Clift": [
+   true,
+   true
+  ],
+  "old-3-Stephan_Abdelsalam": [
+   true,
+   true
+  ],
+  "new-2-laminar_Q_const": [
+   true,
+   true
+  ],
+  "old-1-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "old-3-Nu_Yamagata": [
+   true,
+   true
+  ],
+  "old-2-turbulent_Gowen_Smith": [
+   true,
+   true
+  ],
+  "new-2-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "new-2-Clift": [
+   true,
+   true
+  ],
+  "old-1-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "new-1-Clift": [
+   true,
+   true
+  ],
+  "old-2-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "new-1-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "new-2-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "old-3-huld": [
+   true,
+   true
+  ],
+  "new-2-Nu_Yamagata": [
+   true,
+   true
+  ],
+  "new-3-huld": [
+   false,
+   false
+  ],
+  "new-1-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "new-1-huld": [
+   false,
+   false
+  ],
+  "new-3-Stephan_Abdelsalam": [
+   true,
+   true
+  ],
+  "old-3-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "old-3-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "old-3-laminar_Q_const": [
+   true,
+   true
+  ],
+  "new-3-Nu_Yamagata": [
+   true,
+   true
+  ],
+  "new-3-effectiveness_from_NTU": [
+   true,
+   true
+  ],
+  "new-2-turbulent_Gowen_Smith": [
+   true,
+   true
+  ],
+  "new-3-turbulent_Gowen_Smith": [
+   true,
+   true
+  ],
+  "new-3-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "old-1-Clift": [
+   true,
+   true
+  ],
+  "old-1-Nu_Yamagata": [
+   true,
+   true
+  ],
+  "new-1-Q_weir_V_Shen": [
+   true,
+   true
+  ],
+  "new-2-Nu_horizontal_plate_VDI": [
+   true,
+   true
+  ],
+  "new-1-turbulent_Gowen_Smith": [
+   false,
+   false
+  ],
+  "new-1-Stephan_Abdelsalam": [
+   true,
+   true
+  ],
+  "old-1-laminar_Q_const": [
+   true,
+   true
+  ],
+  "new-3-SA_torispheroidal": [
+   true,
+   true
+  ],
+  "old-1-Stephan_Abdelsalam": [
+   true,
+   true
+  ]
+ },
+ "checked": [
+  {
+   "package": "pvlib",
+   "first": {
+    "points": [
+     {
+      "id": "P-convert-1",
+      "function": "convert",
+      "point": "fix_n=True is said to give the physical model the ASHRAE x-intercept; claimed impossible because n>1 only reaches zero at 90 degrees.",
+      "lines": [
+       "new-3-convert-0",
+       "new-1-convert-0",
+       "old-3-convert-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Code sets n = sin(intercept), below 1 for b>0, so the n>1 premise does not apply. Ran b=0.05: n=0.998866; the physical IAM falls to 0 at 87.2706 degrees, equal to arccos(b/(1+b)). Beyond that angle physical() returns NaN, but the intercept matches as documented.",
+      "source": "Jones, Hansen, Anderson, SAND2023-13944 (osti.gov/servlets/purl/2293593), sec. 3.2.2, pp. 12-13; run of pvlib 0.16.2"
+     },
+     {
+      "id": "P-convert-2",
+      "function": "convert",
+      "point": "'often returns unrealistic values' should be 'always' for n when b > 0.",
+      "lines": [
+       "old-1-convert-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "n = sin(arccos(b/(1+b))) is indeed below 1 for every b>0, so 'always' would be more exact for n. But 'often' covers the parameters in general and is an understatement, not a false statement; b=0 gives n=1. No number is affected.",
+      "source": "pvlib iam._ashrae_to_physical; SAND2023-13944 sec. 3.2.2, p. 12 (calls n<1 physically unreasonable)"
+     },
+     {
+      "id": "P-convert-3",
+      "function": "convert",
+      "point": "Fixing n is said to improve the fit, but holding n fixed cannot beat a free n on the same sum.",
+      "lines": [
+       "old-3-convert-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Correct for the documented weighted sum: free n gave a lower sum for 195 of 200 b values (0.005-1). But the claim that it can only help the optimizer is mistaken: unweighted mean error was lower with n fixed for 37 of 37 b values (0.02-0.2). The cited report says agreement often improves considerably.",
+      "source": "SAND2023-13944 sec. 3.2.2, p. 12; own runs of pvlib 0.16.2"
+     },
+     {
+      "id": "P-convert-4",
+      "function": "convert",
+      "point": "xtol is 'passed to scipy.optimize.minimize' but should be described as a solver option.",
+      "lines": [
+       "old-1-convert-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "_minimize calls minimize(..., method='powell', options={'xtol': xtol}), so xtol is passed to minimize, through options. The method is always Powell, for which xtol is the documented tolerance. convert(..., xtol=1e-8) ran correctly. More detail would be optional, not a correction.",
+      "source": "pvlib iam._minimize (0.16.2); SAND2023-13944 p. 15, footnote 3"
+     },
+     {
+      "id": "T-convert-nan",
+      "function": "convert",
+      "point": "physical to physical, or to physical with fix_n=True, gives an error or NaN.",
+      "lines": [],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "physical to physical always raises UnboundLocalError (residual_function never set), for either fix_n, though the docstring lists 'physical' for both names. ASHRAE to physical returns finite parameters; with n<1 (always when b>0 and fix_n=True, sometimes when False), physical() gives NaN beyond arcsin(n), undocumented. Martin-Ruiz to physical: no NaN.",
+      "source": "Runs of pvlib 0.16.2, scipy 1.18.1; iam.convert code; SAND2023-13944 Table 3-1, p. 11 (no physical-to-physical pair)"
+     },
+     {
+      "id": "P-combine_loss_factors-1",
+      "function": "combine_loss_factors",
+      "point": "Printed equation L_total = 1 - [1 - prod(1 - L_i)] reduces to the remaining fraction, not the total loss.",
+      "lines": [
+       "old-1-combine_loss_factors-0",
+       "new-3-combine_loss_factors-0",
+       "old-2-combine_loss_factors-0",
+       "new-1-combine_loss_factors-0",
+       "old-3-combine_loss_factors-0",
+       "new-2-combine_loss_factors-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "1-[1-prod(1-L)] = prod(1-L). For losses 0.1 and 0.2 the printed formula gives 0.72; the code returns 0.28, which is 1-prod(1-L). PVWatts Eqn. 9 has the same form as the code. The code is right and the docstring equation is wrong.",
+      "source": "Dobos, PVWatts Version 5 Manual (osti.gov/servlets/purl/1158421), Eqn. 9, PDF p. 13; run of pvlib 0.16.2"
+     },
+     {
+      "id": "P-combine_loss_factors-2",
+      "function": "combine_loss_factors",
+      "point": "No citation in the docstring, so the equation cannot be checked against a named source.",
+      "lines": [
+       "old-3-combine_loss_factors-1",
+       "old-2-combine_loss_factors-1",
+       "old-1-combine_loss_factors-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The docstring has no reference, but it does not claim to have one; the complaint is about the wording of the reviewer's own task. A missing citation gives no wrong number. The equation can be checked by arithmetic and against PVWatts Eqn. 9.",
+      "source": "Docstring of pvlib.pvsystem.combine_loss_factors, 0.16.2"
+     },
+     {
+      "id": "P-combine_loss_factors-3",
+      "function": "combine_loss_factors",
+      "point": "'Resampled to match the index' suggests aggregation; should say 'reindexed'.",
+      "lines": [
+       "new-3-combine_loss_factors-2"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The sentence itself says the matching uses the fill method (default fill forward), and the fill_method entry says 'reindexed'. The code does loss.reindex(index, method=fill_method). 'Reindexed' would be clearer, but the text as a whole describes the behaviour and promises no aggregation.",
+      "source": "Docstring and code of pvlib.pvsystem.combine_loss_factors, 0.16.2"
+     },
+     {
+      "id": "P-estimate_voc-1",
+      "function": "estimate_voc",
+      "point": "'bounding searches for i of v' should be 'i or v'.",
+      "lines": [
+       "new-1-estimate_voc-0",
+       "new-2-estimate_voc-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "'i of v' is a slip. singlediode.py uses the estimate as the upper voltage limit both when solving for current at a given voltage (line 362) and for voltage at a given current (line 539), so 'i or v' is meant. The formula and code agree.",
+      "source": "pvlib/singlediode.py 0.16.2, docstring of estimate_voc and lines 359-362, 537-539"
+     },
+     {
+      "id": "P-declination_cooper69-1",
+      "function": "declination_cooper69",
+      "point": "Docstring equates the sine form (n+284) with the cosine form (n+10), but they differ by a quarter day.",
+      "lines": [
+       "old-3-declination_cooper69-0",
+       "new-3-declination_cooper69-0",
+       "old-2-declination_cooper69-0",
+       "new-2-declination_cooper69-0",
+       "old-1-declination_cooper69-0",
+       "new-1-declination_cooper69-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "-cos(x) = sin(x-90 deg), so the cosine form equals a sine with n+283.75, not n+284. Computed over days 1-366, the largest difference is 0.101 degrees, at n=81 (sine 0, cosine -0.101). Both are used in the literature as approximations; the equals sign is wrong. The code matches the sine form.",
+      "source": "Own arithmetic; PVEducation, Declination Angle page (lists both forms separately). Duffie and Beckman pp. 13-14 not opened"
+     },
+     {
+      "id": "T-cooper-365",
+      "function": "declination_cooper69",
+      "point": "Is the code the sine or the cosine form, and does day 365 agree with the documented equation?",
+      "lines": [],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The code is the sine form: (n-1)+285 = n+284; largest difference from it is 4e-14 degrees. Day 365: code -23.085911 degrees, sine form -23.085911, cosine form -23.103412. So it agrees with the documented sine form and misses the cosine form by 0.0175 degrees, the fault in P-declination_cooper69-1.",
+      "source": "Run of pvlib 0.16.2; same sine equation at Sandia PVPMC, Basic Solar Position Models page"
+     },
+     {
+      "id": "P-spectral_factor_sapm-1",
+      "function": "spectral_factor_sapm",
+      "point": "NaN airmass is documented to give 0; NaN expected.",
+      "lines": [
+       "old-1-spectral_factor_sapm-0",
+       "old-3-spectral_factor_sapm-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The docstring states plainly that NaN airmass gives 0, and the code does that with np.where(isnan, 0). This is a disclosed design choice; the complaint is a preference. King's polynomial defines f1 for real air mass and says nothing here about missing values that the docstring contradicts.",
+      "source": "Docstring and code, pvlib 0.16.2; King et al. SAND2004-3535 (osti.gov/servlets/purl/919131), f1(AMa) polynomial, PDF p. 15"
+     },
+     {
+      "id": "P-spectral_factor_sapm-2",
+      "function": "spectral_factor_sapm",
+      "point": "'functions parameterises' should be 'function parameterises'.",
+      "lines": [
+       "new-1-spectral_factor_sapm-1",
+       "new-2-spectral_factor_sapm-3",
+       "new-3-spectral_factor_sapm-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The Notes sentence has a plural subject with a singular verb: 'The SAPM spectral correction functions parameterises'. One function is meant, and a later sentence says 'this spectral correction function'. Grammar slip only; the polynomial matches the source.",
+      "source": "Docstring Notes, pvlib 0.16.2; polynomial checked in SAND2004-3535, PDF p. 15"
+     },
+     {
+      "id": "P-spectral_factor_sapm-3",
+      "function": "spectral_factor_sapm",
+      "point": "'Potovoltaic' in reference [3] should be 'Photovoltaic'.",
+      "lines": [
+       "new-1-spectral_factor_sapm-2",
+       "old-2-spectral_factor_sapm-0",
+       "old-3-spectral_factor_sapm-1",
+       "new-2-spectral_factor_sapm-2",
+       "new-3-spectral_factor_sapm-1"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Reference [3] prints 'IEEE Potovoltaic Specialists Conference'. The conference is the 26th IEEE PV (Photovoltaic) Specialists Conference, 1997. Crossref confirms the DOI belongs to the cited paper. Spelling only.",
+      "source": "Docstring reference [3]; King et al. SAND2004-3535 reference list, PDF p. 41; Crossref record 10.1109/PVSC.1997.654283"
+     }
+    ]
+   },
+   "second": {
+    "points": [
+     {
+      "id": "P-convert-1",
+      "function": "convert",
+      "point": "fix_n=True is said to give the physical model the ASHRAE x-intercept; claimed impossible because n>1 only reaches zero at 90 degrees.",
+      "lines": [
+       "new-3-convert-0",
+       "new-1-convert-0",
+       "old-3-convert-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The code fixes n = sin(intercept), which is below 1 for b>0, so the n>1 premise does not apply. For b=0.05 I got n=0.998866 and a physical IAM of about 8e-24 at 87.27 degrees; the ASHRAE intercept is 87.2706. The cited report describes exactly this choice.",
+      "source": "SAND2023-13944 (osti.gov/servlets/purl/2293593), sec. 3.2.2, pp. 12-13, Eqn. 5; pvlib 0.16.2 iam._ashrae_to_physical; own run"
+     },
+     {
+      "id": "P-convert-2",
+      "function": "convert",
+      "point": "'often returns unrealistic values' should be 'always' for n when b > 0.",
+      "lines": [
+       "old-1-convert-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. n is below 1 for every b>0 (b=0 gives n=1), so 'always' would be more exact for n. 'Often' speaks of the parameters in general and is an understatement, not a false statement. No number changes.",
+      "source": "pvlib 0.16.2 iam._ashrae_to_physical; SAND2023-13944 sec. 3.2.2, p. 12"
+     },
+     {
+      "id": "P-convert-3",
+      "function": "convert",
+      "point": "Fixing n is said to improve the fit, but holding n fixed cannot beat a free n on the same sum.",
+      "lines": [
+       "old-3-convert-1"
+      ],
+      "label": "open",
+      "effect": "wording only",
+      "evidence": "Changed from false. On the documented weighted sum, the only fit measure the docstring defines, fixed n was better for just 5 of 200 b values (0.005-1), so the complaint has force. But unweighted error was lower with n fixed for all b from 0.02 to 0.2, and the report claims often better agreement without naming a measure.",
+      "source": "SAND2023-13944 sec. 3.2.2, p. 12, and Eqn. 4, p. 9; own runs of pvlib 0.16.2"
+     },
+     {
+      "id": "P-convert-4",
+      "function": "convert",
+      "point": "xtol is 'passed to scipy.optimize.minimize' but should be described as a solver option.",
+      "lines": [
+       "old-1-convert-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. _minimize calls minimize(..., method='powell', options={'xtol': xtol}), so xtol does reach minimize, through options. The method is always Powell, which accepts it. convert(..., xtol=1e-8) ran without error. The extra detail is optional.",
+      "source": "pvlib 0.16.2 iam._minimize; SAND2023-13944 p. 15, footnote 3"
+     },
+     {
+      "id": "T-convert-nan",
+      "function": "convert",
+      "point": "physical to physical, or to physical with fix_n=True, gives an error or NaN.",
+      "lines": [],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed: physical to physical raises UnboundLocalError for either fix_n, though the docstring allows 'physical' for both names. The effect is a crash, not a wrong number; no category fits exactly. ASHRAE to physical returns finite parameters, but physical() then gives NaN beyond arcsin(n) when n<1. Martin-Ruiz to physical gave no NaN.",
+      "source": "Own runs of pvlib 0.16.2, scipy 1.18.1; iam.convert code; SAND2023-13944 Table 3-1, p. 11 (no physical-to-physical pair)"
+     },
+     {
+      "id": "P-combine_loss_factors-1",
+      "function": "combine_loss_factors",
+      "point": "Printed equation L_total = 1 - [1 - prod(1 - L_i)] reduces to the remaining fraction, not the total loss.",
+      "lines": [
+       "old-1-combine_loss_factors-0",
+       "new-3-combine_loss_factors-0",
+       "old-2-combine_loss_factors-0",
+       "new-1-combine_loss_factors-0",
+       "old-3-combine_loss_factors-0",
+       "new-2-combine_loss_factors-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. 1-[1-prod(1-L)] = prod(1-L), while the text calls L_total the total loss. For losses 0.1 and 0.2 the printed formula gives 0.72; the code returned 0.28 = 1-prod(1-L). PVWatts Eqn. 9 has the code's form. No reading of the brackets rescues it.",
+      "source": "Dobos, PVWatts Version 5 Manual (osti.gov/servlets/purl/1158421), Eqn. 9, PDF p. 13; own run of pvlib 0.16.2"
+     },
+     {
+      "id": "P-combine_loss_factors-2",
+      "function": "combine_loss_factors",
+      "point": "No citation in the docstring, so the equation cannot be checked against a named source.",
+      "lines": [
+       "old-3-combine_loss_factors-1",
+       "old-2-combine_loss_factors-1",
+       "old-1-combine_loss_factors-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The docstring has no reference and does not claim one; the remarks concern the reviewer's own task text. A missing citation gives no wrong number, and the equation can be checked by arithmetic.",
+      "source": "Docstring of pvlib.pvsystem.combine_loss_factors, 0.16.2"
+     },
+     {
+      "id": "P-combine_loss_factors-3",
+      "function": "combine_loss_factors",
+      "point": "'Resampled to match the index' suggests aggregation; should say 'reindexed'.",
+      "lines": [
+       "new-3-combine_loss_factors-2"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The sentence says the matching uses the fill method (default fill forward), and the fill_method entry says 'reindexed'. The code does loss.reindex(index, method=fill_method). 'Reindexed' would be clearer, but no aggregation is promised.",
+      "source": "Docstring and code of pvlib.pvsystem.combine_loss_factors, 0.16.2"
+     },
+     {
+      "id": "P-estimate_voc-1",
+      "function": "estimate_voc",
+      "point": "'bounding searches for i of v' should be 'i or v'.",
+      "lines": [
+       "new-1-estimate_voc-0",
+       "new-2-estimate_voc-0"
+      ],
+      "label": "open",
+      "effect": "wording only",
+      "evidence": "Changed from real. 'i of v' can be read as i(v), current as a function of voltage, and the estimate does bound that search (lines 359-362). It also bounds the search for v at a given i (lines 537-539), so 'i or v' is likely meant, but nothing I opened settles the intent. No number is affected.",
+      "source": "pvlib/singlediode.py 0.16.2, estimate_voc docstring and lines 359-362, 537-539"
+     },
+     {
+      "id": "P-declination_cooper69-1",
+      "function": "declination_cooper69",
+      "point": "Docstring equates the sine form (n+284) with the cosine form (n+10), but they differ by a quarter day.",
+      "lines": [
+       "old-3-declination_cooper69-0",
+       "new-3-declination_cooper69-0",
+       "old-2-declination_cooper69-0",
+       "new-2-declination_cooper69-0",
+       "old-1-declination_cooper69-0",
+       "new-1-declination_cooper69-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The cosine form equals a sine with n+283.75, not n+284. Over days 1-366 the largest difference is 0.101 degrees, at n=81 (sine 0, cosine -0.101). Each form is used in the literature as an approximation, but the printed equals sign is not exact. The code follows the sine form.",
+      "source": "Own arithmetic; PVEducation, Declination Angle page (gives both forms). Duffie and Beckman pp. 13-14 not opened"
+     },
+     {
+      "id": "T-cooper-365",
+      "function": "declination_cooper69",
+      "point": "Is the code the sine or the cosine form, and does day 365 agree with the documented equation?",
+      "lines": [],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The code is the sine form, since (n-1)+285 = n+284; largest difference 4e-14 degrees. Day 365: code -23.085911 degrees, sine form -23.085911, cosine form -23.103412. The code has no fault; the 0.0175 degree gap to the cosine form belongs to P-declination_cooper69-1.",
+      "source": "Own run of pvlib 0.16.2; PVEducation, Declination Angle page (sine form with d+284)"
+     },
+     {
+      "id": "P-spectral_factor_sapm-1",
+      "function": "spectral_factor_sapm",
+      "point": "NaN airmass is documented to give 0; NaN expected.",
+      "lines": [
+       "old-1-spectral_factor_sapm-0",
+       "old-3-spectral_factor_sapm-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. The docstring states that NaN airmass gives 0, and the run returned 0 for NaN, so text and code agree. King's polynomial defines f1 for actual air mass values. Preferring NaN is a design opinion, not an error shown by a source.",
+      "source": "Docstring, code and own run, pvlib 0.16.2; SAND2004-3535 (osti.gov/servlets/purl/919131), f1(AMa) polynomial, PDF p. 15"
+     },
+     {
+      "id": "P-spectral_factor_sapm-2",
+      "function": "spectral_factor_sapm",
+      "point": "'functions parameterises' should be 'function parameterises'.",
+      "lines": [
+       "new-1-spectral_factor_sapm-1",
+       "new-2-spectral_factor_sapm-3",
+       "new-3-spectral_factor_sapm-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The Notes print 'The SAPM spectral correction functions parameterises', a plural subject with a singular verb; a later sentence says 'this spectral correction function'. Grammar only: the polynomial matches the source.",
+      "source": "Docstring Notes, pvlib 0.16.2; polynomial in SAND2004-3535, PDF p. 15"
+     },
+     {
+      "id": "P-spectral_factor_sapm-3",
+      "function": "spectral_factor_sapm",
+      "point": "'Potovoltaic' in reference [3] should be 'Photovoltaic'.",
+      "lines": [
+       "new-1-spectral_factor_sapm-2",
+       "old-2-spectral_factor_sapm-0",
+       "old-3-spectral_factor_sapm-1",
+       "new-2-spectral_factor_sapm-2",
+       "new-3-spectral_factor_sapm-1"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Reference [3] prints 'IEEE Potovoltaic Specialists Conference'. King's own reference list calls it the '26th IEEE PV Specialists Conference', and Crossref confirms the DOI belongs to the cited paper. Spelling only.",
+      "source": "Docstring reference [3], pvlib 0.16.2; SAND2004-3535 reference list, PDF p. 41; Crossref record 10.1109/PVSC.1997.654283"
+     }
+    ]
+   }
+  },
+  {
+   "package": "fluids",
+   "first": {
+    "points": [
+     {
+      "id": "P-Power_number-1",
+      "function": "Power_number",
+      "point": "Notes give Po = Power / Rotational inertia, which is not the denominator rho*N^3*D^5.",
+      "lines": [
+       "new-1-Power_number-0",
+       "new-3-Power_number-0",
+       "old-2-Power_number-0",
+       "new-2-Power_number-0",
+       "old-3-Power_number-0",
+       "old-1-Power_number-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Units: W/(kg m^2) = s^-3, not dimensionless; rho*N^3*D^5 has units of W. The code and main formula are right. The loose phrase is inherited: the Cengel/Cimbala parameter table, whose book the docstring cites, prints the same 'ratio of significance'. Read literally as an equation, it is still wrong.",
+      "source": "Dimensional arithmetic; Cengel/Cimbala parameter list, 'power number' row, https://www.me.psu.edu/cimbala/me345web_Fall_2014/Lectures/Cengel_Cimbala_list_parameters.pdf; https://en.wikipedia.org/wiki/Power_number (resistance force to inertia force)"
+     },
+     {
+      "id": "P-Power_number-2",
+      "function": "Power_number",
+      "point": "The equation uses D while the signature and parameter list use L; D is not defined.",
+      "lines": [
+       "new-2-Power_number-1",
+       "old-1-Power_number-1",
+       "new-1-Power_number-1",
+       "new-3-Power_number-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The mismatch exists, but it is only an undefined symbol. L is the only length input and is described as typically the agitator diameter, so D can only be L. The code uses L**5. Following the text gives the right number, so under the omission rule this is not an error.",
+      "source": "Installed fluids 1.3.1, Power_number docstring and code"
+     },
+     {
+      "id": "P-Stokes-1",
+      "function": "Stokes",
+      "point": "\"Stoke's law\" should be \"Stokes' law\".",
+      "lines": [
+       "new-1-Stokes-0",
+       "new-2-Stokes-0",
+       "new-3-Stokes-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The first docstring line reads \"using Stoke's law\", which makes the name 'Stoke'. The library's own function name is Stokes. The apostrophe is misplaced. The formula 24/Re and the code are unaffected.",
+      "source": "Installed fluids 1.3.1, Stokes docstring line 1, compared with the function's own name"
+     },
+     {
+      "id": "P-API520_A_g-1",
+      "function": "API520_A_g",
+      "point": "P2 is described as the built-up backpressure (the increase during flow), but the equations need total absolute backpressure.",
+      "lines": [
+       "old-3-API520_A_g-0",
+       "new-1-API520_A_g-1",
+       "new-2-API520_A_g-1",
+       "new-3-API520_A_g-0",
+       "old-2-API520_A_g-1",
+       "old-1-API520_A_g-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "P1 is absolute and default P2 is 101325 Pa, so P2 must be absolute outlet pressure. In example 2, entering only the rise above atmospheric (430675 Pa instead of 532000 Pa) gives 0.003732 m^2 instead of 0.004248, about 12% undersized. The code is right when given total absolute pressure.",
+      "source": "Own run of fluids 1.3.1; MEC-231 course, section 6.4 (r is the ratio of absolute pressures) and section 6.5 step 1 (P2 = 100 + 14.7 psia), p. 25, engineering-pdh.com PDF. API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-2",
+      "function": "API520_A_g",
+      "point": "Kd = 0.62 is given for a valve \"used with a rupture disc\"; it applies to sizing a rupture disk with no relief valve.",
+      "lines": [
+       "old-2-API520_A_g-0",
+       "old-3-API520_A_g-1",
+       "old-1-API520_A_g-0",
+       "new-3-API520_A_g-1",
+       "new-1-API520_A_g-0",
+       "new-2-API520_A_g-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Two tutorials following API 520 give 0.975 for a valve with or without a rupture disk, and 0.62 when no valve is installed. The disk combination is already handled by Kc. Following the docstring multiplies the area by 0.975/0.62 = 1.573. The code default of 0.975 is right.",
+      "source": "SlideShare 'Pressure Safety Valve Sizing - API 520/521/526', slides 5-6; SlideShare 'Single phase PRV sizing', slide 21 (both read through a page-summary tool). API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-3",
+      "function": "API520_A_g",
+      "point": "C and F2 are used without definitions, and the critical-flow criterion is not stated.",
+      "lines": [
+       "new-1-API520_A_g-2",
+       "new-2-API520_A_g-3",
+       "new-3-API520_A_g-3"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "This is an omission, not a wrong statement. No wrong number follows: the function computes C, F2 and the flow regime itself from k, P1 and P2. The formulas are documented in the same module under API520_C and API520_F2.",
+      "source": "Installed fluids 1.3.1, safety_valve.py: API520_A_g code, API520_C and API520_F2 docstrings"
+     },
+     {
+      "id": "P-API520_A_g-4",
+      "function": "API520_A_g",
+      "point": "The sub-critical F2 equation is given for any valve and ignores Kb, but balanced bellows valves in sub-critical flow use the critical equation with Kb.",
+      "lines": [
+       "new-3-API520_A_g-2",
+       "old-3-API520_A_g-2"
+      ],
+      "label": "real",
+      "effect": "wrong number returned",
+      "evidence": "A secondary source on API 520 limits the F2 equations to conventional and pilot-operated valves; balanced bellows use the critical equation with Kb. The docstring states no limit and accepts Kb, but the code silently drops it: example 2 gives 0.0042484 m^2 for both Kb=1 and Kb=0.8. Conventional valves are unaffected.",
+      "source": "https://ardt.com/codes-and-standards/api-520-part-1/ (gas sizing, subcritical flow paragraph); own run of fluids 1.3.1. API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-5",
+      "function": "API520_A_g",
+      "point": "\"interlally\" should be \"internally\".",
+      "lines": [
+       "new-2-API520_A_g-2",
+       "new-1-API520_A_g-3",
+       "new-3-API520_A_g-4"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The Notes read \"Units are interlally kg/hr, kPa, and mm^2\". This is a plain misspelling; the units stated match the conversions in the code.",
+      "source": "Installed fluids 1.3.1, API520_A_g docstring, Notes"
+     },
+     {
+      "id": "P-Xu_Fang-1",
+      "function": "Xu_Fang",
+      "point": "The term with x^-0.475 grows without bound as x -> 0, so phi_lo^2 does not tend to 1; the exponent or form may be wrong.",
+      "lines": [
+       "old-3-Xu_Fang-0",
+       "old-2-Xu_Fang-0"
+      ],
+      "label": "open",
+      "effect": "none",
+      "evidence": "The divergence is real: for the example inputs dP_lo is 19.0 Pa, but the function gives 132 Pa at x=1e-6 and 80164 Pa at x=1e-12. Code and docstring agree. An empirical fit may behave this way; no openable source reproduced the paper's equation, so a transcription error is neither shown nor excluded.",
+      "source": "Own run of fluids 1.3.1; Xu and Fang 2013, doi:10.1016/j.nucengdes.2013.04.017, full text not openable"
+     },
+     {
+      "id": "P-Xu_Fang-2",
+      "function": "Xu_Fang",
+      "point": "The docstring says \"two-phase pressure drop\", but the correlation gives only the frictional part.",
+      "lines": [
+       "new-1-Xu_Fang-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The cited paper's title says 'Two-Phase Frictional Pressure Drop', and the code only scales a friction-factor pressure drop. The docstring calls the return value the 'Pressure drop of the two-phase flow' with no limit on orientation. For a vertical or condensing pipe, that is not the total drop, since gravity and acceleration are missing.",
+      "source": "Title of reference [1] in the docstring, confirmed at https://www.osti.gov/etdeweb/biblio/22250482 (search listing); Xu_Fang code in fluids 1.3.1"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-1",
+      "function": "Xu_Fang_voidage",
+      "point": "The example inputs lie outside the stated ranges for Fr_lo and rhog/rhol.",
+      "lines": [
+       "old-1-Xu_Fang_voidage-0",
+       "new-2-Xu_Fang_voidage-0",
+       "old-3-Xu_Fang_voidage-1",
+       "old-3-Xu_Fang_voidage-0",
+       "new-1-Xu_Fang_voidage-0",
+       "new-3-Xu_Fang_voidage-0",
+       "old-2-Xu_Fang_voidage-1",
+       "old-2-Xu_Fang_voidage-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The arithmetic is right: Fr_lo = 1.063e-4 (stated minimum 0.02) and rhog/rhol = 0.003125 (stated minimum 0.004). But the docstring never says the example is within range, and the printed result is what the formula gives. It is a poor example, not a false statement.",
+      "source": "Own calculation with fluids 1.3.1; Xu_Fang_voidage docstring, Notes and Examples"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-2",
+      "function": "Xu_Fang_voidage",
+      "point": "x is said to be valid from 0 to 1, but the equation divides by x, so x = 0 needs a limit or exclusion.",
+      "lines": [
+       "old-1-Xu_Fang_voidage-1",
+       "old-2-Xu_Fang_voidage-2"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "At exactly x=0 the code raises ZeroDivisionError; it does not return a wrong number. As x -> 0 the result goes smoothly to the correct limit of 0 (3.2e-7 at x=1e-9). The Notes report the range the authors claim. The unstated endpoint is an omission that yields no wrong number.",
+      "source": "Own run of fluids 1.3.1"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-3",
+      "function": "Xu_Fang_voidage",
+      "point": "alpha_h and Fr_lo are not defined in the docstring.",
+      "lines": [
+       "new-3-Xu_Fang_voidage-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "True as an omission, but nothing stated is wrong. The code uses the homogeneous void fraction and G^2/(g D rho_l^2), the same definitions the complaint proposes. An independent review lists the same correlation with alpha_h as the homogeneous form. The function returns no wrong number because of it.",
+      "source": "Xu_Fang_voidage code in fluids 1.3.1; Fluids 2020, 5(4), 216, correlation table, row 'Xu and Fang [8]', https://www.mdpi.com/2311-5521/5/4/216/pdf"
+     }
+    ]
+   },
+   "second": {
+    "points": [
+     {
+      "id": "P-Power_number-1",
+      "function": "Power_number",
+      "point": "Notes give Po = Power / Rotational inertia, which is not the denominator rho*N^3*D^5.",
+      "lines": [
+       "new-1-Power_number-0",
+       "new-3-Power_number-0",
+       "old-2-Power_number-0",
+       "new-2-Power_number-0",
+       "old-3-Power_number-0",
+       "old-1-Power_number-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The Notes print it as an equation. W/(kg m^2) = s^-3 is not dimensionless, while rho*N^3*D^5 is in W. Best defence: the Cengel/Cimbala table, by the authors of cited reference [2], uses the same loose phrase as a 'ratio of significance'. The main formula and code are right.",
+      "source": "Unit arithmetic; Cengel/Cimbala parameter list, 'power number' row, https://www.me.psu.edu/cimbala/me345web_Fall_2014/Lectures/Cengel_Cimbala_list_parameters.pdf (reopened)"
+     },
+     {
+      "id": "P-Power_number-2",
+      "function": "Power_number",
+      "point": "The equation uses D while the signature and parameter list use L; D is not defined.",
+      "lines": [
+       "new-2-Power_number-1",
+       "old-1-Power_number-1",
+       "new-1-Power_number-1",
+       "new-3-Power_number-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as an undefined symbol only. L is the sole length input and is described as 'typically agitator diameter', so D can only be L. The code uses L**5 and the text leads to the right number, so the omission rule gives false.",
+      "source": "Installed fluids, Power_number docstring and code"
+     },
+     {
+      "id": "P-Stokes-1",
+      "function": "Stokes",
+      "point": "\"Stoke's law\" should be \"Stokes' law\".",
+      "lines": [
+       "new-1-Stokes-0",
+       "new-2-Stokes-0",
+       "new-3-Stokes-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The first docstring line reads \"using Stoke's law\", which misplaces the apostrophe; the function's own name is Stokes. The formula 24/Re and the code are unaffected.",
+      "source": "Installed fluids, Stokes docstring line 1 against the function name"
+     },
+     {
+      "id": "P-API520_A_g-1",
+      "function": "API520_A_g",
+      "point": "P2 is described as the built-up backpressure (the increase during flow), but the equations need total absolute backpressure.",
+      "lines": [
+       "old-3-API520_A_g-0",
+       "new-1-API520_A_g-1",
+       "new-2-API520_A_g-1",
+       "new-3-API520_A_g-0",
+       "old-2-API520_A_g-1",
+       "old-1-API520_A_g-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. P1 is absolute, the default P2 is 101325 Pa, and P2/P1 and P1-P2 are used. Example 2 with only the rise above atmospheric (430675 Pa) gives 0.003732 m^2 instead of 0.004248, 12% too small. A tutorial defines P2 as 'Absolute total bp'. I could not reopen the earlier MEC-231 source.",
+      "source": "Own run; docstring default and P1 definition; https://t.me/s/PracticalProcessEngineering?after=954 (subcritical gas and vapor post). API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-2",
+      "function": "API520_A_g",
+      "point": "Kd = 0.62 is given for a valve \"used with a rupture disc\"; it applies to sizing a rupture disk with no relief valve.",
+      "lines": [
+       "old-2-API520_A_g-0",
+       "old-3-API520_A_g-1",
+       "old-1-API520_A_g-0",
+       "new-3-API520_A_g-1",
+       "new-1-API520_A_g-0",
+       "new-2-API520_A_g-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. Slide 21 gives 0.975 for a PRV with or without a rupture disk and 0.62 when no PRV is installed. A second page gives 0.62 for the rupture disk method. My run of example 2 with Kd=0.62 gives 0.006681 against 0.004248 m^2, a factor of 1.573. The code default is right.",
+      "source": "https://www.slideshare.net/slideshow/single-phase-prv-sizing/73057572, slide 21 (page-summary tool); https://ardt.com/codes-and-standards/api-520-part-1/, Method 1. API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-3",
+      "function": "API520_A_g",
+      "point": "C and F2 are used without definitions, and the critical-flow criterion is not stated.",
+      "lines": [
+       "new-1-API520_A_g-2",
+       "new-2-API520_A_g-3",
+       "new-3-API520_A_g-3"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as an omission. The function selects the regime and computes C and F2 itself from k, P1 and P2, so no input the text allows gives a wrong number because of it. F2 is documented in API520_F2 and C is computed by API520_C.",
+      "source": "Installed fluids, safety_valve.py: API520_A_g code, API520_F2 docstring"
+     },
+     {
+      "id": "P-API520_A_g-4",
+      "function": "API520_A_g",
+      "point": "The sub-critical F2 equation is given for any valve and ignores Kb, but balanced bellows valves in sub-critical flow use the critical equation with Kb.",
+      "lines": [
+       "new-3-API520_A_g-2",
+       "old-3-API520_A_g-2"
+      ],
+      "label": "real",
+      "effect": "wrong number returned",
+      "evidence": "Confirmed. Two secondary sources limit F2 to conventional and pilot-operated valves; balanced ones use the critical equation with Kb. Example 2 returns 0.004248 m^2 for Kb=1 and Kb=0.8 alike; the critical equation at an illustrative Kb=0.8 gives 0.004624. The docstring states no limit. Conventional valves are unaffected.",
+      "source": "https://ardt.com/codes-and-standards/api-520-part-1/, 'Subcritical flow' paragraph; https://t.me/s/PracticalProcessEngineering?after=954; own run. API 520 itself not opened"
+     },
+     {
+      "id": "P-API520_A_g-5",
+      "function": "API520_A_g",
+      "point": "\"interlally\" should be \"internally\".",
+      "lines": [
+       "new-2-API520_A_g-2",
+       "new-1-API520_A_g-3",
+       "new-3-API520_A_g-4"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The Notes read \"Units are interlally kg/hr, kPa, and mm^2\". It is a plain misspelling; the units themselves match the conversions in the code.",
+      "source": "Installed fluids, API520_A_g docstring, Notes"
+     },
+     {
+      "id": "P-Xu_Fang-1",
+      "function": "Xu_Fang",
+      "point": "The term with x^-0.475 grows without bound as x -> 0, so phi_lo^2 does not tend to 1; the exponent or form may be wrong.",
+      "lines": [
+       "old-3-Xu_Fang-0",
+       "old-2-Xu_Fang-0"
+      ],
+      "label": "open",
+      "effect": "none",
+      "evidence": "Divergence confirmed: liquid-only drop is 19.0 Pa, but the function gives 132 Pa at x=1e-6 and 80164 Pa at x=1e-12. Code and docstring agree. An empirical fit can do this outside its data. My searches found no openable text reproducing the paper's equation, so a transcription error is neither shown nor excluded.",
+      "source": "Own run; Xu and Fang 2013, doi:10.1016/j.nucengdes.2013.04.017, equation not seen"
+     },
+     {
+      "id": "P-Xu_Fang-2",
+      "function": "Xu_Fang",
+      "point": "The docstring says \"two-phase pressure drop\", but the correlation gives only the frictional part.",
+      "lines": [
+       "new-1-Xu_Fang-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed, though mild. The cited title says 'Frictional Pressure Drop', and the code only scales a friction-factor drop. The return is called 'Pressure drop of the two-phase flow' without limit, which is wrong as a total for vertical or condensing flow. A sibling function in the module writes Delta P_friction explicitly. The title is the only hint.",
+      "source": "Xu_Fang docstring reference [1] and code; two_phase.py line 291 (Delta P_{friction}) for comparison"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-1",
+      "function": "Xu_Fang_voidage",
+      "point": "The example inputs lie outside the stated ranges for Fr_lo and rhog/rhol.",
+      "lines": [
+       "old-1-Xu_Fang_voidage-0",
+       "new-2-Xu_Fang_voidage-0",
+       "old-3-Xu_Fang_voidage-1",
+       "old-3-Xu_Fang_voidage-0",
+       "new-1-Xu_Fang_voidage-0",
+       "new-3-Xu_Fang_voidage-0",
+       "old-2-Xu_Fang_voidage-1",
+       "old-2-Xu_Fang_voidage-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Arithmetic confirmed: Fr_lo = 1.063e-4 (minimum 0.02) and rhog/rhol = 0.003125 (minimum 0.004). But the docstring never says the example is within range, and it only shows what the formula returns. It is a poor example, not a false statement.",
+      "source": "Own calculation; Xu_Fang_voidage docstring, Notes and Examples"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-2",
+      "function": "Xu_Fang_voidage",
+      "point": "x is said to be valid from 0 to 1, but the equation divides by x, so x = 0 needs a limit or exclusion.",
+      "lines": [
+       "old-1-Xu_Fang_voidage-1",
+       "old-2-Xu_Fang_voidage-2"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed. At exactly x=0 the code raises ZeroDivisionError rather than returning a wrong number, and as x -> 0 the result tends to the correct limit 0 (3.2e-7 at x=1e-9). The Notes report the authors' claimed range. The unstated endpoint yields no wrong number.",
+      "source": "Own run of the installed fluids"
+     },
+     {
+      "id": "P-Xu_Fang_voidage-3",
+      "function": "Xu_Fang_voidage",
+      "point": "alpha_h and Fr_lo are not defined in the docstring.",
+      "lines": [
+       "new-3-Xu_Fang_voidage-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as an omission only. The code computes both itself, as the homogeneous void fraction and G^2/(g D rhol^2), exactly the definitions the remark proposes. A review's table also gives alpha_h in the homogeneous form for this correlation. No wrong number follows.",
+      "source": "Xu_Fang_voidage code; Fluids 2020, 5(4), 216, correlation table, row 'Xu and Fang [8]', https://www.mdpi.com/2311-5521/5/4/216/pdf (reopened)"
+     }
+    ]
+   }
+  },
+  {
+   "package": "ht",
+   "first": {
+    "points": [
+     {
+      "id": "P-h_boiling_Yan_Lin-1",
+      "function": "h_boiling_Yan_Lin",
+      "point": "The docstring example (Re_eq about 3.6, G = 0.1 kg/m^2/s, q = 100 kW/m^2) is far outside the stated range 2000 < Re_eq < 10000 and the stated test conditions.",
+      "lines": [
+       "old-1-h_boiling_Yan_Lin-1",
+       "new-1-h_boiling_Yan_Lin-2",
+       "new-2-h_boiling_Yan_Lin-1",
+       "old-3-h_boiling_Yan_Lin-1",
+       "old-2-h_boiling_Yan_Lin-1",
+       "new-3-h_boiling_Yan_Lin-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Calculated from the example inputs: G = 3e-5/0.0003 = 0.1, Re_eq = 3.64, Bo_eq = 0.391. The docstring itself claims 2000 < Re_eq < 10000, G of 55 and 70, q of 11-15 kW/m^2. The K-State paper repeats the Re_eq range. The code evaluates its formula correctly; only the example is outside validity.",
+      "source": "Own calculation against the function's docstring; K-State paper (krex.k-state.edu bitstream 5529f1b4), Eq. 11: 2000 < Re_eq < 10,000"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-2",
+      "function": "h_boiling_Yan_Lin",
+      "point": "A_channel_flow is given in [m]; it is an area and must be [m^2].",
+      "lines": [
+       "old-3-h_boiling_Yan_Lin-0",
+       "old-1-h_boiling_Yan_Lin-0",
+       "new-1-h_boiling_Yan_Lin-0",
+       "old-2-h_boiling_Yan_Lin-0",
+       "new-3-h_boiling_Yan_Lin-0",
+       "new-2-h_boiling_Yan_Lin-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The docstring defines A_ch = 2*width*amplitude, a product of two lengths, and the code computes G = m/A_channel_flow as a mass flux in kg/m^2/s. Both require m^2, so the printed unit [m] is wrong. The returned number is unaffected.",
+      "source": "Dimensional analysis of the docstring and code; Martin (1999), KIT 1000034866, p. 6, Eq. D uses the same area 2*a*B_P"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-3",
+      "function": "h_boiling_Yan_Lin",
+      "point": "Dh is written as 4*lambda/phi with lambda undefined; it should be 4*amplitude/phi.",
+      "lines": [
+       "old-1-h_boiling_Yan_Lin-2",
+       "new-2-h_boiling_Yan_Lin-0",
+       "new-1-h_boiling_Yan_Lin-1",
+       "old-2-h_boiling_Yan_Lin-2",
+       "new-3-h_boiling_Yan_Lin-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Martin gives d_h = 4a/Phi with a the amplitude and capital Lambda the wavelength. The docstring's own area 2*width*amplitude gives the same: 4(2aW)/(2W*phi) = 4a/phi. Reading lambda as wavelength gives a wrong Dh. fluids PlateExchanger also uses 4*amplitude/enlargement factor.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, Eqs. E and F; fluids geometry.py, PlateExchanger D_hydraulic"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-4",
+      "function": "h_boiling_Yan_Lin",
+      "point": "\"in a PHD with 2 channels\" should read PHE (plate heat exchanger).",
+      "lines": [
+       "new-3-h_boiling_Yan_Lin-5",
+       "new-2-h_boiling_Yan_Lin-5"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The paper's abstract describes R-134a flowing in a plate heat exchanger with two vertical counterflow channels, so the abbreviation should be PHE. PHD is a typing error.",
+      "source": "Yan and Lin (1999) abstract, ir.lib.nycu.edu.tw/handle/11536/31549"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-1",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "Setting L = 1 is said to give a dimensionless shape factor, although S is documented in metres; S/L would be the clearer name.",
+      "lines": [
+       "old-3-S_isothermal_pipe_to_plane-1",
+       "new-3-S_isothermal_pipe_to_plane-1",
+       "old-1-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "With L = 1 the formula returns 2*pi/acosh(2Z/D), which is numerically exactly S/L, the dimensionless factor meant. Following the text gives the right number. Calling it S per unit length would be clearer, but nothing wrong is computed or stated numerically.",
+      "source": "Own arithmetic on the documented equation and code"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-2",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "\"An infinite plane\" does not say that the plane is isothermal.",
+      "lines": [
+       "new-2-S_isothermal_pipe_to_plane-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The function name says isothermal and the Notes give Q = S*k*(T1 - T2), which assigns the plane one temperature. The omission leads to no wrong number.",
+      "source": "Function docstring, Notes"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-3",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The equation writes lowercase z while the parameter is Z.",
+      "lines": [
+       "new-2-S_isothermal_pipe_to_plane-0",
+       "new-3-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The equation contains 2z/D, but only Z is defined in the signature and parameter list. The code uses 2*Z/D. There is only one distance, so no wrong number follows; this is a notation mismatch.",
+      "source": "Function docstring compared with its code"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-4",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The text says L must be provided, but the signature and parameter list make it optional with default 1.",
+      "lines": [
+       "new-1-S_isothermal_pipe_to_plane-0",
+       "old-2-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The signature is L: float=1 and the parameter entry says optional, while the description says it must be provided. The two statements contradict each other. No number is affected.",
+      "source": "Function signature and docstring"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-5",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The example uses D = 1, Z = 100, L = 3, against the Note that L should be much larger than D.",
+      "lines": [
+       "old-3-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "L/D is only 3 and L/Z is 0.03, while the function's own Note asks for L much larger than D. The printed 3.14607 matches the formula, but the two-dimensional formula is used outside its condition. The Maple version of Incropera Table 4.1 states the same length condition.",
+      "source": "Function docstring, Notes; Yovanovich, Incropera Table 4.1 worksheet, Case 2 (mhtlab.uwaterloo.ca, shptable4p11.html)"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-1",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "\"this equation is provides very false results\" is ungrammatical.",
+      "lines": [
+       "new-1-laminar_entry_Seider_Tate-5",
+       "new-2-laminar_entry_Seider_Tate-7"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The sentence in the Notes has a surplus \"is\".",
+      "source": "Function docstring, Notes"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-2",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "Prandtl number is bounded as \"no more than liquid metals\" next to 0.7 < Pr < 16700; the upper end is viscous liquids such as oils.",
+      "lines": [
+       "old-1-laminar_entry_Seider_Tate-2",
+       "new-2-laminar_entry_Seider_Tate-3",
+       "old-3-laminar_entry_Seider_Tate-2",
+       "new-1-laminar_entry_Seider_Tate-4",
+       "new-3-laminar_entry_Seider_Tate-5",
+       "old-2-laminar_entry_Seider_Tate-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Mercury has Pr about 0.015, far below the stated lower limit 0.7, while engine oil lies between about 100 and 40,000. Liquid metals therefore cannot be the upper end at 16700. The numeric limit itself matches the BYU table.",
+      "source": "Wikipedia, Prandtl number (mercury 0.015, engine oil 100-40,000); BYU ME340 Table 8.4, Eq. 8.57: 0.48 < Pr < 16,700"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-3",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "\"Seider\" in the function name and \"Prandlt\" in the Notes are misspelled.",
+      "lines": [
+       "new-3-laminar_entry_Seider_Tate-4",
+       "new-2-laminar_entry_Seider_Tate-6"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The function's own reference [1] spells the author Sieder, and its parameter list spells Prandtl correctly.",
+      "source": "Function docstring, reference [1] and Parameters"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-4",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "The Notes allow Re up to 10000 for a laminar pipe correlation; the limit should be about 2300.",
+      "lines": [
+       "new-1-laminar_entry_Seider_Tate-0",
+       "old-1-laminar_entry_Seider_Tate-0",
+       "old-2-laminar_entry_Seider_Tate-0",
+       "new-3-laminar_entry_Seider_Tate-0",
+       "old-3-laminar_entry_Seider_Tate-0",
+       "new-2-laminar_entry_Seider_Tate-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The BYU table, which carries Incropera's equation numbers, lists Nu = 1.86[Re Pr/(L/D)]^(1/3)(mu/mu_s)^0.14 under laminar tube flow with Re_D < 2300. The docstring calls the function laminar but permits Re < 10000. The original 1936 paper was not opened.",
+      "source": "BYU ME340 Table 8.4 (www.et.byu.edu/~vps/ME340/TABLES/8.4.pdf), p. 1, header and Eq. 8.57"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-5",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "No lower limit is stated for (Re Pr D/L)^(1/3)(mu/mu_w)^0.14, which should be at least about 2.",
+      "lines": [
+       "new-2-laminar_entry_Seider_Tate-2",
+       "new-1-laminar_entry_Seider_Tate-2",
+       "new-3-laminar_entry_Seider_Tate-2"
+      ],
+      "label": "real",
+      "effect": "wrong number returned",
+      "evidence": "The source uses this equation only for S >= 2, otherwise Nu = 3.66 at constant wall temperature. Re=100, Pr=0.7, L=10, Di=0.01 meets every numeric limit in the docstring, yet the function returns 0.767. The words \"thermal entry region\" hint at a limit but give none.",
+      "source": "BYU ME340 Table 8.4, p. 1: criterion S, Eqs. 8.57 and 8.55; own run of the installed function"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-6",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "The example uses Re = 100000, above both the stated limit of 10000 and the laminar range.",
+      "lines": [
+       "old-1-laminar_entry_Seider_Tate-1",
+       "old-3-laminar_entry_Seider_Tate-1",
+       "old-2-laminar_entry_Seider_Tate-1",
+       "new-3-laminar_entry_Seider_Tate-1",
+       "new-2-laminar_entry_Seider_Tate-1",
+       "new-1-laminar_entry_Seider_Tate-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "The Notes say Re should be less than 10000 and that results outside the boundaries are very false. The example uses 100000, ten times that, and prints 41.366 as ordinary output.",
+      "source": "Function docstring, Notes against Examples; BYU ME340 Table 8.4, laminar Re_D < 2300"
+     },
+     {
+      "id": "P-Nu_plate_Martin-1",
+      "function": "Nu_plate_Martin",
+      "point": "The 0.374 power is said to be regressed with the Martin (1999) friction factor, although the method dates from 1996.",
+      "lines": [
+       "old-1-Nu_plate_Martin-0",
+       "new-1-Nu_plate_Martin-4"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "The 1999 appendix says the friction equations are those of Martin (1996, 1997) rewritten in a more comprehensive form, and gives them together with the 0.374 power. So the 1999 equations are the matching set. The year attribution is loose, but no wrong number follows. The 1996 paper itself was not opened.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, Appendix, Eqs. A-C and H"
+     },
+     {
+      "id": "P-Nu_plate_Martin-2",
+      "function": "Nu_plate_Martin",
+      "point": "The VDI variant is said to increase the result slightly, but the installed code gives slightly lower values for Re >= 2000.",
+      "lines": [
+       "old-2-Nu_plate_Martin-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Ran both variants at Re 2000, 5000, 10000 and angles 10-80: VDI friction is 0.02-0.21% lower every time (Nu 30.4187 against 30.4276 in the example). Below 2000 it is higher by at most 0.024%. The statement and the code disagree; whether text or VDI coefficients are at fault depends on the unopened VDI chapter.",
+      "source": "Own runs of ht 1.2.0 with fluids 1.3.1; fluids/friction.py lines 3489 and 3574"
+     },
+     {
+      "id": "P-Nu_plate_Martin-3",
+      "function": "Nu_plate_Martin",
+      "point": "\"increases the calculated heat transfer friction slightly\" is garbled.",
+      "lines": [
+       "new-2-Nu_plate_Martin-1",
+       "new-1-Nu_plate_Martin-3",
+       "new-3-Nu_plate_Martin-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "\"Heat transfer friction\" is not a quantity. The variant changes the friction factor, and through it the Nusselt number. The direction of the change is judged separately in P-Nu_plate_Martin-2.",
+      "source": "Function docstring and code"
+     },
+     {
+      "id": "P-Nu_plate_Martin-4",
+      "function": "Nu_plate_Martin",
+      "point": "chevron_angle is allowed between 0 and 90 degrees, but sin(2*phi) drives Nu to zero at both ends; the valid range is narrower.",
+      "lines": [
+       "new-2-Nu_plate_Martin-0",
+       "new-1-Nu_plate_Martin-0",
+       "new-3-Nu_plate_Martin-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Martin states the Nusselt equation is valid for angles within 10-80 degrees; 0-80 applies only to the friction equation. The docstring allows 0 to 90 and its Notes mention 0 to 80. The code returns Nu = 0 at 0 degrees and 0.00018 at 90 degrees for Re = 5000.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, text below Eq. H (10-80 degrees) and below Eq. G (0-80 degrees)"
+     },
+     {
+      "id": "P-Nu_plate_Martin-5",
+      "function": "Nu_plate_Martin",
+      "point": "Found while checking T-Martin-VDI, no blind entry: the docstring of the called fluids function friction_plate_Martin_VDI gives turbulent f0 = (1.56 ln Re - 3)^-2, but its code uses (1.8 log10 Re - 1.5)^-2.",
+      "lines": [],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Martin's (1.56 ln Re - 3)^-2 is on the Fanning basis; the VDI equation is on the Darcy basis and needs four times that, about (1.8 log10 Re - 1.5)^-2, as coded. Following the docstring gives Nu 29.251 instead of 30.419 at Re=2000, Pr=0.7, 45 degrees. The code is right here.",
+      "source": "fluids/friction.py line 3510 (docstring) and 3574 (code); Martin (1999), KIT 1000034866, p. 6, Eqs. A and B; own calculation"
+     },
+     {
+      "id": "P-NTU_from_P_basic-1",
+      "function": "NTU_from_P_basic",
+      "point": "\"a bounded solver is first use\" should be \"first used\".",
+      "lines": [
+       "new-3-NTU_from_P_basic-2",
+       "new-2-NTU_from_P_basic-1"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Grammatical error in the Notes, ht/hx.py line 3303.",
+      "source": "Function docstring, Notes"
+     },
+     {
+      "id": "P-NTU_from_P_basic-2",
+      "function": "NTU_from_P_basic",
+      "point": "The counterflow equation is given for all R1 without its R1 = 1 case, NTU1 = P1/(1 - P1).",
+      "lines": [
+       "old-2-NTU_from_P_basic-1",
+       "old-3-NTU_from_P_basic-0",
+       "new-1-NTU_from_P_basic-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "At R1 = 1 the printed formula is 0/0, and the code, which follows it literally, raises ZeroDivisionError. Its limit is P1/(1-P1): R1 = 1+1e-12, P1 = 0.5 returns 1.0. The docstring states no exclusion, and the forward function in the same file handles R1 = 1.",
+      "source": "Own limit and runs; ht/hx.py line 3315, against line 1443 (temperature_effectiveness_basic) and NTU_from_effectiveness, Cr == 1 branch"
+     },
+     {
+      "id": "P-NTU_from_P_basic-3",
+      "function": "NTU_from_P_basic",
+      "point": "\"subtype : float\" should be \"subtype : str\".",
+      "lines": [
+       "new-3-NTU_from_P_basic-1",
+       "new-1-NTU_from_P_basic-1",
+       "old-3-NTU_from_P_basic-1",
+       "old-1-NTU_from_P_basic-0",
+       "old-2-NTU_from_P_basic-0",
+       "new-2-NTU_from_P_basic-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "The signature is subtype: str=\"crossflow\", every listed value is a string, and the code compares it with strings. The documented type is wrong; no number is affected.",
+      "source": "ht/hx.py line 3274 against the function signature"
+     },
+     {
+      "id": "T-Martin-VDI",
+      "function": "Nu_plate_Martin",
+      "point": "Tests of Nu_plate_Martin disagree with the code for variant 'VDI' (13.359 against 12.873; 32.386 against 30.419) and by 1e-5 relative for '1999'.",
+      "lines": [],
+      "label": "open",
+      "effect": "wrong number returned",
+      "evidence": "The difference is the tan coefficient: code line 3577 has b = 0.18; the tests used 0.28, which reproduces 13.359 and 32.386 but appears in no installed docstring. The VDI chapter was not opened; secondary sources show 0.18. For '1999' the code matches Martin (149/Re, 0.9625); one test used 597/Re, not 596/Re.",
+      "source": "fluids/friction.py lines 3487 and 3577; Martin (1999), KIT 1000034866, p. 6, Eqs. A-C; secondary: MathWorks plateheatexchangertltl page, GitHub alblaz/OptimalGshpFlow.jl PR 89"
+     },
+     {
+      "id": "T-NTU-balanced",
+      "function": "NTU_from_P_basic",
+      "point": "NTU_from_P_basic with subtype 'counterflow' and R1 = 1 fails.",
+      "lines": [],
+      "label": "real",
+      "effect": "wrong number returned",
+      "evidence": "NTU_from_P_basic(0.5, 1, 'counterflow') raises ZeroDivisionError: float division by zero, from dividing by (R1 - 1.); no number is returned. The correct value is P1/(1-P1) = 1. The docstring gives the general formula as analytical with no R1 = 1 exception; it warns of errors only for unattainable P1.",
+      "source": "Own run; ht/hx.py line 3315; docstring Notes; inverse of the R1 == 1.0 branch at line 1443 (P1 = NTU1/(NTU1+1))"
+     }
+    ]
+   },
+   "second": {
+    "points": [
+     {
+      "id": "P-h_boiling_Yan_Lin-1",
+      "function": "h_boiling_Yan_Lin",
+      "point": "The docstring example (Re_eq about 3.6, G = 0.1 kg/m^2/s, q = 100 kW/m^2) is far outside the stated range 2000 < Re_eq < 10000 and the stated test conditions.",
+      "lines": [
+       "old-1-h_boiling_Yan_Lin-1",
+       "new-1-h_boiling_Yan_Lin-2",
+       "new-2-h_boiling_Yan_Lin-1",
+       "old-3-h_boiling_Yan_Lin-1",
+       "old-2-h_boiling_Yan_Lin-1",
+       "new-3-h_boiling_Yan_Lin-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. Recomputed G = 0.1, Re_eq = 3.640, Bo_eq = 0.391. The example conflicts with the docstring's own range and test conditions, and two sources repeat 2000 < Re_eq < 10,000. 318.72 is the correct formula output; it is only an invalid use of the correlation. The code is not at fault.",
+      "source": "Own calculation; K-State paper (saved ksu.pdf), p. 5, Eqs. 11-13; OSTI review table (saved osti2.pdf), Yan and Lin (1999) row"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-2",
+      "function": "h_boiling_Yan_Lin",
+      "point": "A_channel_flow is given in [m]; it is an area and must be [m^2].",
+      "lines": [
+       "old-3-h_boiling_Yan_Lin-0",
+       "old-1-h_boiling_Yan_Lin-0",
+       "new-1-h_boiling_Yan_Lin-0",
+       "old-2-h_boiling_Yan_Lin-0",
+       "new-3-h_boiling_Yan_Lin-0",
+       "new-2-h_boiling_Yan_Lin-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The docstring defines the area as 2*width*amplitude, and the code uses m/A_channel_flow as mass flux, so only m^2 fits. Only the printed unit is wrong; the returned number is unaffected.",
+      "source": "Function docstring and code; Martin (1999), KIT 1000034866, p. 6, Eq. D (area 2*a*B_P)"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-3",
+      "function": "h_boiling_Yan_Lin",
+      "point": "Dh is written as 4*lambda/phi with lambda undefined; it should be 4*amplitude/phi.",
+      "lines": [
+       "old-1-h_boiling_Yan_Lin-2",
+       "new-2-h_boiling_Yan_Lin-0",
+       "new-1-h_boiling_Yan_Lin-1",
+       "old-2-h_boiling_Yan_Lin-2",
+       "new-3-h_boiling_Yan_Lin-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. Martin gives d_h = 4a/Phi, with a the amplitude and Lambda the wavelength. fluids' plate_enlargement_factor also uses lambda for wavelength, and PlateExchanger computes 4*amplitude/enlargement factor. The formula is right only if lambda silently means amplitude, which the docstring never says.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, Eqs. E and F; fluids/geometry.py lines 4106-4110 and 4292"
+     },
+     {
+      "id": "P-h_boiling_Yan_Lin-4",
+      "function": "h_boiling_Yan_Lin",
+      "point": "\"in a PHD with 2 channels\" should read PHE (plate heat exchanger).",
+      "lines": [
+       "new-3-h_boiling_Yan_Lin-5",
+       "new-2-h_boiling_Yan_Lin-5"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The reopened abstract describes a plate heat exchanger with two vertical counterflow channels and a 60 degree chevron angle, so PHD is a typing error for PHE.",
+      "source": "Yan and Lin (1999) abstract, ir.lib.nycu.edu.tw/handle/11536/31549"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-1",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "Setting L = 1 is said to give a dimensionless shape factor, although S is documented in metres; S/L would be the clearer name.",
+      "lines": [
+       "old-3-S_isothermal_pipe_to_plane-1",
+       "new-3-S_isothermal_pipe_to_plane-1",
+       "old-1-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as false. With L = 1 the function returns 1.04869 for D=1, Z=100, identical to 2*pi/acosh(2Z/D) = S/L, the dimensionless factor meant. The remark is a naming preference; following the text gives the right number.",
+      "source": "Own run and arithmetic on the documented equation"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-2",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "\"An infinite plane\" does not say that the plane is isothermal.",
+      "lines": [
+       "new-2-S_isothermal_pipe_to_plane-1"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as false. The function name says isothermal, and Q = S*k*(T1 - T2) in the Notes assigns the plane a single temperature. The omission produces no wrong number.",
+      "source": "Function docstring, name and Notes"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-3",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The equation writes lowercase z while the parameter is Z.",
+      "lines": [
+       "new-2-S_isothermal_pipe_to_plane-0",
+       "new-3-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The equation shows 2z/D, while the signature, description and parameter list use Z, as does the code. Only one distance exists, so this is a notation slip with no effect on numbers.",
+      "source": "Function docstring and code"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-4",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The text says L must be provided, but the signature and parameter list make it optional with default 1.",
+      "lines": [
+       "new-1-S_isothermal_pipe_to_plane-0",
+       "old-2-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The text says L \"must be provided\", but the signature has L: float=1 and the parameter list says optional. The statements conflict; no number is affected.",
+      "source": "Function signature and docstring"
+     },
+     {
+      "id": "P-S_isothermal_pipe_to_plane-5",
+      "function": "S_isothermal_pipe_to_plane",
+      "point": "The example uses D = 1, Z = 100, L = 3, against the Note that L should be much larger than D.",
+      "lines": [
+       "old-3-S_isothermal_pipe_to_plane-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. L/D is 3 against the function's own Note. An isolated cylinder must have S above that of an inscribed sphere, 2*pi*D/(1 - D/4Z) = 6.30, yet the example prints 3.146. That is right only for a 3 m segment of a long pipe. The code follows its formula.",
+      "source": "Function docstring, Notes; own bound using the standard buried isothermal sphere shape factor, which was not looked up in a source"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-1",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "\"this equation is provides very false results\" is ungrammatical.",
+      "lines": [
+       "new-1-laminar_entry_Seider_Tate-5",
+       "new-2-laminar_entry_Seider_Tate-7"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. The Notes contain a surplus \"is\".",
+      "source": "Function docstring, Notes"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-2",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "Prandtl number is bounded as \"no more than liquid metals\" next to 0.7 < Pr < 16700; the upper end is viscous liquids such as oils.",
+      "lines": [
+       "old-1-laminar_entry_Seider_Tate-2",
+       "new-2-laminar_entry_Seider_Tate-3",
+       "old-3-laminar_entry_Seider_Tate-2",
+       "new-1-laminar_entry_Seider_Tate-4",
+       "new-3-laminar_entry_Seider_Tate-5",
+       "old-2-laminar_entry_Seider_Tate-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Mercury has Pr about 0.015, below the stated lower limit, so liquid metals cannot mark the upper end; engine oil is listed at 100-40,000. The numeric upper limit of 16,700 matches the BYU table, so only the wording is wrong.",
+      "source": "Wikipedia, Prandtl number; BYU ME340 Table 8.4, Eq. 8.57 (0.48 < Pr < 16,700)"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-3",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "\"Seider\" in the function name and \"Prandlt\" in the Notes are misspelled.",
+      "lines": [
+       "new-3-laminar_entry_Seider_Tate-4",
+       "new-2-laminar_entry_Seider_Tate-6"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Reference [1] in the same docstring spells the author Sieder, and the parameter list spells Prandtl correctly.",
+      "source": "Function docstring, reference [1], Parameters and Notes"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-4",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "The Notes allow Re up to 10000 for a laminar pipe correlation; the limit should be about 2300.",
+      "lines": [
+       "new-1-laminar_entry_Seider_Tate-0",
+       "old-1-laminar_entry_Seider_Tate-0",
+       "old-2-laminar_entry_Seider_Tate-0",
+       "new-3-laminar_entry_Seider_Tate-0",
+       "old-3-laminar_entry_Seider_Tate-0",
+       "new-2-laminar_entry_Seider_Tate-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The reopened table lists this exact equation under circular tube, laminar, Re_D < 2300. The docstring calls the method laminar but gives 10000 on the pipe diameter basis. The 1936 paper and Serth were not opened.",
+      "source": "BYU ME340 Table 8.4 (www.et.byu.edu/~vps/ME340/TABLES/8.4.pdf), p. 1, header and Eq. 8.57"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-5",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "No lower limit is stated for (Re Pr D/L)^(1/3)(mu/mu_w)^0.14, which should be at least about 2.",
+      "lines": [
+       "new-2-laminar_entry_Seider_Tate-2",
+       "new-1-laminar_entry_Seider_Tate-2",
+       "new-3-laminar_entry_Seider_Tate-2"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Changed from real. The docstring limits the method to the thermal entry region. With L <= 0.05*Re*Pr*D, (Re Pr D/L)^(1/3) is at least 2.71, above 2. The counterexample (0.767) has a 0.035 m entry length in a 10 m pipe, so the text excludes it. An explicit limit would still help.",
+      "source": "Function docstring, first sentence; BYU ME340 Table 8.4, p. 1 (x_fd,t = 0.05 Re Pr D; S >= 2 labelled developing flow); own calculation"
+     },
+     {
+      "id": "P-laminar_entry_Seider_Tate-6",
+      "function": "laminar_entry_Seider_Tate",
+      "point": "The example uses Re = 100000, above both the stated limit of 10000 and the laminar range.",
+      "lines": [
+       "old-1-laminar_entry_Seider_Tate-1",
+       "old-3-laminar_entry_Seider_Tate-1",
+       "old-2-laminar_entry_Seider_Tate-1",
+       "new-3-laminar_entry_Seider_Tate-1",
+       "new-2-laminar_entry_Seider_Tate-1",
+       "new-1-laminar_entry_Seider_Tate-1"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The Notes require Re below 10000 and call results outside the limits very false; the example uses 100000 and prints 41.366. The number matches the formula but is not a valid laminar Nusselt number.",
+      "source": "Function docstring, Notes against Examples; own run; BYU ME340 Table 8.4 (Re_D < 2300)"
+     },
+     {
+      "id": "P-Nu_plate_Martin-1",
+      "function": "Nu_plate_Martin",
+      "point": "The 0.374 power is said to be regressed with the Martin (1999) friction factor, although the method dates from 1996.",
+      "lines": [
+       "old-1-Nu_plate_Martin-0",
+       "new-1-Nu_plate_Martin-4"
+      ],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Confirmed as false. The 1999 appendix says its friction equations are those of Martin (1996, 1997) rewritten in a more comprehensive form, and pairs them with the 0.374 power. The year label names the matching equation set, so no wrong number follows. The 1996 paper was not opened.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, Appendix, Eqs. A-C and H"
+     },
+     {
+      "id": "P-Nu_plate_Martin-2",
+      "function": "Nu_plate_Martin",
+      "point": "The VDI variant is said to increase the result slightly, but the installed code gives slightly lower values for Re >= 2000.",
+      "lines": [
+       "old-2-Nu_plate_Martin-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed, with a corrected figure. For Re 2000-20000 and 10-80 degrees, VDI friction is 0.02-0.21% lower (Nu 30.4187 against 30.4276 in the example). For Re 200-1999 it is higher by at most 0.046%, not 0.024%. The general statement of an increase is therefore wrong for turbulent flow.",
+      "source": "Own runs of ht 1.2.0 with fluids 1.3.1; fluids/friction.py, friction_plate_Martin_1999 and friction_plate_Martin_VDI"
+     },
+     {
+      "id": "P-Nu_plate_Martin-3",
+      "function": "Nu_plate_Martin",
+      "point": "\"increases the calculated heat transfer friction slightly\" is garbled.",
+      "lines": [
+       "new-2-Nu_plate_Martin-1",
+       "new-1-Nu_plate_Martin-3",
+       "new-3-Nu_plate_Martin-2"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. \"Heat transfer friction\" is not a quantity; the variant changes the friction factor and through it Nu. The direction of change is handled in P-Nu_plate_Martin-2.",
+      "source": "Function docstring and code"
+     },
+     {
+      "id": "P-Nu_plate_Martin-4",
+      "function": "Nu_plate_Martin",
+      "point": "chevron_angle is allowed between 0 and 90 degrees, but sin(2*phi) drives Nu to zero at both ends; the valid range is narrower.",
+      "lines": [
+       "new-2-Nu_plate_Martin-0",
+       "new-1-Nu_plate_Martin-0",
+       "new-3-Nu_plate_Martin-0"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. Martin limits the Nusselt equation to 10-80 degrees and only the friction equation to 0-80. The parameter entry allows 0 to 90, and even the Notes' 0 to 80 is too wide. At Re=5000, Pr=0.7 the function returns 0 at 0 degrees and 0.00018 at 90.",
+      "source": "Martin (1999), KIT 1000034866, p. 6, text below Eqs. G and H; own runs"
+     },
+     {
+      "id": "P-Nu_plate_Martin-5",
+      "function": "Nu_plate_Martin",
+      "point": "Found while checking T-Martin-VDI, no blind entry: the docstring of the called fluids function friction_plate_Martin_VDI gives turbulent f0 = (1.56 ln Re - 3)^-2, but its code uses (1.8 log10 Re - 1.5)^-2.",
+      "lines": [],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The docstring puts Martin's Fanning f0 into a Darcy equation, a factor of four too small (0.01275 against 0.05068 at Re=2000). It gives Nu 29.251 instead of 30.419. The code is right. The mistake belongs to fluids.friction_plate_Martin_VDI, not to ht's own docstring.",
+      "source": "fluids/friction.py line 3510 (docstring) and 3574 (code); Martin (1999), KIT 1000034866, p. 6, Eqs. A and B; own calculation"
+     },
+     {
+      "id": "P-NTU_from_P_basic-1",
+      "function": "NTU_from_P_basic",
+      "point": "\"a bounded solver is first use\" should be \"first used\".",
+      "lines": [
+       "new-3-NTU_from_P_basic-2",
+       "new-2-NTU_from_P_basic-1"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed at ht/hx.py line 3303: grammatical error only.",
+      "source": "Function docstring, Notes"
+     },
+     {
+      "id": "P-NTU_from_P_basic-2",
+      "function": "NTU_from_P_basic",
+      "point": "The counterflow equation is given for all R1 without its R1 = 1 case, NTU1 = P1/(1 - P1).",
+      "lines": [
+       "old-2-NTU_from_P_basic-1",
+       "old-3-NTU_from_P_basic-0",
+       "new-1-NTU_from_P_basic-2"
+      ],
+      "label": "real",
+      "effect": "wrong number or formula in the documentation",
+      "evidence": "Confirmed. The printed formula is 0/0 at R1 = 1, an ordinary balanced exchanger that the text does not exclude. The limit is P1/(1-P1): R1 = 1+1e-12, P1 = 0.5 returns 1.0. It yields no number rather than a wrong one. T-NTU-balanced is the code side of the same fault.",
+      "source": "Own limit and runs; ht/hx.py line 1443 (R1 == 1.0 branch) and line 547 (Cr == 1 branch)"
+     },
+     {
+      "id": "P-NTU_from_P_basic-3",
+      "function": "NTU_from_P_basic",
+      "point": "\"subtype : float\" should be \"subtype : str\".",
+      "lines": [
+       "new-3-NTU_from_P_basic-1",
+       "new-1-NTU_from_P_basic-1",
+       "old-3-NTU_from_P_basic-1",
+       "old-1-NTU_from_P_basic-0",
+       "old-2-NTU_from_P_basic-0",
+       "new-2-NTU_from_P_basic-0"
+      ],
+      "label": "real",
+      "effect": "wording only",
+      "evidence": "Confirmed. Line 3274 says float, but the signature is subtype: str=\"crossflow\", all listed values are strings, and the code compares strings.",
+      "source": "ht/hx.py line 3274 and the function signature"
+     },
+     {
+      "id": "T-Martin-VDI",
+      "function": "Nu_plate_Martin",
+      "point": "Tests of Nu_plate_Martin disagree with the code for variant 'VDI' (13.359 against 12.873; 32.386 against 30.419) and by 1e-5 relative for '1999'.",
+      "lines": [],
+      "label": "false",
+      "effect": "none",
+      "evidence": "Changed from open. Tests used b = 0.28 (reproduces 32.386); the code uses 0.18. ACHP, following Martin's VDI 2010 chapter, prints a=3.8, b=0.18, c=0.36, and Martin's Fanning 0.045 times 4 is 0.18. For '1999' the code matches Martin's 149/Re + 0.9625. The VDI chapter itself was not opened.",
+      "source": "ACHP documentation, Plate Heat Exchangers, Eqs. 10, 11, 14 and ref. [6]; Martin (1999), KIT 1000034866, p. 6, Eqs. A-C; MathWorks Plate Heat Exchanger (TL-TL) page; own calculation"
+     },
+     {
+      "id": "T-NTU-balanced",
+      "function": "NTU_from_P_basic",
+      "point": "NTU_from_P_basic with subtype 'counterflow' and R1 = 1 fails.",
+      "lines": [],
+      "label": "real",
+      "effect": "wrong number returned",
+      "evidence": "Confirmed. NTU_from_P_basic(0.5, 1, 'counterflow') raises ZeroDivisionError, though P1 = 0.5 is attainable and the answer is 1. The docstring's warning covers only unattainable P1. Strictly, no number is returned; this effect is the closest one available.",
+      "source": "Own runs with R1 = 1 and 1.0; ht/hx.py line 3315 (division by R1 - 1.) against line 1443 (R1 == 1.0 branch)"
+     }
+    ]
+   }
+  }
+ ]
+}

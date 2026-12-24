@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha is stated, I expect S_1 = 2*pi*D^2*f_d*alpha_1, because the dish is a spherical cap of depth alpha_1*D, and using the full head depth gives about 8.35 m^2 for the example instead of 6.004 m^2.
+  - alpha = a/D_i is stated with "a" never defined, I expect alpha = alpha_2 for a full head, because alpha is the liquid-depth variable of the partial-fill equations and the full head depth is alpha_2*D.

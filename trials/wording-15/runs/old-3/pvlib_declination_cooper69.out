@@ -1,0 +1,4 @@
+11 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring equates 23.45 sin(2*pi/365*(n+284)) with -23.45 cos(2*pi/365*(n+10)), but they are not identical; the cosine form equals a sine with n+283.75, so it should use n+10.25 or be called approximate (they differ by up to about 0.1 degrees).

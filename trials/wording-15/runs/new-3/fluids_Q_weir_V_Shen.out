@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C about 0.58, I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C and k values are Kindsvater-Shen discharge coefficients, so the documented form (and the example built on it) gives flows about 1.33 times too high; these tests check agreement with the documented equation, not its physical correctness.
+
+Wording only:
+  - "h1/h2 <= 0.4 m" gives a unit to a dimensionless ratio, and it should read "h1/h2 <= 0.4".
+  - h2 and b appear in the limits without definitions, and they should be defined (presumably the notch height above the channel bed and the channel width).

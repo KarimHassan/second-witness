@@ -1,0 +1,4 @@
+20 agree, 0 disagree (tests saved in pvlib_convert.py)
+
+The author said this is not settled by what it was given:
+  - K and L affect the physical model only through the product K*L, so many parameter sets give the same minimum; which of K or L should be held fixed, and at what value, when converting to the physical model?

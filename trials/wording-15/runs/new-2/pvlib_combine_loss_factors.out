@@ -1,0 +1,8 @@
+9 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining (a single 0.1 loss would give 0.9 instead of 0.1).
+
+The author said this is not settled by what it was given:
+  - an input timestamp that falls between index points can be carried to the next index point or discarded by exact reindexing before filling; should fill_method use off-index samples?
+  - index times that the fill method cannot reach (e.g. before a series' first sample with 'ffill') could give NaN or be treated as zero loss; which is intended?

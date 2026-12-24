@@ -1,0 +1,7 @@
+18 agree, 0 disagree (tests saved in pvlib_spectral_factor_sapm.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - NaN airmass is documented to give 0, I would expect NaN, because the stated polynomial of NaN is undefined and 0 makes missing data look like a real total spectral loss.
+
+The author said this is not settled by what it was given:
+  - the fourth-order polynomial can be negative for some coefficients at high airmass; should f1 then be returned as computed or limited to zero?

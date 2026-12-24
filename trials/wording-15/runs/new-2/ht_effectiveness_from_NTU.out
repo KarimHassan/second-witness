@@ -1,0 +1,8 @@
+33 agree, 0 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - The approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], but it should be exp[-Cr*NTU^0.78]; as written the effectiveness is negative for positive NTU and Cr.
+  - The multi-shell equation raises the first bracketed ratio to the power 2, but it should be the power n, matching the denominator; as written it is wrong whenever n is not 2.
+
+Wording only:
+  - "at a specified heat capacity rate" should read "at a specified heat capacity rate ratio".

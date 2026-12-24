@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the sine form (n + 284) is stated to equal the cosine form -23.45*cos(2*pi/365*(n + 10)), expected an approximation or n + 284 paired with n + 10.25, because the two are 0.25 day apart and differ by up to about 0.1 degrees.

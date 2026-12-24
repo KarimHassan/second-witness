@@ -1,0 +1,13 @@
+3 agree, 2 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_returns_documented_nusselt_number
+    assert 4.363636363636363 == 4.354 ± 4.4e-12
+
+  test_repeated_calls_give_same_value
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated as theoretically derived, but I expect 48/11 = 4.363636 for fully developed laminar pipe flow at constant heat flux (about 0.22% higher; it rounds to 4.36, whereas 4.354 rounds to 4.35), so the constant should be checked against the derivation and the cited VDI text even though the tests above assert the documented 4.354.
+
+Wording only:
+  - "thermally and hydraulically developed and flows" has a stray "and"; it should read "thermally and hydraulically developed flows".

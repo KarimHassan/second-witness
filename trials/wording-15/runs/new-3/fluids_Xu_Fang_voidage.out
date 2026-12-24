@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in fluids_Xu_Fang_voidage.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example uses x=0.4, rhol=800, rhog=2.5, m=1, D=0.3, but I would expect inputs within the stated ranges, because it gives Frlo of about 1.1e-4 (minimum 0.02) and rhog/rhol of 0.0031 (minimum 0.004).
+
+Wording only:
+  - alpha_h and Fr_lo are not defined in the docstring; define alpha_h as the homogeneous void fraction and Fr_lo as G^2/(g D rho_l^2).

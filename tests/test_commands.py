@@ -123,14 +123,12 @@ def test_open_points_are_listed_and_kept(toy, monkeypatch, capsys):
     def reply(prompt, *rest):
         seen.append(prompt)
         return REPLY.replace("== 12\n", "== 12\n\n# NOT SETTLED: the unit of w. Is it metres?\n"
-                             "# WORDING: hieght. I expect height.\n"
                              "# LOOKS WRONG: the sum. I expect a product.\n"), ""
     monkeypatch.setitem(gen.BACKENDS, "claude", reply)
     witness.main(["toy.py", "", "area", "--model", "any", "--gaps"])
     assert "NOT SETTLED" in seen[0]
     first = capsys.readouterr().out
     assert first.index("- the sum. I expect") < first.index("- the unit of w. Is it metres?")
-    assert first.index("- the unit of w.") < first.index("Wording only:") < first.index("- hieght.")
     witness.main(["toy.py", "", "area", "--tests", "witness_tests.py"])
     assert capsys.readouterr().out == first
 

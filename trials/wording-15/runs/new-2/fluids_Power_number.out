@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+Wording only:
+  - the Notes describe Po as power divided by "rotational inertia", which is not the denominator rho*N^3*D^5 (units of W); it should say "characteristic inertial power".
+  - the equation uses D while the signature and parameter list use L; write the equation with L or state that D = L.

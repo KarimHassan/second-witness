@@ -1,0 +1,8 @@
+14 agree, 0 disagree (tests saved in pvlib_spectral_factor_sapm.py)
+
+The author said this is not settled by what it was given:
+  - a DataFrame is allowed for `module`, but its layout and the output shape for several modules are not stated; should A0-A4 be rows or columns, and how do multiple modules combine with an array of airmass?
+
+Wording only:
+  - "IEEE Potovoltaic Specialists Conference" should read "IEEE Photovoltaic Specialists Conference".
+  - "The SAPM spectral correction functions parameterises" should read "The SAPM spectral correction function parameterises".

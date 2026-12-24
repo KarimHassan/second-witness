@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in fluids_Xu_Fang_voidage.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example uses m=1 kg/s and D=0.3 m, giving Fr_lo of about 1.06e-4, but I would expect an example inside the stated range of 0.02 to 145.
+  - the example has rhog/rhol = 2.5/800 = 0.003125, but the stated range is 0.004 to 0.153, so an example inside that range would be expected.
+  - x is said to be valid from 0 to 1, but the equation divides by x, so x = 0 needs a stated limit (alpha = 0) or should be excluded.

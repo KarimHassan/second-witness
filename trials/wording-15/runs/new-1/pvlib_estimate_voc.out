@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in pvlib_estimate_voc.py)
+
+Wording only:
+  - "searches for ``i`` of ``v``" reads as a slip, and should probably be "searches for ``i`` or ``v``".

@@ -1,0 +1,72 @@
+21 agree, 21 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_with_explicit_angle[5000.0-general]
+    assert 1321.460788352585 == 2287.959954164529 ± 2.28796
+
+  test_heat_flux_form_with_explicit_angle[5000.0-water]
+    assert 1387.0851522682983 == 11410.017048947182 ± 11.41
+
+  test_heat_flux_form_with_explicit_angle[5000.0-cryogenic]
+    assert 1734.8055327672528 == 1091.3629125812342 ± 1.09136
+
+  test_heat_flux_form_with_explicit_angle[30000.0-general]
+    assert 4421.078473280023 == 7654.597541024159 ± 7.6546
+
+  test_heat_flux_form_with_explicit_angle[30000.0-water]
+    assert 4632.323858045032 == 38105.01043148293 ± 38.105
+
+  test_heat_flux_form_with_explicit_angle[30000.0-cryogenic]
+    assert 5306.61009422218 == 3338.3784746899896 ± 3.33838
+
+  test_heat_flux_form_with_explicit_angle[200000.0-general]
+    assert 15879.715413902906 == 27493.93192047187 ± 27.4939
+
+  test_heat_flux_form_with_explicit_angle[200000.0-water]
+    assert 16606.935431613063 == 136606.90988985417 ± 136.607
+
+  test_heat_flux_form_with_explicit_angle[200000.0-cryogenic]
+    assert 17335.49444435625 == 10905.72709763586 ± 10.9057
+
+  test_automatic_contact_angle[water]
+    assert 4632.323858045032 == 29884.045083428762 ± 29.884
+
+  test_automatic_contact_angle[cryogenic]
+    assert 5306.61009422218 == 9228.668202968462 ± 9.22867
+
+  test_user_angle_overrides_automatic_angle[general]
+    assert 4421.078473280023 == 7931.801793412306 ± 7.9318
+
+  test_user_angle_overrides_automatic_angle[water]
+    assert 4632.323858045032 == 22626.825347309994 ± 22.6268
+
+  test_user_angle_overrides_automatic_angle[hydrocarbon]
+    assert 4127.52954008023 == 4513.859140150463 ± 4.51386
+
+  test_user_angle_overrides_automatic_angle[cryogenic]
+    assert 5306.61009422218 == 2861.4606271911916 ± 2.86146
+
+  test_user_angle_overrides_automatic_angle[refrigerant]
+    assert 4908.196841738931 == 4277.901239236941 ± 4.2779
+
+  test_excess_temperature_form[general]
+    assert 14368.553873045223 == 77389.74620403905 ± 773.897
+
+  test_excess_temperature_form[water]
+    assert 16484.67515251141 == 10370643.01774411 ± 1.0e+05
+
+  test_excess_temperature_form[cryogenic]
+    assert 18505.217100859274 == 5394.743007226485 ± 53.9474
+
+  test_general_is_default_correlation
+    assert 4421.078473280023 == 7654.597541024159 ± 7.6546
+
+  test_cryogenic_default_wall_is_copper
+    assert 3877.3155772582304 == 7979.04475917135 ± 7.97904
+
+The author thinks this is stated wrongly. Check it first:
+  - default rhow=8.96 with unit kg/m^3 "copper", I would expect 8960 kg/m^3, because 8.96 is copper's density in g/cm^3 and it lowers the cryogenic X7^0.117 factor.
+  - Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature used in q*Dd/(kl*Tsat) and Cpl*Tsat*Dd^2/alpha^2.
+  - an IndexError is documented for an unknown correlation in a dictionary, I would expect KeyError (or ValueError), because a failed dictionary lookup does not raise IndexError.
+
+The author said this is not settled by what it was given:
+  - the contact angle for correlation='general' when angle is omitted is not stated, so which value should the general correlation use by default?

@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], because it is width times amplitude and m/A_flow must be a mass flux.
+  - the example has Re_eq of about 3.6 and G of 0.1 kg/m^2/s, I would expect inputs near 2000 < Re_eq < 10000 and G of 55 to 70, because it is far outside the stated validity and test conditions.
+  - D_h is written as 4*lambda/phi with lambda undefined, I would expect the amplitude symbol used for A_ch, because lambda commonly denotes corrugation wavelength.
+
+The author said this is not settled by what it was given:
+  - whether m is the flow through one channel or the whole exchanger; should callers divide the total flow by the number of channels, given that A_ch = 2*width*amplitude describes a single channel?

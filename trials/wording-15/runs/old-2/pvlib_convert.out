@@ -1,0 +1,8 @@
+13 agree, 1 disagree (tests saved in pvlib_convert.py)
+
+  test_physical_to_physical_reproduces_curve
+    
+
+The author said this is not settled by what it was given:
+  - "same x-intercept" with fix_n=True could mean the analytic ASHRAE zero, acos(b/(1+b)), or a zero taken from the 1-degree grid; which one should fix n?
+  - the physical IAM depends on K and L only through K*L, so the objective cannot separate them; which K and L should be returned?

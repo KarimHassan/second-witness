@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_plane.py)
+
+Wording only:
+  - the parameter is named `Z` but the equation writes `z`, and the equation should use the same symbol (or state that they are the same).
+  - setting L = 1 is said to give a "dimensionless shape factor", and it would be clearer to call this the shape factor per unit length (S/L).

@@ -1,0 +1,67 @@
+16 agree, 19 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_general_heat_flux[1000.0]
+    assert 446.63062402884805 == 773.2904306267372 ± 7.7e-07
+
+  test_general_heat_flux[20000.0]
+    assert 3363.89719716185 == 5824.20768354958 ± 5.8e-06
+
+  test_general_heat_flux[432903.0]
+    assert 26722.41838176928 == 46266.84626196051 ± 4.6e-05
+
+  test_specific_correlations_with_default_angle[1000.0-cryogenic]
+    assert 635.4677512587822 == 1105.1350911270204 ± 1.1e-06
+
+  test_specific_correlations_with_default_angle[1000.0-water]
+    assert 469.56563967471925 == 3029.261592169958 ± 3.0e-06
+
+  test_specific_correlations_with_default_angle[20000.0-cryogenic]
+    assert 4120.370158390766 == 7165.691164422097 ± 7.2e-06
+
+  test_specific_correlations_with_default_angle[20000.0-water]
+    assert 3526.0583685967654 == 22747.305776331723 ± 2.3e-05
+
+  test_specific_correlations_with_default_angle[400000.0-cryogenic]
+    assert 26716.462335857235 == 46462.31060450079 ± 4.6e-05
+
+  test_specific_correlations_with_default_angle[400000.0-water]
+    assert 26477.847968952785 == 170813.87801549208 ± 1.7e-04
+
+  test_explicit_angle_is_used[cryogenic]
+    assert 4120.370158390766 == 2221.809548533804 ± 2.2e-06
+
+  test_explicit_angle_is_used[general]
+    assert 3363.89719716185 == 6035.126040526404 ± 6.0e-06
+
+  test_explicit_angle_is_used[hydrocarbon]
+    assert 3145.6402018975296 == 3440.0666643524282 ± 3.4e-06
+
+  test_explicit_angle_is_used[refrigerant]
+    assert 3628.5572838413514 == 3162.5890732792263 ± 3.2e-06
+
+  test_explicit_angle_is_used[water]
+    assert 3526.0583685967654 == 17223.214376969456 ± 1.7e-05
+
+  test_excess_temperature_form[cryogenic]
+    assert 30450.384373075292 == 8019.706220936332 ± 8.0e-05
+
+  test_excess_temperature_form[general]
+    assert 26722.441071108373 == 147872.423525...5 ± 0.00147872
+
+  test_excess_temperature_form[hydrocarbon]
+    assert 21009.03422203015 == 22468.692215778665 ± 2.2e-04
+
+  test_excess_temperature_form[refrigerant]
+    assert 84657.98595551957 == 74075.73771107955 ± 7.4e-04
+
+  test_excess_temperature_form[water]
+    assert 30571.788078886435 == 12958452.07454078 ± 0.129585
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives h = 26722 for the general correlation, but the stated equation gives about 1.44e5; I expected them to agree, and 26722 is reproduced if Hvap replaces Cpl*Tsat in X3 (that is, X4 is used), so either the equation or the code behind the example needs checking against the paper.
+  - the default rhow is 8.96 kg/m^3, I would expect 8960 kg/m^3, because 8.96 is the density of copper in g/cm^3 and this changes X7 in the cryogenic correlation.
+  - Tsat is documented in Pa, I would expect K, because it is a saturation temperature.
+  - an IndexError is documented for an unknown correlation name, I would expect a KeyError, because the lookup is described as being in a dictionary.
+
+The author said this is not settled by what it was given:
+  - the contact angle for the 'general' correlation when angle is omitted is not given; which value should it use?

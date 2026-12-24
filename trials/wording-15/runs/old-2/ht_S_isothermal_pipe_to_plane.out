@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_plane.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the description says length L "must be provided", but the signature and parameter list make it optional with default 1; I would expect it to be described as optional, since the two statements contradict each other.

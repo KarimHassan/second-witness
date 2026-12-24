@@ -1,0 +1,45 @@
+6 agree, 12 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749 ± 0.003749
+
+  test_assisted_turbulent_air
+    assert 83.8138217752503 == 45.6 ± 0.0456
+
+  test_assisted_turbulent_water_docstring_inputs
+    assert 203.89681224927565 == 161.97 ± 0.16197
+
+  test_assisted_laminar_range[0.02-100000.0]
+    assert 6.558444219737411 == 1.870978118480697 ± 1.9e-09
+
+  test_assisted_laminar_range[0.7-50000.0]
+    assert 6.652307442775376 == 5.172819868821145 ± 5.2e-09
+
+  test_assisted_laminar_range[7.0-1000.0]
+    assert 4.78525095084296 == 4.232451956571746 ± 4.2e-09
+
+  test_assisted_laminar_range[100.0-10.0]
+    assert 3.096105218381527 == 3.003598148133472 ± 3.0e-09
+
+  test_assisted_turbulent_range[0.02-1000000000.0]
+    assert 115.8007462996788 == 14.316092316865937 ± 1.4e-08
+
+  test_assisted_turbulent_range[0.7-1000000.0]
+    assert 18.057140513674895 == 9.823484567533425 ± 9.8e-09
+
+  test_assisted_turbulent_range[7.0-10000000.0]
+    assert 68.47801667125479 == 55.8080315890382 ± 5.6e-08
+
+  test_assisted_turbulent_range[100.0-100000000.0]
+    assert 331.43840370900347 == 315.09851479969126 ± 3.2e-07
+
+  test_default_is_buoyancy_assisted
+    assert 83.8138217752503 == 45.6 ± 0.0456
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives 203.897 for buoyancy=True, but VDI gives 161.97; 203.897 is reproduced by using exponent +20/11 in f2 instead of -20/11, so the code behind the example likely has this sign error.
+  - buoyancy=True is described as the "hot plate" case, but it should mean a hot surface facing up or a cold surface facing down, since a cold plate's lower face is also buoyancy assisted and would otherwise be given False.
+
+Wording only:
+  - "recommened" should be "recommended".
+  - "the equations there not quite the same" should be "the equations there are not quite the same".

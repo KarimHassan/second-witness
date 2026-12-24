@@ -1,0 +1,4 @@
+14 agree, 0 disagree (tests saved in fluids_Clift.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - for 400000 < Re < 1000000 the docstring gives C_D = 0.19 log10(Re) - 0.49, but I expect 0.1 log10(Re) - 0.49 (Clift et al.'s table as I recall it, not checked here), because at Re = 4e5 the preceding branch gives 0.089, against 0.070 with 0.1 and 0.574 with 0.19.

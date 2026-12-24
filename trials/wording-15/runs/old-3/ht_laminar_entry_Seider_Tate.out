@@ -1,0 +1,9 @@
+11 agree, 0 disagree (tests saved in ht_laminar_entry_Seider_Tate.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes allow Re < 10000 for a laminar correlation, I would expect a limit of about 2300 (pipe diameter basis), because flow above that is generally no longer laminar.
+  - the example uses Re=100000, I would expect a laminar value, because it breaks both the stated limit of 10000 and the laminar regime.
+  - Pr is bounded by "no less than air and no more than liquid metals", I would expect the upper end to be described as viscous oils, because liquid metals have very low Pr (of order 0.01), far below air.
+
+The author said this is not settled by what it was given:
+  - supplying only one of mu or mu_w has no documented meaning; should the viscosity correction be silently omitted, or should the call be rejected?

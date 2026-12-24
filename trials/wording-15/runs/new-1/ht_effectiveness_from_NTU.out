@@ -1,0 +1,20 @@
+28 agree, 4 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_zero_capacity_ratio[crossflow]
+    
+
+  test_zero_capacity_ratio[crossflow approximate]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - approximate unmixed crossflow is given with exp[+Cr NTU^0.78] - 1, expected exp[-Cr NTU^0.78] - 1, because the stated sign makes effectiveness negative and contradicts Incropera.
+  - the multiple-shell equation raises the numerator ratio to the power 2, expected power n as in the denominator, because the stated form is only right for n = 2.
+
+Wording only:
+  - "at a specified heat capacity rate" should be "at a specified heat capacity rate ratio".

@@ -1,0 +1,8 @@
+24 agree, 1 disagree (tests saved in ht_NTU_from_P_basic.py)
+
+  test_counterflow_balanced_streams
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the counterflow equation is given as the only analytical form, expected an added case NTU1 = P1/(1 - P1) for R1 = 1, because the stated expression is 0/0 there.
+  - `subtype : float` is stated, expected `str`, because every listed value is a string.

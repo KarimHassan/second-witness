@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_plane.py)
+
+Wording only:
+  - "Length `L` must be provided, but can be set to 1" conflicts with the signature's default, and should read "Length `L` is optional and defaults to 1".

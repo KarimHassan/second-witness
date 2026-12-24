@@ -1,0 +1,45 @@
+17 agree, 12 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_with_default_angle[10000.0-water]
+    assert 2211.5476954187425 == 14267.135256371836 ± 14.2671
+
+  test_heat_flux_form_with_default_angle[10000.0-cryogenic]
+    assert 2673.5820443415205 == 4649.5976079920665 ± 4.6496
+
+  test_heat_flux_form_with_default_angle[200000.0-water]
+    assert 16606.935431613063 == 107134.65257270676 ± 107.135
+
+  test_heat_flux_form_with_default_angle[200000.0-cryogenic]
+    assert 17335.49444435625 == 30147.970836515095 ± 30.148
+
+  test_explicit_angle_overrides_automatic_angle[general]
+    assert 6238.127986603033 == 6011.927984668932 ± 6.01193
+
+  test_explicit_angle_overrides_automatic_angle[water]
+    assert 6532.856565002334 == 92321.76239109033 ± 92.3218
+
+  test_explicit_angle_overrides_automatic_angle[hydrocarbon]
+    assert 5812.043450068641 == 5296.44584754791 ± 5.29645
+
+  test_explicit_angle_overrides_automatic_angle[cryogenic]
+    assert 7298.788827038456 == 5388.626383397842 ± 5.38863
+
+  test_explicit_angle_overrides_automatic_angle[refrigerant]
+    assert 7181.237500606755 == 8282.739307952908 ± 8.28274
+
+  test_excess_temperature_form_is_consistent_with_heat_flux_form[water]
+    assert 30571.788078886435 == 197224.7021640755 ± 197.225
+
+  test_excess_temperature_form_is_consistent_with_heat_flux_form[cryogenic]
+    assert 30450.384373075292 == 52955.934022350244 ± 52.9559
+
+  test_unknown_correlation_raises
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the general equation uses X3^0.371 (Cp*Tsat), I would expect X4^0.371 (Hvap), because X4 reproduces the 26722 example (X3 gives about 1.44e5) and matches the Stephan-Abdelsalam general correlation.
+  - rhow defaults to 8.96 kg/m^3, I would expect 8960 kg/m^3, because the stated copper density 8.96 is in g/cm^3.
+  - Tsat is documented in [Pa], I would expect [K], because it is a saturation temperature.
+
+The author said this is not settled by what it was given:
+  - supplying both Te and q is allowed by the signature, so which one should take precedence, or should the call be rejected?

@@ -1,0 +1,14 @@
+23 agree, 2 disagree (tests saved in pvlib_convert.py)
+
+  test_returns_documented_keys[physical-physical]
+    
+
+  test_physical_to_physical_recovers_curve
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - `xtol` is "passed to scipy.optimize.minimize", but I would expect it to be described as a solver option (`options={'xtol': ...}`), because `minimize` has no `xtol` argument and not every method accepts that option.
+  - `fix_n=True` "often returns unrealistic values", but I would expect "always" for n when b > 0, because a physical model reaches zero before 90 degrees only if n < 1.
+
+The author said this is not settled by what it was given:
+  - the physical model depends on K and L only through K*L, so which values of K and L should a conversion to `physical` return?

@@ -1,0 +1,39 @@
+10 agree, 9 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_each_correlation_from_heat_flux[cryogenic]
+    assert 11248.471592249973 == 7076.392418130598 ± 0.00707639
+
+  test_each_correlation_from_heat_flux[water]
+    assert 10415.888207876622 == 85680.00445931696 ± 0.08568
+
+  test_each_correlation_from_excess_temperature[cryogenic]
+    assert 13673.73031926859 == 3986.241318895401 ± 0.00398624
+
+  test_each_correlation_from_excess_temperature[water]
+    assert 11327.058828136536 == 7125944.700808662 ± 7.12594
+
+  test_automatic_contact_angle[cryogenic]
+    assert 11248.471592249973 == 19562.095249548787 ± 0.0195621
+
+  test_automatic_contact_angle[water]
+    assert 10415.888207876622 == 67194.97218389713 ± 0.067195
+
+  test_supplied_angle_overrides_automatic_angle
+    assert 10415.888207876622 == 50876.94438881327 ± 0.0508769
+
+  test_default_wall_is_copper
+    assert 5012.951650008013 == 19562.095249548787 ± 0.0195621
+
+  test_unknown_correlation_raises_index_error
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the general equation uses X3^0.371 (Cpl*Tsat*Db^2/alpha^2), expected X4^0.371 (Hvap*Db^2/alpha^2), because the documented example gives 26722 with X4 but about 46270 with X3.
+  - rhow defaults to 8.96 kg/m^3, expected 8960 kg/m^3 for copper, because 8.96 is the value in g/cm^3 and lowers cryogenic h by a factor of 1000^0.117, about 2.24.
+  - Tsat is documented in [Pa], expected [K], because it is a saturation temperature and the example passes 437.5 K.
+
+The author said this is not settled by what it was given:
+  - the contact angle for 'general' when angle is omitted is not stated; which angle should be used?
+
+Wording only:
+  - the diameter is written as D_d, D_b and d_B, and K_L appears for k_L; use one symbol for each quantity.

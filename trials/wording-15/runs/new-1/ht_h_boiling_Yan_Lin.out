@@ -1,0 +1,9 @@
+17 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], because it is width times amplitude and G = m/A_flow is a mass flux.
+  - Dh = 4*lambda/phi leaves lambda undefined (usually wavelength), I would expect 4*amplitude/phi, matching A_ch = 2*width*amplitude, or a wavelength could be passed in and give a wrong Dh.
+  - The example has Re_eq of about 3.6, G = 0.1 kg/m^2/s and q = 100 kW/m^2, I would expect inputs near 2000 < Re_eq < 10000, G of 55-70 and q of 11-15 kW/m^2, because its output is far outside the correlation's basis.
+
+The author said this is not settled by what it was given:
+  - m is only called "Mass flow rate" while A_channel_flow reads as one channel's area, so is m the flow per channel or the total for the exchanger?

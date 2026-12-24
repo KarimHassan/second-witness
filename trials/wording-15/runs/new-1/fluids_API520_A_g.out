@@ -1,0 +1,9 @@
+20 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd is said to be 0.62 "when used with a rupture disc", but I expect 0.975 for a relief valve with or without a disk (with Kc applied) and 0.62 only for sizing a rupture disk with no relief valve, so following the text oversizes the area by a factor of 0.975/0.62.
+  - P2 is defined as built-up backpressure, the pressure increase during flow, but it should be the total absolute backpressure (superimposed plus built-up), as the atmospheric default implies; passing only the increase can give the wrong flow regime and area.
+  - the equations use C and F2 without defining them, so the dependence on k and on P2/P1 is missing; the API 520 expressions for C and F2 and the critical pressure criterion should be stated.
+
+Wording only:
+  - "interlally" should be "internally".

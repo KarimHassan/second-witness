@@ -1,0 +1,66 @@
+4 agree, 18 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form[10000.0-general]
+    assert 1788.6725868993979 == 1804.5059548605257 ± 1.80451
+
+  test_heat_flux_form[10000.0-water]
+    assert 2976.8625873596247 == 2117.635417464762 ± 2.11764
+
+  test_heat_flux_form[10000.0-hydrocarbon]
+    assert 1112.146200958865 == 1137.0735199735752 ± 1.13707
+
+  test_heat_flux_form[10000.0-cryogenic]
+    assert 1332.6513203140596 == 405.4546904457137 ± 0.405455
+
+  test_heat_flux_form[10000.0-refrigerant]
+    assert 200.97629778480297 == 194.24815177251747 ± 0.194248
+
+  test_heat_flux_form[200000.0-general]
+    assert 13471.782672301675 == 13591.035180393532 ± 13.591
+
+  test_heat_flux_form[200000.0-water]
+    assert 22353.831608278015 == 15901.730140563637 ± 15.9017
+
+  test_heat_flux_form[200000.0-hydrocarbon]
+    assert 8276.600249148461 == 8462.109541532747 ± 8.46211
+
+  test_heat_flux_form[200000.0-cryogenic]
+    assert 8640.905413193803 == 2628.966464124715 ± 2.62897
+
+  test_heat_flux_form[200000.0-refrigerant]
+    assert 1872.4584460225367 == 1809.7735724049207 ± 1.80977
+
+  test_excess_temperature_form[general]
+    assert 5951.610653212832 == 6114.700829287939 ± 6.1147
+
+  test_excess_temperature_form[water]
+    assert 28106.297117425478 == 9919.43247733337 ± 9.91943
+
+  test_excess_temperature_form[hydrocarbon]
+    assert 1380.0171796133793 == 1475.8975083540831 ± 1.4759
+
+  test_excess_temperature_form[cryogenic]
+    assert 2146.312274845341 == 90.63447591242867 ± 0.0906345
+
+  test_excess_temperature_form[refrigerant]
+    assert 1.8502681521017827 == 1.61898463308...7 ± 0.00161898
+
+  test_automatic_contact_angle[water-45.0]
+    assert 8793.577609575323 == 5582.047344217192 ± 5.58205
+
+  test_automatic_contact_angle[cryogenic-1.0]
+    assert 3638.093167042463 == 3178.9871255270846 ± 3.17899
+
+  test_cryogenic_default_wall_is_copper
+    assert 1621.3389521447352 == 3178.9871255270846 ± 3.17899
+
+The author thinks this is stated wrongly. Check it first:
+  - the general equation is stated with X3^0.371 (Cpl*Tsat), expected X4^0.371 (Hvap), because at q = h*Te the printed form gives about 46300 for the example instead of 26722.
+  - rhow defaults to 8.96 and is labelled kg/m^3 copper, expected 8960, because 8.96 is in g/cm^3 and lowers cryogenic h by a factor of 1000^0.117 = 2.24.
+  - Tsat is documented in [Pa], expected [K], because it is a saturation temperature and X1 and X3 are dimensionless only with kelvin.
+
+The author said this is not settled by what it was given:
+  - the default contact angle for correlation='general' is not given; should it be 35 degrees for every fluid, including water and cryogens?
+
+Wording only:
+  - the bubble diameter is written d_B, D_d and D_b, and these should be one symbol.

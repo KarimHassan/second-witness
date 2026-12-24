@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_plane.py)
+
+Wording only:
+  - the equation writes the distance as lowercase z, while the signature and parameter list call it Z.
+  - "an infinite plane" does not say the plane's thermal condition, and it should read "an infinite isothermal plane".

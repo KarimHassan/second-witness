@@ -1,0 +1,13 @@
+8 agree, 0 disagree (tests saved in ht_laminar_entry_Seider_Tate.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the notes say Re should be less than 10000, I would expect a laminar limit of about 2100-2300, because pipe flow above that is not laminar and the method is stated to be for laminar flow.
+  - the example uses Re=100000, I would expect a laminar value such as Re=1000, because it is turbulent and also exceeds the documented limit of 10000.
+  - no lower limit is given for the entry-region group, I would expect (Re*Pr*D/L)^(1/3)*(mu/mu_w)^0.14 of at least about 2, because for long pipes the equation falls below the fully developed laminar value (Nu = 3.66 at constant wall temperature).
+
+The author said this is not settled by what it was given:
+  - only one of mu or mu_w may be supplied, so should the function omit the viscosity correction silently or reject the input?
+
+Wording only:
+  - "Seider" in the function name, and "Prandlt" in the notes, should be "Sieder" and "Prandtl".
+  - "no more than liquid metals" is misleading because liquid metals have very low Pr; the upper end of 16700 corresponds to very viscous liquids such as heavy oils.

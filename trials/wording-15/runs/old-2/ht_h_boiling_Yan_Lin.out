@@ -1,0 +1,6 @@
+29 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], I would expect [m^2], because it is a flow area (2*width*amplitude) and m/A_flow must be a mass flux.
+  - the example is presented as ordinary use, I would expect inputs inside the stated range, because it gives Re_eq of about 3.6 (claimed range 2000-10000) and G = 0.1 kg/m^2/s (data taken at 55 and 70).
+  - Dh is given as 4*lambda/phi, I would expect 4*amplitude/phi (or an explicit definition of lambda as the amplitude), because lambda commonly denotes corrugation wavelength and A_ch is written in terms of amplitude.

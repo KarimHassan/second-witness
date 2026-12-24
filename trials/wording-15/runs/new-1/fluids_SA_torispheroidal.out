@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 = 2*pi*D^2*f_d*alpha with alpha = a/D_i, expected S_1 = 2*pi*D^2*f_d*alpha_1 and alpha = alpha_2 in S_2 for a full head, because the crown ends at depth alpha_1 and using the full depth for S_1 counts too much area.
+
+Wording only:
+  - the equations use f_d and f_k while the parameters are named f and k, so the docstring should state that f_d = f and f_k = k.

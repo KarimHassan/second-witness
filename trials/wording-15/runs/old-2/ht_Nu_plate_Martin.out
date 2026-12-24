@@ -1,0 +1,4 @@
+18 agree, 0 disagree (tests saved in ht_Nu_plate_Martin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the VDI variant is said to increase the calculated friction slightly, but I would expect slightly lower values for Re >= 2000, because (1.8 log10(Re) - 1.5)^-2 is below 4*(1.56 ln(Re) - 3)^-2 and the other turbulent terms are equivalent; only the laminar branch (597 vs 4*149) is slightly higher.

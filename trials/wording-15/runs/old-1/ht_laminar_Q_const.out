@@ -1,0 +1,11 @@
+2 agree, 2 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_returns_documented_nusselt_number
+    assert 4.363636363636363 == 4.354 ± 4.4e-12
+
+  test_repeated_calls_return_same_value
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated as entirely theoretically derived, but I would expect 48/11 = 4.363636..., because that is the analytical solution for fully developed laminar pipe flow with constant heat flux (4.354 may come from the VDI developing-flow correlation).
+  - "Many sources round to 4.36" is stated alongside 4.354, but I would expect a value that rounds to 4.36 such as 48/11, because 4.354 rounds to 4.35.

@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, but I would expect the Kindsvater-Shen form Q = (8/15)*sqrt(2g)*C*tan(theta/2)*(h1+k)^2.5, because these C values appear to be discharge coefficients for that form, so the documented equation (and its example) would give flows about 33% too high; passing these tests does not show the flow is physically correct.
+  - "Flows are lower than obtained by the curves at lmnoeng.com", but I would expect the documented equation to give higher flows, because that calculator uses, as I recall, the Kindsvater-Shen form with the 8/15*sqrt(2) factor (about 0.754) that is absent here.
+  - "h1/h2 <= 0.4 m" gives a unit of metres, but I would expect no unit, because a ratio of two lengths is dimensionless.

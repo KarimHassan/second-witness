@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+Wording only:
+  - the Notes describe Po as power divided by "rotational inertia", but rho*N^3*D^5 has units of power, so it should read as the ratio of applied power to the characteristic inertial power.
+  - the equation uses D while the signature and parameter list use L, so it should state that D = L or use one symbol.

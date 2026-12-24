@@ -1,0 +1,69 @@
+3 agree, 19 disagree (tests saved in ht_Stephan_Abdelsalam.py)
+
+  test_heat_flux_form_with_explicit_angle[10000.0-general]
+    assert 2108.378107005133 == 2127.0415150619797 ± 2.12704
+
+  test_heat_flux_form_with_explicit_angle[10000.0-water]
+    assert 2211.5476954187425 == 15988.262414535571 ± 15.9883
+
+  test_heat_flux_form_with_explicit_angle[10000.0-hydrocarbon]
+    assert 1977.0559026093697 == 2021.3690542002023 ± 2.02137
+
+  test_heat_flux_form_with_explicit_angle[10000.0-cryogenic]
+    assert 1191.4985436641691 == 1618.9230691610892 ± 1.61892
+
+  test_heat_flux_form_with_explicit_angle[10000.0-refrigerant]
+    assert 2165.0435512229933 == 2092.5637150624984 ± 2.09256
+
+  test_heat_flux_form_with_explicit_angle[200000.0-general]
+    assert 15879.715413902906 == 16020.282994078198 ± 16.0203
+
+  test_heat_flux_form_with_explicit_angle[200000.0-water]
+    assert 16606.935431613063 == 120058.92621348344 ± 120.059
+
+  test_heat_flux_form_with_explicit_angle[200000.0-hydrocarbon]
+    assert 14713.264642732316 == 15043.04344445913 ± 15.043
+
+  test_heat_flux_form_with_explicit_angle[200000.0-cryogenic]
+    assert 7725.671418187566 == 10497.09019802845 ± 10.4971
+
+  test_heat_flux_form_with_explicit_angle[200000.0-refrigerant]
+    assert 20171.304418369396 == 19496.023388312973 ± 19.496
+
+  test_excess_temperature_form_satisfies_q_equals_h_Te[general]
+    assert 9856.144201900326 == 9943.391000990121 ± 9.94339
+
+  test_excess_temperature_form_satisfies_q_equals_h_Te[water]
+    assert 11327.058828136536 == 81888.34873617257 ± 81.8883
+
+  test_excess_temperature_form_satisfies_q_equals_h_Te[hydrocarbon]
+    assert 7889.09379636138 == 8065.917632678338 ± 8.06592
+
+  test_excess_temperature_form_satisfies_q_equals_h_Te[cryogenic]
+    assert 1593.5891785350796 == 2165.255087901367 ± 2.16526
+
+  test_excess_temperature_form_satisfies_q_equals_h_Te[refrigerant]
+    assert 20680.233533844024 == 19987.91492554302 ± 19.9879
+
+  test_default_contact_angle_from_paper[water-45.0]
+    assert 6532.856565002334 == 42144.76062010374 ± 42.1448
+
+  test_default_contact_angle_from_paper[cryogenic-1.0]
+    assert 3252.7508465035708 == 12693.244683948145 ± 12.6932
+
+  test_cryogenic_default_wall_is_copper_in_si_units
+    assert 3252.7508465035708 == 12693.244683948145 ± 12.6932
+
+  test_cryogenic_explicit_wall_properties
+    assert 5095.879777624665 == 8862.189389252258 ± 8.86219
+
+The author thinks this is stated wrongly. Check it first:
+  - the general equation uses X3^0.371 (Cp*Tsat), expected X4^0.371 (Hvap), because only X4 reproduces the documented example of 26722 while X3 gives about 46270.
+  - rhow defaults to 8.96, expected 8960 kg/m^3, because 8.96 is copper's density in g/cm^3 while the parameter is documented in kg/m^3.
+  - Tsat is documented in [Pa], expected [K], because it is a saturation temperature and someone could pass a pressure.
+
+The author said this is not settled by what it was given:
+  - the default contact angles are not listed, notably for 'general'; which angle in degrees should each correlation use when angle is omitted?
+
+Wording only:
+  - the bubble diameter is written as D_d, d_B and D_b, and alpha is never defined; use one symbol and state alpha = k_L/(rho_L*C_p,L).

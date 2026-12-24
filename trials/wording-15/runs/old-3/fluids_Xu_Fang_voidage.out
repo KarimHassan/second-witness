@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in fluids_Xu_Fang_voidage.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example (m=1, D=0.3, rhol=800) is presented as normal use, I would expect inputs inside the claimed range, because its Fr_lo is about 1.06e-4, far below the stated minimum of 0.02.
+  - the example uses rhog=2.5 and rhol=800, I would expect a density ratio of at least 0.004, because rhog/rhol = 0.003125 is below the stated 0.004-0.153 range.

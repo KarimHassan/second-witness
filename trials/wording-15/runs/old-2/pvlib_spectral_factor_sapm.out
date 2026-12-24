@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in pvlib_spectral_factor_sapm.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - reference [3] says "Potovoltaic Specialists Conference", I would expect "Photovoltaic Specialists Conference", as this is a misspelling in the conference name.
+
+The author said this is not settled by what it was given:
+  - the equation can give a negative f1 for some coefficients and air masses; should that value be returned as is or limited to zero?
+  - a DataFrame is allowed for `module`, but its layout is not stated; are parameters in columns or in the index, and how should several modules combine with an airmass array?

@@ -1,0 +1,11 @@
+22 agree, 2 disagree (tests saved in ht_NTU_from_P_basic.py)
+
+  test_counterflow_balanced[0.5-1.0]
+    
+
+  test_counterflow_balanced[0.75-3.0]
+    
+
+Wording only:
+  - "subtype : float" in the Parameters section, it should be "subtype : str".
+  - "a bounded solver is first use" in the Notes, it should be "a bounded solver is first used".

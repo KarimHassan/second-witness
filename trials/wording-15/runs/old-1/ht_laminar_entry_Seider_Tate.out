@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in ht_laminar_entry_Seider_Tate.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - "Reynolds number should be less than 10000", I would expect a laminar limit of about 2100-2300, because Re near 10000 is not laminar flow in a pipe.
+  - the example uses Re=100000, I would expect a laminar value, because it is turbulent and exceeds even the documented limit of 10000.
+  - Pr is bounded as "no more than liquid metals" with 0.7 < Pr < 16700, I would expect no such wording, because liquid metals have very low Pr (about 0.01) and high Pr corresponds to viscous oils.
+
+The author said this is not settled by what it was given:
+  - only one of mu or mu_w may be supplied; should the function omit the viscosity correction silently or reject the input?

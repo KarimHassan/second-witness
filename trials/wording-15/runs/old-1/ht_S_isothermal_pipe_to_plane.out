@@ -1,0 +1,4 @@
+12 agree, 0 disagree (tests saved in ht_S_isothermal_pipe_to_plane.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - setting L = 1 is said to give a dimensionless shape factor, but S is documented in metres; I would expect "S per unit length, S/L, is dimensionless", since L = 1 m leaves the unit unchanged.

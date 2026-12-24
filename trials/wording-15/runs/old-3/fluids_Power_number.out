@@ -1,0 +1,4 @@
+15 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes state Po = Power / Rotational inertia, I would expect power divided by the characteristic inertial power rho*N^3*D^5 (or drag force over inertial force), because rotational inertia has units kg*m^2 and that ratio is not dimensionless.

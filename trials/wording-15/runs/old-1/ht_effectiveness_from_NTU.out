@@ -1,0 +1,8 @@
+29 agree, 1 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_shell_and_tube_series_balanced
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the approximate unmixed crossflow equation has exp[+Cr*NTU^0.78], I would expect exp[-Cr*NTU^0.78], because as written the outer exponent is positive and the effectiveness is negative (Incropera has the minus sign).
+  - the multi-shell equation squares the ratio in the numerator, I would expect the exponent n in both numerator and denominator, because the square is only right for n = 2 and does not tend to counterflow as n grows.

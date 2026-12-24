@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in fluids_SA_torispheroidal.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - S_1 is stated as 2*pi*D^2*f_d*alpha, but it should use alpha_1, because the dish cap depth is alpha_1*D; using the full-head alpha gives about 8.35 instead of 6.004 m^2 for the documented example.
+  - alpha = a/D_i is given without defining a, but a full head needs a = alpha_2*D_i (the total head depth), which the documentation should state.

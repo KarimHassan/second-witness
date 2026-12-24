@@ -1,0 +1,5 @@
+33 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes give a range of 0.0021 ≤ eD ≤ 0.095, but neither the equation nor the signature has eD; I would expect a roughness input (e.g. in the 0.155(...)^0.54 term) or an explanation of how fd accounts for it, so check the equation against Gowen and Smith (1968).
+  - the example uses Re=1E5, but the stated range is 10^4 ≤ Re ≤ 5E4; I would expect an in-range example or a different upper limit, since the two do not agree.

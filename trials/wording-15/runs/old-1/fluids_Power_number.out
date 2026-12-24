@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes give Po = Power / "Rotational inertia"; I would expect power divided by a characteristic inertial power (rho*N^3*D^5), because rotational inertia has units of kg*m^2 and the ratio would not be dimensionless.
+  - the equation uses D while the signature and parameter list use L; I would expect one symbol (or a statement that D = L), because D is never defined.

@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining and gives a total loss of 1 when every loss is 0.
+  - the task says the documentation cites the source paper, I would expect a reference in the docstring, but the text shown has none, so the equation could not be checked against a source.
+
+The author said this is not settled by what it was given:
+  - target times with no source value in the fill direction (e.g. before a series starts under 'ffill'), should the total be NaN or should that series count as zero loss?
+  - a source series finer than `index` is said to be "resampled", should its values be sampled at the target times or aggregated (e.g. averaged) over each target interval?

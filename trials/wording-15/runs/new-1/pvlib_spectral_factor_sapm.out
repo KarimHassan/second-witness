@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in pvlib_spectral_factor_sapm.py)
+
+The author said this is not settled by what it was given:
+  - the polynomial can become negative for some coefficients at high airmass; should f1 then be returned as the negative value or limited to 0?
+
+Wording only:
+  - "SAPM spectral correction functions parameterises" should be "SAPM spectral correction function parameterises".
+  - "Potovoltaic" in reference [3] should be "Photovoltaic".

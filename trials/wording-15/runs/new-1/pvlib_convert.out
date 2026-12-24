@@ -1,0 +1,7 @@
+16 agree, 0 disagree (tests saved in pvlib_convert.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `fix_n=True` is said to give the physical model the same x-intercept as ASHRAE, but I would expect this to be impossible, since ASHRAE reaches zero at arccos(b/(1+b)) (87.3 deg for b=0.05) while the Fresnel physical model with n>1 reaches zero only at 90 deg.
+
+The author said this is not settled by what it was given:
+  - the docs do not say which of `n`, `K` and `L` are fitted when the target is `physical`; are all three free, or are some held fixed, and at what values?

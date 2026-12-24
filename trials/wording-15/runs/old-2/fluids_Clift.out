@@ -1,0 +1,5 @@
+22 agree, 0 disagree (tests saved in fluids_Clift.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - C_D = 0.19*log10(Re) - 0.49 for 400000 < Re < 1000000, I would expect a value continuing from about 0.09 (I recall 0.19 - 4e4/Re, so check the book), because the stated form jumps from 0.089 to 0.574 at Re = 400000 and undoes the drag crisis.
+  - C_D = 24/Re + 3/16 for Re < 0.01, Oseen's correction would be 24/Re*(1 + 3*Re/16) = 24/Re + 4.5, so check the constant against the book, although the effect is below 0.2% in this range.

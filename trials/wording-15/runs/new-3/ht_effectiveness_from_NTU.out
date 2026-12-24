@@ -1,0 +1,20 @@
+75 agree, 5 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_shells_in_series_balanced_limit
+    
+
+  test_zero_capacity_ratio[crossflow]
+    
+
+  test_zero_capacity_ratio[crossflow approximate]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the approximate unmixed crossflow equation has exp[C_r NTU^0.78], expected exp[-C_r NTU^0.78], because as printed the effectiveness is negative for positive NTU and Cr.
+  - the multi-shell equation raises the numerator ratio to the power 2, expected the power n as in the denominator, because as printed it is only right for two shells.

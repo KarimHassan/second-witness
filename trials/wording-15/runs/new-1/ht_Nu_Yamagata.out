@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+Wording only:
+  - the Notes say [2] and [3] considered the correlation without testing it or reporting results, yet also rank it second best in them; correct the statements or their reference numbers.
+  - "decrees Celsius" should be "degrees Celsius", and the signature's `int` hint for T_b and T_w should be `float`, as documented.

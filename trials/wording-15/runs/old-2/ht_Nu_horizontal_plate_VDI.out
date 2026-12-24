@@ -1,0 +1,18 @@
+2 agree, 4 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_assisted_turbulent_water
+    assert 203.89681224927565 == 161.97523306530178 ± 1.6e-04
+
+  test_assisted_turbulent_air
+    assert 83.8138217752503 == 45.59657627583061 ± 4.6e-05
+
+  test_assisted_laminar_air
+    assert 5.402109720315176 == 3.749154644789491 ± 3.7e-06
+
+  test_default_is_buoyancy_assisted
+    assert 83.8138217752503 == 45.59657627583061 ± 4.6e-05
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives Nu = 203.897 for buoyancy=True, but I expect 161.98; 203.897 is reproduced by using exponent +20/11 in f2 instead of -20/11, which points to a sign error in the Prandtl correction.
+  - the buoyancy-enhanced correlations are attributed to Stewartson (1958), but I understand that paper to be a laminar boundary-layer analysis, so it would not be the source of the turbulent equation or the VDI Prandtl correction.
+  - the documentation is said to state the implemented equation, but it gives no Nusselt equation, coefficients or laminar-turbulent limit; these should be written out so the code can be checked against them.

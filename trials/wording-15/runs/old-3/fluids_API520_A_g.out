@@ -1,0 +1,6 @@
+36 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as "built-up backpressure; the increase in pressure during flow", but the equations and the 101325 Pa default need the total absolute backpressure (superimposed plus built-up, plus atmospheric), and passing only the increase would undersize sub-critical cases.
+  - Kd = 0.62 is said to apply "when used with a rupture disc", but API 520 uses 0.975 for a PRV with or without a rupture disk (with Kc for the combination) and 0.62 for sizing a rupture disk with no PRV installed.
+  - the sub-critical F2 equation is presented for any valve, but API 520 applies it to conventional and pilot-operated valves, while balanced bellows valves in sub-critical flow are sized with the critical-flow equation and Kb.

@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the sine form (n+284) is stated equal to -23.45 cos(2*pi/365*(n+10)), but I would expect "approximately equal" or n+283.75 in the sine form, because they differ by a 0.25-day phase, up to about 0.10 degrees (at n=81 sine gives 0, cosine gives -0.101 degrees).

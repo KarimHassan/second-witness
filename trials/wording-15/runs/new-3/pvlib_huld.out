@@ -1,0 +1,7 @@
+24 agree, 1 disagree (tests saved in pvlib_huld.py)
+
+  test_array_inputs
+    
+
+Wording only:
+  - "G' < 20 W/m^2" gives units to the dimensionless G', and should read "G_poa eff < 20 W/m^2" (that is, G' < 0.02).

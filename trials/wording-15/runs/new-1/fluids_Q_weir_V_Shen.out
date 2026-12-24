@@ -1,0 +1,8 @@
+16 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, expected Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because these C values are Kindsvater-Shen discharge coefficients, so the stated form (and the example built on it) gives flows about 33% too high and conflicts with the note that flows are lower than the lmnoeng curves.
+
+Wording only:
+  - "h1/h2 <= 0.4 m" gives a unit to a dimensionless ratio (and h2 is undefined), it should read "h1/h2 <= 0.4", with h2 defined.
+  - "Most of these type of weir are 90 degrees", it should read "Most weirs of this type are 90 degrees".

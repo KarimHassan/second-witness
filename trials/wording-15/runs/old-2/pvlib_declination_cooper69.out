@@ -1,0 +1,4 @@
+13 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring states 23.45 sin(2π(n+284)/365) equals -23.45 cos(2π(n+10)/365), but the cosine form equals a sine with offset 283.75, not 284, so the two differ by a quarter day (up to about 0.1 degree); they should be described as approximations, and these tests use the sine form.

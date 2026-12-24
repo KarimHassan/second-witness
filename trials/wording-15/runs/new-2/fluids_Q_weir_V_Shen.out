@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 with C of about 0.58, expected Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because the tabulated C and k are Kindsvater-Shen effective discharge coefficients and head corrections, so the documented form (and the example) gives flows about 1.33 times too high.
+  - "Flows are lower than obtained by the curves" at lmnoeng, expected agreement with the Kindsvater-Shen method or an explained difference, because the documented equation omits the factor (8/15)*sqrt(2) = 0.754 and so should give higher flows than that method, not lower.
+
+Wording only:
+  - "h1/h2 <= 0.4 m", should be "h1/h2 <= 0.4" because a ratio of heights has no unit (h2 and b should also be defined).

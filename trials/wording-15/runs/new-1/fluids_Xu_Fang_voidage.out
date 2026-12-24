@@ -1,0 +1,4 @@
+14 agree, 0 disagree (tests saved in fluids_Xu_Fang_voidage.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example uses x=0.4, rhol=800, rhog=2.5, m=1, D=0.3 as an illustration of the method, I would expect inputs inside the stated ranges, because these give Frlo of about 1.06e-4 (range 0.02 to 145) and rhog/rhol of 0.0031 (range 0.004 to 0.153).

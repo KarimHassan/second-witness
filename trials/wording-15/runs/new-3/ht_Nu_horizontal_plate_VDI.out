@@ -1,0 +1,32 @@
+10 agree, 7 disagree (tests saved in ht_Nu_horizontal_plate_VDI.py)
+
+  test_upper_turbulent_water_like
+    assert 203.89681224927565 == 161.97 ± 0.16197
+
+  test_upper_turbulent_air_like
+    assert 83.8138217752503 == 45.6 ± 0.0456
+
+  test_upper_laminar_air_like
+    assert 5.402109720315176 == 3.749 ± 0.003749
+
+  test_upper_turbulent_prandtl_dependence[0.01]
+    assert 518.884787733444 == 43.362227091456866 ± 4.3e-08
+
+  test_upper_turbulent_prandtl_dependence[0.7]
+    assert 203.36816230398716 == 110.63678672754996 ± 1.1e-07
+
+  test_upper_turbulent_prandtl_dependence[7.0]
+    assert 166.15694301589787 == 135.41414274724104 ± 1.4e-07
+
+  test_upper_turbulent_prandtl_dependence[1000.0]
+    assert 151.0886936362753 == 148.91915111904774 ± 1.5e-07
+
+The author thinks this is stated wrongly. Check it first:
+  - the example gives 203.897 for buoyancy=True, I expect about 161.97; 203.897 matches 0.15*(Ra/f2)^(1/3), which suggests the Prandtl correction is inverted (exponent +20/11 instead of -20/11).
+
+The author said this is not settled by what it was given:
+  - the sign of Gr for a cooled plate (buoyancy=False), where plate minus fluid temperature is negative; should Gr always be passed as a positive magnitude?
+
+Wording only:
+  - "recommened" should be "recommended".
+  - "the equations there not quite the same" should be "the equations there are not quite the same".

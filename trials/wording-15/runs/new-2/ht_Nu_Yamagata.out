@@ -1,0 +1,9 @@
+9 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I expect 0.0135 from my recollection of Yamagata et al. (1972) as quoted in reviews; if so, every Nu is about 2.2% high, so check the paper (these tests follow the documented 0.0138).
+  - the example uses T_pc=600 K and Pr_pc=1.5 for a method built on supercritical water, but water's pseudocritical temperature lies above its critical temperature of 647 K and Pr there is well above 1.5, so these inputs should not be copied as typical values.
+
+Wording only:
+  - the Notes say the correlation was "not tested" or had "no results reported" in [3] and [2], then report its ranking in both; the database citations should be corrected.
+  - "decrees Celsius" should be "degrees Celsius".

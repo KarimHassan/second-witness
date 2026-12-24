@@ -1,0 +1,13 @@
+10 agree, 0 disagree (tests saved in ht_laminar_entry_Seider_Tate.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - "Reynolds number should be less than 10000", I would expect a laminar limit of about 2100-2300, because flows from there up to 10000 are transitional and this laminar correlation would give wrong Nu.
+  - The example uses Re=100000, I would expect a laminar Re such as 1000, because this input is turbulent and exceeds even the documented limit of 10000.
+  - No lower limit is given on (Re*Pr*Di/L)^(1/3)*(mu/mu_w)^0.14, I would expect the usual condition that it be at least about 2, because for long pipes the formula falls below the fully developed value (3.66 at constant wall temperature).
+
+The author said this is not settled by what it was given:
+  - Only one of mu and mu_w is supplied; should the function silently omit the viscosity correction or reject the input?
+
+Wording only:
+  - "no less than air and no more than liquid metals" should refer to viscous liquids such as oils at the upper end, since liquid metals have very low Pr.
+  - "this equation is provides very false results" should be "this equation provides very false results".

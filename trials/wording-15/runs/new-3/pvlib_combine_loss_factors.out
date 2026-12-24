@@ -1,0 +1,10 @@
+11 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is stated as L_total = 1 - [1 - prod(1 - L_i)], expected L_total = 1 - prod(1 - L_i), because the stated form returns the remaining fraction (two 10% losses give 0.81 instead of 0.19).
+
+The author said this is not settled by what it was given:
+  - target times that a series cannot fill (before its first sample with ffill, after its last with bfill) could give NaN or be treated as zero loss; which should the total be?
+
+Wording only:
+  - "resampled to match the index" suggests aggregation over intervals, but the fill methods describe reindexing; say "reindexed to the index parameter".

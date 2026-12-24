@@ -1,0 +1,11 @@
+18 agree, 1 disagree (tests saved in ht_NTU_from_P_basic.py)
+
+  test_counterflow_balanced_limit
+    
+
+The author said this is not settled by what it was given:
+  - 'crossflow approximate' is an accepted subtype but no equation is given for it; which approximation, with which exponents, should it invert?
+
+Wording only:
+  - "subtype : float" should be "subtype : str".
+  - "a bounded solver is first use" should be "a bounded solver is first used".

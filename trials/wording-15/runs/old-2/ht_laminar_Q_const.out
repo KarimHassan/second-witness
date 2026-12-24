@@ -1,0 +1,12 @@
+1 agree, 2 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_returns_documented_nusselt_number
+    assert 4.363636363636363 == 4.354 ± 4.4e-12
+
+  test_result_is_repeatable
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated as theoretically derived, but I would expect 48/11 = 4.363636..., because solving the fully developed energy equation with a parabolic velocity profile and uniform wall heat flux gives that value (about 0.22% higher).
+  - "Many sources round to 4.36" is stated about 4.354, but 4.354 rounds to 4.35; 4.36 is the rounding of 48/11 = 4.3636.
+  - Bergman et al. [2] is cited for Nu = 4.354, but I would expect that text to give Nu = 48/11, printed as 4.36, so it would not support the stated constant; VDI [3] may be the only source of 4.354 and should be checked.

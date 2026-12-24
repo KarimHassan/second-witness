@@ -1,0 +1,11 @@
+15 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I recall Yamagata et al. (1972) and reviews quoting it giving 0.0135; if so, every Nu is about 2.2% high (the docstring example and these tests use 0.0138, so check the paper).
+
+The author said this is not settled by what it was given:
+  - when only some of the optional inputs are supplied (e.g. temperatures and Pr_pc but no Cp values), should the function apply the partial factor, return the uncorrected value, or raise?
+
+Wording only:
+  - the Notes say [2] and [3] did not test or report the correlation, then say it ranked second best in them; the first two statements should cite the intended sources or be removed.
+  - "decrees Celsius" should be "degrees Celsius".

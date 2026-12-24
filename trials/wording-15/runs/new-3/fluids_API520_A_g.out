@@ -1,0 +1,10 @@
+28 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as "built-up backpressure; the increase in pressure", but it should be the total absolute backpressure (atmospheric + superimposed + built-up), as the 101325 Pa default and P1 - P2 imply; passing only the increase gives a wrong flow regime and area.
+  - Kd = 0.62 is given for use "with a rupture disc", but API 520 uses 0.62 for sizing a rupture disk device without a PRV; a PRV with an upstream disk keeps Kd = 0.975 and uses Kc, so following the text oversizes the area by about 57%.
+  - the sub-critical equation is stated for every valve and has no Kb, but API 520 sizes balanced bellows valves in sub-critical flow with the critical equation and a manufacturer's Kb; following the text ignores that correction.
+  - C and F2 are used but never defined, so k appears in neither equation; their formulas in k and P2/P1, and the critical pressure criterion that selects the equation, should be stated, since the area cannot be computed without them.
+
+Wording only:
+  - "Units are interlally kg/hr" should read "Units are internally kg/hr".

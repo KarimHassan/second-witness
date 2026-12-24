@@ -1,0 +1,58 @@
+22 agree, 18 disagree (tests saved in ht_Nu_plate_Martin.py)
+
+  test_vdi_turbulent
+    assert 30.41867201005794 == 32.385656937741054 ± 3.2e-07
+
+  test_vdi_laminar
+    assert 18.465608699434163 == 19.33184610552139 ± 1.9e-07
+
+  test_matches_equation_over_range[VDI-10.0-200.0]
+    assert 4.5229759929816975 == 4.593075018135741 ± 0.00459308
+
+  test_matches_equation_over_range[VDI-10.0-1500.0]
+    assert 13.464147485186963 == 14.084377222192959 ± 0.0140844
+
+  test_matches_equation_over_range[VDI-10.0-3000.0]
+    assert 22.703923556343316 == 23.738732043643896 ± 0.0237387
+
+  test_matches_equation_over_range[VDI-10.0-10000.0]
+    assert 53.75976951474788 == 56.46412945528756 ± 0.0564641
+
+  test_matches_equation_over_range[VDI-45.0-200.0]
+    assert 10.857678678194484 == 11.267341355322307 ± 0.0112673
+
+  test_matches_equation_over_range[VDI-45.0-1500.0]
+    assert 39.50985080044823 == 42.1199205431942 ± 0.0421199
+
+  test_matches_equation_over_range[VDI-45.0-3000.0]
+    assert 66.28734261418126 == 70.63251327452244 ± 0.0706325
+
+  test_matches_equation_over_range[VDI-45.0-10000.0]
+    assert 159.3726955102356 == 170.0704219225252 ± 0.17007
+
+  test_matches_equation_over_range[VDI-65.0-200.0]
+    assert 14.934192924357852 == 15.514585463473844 ± 0.0155146
+
+  test_matches_equation_over_range[VDI-65.0-1500.0]
+    assert 54.59506246377619 == 58.32288196969255 ± 0.0583229
+
+  test_matches_equation_over_range[VDI-65.0-3000.0]
+    assert 91.01217874813749 == 97.12196843696371 ± 0.097122
+
+  test_matches_equation_over_range[VDI-65.0-10000.0]
+    assert 214.21219727240302 == 228.48879845673244 ± 0.228489
+
+  test_matches_equation_over_range[VDI-80.0-200.0]
+    assert 17.030573118456257 == 17.41148723830783 ± 0.0174115
+
+  test_matches_equation_over_range[VDI-80.0-1500.0]
+    assert 62.422725760158784 == 65.14849309684281 ± 0.0651485
+
+  test_matches_equation_over_range[VDI-80.0-3000.0]
+    assert 102.63784573587382 == 106.95693965748336 ± 0.106957
+
+  test_matches_equation_over_range[VDI-80.0-10000.0]
+    assert 231.1305470306761 == 240.30375831650622 ± 0.240304
+
+The author thinks this is stated wrongly. Check it first:
+  - the 0.374 power is said to be regressed with the Martin (1999) friction factor, I would expect the 1996 formulation, because reference [1], which the function cites for the method, was published in 1996.

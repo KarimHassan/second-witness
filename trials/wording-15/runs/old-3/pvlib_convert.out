@@ -1,0 +1,14 @@
+11 agree, 2 disagree (tests saved in pvlib_convert.py)
+
+  test_same_model_physical_recovers_curve
+    
+
+  test_physical_target_fixed_n_is_optimal_in_KL
+    assert np.float64(nan) <= ((np.float64(nan) * 1.02) + 0.001)
+
+The author thinks this is stated wrongly. Check it first:
+  - fix_n=True is said to give the physical model the ASHRAE x-intercept, but I expect this to be impossible: ASHRAE with b > 0 reaches zero at acos(b/(1+b)) < 90 deg, while the physical equations with n > 1 stay positive until 90 deg.
+  - fixing n is said to improve the fit, but minimizing the same sum with n held fixed cannot reach a lower value than minimizing with n free, so at most it could help the numerical optimizer.
+
+The author said this is not settled by what it was given:
+  - the physical IAM depends on K and L only through K*L, so which of K or L should be held fixed, and at what value, when physical is the target?

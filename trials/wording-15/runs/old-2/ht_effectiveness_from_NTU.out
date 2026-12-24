@@ -1,0 +1,20 @@
+25 agree, 5 disagree (tests saved in ht_effectiveness_from_NTU.py)
+
+  test_shell_and_tube_balanced_two_shells
+    
+
+  test_zero_capacity_ratio[crossflow]
+    
+
+  test_zero_capacity_ratio[crossflow approximate]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmin]
+    
+
+  test_zero_capacity_ratio[crossflow, mixed Cmax]
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - the multi-shell equation raises the first bracket to the power 2, I would expect n, because Bergman et al. use n in both brackets and only that tends to counterflow as n grows, as the docstring claims.
+  - the approximate unmixed crossflow equation has exp[+Cr*NTU^0.78] - 1, I would expect exp[-Cr*NTU^0.78] - 1, because the stated sign makes the effectiveness negative for positive NTU and Cr.

@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in pvlib_declination_cooper69.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring states 23.45 sin(2*pi/365 (n+284)) = -23.45 cos(2*pi/365 (n+10)), but these are not equal; the cosine form equals a sine with n+283.75 (a shift of 365/4 = 91.25 days), so the two differ by up to about 0.1 degrees and should be described as approximations of each other or made consistent.

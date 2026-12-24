@@ -1,0 +1,8 @@
+19 agree, 0 disagree (tests saved in pvlib_spectral_factor_sapm.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - NaN airmass is documented to give 0, but I would expect NaN, because the polynomial is undefined there and 0 makes missing data look like a real spectral factor.
+  - reference [3] says "Potovoltaic Specialists Conference", where "Photovoltaic Specialists Conference" is expected, because it is a misspelling of the conference name.
+
+The author said this is not settled by what it was given:
+  - at high airmass the fourth order polynomial can become negative for some coefficients; should f1 then be returned as is or limited to zero?

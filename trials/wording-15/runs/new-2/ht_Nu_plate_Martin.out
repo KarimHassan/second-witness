@@ -1,0 +1,184 @@
+31 agree, 59 disagree (tests saved in ht_Nu_plate_Martin.py)
+
+  test_laminar_VDI_hand_value
+    assert 12.873201530924824 == 13.359 ± 0.0066795
+
+  test_turbulent_VDI_hand_value
+    assert 30.41867201005794 == 32.386 ± 0.016193
+
+  test_laminar_matches_equation[200.0-10.0-1999]
+    assert 4.522973571230977 == 4.5229759929816975 ± 4.5e-09
+
+  test_laminar_matches_equation[200.0-10.0-VDI]
+    assert 4.5229759929816975 == 4.593075018135741 ± 4.6e-09
+
+  test_laminar_matches_equation[200.0-30.0-1999]
+    assert 8.18352326813401 == 8.183576919752252 ± 8.2e-09
+
+  test_laminar_matches_equation[200.0-30.0-VDI]
+    assert 8.183576919752252 == 8.440330093127677 ± 8.4e-09
+
+  test_laminar_matches_equation[200.0-45.0-1999]
+    assert 10.857467336530252 == 10.857678678194484 ± 1.1e-08
+
+  test_laminar_matches_equation[200.0-45.0-VDI]
+    assert 10.857678678194484 == 11.267341355322307 ± 1.1e-08
+
+  test_laminar_matches_equation[200.0-60.0-1999]
+    assert 13.854889450223167 == 13.855574802319335 ± 1.4e-08
+
+  test_laminar_matches_equation[200.0-60.0-VDI]
+    assert 13.855574802319337 == 14.408512987040906 ± 1.4e-08
+
+  test_laminar_matches_equation[200.0-75.0-1999]
+    assert 16.84097280332595 == 16.843082751992903 ± 1.7e-08
+
+  test_laminar_matches_equation[200.0-75.0-VDI]
+    assert 16.843082751992903 == 17.364821290843647 ± 1.7e-08
+
+  test_laminar_matches_equation[200.0-80.0-1999]
+    assert 17.02765445884586 == 17.030573118456257 ± 1.7e-08
+
+  test_laminar_matches_equation[200.0-80.0-VDI]
+    assert 17.030573118456257 == 17.41148723830783 ± 1.7e-08
+
+  test_laminar_matches_equation[800.0-10.0-1999]
+    assert 9.2143559192575 == 9.214357366559222 ± 9.2e-09
+
+  test_laminar_matches_equation[800.0-10.0-VDI]
+    assert 9.214357366559222 == 9.54975087436157 ± 9.5e-09
+
+  test_laminar_matches_equation[800.0-30.0-1999]
+    assert 18.80310299753485 == 18.80314547018658 ± 1.9e-08
+
+  test_laminar_matches_equation[800.0-30.0-VDI]
+    assert 18.80314547018658 == 19.80988175085299 ± 2.0e-08
+
+  test_laminar_matches_equation[800.0-45.0-1999]
+    assert 25.627891106204643 == 25.628069277545045 ± 2.6e-08
+
+  test_laminar_matches_equation[800.0-45.0-VDI]
+    assert 25.628069277545045 == 27.16558167327866 ± 2.7e-08
+
+  test_laminar_matches_equation[800.0-60.0-1999]
+    assert 32.861056880654004 == 32.86164120031003 ± 3.3e-08
+
+  test_laminar_matches_equation[800.0-60.0-VDI]
+    assert 32.86164120031003 == 34.93169797135525 ± 3.5e-08
+
+  test_laminar_matches_equation[800.0-75.0-1999]
+    assert 39.850383367633064 == 39.85217239233422 ± 4.0e-08
+
+  test_laminar_matches_equation[800.0-75.0-VDI]
+    assert 39.85217239233422 == 41.90850477104777 ± 4.2e-08
+
+  test_laminar_matches_equation[800.0-80.0-1999]
+    assert 40.44372630130105 == 40.446222760830125 ± 4.0e-08
+
+  test_laminar_matches_equation[800.0-80.0-VDI]
+    assert 40.446222760830125 == 42.0122823580158 ± 4.2e-08
+
+  test_laminar_matches_equation[1900.0-10.0-1999]
+    assert 15.66171609395735 == 15.661717121624111 ± 1.6e-08
+
+  test_laminar_matches_equation[1900.0-10.0-VDI]
+    assert 15.661717121624111 == 16.4324337770635 ± 1.6e-08
+
+  test_laminar_matches_equation[1900.0-30.0-1999]
+    assert 33.92513489813029 == 33.92516956934397 ± 3.4e-08
+
+  test_laminar_matches_equation[1900.0-30.0-VDI]
+    assert 33.92516956934397 == 36.028440903352234 ± 3.6e-08
+
+  test_laminar_matches_equation[1900.0-45.0-1999]
+    assert 46.70232758092666 == 46.70247645648722 ± 4.7e-08
+
+  test_laminar_matches_equation[1900.0-45.0-VDI]
+    assert 46.70247645648722 == 49.86466959177774 ± 5.0e-08
+
+  test_laminar_matches_equation[1900.0-60.0-1999]
+    assert 59.98069868224872 == 59.98118877587745 ± 6.0e-08
+
+  test_laminar_matches_equation[1900.0-60.0-VDI]
+    assert 59.98118877587745 == 64.23500365127612 ± 6.4e-08
+
+  test_laminar_matches_equation[1900.0-75.0-1999]
+    assert 72.64641686751025 == 72.64791295202087 ± 7.3e-08
+
+  test_laminar_matches_equation[1900.0-75.0-VDI]
+    assert 72.64791295202087 == 76.94860411959029 ± 7.7e-08
+
+  test_laminar_matches_equation[1900.0-80.0-1999]
+    assert 73.80307659592495 == 73.80516922237922 ± 7.4e-08
+
+  test_laminar_matches_equation[1900.0-80.0-VDI]
+    assert 73.80516922237922 == 77.13006298981307 ± 7.7e-08
+
+  test_turbulent_matches_equation[2100.0-10.0-VDI]
+    assert 17.653645671587938 == 18.42745489580475 ± 0.0184275
+
+  test_turbulent_matches_equation[2100.0-30.0-VDI]
+    assert 37.32892715946454 == 39.52223718975043 ± 0.0395222
+
+  test_turbulent_matches_equation[2100.0-45.0-VDI]
+    assert 51.18525872763385 == 54.50116527114717 ± 0.0545012
+
+  test_turbulent_matches_equation[2100.0-60.0-VDI]
+    assert 65.67467081370626 == 70.132706033939 ± 0.0701327
+
+  test_turbulent_matches_equation[2100.0-75.0-VDI]
+    assert 79.51148275004883 == 83.97904024696835 ± 0.083979
+
+  test_turbulent_matches_equation[2100.0-80.0-VDI]
+    assert 80.70300135470671 == 84.13274489050274 ± 0.0841327
+
+  test_turbulent_matches_equation[5000.0-10.0-VDI]
+    assert 32.66123213229333 == 34.22193297613975 ± 0.0342219
+
+  test_turbulent_matches_equation[5000.0-30.0-VDI]
+    assert 70.17898082894176 == 74.4604725126825 ± 0.0744605
+
+  test_turbulent_matches_equation[5000.0-45.0-VDI]
+    assert 96.11247602778299 == 102.49298104262549 ± 0.102493
+
+  test_turbulent_matches_equation[5000.0-60.0-VDI]
+    assert 122.24020126206436 == 130.62428382838377 ± 0.130624
+
+  test_turbulent_matches_equation[5000.0-75.0-VDI]
+    assert 144.64153713505848 == 152.6384148909392 ± 0.152638
+
+  test_turbulent_matches_equation[5000.0-80.0-VDI]
+    assert 144.84973336227384 == 150.8202732939351 ± 0.15082
+
+  test_turbulent_matches_equation[10000.0-10.0-VDI]
+    assert 53.75976951474788 == 56.46412945528756 ± 0.0564641
+
+  test_turbulent_matches_equation[10000.0-30.0-VDI]
+    assert 116.60173443900575 == 123.86396087418828 ± 0.123864
+
+  test_turbulent_matches_equation[10000.0-45.0-VDI]
+    assert 159.3726955102356 == 170.0704219225252 ± 0.17007
+
+  test_turbulent_matches_equation[10000.0-60.0-VDI]
+    assert 201.09255871910295 == 214.86749562208414 ± 0.214867
+
+  test_turbulent_matches_equation[10000.0-75.0-VDI]
+    assert 233.3620325579941 == 245.94270997004867 ± 0.245943
+
+  test_turbulent_matches_equation[10000.0-80.0-VDI]
+    assert 231.1305470306761 == 240.30375831650622 ± 0.240304
+
+  test_VDI_exceeds_1999[5000.0-20.0]
+    AssertionError: assert 36.23629132482516 > 36.249774186950305
+
+  test_VDI_exceeds_1999[5000.0-45.0]
+    AssertionError: assert 66.64066885961844 > 66.65507917957034
+
+  test_VDI_exceeds_1999[5000.0-70.0]
+    AssertionError: assert 96.20561061852855 > 96.22138344907177
+
+The author thinks this is stated wrongly. Check it first:
+  - chevron_angle is stated as valid from 0 to 90 degrees, but I would expect a narrower interior range, because sin(2*phi) makes the documented equation give Nu = 0 at both ends although a real channel still transfers heat.
+
+Wording only:
+  - "increases the calculated heat transfer friction slightly", and the correction is "increases the calculated friction factor, and so the heat transfer, slightly".

@@ -1,0 +1,7 @@
+11 agree, 1 disagree (tests saved in pvlib_declination_cooper69.py)
+
+  test_known_days[365--23.085895]
+    assert np.float64(-0...2515782188415) == -0.40292487851969633 ± 2.0e-07
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring equates 23.45 sin(2π(n+284)/365) with -23.45 cos(2π(n+10)/365), but I would expect an exact identity to need n+10.25 in the cosine (or to be labelled approximate), because the phases differ by 0.25 day, up to about 0.10 degrees; these tests follow the sine form.

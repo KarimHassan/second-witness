@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in ht_h_boiling_Yan_Lin.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - A_channel_flow is given in [m], but I would expect [m^2], since it is 2*width*amplitude and m/A must be a mass flux.
+  - the example has Re_eq of about 3.6 and G = 0.1 kg/m^2/s, but I would expect inputs within 2000 < Re_eq < 10000 and near the tested 55-70 kg/m^2/s, since it is far outside the correlation's stated basis.

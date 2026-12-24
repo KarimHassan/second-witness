@@ -1,0 +1,4 @@
+32 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example uses Re=1E5, I would expect a value within the stated range 10^4 ≤ Re ≤ 5E4, because as written the example extrapolates to twice the upper limit.

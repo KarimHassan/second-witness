@@ -1,0 +1,11 @@
+25 agree, 1 disagree (tests saved in ht_NTU_from_P_basic.py)
+
+  test_counterflow_equal_capacity_rates
+    
+
+The author said this is not settled by what it was given:
+  - with both fluids mixed, P1 is not monotonic in NTU1, so some P1 values have two solutions; should the function always return the smaller NTU1?
+
+Wording only:
+  - "subtype : float" should be "subtype : str".
+  - the counterflow equation is shown without its R1 = 1 case; add the limit NTU1 = P1/(1 - P1).

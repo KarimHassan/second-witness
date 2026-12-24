@@ -1,0 +1,4 @@
+13 agree, 0 disagree (tests saved in fluids_Power_number.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Notes state Po = Power / "Rotational inertia", I would expect Power / (rho*N^3*D^5), or a ratio of resistance force to inertial force, because rotational inertia (kg*m^2) divided into power does not give a dimensionless number.

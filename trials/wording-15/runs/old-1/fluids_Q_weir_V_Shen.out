@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, but I would expect Q = (8/15)*sqrt(2)*C*tan(theta/2)*sqrt(g)*(h1+k)^2.5, because the listed C of about 0.58 matches the Kindsvater-Shen discharge coefficient Ce; as documented, flow is about 33% too high (1/0.754), and passing these tests does not show physical correctness.
+  - the notes say flows are lower than the LMNO Engineering curves, but I would expect the documented equation to give higher flows if those curves use Kindsvater-Shen with the 8/15*sqrt(2) factor.
+  - the limit is written "h1/h2 <= 0.4 m", but I would expect "h1/h2 <= 0.4" with no unit, because a ratio of two lengths is dimensionless.

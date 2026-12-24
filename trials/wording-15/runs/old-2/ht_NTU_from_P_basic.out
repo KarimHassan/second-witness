@@ -1,0 +1,8 @@
+29 agree, 1 disagree (tests saved in ht_NTU_from_P_basic.py)
+
+  test_counterflow_balanced_limit
+    
+
+The author thinks this is stated wrongly. Check it first:
+  - `subtype : float` is stated in Parameters, but it should be `str`, because the signature and the listed options are strings.
+  - the counterflow equation is given for all R1, but it should also state NTU1 = P1/(1 - P1) at R1 = 1, because the written form divides by zero there.

@@ -1,0 +1,8 @@
+12 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I would expect 0.0135, as I recall it from Yamagata et al. (1972); the docstring example and these tests follow 0.0138, so passing them does not verify it against the paper.
+  - the Notes say [3] considered the correlation but did not test it, then say it was second best in that database; one of these statements (or its reference number) should be corrected.
+  - the Notes say [2] reported no results for the correlation, then give it a MAD of 11.5% in [2]; the two statements need reconciling or the database distinction made explicit.
+  - the example uses T_pc = 600 K, but for supercritical water I would expect a value above the critical temperature of about 647 K, so the example is not a physical water state.
+  - T_b and T_w are annotated as int, but I would expect float, since they are temperatures in kelvin like T_pc.

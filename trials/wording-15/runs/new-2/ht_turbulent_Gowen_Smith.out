@@ -1,0 +1,5 @@
+32 agree, 0 disagree (tests saved in ht_turbulent_Gowen_Smith.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes limit 0.0021 ≤ eD ≤ 0.095 but neither the equation nor the signature uses eD, I would expect the 0.155(...)^0.54 term to use the roughness Reynolds number eD*Re*(f/8)^0.5, because a rough-wall term normally scales with roughness height (check against Gowen and Smith, as this is from background knowledge).
+  - the example uses Re=1E5, I would expect a value within the stated 10^4 ≤ Re ≤ 5E4, because the example as given extrapolates to twice the upper limit.
