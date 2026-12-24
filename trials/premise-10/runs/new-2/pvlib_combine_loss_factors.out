@@ -1,0 +1,8 @@
+13 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining (a single 10% loss would give 0.9), not the total loss.
+
+The author said this is not settled by what it was given:
+  - requested times with no source value in the fill direction (e.g. before the first sample with 'ffill'), should the result be NaN, or should that loss count as zero?
+  - losses sampled more finely than `index`, should "resampled" mean picking values by the fill method, or aggregating (e.g. averaging) over each output interval?

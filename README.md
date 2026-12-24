@@ -152,6 +152,10 @@ in [a trial](trials/wording-15/README.md), 13 came back in all three runs. Every
 saved in `witness_scan`, with `report.md` on top. Give the same command again to go on
 after a stop.
 
+From version 0.5.0 the report shows each remark once, with the number of runs that made
+it. On 25 functions drawn at random, 19 of the 22 points named in all three runs were
+right, and 7 of the 15 named only once ([trials/repeats](trials/repeats/README.md)).
+
 The tests call the functions for real. Leave out functions that delete files, write
 settings or use the network: scan one module's file, or use `--match`.
 

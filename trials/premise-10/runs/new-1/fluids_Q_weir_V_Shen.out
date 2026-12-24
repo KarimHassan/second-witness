@@ -1,0 +1,7 @@
+16 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(θ/2)*sqrt(g)*(h1+k)^2.5 is stated, I would expect Q = (8/15)*sqrt(2)*C*tan(θ/2)*sqrt(g)*(h1+k)^2.5, because the Kindsvater-Shen C values of about 0.58 are discharge coefficients, so the documented form (and its example) gives flows about 33% too high.
+  - "Flows are lower than obtained by the curves at lmnoeng" is stated, I would expect agreement with the Kindsvater-Shen curves, and the documented equation would give higher flows than the standard form, not lower.
+  - (h1/b)*tan(θ/2) < 2 is stated, I would expect <= 0.2, which is the fully contracted weir limit consistent with the other limits listed.
+  - "h1/h2 <= 0.4 m" is stated, I would expect "h1/h2 <= 0.4" with no unit, because a ratio of two lengths is dimensionless.

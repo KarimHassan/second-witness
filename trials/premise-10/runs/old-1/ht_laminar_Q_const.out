@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in ht_laminar_Q_const.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation states Nu = 4.354, but I expect 48/11 = 4.3636, because that is the analytical result for fully developed laminar flow with constant heat flux.
+  - the notes say many sources round to 4.36, but 4.354 rounds to 4.35, so the two statements are inconsistent.
+  - 4.354 is attributed to [3] for fully developed flow; as I recall, VDI uses it as a term in a combined developing-flow correlation, so check it against the source's fully developed value of 48/11.

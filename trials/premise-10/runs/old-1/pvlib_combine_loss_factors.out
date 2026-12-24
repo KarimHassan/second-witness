@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the remaining fraction and would turn a single 10% loss into 90%.
+  - the task says the documentation cites the paper the equation comes from, I would expect a reference in the docstring, but none is given, so the equation cannot be checked against a source.
+
+The author said this is not settled by what it was given:
+  - target times the fill method cannot reach (e.g. before a series' first sample with 'ffill'), should the result there be NaN, or should that loss count as zero?
+  - NaN values already present in an input series at target timestamps, should fill_method fill them as "holes" or should they stay NaN in the result?

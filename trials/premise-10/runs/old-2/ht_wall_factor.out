@@ -1,0 +1,9 @@
+17 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are presented as turbulent-liquid defaults, I would expect no liquid default for (T/T_wall)^n, because these give a factor below 1 for heating while the viscosity form gives above 1.
+  - mu, mu_wall, T and T_wall are annotated as int, I would expect float, because these are continuous quantities and liquid viscosities are far below 1 Pa*s.
+  - the documentation is described as citing its source paper, I would expect a reference for the equation and the 0.11/0.25 exponents, but the text supplied contains none.
+
+The author said this is not settled by what it was given:
+  - heating versus cooling for gases with 'Viscosity' or 'Prandtl', should the direction assume liquid behaviour (viscosity falls as temperature rises) or follow T and T_wall when these are also given?

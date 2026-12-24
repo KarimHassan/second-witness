@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(angle/2)*sqrt(g)*(h1+k)^2.5 is stated, but I expect Q = (8/15)*sqrt(2g)*C*tan(angle/2)*(h1+k)^2.5, because the tabulated C matches the Kindsvater-Shen discharge coefficient; the stated form (and example) would be about 33% high, and these tests only confirm agreement with the stated form.
+  - "Flows are lower than obtained by the curves at lmnoeng" is stated, but I expect the documented equation to give higher flows than a Kindsvater-Shen calculator, because it lacks the factor (8/15)*sqrt(2) = 0.754.
+  - "h1/h2 <= 0.4 m" is stated, but I expect "h1/h2 <= 0.4" with h2 defined, because a ratio of two lengths has no unit and h2 is not an explained quantity or parameter.

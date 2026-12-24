@@ -1,0 +1,8 @@
+7 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `ghi` is described as "Pandas series of dni data", expected "GHI data", because the parameter is global horizontal irradiance.
+
+The author said this is not settled by what it was given:
+  - night-time rows with solar_zenith above 90° give a negative cos(zenith); should the equation be applied as written, the direct term be set to zero, or the result be NaN?
+  - when solving for DNI, the equation can give negative or very large values (GHI below DHI, low sun, above dni_clear); should these be returned, limited or set to NaN?

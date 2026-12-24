@@ -1,0 +1,8 @@
+9 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation states L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining, so a single 10% loss would be reported as 0.9.
+
+The author said this is not settled by what it was given:
+  - times in `index` that a loss series does not cover (e.g. before its first value with 'ffill'), should the result be NaN, or should that loss count as zero?
+  - NaN values already present at timestamps in an input series, should `fill_method` fill them, should they stay NaN, or should they count as zero loss?

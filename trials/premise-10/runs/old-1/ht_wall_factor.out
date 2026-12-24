@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are stated as defaults, I would expect separate temperature-ratio exponents, because these repeat the liquid viscosity-ratio values and applying them to T/T_wall makes heating a liquid reduce the factor, while the viscosity option increases it.
+  - mu, mu_wall, T and T_wall are typed as int, I would expect float, because the documentation calls them floats and the example viscosities (8E-4, 3E-4) are not integers.
+
+The author said this is not settled by what it was given:
+  - how heating versus cooling is decided for the Viscosity and Prandtl options, since a gas's viscosity rises with temperature unlike a liquid's: should it follow the property ratio (liquid behaviour) or T and T_wall when these are also given?

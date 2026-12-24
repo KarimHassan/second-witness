@@ -1,0 +1,11 @@
+11 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `ghi` is described as "Pandas series of dni data", expected "global horizontal irradiance data", because GHI and DNI are different components.
+  - the return is described as both a "Dataframe" and a "Pandas series", expected a DataFrame only, because it holds three columns.
+  - the function is said to cite its source paper, but the documentation shown has no reference, expected a citation for the closure equation.
+  - the index requirements refer to `zenith`, expected `solar_zenith`, because that is the parameter's name.
+
+The author said this is not settled by what it was given:
+  - low sun or noisy data (e.g. DHI slightly above GHI) can give negative or very large values; should these be returned as computed, clipped, zeroed or set to NaN?
+  - `dni_clear` has no stated effect in this equation; under what zenith angles and tolerance does it limit the calculated DNI, and by replacing it with what?

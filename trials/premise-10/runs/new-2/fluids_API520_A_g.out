@@ -1,0 +1,7 @@
+23 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd is "0.62 when used with a rupture disc"; I would expect 0.975 for a PRV with or without a rupture disk and 0.62 only for sizing a rupture disk with no PRV installed, because API 520 assigns it that way and the combination is handled by Kc.
+  - P2 is described as "built-up backpressure"; I would expect total absolute backpressure (atmospheric plus superimposed plus built-up), because the sub-critical equation and the 101325 Pa default need an absolute downstream pressure.
+  - the equations are shown with symbols documented in kg/s, Pa and m^2; I would expect them to state kg/h, kPa and mm^2, because 17.9 and C only hold in those units (the Notes mention this separately).
+  - C appears in the critical-flow equation but is never defined; I would expect C = 0.03948*sqrt(k*(2/(k+1))^((k+1)/(k-1))), and likewise a definition of F2, because the result cannot be derived without them.

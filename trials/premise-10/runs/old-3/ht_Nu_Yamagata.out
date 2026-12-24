@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I would expect 0.0135, as I recall Yamagata et al. (1972) giving Nu = 0.0135 Re^0.85 Pr^0.8 F; the example and these tests follow 0.0138, so check the paper.
+  - the Notes say [2] reported no results and [3] did not test the correlation, then say it was second best in both; these statements contradict each other and should be checked against those papers.
+  - T_b and T_w are annotated as int in the signature, but I would expect float, since they are temperatures in K and are documented as float.

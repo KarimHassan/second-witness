@@ -21,3 +21,22 @@ This file was committed before any run. Results are added below.
   fewer out of 21, and prints no more "looks wrong" lines in total than the old one.
 - The lines are few, so they are read and counted by one AI model (Claude), which knows the
   version. All runs are saved, so the count can be repeated.
+
+---
+
+# Results, 25 December 2026
+
+60 runs, none repeated. **All three conditions were met, and the new version is kept.**
+
+| | Old | New |
+|---|---|---|
+| remarks about the missing citation | 5 | 0 |
+| known point named, of 21 runs | 21 | 21 |
+| "looks wrong" lines, all 10 functions | 68 | 62 |
+
+The five came from `combine_loss_factors` (3), `complete_irradiance` and `wall_factor`.
+`linear_interpolation_extrapolation` drew the remark in an earlier scan, but not here.
+
+The numbers are small, and the functions were chosen because they had shown the fault, so
+this says that the fault is gone and not that the tool finds more. One AI model that
+knew the version did the counting. Everything printed is in `runs/`.

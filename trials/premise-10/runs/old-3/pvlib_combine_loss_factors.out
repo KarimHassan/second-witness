@@ -1,0 +1,8 @@
+12 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining rather than the total loss (the tests use the expected form).
+  - the task says the documentation cites the source paper, I would expect a reference in the docstring, but none is there, so the equation cannot be checked against a source.
+
+The author said this is not settled by what it was given:
+  - a target time with no fill value (for example, before a series' first sample under ffill), should the total there be NaN or should that series count as zero loss?

@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in fluids_Q_weir_V_Shen.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Q = C*tan(theta/2)*sqrt(g)*(h1+k)^2.5 is stated with C about 0.58, but I would expect (8/15)*sqrt(2)*C in place of C (Kindsvater-Shen), because these C values look like discharge coefficients Ce and the stated form gives about 33% too much flow (about 1.81*h^2.5 instead of 1.37*h^2.5 at 90 degrees); passing these tests only shows agreement with the docstring.
+  - the note says flows are lower than the lmnoeng curves, but I would expect the stated equation to give higher flows than standard V-notch curves, for the reason above.
+  - the limit is written "h1/h2 <= 0.4 m", but a ratio of two lengths is dimensionless, so the "m" should be removed.

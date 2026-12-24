@@ -1,0 +1,8 @@
+11 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation L_total = 1 - [1 - Π(1 - L_i)] is stated, but I expect L_total = 1 - Π(1 - L_i), because the printed form reduces to the fraction remaining rather than the total loss (two 0% losses would give a total loss of 1); the tests use the expected form.
+  - the description says the function cites the paper its equation comes from, but the documentation provided has no reference, so the equation cannot be checked against a named source.
+
+The author said this is not settled by what it was given:
+  - requested times that the fill method cannot cover (e.g. before a series' first sample with 'ffill'), where NaN and "no loss from that series" are both sensible; which should the total be?

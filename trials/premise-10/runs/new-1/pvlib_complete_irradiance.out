@@ -1,0 +1,8 @@
+7 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `ghi` is described as "Pandas series of dni data", I would expect "ghi data", because the parameter is global horizontal irradiance.
+  - the return value is described as a "Pandas series" of three columns, I would expect "DataFrame", because a Series cannot hold the 'ghi', 'dhi' and 'dni' columns.
+
+The author said this is not settled by what it was given:
+  - DNI near or beyond 90° zenith, or with GHI below DHI, could be the raw closure value or be set to NaN, zero or a clear-sky limit; which filtering applies, and how does `dni_clear` enter it?

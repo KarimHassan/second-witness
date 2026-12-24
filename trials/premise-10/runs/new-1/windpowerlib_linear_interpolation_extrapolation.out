@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in windpowerlib_linear_interpolation_extrapolation.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example takes `[0]` from a Series with a DatetimeIndex, I would expect `.iloc[0]`, because positional fallback is deprecated in pandas 2.x and removed in 3.0.
+  - the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2.
+  - the docstring with `\frac` and `\cdot` is shown without an `r` prefix, I would expect `r"""`, because `\f` becomes a form feed and `\c` is an invalid escape.
+
+The author said this is not settled by what it was given:
+  - with three or more heights, two can be equally far from the target and compete for second closest (heights 40, 60, 100, target 70); which one should be used?
+  - a time step can be NaN at one of the closest heights while another height has data; should the result be NaN, or should that row use the other height?

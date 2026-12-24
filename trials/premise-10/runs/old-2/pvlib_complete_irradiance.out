@@ -1,0 +1,13 @@
+7 agree, 1 disagree (tests saved in pvlib_complete_irradiance.py)
+
+  test_dni_clear_far_above_result_leaves_dni_unchanged
+    ValueError: NumPy boolean array indexing assignment cannot assign 2 input values to the 0 output values where the mask is true
+
+The author thinks this is stated wrongly. Check it first:
+  - the `ghi` parameter is described as "Pandas series of dni data", but it should say GHI data, because `ghi` is global horizontal irradiance.
+  - Returns calls the result a "Dataframe" and then a "Pandas series", but it should be described only as a DataFrame, because it holds three columns (ghi, dhi, dni).
+  - the parameter descriptions refer to a `zenith` series, but it should be `solar_zenith`, because that is the argument's name in the signature.
+
+The author said this is not settled by what it was given:
+  - DNI from GHI and DHI can be negative (GHI < DHI) or very large or negative near and below the horizon. Should it be returned as calculated, set to NaN or zero, or limited, and at what zenith angles?
+  - `dni_clear` defers to `dni` "for details", which are not given here. How should it limit the calculated DNI (tolerance, zenith range, replacement value)?

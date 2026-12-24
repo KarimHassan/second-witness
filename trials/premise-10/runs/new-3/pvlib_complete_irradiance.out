@@ -1,0 +1,10 @@
+11 agree, 0 disagree (tests saved in pvlib_complete_irradiance.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - `ghi` is described as "Pandas series of dni data", I would expect "GHI data", because it is the global horizontal input.
+  - the return value is described as a "Pandas series" with three columns, I would expect "DataFrame", because a Series cannot hold 'ghi', 'dhi' and 'dni' columns.
+  - the index requirements refer to `zenith`, I would expect `solar_zenith`, because that is the parameter name in the signature.
+
+The author said this is not settled by what it was given:
+  - low sun or GHI below DHI can give very large or negative DNI; should the result be the raw equation value, NaN, zero or a clipped value, and above what zenith?
+  - the zenith could be true (geometric) or apparent (refraction-corrected); which should `solar_zenith` be?

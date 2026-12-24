@@ -1,0 +1,8 @@
+16 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the default T coefficients are 0.11 heating and 0.25 cooling for (T/T_wall)^n; I would expect separate temperature-ratio exponents, because these liquid values give a factor below 1 on heating, opposite to the viscosity and Prandtl options for a heated liquid.
+  - mu, mu_wall, T and T_wall are annotated as int; I would expect float, because viscosities such as 8E-4 Pa*s and temperatures in K are real numbers.
+
+The author said this is not settled by what it was given:
+  - heating versus cooling for the Viscosity and Prandtl options: should it be decided by the property ratio or by T and T_wall when both are given and disagree (as for gas viscosity)?

@@ -1,0 +1,7 @@
+14 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, I would expect 0.0135, because that is the value I recall for Yamagata et al. (1972); check the paper, since the tests and the example follow 0.0138.
+  - the Notes say [2] reported no results and [3] did not test the correlation, then rank it second best in both, I would expect one consistent account, because these statements contradict each other.
+  - the example uses T_pc=600 K, I would expect a value above about 647 K for supercritical water, because the pseudocritical temperature lies above the critical temperature.
+  - T_b and T_w are typed as int, I would expect float, because they are temperatures in kelvin like T_pc.

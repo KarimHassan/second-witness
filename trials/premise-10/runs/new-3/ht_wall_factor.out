@@ -1,0 +1,8 @@
+16 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the temperature defaults are 0.11 (heating) and 0.25 (cooling), but I would expect gas values such as -0.5 and 0 in (T_wall/T)^n (Kays and Crawford), because temperature-ratio corrections are used for gases and 0.11/0.25 are liquid viscosity-ratio exponents.
+  - mu, mu_wall, T and T_wall are annotated as int, but I would expect float, because viscosities such as 8E-4 Pa*s are not integers.
+
+The author said this is not settled by what it was given:
+  - how heating is told from cooling with 'Viscosity' or 'Prandtl' for a gas, whose viscosity rises with temperature unlike a liquid's: should the direction come from the property pair (assuming a liquid) or from T and T_wall when these are given?

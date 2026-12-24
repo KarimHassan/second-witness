@@ -1,0 +1,8 @@
+3 agree, 1 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_matches_documented_value
+    assert 4.363636363636363 == 4.354 ± 1.0e-12
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is stated, I would expect 48/11 = 4.3636 (4.364), because that is the analytical result for uniform heat flux; 4.354 looks like a one-digit typo.
+  - "Many sources round to 4.36, but [3] does not" is used to support 4.354, I would expect [3] (VDI Heat Atlas) to give 4.364, because 4.354 does not round to 4.36 and is not a more precise form of it.

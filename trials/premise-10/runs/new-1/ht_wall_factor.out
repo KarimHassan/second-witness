@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are defaults described as for turbulent liquids, I would expect separate gas exponents or no default, because temperature-ratio corrections are used for gases and 0.11/0.25 are liquid viscosity-ratio exponents.
+  - mu, mu_wall, T and T_wall are annotated int in the signature, I would expect float, because the documentation says float and viscosities such as 8E-4 Pa*s are not integers.
+
+The author said this is not settled by what it was given:
+  - heating versus cooling for gases with 'Viscosity', where mu_wall > mu means heating, unlike liquids: should direction always follow the liquid convention, or use T and T_wall when they are supplied?

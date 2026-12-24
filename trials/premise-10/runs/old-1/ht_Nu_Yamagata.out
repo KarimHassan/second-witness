@@ -1,0 +1,6 @@
+17 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I would expect 0.0135, which is my recollection of Yamagata et al. (1972); the docstring example and these tests follow 0.0138, so passing does not confirm it against the paper.
+  - the Notes say [3] did not test the correlation and [2] reported no results, then say it ranked second best in both (with a MAD of 11.5% for [2]); these statements conflict, so the citations should be checked.
+  - the signature types T_b and T_w as int, but I would expect float, as the Parameters section states, because temperatures in kelvin are continuous.

@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in windpowerlib_linear_interpolation_extrapolation.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example takes `[0]` from a Series with a DatetimeIndex, I would expect `.iloc[0]`, because positional lookup through `[]` is deprecated in pandas 2 and fails in pandas 3.
+  - "the two closest heights are used" can extrapolate even when the target is bracketed (heights 10, 80, 90 and target 70), I would expect the bracketing pair for interpolation.
+  - the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2.

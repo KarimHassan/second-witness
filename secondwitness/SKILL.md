@@ -39,7 +39,8 @@ To check many functions, run `secondwitness scan PATH/TO/PACKAGE --list` first. 
 no model and prints how many calls a scan would make. Tell the user that number and
 agree on `--draw N` or `--all`, and on `--match TEXT`, before you start: the tests call
 the functions for real, so leave out any that delete files or use the network. Read
-`report.md` from the top, and give more weight to what comes back in every run.
+`report.md` from the top. Each remark carries the number of runs that made it. Check the
+ones made in every run first.
 
 Exit status 0 means no disagreement. 1 means at least one, or that the run
 failed: read the message.

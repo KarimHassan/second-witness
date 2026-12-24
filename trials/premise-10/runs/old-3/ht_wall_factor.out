@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in ht_wall_factor.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - T_heating_coeff=0.11 and T_cooling_coeff=0.25 are stated as defaults for a temperature ratio; I would expect about 0.5 and 0 for (T/T_wall)^n in turbulent gases (Kays), because 0.11 and 0.25 are liquid viscosity-ratio exponents.
+  - mu, mu_wall, T and T_wall are annotated as int, but should be float, because viscosities such as 8e-4 Pa*s and temperatures in K are real-valued.
+
+The author said this is not settled by what it was given:
+  - heating versus cooling from mu or Pr alone depends on the fluid, since gas viscosity rises with temperature unlike liquid viscosity; should these options assume a liquid, or how should a gas be handled?

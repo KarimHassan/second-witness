@@ -1,0 +1,5 @@
+19 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - P2 is described as built-up backpressure (the increase in pressure during flow), I would expect total absolute backpressure (superimposed plus built-up), because the sub-critical equation uses P2/P1 and P1-P2 with absolute P1 and the default is atmospheric pressure.
+  - Kd = 0.62 is said to apply to a valve used with a rupture disc, I would expect 0.975 for a PRV with or without an upstream disc (with Kc for the combination) and 0.62 for sizing a rupture disk without a PRV, because that is how API 520 Part 1 assigns these coefficients.

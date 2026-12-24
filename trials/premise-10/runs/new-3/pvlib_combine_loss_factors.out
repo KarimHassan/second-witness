@@ -1,0 +1,7 @@
+14 agree, 0 disagree (tests saved in pvlib_combine_loss_factors.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the equation is stated as L_total = 1 - [1 - prod(1 - L_i)], I would expect L_total = 1 - prod(1 - L_i), because the printed form reduces to the fraction remaining (two 10% losses give 0.81, not the total loss 0.19).
+
+The author said this is not settled by what it was given:
+  - requested times that the fill method cannot reach (e.g. before a series' first value with ffill), should the result there be NaN, or should that series count as zero loss?

@@ -1,0 +1,4 @@
+30 agree, 0 disagree (tests saved in pvlib_huld.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes say "G' < 20 W/m^2", but I would expect "G_poa_eff < 20 W/m^2" (or G' < 0.02), because G' = G_poa_eff/1000 is dimensionless.

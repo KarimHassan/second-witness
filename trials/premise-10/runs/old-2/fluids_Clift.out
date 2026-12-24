@@ -1,0 +1,5 @@
+20 agree, 0 disagree (tests saved in fluids_Clift.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - C_D = 0.19 log10(Re) - 0.49 for 400000 < Re < 1000000; I expect 0.1 log10(Re) - 0.49 (Clift's table as I recall it), because at Re=400000 the stated form gives 0.574 against 0.089 from the preceding range, while 0.1 gives 0.070, so the two 0.19 tests above should not be taken as proof of correctness.
+  - C_D = 24/Re + 3/16 for Re < 0.01; Oseen's correction would give 24/Re*(1 + 3 Re/16) = 24/Re + 4.5, although I recall Clift's table printing the 3/16 form, so check the original.

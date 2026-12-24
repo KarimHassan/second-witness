@@ -1,0 +1,5 @@
+21 agree, 0 disagree (tests saved in fluids_API520_A_g.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd is 0.62 "when used with a rupture disc", I would expect 0.975 for a PRV with a rupture disk (with Kc applied) and 0.62 only for sizing a rupture disk without a PRV, because API 520 defines it that way.
+  - P2 is described as "built-up backpressure", the increase in outlet pressure, I would expect total absolute backpressure (atmospheric plus superimposed plus built-up), because the equation uses P1-P2 with absolute P1 and the default is 101325 Pa.

@@ -1,0 +1,13 @@
+1 agree, 2 disagree (tests saved in ht_laminar_Q_const.py)
+
+  test_laminar_Q_const_matches_documented_value
+    assert 4.363636363636363 == 4.354 ± 4.4e-12
+
+  test_laminar_Q_const_is_repeatable
+    [0]: 4.363636363636363 (ACTUAL), 4.354 (DESIRED)
+    [1]: 4.363636363636363 (ACTUAL), 4.354 (DESIRED)
+    ACTUAL: array([4.363636, 4.363636])
+
+The author thinks this is stated wrongly. Check it first:
+  - Nu = 4.354 is called theoretically derived, but I would expect 48/11 = 4.363636..., the analytical result for fully developed laminar pipe flow with uniform heat flux (about 0.22% higher); passing tests only show agreement with the docstring, so check the value against [3].
+  - "Many sources round to 4.36" implies 4.36 is a rounding of 4.354, but 4.354 rounds to 4.35, whereas 48/11 rounds to 4.36.

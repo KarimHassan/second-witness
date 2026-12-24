@@ -1,0 +1,10 @@
+14 agree, 0 disagree (tests saved in windpowerlib_linear_interpolation_extrapolation.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary says it interpolates or extrapolates using the "two closest heights", I would expect bracketing heights when they exist, because with 10, 80 and 90 m and a target of 70 m the stated rule extrapolates from 80 and 90 m although the target is inside the data range.
+  - the example takes `[0]` from a Series with a DatetimeIndex, I would expect `.iloc[0]`, because positional lookup through `[]` is deprecated in pandas 2 and fails in pandas 3.
+  - the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2.
+
+The author said this is not settled by what it was given:
+  - with three or more heights, two can be equally distant for second closest (40, 50 and 80 m with a target of 60 m); which one should be used?
+  - if one of the two closest heights has a missing value at some time step and a third height has data, should the result be NaN or use the third height?

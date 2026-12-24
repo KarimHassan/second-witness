@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in ht_Nu_Yamagata.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the leading constant is stated as 0.0138, but I recall Yamagata et al. (1972) giving 0.0135; these tests and the example follow 0.0138, so check it against the paper, as passing them does not validate the constant.
+  - the Notes say [2] reported no results and [3] did not test the correlation, then say it ranked second best in both (MAD 11.5% for [2]); these contradict each other, and the citations or database descriptions should be checked.

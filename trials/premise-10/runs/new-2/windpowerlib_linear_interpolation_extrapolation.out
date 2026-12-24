@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in windpowerlib_linear_interpolation_extrapolation.py)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example indexes the returned time series with `[0]`, I would expect `.iloc[0]`, because integer-key positional access on a DatetimeIndex Series is deprecated in pandas 2.x.
+  - the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2.
+
+The author said this is not settled by what it was given:
+  - with three or more heights, two can be equally close as the second choice (e.g. heights 30, 40, 70 and target 50); which one should be used?
