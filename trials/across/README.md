@@ -25,3 +25,15 @@ only if there it has at least half as many right pairs again as now, and at most
 wrong. No model may be used by the method itself.
 
 The groups that the present method makes on scores had been read before this was written.
+
+## The choice, made on pyet before the test on scores
+
+480 settings were tried: the whole remark or its claim alone, how much rare words count,
+two likenesses, two ways to compare groups, and the threshold. By the rule the choice is
+the whole remark, rare words counting by the square of the present weight, shared words
+over all words, the mean of the pairs, threshold 0.10: 86 right and 4 wrong (4.4 %), and 4
+disputed. The present method has 58 right and none wrong.
+
+```bash
+python trials/across/measure.py pyet
+```
