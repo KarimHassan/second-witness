@@ -16,7 +16,8 @@ in .secondwitness and used again, without a model, until one of those changes. T
 model is remembered too. Something that is not a mistake can be put away with
 "secondwitness settle".
 
-The tests are code written by a model, and they run on this machine.
+The tests are code written by a model, and they run on this machine: without a network
+or other programs, and writing only to a temporary folder, unless --unprotected is given.
 """
 
 import argparse
@@ -255,6 +256,8 @@ def main(argv=None):
     ap.add_argument("--again", action="store_true", help="ask for new tests, even where some are saved")
     ap.add_argument("--most", type=int, default=10, metavar="N",
                     help="stop before the first call if more than N are needed (default 10)")
+    ap.add_argument("--unprotected", action="store_true",
+                    help="let the tests use the network, start programs and write anywhere")
     ap.add_argument("--jobs", type=int, default=4, help="functions at the same time (default 4)")
     a = ap.parse_args(argv)
     if a.jobs < 1:
@@ -318,7 +321,8 @@ def main(argv=None):
 
     ask = ["--gaps", "--model", settings.get("model"), "--backend", settings["backend"],
            "--effort", settings["effort"], "--usage", settings["usage"]]
-    jobs = [(f, [*ask, "--keep", f["tests"]] if f["ask"] else ["--tests", f["tests"]])
+    free = ["--unprotected"] if a.unprotected else []
+    jobs = [(f, [*free, *ask, "--keep", f["tests"]] if f["ask"] else [*free, "--tests", f["tests"]])
             for f in found]
     settled = load(os.path.join(box, "settled.json"), {})
     results, nothing = [], {}
@@ -339,7 +343,7 @@ def main(argv=None):
 def show(results, nothing, settled, box, questions):
     """Print what needs a person first, and keep it for settle."""
     last, put, trouble = {}, 0, bool(nothing)
-    differ, remarks, asked = [], [], []
+    differ, remarks, asked, mute = [], [], [], 0
     for f, said, notes, points in results:
         fresh = [p for p in points if p[0] not in settled]
         put += len(points) - len(fresh)
@@ -363,6 +367,8 @@ def show(results, nothing, settled, box, questions):
         for note in notes:
             trouble = trouble or "could not run" in note
             print("  " + note)
+        if said[1] == said[2] == "0":
+            trouble, mute = True, mute + 1
     for title, points in (("The documentation may be wrong here:", remarks),
                           ("The documentation leaves this open:", asked if questions else [])):
         if points:
@@ -376,8 +382,9 @@ def show(results, nothing, settled, box, questions):
     save(os.path.join(box, "last.json"), last)
     if results:
         bad = sum(bool(x[3]) for x in differ)
-        print(f"\n{len(results) - bad} of {many(len(results), 'function')} agree with their tests"
+        print(f"\n{len(results) - bad - mute} of {many(len(results), 'function')} agree with their tests"
               + (f", {bad} not" if bad else "")
+              + (f", and nothing is known of {mute}" if mute else "")
               + (f". Settled before: {put}" if put else "")
               + (f". Left open by the documentation: {len(asked)} (--questions)"
                  if asked and not questions else ""))

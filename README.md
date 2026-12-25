@@ -129,12 +129,21 @@ drawn at random, 12 of 18 suspicions were right, all about the documentation and
 about its wording ([trials/gaps-20](trials/gaps-20/README.md)). Version 0.2.0 printed
 both kinds in one list.
 
-**This runs code written by a model, on your machine, as soon as it is written.**
-Use a container or a sandbox if that matters to you.
+**This runs code written by a model, on your machine, as soon as it is written.** From
+version 0.9.0 that code, and the function it calls, runs protected: it cannot open a
+connection, start another program, or write, move or delete anything outside a temporary
+folder. A test that tries is stopped, and is listed apart from the disagreements. If a function needs
+one of these, `--unprotected` lifts all of them.
+
+The protection watches what Python does, so a library written in C can get around it. On
+macOS the system's own sandbox is added, which holds for that too, unless the tool already
+runs inside another sandbox. The tests can still read your files. This guards against accidents: use
+a container for code you do not trust. The saved tests of two libraries, 165 files, gave the same
+results with it and without.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.8.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.9.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -190,7 +199,7 @@ comes out near 0 where the documentation promises 1.
 
 It does not see async functions, functions without documentation, methods of a class whose
 `__init__` is in another file, or a change in another file. A method that needs a database or a
-service will only raise errors, and the tests do call it: leave out what sends, deletes or buys.
+service will only raise errors.
 `scan` covers plain functions only. It asks once per function, and `scan` asks three times: one run misses
 things that another names.
 
@@ -229,8 +238,8 @@ The report does not say which remarks change a result and which are only wording
 a model sort them put 4 of 27 that matter among the wording, so that was dropped as well
 ([trials/sorting](trials/sorting/README.md)).
 
-The tests call the functions for real. Leave out functions that delete files, write
-settings or use the network: scan one module's file, or use `--match`.
+The tests call the functions for real, protected as said above. Functions that write files or
+use the network give little, so scan one module's file, or use `--match`.
 
 [The first scan](trials/scan-windpowerlib/README.md), of windpowerlib, found an equation
 printed with a product where the cited paper has a sum.

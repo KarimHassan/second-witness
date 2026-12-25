@@ -9,7 +9,8 @@ times, because one set of tests misses things that another names. Everything is
 saved under --out, with report.md on top. A scan that was stopped goes on where
 it was when the same command is given again.
 
-Each run is one call to the model, and its tests run on this machine.
+Each run is one call to the model, and its tests run on this machine: without a network
+or other programs, and writing only to a temporary folder, unless --unprotected is given.
 """
 
 import argparse
@@ -26,7 +27,7 @@ from .gen import BACKENDS
 from .merge import ALIKE_ACROSS, points
 from .witness import within
 
-WRONG = re.compile(r"^(\d+) are written wrongly, so they say nothing: (.+)", re.M)
+WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection), so they say nothing: (.+)", re.M)
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
 LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
          ("NOT SETTLED", "Not settled"))
@@ -76,7 +77,8 @@ def one(job):
         p = subprocess.run(
             [sys.executable, "-m", "secondwitness", "witness", package, module, function,
              "--model", a.model, "--backend", a.backend, "--effort", a.effort,
-             "--usage", a.usage, "--gaps", "--keep", stem + ".py"],
+             "--usage", a.usage, "--gaps", "--keep", stem + ".py",
+             *(["--unprotected"] if a.unprotected else [])],
             capture_output=True, text=True, stdin=subprocess.DEVNULL)
         with open(stem + ".txt", "w", encoding="utf-8") as fh:
             fh.write(p.stdout + p.stderr)
@@ -87,7 +89,7 @@ def one(job):
 def failures(text):
     """{what went wrong: [tests]} from what witness mode printed."""
     block = text.split("\n\n", 1)[1] if "\n\n" in text else ""
-    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped|are written))", "\n\n" + block)[0]
+    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped|were stopped|are written))", "\n\n" + block)[0]
     found = {}
     for part in re.split(r"\n\n(?=  \S)", block):
         if part.strip():
@@ -116,9 +118,7 @@ def report(package, chosen, runs, out, model):
                 failed.append((name, n, (text.strip().splitlines() or ["nothing"])[-1]))
                 continue
             results.append((n, int(said[2])))
-            lost = WRONG.search(text)
-            if lost:
-                spoilt.append((name, n, f"{lost[1]} tests, {lost[2]}"))
+            spoilt += [(name, n, f"{x[1]} tests, {x[2]}") for x in WRONG.finditer(text)]
             if int(said[2]):
                 for what, tests in failures(text).items():
                     wrong.setdefault(what, []).append((n, tests))
@@ -179,8 +179,8 @@ def report(package, chosen, runs, out, model):
         lines += ["", "## Runs without a result", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
     if spoilt:
-        lines += ["", "## Tests that were written wrongly", "",
-                  "These say nothing about the code and are not counted above.", ""]
+        lines += ["", "## Tests that say nothing", "",
+                  "Written wrongly, or stopped by the protection. These say nothing about the code and are not counted above.", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in spoilt]
     path = os.path.join(out, "report.md")
     with open(path, "w", encoding="utf-8") as fh:
@@ -206,6 +206,8 @@ def main(argv=None):
     ap.add_argument("--runs", type=int, default=3, help="runs per function (default 3)")
     ap.add_argument("--seed", type=int, default=0, help="for --draw (default 0)")
     ap.add_argument("--jobs", type=int, default=4, help="runs at the same time (default 4)")
+    ap.add_argument("--unprotected", action="store_true",
+                    help="let the tests use the network, start programs and write anywhere")
     ap.add_argument("--out", default="witness_scan", help="where to save everything")
     a = ap.parse_args(argv)
     if min(a.runs, a.jobs, 1 if a.draw is None else a.draw) < 1:

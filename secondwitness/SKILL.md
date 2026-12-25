@@ -31,6 +31,9 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
   leaves open.
 - The run calls a model on the user's account and then executes the tests it
   wrote. Tell the user both before the first run.
+- The tests run without a network or other programs, and write only to a temporary folder.
+  `--unprotected` lifts this. Never add it unless the user agrees, after you have named what the
+  function would really do.
 - Tests are saved in `witness_tests.py`, or where `--keep` says, replacing any
   earlier file. Run them again without a model with `--tests FILE` in place of
   `--model`.
@@ -45,8 +48,7 @@ decided it is not a mistake, with their reason.
 
 To check many functions, run `secondwitness scan PATH/TO/PACKAGE --list` first. It calls
 no model and prints how many calls a scan would make. Tell the user that number and
-agree on `--draw N` or `--all`, and on `--match TEXT`, before you start: the tests call
-the functions for real, so leave out any that delete files or use the network. Read
+agree on `--draw N` or `--all`, and on `--match TEXT`, before you start. Read
 `report.md` from the top. Each remark carries the number of runs that made it. Check the
 ones made in every run first, and settle a group under "Said of several functions" once. Those
 groups are incomplete: look for the same remark under other functions too.

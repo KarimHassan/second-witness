@@ -9,7 +9,8 @@ code, and each disagreement is printed with the values and the line it came
 from. A disagreement is a question for a person, not a verdict: the code, the
 test or the documentation may be the one that is wrong.
 
-The tests are code written by a model, and they run on this machine.
+The tests are code written by a model, and they run on this machine: without a network
+or other programs, and writing only to a temporary folder, unless --unprotected is given.
 """
 
 import argparse
@@ -65,14 +66,14 @@ def why(text):
     return re.sub(r"^E +", "", (told or lines)[-1])
 
 
-def loads(root, package, module):
+def loads(root, package, module, protect=True):
     """What stops the module from being imported where its tests will run, or ""."""
     with tempfile.TemporaryDirectory(prefix="sw-load-") as folder:
         path = os.path.join(folder, "loads.py")
         with open(path, "w") as fh:
             fh.write(f"import {module}\n\n\ndef test_loads():\n    pass\n")
         try:
-            data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
+            data, err = run_detailed(path, root, package, sys.executable, 600, True, protect)
         except RuntimeError as exc:
             return str(exc)
     return "" if data else why(err)
@@ -96,6 +97,8 @@ def main(argv=None):
                     help="also list what the documentation seems to state wrongly or "
                          "leaves open")
     ap.add_argument("--keep", default="witness_tests.py", help="where to save the tests")
+    ap.add_argument("--unprotected", action="store_true",
+                    help="let the tests use the network, start programs and write anywhere")
     a = ap.parse_args(argv)
     if bool(a.model) == bool(a.tests):
         ap.error("give either --model or --tests")
@@ -137,7 +140,7 @@ def main(argv=None):
         if a.backend != "claude":
             print(f"note: {a.backend} keeps its own tools, so it could look the "
                   "code up. Only the claude backend turns them off.", file=sys.stderr)
-        stopped = loads(root, package, module)
+        stopped = loads(root, package, module, not a.unprotected)
         if stopped:
             sys.exit(f"{module} cannot be imported, so no model was called: {stopped}")
         prompt = witness_prompt(
@@ -161,7 +164,7 @@ def main(argv=None):
         if not re.search(rf"\b{re.escape(a.function.split('.')[-1])}\b", text):
             sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
     try:
-        data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
+        data, err = run_detailed(path, root, package, sys.executable, 600, True, not a.unprotected)
     except RuntimeError as exc:
         sys.exit(str(exc))
     if data is None:
@@ -173,9 +176,10 @@ def main(argv=None):
         sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
     errors = data["errors"]
     failed = [t for t, ok in data["tests"].items() if not ok and t not in errors]
-    wrong = [t for t in failed if miswritten(data["detail"][t], data["files"].get(t, []),
-                                             os.path.abspath(a.package))]
-    bad = [t for t in failed if t not in wrong]
+    kept = [t for t in failed if t in data["blocked"]]
+    wrong = [t for t in failed if t not in kept and miswritten(
+        data["detail"][t], data["files"].get(t, []), os.path.abspath(a.package))]
+    bad = [t for t in failed if t not in wrong and t not in kept]
     print(f"{len(data['tests']) - len(failed) - len(errors)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     print(f"checked: {source}")
@@ -200,6 +204,9 @@ def main(argv=None):
     if wrong:
         reason = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
         print(f"\n{len(wrong)} are written wrongly, so they say nothing: {reason}")
+    if kept:
+        print(f"\n{len(kept)} were stopped by the protection, so they say nothing: "
+              f"{data['blocked'][kept[0]][0]}")
     named = False
     for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
                         ("NOT SETTLED", "The author said this is not settled by what it was given:")):

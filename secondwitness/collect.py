@@ -45,6 +45,7 @@ def pytest_sessionfinish(session, exitstatus):
         with open(path, "w") as fh:
             json.dump({"tests": _RESULTS, "detail": _DETAIL, "files": _FILES,
                        "skipped": _SKIPPED, "errors": _ERRORS, "stopped": _STOPPED,
+                       "blocked": getattr(sys.modules.get("_secondwitness_guard"), "BLOCKED", {}),
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(
                            os.environ.get("SECONDWITNESS_PACKAGE")),

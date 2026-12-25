@@ -126,7 +126,7 @@ def test_tests_that_are_wrong_are_listed_apart(toy, capsys):
     (toy / "bin" / "claude").write_text(CLAUDE.replace("== 14", "== approx(14)"))
     scan.main(["toy", "--all", "--model", "any", "--runs", "1", "--out", "o"])
     text = (toy / "o" / "report.md").read_text()
-    apart = text.split("## Tests that were written wrongly")[1]
+    apart = text.split("## Tests that say nothing")[1]
     assert "`shapes.edge`, run 1: 1 tests, NameError" in apart
     assert "| `shapes.edge` | 0 of 1 |" in text
 
