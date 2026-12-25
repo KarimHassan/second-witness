@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+import sys
 
 import pytest
 from test_scan import CLAUDE, calls, toy  # noqa: F401
@@ -327,3 +328,24 @@ def test_a_folder_without_init_inside_a_package(repo, capsys):
     assert check.main(["--model", "any"]) == 1
     out = capsys.readouterr().out
     assert "toy.models.shapes.area" in out and "assert -1 == 12" in out
+
+
+@pytest.mark.skipif(sys.version_info < (3, 12), reason="calls are watched from 3.12")
+def test_an_object_that_could_not_be_made_is_shown_and_can_be_settled(repo, capsys):
+    path = repo / "toy" / "shapes.py"
+    path.write_text(path.read_text() + """
+
+class Size:
+    def __init__(self, w):
+        raise ValueError("no size")
+""")
+    edit(repo, "return w + h", "return w * h")
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("import area", "import area, Size").replace(
+        "def test_product():", "def test_size():\n    area(Size(1), 2)\n\ndef test_product():"))
+    assert check.main(["toy/shapes.py::area", "--model", "any"]) == 0
+    out = capsys.readouterr().out
+    assert "] 1 could not make the Size to call the function with" in out and "1 of 1 function agree" in out
+    check.settle(["toy.shapes.area"])
+    capsys.readouterr()
+    check.main(["toy/shapes.py::area"])
+    assert "Size" not in capsys.readouterr().out

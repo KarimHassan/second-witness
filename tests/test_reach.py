@@ -253,7 +253,7 @@ def test_an_object_that_cannot_be_made_is_no_disagreement(tmp_path, capsys):
         def test_d(): assert area(Box(2, "inch")) == 4
         ''')
     assert code == 1 and "0 agree, 1 disagree" in out
-    assert "2 could not make the Box to call the function with, so they say nothing: ValueError: no such unit" in out
+    assert "2 could not make the Box to call the function with, so they most likely say nothing: ValueError: no such unit" in out
     assert "1 could not make the Box" in out and "missing 1 required positional argument: 'unit' (test_b)" in out
 
 
@@ -266,8 +266,7 @@ def test_ways_an_object_goes_in(tmp_path, capsys):
             assert area(box) == wanted
         def test_name():
             box = make(2)
-            pair = [box, 1]
-            assert area(pair[0]) == 4
+            assert area(box) == 4
         def test_helper(): check(make(2), 4)
         def test_later():
             wanted = 4
@@ -285,8 +284,55 @@ def test_an_object_that_does_not_go_in_is_kept(tmp_path, capsys):
             assert area(Box(2, "m")) == wanted
         def test_alone():
             Box(2, "inch")
+        def check(box, wanted):
+            assert area(box) == wanted.w
+        def test_helper():
+            check(Box(2, "m"), Box(4, "inch"))
+        def test_tuple():
+            box, wanted = Box(2, "m"), Box(4, "inch")
+            assert area(box) == wanted.w
+        def test_method():
+            wanted = Box(4, "inch")
+            assert area(Box(2, "m")).__eq__(wanted)
+        def test_waits():
+            with pytest.raises(KeyError):
+                area(Box(2, "inch"))
+        def test_header():
+            for unit in [area.__name__]:
+                area(Box(2, unit))
+        class TestKept:
+            def setup_method(self):
+                self.w = area(Box(2, "m"))
+            def test_a(self):
+                area(Box(self.w, "inch"))
         ''')[1]
-    assert "0 agree, 2 disagree" in out
+    assert "0 agree, 8 disagree" in out and "could not make" not in out
+
+
+def test_an_object_the_documentation_names_is_kept(tmp_path, capsys):
+    (tmp_path / "shape.py").write_text(CODE.replace("Area: w * w.", "Area: w * w. >>> area(Box(2, 'inch'))"))
+    path = tmp_path / "tests_of_it.py"
+    path.write_text("from shape import *\ndef test_a(): assert area(Box(2, 'inch')) == 4\n")
+    witness.main([str(tmp_path / "shape.py"), "", "area", "--tests", str(path)])
+    assert "1 disagree" in capsys.readouterr().out
+
+
+def test_odd_files_do_not_stop_it(tmp_path, capsys):
+    (tmp_path / "p").mkdir()
+    (tmp_path / "p" / "__init__.py").write_text("")
+    (tmp_path / "p" / "shape.py").write_text(CODE.replace('ValueError("no such unit")', "Odd()") + """
+
+class Odd(ValueError):
+    def __str__(self):
+        return 1 + "a"
+""")
+    (tmp_path / "p" / ".#shape.py").symlink_to("nobody@nowhere")
+    path = tmp_path / "tests_of_it.py"
+    path.write_text("\ufefffrom p.shape import *\ndef test_a(): assert area(Box(2, 'inch')) == 4\n"
+                    "def test_b(): assert area(Box(2)) == 4\n", encoding="utf-8")
+    witness.main([str(tmp_path / "p"), "shape", "area", "--tests", str(path)])
+    out = capsys.readouterr().out
+    assert "0 agree," in out and "disagree" in out
 
 def test_what_the_function_itself_does_is_kept(tmp_path, capsys):
     out = said(tmp_path, capsys, "fussy", '''
@@ -381,3 +427,14 @@ def test_a_subtest_that_fails_is_a_failure(tmp_path, capsys):
                         self.assertEqual(fussy(x), 1)
         ''')[1]
     assert "0 agree, 1 disagree" in out
+
+
+@later
+def test_a_fixture_that_fails_on_the_result_is_a_disagreement(tmp_path, capsys):
+    (tmp_path / "shape.py").write_text(MORE)
+    path = tmp_path / "tests_of_it.py"
+    path.write_text("import pytest\nfrom shape import table\n\n@pytest.fixture\ndef third():\n"
+                    "    return table(2)['third']\n\ndef test_third(third):\n    assert third == 3\n")
+    witness.main([str(tmp_path / "shape.py"), "", "table", "--tests", str(path)])
+    out = capsys.readouterr().out
+    assert "0 agree, 1 disagree" in out and "KeyError: 'third'" in out

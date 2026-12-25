@@ -50,7 +50,7 @@ def miswritten(detail, files, package):
 def sources(package):
     return [package] if os.path.isfile(package) else [
         os.path.join(folder, f) for folder, _, names in os.walk(package)
-        for f in names if f.endswith(".py")]
+        for f in names if f.endswith(".py") and os.path.isfile(os.path.join(folder, f))]
 
 
 def defined(package):
@@ -186,10 +186,10 @@ def main(argv=None):
         data["detail"][t], data["files"].get(t, []), os.path.abspath(a.package))]
     # a fixture can call the function too: an error that passed through it is about it
     last, inside = a.function.split(".")[-1], os.path.abspath(a.package)
-    through = [t for t in errors if t not in kept and any(
-        name == last and within(f, inside) for f, name in data["files"].get(t, []))]
+    through = [t for t in errors if t not in kept and (t in data["called"] or any(
+        name == last and within(f, inside) for f, name in data["files"].get(t, [])))]
     errors = [t for t in errors if t not in through]
-    short = {t: x for t, x in unmade.candidates(data, text, a.function, sources(inside)).items()
+    short = {t: x for t, x in unmade.candidates(data, text, a.function, doc + given, sources(inside)).items()
              if t not in kept and t not in wrong} if data["unmade"] else {}
     if short:
         # once more without the others, which may have left something behind
@@ -198,7 +198,7 @@ def main(argv=None):
                                     f"{module}:{a.function}", list(short))
         except RuntimeError:
             again = None
-        same = unmade.candidates(again, text, a.function, sources(inside)) if again else {}
+        same = unmade.candidates(again, text, a.function, doc + given, sources(inside)) if again else {}
         short = {t: x for t, x in short.items() if same.get(t) == x}
     bad = [t for t in failed if t not in wrong and t not in kept and t not in short] + through
     print(f"{len(data['tests']) - len(failed) - len(errors) - len(through)} agree, {len(bad)} disagree "
@@ -227,11 +227,14 @@ def main(argv=None):
         print(f"\n{len(wrong)} are written wrongly, so they say nothing: {reason}")
     for x in dict.fromkeys(short.values()):
         those = [t.split("::", 1)[-1] for t, y in short.items() if y == x]
-        print(f"\n{len(those)} could not make the {x[0]} to call the function with, so they say "
-              f"nothing: {x[1].splitlines()[0]} ({', '.join(those[:3])})")
+        print(f"\n{len(those)} could not make the {x[0]} to call the function with, so they most "
+              f"likely say nothing: {x[1].splitlines()[0]} ({', '.join(those[:3])})")
     if kept:
         print(f"\n{len(kept)} were stopped by the protection, so they say nothing: "
               f"{data['blocked'][kept[0]][0]}")
+    if any(re.search(r"/tmp\w{8}/home/", data["detail"][t]) for t in bad):
+        print("\nnote: the tests run with an empty home folder. If the function needs a file from "
+              "yours, --unprotected lifts this.")
     named = False
     for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
                         ("NOT SETTLED", "The author said this is not settled by what it was given:")):

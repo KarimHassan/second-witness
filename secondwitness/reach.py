@@ -11,6 +11,7 @@ import sys
 
 CALLED = set()               # tests that called the function, or may use what an earlier call gave
 WATCHED = set()
+HERE = set()                 # tests during which it was called
 _STATE = {"test": None, "phase": "", "shared": False, "called": False, "on": False}
 
 
@@ -55,6 +56,8 @@ def pytest_runtest_teardown(item):
 def pytest_runtest_logfinish(nodeid, location):
     if _STATE["on"]:
         WATCHED.add(nodeid)
+        if _STATE["called"]:
+            HERE.add(nodeid)
         if _STATE["called"] or _STATE["shared"]:
             CALLED.add(nodeid)
 

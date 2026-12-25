@@ -27,7 +27,7 @@ from .gen import BACKENDS
 from .merge import ALIKE_ACROSS, points
 from .witness import within
 
-WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection|could not make the \w+ to call the function with), so they say nothing: (.+)", re.M)
+WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection|could not make the \w+ to call the function with), so they (?:most likely )?say nothing: (.+)", re.M)
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
 LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
          ("NOT SETTLED", "Not settled"))

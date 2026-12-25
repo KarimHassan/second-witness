@@ -228,13 +228,18 @@ def one(job):
         return f, None, ((p.stdout + p.stderr).strip().splitlines() or ["nothing"])[-1], []
     if int(said[2]):
         for what, tests in failures(p.stdout).items():
-            steady = re.sub(r"0x[0-9a-fA-F]+", "0x", what)
+            steady = re.sub(r"0x[0-9a-fA-F]+", "0x", re.sub(r"[^\s'\"]*/tmp\w{8}\b", "TMP", what))
             found.append((key(f["name"], "disagree", steady, f["text"]), "disagree", what, tests))
+    for text in re.findall(r"^\d+ could not make the .+", p.stdout, re.M):
+        # the class and the error, not which tests
+        found.append((key(f["name"], "unmade", re.sub(r"^\d+ | \([^()]*\)$", "", text), f["text"]),
+                      "unmade", text, []))
     for mark, _ in LISTS:
         for text in re.findall(rf"^# {mark}: *(.+)", read(f["tests"]), re.M):
             found.append((key(f["name"], mark, text.strip(), f["tests key"]), mark, text.strip(), []))
     notes = [x for x in p.stdout.splitlines()
-             if re.match(r"\d+ (could not run|were skipped)", x) or WRONG.match(x)]
+             if re.match(r"\d+ (could not run|were skipped)", x) or x.startswith("note: ")
+             or WRONG.match(x) and "could not make the" not in x]
     return f, said, notes, found
 
 
@@ -357,28 +362,33 @@ def show(results, nothing, settled, box, questions):
     for f, said, notes, points in results:
         fresh = [p for p in points if p[0] not in settled]
         put += len(points) - len(fresh)
-        bad = [p for p in fresh if p[1] == "disagree"]
+        bad = [p for p in fresh if p[1] in ("disagree", "unmade")]
         if bad or notes:
             differ.append((f, said, notes, bad))
         for p in fresh:
-            {"disagree": [], "LOOKS WRONG": remarks, "NOT SETTLED": asked}[p[1]].append((f, p))
+            {"disagree": [], "unmade": [], "LOOKS WRONG": remarks, "NOT SETTLED": asked}[p[1]].append((f, p))
             if p[1] != "NOT SETTLED" or questions:
                 last[p[0]] = {"function": f["name"], "kind": p[1], "what": p[2].strip()}
+    for f, said, _, points in results:
+        # settled points do not make an empty result a good one
+        if said[1] == said[2] == "0":
+            trouble, mute = True, mute + 1
     for f, said, notes, bad in differ:
         print(f"\n{f['name']}  ({f['at']})\n  tests: {said[0]}  ({os.path.relpath(f['tests'])})")
-        for i, _, what, tests in bad:
+        for i, kind, what, tests in bad:
+            if kind == "unmade":
+                print(f"  [{i}] {what}")
+                continue
             trouble = True
             more = f" and {len(tests) - 3} more" if len(tests) > 3 else ""
             print(f"  [{i}] {', '.join(tests[:3])}{more}\n{what}")
-        if bad and said[1] == "0" and all(
+        if bad and said[1] == "0" and said[2] != "0" and all(
                 re.match(r"\s*(?!Assertion)\w+(Error|Exception)\b", p[2]) for p in bad):
             print("  Every test stopped with an error. The code may need something the tests did "
                   "not set up,\n  such as a database or a service. Then this says nothing about it.")
         for note in notes:
             trouble = trouble or "could not run" in note
             print("  " + note)
-        if said[1] == said[2] == "0":
-            trouble, mute = True, mute + 1
     for title, points in (("The documentation may be wrong here:", remarks),
                           ("The documentation leaves this open:", asked if questions else [])):
         if points:
@@ -391,7 +401,7 @@ def show(results, nothing, settled, box, questions):
             print("  If the saved tests are at fault, --again asks for new ones.")
     save(os.path.join(box, "last.json"), last)
     if results:
-        bad = sum(bool(x[3]) for x in differ)
+        bad = sum(any(p[1] == "disagree" for p in x[3]) for x in differ)
         print(f"\n{len(results) - bad - mute} of {many(len(results), 'function')} agree with their tests"
               + (f", {bad} not" if bad else "")
               + (f", and nothing is known of {mute}" if mute else "")

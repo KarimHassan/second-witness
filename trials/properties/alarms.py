@@ -1,6 +1,7 @@
 """Who is right where a test fails on the real code? Two models read every such set.
 
     alarms.py ask astra|glm ROOT PLANTED.json TESTS_ROOT OUT.json
+    alarms.py apart astra|glm ROOT PLANTED.json TESTS_ROOT OUT.json   the same for tests put apart
     alarms.py show ROOT PLANTED.json TESTS_ROOT ASTRA.json GLM.json    sets on which they differ
 
 Sets are numbered in an order drawn at random, so that nothing shows which request wrote them.
@@ -39,21 +40,25 @@ def sets(planted, tests):
     return [(n, name, key, pathlib.Path(tests, key.split("/")[0], name, key.split("/")[1])) for n, (name, key) in enumerate(found, 1)]
 
 
-def text_of(root, name, stem):
+def text_of(root, name, stem, apart=False):
     module, function = run.split(root, name)
     path = pathlib.Path(root, name.split(".")[0], *module.split(".")).with_suffix(".py")
     code = ast.unparse(plant.find(ast.parse(path.read_text()), function))
     said = stem.with_suffix(".txt").read_text().split("\n\n", 1)[1]
     said = re.split(r"\n\n(?=The author )", said)[0]
     failing = sorted(set(re.findall(r"^  (test_\w+)", said, re.M)))
+    if apart:
+        # the line names the first three
+        lines = re.findall(r"^\d+ could not make the .*\(([^()]*)\)$", said, re.M)
+        failing = sorted({t.split("::")[-1].split("[")[0] for x in lines for t in x.split(", ")})
     return failing, (f"Function `{name}`:\n```python\n{code}\n```\n\nTests:\n```python\n{stem.with_suffix('.py').read_text()}\n```\n\n"
                      f"Failures:\n```text\n{said}\n```\n\nFailing tests to judge: {', '.join(failing)}\n")
 
 
-def ask(who, root, planted, tests, out):
+def ask(who, root, planted, tests, out, apart=False):
     def one(job):
         n, name, _, stem = job
-        failing, text = text_of(root, name, stem)
+        failing, text = text_of(root, name, stem, apart)
         if not failing:
             return n, {}
         text = ASK + text
@@ -91,4 +96,4 @@ def show(root, planted, tests, astra, glm):
 
 
 if __name__ == "__main__":
-    {"ask": ask, "show": show}[sys.argv[1]](*sys.argv[2:])
+    {"ask": ask, "apart": lambda *a: ask(*a, apart=True), "show": show}[sys.argv[1]](*sys.argv[2:])

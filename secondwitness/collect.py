@@ -51,6 +51,13 @@ def pytest_exception_interact(node, call, report):
 
 
 def _unmade(trace, testfile, error):
+    try:
+        return _making(trace, testfile, error)
+    except Exception:                          # an odd object of the package; the test stays as it is
+        return None
+
+
+def _making(trace, testfile, error):
     """What the test was making, an object of the package, when the error came; or None."""
     package = os.environ.get("SECONDWITNESS_PACKAGE", "")
     ours = [i for i, entry in enumerate(trace) if str(entry.path) == testfile]
@@ -82,7 +89,7 @@ def pytest_sessionfinish(session, exitstatus):
             json.dump({"tests": _RESULTS, "detail": _DETAIL, "files": _FILES,
                        "skipped": _SKIPPED, "errors": _ERRORS, "stopped": _STOPPED,
                        "blocked": getattr(sys.modules.get("_secondwitness_guard"), "BLOCKED", {}),
-                       "unmade": _UNMADE, "failures": _FAILURES, "uncalled": sorted(
+                       "unmade": _UNMADE, "called": sorted(getattr(reach, "HERE", ())), "failures": _FAILURES, "uncalled": sorted(
                            getattr(reach, "WATCHED", set()) - getattr(reach, "CALLED", set())),
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(

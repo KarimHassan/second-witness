@@ -47,9 +47,6 @@ def _home(room):
     fonts = os.path.join(real, ".matplotlib")
     if "MPLCONFIGDIR" not in os.environ and os.path.isdir(fonts):
         env["MPLCONFIGDIR"] = fonts                                 # read, not built again
-    for name, inside in (("CONFIG", ".config"), ("CACHE", ".cache"), ("DATA", ".local/share"),
-                         ("STATE", ".local/state")):
-        env[f"XDG_{name}_HOME"] = os.path.join(home, inside)
     return env
 
 
@@ -71,6 +68,8 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         env.pop("SECONDWITNESS_ROOM", None)
         env["SECONDWITNESS_TARGET"] = target
         if protect:
+            for name in ("CONFIG", "CACHE", "DATA", "STATE"):     # the usual places, in the new home
+                env.pop(f"XDG_{name}_HOME", None)
             env |= {"SECONDWITNESS_ROOM": tmp, "TMPDIR": tmp, "NUMBA_CACHE_DIR": tmp} | _home(tmp)
         env["PYTHONPATH"] = os.pathsep.join(
             x for x in (pathdir, tmp, env.get("PYTHONPATH")) if x)

@@ -2,6 +2,7 @@
 
     run.py draw  ROOT PACKAGE N OUT.txt            functions that return a number, at random
     run.py write ROOT PACKAGE NAMES.txt TESTS MODEL   tests for them (arm = the name of TESTS)
+    run.py again ROOT PACKAGE NAMES.txt TESTS [TESTS ...]
     run.py plant ROOT PACKAGE NAMES.txt OUT.json TESTS [TESTS ...]
 
 TESTS is a folder for one request; it holds FUNCTION/1.py, 2.py: two sets for each function.
@@ -70,6 +71,21 @@ def write(root, package, names, tests, model):
         list(pool.map(one, jobs))
 
 
+def again(root, package, names, *arms):
+    """Run the saved tests once more with the tool as it is now, and keep what it says."""
+    def one(job):
+        name, arm, n = job
+        path, (module, function) = pathlib.Path(arm, name, f"{n}.py"), split(root, name)
+        if path.exists():
+            p = subprocess.run([sys.executable, "-m", "secondwitness", "witness", os.path.join(root, package),
+                                module, function, "--tests", str(path)],
+                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
+            path.with_suffix(".txt").write_text(p.stdout + p.stderr)
+    jobs = [(name, a, n) for name in pathlib.Path(names).read_text().split() for a in arms for n in SETS]
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(one, jobs))
+
+
 def outcome(test, root, package):
     try:
         data, err = run_detailed(str(test), str(root), package, sys.executable, 120, True)
@@ -128,4 +144,4 @@ def plant_all(root, package, names, out, *arms):
 
 
 if __name__ == "__main__":
-    {"draw": draw, "write": write, "plant": plant_all}[sys.argv[1]](*sys.argv[2:])
+    {"draw": draw, "write": write, "again": again, "plant": plant_all}[sys.argv[1]](*sys.argv[2:])
