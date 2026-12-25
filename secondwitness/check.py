@@ -164,15 +164,16 @@ def wanted(found):
             and not re.match(r"test_|conftest\.py$|.*_test\.py$", os.path.basename(new))]
 
 
-def home(path):
-    """(package, module) of a file: the outermost folder that is a package."""
-    folder, parts = os.path.dirname(path), [os.path.basename(path)[:-3]]
-    if not os.path.isfile(os.path.join(folder, "__init__.py")):
-        return path, ""
-    while os.path.isfile(os.path.join(os.path.dirname(folder), "__init__.py")):
-        parts.insert(0, os.path.basename(folder))
+def home(path, top):
+    """(package, module) of a file: the outermost folder in the repository that is a
+    package. Folders between it and the file may lack an __init__.py."""
+    folder, inner, found = os.path.dirname(path), [os.path.basename(path)[:-3]], (path, "")
+    while within(folder, top) and os.path.basename(folder).isidentifier():
+        if os.path.isfile(os.path.join(folder, "__init__.py")):
+            found = folder, ".".join(inner)
+        inner.insert(0, os.path.basename(folder))
         folder = os.path.dirname(folder)
-    return folder, ".".join(parts)
+    return found
 
 
 def changed(top, since, path, only=""):
@@ -191,7 +192,7 @@ def changed(top, since, path, only=""):
             before = definitions(git(top, "show", f"{base}:{old}") or "") if old else {}
         except (SyntaxError, UnicodeDecodeError):
             before = {}
-        package, module = home(full)
+        package, module = home(full, top)
         for name, (node, text) in now.items():
             owner, _, method = name.rpartition(".")
             if isinstance(node, ast.ClassDef) or re.fullmatch(r"__\w+__", method):

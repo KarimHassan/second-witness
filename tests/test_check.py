@@ -317,3 +317,13 @@ def test_saved_tests_need_no_model_in_another_clone(repo, capsys, monkeypatch, t
     assert "1 function to check, changed since origin/main: 0 calls" in out
     assert "assert -1 == 12" in out and calls(repo) == 1
     assert "no saved tests for the present signature and documentation: toy.shapes.edge" in out
+
+
+def test_a_folder_without_init_inside_a_package(repo, capsys):
+    (repo / "toy" / "models").mkdir()
+    (repo / "toy" / "models" / "shapes.py").write_text(
+        'from ..shapes import edge\n\n\ndef area(w, h):\n    """Area: w * h."""\n    return w - h\n')
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("toy.shapes import area", "toy.models.shapes import area"))
+    assert check.main(["--model", "any"]) == 1
+    out = capsys.readouterr().out
+    assert "toy.models.shapes.area" in out and "assert -1 == 12" in out
