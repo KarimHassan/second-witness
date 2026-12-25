@@ -115,3 +115,18 @@ def test_a_fixture_that_was_stopped_is_named_as_such(harm, capsys):
     witness.main([str(source), "", "allowed", "--tests", str(path)])
     out = capsys.readouterr().out
     assert "1 were stopped by the protection" in out and "could not run" not in out
+
+
+def test_a_program_gets_a_home_of_its_own(harm):
+    source = harm / "harm.py"
+    source.write_text(source.read_text() + """
+HOME = pathlib.Path.home() / ".harm"
+HOME.mkdir()
+(HOME / "settings").write_text("x")
+
+def settings():
+    return len((HOME / "settings").read_text())
+""")
+    data, err = run_detailed(written(harm, "settings"), str(harm), "harm", sys.executable, 100)
+    assert data and all(data["tests"].values()), err
+    assert not os.path.exists(os.path.expanduser("~/.harm"))

@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import shutil
+import site
 import subprocess
 import sys
 import sysconfig
@@ -38,10 +39,26 @@ def _pytest(testfile, pathdir, package, python, timeout):
     return (data["tests"] if data else None), err
 
 
-def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, protect=True, target=""):
+def _home(room):
+    """An empty home folder: many applications make one of their own as they load."""
+    home, real = os.path.join(room, "home"), os.path.expanduser("~")
+    os.mkdir(home)
+    env = {"HOME": home, "PYTHONUSERBASE": site.getuserbase()}      # packages stay where they are
+    fonts = os.path.join(real, ".matplotlib")
+    if "MPLCONFIGDIR" not in os.environ and os.path.isdir(fonts):
+        env["MPLCONFIGDIR"] = fonts                                 # read, not built again
+    for name, inside in (("CONFIG", ".config"), ("CACHE", ".cache"), ("DATA", ".local/share"),
+                         ("STATE", ".local/state")):
+        env[f"XDG_{name}_HOME"] = os.path.join(home, inside)
+    return env
+
+
+def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, protect=True, target="",
+                 only=()):
     """The same, with failure text. `fresh` ignores all bytecode compiled earlier, and
     `protect` keeps the tests from the network and from files outside a temporary folder.
-    `target` is the function they check, module:name; which tests call it is then recorded."""
+    `target` is the function they check, module:name; which tests call it is then recorded.
+    `only` names the tests to run, as an earlier run named them."""
     with tempfile.TemporaryDirectory() as tmp:
         report = os.path.join(tmp, "r.json")
         env = dict(os.environ)
@@ -54,7 +71,7 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         env.pop("SECONDWITNESS_ROOM", None)
         env["SECONDWITNESS_TARGET"] = target
         if protect:
-            env |= {"SECONDWITNESS_ROOM": tmp, "TMPDIR": tmp, "NUMBA_CACHE_DIR": tmp}
+            env |= {"SECONDWITNESS_ROOM": tmp, "TMPDIR": tmp, "NUMBA_CACHE_DIR": tmp} | _home(tmp)
         env["PYTHONPATH"] = os.pathsep.join(
             x for x in (pathdir, tmp, env.get("PYTHONPATH")) if x)
         env["MPLBACKEND"] = "Agg"
@@ -71,7 +88,8 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         with open(settings, "w") as fh:
             fh.write("[pytest]\n")
         testfile = os.path.abspath(testfile)
-        cmd = [*(guard.box(tmp) if protect else []), python, "-m", "pytest", testfile, "-c", settings,
+        cmd = [*(guard.box(tmp) if protect else []), python, "-m", "pytest",
+               *([os.path.join(os.path.dirname(testfile), t) for t in only] or [testfile]), "-c", settings,
                "--rootdir", os.path.dirname(testfile), "-p", "no:cacheprovider",
                "-p", "_secondwitness_guard", "-p", "_secondwitness_reach",
                "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",

@@ -56,6 +56,9 @@ def fussy(w):
 
 later = pytest.mark.skipif(sys.version_info < (3, 12), reason="calls are watched from 3.12")
 MORE = '''
+import functools
+
+
 class Degrees:
     def __init__(self, c):
         self.c = c
@@ -90,6 +93,67 @@ class Solver:
         return b / a
 
 
+class Positive:
+    def __init__(self, x):
+        if not isinstance(x, (int, float)) or x <= 0:
+            raise ValueError(f"must be a positive number, not {x!r}")
+        self.x = x
+
+
+@functools.lru_cache
+def rate(half):
+    """ln 2 / half."""
+    return -0.69 / half
+
+
+@functools.singledispatch
+def metres(x):
+    """The length in metres."""
+    return float(x)
+
+
+@metres.register
+def _(x: str):
+    return x.split()[0]
+
+
+def corners(n):
+    """A list of n numbers."""
+    yield from range(n)
+
+
+def middle(values):
+    """The median. The input is not changed."""
+    while len(values) > 2:
+        values.remove(max(values))
+        values.remove(min(values))
+    return sum(values) / len(values)
+
+
+class Sample:
+    def __init__(self, values):
+        if len(values) < 3:
+            raise ValueError("three values at least")
+        self.values = list(values)
+
+
+class Shrunk:
+    def __init__(self, w):
+        self.w = shrink(w)
+        if self.w < 0:
+            raise ValueError("negative")
+
+
+def shrink(w):
+    """w - 1, never below 0."""
+    return w - 1
+
+
+def start(n):
+    """n, a whole number."""
+    raise RuntimeError("no start")
+
+
 class Newton(Solver):
     def solve(self, a, b):
         return 1.0
@@ -100,6 +164,38 @@ def table(n):
     return {i: i for i in range(n)}
 '''
 HIDDEN = {
+    "rate": """
+        def test_first(): rate(2.0)
+        def test_later(): assert rate(Positive(rate(2.0)).x) < 1
+        """,
+    "metres": """
+        def test_text(): assert metres(Positive(metres("3 m")).x) == 3
+        """,
+    "corners": """
+        def test_list(): corners(Positive(corners(3)))
+        """,
+    "middle": """
+        DATA = [3.0, 1.0, 2.0]
+        def test_first(): assert middle(DATA) == 2
+        def test_sample(): assert middle(Sample(DATA).values) == 2
+        """,
+    "shrink": """
+        def test_inside(): assert shrink(Shrunk(0).w) == 0
+        """,
+    "start": """
+        @pytest.fixture
+        def begun(): return start(3)
+        def test_begun(begun): assert begun == 3
+        """,
+    "scale    ": """
+        import unittest
+        class T(unittest.TestCase):
+            def test_both(self):
+                with self.subTest("default"):
+                    self.assertEqual(inspect.signature(scale).parameters["by"].default, 3)
+                with self.subTest("object"):
+                    scale(Positive(-1))
+        """,
     "Degrees.f": """
         def test_set():
             d = Degrees(0)
@@ -127,7 +223,7 @@ HIDDEN = {
     "table": """
         SAVED = {}
         def test_first(): SAVED["t"] = table(3)
-        def test_later(): SAVED["t"][3]
+        def test_later(): SAVED["t"][3]  # table
         """,
     "table ": """
         def test_profiled():
@@ -157,8 +253,40 @@ def test_an_object_that_cannot_be_made_is_no_disagreement(tmp_path, capsys):
         def test_d(): assert area(Box(2, "inch")) == 4
         ''')
     assert code == 1 and "0 agree, 1 disagree" in out
-    assert "3 could not make the Box to call the function with, so they say nothing: ValueError: no such unit" in out
+    assert "2 could not make the Box to call the function with, so they say nothing: ValueError: no such unit" in out
+    assert "1 could not make the Box" in out and "missing 1 required positional argument: 'unit' (test_b)" in out
 
+
+@later
+def test_ways_an_object_goes_in(tmp_path, capsys):
+    out = said(tmp_path, capsys, "area", '''
+        def make(w, unit="inch"):
+            return Box(w, unit)
+        def check(box, wanted):
+            assert area(box) == wanted
+        def test_name():
+            box = make(2)
+            pair = [box, 1]
+            assert area(pair[0]) == 4
+        def test_helper(): check(make(2), 4)
+        def test_later():
+            wanted = 4
+            box = Box(2, "inch")
+            result = area(box)
+            assert result == wanted
+        ''')[1]
+    assert "0 agree, 0 disagree" in out and "3 could not make the Box" in out
+
+
+def test_an_object_that_does_not_go_in_is_kept(tmp_path, capsys):
+    out = said(tmp_path, capsys, "area", '''
+        def test_expected():
+            wanted = Box(4, "inch").w
+            assert area(Box(2, "m")) == wanted
+        def test_alone():
+            Box(2, "inch")
+        ''')[1]
+    assert "0 agree, 2 disagree" in out
 
 def test_what_the_function_itself_does_is_kept(tmp_path, capsys):
     out = said(tmp_path, capsys, "fussy", '''
@@ -191,13 +319,13 @@ def test_a_result_shared_by_tests_is_kept(tmp_path, capsys):
     assert "1 agree, 1 disagree" in out and "1 could not make" in out
 
 
-@later
-def test_properties_are_seen(tmp_path, capsys):
+def test_the_class_a_method_belongs_to_is_kept(tmp_path, capsys):
+    # its documentation may promise the case that the class refuses
     out = said(tmp_path, capsys, "Box.side", '''
         def test_a(): assert Box(2, "m").side == 2
         def test_b(): assert Box(2, "inch").side == 2
         ''')[1]
-    assert "1 disagree" in out and "1 could not make" in out
+    assert "2 disagree" in out and "could not make" not in out
 
 
 def test_other_errors_are_kept(tmp_path, capsys):

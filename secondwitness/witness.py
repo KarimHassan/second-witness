@@ -21,6 +21,7 @@ import subprocess
 import sys
 import tempfile
 
+from . import unmade
 from .extract import outline
 from .gen import BACKENDS, strip_fence
 from .prompts import witness_prompt
@@ -36,7 +37,7 @@ def miswritten(detail, files, package):
     """True when the test itself is wrong Python: a helper called with arguments it
     does not take, or a name that was never defined, and the package not involved.
     Any doubt counts as a disagreement."""
-    if any(within(f, package) for f in files):
+    if any(within(f, package) for f, _ in files):
         return False
     said = re.search(r"^E +(?:NameError: name '\w+' is not defined"
                      r"|TypeError: ([\w.<>]+)\(\) (?:got |missing |takes ))", detail, re.M)
@@ -46,21 +47,16 @@ def miswritten(detail, files, package):
     return not names & defined(package)
 
 
-def unreached(test, data, function, package):
-    """True when the test stopped because an object of the package could not be made, and
-    had not called the function, so it says nothing about it. Nothing else counts: not a
-    failed assertion, and not an error from any other code."""
-    return (test in data["unmade"] and test in data["uncalled"] and not function.endswith("__")
-            and data["unmade"][test] in defined(package))
+def sources(package):
+    return [package] if os.path.isfile(package) else [
+        os.path.join(folder, f) for folder, _, names in os.walk(package)
+        for f in names if f.endswith(".py")]
 
 
 def defined(package):
     """Every function and class name in the package."""
-    files = [package] if os.path.isfile(package) else [
-        os.path.join(folder, f) for folder, _, names in os.walk(package)
-        for f in names if f.endswith(".py")]
     found = set()
-    for path in files:
+    for path in sources(package):
         with open(path, encoding="utf-8", errors="replace") as fh:
             found |= set(re.findall(r"^\s*(?:async\s+)?(?:def|class)\s+(\w+)", fh.read(), re.M))
     return found
@@ -188,10 +184,24 @@ def main(argv=None):
     kept = [t for t in [*failed, *errors] if t in data["blocked"]]
     wrong = [t for t in failed if t not in kept and miswritten(
         data["detail"][t], data["files"].get(t, []), os.path.abspath(a.package))]
-    short = [t for t in failed if t not in kept and t not in wrong and unreached(
-        t, data, a.function, os.path.abspath(a.package))]
-    bad = [t for t in failed if t not in wrong and t not in kept and t not in short]
-    print(f"{len(data['tests']) - len(failed) - len(errors)} agree, {len(bad)} disagree "
+    # a fixture can call the function too: an error that passed through it is about it
+    last, inside = a.function.split(".")[-1], os.path.abspath(a.package)
+    through = [t for t in errors if t not in kept and any(
+        name == last and within(f, inside) for f, name in data["files"].get(t, []))]
+    errors = [t for t in errors if t not in through]
+    short = {t: x for t, x in unmade.candidates(data, text, a.function, sources(inside)).items()
+             if t not in kept and t not in wrong} if data["unmade"] else {}
+    if short:
+        # once more without the others, which may have left something behind
+        try:
+            again, _ = run_detailed(path, root, package, sys.executable, 600, True, not a.unprotected,
+                                    f"{module}:{a.function}", list(short))
+        except RuntimeError:
+            again = None
+        same = unmade.candidates(again, text, a.function, sources(inside)) if again else {}
+        short = {t: x for t, x in short.items() if same.get(t) == x}
+    bad = [t for t in failed if t not in wrong and t not in kept and t not in short] + through
+    print(f"{len(data['tests']) - len(failed) - len(errors) - len(through)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     print(f"checked: {source}")
     for t in bad:
@@ -215,10 +225,10 @@ def main(argv=None):
     if wrong:
         reason = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
         print(f"\n{len(wrong)} are written wrongly, so they say nothing: {reason}")
-    if short:
-        print(f"\n{len(short)} could not make the {data['unmade'][short[0]]} to call the function with, "
-              f"so they say nothing: {why(data['detail'][short[0]])} "
-              f"({', '.join(t.split('::', 1)[-1] for t in short[:3])})")
+    for x in dict.fromkeys(short.values()):
+        those = [t.split("::", 1)[-1] for t, y in short.items() if y == x]
+        print(f"\n{len(those)} could not make the {x[0]} to call the function with, so they say "
+              f"nothing: {x[1].splitlines()[0]} ({', '.join(those[:3])})")
     if kept:
         print(f"\n{len(kept)} were stopped by the protection, so they say nothing: "
               f"{data['blocked'][kept[0]][0]}")
