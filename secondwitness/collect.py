@@ -13,6 +13,7 @@ _RESULTS = {}
 _DETAIL = {}
 _FILES = {}                  # the files the error passed through
 _SKIPPED = []
+_STOPPED = []                # why the file could not be read
 _ERRORS = []                 # failed in setup or teardown, not in the test
 
 
@@ -29,6 +30,11 @@ def pytest_runtest_logreport(report):
         _RESULTS[report.nodeid] = True
 
 
+def pytest_collectreport(report):
+    if report.failed:
+        _STOPPED.append(str(report.longrepr))
+
+
 def pytest_exception_interact(node, call, report):
     _FILES[report.nodeid] = [str(entry.path) for entry in call.excinfo.traceback]
 
@@ -38,7 +44,7 @@ def pytest_sessionfinish(session, exitstatus):
     if path:
         with open(path, "w") as fh:
             json.dump({"tests": _RESULTS, "detail": _DETAIL, "files": _FILES,
-                       "skipped": _SKIPPED, "errors": _ERRORS,
+                       "skipped": _SKIPPED, "errors": _ERRORS, "stopped": _STOPPED,
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(
                            os.environ.get("SECONDWITNESS_PACKAGE")),

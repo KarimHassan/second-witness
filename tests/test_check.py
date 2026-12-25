@@ -7,6 +7,7 @@ import pytest
 from test_scan import CLAUDE, calls, toy  # noqa: F401
 
 from secondwitness import check
+from secondwitness.prompts import witness_prompt
 
 
 @pytest.fixture
@@ -40,15 +41,15 @@ def test_nothing_changed_calls_nothing(repo, capsys):
 def test_only_the_changed_function_and_no_second_call(repo, capsys):
     edit(repo, "return w + h", "return w - h")
     assert check.main(["--list"]) == 0
-    assert "1 calls" in capsys.readouterr().out and calls(repo) == 0
+    assert "1 call to" in capsys.readouterr().out and calls(repo) == 0
     assert check.main(["--model", "any"]) == 1
     out = capsys.readouterr().out
-    assert "toy.shapes.area: 0 agree, 1 disagree" in out and "edge" not in out
-    assert "assert -1 == 12" in out and "looks wrong: the word Area" in out
+    assert "tests: 0 agree, 1 disagree" in out and "(toy/shapes.py:1)" in out and "edge" not in out
+    assert "assert -1 == 12" in out and "toy.shapes.area: the word Area" in out
     # the code changes, the documentation does not: the saved tests are enough
     edit(repo, "return w - h", "return w * h")
     assert check.main([]) == 0
-    assert "1 agree, 0 disagree" in capsys.readouterr().out and calls(repo) == 1
+    assert "1 of 1 function agree" in capsys.readouterr().out and calls(repo) == 1
     # the documentation changes: new tests, with the model given before
     edit(repo, "Area: w * h.", "Area: h * w.")
     check.main([])
@@ -63,11 +64,11 @@ def test_what_is_settled_stays_away_until_the_function_changes(repo, capsys):
     capsys.readouterr()
     assert check.main([]) == 0
     out = capsys.readouterr().out
-    assert "2 settled before" in out and "[" not in out
+    assert "Settled before: 2" in out and "[" not in out
     edit(repo, "return w - h", "return w - h - 0")          # the same wrong value, other code
     assert check.main([]) == 1
     out = capsys.readouterr().out
-    assert "1 settled before" in out and "disagree: test_product" in out
+    assert "Settled before: 1" in out and "] test_product" in out
     check.settle([found["LOOKS WRONG"], "--undo"])
     capsys.readouterr()
     check.main([])
@@ -93,9 +94,9 @@ def test_comments_do_not_count_and_helpers_do(repo, capsys):
     edit(repo, "TWO = 2", "TWO = 3")
     check.main(["--list"])
     out = capsys.readouterr().out
-    assert "toy.shapes.edge\n" in out and "area" not in out and "_twice: private" in out
+    assert "toy.shapes.edge\n" in out and "area" not in out and "private, seen only through what uses them: toy.shapes._twice" in out
     check.main(["--list", "--since", "HEAD~1"])
-    assert "1 functions" in capsys.readouterr().out
+    assert "1 function to" in capsys.readouterr().out
 
 
 def test_new_files_and_what_is_left_out(repo, capsys):
@@ -105,9 +106,21 @@ def test_new_files_and_what_is_left_out(repo, capsys):
     (repo / "broken.py").write_text("def (:\n")
     check.main(["--list"])
     out = capsys.readouterr().out
-    assert "1 functions" in out and "  solo.area\n" in out and "helper" not in out
-    assert "solo.bare: no documentation" in out and "solo.Box: a class" in out
-    assert "broken.py: not valid Python" in out
+    assert "1 function to" in out and "  solo.area\n" in out and "helper" not in out
+    assert "without documentation: solo.bare" in out and "classes: solo.Box" in out
+    assert "not valid Python: broken.py (" in out
+
+
+def test_code_that_did_not_change_can_be_asked_for(repo, capsys):
+    check.main(["--list"])
+    assert "FILE.py::FUNCTION" in capsys.readouterr().out
+    check.main(["toy", "--all", "--list"])
+    assert "3 functions to check: 3 calls" in capsys.readouterr().out
+    assert check.main(["toy/shapes.py::area", "--model", "any"]) == 1
+    out = capsys.readouterr().out
+    assert "toy.shapes.area" in out and "edge" not in out and calls(repo) == 1
+    with pytest.raises(SystemExit, match="no nothing at the top"):
+        check.main(["toy/shapes.py::nothing"])
 
 
 def test_calls_are_never_a_surprise(repo):
@@ -133,3 +146,43 @@ def test_outside_a_repository(toy, monkeypatch):  # noqa: F811
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(toy.parent))
     with pytest.raises(SystemExit, match="not in a git repository"):
         check.main(["--list"])
+
+
+def test_the_settings_of_the_project_do_not_reach_the_tests(repo, capsys):
+    (repo / "pyproject.toml").write_text('[tool.pytest.ini_options]\naddopts = "--no-such-option"\n')
+    edit(repo, "return w + h", "return w - h")
+    check.main(["--model", "any"])
+    assert "0 agree, 1 disagree" in capsys.readouterr().out
+
+
+def test_code_that_does_not_load_costs_nothing(repo, capsys):
+    path = repo / "toy" / "shapes.py"
+    path.write_text("import no_such_module\n" + path.read_text())
+    assert check.main(["toy/shapes.py", "--all", "--model", "any"]) == 1
+    out = capsys.readouterr().out
+    assert out.count("No module named 'no_such_module'") == 1
+    assert "no result for toy.shapes.area, toy.shapes.edge" in out and calls(repo) == 0
+
+
+def test_open_questions_are_counted_and_shown_when_asked_for(repo, capsys):
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("LOOKS WRONG", "NOT SETTLED"))
+    edit(repo, "return w + h", "return w * h")
+    assert check.main(["--model", "any"]) == 0
+    out = capsys.readouterr().out
+    assert "Left open by the documentation: 1 (--questions)" in out and "Size" not in out
+    check.main(["--questions"])
+    assert "] toy.shapes.area: the word Area. I would expect Size." in capsys.readouterr().out
+
+
+def test_a_bare_assert_false_is_explained(repo, capsys):
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("area(3, 4) == 12", "isinstance(area(3, 4), str)"))
+    edit(repo, "return w + h", "return w * h")
+    check.main(["--model", "any"])
+    assert "False = isinstance(12, str)" in capsys.readouterr().out
+
+
+def test_the_author_is_not_told_of_an_equation_that_may_not_exist():
+    given = {"package": "p", "module": "p.m", "signature": "def f(x):", "usage": ""}
+    text = witness_prompt("Doc.", gaps=True, **given)
+    assert "equation it implements" not in text and "cited definitions" not in text
+    assert "documented equation" not in text and "numpy only" not in text

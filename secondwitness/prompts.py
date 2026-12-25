@@ -104,6 +104,11 @@ values yourself; put the arithmetic in a comment next to each expected value.
 """
 
 GAPS = """
+Some documentation names a quantity without saying how it is calculated: a ratio with
+no formula, a yearly figure with no number of days. Then do not test its value against
+a formula you remember, because the code may follow another one. Test only what is
+stated, and put the missing formula in the second list below.
+
 After the last test, add up to two short lists. Do not guess, and do not write a
 test that depends on a guess.
 
@@ -123,12 +128,21 @@ unstated unit, sign, direction, reference point or definition. Use exactly this 
 Leave out of the second list: inputs outside the stated range; zero, infinite or
 empty inputs; the exact boundary between two ranges; which error to raise; and
 choices your tests have already confirmed from an example. If a list has nothing in
-it, write no line for it.
+it, write no line for it. Both lists are about the function's documentation, not about
+this request.
 """
 
 
 CLAIM = """, which states the
 equation it implements and cites the paper it comes from."""
+
+
+# Many functions state no equation and cite nothing. The author then reported this
+# request as the mistake.
+PLAIN = ((CLAIM, "."),
+         ("Use pytest and\nnumpy only.", "Use pytest,\nnumpy and what the function's own inputs need."),
+         ("Work out from the documented equation what", "Work out from the documentation what"),
+         ("yourself from the\nequation and the cited definitions;", "yourself from\nit;"))
 
 
 def witness_prompt(doc, source="", gaps=False, **names):
@@ -138,6 +152,7 @@ def witness_prompt(doc, source="", gaps=False, **names):
     else:
         text = (UNSEEN if doc.strip() else SOURCE_ONLY) + SOURCE + DERIVE_SOURCE
     if gaps:
-        # not true of every function, and the author then reports it as a mistake
-        text = text.replace(CLAIM, ".") + GAPS
+        for old, new in PLAIN:
+            text = text.replace(old, new)
+        text += GAPS
     return text.format(doc=doc, source=source.strip(), **names)

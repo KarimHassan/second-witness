@@ -134,7 +134,7 @@ Use a container or a sandbox if that matters to you.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.7.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -143,7 +143,18 @@ secondwitness check --model claude-sonnet-5-6
 It finds the public, documented functions that differ from the last commit, or that use
 something in the same file that does, and runs witness mode with `--gaps` on each. `--list`
 shows them and the number of calls without calling a model, and `--since main` covers a
-whole branch. It stops before the first call if more than 10 are needed (`--most`).
+whole branch. For code that did not change, name it:
+
+```bash
+secondwitness check mypackage/metrics.py --all
+```
+
+```bash
+secondwitness check mypackage/metrics.py::sharpe_ratio
+```
+
+Disagreements come first, then what looks wrong in the documentation. What the documentation
+leaves open is only counted, and `--questions` shows it. It stops before the first call if more than 10 are needed (`--most`).
 
 The author sees only the signature and the documentation, so its tests stay good while you
 work on the code. They are saved in `.secondwitness`, and a second `secondwitness check`
@@ -167,6 +178,11 @@ the daylight hours and a humidity correction with its sign turned round. Both we
 in one run of 26 seconds. With both put right, the saved tests ran again without a model
 and left one disagreement: the documentation of `daylight_hours` promises a pandas Series and the code
 returns an array. That shows the command works, not how often it finds a mistake.
+
+[A trial on an application](trials/app-freqtrade/README.md), the 19 documented functions of
+freqtrade's `data/metrics.py`, shaped 0.7.0. Four functions disagreed with their tests, and
+in all four the code does something its documentation does not say. One is a p-value that
+comes out near 0 where the documentation promises 1.
 
 It does not see classes, async functions, functions without documentation, or a change in
 another file. It asks once per function, and `scan` asks three times: one run misses

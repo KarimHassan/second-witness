@@ -57,8 +57,13 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False):
             env["PYTHONPYCACHEPREFIX"] = os.path.join(tmp, "pycache")
         env["SECONDWITNESS_OUT"] = report
         env["SECONDWITNESS_PACKAGE"] = package
+        # the settings of the project under test are for its own tests
+        env.pop("PYTEST_ADDOPTS", None)
+        settings = os.path.join(tmp, "pytest.ini")
+        with open(settings, "w") as fh:
+            fh.write("[pytest]\n")
         testfile = os.path.abspath(testfile)
-        cmd = [python, "-m", "pytest", testfile,
+        cmd = [python, "-m", "pytest", testfile, "-c", settings,
                "--rootdir", os.path.dirname(testfile), "-p", "no:cacheprovider",
                "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",
                "--no-header", "--tb=no"]
@@ -70,12 +75,12 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False):
         except subprocess.TimeoutExpired:
             return None, "timeout"
         if not os.path.exists(report):
-            return None, ((proc.stdout or "") + (proc.stderr or ""))[-600:]
+            return None, ((proc.stdout or "") + (proc.stderr or ""))[-6000:]
         with open(report) as fh:
             data = json.load(fh)
         out, loaded = data["tests"], data["loaded"]
         if data["exit"] not in (0, 1):         # interrupted or not collected
-            return None, f"pytest exit {data['exit']}: {proc.stdout[-400:]}"
+            return None, f"pytest exit {data['exit']}: {proc.stdout[-400:]}\n" + "\n".join(data["stopped"])
         if not out:
             return None, ((proc.stdout or "") + (proc.stderr or ""))[-600:]
         # a verdict means nothing if some other copy of the package was tested

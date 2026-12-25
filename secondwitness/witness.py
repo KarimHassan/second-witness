@@ -64,6 +64,27 @@ def defined(package):
     return found
 
 
+def why(text):
+    """The line that says what went wrong, out of all that was printed."""
+    lines = [x.strip() for x in text.splitlines() if x.strip()] or ["nothing was printed"]
+    told = [x for x in lines if re.match(r"E +\w+(Error|Exception|Exit)\b", x)] \
+        or [x for x in lines if re.search(r"\berror: ", x)]
+    return re.sub(r"^E +", "", (told or lines)[-1])
+
+
+def loads(root, package, module):
+    """What stops the module from being imported where its tests will run, or ""."""
+    with tempfile.TemporaryDirectory(prefix="sw-load-") as folder:
+        path = os.path.join(folder, "loads.py")
+        with open(path, "w") as fh:
+            fh.write(f"import {module}\n\n\ndef test_loads():\n    pass\n")
+        try:
+            data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
+        except RuntimeError as exc:
+            return str(exc)
+    return "" if data else why(err)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="secondwitness witness", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -121,6 +142,9 @@ def main(argv=None):
         if a.backend != "claude":
             print(f"note: {a.backend} keeps its own tools, so it could look the "
                   "code up. Only the claude backend turns them off.", file=sys.stderr)
+        stopped = loads(root, package, module)
+        if stopped:
+            sys.exit(f"{module} cannot be imported, so no model was called: {stopped}")
         prompt = witness_prompt(
             doc, given, a.gaps, package=package, module=module, signature=signature,
             usage=a.usage and a.usage + "\n")
@@ -146,7 +170,7 @@ def main(argv=None):
     except RuntimeError as exc:
         sys.exit(str(exc))
     if data is None:
-        sys.exit("the tests did not run: " + err)
+        sys.exit("the tests did not run: " + why(err))
     asked = os.path.abspath(a.package)
     if os.path.isdir(asked):
         asked = os.path.join(asked, "__init__.py")
@@ -168,7 +192,12 @@ def main(argv=None):
         said = ([x for x in said if re.search(r"\d", x)]
                 or [x.strip() for x in detail if re.search(r"\b(ACTUAL|DESIRED)\b", x)]
                 or [x for x in said if x])
-        print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said[:3]))
+        said = list(dict.fromkeys(said))[:3]
+        if not re.search(r"==|~=|[<>]|ACTUAL", "\n".join(said)):
+            # "assert False" alone says nothing: show what was false, without its middle
+            where = " ".join("".join(re.findall(r"\+ +where (.+)", data["detail"][t], re.S)[:1]).split())
+            said += [where if len(where) < 120 else f"{where[:60]} ... {where[-50:]}"] if where else []
+        print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said))
     for what, tests in (("could not run", errors), ("were skipped", data["skipped"])):
         if tests:
             print(f"\n{len(tests)} {what}, so they say nothing: "

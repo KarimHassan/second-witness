@@ -3,8 +3,11 @@
     secondwitness check --list
     secondwitness check --model NAME
     secondwitness check --since main
+    secondwitness check FILE.py --all
+    secondwitness check FILE.py::FUNCTION
 
-Looks at what differs from the last commit, or from --since. A function counts as
+Looks at what differs from the last commit, or from --since; with --all, or for
+a function given by name, whether it changed does not matter. A function counts as
 changed when it, or something in the same file that it uses, is different. Only
 public functions with documentation are checked.
 
@@ -31,7 +34,6 @@ from .scan import COUNT, LISTS, WRONG, failures, read
 from .witness import bare_signature, within
 
 FOLDER = ".secondwitness"
-SAY = {"LOOKS WRONG": "the documentation looks wrong", "NOT SETTLED": "not settled"}
 
 
 def git(top, *words):
@@ -44,6 +46,10 @@ def repository():
     if not top:
         sys.exit("this folder is not in a git repository")
     return top.rstrip("\n")
+
+
+def many(n, what):
+    return f"{n} {what}{'' if n == 1 else 's'}"
 
 
 def key(*parts):
@@ -105,7 +111,12 @@ def definitions(source):
 
 
 def files(top, since, path):
-    """[(file now, file before or None)] for the Python files that differ."""
+    """[(file now, file before or None)] for the Python files that differ, or for all
+    of them without `since`."""
+    if not since:
+        every = git(top, "ls-files", "-c", "-o", "--exclude-standard", "-z", "--", path)
+        return None, wanted([(x, None) for x in sorted(set(every.split("\0")))
+                             if os.path.isfile(os.path.join(top, x))])
     base = git(top, "merge-base", since, "HEAD")
     if not base:
         sys.exit(f"git knows no commit {since} to compare with")
@@ -122,9 +133,14 @@ def files(top, since, path):
             found.append((new, None if state[0] == "A" else old))
     found += [(new, None) for new in
               git(top, "ls-files", "-o", "--exclude-standard", "-z", "--", path).split("\0") if new]
-    return base, [(new, old) for new, old in found if new.endswith(".py")
-                  and not any(p.startswith(".") or p in ("test", "tests") for p in new.split("/"))
-                  and not re.match(r"test_|conftest\.py$|.*_test\.py$", os.path.basename(new))]
+    return base, wanted(found)
+
+
+def wanted(found):
+    """The Python files that are neither tests nor hidden."""
+    return [(new, old) for new, old in found if new.endswith(".py")
+            and not any(p.startswith(".") or p in ("test", "tests") for p in new.split("/"))
+            and not re.match(r"test_|conftest\.py$|.*_test\.py$", os.path.basename(new))]
 
 
 def home(path):
@@ -138,7 +154,7 @@ def home(path):
     return folder, ".".join(parts)
 
 
-def changed(top, since, path):
+def changed(top, since, path, only=""):
     """The functions to check, and [(name, why not)] for the rest."""
     base, differ = files(top, since, path)
     found, left = [], []
@@ -147,7 +163,7 @@ def changed(top, since, path):
         try:
             now = definitions(read(full))
         except (SyntaxError, UnicodeDecodeError) as exc:
-            left.append((new, f"not valid Python: {exc}"))
+            left.append((f"{new} ({exc})", "not valid Python"))
             continue
         try:
             before = definitions(git(top, "show", f"{base}:{old}") or "") if old else {}
@@ -155,19 +171,20 @@ def changed(top, since, path):
             before = {}
         package, module = home(full)
         for name, (node, text) in now.items():
-            if name in before and before[name][1] == text:
+            if only and name != only or name in before and before[name][1] == text:
                 continue
-            why = (isinstance(node, ast.ClassDef) and "a class; only plain functions are checked"
-                   or isinstance(node, ast.AsyncFunctionDef) and "async"
-                   or name.startswith("_") and "private; seen only through what uses it"
-                   or not (ast.get_docstring(node) or "").strip() and "no documentation"
+            why = (isinstance(node, ast.ClassDef) and "classes"
+                   or isinstance(node, ast.AsyncFunctionDef) and "async functions"
+                   or name.startswith("_") and "private, seen only through what uses them"
+                   or not (ast.get_docstring(node) or "").strip() and "without documentation"
                    or os.path.basename(new) == "__init__.py" and "defined in __init__.py")
             shown = ".".join(x for x in (os.path.basename(package).removesuffix(".py"), module, name) if x)
             if why:
                 left.append((shown, why))
             else:
                 found.append({"package": package, "module": module, "function": name,
-                              "name": shown, "text": text, "signature": bare_signature(ast.unparse(node)),
+                              "name": shown, "text": text,
+                              "at": f"{os.path.relpath(full)}:{node.lineno}", "signature": bare_signature(ast.unparse(node)),
                               "doc": ast.get_docstring(node, clean=False)})
     return found, left
 
@@ -197,7 +214,9 @@ def one(job):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="secondwitness check", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("path", nargs="?", help="only this file or folder (default: the repository)")
+    ap.add_argument("path", nargs="?", help="only this file or folder, or FILE.py::FUNCTION "
+                                                "(default: the repository)")
+    ap.add_argument("--all", action="store_true", help="also what did not change")
     ap.add_argument("--since", default="HEAD", metavar="COMMIT",
                     help="compare with this commit or branch (default: the last commit)")
     ap.add_argument("--list", action="store_true",
@@ -206,6 +225,8 @@ def main(argv=None):
     ap.add_argument("--backend", choices=BACKENDS, help="default claude; remembered")
     ap.add_argument("--effort", help="default medium; remembered")
     ap.add_argument("--usage", help="one line every author must know; remembered")
+    ap.add_argument("--questions", action="store_true",
+                    help="also show what the documentation leaves open")
     ap.add_argument("--again", action="store_true", help="ask for new tests, even where some are saved")
     ap.add_argument("--most", type=int, default=10, metavar="N",
                     help="stop before the first call if more than N are needed (default 10)")
@@ -215,7 +236,9 @@ def main(argv=None):
         ap.error("--jobs must be at least 1")
 
     top = repository()
-    path = os.path.realpath(a.path) if a.path else top
+    path, _, only = (a.path or "").partition("::")
+    path = os.path.realpath(path) if path else top
+    since = "" if a.all or only else a.since
     if not os.path.exists(path):
         sys.exit(f"there is no {a.path}")
     if path != top and not within(path, top):
@@ -226,7 +249,7 @@ def main(argv=None):
     settings |= {k: getattr(a, k) for k in ("model", "backend", "effort", "usage")
                  if getattr(a, k) is not None}
 
-    found, left = changed(top, a.since, path)
+    found, left = changed(top, since, path, only)
     for f in found:
         if within(box, f["package"]):
             sys.exit(f"the repository is itself the package {f['package']}, so its tests "
@@ -235,21 +258,31 @@ def main(argv=None):
         f["tests"] = os.path.join(box, "tests", f["name"], f["tests key"] + ".py")
         f["ask"] = a.again or not os.path.isfile(f["tests"])
     asked = sum(f["ask"] for f in found)
-    print(f"{len(found)} functions to check, changed since {a.since}: {asked} calls to the "
-          f"model, {len(found) - asked} with saved tests", flush=True)
+    if only and not found and not left:
+        sys.exit(f"there is no {only} at the top of {os.path.relpath(path)}")
+    print(f"{many(len(found), 'function')} to check"
+          + (f", changed since {'the last commit' if since == 'HEAD' else since}" if since else "")
+          + f": {many(asked, 'call')} to the model, {len(found) - asked} with saved tests", flush=True)
     if a.list:
         for f in found:
             print(f"  {f['name']}" + ("" if f["ask"] else " (saved tests)"))
-    if left:
+    groups = {}
+    for name, why in left:
+        groups.setdefault(why, []).append(name)
+    if groups:
         print("not checked:")
-        for name, why in left:
-            print(f"  {name}: {why}")
+    for why, names in groups.items():
+        short = names if a.list or len(names) < 4 else [*names[:2], f"and {len(names) - 2} more"]
+        print(f"  {why}: {', '.join(short)}")
+    if since and not found:
+        print("\nTo check code that did not change: secondwitness check FILE.py --all, or "
+              "FILE.py::FUNCTION.\nTo check a whole branch: --since main")
     if a.list or not found:
         return 0
     if asked and not settings.get("model"):
-        sys.exit("give --model once; it is remembered")
+        sys.exit("give --model once, such as --model claude-sonnet-5-6; it is remembered")
     if asked > a.most:
-        sys.exit(f"that is more than {a.most} calls. Give --most {asked} to go on, or a PATH "
+        sys.exit(f"that is {many(asked, 'call')}, more than {a.most}. Give --most {asked} to go on, or a PATH "
                  "to check less.")
     if asked and settings["backend"] != "claude":
         print(f"note: {settings['backend']} keeps its own tools, so it could look the code up. "
@@ -263,35 +296,65 @@ def main(argv=None):
     jobs = [(f, [*ask, "--keep", f["tests"]] if f["ask"] else ["--tests", f["tests"]])
             for f in found]
     settled = load(os.path.join(box, "settled.json"), {})
-    last, trouble = {}, False
+    results, nothing = [], {}
+    live = sys.stderr.isatty()
     with ThreadPoolExecutor(a.jobs) as pool:
-        for f, said, notes, points in pool.map(one, jobs):
-            if not said:
-                trouble = True
-                print(f"\n{f['name']}: no result. {notes}")
-                if os.path.isfile(f["tests"]):
-                    print("  If the tests are at fault, --again asks for new ones.")
-                continue
-            for i, kind, what, tests in points:
-                last[i] = {"function": f["name"], "kind": kind, "what": what.strip()}
-            new = [p for p in points if p[0] not in settled]
-            put = len(points) - len(new)
-            print(f"\n{f['name']}: {said[0]}" + (f", {put} settled before" if put else ""))
-            for i, kind, what, tests in new:
-                if kind == "disagree":
-                    trouble = True
-                    more = f" and {len(tests) - 3} more" if len(tests) > 3 else ""
-                    print(f"  [{i}] the code and the tests disagree: {', '.join(tests[:3])}{more}\n{what}")
-                else:
-                    print(f"  [{i}] {SAY[kind]}: {what}")
-            for note in notes:
-                trouble = trouble or "could not run" in note
-                print("  " + note)
-            print(f"  tests: {os.path.relpath(f['tests'])}", flush=True)
+        for n, result in enumerate(pool.map(one, jobs), 1):
+            if live:
+                print(f"\r{n} of {len(jobs)} done", end="", file=sys.stderr, flush=True)
+            if result[1]:
+                results.append(result)
+            else:
+                nothing.setdefault(result[2], []).append(result[0])
+    if live:
+        print("\r" + " " * 30 + "\r", end="", file=sys.stderr, flush=True)
+    return show(results, nothing, settled, box, a.questions)
+
+
+def show(results, nothing, settled, box, questions):
+    """Print what needs a person first, and keep it for settle."""
+    last, put, trouble = {}, 0, bool(nothing)
+    differ, remarks, asked = [], [], []
+    for f, said, notes, points in results:
+        fresh = [p for p in points if p[0] not in settled]
+        put += len(points) - len(fresh)
+        bad = [p for p in fresh if p[1] == "disagree"]
+        if bad or notes:
+            differ.append((f, said, notes, bad))
+        for p in fresh:
+            {"disagree": [], "LOOKS WRONG": remarks, "NOT SETTLED": asked}[p[1]].append((f, p))
+            if p[1] != "NOT SETTLED" or questions:
+                last[p[0]] = {"function": f["name"], "kind": p[1], "what": p[2].strip()}
+    for f, said, notes, bad in differ:
+        print(f"\n{f['name']}  ({f['at']})\n  tests: {said[0]}  ({os.path.relpath(f['tests'])})")
+        for i, _, what, tests in bad:
+            trouble = True
+            more = f" and {len(tests) - 3} more" if len(tests) > 3 else ""
+            print(f"  [{i}] {', '.join(tests[:3])}{more}\n{what}")
+        for note in notes:
+            trouble = trouble or "could not run" in note
+            print("  " + note)
+    for title, points in (("The documentation may be wrong here:", remarks),
+                          ("The documentation leaves this open:", asked if questions else [])):
+        if points:
+            print("\n" + title)
+        for f, (i, _, what, _) in points:
+            print(f"  [{i}] {f['name']}: {what}")
+    for reason, stopped in nothing.items():
+        print(f"\nno result for {', '.join(f['name'] for f in stopped)}:\n  {reason}")
+        if any(os.path.isfile(f["tests"]) for f in stopped):
+            print("  If the saved tests are at fault, --again asks for new ones.")
     save(os.path.join(box, "last.json"), last)
-    if any(i not in settled for i in last):
-        print('\nEach one is a question: the code, the test or the documentation may be wrong. '
-              'Not a mistake?\n  secondwitness settle ID --why "..."      (or the function\'s name, for all of its points)')
+    if results:
+        bad = sum(bool(x[3]) for x in differ)
+        print(f"\n{len(results) - bad} of {many(len(results), 'function')} agree with their tests"
+              + (f", {bad} not" if bad else "")
+              + (f". Settled before: {put}" if put else "")
+              + (f". Left open by the documentation: {len(asked)} (--questions)"
+                 if asked and not questions else ""))
+    if last:
+        print("Each point is a question: the code, the test or the documentation may be wrong. If it "
+              'is\nnot a mistake:  secondwitness settle ID --why "..."  (or a function\'s name)')
     return 1 if trouble else 0
 
 

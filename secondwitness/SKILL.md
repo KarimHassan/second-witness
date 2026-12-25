@@ -39,7 +39,8 @@ After changing code in a git repository, use `secondwitness check --list`, tell 
 many calls it would make, then `secondwitness check --model MODEL`. It checks the
 documented functions that changed. Its tests are saved in `.secondwitness` and run again without a
 model while the signature and documentation stay the same, so run it again after a fix.
-`secondwitness settle ID --why "..."` puts a point away. Do that only when the user has
+`check FILE.py::FUNCTION` and `check FILE.py --all` cover code that did not change, and
+`--questions` adds what the documentation leaves open. `secondwitness settle ID --why "..."` puts a point away. Do that only when the user has
 decided it is not a mistake, with their reason.
 
 To check many functions, run `secondwitness scan PATH/TO/PACKAGE --list` first. It calls
