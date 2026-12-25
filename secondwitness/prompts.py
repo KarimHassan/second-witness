@@ -108,8 +108,16 @@ values yourself; put the arithmetic in a comment next to each expected value.
 GAPS = """
 Some documentation names a quantity without saying how it is calculated: a ratio with
 no formula, a yearly figure with no number of days. Then do not test its value against
-a formula you remember, because the code may follow another one. Test only what is
-stated, and put the missing formula in the second list below.
+a formula you remember, because the code may follow another one. Put the missing
+formula in the second list below, and test what every sensible formula for that
+quantity has in common, with ordinary inputs:
+
+- the result is a finite number and is not the same for clearly different inputs;
+- it moves the way the quantity must move when one input it is about grows;
+- its sign, or a limit it cannot pass, where the meaning of the quantity fixes it.
+
+In a comment beside each such test say why it holds whatever the formula is. If you can
+think of one sensible formula, unit or sign convention for which it fails, leave it out.
 
 After the last test, add up to two short lists. Do not guess, and do not write a
 test that depends on a guess.
@@ -159,12 +167,22 @@ METHOD = (("tests for one function from", "tests for one method of a class from"
           ('    \"\"\"{doc}\"\"\"', '        \"\"\"{doc}\"\"\"'))
 
 
-def witness_prompt(doc, source="", gaps=False, **names):
+TYPES = """
+It takes or returns objects of these classes from the same package. This is how they
+are made; their code is not shown. Use these names, and do not guess others.
+
+```python
+{types}
+```
+"""
+
+
+def witness_prompt(doc, source="", gaps=False, types="", **names):
     """With neither option this is the pilot's doc-only prompt, word for word."""
     if not source:
-        text = PROMPTS["doc-only"]
+        text = UNSEEN + (TYPES if types else "") + DERIVE
     else:
-        text = (UNSEEN if doc.strip() else SOURCE_ONLY) + SOURCE + DERIVE_SOURCE
+        text = (UNSEEN if doc.strip() else SOURCE_ONLY) + (TYPES if types else "") + SOURCE + DERIVE_SOURCE
     if gaps:
         for old, new in PLAIN:
             text = text.replace(old, new)
@@ -172,4 +190,4 @@ def witness_prompt(doc, source="", gaps=False, **names):
     if re.match(r"class |@", names["signature"]):
         for old, new in METHOD:
             text = text.replace(old, new)
-    return text.format(doc=doc, source=source.strip(), **names)
+    return text.format(doc=doc, types=types, source=source.strip(), **names)

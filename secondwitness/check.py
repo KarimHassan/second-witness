@@ -30,7 +30,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from .extract import makes, members, outline
+from .extract import makes, members, outline, types
 from .gen import BACKENDS
 from .scan import COUNT, LISTS, WRONG, failures, read
 from .witness import within
@@ -209,7 +209,9 @@ def changed(top, since, path, only=""):
             if why:
                 left.append((shown, why))
             else:
-                signature, doc, depends = outline(source, name)
+                _, doc, depends = outline(source, name)
+                root, base = os.path.split(package)
+                depends += types(root, ".".join(x for x in (base.removesuffix(".py"), module) if x), name)
                 found.append({"package": package, "module": module, "function": name,
                               "name": shown, "text": text,
                               "at": f"{os.path.relpath(full)}:{node.lineno}", "signature": depends, "doc": doc})

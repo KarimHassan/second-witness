@@ -39,3 +39,22 @@ new one, by Claude Sonnet 5.6. `run.py` holds everything.
 **Rule.** The new request replaces the present one if, on EOS, it catches at least 5 percentage points more and
 false alarms are at most 5 points more of the sets (80 for each request). Otherwise it is
 dropped. Both numbers are reported with their intervals, drawn again by function.
+
+## Added after CellSim, before anything was run on EOS with a changed request
+
+On CellSim the wording was kept as first written. Its two sets caught 91 of 150 mistakes against 87 with
+the present request. Reading the failures showed another cause of false alarms: a function takes an object of a
+class from elsewhere in the package, the author cannot see how it is made, guesses its field
+names, and every test stops. So a second change is tested beside the first, each alone against the present
+request, on the same functions and mistakes and by the same rule:
+
+- *properties*: the new wording described above.
+- *types*: the present wording, and an outline of the package's own classes that the function takes or
+  returns: documentation, fields or `__init__`, no other code. In EOS 15 of the 40 drawn functions have any.
+
+For *types* one more way to pass is set now, since its aim is fewer false alarms: it also replaces the
+present request if false alarms fall by at least 5 points of the sets and it catches no
+less. If both changes pass, both are used, and that they work together is not shown by this trial.
+
+The two sets with the present request had been written for EOS by then. I had seen that they ran, not
+what they said.

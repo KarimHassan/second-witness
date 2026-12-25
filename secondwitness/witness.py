@@ -21,7 +21,7 @@ import subprocess
 import sys
 import tempfile
 
-from .extract import outline
+from .extract import outline, types
 from .gen import BACKENDS, strip_fence
 from .prompts import witness_prompt
 from .run import run_detailed
@@ -144,7 +144,7 @@ def main(argv=None):
         if stopped:
             sys.exit(f"{module} cannot be imported, so no model was called: {stopped}")
         prompt = witness_prompt(
-            doc, given, a.gaps, package=package, module=module, signature=signature,
+            doc, given, a.gaps, types(root, module, a.function), package=package, module=module, signature=signature,
             usage=a.usage and a.usage + "\n")
         with tempfile.TemporaryDirectory(prefix="sw-empty-") as empty:
             try:
