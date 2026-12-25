@@ -91,7 +91,7 @@ mistakes caught: 0/1
 
 Three of its tests pass only while the mistake is there.
 
-## Two modes
+## Three modes
 
 ### Witness: is this function right?
 
@@ -132,7 +132,47 @@ both kinds in one list.
 **This runs code written by a model, on your machine, as soon as it is written.**
 Use a container or a sandbox if that matters to you.
 
-#### Many functions at once
+### Check: the functions you have just changed
+
+From version 0.6.0. In a git repository, before you commit:
+
+```bash
+secondwitness check --model claude-sonnet-5-6
+```
+
+It finds the public, documented functions that differ from the last commit, or that use
+something in the same file that does, and runs witness mode with `--gaps` on each. `--list`
+shows them and the number of calls without calling a model, and `--since main` covers a
+whole branch. It stops before the first call if more than 10 are needed (`--most`).
+
+The author sees only the signature and the documentation, so its tests stay good while you
+work on the code. They are saved in `.secondwitness`, and a second `secondwitness check`
+runs them again **without a model** until the signature or the documentation changes. The
+model is remembered.
+
+Each point has a code in brackets. If it is not a mistake, put it away:
+
+```bash
+secondwitness settle 0cd7f11d --why "daylight is counted per half day here"
+```
+
+A settled disagreement comes back when the function, or what it uses in its file, changes. A
+settled remark on the documentation comes back when that or the signature does. `settle --list` shows them, and
+`--undo` brings one back. Commit `.secondwitness` if others should share the tests and the
+decisions; then `secondwitness check --since main` can run on a build server without a
+model, for functions whose tests are saved.
+
+We tried it on a copy of pyet 1.5.0 with one mistake put into each of two functions, half
+the daylight hours and a humidity correction with its sign turned round. Both were found,
+in one run of 26 seconds. With both put right, the saved tests ran again without a model
+and left one disagreement: the documentation of `daylight_hours` promises a pandas Series and the code
+returns an array. That shows the command works, not how often it finds a mistake.
+
+It does not see classes, async functions, functions without documentation, or a change in
+another file. It asks once per function, and `scan` asks three times: one run misses
+things that another names.
+
+### Scan: many functions at once
 
 From version 0.4.0. See what a scan would cover and what it would cost, without calling a
 model, then run it:

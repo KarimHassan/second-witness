@@ -1,6 +1,6 @@
 ---
 name: second-witness
-description: Check a documented numerical Python function against tests written by an assistant that never saw the code. Use when asked whether a scientific function is correct, or before counting AI-written tests of it as evidence.
+description: Check a documented numerical Python function against tests written by an assistant that never saw the code. Use when asked whether a scientific function is correct, or before counting AI-written tests of it as evidence, or after changing documented numerical functions in a git repository.
 ---
 
 # Second Witness
@@ -34,6 +34,13 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
 - Tests are saved in `witness_tests.py`, or where `--keep` says, replacing any
   earlier file. Run them again without a model with `--tests FILE` in place of
   `--model`.
+
+After changing code in a git repository, use `secondwitness check --list`, tell the user how
+many calls it would make, then `secondwitness check --model MODEL`. It checks the
+documented functions that changed. Its tests are saved in `.secondwitness` and run again without a
+model while the signature and documentation stay the same, so run it again after a fix.
+`secondwitness settle ID --why "..."` puts a point away. Do that only when the user has
+decided it is not a mistake, with their reason.
 
 To check many functions, run `secondwitness scan PATH/TO/PACKAGE --list` first. It calls
 no model and prints how many calls a scan would make. Tell the user that number and
