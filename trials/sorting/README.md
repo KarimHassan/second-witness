@@ -35,3 +35,17 @@ count there,
 
 If the two reference models agree on fewer than 75 % of the remarks in scores, the two
 kinds are not clear enough to show to a reader, and it is dropped whatever the rest says.
+
+## The request, settled on pyet before the test on scores
+
+With the first request, whose definitions are the two above ([answers](first)), the
+references agreed on 61 of 68 remarks and Sonnet called 13 of 50 "number" remarks wording.
+Nearly all were wrong units and symbols that are never explained, which the definitions
+left open. The request now says that both belong to "number", and that "number" is the
+choice when in doubt; the full text is in [sort.py](sort.py). All three models were asked again:
+
+| On pyet | |
+|---|---|
+| references agree | 64 of 68 |
+| "number" remarks called wording | 0 of 56 |
+| "wording" remarks called wording | 8 of 8 |
