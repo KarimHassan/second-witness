@@ -1,0 +1,1085 @@
+{
+ "pyet-wrong": [
+  {
+   "id": "001",
+   "function": "combination.kimberly_penman",
+   "text": "w = u2*(0.4+0.14*exp(..173..)) + (0.605+0.345*exp(..243..)); I expect w = (0.4+..173..) + (0.605+..243..)*u2, because in Wright's wind function the second coefficient multiplies wind speed."
+  },
+  {
+   "id": "002",
+   "function": "combination.kimberly_penman",
+   "text": "the aerodynamic term is gamma*(es-ea)*w; I expect gamma*6.43*(es-ea)*w with energy in MJ m-2 d-1 and vapour pressure in kPa, otherwise that term is too small by that factor."
+  },
+  {
+   "id": "003",
+   "function": "combination.kimberly_penman",
+   "text": "the Notes say \"Following oudin_which_2005\" while the summary cites Wright (1982); I expect Wright as the equation's source, because Oudin et al. (2005) is a study of PET inputs for rainfall-runoff models, not the origin of the Kimberly-Penman equation."
+  },
+  {
+   "id": "004",
+   "function": "combination.kimberly_penman",
+   "text": "the day-173 amplitude is 0.14; I would expect 1.4, as in aw = 0.4 + 1.4*exp(-((J-173)/58)^2)."
+  },
+  {
+   "id": "005",
+   "function": "combination.kimberly_penman",
+   "text": "kab is given the unit [degrees]; I would expect a dimensionless coefficient, since it is derived from as1 and bs1 to estimate clear-sky radiation."
+  },
+  {
+   "id": "006",
+   "function": "combination.kimberly_penman",
+   "text": "the first seasonal amplitude is 0.14; I expect 1.4, as in Wright (1982) as tabulated by Jensen et al. (1990)."
+  },
+  {
+   "id": "007",
+   "function": "combination.penman",
+   "text": "the documented equation has gamma*(aw+bw*u2)*(es-ea) with no conversion factor; I would expect 6.43*(aw+bw*u2)*(es-ea)/lambda (about 2.6 times larger), as in Penman and Valiantzas, and the tests use that form."
+  },
+  {
+   "id": "008",
+   "function": "combination.penman",
+   "text": "kab is given in [degrees]; I would expect it to be dimensionless [-], because it is described as a coefficient derived from the radiation fractions as1 and bs1."
+  },
+  {
+   "id": "009",
+   "function": "combination.penman",
+   "text": "the default albedo is 0.23, a reference grass value; Penman's open-water wind function (aw=1) would normally go with a water albedo of about 0.05 to 0.08."
+  },
+  {
+   "id": "010",
+   "function": "combination.pm",
+   "text": "a_s and a_sh are documented inputs and Schymanski (2017) is cited, but the equation uses neither; I would expect gamma to be scaled by a_sh/a_s, or the parameters to be described as unused."
+  },
+  {
+   "id": "011",
+   "function": "combination.pm",
+   "text": "a_sh is described with \"(2)\" while its default is 1; I would expect the text and default to agree or the meaning of 2 to be explained."
+  },
+  {
+   "id": "012",
+   "function": "combination.pm",
+   "text": "kab is given in [degrees]; I would expect a dimensionless coefficient, since it is derived from as1 and bs1 to estimate clear-sky radiation."
+  },
+  {
+   "id": "013",
+   "function": "combination.pm",
+   "text": "the example pm(tmean, wind, rn=rn, rh=rh) gives neither pressure nor elevation; I would expect one of them, since gamma and air density depend on pressure and no default is documented."
+  },
+  {
+   "id": "014",
+   "function": "combination.pm",
+   "text": "tmean is typed as float or xarray.DataArray only, I would expect pandas.Series to be listed too, because the other daily inputs and the return value allow it."
+  },
+  {
+   "id": "015",
+   "function": "combination.pm_asce",
+   "text": "the Notes give the resistance form of Penman-Monteith (r_a, r_s, K_min, lambda), I would expect the ASCE standardized equation with 0.408, Cn, Cd and u2, because the parameters cn and cd do not appear in the stated equation."
+  },
+  {
+   "id": "016",
+   "function": "combination.pm_asce",
+   "text": "defaults are cn=900 and cd=0.34 even with etype=\"rs\", I would expect 1600 and 0.38 for daily alfalfa reference, so the function must override the defaults or \"rs\" gives a result that mixes the two surfaces."
+  },
+  {
+   "id": "017",
+   "function": "combination.pm_asce",
+   "text": "kab is given in \"degrees\", I would expect a dimensionless coefficient, because a clear-sky radiation coefficient derived from as1 and bs1 is a fraction of extraterrestrial radiation."
+  },
+  {
+   "id": "018",
+   "function": "combination.pm_asce",
+   "text": "the summary says \"potential evapotranspiration\" according to Monteith (1965), I would expect \"reference evapotranspiration\" according to ASCE-EWRI (2005), because the standardized method applies to defined grass or alfalfa surfaces."
+  },
+  {
+   "id": "019",
+   "function": "combination.pm_asce",
+   "text": "the example is pm_asce(tmean, wind, rn=rn, rh=rh), I would expect pressure or elevation to be passed as well, because the psychrometric constant cannot be computed without one of them."
+  },
+  {
+   "id": "020",
+   "function": "combination.pm_asce",
+   "text": "bs1 is an \"empirical coefficient for extraterrestrial radiation\"; I would expect it to be described through as1+bs1, the fraction of extraterrestrial radiation reaching the earth on clear days (n = N)."
+  },
+  {
+   "id": "021",
+   "function": "combination.pm_fao56",
+   "text": "the example `pm_fao56(tmean, wind, rn=rn, rh=rh)` gives no pressure or elevation, I would expect one of them, because gamma in the equation depends on atmospheric pressure."
+  },
+  {
+   "id": "022",
+   "function": "combination.pm_fao56",
+   "text": "`kab` is given in [degrees], I would expect dimensionless [-], because a coefficient derived from as1 and bs1 for clear-sky radiation is a fraction of extraterrestrial radiation."
+  },
+  {
+   "id": "023",
+   "function": "combination.pm_fao56",
+   "text": "the result is called \"potential evapotranspiration\", I would expect \"reference evapotranspiration (ET0)\", because FAO-56 defines this equation for a hypothetical grass reference surface."
+  },
+  {
+   "id": "024",
+   "function": "combination.pm_fao56",
+   "text": "`wind` is described as \"mean day wind speed [m/s]\", I would expect \"at 2 m height\", because the equation uses u2 and FAO-56 requires wind at (or converted to) 2 m."
+  },
+  {
+   "id": "025",
+   "function": "combination.priestley_taylor",
+   "text": "the example `priestley_taylor(tmean, rn=rn, rh=rh)` gives neither pressure nor elevation, I would expect one of them, because gamma in the stated equation depends on atmospheric pressure and rh is not needed when rn is given."
+  },
+  {
+   "id": "026",
+   "function": "combination.priestley_taylor",
+   "text": "`kab` is documented in [degrees], I would expect it to be dimensionless [-], because a coefficient derived from as1 and bs1 for clear-sky radiation is not an angle."
+  },
+  {
+   "id": "027",
+   "function": "combination.thom_oliver",
+   "text": "the Notes give w = 2.6(1+0.53u2), but the signature default is bw=0.536; one of the two should be corrected so the documented and default results agree."
+  },
+  {
+   "id": "028",
+   "function": "combination.thom_oliver",
+   "text": "ra_method defaults to 0, but only methods 1 and 2 are documented, so the default aerodynamic resistance is undefined in the documentation."
+  },
+  {
+   "id": "029",
+   "function": "combination.thom_oliver",
+   "text": "the equation divides 2.5*gamma*(es-ea)*w by lambda, but I would expect only the radiation term to be divided by lambda, because w = 2.6*(1+0.536*u2) with a deficit in kPa is a Penman wind function already in mm/d (the aerodynamic tests here follow the equation as written, so passing them does not show that it is physically right)."
+  },
+  {
+   "id": "030",
+   "function": "combination.thom_oliver",
+   "text": "kab is given in [degrees]; I would expect it to be dimensionless, since it is a coefficient derived from as1 and bs1 for scaling radiation."
+  },
+  {
+   "id": "031",
+   "function": "meteo_utils.calc_rho",
+   "text": "the constant is stated as 3.486, but I would expect about 3.484 from equation 3-5, rho = P / (T_KV * R), because 1 / 0.287 = 3.4843 (FAO-56 itself prints 3.486, so the tests use it)."
+  },
+  {
+   "id": "032",
+   "function": "meteo_utils.calc_rho",
+   "text": "the Notes give rho = 3.486 P / T_KV without defining T_KV or showing ea, I would expect T_KV = (T + 273.16) / (1 - 0.378 ea / P) to be stated, because otherwise the role of the ea argument is undocumented."
+  },
+  {
+   "id": "033",
+   "function": "meteo_utils.calc_rho",
+   "text": "the constant is given as 3.486, I would expect about 3.484 from 1000 / 287.058 (specific gas constant of dry air in J/kg/K), although 3.486 is what the cited source prints."
+  },
+  {
+   "id": "034",
+   "function": "meteo_utils.calc_rho",
+   "text": "the docstring is shown without an r prefix but contains \\frac, I would expect a raw string, because Python reads \\f as a form feed and corrupts the equation."
+  },
+  {
+   "id": "035",
+   "function": "radiation.abtew",
+   "text": "the docstring with `\\frac` and `\\lambda` is shown without an r prefix, I would expect a raw string, because `\\f` is otherwise read as a form feed and corrupts the equation."
+  },
+  {
+   "id": "036",
+   "function": "radiation.fao_24",
+   "text": "w has -3.15*(rh/100)^2, I would expect -0.315*(rh/100)^2, because Jensen et al. (1990) give -0.315e-4*RH^2 with RH in percent."
+  },
+  {
+   "id": "037",
+   "function": "radiation.fao_24",
+   "text": "w ends in -0.0011*u_2, I would expect -0.0011*u_2^2, because the cited polynomial has a quadratic wind term."
+  },
+  {
+   "id": "038",
+   "function": "radiation.fao_24",
+   "text": "PE = (-0.3*Delta + Rs*(1-albedo)*w)/(lambda*(Delta+gamma)), I would expect -0.3 + w*Delta/(Delta+gamma)*Rs/lambda, because Delta weights the radiation term and the -0.3 mm/d intercept stands alone."
+  },
+  {
+   "id": "039",
+   "function": "radiation.fao_24",
+   "text": "Rs is multiplied by (1-albedo), I would expect incoming Rs without it, because the FAO-24 radiation method is calibrated on solar radiation rather than net shortwave radiation."
+  },
+  {
+   "id": "040",
+   "function": "radiation.fao_24",
+   "text": "wind is described as \"mean day wind speed\", I would expect mean daytime wind speed at 2 m, because FAO-24 defines the wind term of this correction using daytime wind."
+  },
+  {
+   "id": "041",
+   "function": "radiation.hargreaves",
+   "text": "method 0 is documented as k*Ra*(Tmean+17.8)*sqrt(TD)/lambda with k=0.0135, but I would expect a radiation coefficient of about 0.17 as well (overall about 0.0023), because 0.0135 converts solar radiation, not Ra*sqrt(TD), so the stated form gives about 21 mm/d in the example tested above (the method 0 tests only confirm the documented form, not that it is physically right)."
+  },
+  {
+   "id": "042",
+   "function": "radiation.jensen_haise",
+   "text": "method 1 is Ra*(T+5)/(68*lambda) attributed to Oudin (2005), I would expect Ra*(T+5)/(100*lambda), because Oudin proposed 100 and the divisor 68 belongs to the McGuinness-Bordne formula."
+  },
+  {
+   "id": "043",
+   "function": "radiation.jensen_haise",
+   "text": "the example is jensen_haise(tmean, lat), I would expect jensen_haise(tmean, rs) or jensen_haise(tmean, lat=lat, method=1), because the second positional argument is rs."
+  },
+  {
+   "id": "044",
+   "function": "radiation.jensen_haise",
+   "text": "cr is given as dimensionless [-], I would expect [°C-1], because cr*(Tmean-Tx) must be dimensionless for Rs/lambda to give mm d-1."
+  },
+  {
+   "id": "045",
+   "function": "radiation.makkink",
+   "text": "the method is cited to Makkink (1957) with 0.65 and no intercept, I would expect 0.61*Delta/(Delta+gamma)*Rs/lambda - 0.12 for that source, because the 0.65 form is the later KNMI/de Bruin variant."
+  },
+  {
+   "id": "046",
+   "function": "radiation.makkink",
+   "text": "the equation hard-codes 0.65, I would expect k in its place, because k is a documented calibration coefficient with 0.65 only as its default."
+  },
+  {
+   "id": "047",
+   "function": "radiation.mcguinness_bordne",
+   "text": "`lat` is documented as \"optional\", but the signature gives it no default; I would expect it to be documented as required, since Ra depends on latitude."
+  },
+  {
+   "id": "048",
+   "function": "radiation.mcguinness_bordne",
+   "text": "`k` is given as dimensionless [-], but I would expect [°C-1], since Ra/lambda is already in mm d-1 and k multiplies (Tmean + 5) in °C."
+  },
+  {
+   "id": "049",
+   "function": "radiation.oudin",
+   "text": "Notes say \"else: PET = 0\" unconditionally, but I would expect this only when clip_zero=True, because clip_zero=False implies negative values are returned."
+  },
+  {
+   "id": "050",
+   "function": "radiation.oudin",
+   "text": "Notes hard-code 5 and 100 in the equation and condition, but I would expect k2 and k1 (PET = Ra*(T+k2)/(lambda*k1) if T+k2 > 0), because both are adjustable parameters."
+  },
+  {
+   "id": "051",
+   "function": "radiation.oudin",
+   "text": "The clip_zero parameter is described again under Returns, but I would expect only the return value there, because clip_zero is an input."
+  },
+  {
+   "id": "052",
+   "function": "radiation.turc",
+   "text": "the Notes equations write PET = k(...)(23.88Rs+50)0.013 with default k=0.013, expected 0.013 (= k) only once, because McMahon S9.10/S9.11 apply it once and applying it twice makes PET about 77 times too small."
+  },
+  {
+   "id": "053",
+   "function": "temperature.blaney_criddle",
+   "text": "lat is documented as \"optional\", but the signature makes it a required positional argument."
+  },
+  {
+   "id": "054",
+   "function": "temperature.blaney_criddle",
+   "text": "method 2 is attributed to McMahon et al. (2013) but has no elevation term, whereas I recall their FAO-24 procedure also applying a factor (1 + 0.1*elevation/1000), so high-altitude sites may be underestimated."
+  },
+  {
+   "id": "055",
+   "function": "temperature.hamon",
+   "text": "method 1 states pt = 4.95 exp(0.062 T)/16, I would expect /100, because Hamon's formula with c = 13.97 uses /100 and /16 gives about 14.9 mm/d at 20 °C and 12 h."
+  },
+  {
+   "id": "056",
+   "function": "temperature.hamon",
+   "text": "method 2 states exp(17.27 T/(T + 273.3)), I would expect exp(17.27 T/(T + 237.3)), because this is the Tetens saturation vapour pressure term."
+  },
+  {
+   "id": "057",
+   "function": "temperature.hamon",
+   "text": "n is described as actual sunshine duration, I would expect possible daylight hours for method 3, because Hamon's D is day length and not measured sunshine."
+  },
+  {
+   "id": "058",
+   "function": "temperature.haude",
+   "text": "the argument is named tmean but is described as the 2pm or maximum temperature, so I would expect a different name or an explicit warning, because users may pass the daily mean and underestimate PET."
+  },
+  {
+   "id": "059",
+   "function": "temperature.haude",
+   "text": "e_s and e_a have no stated unit or formula, whereas I would expect hPa for Haude factors, because using kPa would make PET ten times too small."
+  },
+  {
+   "id": "060",
+   "function": "temperature.haude",
+   "text": "the equation uses f without defining it, and I would expect its values, its dependence on month and its vegetation type to be documented, because they directly set the result."
+  },
+  {
+   "id": "061",
+   "function": "temperature.haude",
+   "text": "the equation PET = k * f * (e_s - e_a) never defines f, I would expect its values, units and source table, because the absolute result cannot be verified without them."
+  },
+  {
+   "id": "062",
+   "function": "temperature.haude",
+   "text": "tmean is \"temperature at 2pm or maximum daily temperature\", I would expect the 2pm temperature or a stated approximation, because Haude pairs it with 2pm humidity and the daily maximum can raise the deficit."
+  },
+  {
+   "id": "063",
+   "function": "temperature.linacre",
+   "text": "the equation defines no T_m and never uses elevation, I would expect \"T_m = T_a + 0.006 h\" to be stated, because elevation is a required argument and Linacre's method depends on it."
+  },
+  {
+   "id": "064",
+   "function": "temperature.linacre",
+   "text": "lat is documented as \"optional\", I would expect it to be required, because the signature gives it no default and the equation needs it."
+  },
+  {
+   "id": "065",
+   "function": "temperature.linacre",
+   "text": "the equation uses signed `lat` in (100 - lat), but I would expect the absolute latitude, because otherwise mirror-image southern and northern sites with identical weather get different PET."
+  },
+  {
+   "id": "066",
+   "function": "temperature.linacre",
+   "text": "the example `linacre(tmean, elevation, lat)` passes no tdew, tmax or tmin, but the equation needs T_d; I would expect the example to pass a humidity input or the docstring to say how T_d is estimated."
+  },
+  {
+   "id": "067",
+   "function": "temperature.romanenko",
+   "text": "the equation is written k(1 + (T/25)^2 (1 - ea/es), with an unclosed parenthesis; I would expect k(1 + T/25)^2 (1 - ea/es), because Romanenko's term is (25 + T)^2 and the other reading, k(1 + (T/25)^2), gives different values."
+  },
+  {
+   "id": "068",
+   "function": "temperature.romanenko",
+   "text": "the default k=4.5 is given for output in mm/d; I would expect about 3.7, because the monthly form 0.0018(25 + T)^2(100 - RH) equals 112.5(1 + T/25)^2(1 - RH/100) mm/month, so check k against the cited source."
+  }
+ ],
+ "pyet-open": [
+  {
+   "id": "001",
+   "function": "combination.kimberly_penman",
+   "text": "the seasonal terms peak at fixed northern-hemisphere days (173, 243); should J be shifted for southern-hemisphere sites (lat < 0), or used as is?"
+  },
+  {
+   "id": "002",
+   "function": "combination.kimberly_penman",
+   "text": "when tmax and tmin are supplied, is es the saturation pressure at tmean or the average of those at tmax and tmin?"
+  },
+  {
+   "id": "003",
+   "function": "combination.kimberly_penman",
+   "text": "is lambda fixed at 2.45 MJ kg-1 or calculated from tmean?"
+  },
+  {
+   "id": "004",
+   "function": "combination.penman",
+   "text": "es when tmax and tmin are given; should it be es(tmean) or the mean of es(tmax) and es(tmin)?"
+  },
+  {
+   "id": "005",
+   "function": "combination.penman",
+   "text": "the latent heat of vaporization; should lambda be fixed at 2.45 MJ/kg or vary with tmean?"
+  },
+  {
+   "id": "006",
+   "function": "combination.pm",
+   "text": "for lai_eff=2 and LAI > 4, \"(LAI>4=4)\" can mean LAI is capped at 4 (LAI_eff = 2) or LAI_eff is 4; which is intended?"
+  },
+  {
+   "id": "007",
+   "function": "combination.pm",
+   "text": "when both lai and r_s are omitted, the source of LAI is not stated; is it derived from croph (and by which formula, e.g. 24*croph) or something else?"
+  },
+  {
+   "id": "008",
+   "function": "combination.pm_asce",
+   "text": "wind has no stated measurement height; must the caller supply wind speed at 2 m, as the ASCE equation requires?"
+  },
+  {
+   "id": "009",
+   "function": "combination.pm_asce",
+   "text": "with rh and also tmax and tmin, is ea equal to rh/100*e0(tmean) (ASCE) or rh/100*(e0(tmax)+e0(tmin))/2 (FAO-56 equation 19)?"
+  },
+  {
+   "id": "010",
+   "function": "combination.pm_asce",
+   "text": "cn and cd can be passed together with etype='rs'; should the explicit values or the etype values take precedence?"
+  },
+  {
+   "id": "011",
+   "function": "combination.pm_fao56",
+   "text": "when rs is given with tmean but without tmax and tmin, should net long-wave radiation be computed from tmean, or should the call be rejected?"
+  },
+  {
+   "id": "012",
+   "function": "combination.pm_fao56",
+   "text": "several humidity inputs can be supplied together (ea, rhmax/rhmin, rh), so which one takes precedence?"
+  },
+  {
+   "id": "013",
+   "function": "combination.pm_fao56",
+   "text": "both `pressure` and `elevation` can be supplied and may disagree; which one takes precedence for the psychrometric constant and, separately, for clear-sky radiation?"
+  },
+  {
+   "id": "014",
+   "function": "combination.priestley_taylor",
+   "text": "latent heat of vaporization, should lambda be the FAO-56 constant 2.45 MJ/kg or vary with temperature (for example 2.501 - 0.002361*tmean)?"
+  },
+  {
+   "id": "015",
+   "function": "combination.priestley_taylor",
+   "text": "actual vapour pressure from mean rh, should it be rh times the average of es(tmax) and es(tmin), or rh times es(tmean)?"
+  },
+  {
+   "id": "016",
+   "function": "combination.priestley_taylor",
+   "text": "clear-sky radiation when rso and kab are omitted and elevation is above zero; should Rso be (0.75 + 2e-5 * elevation) * Ra or (as1 + bs1) * Ra?"
+  },
+  {
+   "id": "017",
+   "function": "combination.thom_oliver",
+   "text": "it is unstated whether the srs CO2 correction also applies to a user-supplied r_s or only to r_l; which is intended when co2 differs from 300 ppm?"
+  },
+  {
+   "id": "018",
+   "function": "combination.thom_oliver",
+   "text": "which r_a applies with the default ra_method=0 when r_s is above zero; should it be 208/u2, the FAO-1990 equation 36 value, or something else?"
+  },
+  {
+   "id": "019",
+   "function": "combination.thom_oliver",
+   "text": "which surface resistance applies when both r_s and lai are omitted; should it come from r_l and croph (and by which LAI relation), or be a fixed value?"
+  },
+  {
+   "id": "020",
+   "function": "combination.thom_oliver",
+   "text": "es with tmax and tmin supplied could be e0(tmean) or the mean of e0(tmax) and e0(tmin); which is intended?"
+  },
+  {
+   "id": "021",
+   "function": "combination.thom_oliver",
+   "text": "lai_eff=2 says \"(LAI>4=4)\"; for LAI above 4, is LAI capped at 4 before halving (LAI_eff=2), or is LAI_eff itself set to 4?"
+  },
+  {
+   "id": "022",
+   "function": "meteo_utils.calc_rho",
+   "text": "the docstring does not define T_KV or its Kelvin offset; should T_K be T + 273.15 or FAO-56's T + 273.16? (These tests accept either.)"
+  },
+  {
+   "id": "023",
+   "function": "radiation.abtew",
+   "text": "lambda is not defined in the documentation; should it follow 2.501 - 0.002361*tmean (assumed by these tests, since tmean has no other role in the equation) or another formulation?"
+  },
+  {
+   "id": "024",
+   "function": "radiation.abtew",
+   "text": "lambda is not defined in the documentation; should it be computed from tmean (as these tests assume, using FAO-56 Eq. 3-1) or fixed at 2.45 MJ kg-1, and which formula is intended?"
+  },
+  {
+   "id": "025",
+   "function": "radiation.fao_24",
+   "text": "lambda, gamma and Delta are not defined in the documentation; should lambda be fixed at 2.45 MJ/kg or vary with temperature, and which formulas give gamma and Delta?"
+  },
+  {
+   "id": "026",
+   "function": "radiation.fao_24",
+   "text": "pressure and elevation are both optional; which one takes precedence when both are given?"
+  },
+  {
+   "id": "027",
+   "function": "radiation.fao_24",
+   "text": "\"mean day wind speed\" could mean the 24-hour mean or the daytime mean (FAO-24 uses daytime wind), so which should the caller supply?"
+  },
+  {
+   "id": "028",
+   "function": "radiation.hargreaves",
+   "text": "latent heat of vaporization: should lambda be a constant 2.45 MJ kg-1 or depend on tmean (e.g. 2.501 - 0.002361*tmean)?"
+  },
+  {
+   "id": "029",
+   "function": "radiation.jensen_haise",
+   "text": "lambda is not defined in the documentation, so should it be the constant 2.45 MJ kg-1 or a temperature-dependent value such as 2.501 - 0.002361*tmean?"
+  },
+  {
+   "id": "030",
+   "function": "radiation.makkink",
+   "text": "lambda is not defined; should it be the constant 2.45 MJ/kg or depend on temperature (2.501 - 0.002361*T)?"
+  },
+  {
+   "id": "031",
+   "function": "radiation.makkink",
+   "text": "pressure and elevation are both optional with no stated rule; which takes precedence if both are given, and what is assumed if neither is?"
+  },
+  {
+   "id": "032",
+   "function": "radiation.mcguinness_bordne",
+   "text": "the latent heat of vaporization is not defined; should lambda be a constant 2.45 MJ kg-1 or vary with tmean (for example 2.501 - 0.002361 * tmean)?"
+  },
+  {
+   "id": "033",
+   "function": "radiation.oudin",
+   "text": "The value of lambda is not stated; should it be a constant 2.45 MJ kg-1 or vary with tmean?"
+  },
+  {
+   "id": "034",
+   "function": "radiation.turc",
+   "text": "below -15 °C the ratio T/(T+15) turns positive, so clip_zero does not remove the resulting PET; should such cold days return the raw equation value, zero, or missing?"
+  },
+  {
+   "id": "035",
+   "function": "temperature.blaney_criddle",
+   "text": "for computed py in a leap year, is the annual daylight total taken over the 366-day calendar year or a standard 365-day year?"
+  },
+  {
+   "id": "036",
+   "function": "temperature.blaney_criddle",
+   "text": "nn is optional and method 2 needs n/N; should an omitted nn be computed from lat and date, and with which daylight-hour formula?"
+  },
+  {
+   "id": "037",
+   "function": "temperature.blaney_criddle",
+   "text": "wind is called \"mean day wind speed\" while the equation uses u_2; should method 2 receive the daytime or the 24-hour mean wind speed at 2 m?"
+  },
+  {
+   "id": "038",
+   "function": "temperature.hamon",
+   "text": "method 3 does not define es or the default for n; should es come from tmean or from tmax and tmin, and is n = None replaced by the computed day length?"
+  },
+  {
+   "id": "039",
+   "function": "temperature.hamon",
+   "text": "DL has no stated formula; which day-length definition (for example FAO-56 equation 34) should be used away from the equator?"
+  },
+  {
+   "id": "040",
+   "function": "temperature.hamon",
+   "text": "e_s is undefined for method 3; when tmax and tmin are given, should it come from tmean or be the average of e_s(tmax) and e_s(tmin)?"
+  },
+  {
+   "id": "041",
+   "function": "temperature.haude",
+   "text": "published Haude factor tables differ by vegetation and source, especially outside April to September, so which table and which October to March values should this function use?"
+  },
+  {
+   "id": "042",
+   "function": "temperature.haude",
+   "text": "the equation uses `f` without defining it, so absolute PET values are untested here; which Haude factors should apply (monthly values, source table and land cover)?"
+  },
+  {
+   "id": "043",
+   "function": "temperature.linacre",
+   "text": "the example omits tdew, tmax and tmin, so how is T_d obtained when tdew is not given, and which inputs are then required or take precedence?"
+  },
+  {
+   "id": "044",
+   "function": "temperature.linacre",
+   "text": "the sign of lat for southern-hemisphere sites is not stated, so should a negative latitude enter (100 - lat) as given or as its absolute value?"
+  },
+  {
+   "id": "045",
+   "function": "temperature.romanenko",
+   "text": "how ea and es are formed from tmax, tmin, rhmax and rhmin, and their priority over rh, is unstated; should they follow FAO-56 (saturation pressures at tmax and tmin), and which humidity input wins?"
+  }
+ ],
+ "scores-wrong": [
+  {
+   "id": "001",
+   "function": "categorical.multicategorical_impl.seeps",
+   "text": "`obs` is described as \"(e.g., precipitation forecasts in mm)\", I would expect \"precipitation observations in mm\", because this argument holds the observed values."
+  },
+  {
+   "id": "002",
+   "function": "categorical.risk_matrix_impl.risk_matrix_score",
+   "text": "the equation says \"lower\" counts f_i >= p_j as exceeding (threshold in the upper category), I would expect f_i > p_j because the argument text says \"lower\" puts the threshold in the lower (right closed) category; the boundary tests follow the equation, so one of the two statements needs correcting."
+  },
+  {
+   "id": "003",
+   "function": "continuous.consistent_impl.consistent_expectile_score",
+   "text": "the Returns section refers to `dims` and \"`dims` is `None`\", I would expect `reduce_dims`/`preserve_dims`, since the signature has no `dims` argument."
+  },
+  {
+   "id": "004",
+   "function": "continuous.consistent_impl.consistent_expectile_score",
+   "text": "`preserve_dims` is described as giving \"the consistent quantile score\", I would expect \"expectile score\", since this function scores the alpha-expectile."
+  },
+  {
+   "id": "005",
+   "function": "continuous.consistent_impl.consistent_expectile_score",
+   "text": "the citation reads \"Geniting (2011)\", I would expect \"Gneiting (2011)\", as spelled in the References section."
+  },
+  {
+   "id": "006",
+   "function": "continuous.consistent_impl.consistent_expectile_score",
+   "text": "the example comment calls the 0.5-expectile the \"median\", I would expect \"mean\", because the 0.5-expectile is the mean and the 0.5-quantile is the median."
+  },
+  {
+   "id": "007",
+   "function": "continuous.consistent_impl.consistent_huber_score",
+   "text": "the description names the tuning parameter `tuning_param`, I would expect `huber_param`, because that is the argument in the signature."
+  },
+  {
+   "id": "008",
+   "function": "continuous.consistent_impl.consistent_huber_score",
+   "text": "the Returns section says \"If `dims` is `None`\", I would expect \"if neither `reduce_dims` nor `preserve_dims` is supplied\", because there is no `dims` argument."
+  },
+  {
+   "id": "009",
+   "function": "continuous.consistent_impl.consistent_quantile_score",
+   "text": "the example uses g(x) = x**2 as the \"nondecreasing function g\", but x**2 decreases for x < 0, so I would expect a g such as x or x**3, because with x**2 the score can be negative and is not consistent on the real line."
+  },
+  {
+   "id": "010",
+   "function": "continuous.consistent_impl.consistent_quantile_score",
+   "text": "the Returns section refers to an argument `dims` (\"If `dims` is `None`\"), but the signature has only `reduce_dims` and `preserve_dims`, so it should name those."
+  },
+  {
+   "id": "011",
+   "function": "continuous.correlation.correlation_impl.pearsonr",
+   "text": "`preserve_dims='all'` is said to give \"the absolute error at each point\", but a correlation function should not return errors, and Pearson's r is undefined for a single pair (zero variance), so this text appears copied from an error metric."
+  },
+  {
+   "id": "012",
+   "function": "continuous.correlation.correlation_impl.pearsonr",
+   "text": "Raises says preserving all dimensions is a ValueError, but the `preserve_dims` description says 'all' is allowed and returns a result shaped like the forecast; I would expect only the ValueError, since r needs more than one point."
+  },
+  {
+   "id": "013",
+   "function": "continuous.correlation.correlation_impl.pearsonr",
+   "text": "the summary says the function works \"between two xarray DataArrays\", but the Raises section and `XarrayLike` signature indicate Datasets are accepted too, so the summary should say so."
+  },
+  {
+   "id": "014",
+   "function": "continuous.correlation.correlation_impl.spearmanr",
+   "text": "`preserve_dims` says 'all' allows all dimensions to be preserved, but Raises says preserving all dimensions raises ValueError; I would expect the 'all' sentence to be removed, since a correlation needs at least one reduced dimension."
+  },
+  {
+   "id": "015",
+   "function": "continuous.hydro_impl.kge",
+   "text": "the example builds latitude `weights` that are never used, I would expect them to be removed, because the notes say the function takes no weights and readers may think the results are area-weighted."
+  },
+  {
+   "id": "016",
+   "function": "continuous.hydro_impl.nse",
+   "text": "the examples call nse(obs, fcst, ...), expected nse(fcst, obs, ...), because the signature puts fcst first and the printed values use the variance of the synthetic forecast (x0,y0 would be 0.585, not 0.7118)."
+  },
+  {
+   "id": "017",
+   "function": "continuous.hydro_impl.nse",
+   "text": "the pseudocode says n / 0 = -Inf if n == 0, expected -Inf if n != 0, because it contradicts the NaN line and the Raises section."
+  },
+  {
+   "id": "018",
+   "function": "continuous.hydro_impl.pbias",
+   "text": "the equation 100*sum(fcst - obs)/sum(obs) is given with Moriasi et al. (2007) as a reference, but I would expect that source's PBIAS to be 100*sum(obs - sim)/sum(obs), where positive means underestimation, so the sign is reversed and the docs should say so."
+  },
+  {
+   "id": "019",
+   "function": "continuous.hydro_impl.pbias",
+   "text": "the documentation says np.inf is returned where the mean of obs is 0, but by the equation a negative bias over zero gives -inf and a zero bias over zero gives NaN."
+  },
+  {
+   "id": "020",
+   "function": "continuous.interval_impl.interval_score",
+   "text": "the under-prediction penalty uses 1(y < q_u), I would expect 1(y > q_u), because Gneiting & Raftery penalise observations above the upper quantile and (y - q_u) would otherwise give a negative penalty."
+  },
+  {
+   "id": "021",
+   "function": "continuous.interval_impl.interval_score",
+   "text": "alpha is called the \"confidence level\" equal to 1 - interval_range, I would expect \"significance (non-coverage) level\", because interval_range is itself described as the confidence level."
+  },
+  {
+   "id": "022",
+   "function": "continuous.interval_impl.interval_score",
+   "text": "preserve_dims=\"all\" is said to give \"the quantile score at each point\", I would expect the interval score and its penalty components, because that is what this function returns."
+  },
+  {
+   "id": "023",
+   "function": "continuous.interval_impl.quantile_interval_score",
+   "text": "`preserve_dims=\"all\"` is said to give \"the quantile score at each point\", I would expect \"the quantile interval score\", because that is what this function computes and the quantile score is a different quantity."
+  },
+  {
+   "id": "024",
+   "function": "continuous.interval_impl.quantile_interval_score",
+   "text": "the Returns section says the Dataset has the dimensions specified in `dims`, I would expect a reference to `reduce_dims`/`preserve_dims`, because the signature has no `dims` argument."
+  },
+  {
+   "id": "025",
+   "function": "continuous.quantile_loss_impl.quantile_score",
+   "text": "the Returns section refers to dimensions \"specified in `dims`\" and to `dims` being `None`, I would expect `reduce_dims`/`preserve_dims`, because the signature has no `dims` argument."
+  },
+  {
+   "id": "026",
+   "function": "continuous.standard_impl.mse",
+   "text": "\"Returns\" says the result is the \"mean absolute error\", I would expect \"mean squared error\", because the function name, summary and equation all square the differences."
+  },
+  {
+   "id": "027",
+   "function": "continuous.standard_impl.mse",
+   "text": "\"Returns\" says a single number with all dimensions reduced, followed by a dangling \"Otherwise:\", I would expect the single number to be conditional on neither reduce_dims nor preserve_dims being given, because both arguments allow dimensions to be kept."
+  },
+  {
+   "id": "028",
+   "function": "continuous.standard_impl.multiplicative_bias",
+   "text": "\"Will return a np.inf where the mean of obs is 0\" is stated without qualification; I would expect NaN when the mean of fcst is also 0 and -inf when it is negative, because that is how 0/0 and negative/0 are defined."
+  },
+  {
+   "id": "029",
+   "function": "continuous.standard_impl.percent_within_x",
+   "text": "the description says values are within the threshold \"(plus an optional tolerance)\", but I would expect no mention of one, since neither the signature nor the equations have a tolerance parameter."
+  },
+  {
+   "id": "030",
+   "function": "continuous.standard_impl.percent_within_x",
+   "text": "the summary says it computes the \"proportion\" of forecasts, but I would expect \"percentage\", because the equations multiply by 100 and the range is [0, 100]."
+  },
+  {
+   "id": "031",
+   "function": "continuous.standard_impl.rmse",
+   "text": "\"Returns\" says a single number with all dimensions reduced, then \"Otherwise\" without any condition; I would expect \"if no dimensions are preserved, a single number; otherwise ...\", because the condition for the first case is missing."
+  },
+  {
+   "id": "032",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "potential energy is stated as (1/g) times the integral of z_s*Phi_s, but I expect p_s*Phi_s (Trenberth et al. 2002), because z_s is itself the surface geopotential, the product does not give energy, and surface pressure would go unused."
+  },
+  {
+   "id": "033",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "Returns is stated as a 2D array of time series, I would expect extra level or latitude and longitude dimensions to be documented, because preserve_vertical and preserve_horizontal keep them."
+  },
+  {
+   "id": "034",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "preserve_vertical is said to apply \"area weighting\" in the vertical, I would expect pressure-thickness (dp/g) weighting, because pressure levels have no area."
+  },
+  {
+   "id": "035",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "Kinetic (vertical) = int w^2/2 on pressure levels, but I expect no such term in a hydrostatic budget (or w explicitly in m/s), because pressure-level vertical velocity is usually in Pa/s, which does not give J/kg."
+  },
+  {
+   "id": "036",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "Internal uses C_pd(1-q) + C_pv q even though liquid and ice fractions are accepted, but I expect dry fraction 1-q-q_l-q_i plus condensate heat capacities, because otherwise condensate is counted as dry air."
+  },
+  {
+   "id": "037",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "the integrals use dΩ dp with no 1/g, I would expect dΩ dp/g, because the mass element is dp dΩ/g and without it the results are not energy exchange rates in watts."
+  },
+  {
+   "id": "038",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "preserve_vertical says \"area weighting\" in the vertical, I would expect pressure-thickness (dp) weighting, because levels have no area."
+  },
+  {
+   "id": "039",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "the return is described as a \"2D array\" time series, I would expect a description of four named terms whose dimensions depend on the preserve and reduce_time options, because four exchanges are computed."
+  },
+  {
+   "id": "040",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "z - zs is assigned to kinetic-internal exchange and zs to kinetic-potential exchange, but I would expect the Taylor (2011) internal energy exchange to involve the pressure-work term (RT omega/p), because u.grad(z) on pressure levels does not by itself separate internal from potential energy."
+  },
+  {
+   "id": "041",
+   "function": "pandas.continuous.mae",
+   "text": "the Returns section says a pandas.Series is returned, but the example shows np.float64, so I would expect the return type to be documented as a float scalar."
+  },
+  {
+   "id": "042",
+   "function": "pandas.continuous.mse",
+   "text": "the Returns section says a pandas.Series containing one number, but the example shows np.float64; I would expect the documented return type to be a float scalar, since all dimensions are reduced."
+  },
+  {
+   "id": "043",
+   "function": "pandas.continuous.rmse",
+   "text": "the Returns section states a pandas.Series containing one number, but the example returns np.float64; I would expect the return type to be documented as a float scalar, since all dimensions are reduced."
+  },
+  {
+   "id": "044",
+   "function": "pandas.continuous.rmse",
+   "text": "the summary says \"from xarray or pandas objects\", but the arguments and import path are pandas-only; I would expect it to mention pandas only, with xarray users directed to scores.continuous.rmse."
+  },
+  {
+   "id": "045",
+   "function": "plotdata.rev_impl.relative_economic_value",
+   "text": "cost_loss_ratios may lie anywhere in [0, 1] including the endpoints, but I would expect (0, 1) or a stated result at 0 and 1, because the equation's denominator min(a, obar) - obar*a is zero there."
+  },
+  {
+   "id": "046",
+   "function": "plotdata.rev_impl.relative_economic_value_from_rates",
+   "text": "Raises and Returns name the dimension 'cost_loss_ratio', but it should be the value of cost_loss_dim, because Args makes the output dimension name configurable."
+  },
+  {
+   "id": "047",
+   "function": "plotdata.rev_impl.relative_economic_value_from_rates",
+   "text": "Raises says a ValueError occurs if a 'cost_loss_ratio' dimension exists, but the cost_loss_dim argument is configurable; I would expect it to refer to the dimension named by cost_loss_dim, as the argument description implies."
+  },
+  {
+   "id": "048",
+   "function": "probability.auc_impl.roc_auc",
+   "text": "AUC is stated to equal the probability that an event's forecast is higher than a non-event's; I would expect P(higher) + 0.5 * P(tied), because the documented average ranking gives ties half credit."
+  },
+  {
+   "id": "049",
+   "function": "probability.brier_impl.brier_score",
+   "text": "with preserve_dims='all' \"the errors will be the absolute error at each point\", I would expect the squared error, because the documented equation is (forecast - observed)^2."
+  },
+  {
+   "id": "050",
+   "function": "probability.brier_impl.brier_score",
+   "text": "the equation is cited to Brier (1950), but that paper sums squared errors over all categories, so I would expect twice this value for binary events (range 0 to 2) or a note that this is the half Brier score."
+  },
+  {
+   "id": "051",
+   "function": "probability.brier_impl.brier_score_for_ensemble",
+   "text": "preserve_dims='all' is said to give \"the absolute error at each point\" in the shape of the forecast, with forecast and observed dimensions matching precisely; I would expect the Brier score per point, without the ensemble dimension and with a threshold dimension, since obs has no ensemble dimension and the documented score is a squared error with an optional correction."
+  },
+  {
+   "id": "052",
+   "function": "probability.brier_impl.brier_score_for_ensemble",
+   "text": "`preserve_dims='all'` says the result has the same shape as the forecast and forecast and observed dimensions must match precisely, I would expect the ensemble dimension to be removed and a threshold dimension added, because the score is computed across members and `obs` has no member dimension in the examples."
+  }
+ ],
+ "scores-open": [
+  {
+   "id": "001",
+   "function": "categorical.multicategorical_impl.seeps",
+   "text": "missing climatology (NaN light_heavy_threshold) where fcst and obs are both dry, should the score be 0 (the threshold is not needed) or NaN (the point is excluded)?"
+  },
+  {
+   "id": "002",
+   "function": "categorical.risk_matrix_impl.risk_matrix_score",
+   "text": "NaN observations are allowed, but should a NaN in one severity category make that whole forecast case NaN (and so be left out of the mean), or should only that category's terms be dropped?"
+  },
+  {
+   "id": "003",
+   "function": "continuous.consistent_impl.consistent_expectile_score",
+   "text": "a NaN in fcst or obs could be skipped in the mean or make the reduced result NaN; which should happen?"
+  },
+  {
+   "id": "004",
+   "function": "continuous.consistent_impl.consistent_huber_score",
+   "text": "missing values in fcst or obs: should a NaN pair be skipped when averaging, or should it make the mean NaN?"
+  },
+  {
+   "id": "005",
+   "function": "continuous.consistent_impl.consistent_quantile_score",
+   "text": "a NaN in some forecast or observation values could be skipped in the mean or make the mean NaN; which should a reduced score do?"
+  },
+  {
+   "id": "006",
+   "function": "continuous.consistent_impl.consistent_quantile_score",
+   "text": "with `weights` and no dimension reduced (preserve_dims=\"all\"), should each pointwise score be multiplied by its weight or returned unweighted?"
+  },
+  {
+   "id": "007",
+   "function": "continuous.correlation.correlation_impl.pearsonr",
+   "text": "missing values: when some points are NaN in `fcst` or `obs`, should those pairs be dropped (from both means and all sums) or should the result for that sample be NaN?"
+  },
+  {
+   "id": "008",
+   "function": "continuous.flip_flop_impl.flip_flop_index",
+   "text": "the range term for angular data spread around more than half the circle is not defined; should max - min be the smallest arc containing all directions, or the extent swept by the successive turns?"
+  },
+  {
+   "id": "009",
+   "function": "continuous.flip_flop_impl.flip_flop_index",
+   "text": "the treatment of a NaN within a sequence is not stated; should the index be NaN, or be computed from the remaining points?"
+  },
+  {
+   "id": "010",
+   "function": "continuous.hydro_impl.nse",
+   "text": "with weights, is the obs mean in the denominator weighted or unweighted?"
+  },
+  {
+   "id": "011",
+   "function": "continuous.hydro_impl.nse",
+   "text": "with is_angular=True, is the obs mean arithmetic or circular, and is the obs-minus-mean difference wrapped?"
+  },
+  {
+   "id": "012",
+   "function": "continuous.hydro_impl.pbias",
+   "text": "a NaN in only one of fcst or obs at some point could drop that pair from both sums or only from the sum where it appears; should the numerator and denominator use only jointly valid pairs?"
+  },
+  {
+   "id": "013",
+   "function": "continuous.interval_impl.interval_score",
+   "text": "handling of NaN in obs or forecasts is not stated; should NaN points be skipped or propagated, and should the width penalty still count a point whose observation is missing?"
+  },
+  {
+   "id": "014",
+   "function": "continuous.interval_impl.interval_score",
+   "text": "handling of NaN in forecasts or observations is not stated; should such points be dropped from all components and the total together, dropped per component, or make the mean NaN?"
+  },
+  {
+   "id": "015",
+   "function": "continuous.interval_impl.quantile_interval_score",
+   "text": "how a NaN observation with valid forecasts is treated, since the width needs no observation but the penalties do; should that point be dropped from every component and the total, or still count towards the mean interval width?"
+  },
+  {
+   "id": "016",
+   "function": "continuous.interval_impl.quantile_interval_score",
+   "text": "A missing obs leaves the width computable but the other penalties unknown; should every component and total be averaged over the same complete cases, or may the width include that point?"
+  },
+  {
+   "id": "017",
+   "function": "continuous.quantile_loss_impl.quantile_score",
+   "text": "handling of NaN in fcst or obs is not stated; should missing pairs be skipped in the mean or should NaN propagate to the result?"
+  },
+  {
+   "id": "018",
+   "function": "continuous.quantile_loss_impl.quantile_score",
+   "text": "with weights and no reduced dimension (preserve_dims=\"all\"), should each point be the unweighted score or the score multiplied by its weight?"
+  },
+  {
+   "id": "019",
+   "function": "continuous.standard_impl.additive_bias",
+   "text": "a NaN in fcst or obs could be skipped (mean of the remaining pairs) or propagated to the result, so which should happen?"
+  },
+  {
+   "id": "020",
+   "function": "continuous.standard_impl.mae",
+   "text": "NaN in fcst or obs may be skipped or may propagate to the score; which should mae do?"
+  },
+  {
+   "id": "021",
+   "function": "continuous.standard_impl.mean_error",
+   "text": "NaN in fcst or obs is not addressed, so should the mean skip incomplete pairs (N counts only valid pairs) or return NaN?"
+  },
+  {
+   "id": "022",
+   "function": "continuous.standard_impl.mean_error",
+   "text": "fcst and obs whose coordinate labels only partly overlap, should the score use just the shared labels or reject the inputs when preserve_dims is not 'all'?"
+  },
+  {
+   "id": "023",
+   "function": "continuous.standard_impl.mse",
+   "text": "NaN in fcst or obs, should those pairs be skipped (n counting only valid pairs) or should the NaN propagate to the result?"
+  },
+  {
+   "id": "024",
+   "function": "continuous.standard_impl.mse",
+   "text": "fcst and obs with only partly overlapping coordinate labels when dimensions are reduced, should the score use just the shared labels or should this be an error?"
+  },
+  {
+   "id": "025",
+   "function": "continuous.standard_impl.multiplicative_bias",
+   "text": "When a value is missing (NaN) in only one of fcst or obs, should that pair be dropped from both means, or should each mean skip only its own missing values?"
+  },
+  {
+   "id": "026",
+   "function": "continuous.standard_impl.rmse",
+   "text": "NaN in fcst or obs is not addressed, so should missing pairs be skipped in the mean or should they make the result NaN?"
+  },
+  {
+   "id": "027",
+   "function": "continuous.standard_impl.rmse",
+   "text": "For fcst and obs with only partly overlapping coordinate labels outside preserve_dims=\"all\", should the score use the intersection or reject the inputs?"
+  },
+  {
+   "id": "028",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "units of the level coordinate and of w are not stated; is level in Pa or hPa (converted internally or not), and is w in m/s or a pressure velocity in Pa/s?"
+  },
+  {
+   "id": "029",
+   "function": "dynamics.energetics_impl.energy_components_lat_lon",
+   "text": "the equations omit condensate; when liquid or ice mass fractions are supplied, how should they enter the internal and latent energies (dry fraction, heat capacities, sign and size of the latent heat of fusion)?"
+  },
+  {
+   "id": "030",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "the unit of the level coordinate is not stated; is it hPa converted to Pa before integrating, or used as given?"
+  },
+  {
+   "id": "031",
+   "function": "dynamics.energetics_impl.energy_exchanges_lat_lon",
+   "text": "reduce_time says \"integrate\" over time; should this be a plain sum or a time integral, and if an integral, in seconds or another unit?"
+  },
+  {
+   "id": "032",
+   "function": "pandas.continuous.mae",
+   "text": "missing values in fcst or obs: should a pair containing NaN be skipped from both the sum and n, or should the result be NaN?"
+  },
+  {
+   "id": "033",
+   "function": "pandas.continuous.mae",
+   "text": "Series whose index labels are reordered or only partly overlap: should pairs be matched by label or by position, and what happens to unmatched labels?"
+  },
+  {
+   "id": "034",
+   "function": "pandas.continuous.mse",
+   "text": "missing values are not addressed; should a NaN in either series be dropped from the mean (and from n), or should the result be NaN?"
+  },
+  {
+   "id": "035",
+   "function": "pandas.continuous.mse",
+   "text": "pairing of series with differently ordered or partly overlapping indexes is not stated; should values be matched by index label or by position, and what happens to unmatched labels?"
+  },
+  {
+   "id": "036",
+   "function": "pandas.continuous.rmse",
+   "text": "missing values (NaN) in fcst or obs could be skipped or could make the result NaN; which is intended?"
+  },
+  {
+   "id": "037",
+   "function": "pandas.continuous.rmse",
+   "text": "Series with the same length but differently ordered or partly different indexes could be paired by label or by position; which is intended, and what happens to unmatched labels?"
+  },
+  {
+   "id": "038",
+   "function": "pandas.continuous.rmse",
+   "text": "missing values: should a pair containing NaN be dropped from the mean (and from n), or should the result be NaN?"
+  },
+  {
+   "id": "039",
+   "function": "plotdata.rev_impl.relative_economic_value",
+   "text": "a NaN in fcst or obs has no documented treatment; should that pair be dropped from H, F and the base rate together, should the result be NaN, or should an error be raised?"
+  },
+  {
+   "id": "040",
+   "function": "plotdata.rev_impl.relative_economic_value",
+   "text": "the names of the Dataset variables for probability_threshold_outputs and the equilibrium point are not stated; what should each be called?"
+  },
+  {
+   "id": "041",
+   "function": "probability.auc_impl.roc_auc",
+   "text": "the weighted AUC has no formula (the documented U and rank sum are unweighted), so should each event/non-event pair be weighted by the product of its two sample weights, or by some other rule?"
+  },
+  {
+   "id": "042",
+   "function": "probability.brier_impl.brier_score",
+   "text": "the treatment of NaN in fcst or obs is not stated, so should such pairs be left out of the mean or make the result NaN?"
+  },
+  {
+   "id": "043",
+   "function": "probability.brier_impl.brier_score",
+   "text": "how a missing forecast or observation affects an averaged score, so should the NaN pair be dropped from the mean (and its weight from the denominator) or make the result NaN?"
+  },
+  {
+   "id": "044",
+   "function": "probability.brier_impl.brier_score_for_ensemble",
+   "text": "NaN ensemble members: should they be dropped, so that m and i count only valid members at each coordinate, or should the score at that coordinate be NaN?"
+  },
+  {
+   "id": "045",
+   "function": "probability.brier_impl.brier_score_for_ensemble",
+   "text": "NaN observations: should the score at that point be NaN (and skipped in means), or should the comparison count as a non-event (y=0)?"
+  },
+  {
+   "id": "046",
+   "function": "probability.crps_impl.crps_for_ensemble",
+   "text": "a NaN ensemble member may be skipped (reducing M) or make that point's score NaN; which is intended?"
+  },
+  {
+   "id": "047",
+   "function": "probability.crps_impl.crps_for_ensemble",
+   "text": "the layout and labels of the include_components output are not given; what are they, so that under- and overforecast can be checked individually?"
+  },
+  {
+   "id": "048",
+   "function": "probability.crps_impl.crps_for_ensemble",
+   "text": "with neither reduce_dims nor preserve_dims given, the result could be averaged over all dimensions or kept per point; which is the default?"
+  },
+  {
+   "id": "049",
+   "function": "probability.crps_impl.tw_crps_for_ensemble",
+   "text": "NaN ensemble members or observations are ordinary in real data; should a NaN member be skipped (reducing M) or make that case's score NaN?"
+  },
+  {
+   "id": "050",
+   "function": "probability.crps_impl.tw_crps_for_ensemble",
+   "text": "with include_components=True, the component labels and the sign of the spread term are not given here; what are they?"
+  }
+ ]
+}
