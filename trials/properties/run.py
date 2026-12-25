@@ -91,11 +91,20 @@ def plant_all(root, package, names, out, *arms):
             row["sets"][key] = {"pass": len(good[key]), "of": len(real), "error": err}
         row["pass"] = max(len(g) for g in good.values())
         file, made = plant.mistakes(root, name)
+        if file and row["pass"]:                # an unchanged copy must give the same result
+            with tempfile.TemporaryDirectory() as tmp:
+                shutil.copytree(pathlib.Path(root, package), pathlib.Path(tmp, package),
+                                ignore=shutil.ignore_patterns("__pycache__"))
+                for key, path in files.items():
+                    if good[key]:
+                        now, _ = outcome(path, tmp, package)
+                        good[key] = {t for t in good[key] if now.get(t)}
+                        row["sets"][key]["pass"] = len(good[key])
         for kind, line, before, after, text in made:
             caught = {}
             with tempfile.TemporaryDirectory() as tmp:
                 shutil.copytree(pathlib.Path(root, package), pathlib.Path(tmp, package),
-                                ignore=shutil.ignore_patterns("__pycache__", "web", "dash"))
+                                ignore=shutil.ignore_patterns("__pycache__"))
                 pathlib.Path(tmp, file).write_text(text)
                 for key, path in files.items():
                     if good[key]:

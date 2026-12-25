@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.prediction.pvakkuadaptstore.PVLearningStore.milliseconds/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/pvakkuadaptstore.py
+
+The author said this is not settled by what it was given:
+  - the documentation does not say how sub-millisecond parts are handled; should a timestamp such as 00:00:00.000900 be truncated, floored or rounded to the nearest millisecond?

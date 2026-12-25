@@ -1,0 +1,39 @@
+1 agree, 11 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+  test_single_run_at_window_start
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_run_repeats_every_day
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_range_beyond_first_day_is_relative_to_start_slot
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_range_cuts_through_run
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_slot0_not_at_midnight
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_cycles_keep_minimum_gap
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_appliances_add_up
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_once_appliance_is_left_out
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_deadline_does_not_cap_following_days
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_window_follows_local_time_across_dst
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+  test_skip_planned_days_omits_only_the_planned_day
+    Failed: test setup: no field among ['consumption_wh', 'energy_wh']; fields are ['model', 'runs', 'separation', 'missing_runs', 'strict_rule', 'open_orders']
+
+The author said this is not settled by what it was given:
+  - the minimum gap between cycles may run from end to start or from start to start (these tests assume end to start); which is meant?
+  - "inside its time window" may require the whole run to fit or only its start; must a run finish before the window closes?

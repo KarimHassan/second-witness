@@ -1,0 +1,40 @@
+0 agree, 12 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.simulate.initial_state/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_single_battery_percent_is_converted_to_wh
+    ValueError: At least one inverter is required.
+
+  test_single_vehicle_without_batteries
+    ValueError: At least one inverter is required.
+
+  test_batteries_come_before_vehicles_in_given_order
+    ValueError: At least one inverter is required.
+
+  test_fractional_percentage
+    ValueError: At least one inverter is required.
+
+  test_range_of_initial_soc[0.0-0.0]
+    ValueError: At least one inverter is required.
+
+  test_range_of_initial_soc[1.0-120.0]
+    ValueError: At least one inverter is required.
+
+  test_range_of_initial_soc[100.0-12000.0]
+    ValueError: At least one inverter is required.
+
+  test_soc_is_relative_to_full_capacity_not_usable_window
+    ValueError: At least one inverter is required.
+
+  test_efficiencies_do_not_change_the_stored_energy
+    ValueError: At least one inverter is required.
+
+  test_first_slot_fraction_does_not_scale_the_state
+    ValueError: At least one inverter is required.
+
+  test_zero_capacity_battery_stores_nothing
+    ValueError: At least one inverter is required.
+
+  test_no_storages_gives_empty_state
+    ValueError: At least one inverter is required.
+
+The author named nothing that looks wrong or is left open.

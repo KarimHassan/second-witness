@@ -1,0 +1,57 @@
+0 agree, 17 disagree (tests saved in T/eos/old/akkudoktoreos.devices.models.inverter.solve_ac_for_charge_dc_energy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/inverter.py
+
+  test_constant_efficiency
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_rising_efficiency_solves_quadratic
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_falling_efficiency_takes_smaller_root
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_each_piece_of_multi_point_curve[140.0-200.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_each_piece_of_multi_point_curve[651.0-700.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_each_piece_of_multi_point_curve[1425.0-1500.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_smallest_solution_across_pieces
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_smallest_solution_within_one_piece
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[50.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[333.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[777.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[1234.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[2400.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_round_trip_satisfies_defining_equation[2999.0]
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_scales_with_rated_energy
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_inverter_index_selects_curve
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+  test_points_excludes_padding
+    numba.core.errors.TypingError: Failed in nopython mode pipeline (step: nopython frontend)
+
+The author said this is not settled by what it was given:
+  - the result when no AC energy within the curve's load range delivers dc_wh, such as a large charge request; should the end efficiency be held, or should the result be capped, infinite or an error?
+  - the layout of curve_x and curve_y is not stated (these tests assume [inverter, point] with efficiency as a fraction); is that the intended shape and unit?

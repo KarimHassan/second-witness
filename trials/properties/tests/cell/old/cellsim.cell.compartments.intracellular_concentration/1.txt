@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.compartments.intracellular_concentration/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/compartments.py
+
+The author said this is not settled by what it was given:
+  - τ is used but never defined, so its value is untested; how is it calculated from `perm` and `geom` (which permeability, area, volume and units)?

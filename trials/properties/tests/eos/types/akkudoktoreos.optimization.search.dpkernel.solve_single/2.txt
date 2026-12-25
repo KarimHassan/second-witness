@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.search.dpkernel.solve_single/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/dpkernel.py
+
+1 were skipped, so they say nothing: test_planning_behaviour_is_unverified
+
+The author said this is not settled by what it was given:
+  - `kern` is described only as "see K_*"; what are its entries, in what order, with what shapes, dtypes and units?
+  - what do the 4 columns of `values` (copied to `chosen`) mean, in what units and sign, and how do they enter the slot cost and state-of-charge change?

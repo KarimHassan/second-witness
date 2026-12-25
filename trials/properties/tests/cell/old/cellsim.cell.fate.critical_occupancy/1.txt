@@ -1,0 +1,38 @@
+1 agree, 10 disagree (tests saved in T/cell/old/cellsim.cell.fate.critical_occupancy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_growing_cells_with_strong_drug_give_positive_occupancy
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_reciprocal_occupancy_is_linear_in_maxkill
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_matches_closed_form_across_parameters[1.0-0.2-5.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_matches_closed_form_across_parameters[2.0-0.5-8.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_matches_closed_form_across_parameters[0.04-0.01-0.5]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_matches_closed_form_across_parameters[3.0-0.0-12.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_scaling_all_rates_leaves_occupancy_unchanged
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_shrinking_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_static_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_unstoppable_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+The author thinks this is stated wrongly. Check it first:
+  - None is returned only if E* >= 1, described as "at any occupancy"; I would expect None (or a flag) whenever theta* > 1, i.e. E* > tau/(1 + tau), because occupancy cannot exceed 1 and so such a bar can never be cleared.
+
+The author said this is not settled by what it was given:
+  - the CellFateParams field names and allowed ranges for c and tau are not given; what are they, so the closed form can be tested with chosen values instead of values inferred from outputs?

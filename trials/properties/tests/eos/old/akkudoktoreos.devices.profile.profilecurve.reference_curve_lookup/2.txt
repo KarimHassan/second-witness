@@ -1,0 +1,23 @@
+104 agree, 6 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/profilecurve.py
+
+  test_none_interpolation_requires_exact_breakpoint[-inf-0-clamp_to_nearest]
+    assert 4.0 is None
+
+  test_none_interpolation_requires_exact_breakpoint[inf-4-clamp_to_nearest]
+    assert 9.0 is None
+
+  test_none_interpolation_outside_curve_returns_none[-100.0-clamp_to_nearest]
+    assert 4.0 is None
+
+  test_none_interpolation_outside_curve_returns_none[-2.5-clamp_to_nearest]
+    assert 4.0 is None
+
+  test_none_interpolation_outside_curve_returns_none[10.5-clamp_to_nearest]
+    assert 9.0 is None
+
+  test_none_interpolation_outside_curve_returns_none[1000.0-clamp_to_nearest]
+    assert 9.0 is None
+
+The author said this is not settled by what it was given:
+  - the documentation does not define the interpolation modes other than NONE or the out-of-range behaviors other than REJECT, so their numeric results are untested; what value should each one return?

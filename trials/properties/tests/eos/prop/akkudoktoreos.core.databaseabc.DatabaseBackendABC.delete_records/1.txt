@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.core.databaseabc.DatabaseBackendABC.delete_records/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/databaseabc.py
+
+10 could not run, so they say nothing: test_delete_single_existing_key, test_delete_all_keys, test_delete_missing_key_returns_zero, test_delete_counts_only_existing_keys, test_delete_duplicate_key_counted_once
+
+The author said this is not settled by what it was given:
+  - after open(namespace="x"), does namespace=None in delete_records mean "x" (the default) or the root namespace, since the class documentation says "default/root"?

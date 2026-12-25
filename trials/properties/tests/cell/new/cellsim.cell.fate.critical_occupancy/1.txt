@@ -1,0 +1,35 @@
+1 agree, 10 disagree (tests saved in T/cell/new/cellsim.cell.fate.critical_occupancy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_growing_cells_with_strong_kill_give_finite_positive_occupancy
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_reciprocal_occupancy_is_linear_in_maxkill
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_recovered_tau_and_c_do_not_depend_on_rates
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_closed_form_at_held_out_point
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_time_unit_rescaling_leaves_occupancy_unchanged
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_occupancy_falls_as_maxkill_grows
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_occupancy_rises_as_proliferation_grows
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_occupancy_falls_as_basal_death_grows
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_shrinking_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_unstoppable_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+The author thinks this is stated wrongly. Check it first:
+  - None is returned only if E* >= 1, described as "can never stop these cells, at any occupancy"; I would expect None whenever E* > tau/(1+tau), because occupancy cannot exceed 1 and otherwise theta* = E*/(tau*(1-E*)) comes out above 1.

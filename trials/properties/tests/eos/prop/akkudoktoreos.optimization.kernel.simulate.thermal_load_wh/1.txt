@@ -1,0 +1,7 @@
+2 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.kernel.simulate.thermal_load_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+1 were skipped, so they say nothing: test_thermal_load_wh_values_are_not_verified
+
+The author said this is not settled by what it was given:
+  - the fields, units and shapes of PlanningProblem and ThermalResult are not given; which of them hold the horizon, the slot length and each thermal device's electrical power or energy?

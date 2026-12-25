@@ -1,0 +1,5 @@
+22 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.prediction.interpolator.SelfConsumptionProbabilityInterpolator.calculate_self_consumption/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/interpolator.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns: Self-consumption rate as a float", I would expect "Probability that the minute load is <= pv_power_w, in [0, 1]", because the same docstring says the result is not a self-consumption ratio.

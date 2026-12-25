@@ -1,0 +1,5 @@
+31 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.objective.best_uncovered_prices/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the value for a slot whose future load is entirely covered by the stored energy is not stated; should it be 0, NaN, the lowest future price or something else?

@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.models.thermal.run_thermal/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/thermal.py
+
+The author said this is not settled by what it was given:
+  - the contents of `data` and the equations for temperature, electric energy, run share and the operating table are not given; what are the D_* entries, their shapes and units, and how are the results calculated from them?
+  - "the 1-based slot" could count from the start of the horizon or from `start_slot`; which is returned when `start_slot` is greater than 0?

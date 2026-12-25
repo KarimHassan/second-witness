@@ -1,0 +1,34 @@
+0 agree, 10 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.terminalvalue.highest_soc_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+  test_single_battery_below_ceiling_returns_ceiling
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_single_battery_at_ceiling_returns_ceiling
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_single_battery_above_ceiling_adds_excess
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_two_batteries_both_below_ceiling
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_two_batteries_both_above_ceiling
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_headroom_of_one_battery_does_not_offset_excess_of_another
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_three_batteries_mixed
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_battery_order_does_not_matter
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_result_follows_starting_energy_only_above_ceiling
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+  test_result_is_finite_scalar
+    Failed: Test setup: unrecognised StorageParams fields ['capacity_wh', 'initial_soc_pct', 'min_soc_pct', 'max_soc_pct', 'charging_efficiency', 'discharging_efficiency', 'max_charge_power_w', 'max_discharge_power_w', 'lcos_per_kwh', 'charge_rates', 'peak_shaving', 'charge_power_step_w', 'charge_power_limit_w_by_soc', 'discharge_power_limit_w_by_soc', 'charging_efficiency_curve', 'discharging_efficiency_curve', 'is_vehicle', 'available', 'discharge_floor_pct', 'full_charge_hold_slots']
+
+The author named nothing that looks wrong or is left open.

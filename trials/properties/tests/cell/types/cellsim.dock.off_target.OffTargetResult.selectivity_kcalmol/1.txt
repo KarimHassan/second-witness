@@ -1,0 +1,49 @@
+1 agree, 13 disagree (tests saved in T/cell/types/cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/off_target.py
+
+  test_selectivity_none_for_single_entry
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_is_a_float_for_two_entries
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_magnitude_for_two_entries
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_magnitude_for_three_entries_uses_two_strongest
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_ignores_entry_insertion_order
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_is_order_invariant_across_all_permutations
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_zero_when_two_strongest_are_tied
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_magnitude_with_positive_delta_g_values
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_magnitude_spanning_zero
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_sign_is_consistent_between_panels
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_agrees_with_first_two_of_sorted_by_affinity
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_does_not_mutate_entries
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_is_repeatable
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+The author thinks this is stated wrongly. Check it first:
+  - selectivity is defined as ΔG(best) − ΔG(second-best) while sorted_by_affinity defines the best binder as the lowest (most negative) ΔG, so a selective ligand yields a negative number, contradicting "Positive = the best target is preferentially bound"; one of the two statements must flip sign (the difference should be ΔG(second-best) − ΔG(best)).
+  - the name selectivity_kcalmol and the phrase "preferentially bound" describe a binding-preference ratio, but a difference of two ΔG values in kcal/mol is a free-energy gap, not a selectivity ratio; the ratio would be exp(ΔΔG/RT) and is unitless.
+
+The author said this is not settled by what it was given:
+  - whether "best" means the strongest binder anywhere in the panel or a designated on-target entry — the formula implies the former, but "the best target vs the next best off-target" implies the latter, and the two differ whenever an off-target out-binds the intended target.
+  - which field of an entry holds the ΔG that this method reads, and in what unit it is stored — the docstring says kcal/mol in the method name but never states the entry attribute or that entries are required to be in kcal/mol.

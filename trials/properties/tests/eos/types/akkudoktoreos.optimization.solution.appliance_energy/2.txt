@@ -1,0 +1,18 @@
+0 agree, 4 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.solution.appliance_energy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+  test_idle_appliance_uses_no_energy[3600]
+    ValueError: At least one inverter is required.
+
+  test_idle_appliance_uses_no_energy[900]
+    ValueError: At least one inverter is required.
+
+  test_other_appliance_does_not_contribute[0]
+    ValueError: At least one inverter is required.
+
+  test_other_appliance_does_not_contribute[1]
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - the documentation given does not define the energy profile of a cycle or of a run in progress (ApplianceParams, AppliancePlanInput), so which fields set the Wh of each slot, and how are overlaps or runs past the horizon counted?
+  - with first_slot_fraction below 1, is an appliance's energy in slot 0 reduced to the part still ahead, or reported for the whole slot?

@@ -1,0 +1,40 @@
+25 agree, 12 disagree (tests saved in T/eos/old/akkudoktoreos.core.databaseabc.DatabaseBackendABC.delete_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/databaseabc.py
+
+  test_delete_single_record[NoDB]
+    AssertionError: assert 0 == 1
+
+  test_delete_all_records[NoDB]
+    AssertionError: assert 0 == 3
+
+  test_delete_missing_key_counts_zero[NoDB]
+    AssertionError: assert {} == {b'k1': b'v1'... b'k3': b'v3'}
+
+  test_delete_mixed_existing_and_missing[NoDB]
+    AssertionError: assert 0 == 2
+
+  test_delete_duplicate_keys_counts_record_once[NoDB]
+    AssertionError: assert 0 == 1
+
+  test_delete_twice_second_call_counts_zero[NoDB]
+    AssertionError: assert 0 == 1
+
+  test_delete_accepts_generator[NoDB]
+    assert 0 == 2
+
+  test_delete_no_keys[NoDB]
+    AssertionError: assert {} == {b'k1': b'v1'... b'k3': b'v3'}
+
+  test_delete_in_explicit_namespace_leaves_others[NoDB]
+    AssertionError: assert 0 == 1
+
+  test_delete_without_namespace_uses_default[NoDB]
+    AssertionError: assert 0 == 1
+
+  test_delete_key_only_in_other_namespace_counts_zero[NoDB]
+    AssertionError: assert {} == {b'only_a': b'v'}
+
+  test_delete_preserves_metadata[NoDB]
+    AssertionError: assert 0 == 3
+
+The author named nothing that looks wrong or is left open.

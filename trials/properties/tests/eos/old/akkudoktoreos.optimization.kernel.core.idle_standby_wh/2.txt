@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.kernel.core.idle_standby_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/core.py
+
+The author said this is not settled by what it was given:
+  - the layout of i_fields, grid_factor and discharged_raw is undocumented; which fields hold the battery link and standby power, and are the two float arrays indexed by inverter or by battery?
+  - the meaning of scale and the formula for the result are undocumented; is it the sum over idle inverters of standby power [W] * slot_h * scale, or is scale applied differently?

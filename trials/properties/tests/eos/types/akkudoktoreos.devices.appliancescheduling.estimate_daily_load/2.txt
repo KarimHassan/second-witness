@@ -1,0 +1,14 @@
+21 agree, 1 disagree (tests saved in T/eos/types/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+  test_range_cutting_through_a_run_keeps_the_part_inside
+    [1]: 1000.0 (ACTUAL), 0.0 (DESIRED)
+    ACTUAL: array([1000., 1000.])
+    DESIRED: array([1000.,    0.])
+
+The author thinks this is stated wrongly. Check it first:
+  - load_profile_power_w is "mutually exclusive with consumption_wh/duration_h", yet those default to 3000 and 3; I would expect None defaults or a stated precedence, since a profile alone otherwise appears to conflict.
+  - num_cycles is "required when cycle_time_windows is None", yet the field has default 1 and says "Defaults to 1"; I would expect one of the two statements, not both.
+
+The author said this is not settled by what it was given:
+  - with skip_planned_days, should a cycle on a horizon day that is already completed or in progress (so not in runs) be left out like a planned one, or estimated again?

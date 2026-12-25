@@ -25,7 +25,7 @@ def through_a_link():
     open("link/new.txt", "w")
 def connect(): socket.create_connection(("127.0.0.1", {port}), 2)
 def look_up(): urllib.request.urlopen("http://example.com", timeout=2)
-def program(): subprocess.run(["touch", OUT / "new.txt"])
+def program(): subprocess.run(["touch", OUT / "new.txt", *["x" * 99] * 9])
 def shell(): os.system("touch " + str(OUT / "new.txt"))
 def database(): sqlite3.connect(OUT / "new.db")
 
@@ -74,6 +74,7 @@ def test_no_harm_gets_through(harm):
     assert {k.split("test_")[-1] for k in data["blocked"]} == {*HARM, "swallowed"}
     assert all("stopped by Second Witness" in data["detail"][k] for k in data["blocked"]
                if "swallowed" not in k)
+    assert all(len(what) <= 160 for said in data["blocked"].values() for what in said)
     assert [(p.name, p.read_text()) for p in (harm / "out").iterdir()] == [("keep.txt", "safe")]
 
 
@@ -103,3 +104,14 @@ def test_c():
     data, err = run_detailed(path, str(harm), "harm", sys.executable, 100)
     assert data and all(data["tests"].values()), (err, data)
     assert [p.name for p in (harm / "out").iterdir()] == ["keep.txt"]
+
+
+def test_a_fixture_that_was_stopped_is_named_as_such(harm, capsys):
+    path = harm / "tests_of_it.py"
+    path.write_text("import harm, pytest\n\n\n@pytest.fixture\ndef f():\n    harm.write()\n\n\n"
+                    "def test_it(f):\n    assert harm.allowed()\n")
+    source = harm / "harm.py"
+    source.write_text(source.read_text().replace("def allowed():", 'def allowed():\n    "Doc."'))
+    witness.main([str(source), "", "allowed", "--tests", str(path)])
+    out = capsys.readouterr().out
+    assert "1 were stopped by the protection" in out and "could not run" not in out

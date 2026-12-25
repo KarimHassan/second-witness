@@ -1,0 +1,9 @@
+18 agree, 1 disagree (tests saved in T/cell/types/cellsim.cell.partitioning.neutral_fraction_polyprotic/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_adding_a_second_protonation_site_lowers_the_neutral_fraction
+    assert 0.0015823852808017238 == 0.0015821341 ± 1.6e-09
+
+The author said this is not settled by what it was given:
+  - the quoted "~2.3e5x lysosomal accumulation" for chloroquine has no
+  - the successive product Pi_{i<=k} makes Z depend on the order of

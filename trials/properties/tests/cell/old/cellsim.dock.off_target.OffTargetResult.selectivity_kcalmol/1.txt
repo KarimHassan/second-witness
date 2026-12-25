@@ -1,0 +1,44 @@
+1 agree, 12 disagree (tests saved in T/cell/old/cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/off_target.py
+
+  test_two_entries_magnitude_is_gap_between_best_and_second_best
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_magnitude_does_not_depend_on_input_order
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_only_two_strongest_entries_are_used
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_weaker_entries_do_not_change_the_value
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_unsorted_mixed_values_pick_the_two_lowest
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_all_positive_delta_g_values
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_tied_best_and_second_best_gives_zero
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_single_entry_has_no_second_best
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_returns_a_finite_real_number
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_repeated_calls_are_stable_and_do_not_mutate_entries
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_small_gap_is_preserved_not_rounded_away
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+  test_large_gap_between_two_entries
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'ok'
+
+The author thinks this is stated wrongly. Check it first:
+  - selectivity is defined as ΔG(best) − ΔG(second-best) while sorted_by_affinity states ΔG ascending means strongest binder first, so a genuinely selective best binder gives a negative number, contradicting "Positive = the best target is preferentially bound"; one of the two statements must be reversed (either second-best − best, or descending ΔG).
+
+The author said this is not settled by what it was given:
+  - the sign convention of the returned value — should selectivity_kcalmol return the signed difference as literally written, or the positive magnitude of the top-two ΔG gap that the "Positive = preferentially bound" sentence implies?

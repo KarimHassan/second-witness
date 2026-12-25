@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.disposition.DispositionTimeCourse.time_to_fraction_of_steady_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/disposition.py
+
+The author said this is not settled by what it was given:
+  - when the target is crossed between two samples, should the result be the first sampled time at or above it, or an interpolated crossing time?
+  - when free starts above the target and falls towards steady state, does "reaches" mean the first sample at or above the target (the initial time) or arrival at the target from above?

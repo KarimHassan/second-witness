@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.Objective.vehicle_value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+1 were skipped, so they say nothing: test_vehicle_value_behaviour
+
+The author said this is not settled by what it was given:
+  - "see stored_energy_value" is not accompanied by that definition, so what are the formula, columns and units (Wh basis, EUR sign) of the returned rows?
+  - "The energy counts at vehicle_deadline" does not say how the deadline affects the result, so which stored energy and value steps apply at a deadline slot compared with the horizon end?

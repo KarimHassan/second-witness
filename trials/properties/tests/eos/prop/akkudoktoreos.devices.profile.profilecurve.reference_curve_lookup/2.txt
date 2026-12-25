@@ -1,0 +1,13 @@
+65 agree, 2 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/profilecurve.py
+
+  test_none_interpolation_off_breakpoint_returns_none[0.5-clamp_to_nearest]
+    assert 10.0 is None
+
+  test_none_interpolation_off_breakpoint_returns_none[9.0-clamp_to_nearest]
+    assert -4.0 is None
+
+12 were skipped, so they say nothing: test_clamp_outside_curve_returns_end_value[-5.0-10.0-linear], test_clamp_outside_curve_returns_end_value[-5.0-10.0-nearest], test_clamp_outside_curve_returns_end_value[0.999-10.0-linear], test_clamp_outside_curve_returns_end_value[0.999-10.0-nearest], test_clamp_outside_curve_returns_end_value[8.001--4.0-linear]
+
+The author said this is not settled by what it was given:
+  - the documentation does not list or define the interpolation modes other than NONE or the out-of-range behaviors other than REJECT; what value does each one return (for steps, which neighbor; for extrapolation, which slope)?

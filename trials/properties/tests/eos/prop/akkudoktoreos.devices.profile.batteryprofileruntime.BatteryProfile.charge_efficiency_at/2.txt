@@ -1,0 +1,8 @@
+7 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.charge_efficiency_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the Attributes list omits efficiency_reference_capacity_wh and scale_efficiency_curves, I would expect both to be documented, because their names indicate they can affect efficiency queries.
+
+The author said this is not settled by what it was given:
+  - effect of scale_efficiency_curves=True, how should efficiency_reference_capacity_wh and nominal_capacity_wh change the queried C-rate or the returned efficiency?

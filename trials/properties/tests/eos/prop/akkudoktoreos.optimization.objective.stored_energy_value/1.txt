@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.stored_energy_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the columns of `segments` are not defined, so no nonzero value can be tested; what are the N_VALUE_COLUMNS columns, in which order and units (range bounds or widths in Wh, value in EUR/Wh, EUR/kWh or EUR per range)?
+  - the valuation rule is not stated for energy partly inside a range or outside all ranges; is the value accumulated pro rata over the ranges, and what counts below the first range, in gaps and above the last one?

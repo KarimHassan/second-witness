@@ -1,0 +1,42 @@
+0 agree, 12 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.Objective.vehicle_value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+  test_vehicle_value_has_no_rows_with_default_settings
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_with_explicit_none_target
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_for_every_vehicle_without_target[0]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_for_every_vehicle_without_target[1]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_for_every_vehicle_without_target[2]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_at_any_state_of_charge[0.0]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_at_any_state_of_charge[35.0]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_at_any_state_of_charge[100.0]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_is_not_created_by_the_battery_terminal_value[FIXED]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_is_not_created_by_the_battery_terminal_value[AUTO]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_has_no_rows_with_partial_availability_and_first_slot
+    ValueError: At least one inverter is required.
+
+  test_vehicle_value_is_the_same_on_repeated_calls
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - the value returned with active value steps is only referred to `stored_energy_value`; what are its formula, units, row and column meanings, and shape?
+  - "(active) value steps" is not defined; which setting supplies the steps, and what makes a step active at `vehicle_deadline`?

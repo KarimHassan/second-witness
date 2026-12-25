@@ -1,0 +1,12 @@
+18 agree, 1 disagree (tests saved in T/cell/new/cellsim.cell.engine.ic50/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+  test_heterogeneity_is_what_drives_the_run_to_run_spread
+    assert 1.7782794100389223 <= 1.1
+
+The author thinks this is stated wrongly. Check it first:
+  - the second pass is "13 points across that bracket (1.1-fold steps)", but 12 steps of 1.1 span 1.1**12 = 3.138, slightly less than the 3.2-fold bracket the first pass leaves, so the refinement grid under-covers its own bracket; 14 points (1.1**13 = 3.45) or a 3.138-fold coarse step would be consistent.
+
+The author said this is not settled by what it was given:
+  - the 10-20 % and "below 1 %" figures name a "spread" with no statistic given — is it max/min, range over median, standard deviation over mean, or the IQR that cellsim.api.ic50_spread returns?
+  - "half kill" has no stated reference point — half of the untreated control's population at t_end_h, or half of the cells seeded at t=0?

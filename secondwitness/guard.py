@@ -50,6 +50,7 @@ def _outside(path, fd=-1, follow=False):
 
 
 def _stop(what):
+    what = what if len(what) < 160 else what[:157] + "..."
     BLOCKED.setdefault(_NOW[0], []).append(what)
     raise PermissionError(f"stopped by Second Witness: {what}. Tests run without a network or "
                           "other programs, and write only to a temporary folder. "

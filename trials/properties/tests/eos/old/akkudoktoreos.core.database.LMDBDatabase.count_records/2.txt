@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.core.database.LMDBDatabase.count_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+30 could not run, so they say nothing: test_empty_namespace_counts_zero, test_empty_namespace_with_bounds_counts_zero, test_half_open_range[None-None-5], test_half_open_range[d-None-4], test_half_open_range[None-h-3]
+
+The author named nothing that looks wrong or is left open.

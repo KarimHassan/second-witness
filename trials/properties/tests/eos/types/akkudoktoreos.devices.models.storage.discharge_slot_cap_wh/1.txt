@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.models.storage.discharge_slot_cap_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/storage.py
+
+The author said this is not settled by what it was given:
+  - the shapes, row and column meanings and units of `fields` and `tables`, and how `storage` indexes them, are not given; what layout should a caller supply?
+  - "raw discharge energy" and `scale` have no definition or formula (limits, efficiency, DC or delivered side); how is the returned Wh calculated from the inputs?

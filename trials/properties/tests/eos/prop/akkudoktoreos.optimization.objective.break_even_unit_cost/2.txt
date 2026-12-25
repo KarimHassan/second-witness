@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.break_even_unit_cost/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the "price at which the stored energy breaks even" has no formula; which efficiencies (charge, discharge, inverter) and wear costs does it include?
+  - the layout and units of battery_columns are not given; which entries hold the power and efficiencies of a battery, and what determines the slot's AC energy?

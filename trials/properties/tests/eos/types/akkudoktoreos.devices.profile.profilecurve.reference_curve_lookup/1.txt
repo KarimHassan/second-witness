@@ -1,0 +1,9 @@
+88 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/profilecurve.py
+
+The author thinks this is stated wrongly. Check it first:
+  - NONE interpolation returns None for any non-breakpoint, but CLAMP_TO_NEAREST returns the edge value outside the range; I would expect one to be stated as taking precedence, because they conflict for an outside query.
+  - OutOfRangeBehavior applies to queries "outside the axis range but inside cutoffs", but this function takes no cutoffs; I would expect it to apply to every query outside x, or a cutoff parameter.
+
+The author said this is not settled by what it was given:
+  - "exact breakpoint" for NONE interpolation: should a query differing only by floating-point rounding (e.g. 0.1 + 0.2 against 0.3) match, or is strict equality required?

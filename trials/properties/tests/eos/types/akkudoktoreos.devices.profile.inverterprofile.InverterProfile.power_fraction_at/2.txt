@@ -1,0 +1,5 @@
+24 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.inverterprofile.InverterProfile.power_fraction_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/inverterprofile.py
+
+The author said this is not settled by what it was given:
+  - a derating curve can yield None (REJECT out of range, or NONE between breakpoints) while the method returns float; should it then return None, 1.0, another fraction, or raise?

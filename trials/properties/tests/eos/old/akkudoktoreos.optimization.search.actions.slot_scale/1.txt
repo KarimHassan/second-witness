@@ -1,0 +1,35 @@
+0 agree, 10 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.search.actions.slot_scale/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/actions.py
+
+  test_returns_one_value_per_slot[1]
+    ValueError: At least one inverter is required.
+
+  test_returns_one_value_per_slot[2]
+    ValueError: At least one inverter is required.
+
+  test_returns_one_value_per_slot[24]
+    ValueError: At least one inverter is required.
+
+  test_returns_one_value_per_slot[96]
+    ValueError: At least one inverter is required.
+
+  test_later_slots_are_fully_simulated[2]
+    ValueError: At least one inverter is required.
+
+  test_later_slots_are_fully_simulated[24]
+    ValueError: At least one inverter is required.
+
+  test_later_slots_are_fully_simulated[96]
+    ValueError: At least one inverter is required.
+
+  test_first_slot_is_a_fraction_of_a_slot[1]
+    ValueError: At least one inverter is required.
+
+  test_first_slot_is_a_fraction_of_a_slot[24]
+    ValueError: At least one inverter is required.
+
+  test_first_slot_is_a_fraction_of_a_slot[96]
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - the fraction simulated in slot 0 has no formula; which PlanningProblem values (start time, slot duration or other) determine it, and how?

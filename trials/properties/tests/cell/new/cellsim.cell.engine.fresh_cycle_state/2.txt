@@ -1,0 +1,5 @@
+6 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.engine.fresh_cycle_state/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - The documentation gives no length, order, names, units or early-G1 values of the cycle variables and only cites the prototype's resetForNewCycle(gs=1); what exact vector should be returned?

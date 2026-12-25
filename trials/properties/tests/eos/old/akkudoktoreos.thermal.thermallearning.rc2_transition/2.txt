@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.thermal.thermallearning.rc2_transition/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/thermal/thermallearning.py
+
+4 were skipped, so they say nothing: test_returns_finite_real_ndarray[1.0], test_returns_finite_real_ndarray[900.0], test_returns_finite_real_ndarray[3600.0], test_same_inputs_give_same_transition
+
+The author said this is not settled by what it was given:
+  - the returned array's shape, state order and input columns are not given; what exactly is each row and column (for example [Ad | Bd] with states [room, mass] and inputs [watts, outdoor °C])?
+  - RoomModel's parameters, units and heat-flow equations are not given; which resistances and capacitances does it hold, and which node receives the input watts and connects to outdoors?

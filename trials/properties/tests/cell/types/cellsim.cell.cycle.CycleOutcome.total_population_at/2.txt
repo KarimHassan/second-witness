@@ -1,0 +1,5 @@
+40 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.cycle.CycleOutcome.total_population_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/cycle.py
+
+The author said this is not settled by what it was given:
+  - the growth/decay law and normalisation of cycling cells are not given, so no absolute values at intermediate times are tested; is it exp(growth_rate_per_h * t_h), and is cycling_population_at relative to the initial cycling or total population?

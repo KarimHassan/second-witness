@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.objective.break_even_unit_cost/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - layout of battery_columns is not given; which indices hold charge power, efficiencies and other properties, in what units and axis order?
+  - the break-even price has no formula; which losses and costs turn charge_price into it, and are prices per Wh or per kWh?

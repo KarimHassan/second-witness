@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.solution.appliance_energy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+1 were skipped, so they say nothing: test_appliance_energy_values_per_slot
+
+The author said this is not settled by what it was given:
+  - how the energy of a cycle or a run in progress is assigned to slots (power profile, slot duration, partial slots) is not stated; what calculation and units should give each slot's Wh?
+  - the fields of PlanningTask and Plan and the meaning of index are not described; how are appliances, their planned cycles and a run in progress represented and selected?

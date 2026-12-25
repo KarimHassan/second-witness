@@ -1,0 +1,6 @@
+22 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.stored_energy_value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the columns of `segments` are not defined, so no non-zero value can be computed or tested; what does each column hold, in which order and unit (range bounds or widths in Wh, value in EUR/Wh or total EUR per range)?
+  - the rule for combining ranges with the stored energy is not stated; is the value summed over all filled ranges, with a partly filled range counted pro rata, or taken only from the range containing `energy_wh`?

@@ -1,0 +1,47 @@
+1 agree, 13 disagree (tests saved in T/cell/new/cellsim.cell.fate.critical_occupancy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_mixed_cytostatic_and_cytotoxic_value
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_purely_cytotoxic_value
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_cytostatic_and_cytotoxic_with_full_c_value
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_purely_cytostatic_value
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_result_gives_zero_net_rate[0.03-0.005-0.3-0.05-5.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_result_gives_zero_net_rate[0.7-0.1-0.8-0.4-2.5]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_result_gives_zero_net_rate[0.02-0.001-0.0-0.1-20.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_inversely_proportional_to_tau
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_invariant_to_rate_time_unit
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_none_when_required_effect_exceeds_one
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_none_when_required_effect_equals_one
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_none_when_population_is_shrinking
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_none_when_population_is_static
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+The author thinks this is stated wrongly. Check it first:
+  - None is documented only for E* >= 1 or no growth, but when tau/(1+tau) < E* < 1 the formula gives theta* > 1; I would expect None, since occupancy cannot exceed 1 and the drug cannot stop these cells.
+
+The author said this is not settled by what it was given:
+  - the CellFateParams field names are not given; are they k_prolif, k_death_basal, c, k_maxkill and tau, as these tests assume?

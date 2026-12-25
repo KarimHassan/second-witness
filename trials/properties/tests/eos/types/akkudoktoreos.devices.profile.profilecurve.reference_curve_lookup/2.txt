@@ -1,0 +1,6 @@
+86 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/profilecurve.py
+
+The author thinks this is stated wrongly. Check it first:
+  - CLAMP_TO_NEAREST says an out-of-range query returns the edge value, but NONE and "Returns" say any non-breakpoint yields None; one should state which takes precedence, as these conflict for NONE with clamping (left untested).
+  - OutOfRangeBehavior applies to queries "outside the axis range but inside cutoffs", but this function takes no cutoffs; I would expect it to say simply outside the breakpoints, or to define the cutoffs.

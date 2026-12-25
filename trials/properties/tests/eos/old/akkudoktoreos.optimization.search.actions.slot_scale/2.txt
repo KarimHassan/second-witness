@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.search.actions.slot_scale/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/actions.py
+
+1 were skipped, so they say nothing: test_slot_scale_values
+
+The author said this is not settled by what it was given:
+  - which PlanningProblem inputs set the simulated part of slot 0, and how is it calculated (for example, remaining time divided by slot duration)?
+  - how is a valid PlanningProblem constructed, and does the result have one entry per slot of its planning horizon?

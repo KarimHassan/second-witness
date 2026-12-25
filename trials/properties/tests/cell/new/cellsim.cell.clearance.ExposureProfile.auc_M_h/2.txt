@@ -1,0 +1,4 @@
+9 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.clearance.ExposureProfile.auc_M_h/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/clearance.py
+
+The author named nothing that looks wrong or is left open.

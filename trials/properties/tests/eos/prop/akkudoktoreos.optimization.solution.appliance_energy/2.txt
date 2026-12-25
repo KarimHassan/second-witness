@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.solution.appliance_energy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+1 were skipped, so they say nothing: test_energy_per_slot_of_planned_cycles_and_run_in_progress
+
+The author said this is not settled by what it was given:
+  - The documentation does not define the inputs that describe cycles, power profiles, slot length or a run in progress; which PlanningTask and Plan fields hold these, and in what units?
+  - "A run in progress" has no stated time reference; does its remaining energy start in slot 0, and is it derived from elapsed time or from remaining energy?

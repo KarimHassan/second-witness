@@ -1,0 +1,9 @@
+15 agree, 1 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.appliancehistory.touched_orders/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancehistory.py
+
+  test_disjoint_orders_add_up
+    assert 7 == 8
+
+The author said this is not settled by what it was given:
+  - the return type is int although "all orders" are returned; is it a bit mask (bit i for order i), a count, or something else?
+  - "unknown" is undocumented; is it the number of past runs with no recorded order, each able to serve any order in "possible" (as assumed here)?

@@ -1,0 +1,39 @@
+0 agree, 11 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.simulate.thermal_load_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_full_horizon_returns_electricity_per_slot
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_later_start_is_placed_at_its_slots_of_the_whole_horizon[1-electric0-expected0]
+    ValueError: reference_temperature_c has shape (5,), expected (2,).
+
+  test_later_start_is_placed_at_its_slots_of_the_whole_horizon[3-electric1-expected1]
+    ValueError: reference_temperature_c has shape (5,), expected (2,).
+
+  test_later_start_is_placed_at_its_slots_of_the_whole_horizon[4-electric2-expected2]
+    ValueError: reference_temperature_c has shape (5,), expected (2,).
+
+  test_combined_electricity_of_two_devices_is_not_counted_twice
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_energy_is_not_rescaled_by_slot_duration
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_energy_is_not_rescaled_by_first_slot_fraction
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_base_load_is_not_included
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_idle_devices_give_zero_over_whole_horizon
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_inputs_are_not_modified
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_repeated_calls_give_the_same_result
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+The author said this is not settled by what it was given:
+  - the shape of ThermalResult.electric_wh is not given; these tests infer one total over all devices with length slots - start_slot, so is that right, or is it per device or already horizon-long?
+  - the value for slots before start_slot is not stated; these tests infer 0 Wh because nothing is simulated there, so is that the intended value?

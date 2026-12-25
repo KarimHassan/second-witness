@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.best_uncovered_prices/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the result when the stored energy covers every future load (including the last slot), where no uncovered price exists: should it be 0, NaN, or another value?
+  - whether "future" includes the current slot: should slot t consider its own price and load, or only slots after t?

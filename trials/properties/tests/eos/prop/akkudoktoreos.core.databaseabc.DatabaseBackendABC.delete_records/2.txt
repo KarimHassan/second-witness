@@ -1,0 +1,38 @@
+0 agree, 11 disagree (tests saved in T/eos/prop/akkudoktoreos.core.databaseabc.DatabaseBackendABC.delete_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/databaseabc.py
+
+  test_delete_single_existing_key
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_delete_multiple_existing_keys
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_delete_all_keys
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_missing_key_is_not_counted
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_mixed_existing_and_missing_keys
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_duplicate_key_is_counted_once
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_second_deletion_returns_zero
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_accepts_one_shot_iterable
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_empty_iterable_deletes_nothing
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_delete_in_named_namespace_only
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+  test_default_namespace_delete_leaves_named_namespace
+    Failed: delete_records is abstract in DatabaseBackendABC: no implementation to verify here
+
+The author said this is not settled by what it was given:
+  - after open(namespace="x"), does namespace=None mean "x" or the root namespace? The class text says "default/root" without saying which applies when they differ.

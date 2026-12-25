@@ -1,0 +1,12 @@
+16 agree, 2 disagree (tests saved in T/cell/old/cellsim.fep.binding.main/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+  test_validate_missing_yaml_does_not_succeed
+    ModuleNotFoundError: No module named 'yaml'
+
+  test_bench_missing_yaml_does_not_succeed
+    ModuleNotFoundError: No module named 'yaml'
+
+The author said this is not settled by what it was given:
+  - ddg is described as ΔΔG(A→B) by subtraction without giving the order, so is it ΔG(B) − ΔG(A) or ΔG(A) − ΔG(B)?
+  - no exit codes are given for validate findings, so should a Lipinski violation or undefined stereocentre return nonzero or only warn and return 0?

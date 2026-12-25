@@ -1,0 +1,6 @@
+24 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.objective.stored_energy_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the columns of `segments` are not defined (order, meaning, units), so no non-zero value could be tested; what does each column hold, and is the value a price per Wh or kWh, or a total in EUR for the range?
+  - the way value accumulates is not stated; are lower ranges added in full and the current one pro rata, and what counts for energy below the first range, between ranges or above the last one?

@@ -1,0 +1,32 @@
+0 agree, 9 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.request.thermal.max_heat_w/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+  test_returns_largest_heat_when_it_is_last
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_returns_largest_heat_when_it_is_first
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_returns_largest_heat_when_it_is_in_the_middle
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_single_point_map
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_repeated_largest_value_is_not_added_up
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_non_integer_heat_is_not_rounded
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_many_points
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_result_is_finite_number
+    AssertionError: test helper cannot find how a map point states its heat
+
+  test_changing_a_smaller_point_does_not_change_size
+    AssertionError: test helper cannot find how a map point states its heat
+
+The author said this is not settled by what it was given:
+  - "heat in the performance map" with a defrost, should the size be the largest tabulated heat, or the largest heat after any defrost correction?

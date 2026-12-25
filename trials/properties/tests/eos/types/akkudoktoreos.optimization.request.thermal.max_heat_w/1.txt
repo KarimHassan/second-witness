@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.request.thermal.max_heat_w/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+The author said this is not settled by what it was given:
+  - whether "performance map" includes operating_points, so should a paired rating with more heat than every thermal_max_points sample set the size?

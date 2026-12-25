@@ -1,0 +1,24 @@
+0 agree, 6 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.solution.appliance_energy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+  test_idle_appliance_uses_no_energy_in_any_slot[24-3600]
+    ValueError: At least one inverter is required.
+
+  test_idle_appliance_uses_no_energy_in_any_slot[96-900]
+    ValueError: At least one inverter is required.
+
+  test_several_unused_cycles_use_no_energy
+    ValueError: At least one inverter is required.
+
+  test_other_appliance_cycle_is_not_counted[starts0-0]
+    ValueError: At least one inverter is required.
+
+  test_other_appliance_cycle_is_not_counted[starts1-1]
+    ValueError: At least one inverter is required.
+
+  test_plan_is_not_modified
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - slot 0 with first_slot_fraction below 1, is the appliance energy there (from a new cycle or a run in progress) reduced to the part of the slot still ahead, or given for the whole slot?
+  - with a forecast tail, does the returned array cover only the control slots, or also the tail slots into which a cycle or run in progress may extend?

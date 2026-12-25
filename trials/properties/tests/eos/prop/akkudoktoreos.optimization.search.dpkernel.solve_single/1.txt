@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.search.dpkernel.solve_single/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/dpkernel.py
+
+2 were skipped, so they say nothing: test_slot_without_admissible_action_returns_inf, test_returned_value_is_cost_of_chosen_path
+
+The author said this is not settled by what it was given:
+  - `kern` is only described as "see K_*"; what are the order, shapes, dtypes and meanings of its arrays, or which public function builds it?
+  - what do the four columns of `values` and `chosen` hold, and what are the exact shapes and axis order of `available`, `soc_path` and the `plan_*` arrays?

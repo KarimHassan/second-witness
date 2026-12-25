@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.models.storage.discharge_slot_cap_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/storage.py
+
+1 were skipped, so they say nothing: test_discharge_energy_value_not_verified
+
+The author said this is not settled by what it was given:
+  - the inputs `fields` and `tables` are undocumented; what are their shapes, axis order, column meanings and units, and how does `storage` index them?
+  - "raw discharge energy" and `scale` are undefined; is the energy measured at the cells or at the output, which losses, power limits and SoC limits apply, and what does `scale` multiply?

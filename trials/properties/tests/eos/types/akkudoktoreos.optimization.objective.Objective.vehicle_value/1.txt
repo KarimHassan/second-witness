@@ -1,0 +1,39 @@
+0 agree, 11 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.Objective.vehicle_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+  test_default_settings_give_no_rows
+    ValueError: At least one inverter is required.
+
+  test_vehicle_without_target_gives_no_rows[targets0]
+    ValueError: At least one inverter is required.
+
+  test_vehicle_without_target_gives_no_rows[targets1]
+    ValueError: At least one inverter is required.
+
+  test_each_of_several_vehicles_without_target_gives_no_rows[0]
+    ValueError: At least one inverter is required.
+
+  test_each_of_several_vehicles_without_target_gives_no_rows[1]
+    ValueError: At least one inverter is required.
+
+  test_stored_energy_alone_creates_no_value_rows[0.0]
+    ValueError: At least one inverter is required.
+
+  test_stored_energy_alone_creates_no_value_rows[50.0]
+    ValueError: At least one inverter is required.
+
+  test_stored_energy_alone_creates_no_value_rows[100.0]
+    ValueError: At least one inverter is required.
+
+  test_house_terminal_price_creates_no_vehicle_value_steps
+    ValueError: At least one inverter is required.
+
+  test_partial_first_slot_without_target_gives_no_rows
+    ValueError: At least one inverter is required.
+
+  test_repeated_calls_give_the_same_empty_result
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - the returned array's layout and units are only referred to `stored_energy_value`, which was not given; what are its rows and columns, is the energy in battery Wh or AC Wh, and is the value in EUR with which sign?
+  - "(active) value steps" are not defined and no way to specify them was shown; which settings fields create them, what makes one active, and how is each step valued? These tests cover only the case with no rows, so they are no evidence that non-empty values are correct.

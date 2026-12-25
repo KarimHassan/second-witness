@@ -1,0 +1,13 @@
+18 agree, 1 disagree (tests saved in T/cell/new/cellsim.cell.partitioning.neutral_fraction_polyprotic/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_accepts_tuple_and_numpy_array_identically_to_list
+    assert 0.004770809304613173 == 0.004770801 ± 4.8e-09
+
+The author thinks this is stated wrongly. Check it first:
+  - the quoted chloroquine figure of ~2.3e5× — with pKa 10.2/8.4 and the stated Z,
+  - "f_neutral = 1/Z" is called the neutral fraction of a polyprotic base, but the
+
+The author said this is not settled by what it was given:
+  - which strings `ion_type` accepts ("base"/"acid", "weak base", case sensitivity)
+  - pKa₁…pKa_n is not defined as ascending or descending, yet the partial-product sum

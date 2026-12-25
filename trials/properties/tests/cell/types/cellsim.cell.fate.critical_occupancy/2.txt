@@ -1,0 +1,9 @@
+12 agree, 1 disagree (tests saved in T/cell/types/cellsim.cell.fate.critical_occupancy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_none_when_cells_are_shrinking_without_drug
+    AssertionError: assert 0.0 is None
+    0.0 = critical_occupancy(CellFateParams(k_prolif_per_s=1e-05 ... calibrated') = make(1e-05, 2e-05, 2e-05, 1.0, 1.0)
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns None if E* ≥ 1 (the drug can never stop these cells, at any occupancy)", I would expect the limit to be E* > τ/(1+τ), because occupancy cannot exceed 1 and so Black–Leff gives at most E = τ/(1+τ) < 1; for τ/(1+τ) < E* < 1 the closed form returns an impossible θ* > 1.

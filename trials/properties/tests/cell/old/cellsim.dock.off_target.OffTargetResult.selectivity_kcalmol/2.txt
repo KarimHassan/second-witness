@@ -1,0 +1,44 @@
+1 agree, 12 disagree (tests saved in T/cell/old/cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/off_target.py
+
+  test_two_entries_gap_magnitude
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_independent_of_entry_insertion_order
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_uses_two_strongest_of_three_not_the_weakest
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_uses_two_strongest_of_five
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_tied_two_strongest_gives_zero
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_positive_delta_g_values
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_values_straddling_zero
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_agrees_with_sorted_by_affinity
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_result_is_a_real_number
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_single_entry_has_no_second_best
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_is_a_read_only_query
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_scale_of_gap_tracks_the_two_strongest
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring gives ΔG(best) − ΔG(second-best) and says a positive
+
+The author said this is not settled by what it was given:
+  - when several entries belong to the same target (e.g. repeated

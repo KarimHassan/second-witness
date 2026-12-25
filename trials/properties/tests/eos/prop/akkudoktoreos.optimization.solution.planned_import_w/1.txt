@@ -1,0 +1,2 @@
+no tests came back: [claude-code:unrecognized_model] {"model":"claude-sonnet-5-6","query_source":"sdk"}
+

@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.prediction.elecpriceresidualloadcore.weather_lead/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/elecpriceresidualloadcore.py
+
+The author thinks this is stated wrongly. Check it first:
+  - K is 3 for D+1 but n + 1 otherwise, I would expect one uniform rule or a stated reason for the exception, because D+1 and D+2 both get K = 3.

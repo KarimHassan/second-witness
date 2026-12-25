@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.Objective.vehicle_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+3 were skipped, so they say nothing: test_vehicle_without_value_steps_has_no_rows, test_vehicle_with_only_inactive_value_steps_has_no_rows, test_vehicle_with_active_value_steps_has_finite_rows
+
+The author said this is not settled by what it was given:
+  - the documentation refers to stored_energy_value without giving it, so what do the rows and columns hold, and in which units and sign?
+  - how does "the energy counts at vehicle_deadline" change the returned values, for example which prices or losses depend on that slot?

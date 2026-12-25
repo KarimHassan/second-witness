@@ -1,0 +1,9 @@
+9 agree, 0 disagree (tests saved in T/cell/types/cellsim.dock.export.export_poses_sdf/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/export.py
+
+The author thinks this is stated wrongly. Check it first:
+  - every pose carries "Kd_nM" next to a docking affinity, I would expect it to be labelled as a score-derived estimate, because a docking score is not a measured dissociation constant.
+
+The author said this is not settled by what it was given:
+  - the class and fields of the items in `result.poses` are not given, so valid-pose writing, properties, ranking and `top_k` truncation are untested; how is a valid pose constructed?
+  - `Kd_nM` has no stated formula or temperature; which relation and temperature convert affinity to Kd?

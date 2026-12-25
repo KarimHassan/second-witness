@@ -1,0 +1,26 @@
+0 agree, 7 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.request.thermal.max_heat_w/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+  test_single_point_is_the_size
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_largest_heat_first
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_largest_heat_in_middle
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_largest_heat_last
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_repeated_maximum_is_not_summed
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_fractional_watts_are_kept
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+  test_result_does_not_depend_on_point_order
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'thermal_max_points'
+
+The author said this is not settled by what it was given:
+  - the documentation does not say how HeatPumpProfile stores the performance map. Which fields and layout hold the heat values in watts?

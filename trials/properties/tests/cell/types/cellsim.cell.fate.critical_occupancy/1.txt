@@ -1,0 +1,10 @@
+12 agree, 1 disagree (tests saved in T/cell/types/cellsim.cell.fate.critical_occupancy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_none_when_cells_are_shrinking
+    AssertionError: assert 0.0 is None
+    0.0 = critical_occupancy(CellFateParams(k_prolif_per_s=1.0,  ... 'uncalibrated') = _params(1.0, 2.0, 3.0, 1.0, 1.0)
+
+The author thinks this is stated wrongly. Check it first:
+  - None is returned only when E* >= 1, but I would also expect it whenever E* > tau/(1+tau), because theta* then exceeds 1 (e.g. E*=1/3, tau=0.25 gives theta*=2) and no real occupancy can reach it.
+  - E* = (k_prolif - k_death_basal)/(k_prolif*c + k_maxkill) applies the full k_maxkill even at cytostatic_fraction c=1, whereas I would expect a kill term scaled by (1 - c), since a purely cytostatic drug should not kill.

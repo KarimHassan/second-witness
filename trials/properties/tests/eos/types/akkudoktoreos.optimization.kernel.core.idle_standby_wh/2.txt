@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.core.idle_standby_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/core.py
+
+The author said this is not settled by what it was given:
+  - the layout of i_fields and the indexing of grid_factor and discharged_raw are not given; which entries hold each inverter's standby power and battery, and are the two arrays indexed by inverter or battery?
+  - the demand has no formula and scale is undefined; is it standby power [W] * slot_h * scale summed over idle inverters, and what does scale represent?

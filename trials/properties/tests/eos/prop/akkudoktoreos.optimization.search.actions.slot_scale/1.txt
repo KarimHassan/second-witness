@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.search.actions.slot_scale/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/actions.py
+
+1 were skipped, so they say nothing: test_slot_scale_values
+
+The author said this is not settled by what it was given:
+  - slot 0's simulated part has no formula or source values, so which PlanningProblem fields (start time, current time, slot length) determine it, and how?
+  - PlanningProblem's constructor and slot count are not given, so how is a valid instance built and which field fixes the length of the returned array?

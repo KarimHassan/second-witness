@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.compartments.intracellular_concentration/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/compartments.py
+
+The author said this is not settled by what it was given:
+  - how τ is calculated from `perm` and `geom` (e.g. V/(P·A), with which volume and which units of P, A and V) is not stated; what is the formula?

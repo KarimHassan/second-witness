@@ -1,0 +1,8 @@
+3 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.rhs/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+1 were skipped, so they say nothing: test_rhs_numerical_behaviour_is_unverified
+
+The author said this is not settled by what it was given:
+  - the state and its equations are not given; what does each column of Y represent, which axis indexes cells, and what equation and time unit define each derivative (including the unit of k_cyc)?
+  - the inputs are not defined; how are CellLine, Drug and Params constructed, and what are the exact aux keys, shapes, units and effects of arrest_h, forced_D, the multipliers and gs?

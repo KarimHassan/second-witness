@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.models.thermal.run_thermal/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/thermal.py
+
+1 were skipped, so they say nothing: test_run_thermal_simulation_results_are_not_verified
+
+The author said this is not settled by what it was given:
+  - the layout of `data` is only given as "see D_*"; what are each array's index, shape, unit and meaning, including the number of temperatures n and the operating table?
+  - no model is stated for the results; what are the slot duration and the equations giving temperatures, electric_wh and share from heat_w and previous_share, and is the returned 1-based slot counted from slot 0 or from start_slot?

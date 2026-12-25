@@ -1,0 +1,5 @@
+27 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.best_uncovered_prices/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the value when stored energy covers every future hour, or no future hour exists (last slot), is not given; should it be 0, NaN, -inf or something else?

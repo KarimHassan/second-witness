@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.Objective.reserve_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - how ReserveTargets is built and what required_percent holds is not given; is it a scalar or a series, with slots or slots + 1 values, and where is it imported from?
+  - the Wh reference of required_percent is not given; is it a share of total capacity or of the range above min_soc_pct, and is the result stored energy or delivered AC energy?

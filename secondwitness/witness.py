@@ -21,7 +21,7 @@ import subprocess
 import sys
 import tempfile
 
-from .extract import outline, types
+from .extract import outline
 from .gen import BACKENDS, strip_fence
 from .prompts import witness_prompt
 from .run import run_detailed
@@ -144,7 +144,7 @@ def main(argv=None):
         if stopped:
             sys.exit(f"{module} cannot be imported, so no model was called: {stopped}")
         prompt = witness_prompt(
-            doc, given, a.gaps, types(root, module, a.function), package=package, module=module, signature=signature,
+            doc, given, a.gaps, package=package, module=module, signature=signature,
             usage=a.usage and a.usage + "\n")
         with tempfile.TemporaryDirectory(prefix="sw-empty-") as empty:
             try:
@@ -155,7 +155,7 @@ def main(argv=None):
                 sys.exit(f"{a.backend} did not answer within 10 minutes")
         code = strip_fence(out)
         if "def test" not in code:
-            sys.exit("no tests came back: " + (err or out)[-300:])
+            sys.exit("no tests came back: " + (out.strip() or err)[-300:])
         with open(path, "w") as fh:
             fh.write(code)
 
@@ -176,7 +176,7 @@ def main(argv=None):
         sys.exit(f"the tests loaded {data['loaded']}, not {asked}")
     errors = data["errors"]
     failed = [t for t, ok in data["tests"].items() if not ok and t not in errors]
-    kept = [t for t in failed if t in data["blocked"]]
+    kept = [t for t in [*failed, *errors] if t in data["blocked"]]
     wrong = [t for t in failed if t not in kept and miswritten(
         data["detail"][t], data["files"].get(t, []), os.path.abspath(a.package))]
     bad = [t for t in failed if t not in wrong and t not in kept]
@@ -197,7 +197,7 @@ def main(argv=None):
             where = " ".join("".join(re.findall(r"\+ +where (.+)", data["detail"][t], re.S)[:1]).split())
             said += [where if len(where) < 120 else f"{where[:60]} ... {where[-50:]}"] if where else []
         print(f"\n  {t.split('::', 1)[-1]}\n    " + "\n    ".join(said))
-    for what, tests in (("could not run", errors), ("were skipped", data["skipped"])):
+    for what, tests in (("could not run", [t for t in errors if t not in kept]), ("were skipped", data["skipped"])):
         if tests:
             print(f"\n{len(tests)} {what}, so they say nothing: "
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))

@@ -1,0 +1,7 @@
+1 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.kernel.simulate.thermal_load_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+1 were skipped, so they say nothing: test_load_is_total_of_all_thermal_devices_per_slot_over_whole_horizon
+
+The author said this is not settled by what it was given:
+  - the documentation does not say which fields of problem and result hold each thermal device's electricity, or whether they hold power or energy, so how is the per-slot Wh total obtained from them?

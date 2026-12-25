@@ -1,0 +1,6 @@
+6 agree, 0 disagree (tests saved in T/cell/old/cellsim.dock.export.export_poses_sdf/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/export.py
+
+The author said this is not settled by what it was given:
+  - the structure of DockingResult is not given, so the pose count, top_k, skipping of bad poses and SDF properties are untested; how is a minimal valid result (and a bad pose) constructed?
+  - Kd_nM has no stated formula or temperature; which equation, gas constant and temperature convert affinity_kcalmol to Kd_nM?

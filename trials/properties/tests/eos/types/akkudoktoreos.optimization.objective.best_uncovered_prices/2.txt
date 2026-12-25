@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.best_uncovered_prices/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the value for a slot with no uncovered future hour (the last slot, or all later load covered) is not stated; should it be 0, NaN or something else?

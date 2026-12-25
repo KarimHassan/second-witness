@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.rhs/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - the layout of Y and the equation for each derivative are not given; which state variables (in what order, shape and units) does Y hold, and what is dY/dt for each, including the effect of arrest_h, forced_D, gs and drug=None?
+  - the inputs cannot be built from this documentation; what are the fields and units of CellLine, Drug, Params and k_cyc, the aux key names for the multipliers, and the time unit of dY/dt?

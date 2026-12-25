@@ -1,0 +1,6 @@
+7 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.Objective.reserve_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - non-zero reserves, zeros for a battery without one and the SLOTS + 1 length are UNTESTED because ReserveTargets' constructor and required_percent are not given; is it a scalar or a series, how is it indexed, and what applies after the last slot?
+  - the conversion of required_percent to Wh is not stated; is it a share of capacity_wh counted from 0 % or from min_soc_pct, limited by max_soc_pct or not, and in stored (DC) or delivered (AC) Wh?

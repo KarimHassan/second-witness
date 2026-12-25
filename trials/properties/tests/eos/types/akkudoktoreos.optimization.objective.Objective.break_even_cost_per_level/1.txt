@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.Objective.break_even_cost_per_level/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - no formula for the break-even penalty is given (reference price, which later slots count, efficiencies, LCOS, energy at level 1.0), so what EUR value should each slot have?
+  - with first_slot_fraction below 1, should the value of slot 0 be reduced to the remaining part of the slot, or be that of a full slot?

@@ -1,0 +1,18 @@
+19 agree, 4 disagree (tests saved in T/cell/old/cellsim.cell.partitioning.neutral_fraction_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_triprotic_base_explicit_integer_powers
+    assert 8.332638946754438e-05 == 8.33194467588...e-05 ± 1.0e-12
+
+  test_triprotic_acid_explicit_integer_powers
+    assert 8.332638946754438e-05 == 8.33194467588...e-05 ± 1.0e-12
+
+  test_accepts_tuple_of_pkas
+    assert 8.332638946754438e-05 == 8.33194467588...e-05 ± 1.0e-12
+
+  test_base_and_acid_differ_for_the_same_pkas
+    assert 0.9082652134423251 == 0.9891196834817014 ± 9.9e-11
+
+The author said this is not settled by what it was given:
+  - the "~2.3e5x lysosomal accumulation" figure has no stated formula or
+  - pKa_1...pKa_n is order-dependent in the nested products (for a base,

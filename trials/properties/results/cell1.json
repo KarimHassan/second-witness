@@ -1,0 +1,2755 @@
+[
+ {
+  "function": "cellsim.cell.clearance.ExposureProfile.auc_M_h",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 123,
+    "before": [
+     "total = 0.0"
+    ],
+    "after": [
+     "total = 1.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_all_zero_concentration_gives_zero",
+      "test_auc_does_not_depend_on_dose_field",
+      "test_coarse_exponential_decay_follows_linear_trapezoid",
+      "test_constant_concentration_is_rectangle",
+      "test_fine_exponential_decay_matches_numerical_trapezoid"
+     ],
+     "old/2": [
+      "test_all_zero_concentration_gives_zero",
+      "test_constant_concentration_is_a_rectangle",
+      "test_dose_does_not_rescale_the_result",
+      "test_fine_grid_exponential_decay",
+      "test_micromolar_values_stay_in_molar_hours"
+     ],
+     "new/1": [
+      "test_constant_concentration_is_rectangle",
+      "test_curved_profile_uses_trapezoid_rule",
+      "test_dense_grid_converges_to_analytic_integral",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_linear_rise_is_triangle"
+     ],
+     "new/2": [
+      "test_constant_concentration_is_rectangle",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_multiple_dose_profile_covers_whole_window",
+      "test_no_extrapolation_beyond_simulated_window",
+      "test_nonuniform_time_steps"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 125,
+    "before": [
+     "for (t0, c0), (t1, c1) in zip(zip(self.t_h, self.C_M), zip(self.t_h[1:], self.C_M[1:])):"
+    ],
+    "after": [
+     "for (t0, c0), (t1, c1) in zip(zip(self.t_h, self.C_M), zip(self.t_h[2:], self.C_M[1:])):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_auc_does_not_depend_on_dose_field",
+      "test_coarse_exponential_decay_follows_linear_trapezoid",
+      "test_constant_concentration_is_rectangle",
+      "test_fine_exponential_decay_matches_numerical_trapezoid",
+      "test_no_extrapolation_beyond_last_sample"
+     ],
+     "old/2": [
+      "test_constant_concentration_is_a_rectangle",
+      "test_dose_does_not_rescale_the_result",
+      "test_fine_grid_exponential_decay",
+      "test_multiple_doses_cover_the_whole_window",
+      "test_single_interval_is_one_trapezoid"
+     ],
+     "new/1": [
+      "test_constant_concentration_is_rectangle",
+      "test_curved_profile_uses_trapezoid_rule",
+      "test_dense_grid_converges_to_analytic_integral",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_linear_rise_is_triangle"
+     ],
+     "new/2": [
+      "test_constant_concentration_is_rectangle",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_multiple_dose_profile_covers_whole_window",
+      "test_no_extrapolation_beyond_simulated_window",
+      "test_nonuniform_time_steps"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 126,
+    "before": [
+     "total += 0.5 * (c0 + c1) * (t1 - t0)"
+    ],
+    "after": [
+     "total += 0.5 * (c0 + c1) / (t1 - t0)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_auc_does_not_depend_on_dose_field",
+      "test_constant_concentration_is_rectangle",
+      "test_fine_exponential_decay_matches_numerical_trapezoid",
+      "test_non_uniform_grid_uses_each_interval_width",
+      "test_repeated_dose_profile_covers_whole_window"
+     ],
+     "old/2": [
+      "test_dose_does_not_rescale_the_result",
+      "test_fine_grid_exponential_decay",
+      "test_micromolar_values_stay_in_molar_hours",
+      "test_multiple_doses_cover_the_whole_window",
+      "test_single_interval_is_one_trapezoid"
+     ],
+     "new/1": [
+      "test_constant_concentration_is_rectangle",
+      "test_dense_grid_converges_to_analytic_integral",
+      "test_non_uniform_time_steps",
+      "test_repeated_call_is_stable_and_does_not_mutate",
+      "test_scales_linearly_with_concentration"
+     ],
+     "new/2": [
+      "test_multiple_dose_profile_covers_whole_window",
+      "test_nonuniform_time_steps",
+      "test_scales_linearly_with_concentration",
+      "test_single_interval_is_one_trapezoid",
+      "test_window_not_starting_at_zero"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 126,
+    "before": [
+     "total += 0.5 * (c0 + c1) * (t1 - t0)"
+    ],
+    "after": [
+     "total += 0.5 / (c0 + c1) * (t1 - t0)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_all_zero_concentration_gives_zero",
+      "test_auc_does_not_depend_on_dose_field",
+      "test_coarse_exponential_decay_follows_linear_trapezoid",
+      "test_constant_concentration_is_rectangle",
+      "test_fine_exponential_decay_matches_numerical_trapezoid"
+     ],
+     "old/2": [
+      "test_all_zero_concentration_gives_zero",
+      "test_constant_concentration_is_a_rectangle",
+      "test_dose_does_not_rescale_the_result",
+      "test_fine_grid_exponential_decay",
+      "test_micromolar_values_stay_in_molar_hours"
+     ],
+     "new/1": [
+      "test_constant_concentration_is_rectangle",
+      "test_curved_profile_uses_trapezoid_rule",
+      "test_dense_grid_converges_to_analytic_integral",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_linear_rise_is_triangle"
+     ],
+     "new/2": [
+      "test_constant_concentration_is_rectangle",
+      "test_exponential_decay_uses_linear_trapezoid",
+      "test_multiple_dose_profile_covers_whole_window",
+      "test_no_extrapolation_beyond_simulated_window",
+      "test_nonuniform_time_steps"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "cellsim.cell.combination.double_resistant_fraction",
+  "sets": {
+   "old/1": {
+    "pass": 37,
+    "of": 37,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 66,
+    "of": 66,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 35,
+    "of": 35,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 193,
+    "before": [
+     "if not 0.0 <= f <= 1.0:"
+    ],
+    "after": [
+     "if not not 0.0 <= f <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_independent",
+      "test_increasing_cross_resistance_never_decreases_fraction",
+      "test_independent_mechanisms_multiply[0.0-0.7-0.0]",
+      "test_independent_mechanisms_multiply[0.01-0.04-0.0004]",
+      "test_independent_mechanisms_multiply[0.2-0.3-0.06]"
+     ],
+     "old/2": [
+      "test_default_cross_resistance_is_independent",
+      "test_independent_mechanisms_multiply[0.01-0.9-0.009]",
+      "test_independent_mechanisms_multiply[0.2-0.3-0.06]",
+      "test_independent_mechanisms_multiply[0.5-0.5-0.25]",
+      "test_independent_mechanisms_multiply[1e-06-0.0001-1e-10]"
+     ],
+     "new/1": [
+      "test_default_is_independent",
+      "test_does_not_decrease_when_a_resistant_fraction_grows[0.0]",
+      "test_does_not_decrease_when_a_resistant_fraction_grows[0.5]",
+      "test_does_not_decrease_when_a_resistant_fraction_grows[1.0]",
+      "test_increases_with_cross_resistance"
+     ],
+     "new/2": [
+      "test_default_cross_resistance_is_independent",
+      "test_does_not_decrease_as_resistance_to_one_drug_grows[0.0]",
+      "test_does_not_decrease_as_resistance_to_one_drug_grows[0.5]",
+      "test_does_not_decrease_as_resistance_to_one_drug_grows[1.0]",
+      "test_increases_with_cross_resistance"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 195,
+    "before": [
+     "if not 0.0 <= cross_resistance <= 1.0:"
+    ],
+    "after": [
+     "if not 1.0 <= cross_resistance <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_independent",
+      "test_increasing_cross_resistance_never_decreases_fraction",
+      "test_independent_mechanisms_multiply[0.0-0.7-0.0]",
+      "test_independent_mechanisms_multiply[0.01-0.04-0.0004]",
+      "test_independent_mechanisms_multiply[0.2-0.3-0.06]"
+     ],
+     "old/2": [
+      "test_default_cross_resistance_is_independent",
+      "test_independent_mechanisms_multiply[0.01-0.9-0.009]",
+      "test_independent_mechanisms_multiply[0.2-0.3-0.06]",
+      "test_independent_mechanisms_multiply[0.5-0.5-0.25]",
+      "test_independent_mechanisms_multiply[1e-06-0.0001-1e-10]"
+     ],
+     "new/1": [
+      "test_default_is_independent",
+      "test_does_not_decrease_when_a_resistant_fraction_grows[0.0]",
+      "test_does_not_decrease_when_a_resistant_fraction_grows[0.5]",
+      "test_increases_with_cross_resistance",
+      "test_independent_mechanisms_multiply[0.01-0.03-0.0003]"
+     ],
+     "new/2": [
+      "test_default_cross_resistance_is_independent",
+      "test_does_not_decrease_as_resistance_to_one_drug_grows[0.0]",
+      "test_does_not_decrease_as_resistance_to_one_drug_grows[0.5]",
+      "test_increases_with_cross_resistance",
+      "test_independent_mechanisms_multiply[0.01-0.02-0.0002]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 198,
+    "before": [
+     "shared = min(f_a, f_b)"
+    ],
+    "after": [
+     "shared = max(f_a, f_b)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.1]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.25]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.5]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.75]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.9]"
+     ],
+     "old/2": [
+      "test_intermediate_lies_between_endpoints[0.1-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.1-1e-06-0.0001]",
+      "test_intermediate_lies_between_endpoints[0.25-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.25-1e-06-0.0001]",
+      "test_intermediate_lies_between_endpoints[0.5-0.01-0.9]"
+     ],
+     "new/1": [
+      "test_intermediate_lies_between_endpoints[0.03-0.01-0.5]",
+      "test_intermediate_lies_between_endpoints[0.03-0.01-0.75]",
+      "test_intermediate_lies_between_endpoints[0.03-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.2-0.5-0.5]",
+      "test_intermediate_lies_between_endpoints[0.2-0.5-0.75]"
+     ],
+     "new/2": [
+      "test_intermediate_lies_between_limits[0.75]",
+      "test_intermediate_lies_between_limits[0.9]",
+      "test_shared_mechanism_gives_minimum[0.01-0.9-0.01]",
+      "test_shared_mechanism_gives_minimum[0.2-0.3-0.2]",
+      "test_shared_mechanism_gives_minimum[0.3-0.2-0.2]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 199,
+    "before": [
+     "return independent + cross_resistance * (shared - independent)"
+    ],
+    "after": [
+     "return independent + cross_resistance * (shared + independent)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.25]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.5]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.75]",
+      "test_intermediate_lies_between_endpoints[0.01-0.8-0.9]",
+      "test_intermediate_lies_between_endpoints[0.2-0.3-0.75]"
+     ],
+     "old/2": [
+      "test_intermediate_lies_between_endpoints[0.1-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.25-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.5-0.01-0.9]",
+      "test_intermediate_lies_between_endpoints[0.5-0.5-0.5]",
+      "test_intermediate_lies_between_endpoints[0.75-0.01-0.9]"
+     ],
+     "new/1": [
+      "test_intermediate_lies_between_endpoints[0.2-0.5-0.5]",
+      "test_intermediate_lies_between_endpoints[0.2-0.5-0.75]",
+      "test_intermediate_lies_between_endpoints[0.2-0.5-0.9]",
+      "test_intermediate_lies_between_endpoints[0.7-0.7-0.25]",
+      "test_intermediate_lies_between_endpoints[0.7-0.7-0.5]"
+     ],
+     "new/2": [
+      "test_intermediate_lies_between_limits[0.75]",
+      "test_intermediate_lies_between_limits[0.9]",
+      "test_shared_mechanism_gives_minimum[0.01-0.9-0.01]",
+      "test_shared_mechanism_gives_minimum[0.2-0.3-0.2]",
+      "test_shared_mechanism_gives_minimum[0.3-0.2-0.2]"
+     ]
+    }
+   }
+  ],
+  "pass": 66
+ },
+ {
+  "function": "cellsim.cell.compartments.intracellular_concentration",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 108,
+    "before": [
+     "if C_out_M < 0 or t_s < 0:"
+    ],
+    "after": [
+     "if C_out_M < 1 or t_s < 0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_infinite_time_gives_external_concentration[0.001]",
+      "test_infinite_time_gives_external_concentration[0.15]",
+      "test_infinite_time_gives_external_concentration[1e-09]",
+      "test_proportional_to_external_concentration[0.001]",
+      "test_proportional_to_external_concentration[0.15]"
+     ],
+     "old/2": [
+      "test_follows_single_exponential_approach[0.5-0.2928932188134525]",
+      "test_follows_single_exponential_approach[1.0-0.5]",
+      "test_follows_single_exponential_approach[10.0-0.9990234375]",
+      "test_follows_single_exponential_approach[2.0-0.75]",
+      "test_follows_single_exponential_approach[3.0-0.875]"
+     ],
+     "new/1": [
+      "test_follows_single_exponential[0.1-0.09516258196404048]",
+      "test_follows_single_exponential[1.0-0.6321205588285577]",
+      "test_follows_single_exponential[2.0-0.8646647167633873]",
+      "test_follows_single_exponential[3.0-0.950212931632136]",
+      "test_follows_single_exponential[5.0-0.9932620530009145]"
+     ],
+     "new/2": [
+      "test_follows_single_exponential_approach[0.01]",
+      "test_follows_single_exponential_approach[0.1]",
+      "test_follows_single_exponential_approach[0.5]",
+      "test_follows_single_exponential_approach[10.0]",
+      "test_follows_single_exponential_approach[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 108,
+    "before": [
+     "if C_out_M < 0 or t_s < 0:"
+    ],
+    "after": [
+     "if C_out_M < 0 or t_s < 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_follows_single_exponential[0.01]",
+      "test_follows_single_exponential[0.5]",
+      "test_follows_single_exponential[1.0]",
+      "test_follows_single_exponential[10.0]",
+      "test_follows_single_exponential[2.0]"
+     ],
+     "old/2": [
+      "test_early_time_is_linear_in_t",
+      "test_follows_single_exponential_approach[0.5-0.2928932188134525]",
+      "test_follows_single_exponential_approach[1.0-0.5]",
+      "test_follows_single_exponential_approach[10.0-0.9990234375]",
+      "test_follows_single_exponential_approach[2.0-0.75]"
+     ],
+     "new/1": [
+      "test_follows_single_exponential[0.1-0.09516258196404048]",
+      "test_increases_with_time_and_stays_within_bounds",
+      "test_zero_time_gives_zero_concentration"
+     ],
+     "new/2": [
+      "test_follows_single_exponential_approach[0.01]",
+      "test_follows_single_exponential_approach[0.1]",
+      "test_follows_single_exponential_approach[0.5]",
+      "test_follows_single_exponential_approach[10.0]",
+      "test_follows_single_exponential_approach[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 111,
+    "before": [
+     "if math.isinf(t_s):"
+    ],
+    "after": [
+     "if not math.isinf(t_s):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_follows_single_exponential[0.01]",
+      "test_follows_single_exponential[0.5]",
+      "test_follows_single_exponential[1.0]",
+      "test_follows_single_exponential[10.0]",
+      "test_follows_single_exponential[2.0]"
+     ],
+     "old/2": [
+      "test_early_time_is_linear_in_t",
+      "test_follows_single_exponential_approach[0.5-0.2928932188134525]",
+      "test_follows_single_exponential_approach[1.0-0.5]",
+      "test_follows_single_exponential_approach[10.0-0.9990234375]",
+      "test_follows_single_exponential_approach[2.0-0.75]"
+     ],
+     "new/1": [
+      "test_follows_single_exponential[0.1-0.09516258196404048]",
+      "test_follows_single_exponential[1.0-0.6321205588285577]",
+      "test_follows_single_exponential[2.0-0.8646647167633873]",
+      "test_follows_single_exponential[3.0-0.950212931632136]",
+      "test_follows_single_exponential[5.0-0.9932620530009145]"
+     ],
+     "new/2": [
+      "test_follows_single_exponential_approach[0.01]",
+      "test_follows_single_exponential_approach[0.1]",
+      "test_follows_single_exponential_approach[0.5]",
+      "test_follows_single_exponential_approach[10.0]",
+      "test_follows_single_exponential_approach[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 114,
+    "before": [
+     "frac = 1.0 - math.exp(-t_s / tau)"
+    ],
+    "after": [
+     "frac = 1.0 - math.exp(-t_s * tau)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "cellsim.cell.cycle.CycleOutcome.total_population_at",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 44,
+    "of": 44,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 174,
+    "before": [
+     "return (1.0 - q) * self.cycling_population_at(t_h) + q"
+    ],
+    "after": [
+     "return (1.0 - q) * self.cycling_population_at(t_h) - q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fully_quiescent_population_is_constant",
+      "test_initial_population_is_one[0.25--0.05]",
+      "test_initial_population_is_one[0.25-0.028881132523331052]",
+      "test_initial_population_is_one[0.25-0.0]",
+      "test_initial_population_is_one[1.0--0.05]"
+     ],
+     "old/2": [
+      "test_decaying_population_falls_but_stays_above_quiescent_fraction",
+      "test_fully_quiescent_population_persists[0.0--0.05]",
+      "test_fully_quiescent_population_persists[0.0-0.03]",
+      "test_fully_quiescent_population_persists[0.0-0.0]",
+      "test_fully_quiescent_population_persists[24.0--0.05]"
+     ],
+     "new/1": [
+      "test_all_quiescent_population_is_constant",
+      "test_decay_with_quiescent_fraction",
+      "test_general_growth_value",
+      "test_growth_with_quiescent_fraction",
+      "test_initial_total_is_whole_population"
+     ],
+     "new/2": [
+      "test_all_quiescent_population_persists[-0.04]",
+      "test_all_quiescent_population_persists[0.04]",
+      "test_decay_general_value",
+      "test_decay_with_three_halvings",
+      "test_growth_general_value"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 174,
+    "before": [
+     "return (1.0 - q) * self.cycling_population_at(t_h) + q"
+    ],
+    "after": [
+     "return (1.0 - q) / self.cycling_population_at(t_h) + q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decay_without_quiescent_cells",
+      "test_one_doubling_without_quiescent_cells",
+      "test_one_halving_with_quiescent_cells",
+      "test_only_cycling_cells_double",
+      "test_quiescent_fraction_persists_under_killing[0.05]"
+     ],
+     "old/2": [
+      "test_decaying_population_falls_but_stays_above_quiescent_fraction",
+      "test_growing_population_increases",
+      "test_long_decay_leaves_only_quiescent_fraction[0.1]",
+      "test_long_decay_leaves_only_quiescent_fraction[0.4]",
+      "test_long_decay_leaves_only_quiescent_fraction[0.8]"
+     ],
+     "new/1": [
+      "test_decay_with_quiescent_fraction",
+      "test_general_growth_value",
+      "test_growth_with_quiescent_fraction",
+      "test_long_killing_leaves_quiescent_fraction",
+      "test_no_quiescent_cells_is_pure_exponential"
+     ],
+     "new/2": [
+      "test_decay_general_value",
+      "test_decay_with_three_halvings",
+      "test_growing_population_increases_with_time",
+      "test_growth_general_value",
+      "test_growth_with_one_doubling"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 174,
+    "before": [
+     "return (1.0 - q) * self.cycling_population_at(t_h) + q"
+    ],
+    "after": [
+     "return (1.0 + q) * self.cycling_population_at(t_h) + q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fully_quiescent_population_is_constant",
+      "test_initial_population_is_one[0.25--0.05]",
+      "test_initial_population_is_one[0.25-0.028881132523331052]",
+      "test_initial_population_is_one[0.25-0.0]",
+      "test_initial_population_is_one[1.0--0.05]"
+     ],
+     "old/2": [
+      "test_fully_quiescent_population_persists[0.0--0.05]",
+      "test_fully_quiescent_population_persists[0.0-0.03]",
+      "test_fully_quiescent_population_persists[0.0-0.0]",
+      "test_fully_quiescent_population_persists[24.0--0.05]",
+      "test_fully_quiescent_population_persists[24.0-0.03]"
+     ],
+     "new/1": [
+      "test_all_quiescent_population_is_constant",
+      "test_decay_with_quiescent_fraction",
+      "test_general_growth_value",
+      "test_growth_with_quiescent_fraction",
+      "test_initial_total_is_whole_population"
+     ],
+     "new/2": [
+      "test_all_quiescent_population_persists[-0.04]",
+      "test_all_quiescent_population_persists[0.04]",
+      "test_decay_general_value",
+      "test_decay_with_three_halvings",
+      "test_growth_general_value"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 174,
+    "before": [
+     "return (1.0 - q) * self.cycling_population_at(t_h) + q"
+    ],
+    "after": [
+     "return (2.0 - q) * self.cycling_population_at(t_h) + q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decay_without_quiescent_cells",
+      "test_fully_quiescent_population_is_constant",
+      "test_initial_population_is_one[0.0--0.05]",
+      "test_initial_population_is_one[0.0-0.028881132523331052]",
+      "test_initial_population_is_one[0.0-0.0]"
+     ],
+     "old/2": [
+      "test_fully_quiescent_population_persists[0.0--0.05]",
+      "test_fully_quiescent_population_persists[0.0-0.03]",
+      "test_fully_quiescent_population_persists[0.0-0.0]",
+      "test_fully_quiescent_population_persists[24.0--0.05]",
+      "test_fully_quiescent_population_persists[24.0-0.03]"
+     ],
+     "new/1": [
+      "test_all_quiescent_population_is_constant",
+      "test_decay_with_quiescent_fraction",
+      "test_general_growth_value",
+      "test_growth_with_quiescent_fraction",
+      "test_initial_total_is_whole_population"
+     ],
+     "new/2": [
+      "test_all_quiescent_population_persists[-0.04]",
+      "test_all_quiescent_population_persists[0.04]",
+      "test_decay_general_value",
+      "test_decay_with_three_halvings",
+      "test_growth_general_value"
+     ]
+    }
+   }
+  ],
+  "pass": 44
+ },
+ {
+  "function": "cellsim.cell.disposition.DispositionTimeCourse.time_to_fraction_of_steady_state",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 58,
+    "before": [
+     "thr = frac * self.steady_state_free_M"
+    ],
+    "after": [
+     "thr = frac / self.steady_state_free_M"
+    ],
+    "caught": {
+     "old/1": [
+      "test_crossing_between_samples_lies_in_bracketing_interval",
+      "test_default_fraction_is_one_half",
+      "test_full_steady_state_when_reached",
+      "test_realistic_molar_scale",
+      "test_returns_none_when_target_never_reached[0.9]"
+     ],
+     "old/2": [
+      "test_crossing_between_samples_lies_in_bracketing_interval",
+      "test_default_fraction_is_half_of_steady_state",
+      "test_exact_sample_hits_for_several_fractions[0.5-3.0]",
+      "test_exact_sample_hits_for_several_fractions[0.75-7.0]",
+      "test_exact_sample_hits_for_several_fractions[1.0-15.0]"
+     ],
+     "new/1": [
+      "test_default_fraction_is_half",
+      "test_first_crossing_is_returned_when_free_later_drops",
+      "test_fraction_between_samples_is_bracketed[0.125-0.0-10.0]",
+      "test_fraction_between_samples_is_bracketed[0.6-20.0-30.0]",
+      "test_fraction_between_samples_is_bracketed[0.9-30.0-40.0]"
+     ],
+     "new/2": [
+      "test_micromolar_scale_values",
+      "test_never_reached_with_default_fraction",
+      "test_target_scales_with_steady_state"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 60,
+    "before": [
+     "if f >= thr:"
+    ],
+    "after": [
+     "if not f >= thr:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_crossing_between_samples_lies_in_bracketing_interval",
+      "test_default_fraction_is_one_half",
+      "test_first_time_is_returned_for_non_monotonic_course",
+      "test_full_steady_state_when_reached",
+      "test_realistic_molar_scale"
+     ],
+     "old/2": [
+      "test_already_at_target_at_first_sample",
+      "test_crossing_between_samples_lies_in_bracketing_interval",
+      "test_default_fraction_is_half_of_steady_state",
+      "test_exact_sample_hits_for_several_fractions[0.25-1.0]",
+      "test_exact_sample_hits_for_several_fractions[0.5-3.0]"
+     ],
+     "new/1": [
+      "test_default_fraction_is_half",
+      "test_first_crossing_is_returned_when_free_later_drops",
+      "test_flat_zero_trajectory_returns_none",
+      "test_fraction_between_samples_is_bracketed[0.125-0.0-10.0]",
+      "test_fraction_between_samples_is_bracketed[0.6-20.0-30.0]"
+     ],
+     "new/2": [
+      "test_crossing_between_samples_is_bracketed",
+      "test_default_fraction_is_half",
+      "test_exact_sample_hits[0.25-10.0]",
+      "test_exact_sample_hits[0.5-20.0]",
+      "test_exact_sample_hits[0.75-30.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 60,
+    "before": [
+     "if f >= thr:"
+    ],
+    "after": [
+     "if f > thr:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_fraction_is_one_half",
+      "test_first_time_is_returned_for_non_monotonic_course",
+      "test_full_steady_state_when_reached",
+      "test_realistic_molar_scale",
+      "test_target_is_relative_to_steady_state_not_final_sample"
+     ],
+     "old/2": [
+      "test_already_at_target_at_first_sample",
+      "test_default_fraction_is_half_of_steady_state",
+      "test_exact_sample_hits_for_several_fractions[0.25-1.0]",
+      "test_exact_sample_hits_for_several_fractions[0.5-3.0]",
+      "test_exact_sample_hits_for_several_fractions[0.75-7.0]"
+     ],
+     "new/1": [
+      "test_default_fraction_is_half",
+      "test_first_crossing_is_returned_when_free_later_drops",
+      "test_fraction_landing_on_a_sample[0.25-10.0]",
+      "test_fraction_landing_on_a_sample[0.5-20.0]",
+      "test_fraction_landing_on_a_sample[0.75-30.0]"
+     ],
+     "new/2": [
+      "test_default_fraction_is_half",
+      "test_exact_sample_hits[0.25-10.0]",
+      "test_exact_sample_hits[0.5-20.0]",
+      "test_exact_sample_hits[0.75-30.0]",
+      "test_exact_sample_hits[0.875-40.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "cellsim.cell.engine.SimResult.viability",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 493,
+    "before": [
+     "return w / max(w[0], 1e-12)"
+    ],
+    "after": [
+     "return w * max(w[0], 1e-12)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_final_weight_of_each_group_divided_by_group_zero",
+      "test_group_with_no_survivors_is_zero",
+      "test_group_zero_is_one",
+      "test_only_final_time_point_is_used",
+      "test_reference_is_group_zero_not_largest_group"
+     ],
+     "old/2": [
+      "test_viability_can_exceed_one_and_is_not_normalised_to_the_maximum",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1000000000.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1e-06]",
+      "test_viability_is_final_weight_divided_by_group_0"
+     ],
+     "new/1": [
+      "test_viability_does_not_modify_alive_weight",
+      "test_viability_is_final_weight_divided_by_group_zero",
+      "test_viability_is_independent_of_the_weight_unit[1000000000.0]",
+      "test_viability_is_independent_of_the_weight_unit[1e-06]",
+      "test_viability_is_independent_of_the_weight_unit[3.0]"
+     ],
+     "new/2": [
+      "test_extinct_treated_group_has_zero_viability",
+      "test_four_groups",
+      "test_group_zero_is_exactly_the_reference",
+      "test_groups_above_reference_are_not_clipped",
+      "test_independent_of_weight_scale[0.001]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 493,
+    "before": [
+     "return w / max(w[0], 1e-12)"
+    ],
+    "after": [
+     "return w / min(w[0], 1e-12)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_final_weight_of_each_group_divided_by_group_zero",
+      "test_group_with_no_survivors_is_zero",
+      "test_group_zero_is_one",
+      "test_only_final_time_point_is_used",
+      "test_reference_is_group_zero_not_largest_group"
+     ],
+     "old/2": [
+      "test_viability_can_exceed_one_and_is_not_normalised_to_the_maximum",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1000000000.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1e-06]",
+      "test_viability_is_final_weight_divided_by_group_0"
+     ],
+     "new/1": [
+      "test_viability_does_not_modify_alive_weight",
+      "test_viability_is_final_weight_divided_by_group_zero",
+      "test_viability_is_independent_of_the_weight_unit[1000000000.0]",
+      "test_viability_is_independent_of_the_weight_unit[1e-06]",
+      "test_viability_is_independent_of_the_weight_unit[3.0]"
+     ],
+     "new/2": [
+      "test_extinct_treated_group_has_zero_viability",
+      "test_four_groups",
+      "test_group_zero_is_exactly_the_reference",
+      "test_groups_above_reference_are_not_clipped",
+      "test_independent_of_weight_scale[0.001]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 493,
+    "before": [
+     "return w / max(w[0], 1e-12)"
+    ],
+    "after": [
+     "return w / max(w[1], 1e-12)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_final_weight_of_each_group_divided_by_group_zero",
+      "test_group_with_no_survivors_is_zero",
+      "test_group_zero_is_one",
+      "test_only_final_time_point_is_used",
+      "test_reference_is_group_zero_not_largest_group"
+     ],
+     "old/2": [
+      "test_viability_can_exceed_one_and_is_not_normalised_to_the_maximum",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1000000000.0]",
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1e-06]",
+      "test_viability_is_final_weight_divided_by_group_0"
+     ],
+     "new/1": [
+      "test_viability_does_not_modify_alive_weight",
+      "test_viability_is_final_weight_divided_by_group_zero",
+      "test_viability_is_independent_of_the_weight_unit[1000000000.0]",
+      "test_viability_is_independent_of_the_weight_unit[1e-06]",
+      "test_viability_is_independent_of_the_weight_unit[3.0]"
+     ],
+     "new/2": [
+      "test_extinct_treated_group_has_zero_viability",
+      "test_four_groups",
+      "test_group_zero_is_exactly_the_reference",
+      "test_groups_above_reference_are_not_clipped",
+      "test_independent_of_weight_scale[0.001]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 493,
+    "before": [
+     "return w / max(w[0], 1e-12)"
+    ],
+    "after": [
+     "return w / max(w[0], 1.000000000001)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_viability_does_not_depend_on_the_scale_of_the_weights[1e-06]"
+     ],
+     "new/1": [
+      "test_viability_is_independent_of_the_weight_unit[1e-06]"
+     ],
+     "new/2": [
+      "test_independent_of_weight_scale[0.001]"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "cellsim.cell.engine.fresh_cycle_state",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 245,
+    "before": [
+     "y = np.zeros(7)"
+    ],
+    "after": [
+     "y = np.zeros(8)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mutating_result_does_not_change_next_fresh_state",
+      "test_repeated_calls_give_same_reset_state",
+      "test_returns_numpy_array"
+     ],
+     "old/2": [
+      "test_contains_cycle_variables",
+      "test_fresh_state_is_not_affected_by_mutating_an_earlier_one",
+      "test_reset_is_repeatable",
+      "test_returns_numpy_array"
+     ],
+     "new/1": [
+      "test_each_call_returns_independent_array",
+      "test_repeated_calls_give_same_state",
+      "test_returns_nonempty_ndarray",
+      "test_values_are_finite",
+      "test_values_are_real_numbers"
+     ],
+     "new/2": [
+      "test_each_call_returns_independent_memory",
+      "test_is_nonempty_one_dimensional_state_vector",
+      "test_mutating_one_result_does_not_affect_later_calls",
+      "test_repeated_calls_give_the_same_state",
+      "test_returns_numpy_array"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 246,
+    "before": [
+     "y[:] = [0.08, 0.9, 0.03, 0.01, 0.01, 0.01, 0.02]"
+    ],
+    "after": [
+     "y[:] = [0.08, 0.9, 1.03, 0.01, 0.01, 0.01, 0.02]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 246,
+    "before": [
+     "y[:] = [0.08, 0.9, 0.03, 0.01, 0.01, 0.01, 0.02]"
+    ],
+    "after": [
+     "y[:] = [0.08, 0.9, 0.03, 0.01, 1.01, 0.01, 0.02]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 246,
+    "before": [
+     "y[:] = [0.08, 0.9, 0.03, 0.01, 0.01, 0.01, 0.02]"
+    ],
+    "after": [
+     "y[:] = [0.08, 0.9, 0.03, 0.01, 0.01, 1.01, 0.02]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 6
+ },
+ {
+  "function": "cellsim.cell.engine.ic50",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "timeout"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "timeout"
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 817,
+    "before": [
+     "if n_seeds > 1:"
+    ],
+    "after": [
+     "if not n_seeds > 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_default_three_seed_result_is_the_median_of_the_three_single_runs",
+      "test_different_drugs_give_different_ic50_values",
+      "test_different_lines_give_different_ic50_values",
+      "test_heterogeneity_off_tightens_the_run_to_run_spread",
+      "test_is_deterministic_for_identical_arguments"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 817,
+    "before": [
+     "if n_seeds > 1:"
+    ],
+    "after": [
+     "if n_seeds > 2:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 837,
+    "before": [
+     "first = ic50_from_curve(coarse, viab[1:])"
+    ],
+    "after": [
+     "first = ic50_from_curve(coarse, viab[2:])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_default_three_seed_result_is_the_median_of_the_three_single_runs",
+      "test_different_drugs_give_different_ic50_values",
+      "test_different_lines_give_different_ic50_values",
+      "test_heterogeneity_off_tightens_the_run_to_run_spread",
+      "test_is_deterministic_for_identical_arguments"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 841,
+    "before": [
+     "fine = np.geomspace(coarse[max(0, i - 1)], coarse[min(len(coarse) - 1, i)], 13)"
+    ],
+    "after": [
+     "fine = np.geomspace(coarse[max(0, i + 1)], coarse[min(len(coarse) - 1, i)], 13)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_different_lines_give_different_ic50_values",
+      "test_single_seed_results_are_not_all_the_same_across_seeds"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "cellsim.cell.engine.rhs",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 7,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 309,
+    "before": [
+     "dY[:, 0] = gs * 1.95 - CycD * (0.9 + (1 - gs) * 0.45)"
+    ],
+    "after": [
+     "dY[:, 0] = gs * 1.95 - CycD * (1.9 + (1 - gs) * 0.45)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 315,
+    "before": [
+     "dY[:, 5] = (2.5 * Cdc25 * (1 + CycB * 0.8) - CycB * (0.18 + APC_Cdc20 * 2.5)) * (1 - p21e * 0.3)"
+    ],
+    "after": [
+     "dY[:, 5] = (2.5 * Cdc25 * (1 + CycB * 0.8) - CycB * (0.18 + APC_Cdc20 / 2.5)) * (1 - p21e * 0.3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 393,
+    "before": [
+     "mit_drive = k * np.maximum(0.0, aux['arrest_h'] - p.mitotic_death_lag_h) / 10.0"
+    ],
+    "after": [
+     "mit_drive = k * np.maximum(0.0, aux['arrest_h'] + p.mitotic_death_lag_h) / 10.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 456,
+    "before": [
+     "dY = np.where(dY > 0, dY * m, dY)"
+    ],
+    "after": [
+     "dY = np.where(dY > 0, dY / m, dY)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "cellsim.cell.fate.CellFate.population_at",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 119,
+    "before": [
+     "if t_s < 0 or N0 < 0:"
+    ],
+    "after": [
+     "if not (t_s < 0 or N0 < 0):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_initial_population_is_one",
+      "test_negative_rate_decays_exponentially",
+      "test_one_day_of_exposure_uses_seconds",
+      "test_population_doubles_after_ln2_over_k",
+      "test_population_halves_after_ln2_over_abs_k"
+     ],
+     "old/2": [
+      "test_decline_with_negative_rate",
+      "test_default_initial_population_is_one",
+      "test_growth_with_positive_rate",
+      "test_population_doubles_after_doubling_time",
+      "test_population_halves_after_half_life"
+     ],
+     "new/1": [
+      "test_N0_passed_positionally",
+      "test_decline_with_default_N0",
+      "test_decline_with_explicit_N0",
+      "test_growth_with_default_N0",
+      "test_growth_with_explicit_N0"
+     ],
+     "new/2": [
+      "test_default_N0_is_one",
+      "test_depends_on_k_net_not_occupancy_effect_or_fate",
+      "test_general_decay_value",
+      "test_general_growth_value",
+      "test_linear_in_N0"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 119,
+    "before": [
+     "if t_s < 0 or N0 < 0:"
+    ],
+    "after": [
+     "if t_s < 0 or N0 < 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 121,
+    "before": [
+     "return N0 * math.exp(self.k_net_per_s * t_s)"
+    ],
+    "after": [
+     "return N0 / math.exp(self.k_net_per_s * t_s)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_initial_population_is_one",
+      "test_negative_rate_decays_exponentially",
+      "test_one_day_of_exposure_uses_seconds",
+      "test_population_doubles_after_ln2_over_k",
+      "test_population_halves_after_ln2_over_abs_k"
+     ],
+     "old/2": [
+      "test_decline_with_negative_rate",
+      "test_default_initial_population_is_one",
+      "test_growth_with_positive_rate",
+      "test_population_doubles_after_doubling_time",
+      "test_population_halves_after_half_life"
+     ],
+     "new/1": [
+      "test_N0_passed_positionally",
+      "test_decline_with_default_N0",
+      "test_decline_with_explicit_N0",
+      "test_growth_with_default_N0",
+      "test_growth_with_explicit_N0"
+     ],
+     "new/2": [
+      "test_default_N0_is_one",
+      "test_depends_on_k_net_not_occupancy_effect_or_fate",
+      "test_general_decay_value",
+      "test_general_growth_value",
+      "test_linear_in_N0"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 121,
+    "before": [
+     "return N0 * math.exp(self.k_net_per_s * t_s)"
+    ],
+    "after": [
+     "return N0 * math.exp(self.k_net_per_s / t_s)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_initial_population_is_one",
+      "test_negative_rate_decays_exponentially",
+      "test_one_day_of_exposure_uses_seconds",
+      "test_population_doubles_after_ln2_over_k",
+      "test_population_halves_after_ln2_over_abs_k"
+     ],
+     "old/2": [
+      "test_decline_with_negative_rate",
+      "test_default_initial_population_is_one",
+      "test_growth_with_positive_rate",
+      "test_population_doubles_after_doubling_time",
+      "test_population_halves_after_half_life"
+     ],
+     "new/1": [
+      "test_N0_passed_positionally",
+      "test_decline_with_default_N0",
+      "test_decline_with_explicit_N0",
+      "test_growth_with_default_N0",
+      "test_growth_with_explicit_N0"
+     ],
+     "new/2": [
+      "test_default_N0_is_one",
+      "test_depends_on_k_net_not_occupancy_effect_or_fate",
+      "test_general_decay_value",
+      "test_general_growth_value",
+      "test_linear_in_N0"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "cellsim.cell.fate.CellFateParams.doubling_time_s",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 93,
+    "before": [
+     "return _LN2 / k if k > 0 else None"
+    ],
+    "after": [
+     "return _LN2 / k if not k > 0 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_cells_have_doubling_time_matching_their_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[172800.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[3600.0]"
+     ],
+     "old/2": [
+      "test_default_cells_doubling_time_matches_default_rate",
+      "test_doubling_rate_halves_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[1200.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[129600.0]"
+     ],
+     "new/1": [
+      "test_default_doubling_time_matches_default_maxkill_rate",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_for_explicit_rate",
+      "test_doubling_time_recovers_time_used_to_build_rate[1200.0]"
+     ],
+     "new/2": [
+      "test_basal_death_never_shortens_doubling_time",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_known_value_without_death[1200.0]",
+      "test_doubling_time_recovers_known_value_without_death[3600.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 93,
+    "before": [
+     "return _LN2 / k if k > 0 else None"
+    ],
+    "after": [
+     "return _LN2 / k if k >= 0 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_proliferating_cells_return_none"
+     ],
+     "old/2": [
+      "test_non_proliferating_cells_return_none"
+     ],
+     "new/1": [
+      "test_non_growing_cells_return_none"
+     ],
+     "new/2": [
+      "test_non_proliferating_cells_have_no_doubling_time"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 93,
+    "before": [
+     "return _LN2 / k if k > 0 else None"
+    ],
+    "after": [
+     "return _LN2 / k if k > 1 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_cells_have_doubling_time_matching_their_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[172800.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[3600.0]"
+     ],
+     "old/2": [
+      "test_default_cells_doubling_time_matches_default_rate",
+      "test_doubling_rate_halves_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[1200.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[129600.0]"
+     ],
+     "new/1": [
+      "test_default_doubling_time_matches_default_maxkill_rate",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_for_explicit_rate",
+      "test_doubling_time_recovers_time_used_to_build_rate[1200.0]"
+     ],
+     "new/2": [
+      "test_basal_death_never_shortens_doubling_time",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_known_value_without_death[1200.0]",
+      "test_doubling_time_recovers_known_value_without_death[3600.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 93,
+    "before": [
+     "return _LN2 / k if k > 0 else None"
+    ],
+    "after": [
+     "return _LN2 * k if k > 0 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_cells_have_doubling_time_matching_their_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[172800.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[3600.0]"
+     ],
+     "old/2": [
+      "test_default_cells_doubling_time_matches_default_rate",
+      "test_doubling_rate_halves_doubling_time",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_value_used_to_build_rate[1200.0]",
+      "test_doubling_time_recovers_value_used_to_build_rate[129600.0]"
+     ],
+     "new/1": [
+      "test_default_doubling_time_matches_default_maxkill_rate",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_the_rate_halves_the_doubling_time",
+      "test_doubling_time_for_explicit_rate",
+      "test_doubling_time_recovers_time_used_to_build_rate[1200.0]"
+     ],
+     "new/2": [
+      "test_basal_death_never_shortens_doubling_time",
+      "test_default_doubling_time_matches_default_proliferation_rate",
+      "test_doubling_time_from_explicit_rate",
+      "test_doubling_time_recovers_known_value_without_death[1200.0]",
+      "test_doubling_time_recovers_known_value_without_death[3600.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "cellsim.cell.fate.critical_occupancy",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 1,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 1,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 169,
+    "before": [
+     "p = params or CellFateParams()"
+    ],
+    "after": [
+     "p = params and CellFateParams()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_none_argument_matches_default_params"
+     ],
+     "old/2": [
+      "test_omitted_params_equals_default_params"
+     ],
+     "new/1": [
+      "test_default_argument_matches_default_params"
+     ],
+     "new/2": [
+      "test_omitted_params_match_default_params"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 173,
+    "before": [
+     "denom = p.k_prolif_per_s * p.cytostatic_fraction + p.k_maxkill_per_s"
+    ],
+    "after": [
+     "denom = p.k_prolif_per_s * p.cytostatic_fraction - p.k_maxkill_per_s"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 174,
+    "before": [
+     "if denom <= 0:"
+    ],
+    "after": [
+     "if denom < 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 177,
+    "before": [
+     "if E_star >= 1.0:"
+    ],
+    "after": [
+     "if not E_star >= 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "cellsim.cell.partitioning.accumulation_ratio_polyprotic",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 120,
+    "of": 120,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 118,
+    "before": [
+     "if fn_in <= 0.0:"
+    ],
+    "after": [
+     "if not fn_in <= 0.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_and_base_trap_in_opposite_directions",
+      "test_equal_ph_gives_unity_monoprotic_acid",
+      "test_equal_ph_gives_unity_monoprotic_base",
+      "test_equal_ph_gives_unity_polyprotic",
+      "test_equal_ph_unity_over_ph_sweep"
+     ],
+     "old/2": [
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas2-acid]"
+     ],
+     "new/1": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_ratio_increases_as_inside_pH_rises",
+      "test_base_accumulates_in_the_more_acidic_compartment",
+      "test_base_ratio_decreases_as_inside_pH_rises",
+      "test_distinct_inputs_give_distinct_results"
+     ],
+     "new/2": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_is_depleted_from_the_more_acidic_compartment",
+      "test_acid_ratio_falls_as_the_outside_becomes_more_basic",
+      "test_acid_ratio_grows_as_the_inside_becomes_more_basic",
+      "test_adding_an_ionizable_group_changes_the_ratio"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 118,
+    "before": [
+     "if fn_in <= 0.0:"
+    ],
+    "after": [
+     "if fn_in < 0.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 118,
+    "before": [
+     "if fn_in <= 0.0:"
+    ],
+    "after": [
+     "if fn_in <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_and_base_trap_in_opposite_directions",
+      "test_equal_ph_gives_unity_monoprotic_acid",
+      "test_equal_ph_gives_unity_monoprotic_base",
+      "test_equal_ph_gives_unity_polyprotic",
+      "test_equal_ph_unity_over_ph_sweep"
+     ],
+     "old/2": [
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas2-acid]"
+     ],
+     "new/1": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_ratio_increases_as_inside_pH_rises",
+      "test_base_accumulates_in_the_more_acidic_compartment",
+      "test_base_ratio_decreases_as_inside_pH_rises",
+      "test_distinct_inputs_give_distinct_results"
+     ],
+     "new/2": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_is_depleted_from_the_more_acidic_compartment",
+      "test_acid_ratio_falls_as_the_outside_becomes_more_basic",
+      "test_acid_ratio_grows_as_the_inside_becomes_more_basic",
+      "test_adding_an_ionizable_group_changes_the_ratio"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 120,
+    "before": [
+     "return fn_out / fn_in"
+    ],
+    "after": [
+     "return fn_out * fn_in"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_and_base_trap_in_opposite_directions",
+      "test_chained_compartments_multiply",
+      "test_equal_ph_gives_unity_monoprotic_acid",
+      "test_equal_ph_gives_unity_monoprotic_base",
+      "test_equal_ph_gives_unity_polyprotic"
+     ],
+     "old/2": [
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas0-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-acid]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas1-base]",
+      "test_acid_and_base_respond_in_opposite_directions[pKas2-acid]"
+     ],
+     "new/1": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_ratio_increases_as_inside_pH_rises",
+      "test_base_accumulates_in_the_more_acidic_compartment",
+      "test_base_ratio_decreases_as_inside_pH_rises",
+      "test_equal_pH_gives_unity"
+     ],
+     "new/2": [
+      "test_acid_accumulates_in_the_more_basic_compartment",
+      "test_acid_ratio_grows_as_the_inside_becomes_more_basic",
+      "test_base_accumulates_in_the_more_acidic_compartment",
+      "test_base_and_acid_respond_oppositely_to_the_same_gradient",
+      "test_base_ratio_falls_as_the_inside_becomes_more_basic"
+     ]
+    }
+   }
+  ],
+  "pass": 120
+ },
+ {
+  "function": "cellsim.cell.partitioning.neutral_fraction",
+  "sets": {
+   "old/1": {
+    "pass": 40,
+    "of": 40,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 40,
+    "of": 40,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 33,
+    "of": 33,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 62,
+    "before": [
+     "return 1.0"
+    ],
+    "after": [
+     "return 2.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_neutral_drug_is_fully_permeant[11.0-1.0]",
+      "test_neutral_drug_is_fully_permeant[11.0-10.0]",
+      "test_neutral_drug_is_fully_permeant[11.0-13.0]",
+      "test_neutral_drug_is_fully_permeant[11.0-4.5]",
+      "test_neutral_drug_is_fully_permeant[11.0-7.4]"
+     ],
+     "old/2": [
+      "test_neutral_drug_is_fully_neutral[12.0-1.0]",
+      "test_neutral_drug_is_fully_neutral[12.0-10.0]",
+      "test_neutral_drug_is_fully_neutral[12.0-13.0]",
+      "test_neutral_drug_is_fully_neutral[12.0-4.5]",
+      "test_neutral_drug_is_fully_neutral[12.0-7.4]"
+     ],
+     "new/1": [
+      "test_neutral_drug_is_always_fully_permeant[1.0-4.4]",
+      "test_neutral_drug_is_always_fully_permeant[13.0-7.0]",
+      "test_neutral_drug_is_always_fully_permeant[4.4-4.4]",
+      "test_neutral_drug_is_always_fully_permeant[7.4-4.4]",
+      "test_neutral_drug_is_always_fully_permeant[7.4-9.4]"
+     ],
+     "new/2": [
+      "test_neutral_drug_is_fully_permeant[10.0-1.0]",
+      "test_neutral_drug_is_fully_permeant[10.0-12.0]",
+      "test_neutral_drug_is_fully_permeant[10.0-4.5]",
+      "test_neutral_drug_is_fully_permeant[10.0-7.4]",
+      "test_neutral_drug_is_fully_permeant[3.0-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 63,
+    "before": [
+     "if ion_type == 'base':"
+    ],
+    "after": [
+     "if ion_type != 'base':"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_follows_henderson_hasselbalch[2.0-5.0-0.999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[4.4-5.4-0.9090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-6.4-0.09090909090909091]",
+      "test_base_follows_henderson_hasselbalch[11.0-8.0-0.999000999000999]"
+     ],
+     "old/2": [
+      "test_acid_decreases_and_base_increases_with_ph",
+      "test_acid_follows_henderson_hasselbalch[2.0-4.0-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[3.0-4.0-0.9090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[5.0-4.0-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[6.0-4.0-0.009900990099009901]"
+     ],
+     "new/1": [
+      "test_acid_follows_henderson_hasselbalch[2.4-4.4-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[5.4-4.4-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.0-9.0-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_neutral_fraction_decreases_as_ph_rises"
+     ],
+     "new/2": [
+      "test_acid_follows_henderson_hasselbalch[2.0-5.0-0.999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-6.4-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.4-9.4-0.9900990099009901]",
+      "test_acid_fraction_decreases_as_ph_rises"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 67,
+    "before": [
+     "return 1.0 / (1.0 + 10.0 ** exponent)"
+    ],
+    "after": [
+     "return 1.0 * (1.0 + 10.0 ** exponent)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_and_base_fractions_sum_to_one_for_same_pka[12.0]",
+      "test_acid_and_base_fractions_sum_to_one_for_same_pka[2.0]",
+      "test_acid_and_base_fractions_sum_to_one_for_same_pka[5.0]",
+      "test_acid_and_base_fractions_sum_to_one_for_same_pka[7.4]",
+      "test_acid_and_base_fractions_sum_to_one_for_same_pka[9.0]"
+     ],
+     "old/2": [
+      "test_acid_and_base_are_complementary[2.0]",
+      "test_acid_and_base_are_complementary[5.5]",
+      "test_acid_and_base_are_complementary[7.4]",
+      "test_acid_and_base_are_complementary[9.0]",
+      "test_acid_decreases_and_base_increases_with_ph"
+     ],
+     "new/1": [
+      "test_acid_and_base_fractions_are_complementary[4.0]",
+      "test_acid_and_base_fractions_are_complementary[7.4]",
+      "test_acid_and_base_fractions_are_complementary[9.0]",
+      "test_acid_follows_henderson_hasselbalch[2.4-4.4-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[5.4-4.4-0.09090909090909091]"
+     ],
+     "new/2": [
+      "test_acid_and_base_fractions_are_complementary[12.0]",
+      "test_acid_and_base_fractions_are_complementary[2.0]",
+      "test_acid_and_base_fractions_are_complementary[5.0]",
+      "test_acid_and_base_fractions_are_complementary[7.4]",
+      "test_acid_and_base_fractions_are_complementary[9.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 67,
+    "before": [
+     "return 1.0 / (1.0 + 10.0 ** exponent)"
+    ],
+    "after": [
+     "return 1.0 / (1.0 - 10.0 ** exponent)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_acid_follows_henderson_hasselbalch[2.0-5.0-0.999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[4.4-5.4-0.9090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-6.4-0.09090909090909091]",
+      "test_base_follows_henderson_hasselbalch[11.0-8.0-0.999000999000999]"
+     ],
+     "old/2": [
+      "test_acid_decreases_and_base_increases_with_ph",
+      "test_acid_follows_henderson_hasselbalch[2.0-4.0-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[3.0-4.0-0.9090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[5.0-4.0-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[6.0-4.0-0.009900990099009901]"
+     ],
+     "new/1": [
+      "test_acid_follows_henderson_hasselbalch[2.4-4.4-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[5.4-4.4-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.0-9.0-0.9900990099009901]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_neutral_fraction_decreases_as_ph_rises"
+     ],
+     "new/2": [
+      "test_acid_follows_henderson_hasselbalch[2.0-5.0-0.999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-4.4-0.000999000999000999]",
+      "test_acid_follows_henderson_hasselbalch[7.4-6.4-0.09090909090909091]",
+      "test_acid_follows_henderson_hasselbalch[7.4-9.4-0.9900990099009901]",
+      "test_acid_fraction_decreases_as_ph_rises"
+     ]
+    }
+   }
+  ],
+  "pass": 40
+ },
+ {
+  "function": "cellsim.cell.partitioning.neutral_fraction_polyprotic",
+  "sets": {
+   "old/1": {
+    "pass": 22,
+    "of": 23,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 19,
+    "of": 23,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 29,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 96,
+    "before": [
+     "if ion_type == 'neutral':"
+    ],
+    "after": [
+     "if ion_type != 'neutral':"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_tuple_list_and_numpy_array_identically",
+      "test_acid_neutral_fraction_decreases_monotonically_with_ph",
+      "test_base_and_acid_are_mirror_images_about_the_ph",
+      "test_base_neutral_fraction_increases_monotonically_with_ph",
+      "test_chloroquine_diprotic_base_at_lysosomal_ph"
+     ],
+     "old/2": [
+      "test_accepts_numpy_array_of_pkas",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_approaches_one_well_above_all_pkas",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_matches_partition_function"
+     ],
+     "new/1": [
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_adding_a_protonation_site_lowers_the_neutral_fraction",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph"
+     ],
+     "new/2": [
+      "test_accepts_tuple_and_numpy_array_of_pkas",
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_adding_a_protonation_site_cannot_raise_neutral_fraction",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 107,
+    "before": [
+     "exponent = pKa - pH if ion_type == 'base' else pH - pKa"
+    ],
+    "after": [
+     "exponent = pKa - pH if not ion_type == 'base' else pH - pKa"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_tuple_list_and_numpy_array_identically",
+      "test_acid_neutral_fraction_decreases_monotonically_with_ph",
+      "test_base_and_acid_are_mirror_images_about_the_ph",
+      "test_base_neutral_fraction_increases_monotonically_with_ph",
+      "test_chloroquine_diprotic_base_at_lysosomal_ph"
+     ],
+     "old/2": [
+      "test_accepts_numpy_array_of_pkas",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_approaches_one_well_above_all_pkas",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_matches_partition_function"
+     ],
+     "new/1": [
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_exact_value"
+     ],
+     "new/2": [
+      "test_accepts_tuple_and_numpy_array_of_pkas",
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 108,
+    "before": [
+     "term *= 10.0 ** exponent"
+    ],
+    "after": [
+     "term /= 10.0 ** exponent"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_tuple_list_and_numpy_array_identically",
+      "test_acid_neutral_fraction_decreases_monotonically_with_ph",
+      "test_base_and_acid_are_mirror_images_about_the_ph",
+      "test_base_neutral_fraction_increases_monotonically_with_ph",
+      "test_chloroquine_diprotic_base_at_lysosomal_ph"
+     ],
+     "old/2": [
+      "test_accepts_numpy_array_of_pkas",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_approaches_one_well_above_all_pkas",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_matches_partition_function"
+     ],
+     "new/1": [
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_exact_value"
+     ],
+     "new/2": [
+      "test_accepts_tuple_and_numpy_array_of_pkas",
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 110,
+    "before": [
+     "return 1.0 / Z"
+    ],
+    "after": [
+     "return 1.0 * Z"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_tuple_list_and_numpy_array_identically",
+      "test_acid_neutral_fraction_decreases_monotonically_with_ph",
+      "test_base_and_acid_are_mirror_images_about_the_ph",
+      "test_base_neutral_fraction_increases_monotonically_with_ph",
+      "test_chloroquine_diprotic_base_at_lysosomal_ph"
+     ],
+     "old/2": [
+      "test_accepts_numpy_array_of_pkas",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_base_approaches_one_well_above_all_pkas",
+      "test_base_neutral_fraction_increases_with_ph",
+      "test_diprotic_acid_matches_partition_function"
+     ],
+     "new/1": [
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_adding_a_protonation_site_lowers_the_neutral_fraction",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral",
+      "test_base_neutral_fraction_increases_with_ph"
+     ],
+     "new/2": [
+      "test_accepts_tuple_and_numpy_array_of_pkas",
+      "test_acid_far_below_all_pkas_is_essentially_fully_neutral",
+      "test_acid_neutral_fraction_decreases_with_ph",
+      "test_adding_a_protonation_site_cannot_raise_neutral_fraction",
+      "test_base_far_above_all_pkas_is_essentially_fully_neutral"
+     ]
+    }
+   }
+  ],
+  "pass": 27
+ },
+ {
+  "function": "cellsim.cell.steady_state.IntracellularSteadyState.occupancy",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 4,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssssssssss                                                               [100%]\n10 skipped in 0.44s\n"
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "s                                                                        [100%]\n1 skipped in 0.32s\n"
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 66,
+    "before": [
+     "n = float(prior.parameters.get('n_hill', 1.0))"
+    ],
+    "after": [
+     "n = float(prior.parameters.get('n_hill', 2.0))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_occupancy_is_not_evaluated_at_total_or_external_concentration"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "cellsim.cell.synchrony.PhaseTrajectory.log10_kill",
+  "sets": {
+   "old/1": {
+    "pass": 4,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 5,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 5,
+    "of": 8,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 5,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "min and max",
+    "line": 70,
+    "before": [
+     "return -math.log10(max(self.total_with_quiescent(-1), 1e-300))"
+    ],
+    "after": [
+     "return -math.log10(min(self.total_with_quiescent(-1), 1e-300))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_log10_kill_is_larger_for_a_lower_final_population",
+      "test_log10_kill_is_negative_after_net_growth"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_clearly_different_outcomes_give_different_values",
+      "test_kill_increases_as_final_population_shrinks",
+      "test_net_growth_is_negative",
+      "test_tenfold_fewer_survivors_adds_one_log"
+     ],
+     "new/2": [
+      "test_fewer_final_cells_means_more_kill",
+      "test_net_growth_is_negative_kill",
+      "test_regrowth_reduces_net_kill",
+      "test_tenfold_fewer_final_cells_adds_one_log"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 70,
+    "before": [
+     "return -math.log10(max(self.total_with_quiescent(-1), 1e-300))"
+    ],
+    "after": [
+     "return -math.log10(max(self.total_with_quiescent(-2), 1e-300))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_log10_kill_is_larger_for_a_lower_final_population",
+      "test_log10_kill_reflects_the_end_and_not_the_path_taken"
+     ],
+     "old/2": [
+      "test_value_is_taken_at_the_end_not_at_the_nadir"
+     ],
+     "new/1": [
+      "test_kill_increases_as_final_population_shrinks",
+      "test_tenfold_fewer_survivors_adds_one_log"
+     ],
+     "new/2": [
+      "test_fewer_final_cells_means_more_kill",
+      "test_regrowth_reduces_net_kill",
+      "test_tenfold_fewer_final_cells_adds_one_log"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 70,
+    "before": [
+     "return -math.log10(max(self.total_with_quiescent(-1), 1e-300))"
+    ],
+    "after": [
+     "return -math.log10(max(self.total_with_quiescent(-1), 1.0))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 5
+ },
+ {
+  "function": "cellsim.dock.export.export_poses_sdf",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 15,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "xport_poses_sdf/2.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/private/tmp/claude-501/s/588181966757/scratchpad/prop/T/cell/new/cellsim.dock.export.export_poses_sdf/2.py:7: in <module>\n    from rdkit import Chem\nE   ModuleNotFoundError: No module named 'rdkit'"
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 129,
+    "before": [
+     "if pose.posebusters_ok is not None:"
+    ],
+    "after": [
+     "if not pose.posebusters_ok is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 145,
+    "before": [
+     "if v is None or v == '':"
+    ],
+    "after": [
+     "if not (v is None or v == ''):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 145,
+    "before": [
+     "if v is None or v == '':"
+    ],
+    "after": [
+     "if v is None and v == '':"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 145,
+    "before": [
+     "if v is None or v == '':"
+    ],
+    "after": [
+     "if v is None or v != '':"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 6
+ },
+ {
+  "function": "cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 13,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 1,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 84,
+    "before": [
+     "ok = [e for e in ranked if e.ok and e.dG_kcalmol is not None]"
+    ],
+    "after": [
+     "ok = [e for e in ranked if e.ok or e.dG_kcalmol is not None]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 85,
+    "before": [
+     "if len(ok) < 2:"
+    ],
+    "after": [
+     "if len(ok) <= 2:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 87,
+    "before": [
+     "return ok[1].dG_kcalmol - ok[0].dG_kcalmol"
+    ],
+    "after": [
+     "return ok[2].dG_kcalmol - ok[0].dG_kcalmol"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 87,
+    "before": [
+     "return ok[1].dG_kcalmol - ok[0].dG_kcalmol"
+    ],
+    "after": [
+     "return ok[1].dG_kcalmol - ok[1].dG_kcalmol"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "cellsim.fep.binding.main",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 18,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 17,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1462,
+    "before": [
+     "ddgp.add_argument('--restraint-k', type=float, default=4184.0, help='CoM harmonic spring in kJ/mol/nm\u00b2 (default 4184)')"
+    ],
+    "after": [
+     "ddgp.add_argument('--restraint-k', type=float, default=4185.0, help='CoM harmonic spring in kJ/mol/nm\u00b2 (default 4184)')"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1481,
+    "before": [
+     "bp.add_argument('--n-windows', type=int, default=11, help='number of alchemical \u03bb-windows per leg (default 11 \u2014 matches Milestone A production)')"
+    ],
+    "after": [
+     "bp.add_argument('--n-windows', type=int, default=12, help='number of alchemical \u03bb-windows per leg (default 11 \u2014 matches Milestone A production)')"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1489,
+    "before": [
+     "bp.add_argument('--padding', type=float, default=1.2, help='water padding around complex in nm (default 1.2; a 1.0 nm nonbonded cutoff wants padding \u2265 1.0)')"
+    ],
+    "after": [
+     "bp.add_argument('--padding', type=float, default=2.2, help='water padding around complex in nm (default 1.2; a 1.0 nm nonbonded cutoff wants padding \u2265 1.0)')"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1574,
+    "before": [
+     "elif args.cmd == 'ddg':"
+    ],
+    "after": [
+     "elif not args.cmd == 'ddg':"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 17
+ }
+]

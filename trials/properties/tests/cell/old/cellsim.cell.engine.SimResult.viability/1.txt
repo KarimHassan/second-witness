@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.SimResult.viability/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - the shape of alive_weight and the source of "final alive weight" are not given; is it the last row of a (time, group) array, as these tests assume, rather than something computed from `final`?
+  - "group 0" could mean the first column or the group labelled 0 in `groups`; which is meant when they differ?

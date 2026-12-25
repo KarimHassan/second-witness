@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.core.database.LMDBDatabase.count_records/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+50 could not run, so they say nothing: test_empty_default_namespace_counts_zero[plain], test_empty_default_namespace_counts_zero[compressed], test_empty_named_namespace_counts_zero[plain], test_empty_named_namespace_counts_zero[compressed], test_count_all_returns_int[plain]
+
+The author named nothing that looks wrong or is left open.

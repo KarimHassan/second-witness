@@ -1,0 +1,6 @@
+23 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.stored_energy_value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the columns of `segments` are not defined; what are their number, order and units (range bounds or widths, value in EUR/Wh or total EUR per range)?
+  - the valuation rule is not defined; is a partly filled range valued pro rata, and what is energy below the first range, between ranges or above the last one worth?

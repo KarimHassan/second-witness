@@ -1,0 +1,45 @@
+1 agree, 13 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+  test_daily_run_at_earliest_start_on_each_day
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_result_is_relative_to_start_slot
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_far_beyond_first_day
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_range_starting_inside_a_run_keeps_the_remainder
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_once_appliance_is_left_out
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_cycles_keep_minimum_gap
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_loads_of_two_appliances_add_up
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_deadline_does_not_cap_following_days
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_planned_day_is_skipped_when_requested
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_planned_day_is_kept_by_default
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_windows_follow_local_time_when_slot0_is_not_midnight
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_daylight_saving_change_keeps_local_start_time[slot00-starts0]
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+  test_daylight_saving_change_keeps_local_start_time[slot01-starts1]
+    ImportError: cannot import name 'TimeWindow' from 'akkudoktoreos.utils.datetimeutil' (/private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/datetimeutil.py)
+
+The author said this is not settled by what it was given:
+  - The slot length is neither a parameter nor stated here; is a slot always 1 h, or does AppliancePlanInput define it?
+  - When slot0 falls inside or after today's window, should today's run be placed at the first remaining start or left out?

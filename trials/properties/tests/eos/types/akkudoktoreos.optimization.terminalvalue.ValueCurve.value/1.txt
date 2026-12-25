@@ -1,0 +1,6 @@
+24 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.terminalvalue.ValueCurve.value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+The author said this is not settled by what it was given:
+  - concave curve above its last breakpoint; should the credit stay at the last value or continue along the last slope?
+  - concave curve whose first breakpoint is above 0 Wh; between 0 and that breakpoint, should the credit interpolate from (0, 0) or hold the first value?

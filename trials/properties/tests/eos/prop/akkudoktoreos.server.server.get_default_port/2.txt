@@ -1,0 +1,5 @@
+3 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.server.server.get_default_port/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/server/server.py
+
+The author said this is not settled by what it was given:
+  - the documentation does not state the default port number, so its exact value is not tested; which port should EOS use by default, and can configuration or environment variables override it?

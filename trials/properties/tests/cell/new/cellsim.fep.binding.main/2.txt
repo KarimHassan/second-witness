@@ -1,0 +1,12 @@
+15 agree, 2 disagree (tests saved in T/cell/new/cellsim.fep.binding.main/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+  test_nonexistent_yaml_is_not_success[validate]
+    ModuleNotFoundError: No module named 'yaml'
+
+  test_nonexistent_yaml_is_not_success[bench]
+    ModuleNotFoundError: No module named 'yaml'
+
+The author said this is not settled by what it was given:
+  - the YAML schema for validate and bench is not given; what keys, units and compound entries make a valid file, so that successful runs can be tested?
+  - ddg says ΔΔG(A→B) by subtraction but states no order; is it ΔG_bind(B) − ΔG_bind(A), and what should dg and ddg output in scaffold mode, where no MD is sampled?

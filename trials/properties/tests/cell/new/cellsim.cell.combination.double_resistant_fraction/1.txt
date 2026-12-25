@@ -1,0 +1,5 @@
+35 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.combination.double_resistant_fraction/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/combination.py
+
+The author said this is not settled by what it was given:
+  - "Intermediate values interpolate" gives no formula; should intermediate cross_resistance be linear between f_a·f_b and min(f_a, f_b), geometric, or something else?

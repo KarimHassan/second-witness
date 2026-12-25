@@ -1,0 +1,12 @@
+15 agree, 2 disagree (tests saved in T/cell/new/cellsim.fep.binding.main/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+  test_nonexistent_yaml_does_not_report_success[validate]
+    ModuleNotFoundError: No module named 'yaml'
+
+  test_nonexistent_yaml_does_not_report_success[bench]
+    ModuleNotFoundError: No module named 'yaml'
+
+The author said this is not settled by what it was given:
+  - exit status of `validate` when the YAML parses but a compound only fails a hygiene rule such as Lipinski; should that return 0 with a warning or a nonzero status?
+  - the unit of the reported ΔG_bind and ΔΔG is not stated; are they in kcal/mol or kJ/mol?

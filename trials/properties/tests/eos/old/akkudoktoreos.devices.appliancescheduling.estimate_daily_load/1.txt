@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+13 were skipped, so they say nothing: test_run_placed_at_earliest_start_in_window, test_daily_run_repeats_each_day, test_range_beyond_first_day_is_relative_to_start_slot, test_range_cutting_through_a_run, test_cycles_keep_minimum_gap
+
+The author said this is not settled by what it was given:
+  - the documentation gives neither the fields of AppliancePlanInput nor the slot length; how are power, window, recurrence, planned cycles and slot duration supplied?
+  - with several cycles per day and only some already planned, does skip_planned_days drop the whole day or only the planned cycles, and where are the remaining ones placed?

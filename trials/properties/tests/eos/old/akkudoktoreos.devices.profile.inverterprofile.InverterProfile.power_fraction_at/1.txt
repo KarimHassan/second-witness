@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.inverterprofile.InverterProfile.power_fraction_at/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/inverterprofile.py
+
+The author said this is not settled by what it was given:
+  - the value between derating curve points is not defined, so should the fraction be interpolated linearly, held as a step, or calculated another way?

@@ -1,0 +1,38 @@
+0 agree, 11 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.simulate.thermal_load_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_full_horizon_returns_electricity_per_slot
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_later_start_is_placed_at_its_horizon_slots[1-electric0-expected0]
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_later_start_is_placed_at_its_horizon_slots[2-electric1-expected1]
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_later_start_is_placed_at_its_horizon_slots[3-electric2-expected2]
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_result_has_one_value_per_slot_of_whole_horizon
+    ValueError: reference_temperature_c has shape (48,), expected (2,).
+
+  test_total_of_several_devices_is_not_counted_again
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_base_load_is_not_included
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_partial_first_slot_energy_is_not_scaled_again
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_fractional_energies_are_preserved_with_integer_like_base_load
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+  test_inputs_are_not_modified
+    ValueError: reference_temperature_c has shape (4,), expected (2,).
+
+  test_repeated_calls_give_the_same_load
+    ValueError: reference_temperature_c has shape (3,), expected (2,).
+
+The author said this is not settled by what it was given:
+  - ThermalResult.electric_wh has no stated shape (these tests take it as the 1-D total of length slots - start_slot); is that right, or is it per device or over the whole horizon?

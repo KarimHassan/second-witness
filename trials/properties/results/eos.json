@@ -1,0 +1,4668 @@
+[
+ {
+  "function": "akkudoktoreos.core.database.LMDBDatabase.count_records",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 30,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 50,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 27,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 43,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 501,
+    "before": [
+     "if not isinstance(self.env, lmdb.Environment):"
+    ],
+    "after": [
+     "if not not isinstance(self.env, lmdb.Environment):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 518,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 523,
+    "before": [
+     "if end_key and key >= end_key:"
+    ],
+    "after": [
+     "if not (end_key and key >= end_key):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 529,
+    "before": [
+     "if not cursor.next():"
+    ],
+    "after": [
+     "if not not cursor.next():"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "akkudoktoreos.core.database.SQLiteDatabase.count_records",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 29,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 24,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 25,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 18,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 927,
+    "before": [
+     "if not isinstance(self.conn, sqlite3.Connection):"
+    ],
+    "after": [
+     "if not not isinstance(self.conn, sqlite3.Connection):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 935,
+    "before": [
+     "if start_key is not None:"
+    ],
+    "after": [
+     "if not start_key is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 939,
+    "before": [
+     "if end_key is not None:"
+    ],
+    "after": [
+     "if not end_key is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 948,
+    "before": [
+     "return int(cursor.fetchone()[0])"
+    ],
+    "after": [
+     "return int(cursor.fetchone()[1])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "akkudoktoreos.core.databaseabc.DatabaseBackendABC.delete_records",
+  "sets": {
+   "old/1": {
+    "pass": 31,
+    "of": 46,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 25,
+    "of": 37,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssssssss                                                                 [100%]\n8 skipped in 0.70s\n"
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 31
+ },
+ {
+  "function": "akkudoktoreos.devices.appliancehistory.touched_orders",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 15,
+    "of": 16,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 9,
+    "of": 15,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 9,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 85,
+    "before": [
+     "touched = 0"
+    ],
+    "after": [
+     "touched = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_additional_order_increases_result",
+      "test_no_past_run_touches_nothing"
+     ],
+     "old/2": [
+      "test_no_past_runs_touches_no_orders"
+     ],
+     "prop/1": [
+      "test_all_candidates_of_a_known_run_are_included",
+      "test_no_runs_touches_nothing"
+     ],
+     "prop/2": [],
+     "types/1": [
+      "test_no_runs_touch_nothing"
+     ],
+     "types/2": [
+      "test_ambiguous_run_touches_more_than_a_single_order",
+      "test_no_runs_touch_no_order",
+      "test_possible_orders_without_unknown_run_are_not_touched"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 86,
+    "before": [
+     "for masks in [*known, possible] if unknown else known:"
+    ],
+    "after": [
+     "for masks in [*known, possible] if not unknown else known:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_no_past_runs_touches_no_orders"
+     ],
+     "prop/1": [
+      "test_no_runs_touches_nothing",
+      "test_one_unknown_run_may_have_served_any_possible_order",
+      "test_possible_ignored_without_unknown_runs",
+      "test_unknown_runs_are_combined_with_known_runs"
+     ],
+     "prop/2": [
+      "test_known_and_possible_orders_are_combined",
+      "test_possible_ignored_without_unknown_runs",
+      "test_unknown_run_touches_every_possible_order"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_known_and_unknown_runs_are_combined",
+      "test_possible_orders_without_unknown_run_are_not_touched",
+      "test_unknown_runs_touch_every_possible_order[1]",
+      "test_unknown_runs_touch_every_possible_order[2]",
+      "test_unknown_runs_touch_every_possible_order[5]"
+     ]
+    }
+   }
+  ],
+  "pass": 15
+ },
+ {
+  "function": "akkudoktoreos.devices.appliancescheduling.estimate_daily_load",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 1,
+    "of": 14,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 1,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 21,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 1061,
+    "before": [
+     "estimate = np.zeros(max(end_slot - start_slot, 0), dtype=float)"
+    ],
+    "after": [
+     "estimate = np.zeros(max(end_slot + start_slot, 0), dtype=float)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_no_appliances_offset_range_length"
+     ],
+     "old/2": [
+      "test_no_appliances_gives_zero_load_over_requested_range[10-100-90]",
+      "test_no_appliances_gives_zero_load_over_requested_range[24-48-24]",
+      "test_no_appliances_gives_zero_load_over_requested_range[30-31-1]",
+      "test_no_appliances_gives_zero_load_over_requested_range[5-12-7]",
+      "test_no_appliances_with_skip_planned_days_gives_zero_load"
+     ],
+     "prop/1": [
+      "test_no_appliances_gives_zero_load"
+     ],
+     "prop/2": [
+      "test_no_appliances_gives_zero_load"
+     ],
+     "types/1": [
+      "test_cycles_sharing_a_window_keep_the_minimum_gap",
+      "test_cycles_with_separate_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day",
+      "test_days_are_local_days_across_dst_change",
+      "test_deadline_does_not_cap_following_days"
+     ],
+     "types/2": [
+      "test_cycles_keep_minimum_gap[0-9]",
+      "test_cycles_keep_minimum_gap[1-10]",
+      "test_cycles_keep_minimum_gap[3-12]",
+      "test_cycles_use_their_own_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1110,
+    "before": [
+     "if date == first_date and item.open_orders is not None:"
+    ],
+    "after": [
+     "if not (date == first_date and item.open_orders is not None):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_cycles_sharing_a_window_keep_the_minimum_gap",
+      "test_cycles_with_separate_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day",
+      "test_days_are_local_days_across_dst_change",
+      "test_deadline_does_not_cap_following_days"
+     ],
+     "types/2": [
+      "test_cycles_keep_minimum_gap[0-9]",
+      "test_cycles_keep_minimum_gap[1-10]",
+      "test_cycles_keep_minimum_gap[3-12]",
+      "test_cycles_use_their_own_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 1131,
+    "before": [
+     "starts = [slot for slot in cycle_slots[cycle] if slot >= earliest]"
+    ],
+    "after": [
+     "starts = [slot for slot in cycle_slots[cycle] if slot > earliest]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_cycles_sharing_a_window_keep_the_minimum_gap"
+     ],
+     "types/2": [
+      "test_cycles_keep_minimum_gap[0-9]",
+      "test_cycles_keep_minimum_gap[1-10]",
+      "test_cycles_keep_minimum_gap[3-12]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1136,
+    "before": [
+     "estimate[start - start_slot:run_end - start_slot] += appliance.run_energy_wh[:run_end - start]"
+    ],
+    "after": [
+     "estimate[start + start_slot:run_end - start_slot] += appliance.run_energy_wh[:run_end - start]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_cycles_sharing_a_window_keep_the_minimum_gap",
+      "test_cycles_with_separate_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day",
+      "test_days_are_local_days_across_dst_change",
+      "test_deadline_does_not_cap_following_days"
+     ],
+     "types/2": [
+      "test_cycles_keep_minimum_gap[0-9]",
+      "test_cycles_keep_minimum_gap[1-10]",
+      "test_cycles_keep_minimum_gap[3-12]",
+      "test_cycles_use_their_own_windows",
+      "test_daily_run_repeats_at_earliest_start_each_day"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "akkudoktoreos.devices.appliancescheduling.resample_power_to_slot_energy",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 35,
+    "of": 35,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 81,
+    "before": [
+     "if not math.isfinite(slot_interval_seconds) or slot_interval_seconds <= 0:"
+    ],
+    "after": [
+     "if not math.isfinite(slot_interval_seconds) and slot_interval_seconds <= 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 83,
+    "before": [
+     "if not len(power_w) or any((not math.isfinite(p) or p < 0 for p in power_w)):"
+    ],
+    "after": [
+     "if not len(power_w) and any((not math.isfinite(p) or p < 0 for p in power_w)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 100,
+    "before": [
+     "out[j] += power * overlap / 3600.0"
+    ],
+    "after": [
+     "out[j] += power * overlap * 3600.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_sequence_types[array]",
+      "test_accepts_sequence_types[list]",
+      "test_accepts_sequence_types[tuple]",
+      "test_downsampling_integer_ratio",
+      "test_equal_intervals_convert_power_to_energy"
+     ],
+     "old/2": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_identical_intervals_convert_power_to_energy",
+      "test_integer_power_values_are_not_truncated"
+     ],
+     "prop/1": [
+      "test_accepts_tuple_and_array",
+      "test_downsampling_to_one_hour",
+      "test_each_slot_matches_time_weighted_integral[1200-900]",
+      "test_each_slot_matches_time_weighted_integral[420-900]",
+      "test_each_slot_matches_time_weighted_integral[600-900]"
+     ],
+     "prop/2": [
+      "test_accepts_sequence_types[array]",
+      "test_accepts_sequence_types[list]",
+      "test_accepts_sequence_types[tuple]",
+      "test_equal_intervals_converts_power_to_energy",
+      "test_fractional_second_intervals"
+     ],
+     "types/1": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_coarse_to_fine_splits_energy_evenly",
+      "test_coprime_intervals"
+     ],
+     "types/2": [
+      "test_10_to_15_minutes",
+      "test_20_to_15_minutes",
+      "test_downsampling_several_inputs_per_slot",
+      "test_equal_intervals",
+      "test_fractional_intervals"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 100,
+    "before": [
+     "out[j] += power * overlap / 3600.0"
+    ],
+    "after": [
+     "out[j] += power / overlap / 3600.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_sequence_types[array]",
+      "test_accepts_sequence_types[list]",
+      "test_accepts_sequence_types[tuple]",
+      "test_downsampling_integer_ratio",
+      "test_equal_intervals_convert_power_to_energy"
+     ],
+     "old/2": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_identical_intervals_convert_power_to_energy",
+      "test_integer_power_values_are_not_truncated"
+     ],
+     "prop/1": [
+      "test_accepts_tuple_and_array",
+      "test_downsampling_to_one_hour",
+      "test_each_slot_matches_time_weighted_integral[1200-900]",
+      "test_each_slot_matches_time_weighted_integral[420-900]",
+      "test_each_slot_matches_time_weighted_integral[600-900]"
+     ],
+     "prop/2": [
+      "test_accepts_sequence_types[array]",
+      "test_accepts_sequence_types[list]",
+      "test_accepts_sequence_types[tuple]",
+      "test_equal_intervals_converts_power_to_energy",
+      "test_fractional_second_intervals"
+     ],
+     "types/1": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_coarse_to_fine_splits_energy_evenly",
+      "test_coprime_intervals"
+     ],
+     "types/2": [
+      "test_10_to_15_minutes",
+      "test_20_to_15_minutes",
+      "test_downsampling_several_inputs_per_slot",
+      "test_equal_intervals",
+      "test_fractional_intervals"
+     ]
+    }
+   }
+  ],
+  "pass": 35
+ },
+ {
+  "function": "akkudoktoreos.devices.devicesabc.interpolate_efficiency_curve",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 244,
+    "before": [
+     "first_fraction, first_efficiency = curve[0]"
+    ],
+    "after": [
+     "first_fraction, first_efficiency = curve[1]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_clamps_below_first_point[0.01]",
+      "test_clamps_below_first_point[0.05]",
+      "test_clamps_below_first_point[0.099]",
+      "test_clamps_below_first_point[0.0]",
+      "test_clamps_to_end_points_that_do_not_span_zero_to_one"
+     ],
+     "old/2": [
+      "test_below_first_point_is_clamped",
+      "test_midpoint_of_rising_segment",
+      "test_off_centre_in_rising_segment",
+      "test_returns_efficiency_at_first_point",
+      "test_sweep_matches_piecewise_linear_interpolation"
+     ],
+     "prop/1": [
+      "test_clamps_below_first_point[0.01]",
+      "test_clamps_below_first_point[0.05]",
+      "test_clamps_below_first_point[0.099]",
+      "test_clamps_below_first_point[0.0]",
+      "test_clamps_to_end_points_not_to_rated_load"
+     ],
+     "prop/2": [
+      "test_clamps_below_first_point[0.05]",
+      "test_clamps_below_first_point[0.0999]",
+      "test_clamps_below_first_point[0.0]",
+      "test_interpolates_linearly_between_points[0.2-0.84]",
+      "test_interpolates_linearly_between_points[0.3-0.88]"
+     ],
+     "types/1": [
+      "test_clamps_below_first_point[0.05]",
+      "test_clamps_below_first_point[0.099]",
+      "test_clamps_below_first_point[0.0]",
+      "test_clamps_to_end_points_not_extrapolated_on_narrow_curve",
+      "test_dense_sweep_matches_linear_interpolation"
+     ],
+     "types/2": [
+      "test_clamps_below_first_point[0.001]",
+      "test_clamps_below_first_point[0.05]",
+      "test_clamps_below_first_point[0.09]",
+      "test_clamps_to_end_points_when_curve_covers_partial_range",
+      "test_interpolates_linearly_away_from_midpoints[0.125-0.825]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 245,
+    "before": [
+     "if load_fraction <= first_fraction:"
+    ],
+    "after": [
+     "if load_fraction < first_fraction:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 248,
+    "before": [
+     "if load_fraction <= fraction:"
+    ],
+    "after": [
+     "if load_fraction < fraction:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 249,
+    "before": [
+     "return first_efficiency + (load_fraction - first_fraction) / (fraction - first_fraction) * (efficiency - first_efficiency)"
+    ],
+    "after": [
+     "return first_efficiency + (load_fraction - first_fraction) * (fraction - first_fraction) * (efficiency - first_efficiency)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_interpolates_linearly_between_points[0.2-0.84]",
+      "test_interpolates_linearly_between_points[0.3-0.88]",
+      "test_interpolates_linearly_between_points[0.4-0.92]",
+      "test_interpolates_linearly_between_points[0.6-0.95]",
+      "test_interpolates_linearly_between_points[0.75-0.935]"
+     ],
+     "old/2": [
+      "test_midpoint_of_rising_segment",
+      "test_off_centre_in_falling_segment",
+      "test_off_centre_in_rising_segment",
+      "test_returns_efficiency_at_interior_point",
+      "test_returns_efficiency_at_last_point"
+     ],
+     "prop/1": [
+      "test_interpolates_linearly_between_points[0.2-0.84]",
+      "test_interpolates_linearly_between_points[0.3-0.88]",
+      "test_interpolates_linearly_between_points[0.4-0.92]",
+      "test_interpolates_linearly_between_points[0.6-0.952]",
+      "test_interpolates_linearly_between_points[0.75-0.94]"
+     ],
+     "prop/2": [
+      "test_interpolates_linearly_between_points[0.2-0.84]",
+      "test_interpolates_linearly_between_points[0.3-0.88]",
+      "test_interpolates_linearly_between_points[0.4-0.92]",
+      "test_interpolates_linearly_between_points[0.75-0.93]",
+      "test_interpolates_linearly_between_points[0.9-0.912]"
+     ],
+     "types/1": [
+      "test_dense_sweep_matches_linear_interpolation",
+      "test_interpolates_linearly_between_points[0.2-0.8375]",
+      "test_interpolates_linearly_between_points[0.3-0.875]",
+      "test_interpolates_linearly_between_points[0.4-0.9125]",
+      "test_interpolates_linearly_between_points[0.6-0.94]"
+     ],
+     "types/2": [
+      "test_interpolates_linearly_away_from_midpoints[0.125-0.825]",
+      "test_interpolates_linearly_away_from_midpoints[0.3-0.915]",
+      "test_interpolates_linearly_away_from_midpoints[0.5-0.945]",
+      "test_interpolates_linearly_away_from_midpoints[0.9-0.93]",
+      "test_interpolates_midpoints_of_each_segment[0.15-0.85]"
+     ]
+    }
+   }
+  ],
+  "pass": 24
+ },
+ {
+  "function": "akkudoktoreos.devices.models.inverter.solve_ac_for_charge_dc_energy",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 17,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 23,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 19,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 304,
+    "before": [
+     "if candidate_index == 0:"
+    ],
+    "after": [
+     "if candidate_index == 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 305,
+    "before": [
+     "ac_wh = dc_wh / first_efficiency"
+    ],
+    "after": [
+     "ac_wh = dc_wh * first_efficiency"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 336,
+    "before": [
+     "ac_wh = (-c + root) / (2.0 * k)"
+    ],
+    "after": [
+     "ac_wh = (-c - root) / (2.0 * k)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 338,
+    "before": [
+     "ac_wh = (-c - root) / (2.0 * k)"
+    ],
+    "after": [
+     "ac_wh = (-c + root) / (2.0 * k)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "akkudoktoreos.devices.models.storage.discharge_slot_cap_wh",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 251,
+    "before": [
+     "if fields[storage, F_HAS_DISCHARGE_LIMIT] == 0.0:"
+    ],
+    "after": [
+     "if fields[storage, F_HAS_DISCHARGE_LIMIT] == 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 252,
+    "before": [
+     "return fields[storage, F_MAX_DISCHARGE_W] * slot_duration_h * scale"
+    ],
+    "after": [
+     "return fields[storage, F_MAX_DISCHARGE_W] * slot_duration_h / scale"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 252,
+    "before": [
+     "return fields[storage, F_MAX_DISCHARGE_W] * slot_duration_h * scale"
+    ],
+    "after": [
+     "return fields[storage, F_MAX_DISCHARGE_W] / slot_duration_h * scale"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 253,
+    "before": [
+     "index = int(soc_wh * fields[storage, F_SOC_INDEX_PER_WH] + 0.5)"
+    ],
+    "after": [
+     "index = int(soc_wh * fields[storage, F_SOC_INDEX_PER_WH] - 0.5)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "akkudoktoreos.devices.models.thermal.run_thermal",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssss                                                                    [100%]\n5 skipped in 0.92s\n"
+   },
+   "types/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 486,
+    "before": [
+     "status = 0"
+    ],
+    "after": [
+     "status = 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 495,
+    "before": [
+     "if not supported and status == 0:"
+    ],
+    "after": [
+     "if not (not supported and status == 0):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 496,
+    "before": [
+     "status = slot + 1"
+    ],
+    "after": [
+     "status = slot - 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 496,
+    "before": [
+     "status = slot + 1"
+    ],
+    "after": [
+     "status = slot + 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.charge_efficiency_at",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 35,
+    "of": 37,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 59,
+    "of": 61,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 59
+ },
+ {
+  "function": "akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.max_discharge_crate",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 31
+ },
+ {
+  "function": "akkudoktoreos.devices.profile.inverterprofile.InverterProfile.power_fraction_at",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 30,
+    "of": 30,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 96,
+    "before": [
+     "if self.power_derating is None:"
+    ],
+    "after": [
+     "if not self.power_derating is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_power_fraction_accepts_numpy_float_temperature",
+      "test_power_fraction_is_one_for_generic_profile_without_nominal_power",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[-10.0]",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[25.0]",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[70.0]"
+     ],
+     "old/2": [
+      "test_default_derating_allows_full_power[-10.0]",
+      "test_default_derating_allows_full_power[-40.0]",
+      "test_default_derating_allows_full_power[0.0]",
+      "test_default_derating_allows_full_power[100.0]",
+      "test_default_derating_allows_full_power[25.0]"
+     ],
+     "prop/1": [
+      "test_default_derating_gives_full_power[-20.0]",
+      "test_default_derating_gives_full_power[0.0]",
+      "test_default_derating_gives_full_power[25.0]",
+      "test_default_derating_gives_full_power[40.0]",
+      "test_default_derating_gives_full_power[60.0]"
+     ],
+     "prop/2": [
+      "test_default_profile_without_derating_returns_full_power[-10.0]",
+      "test_default_profile_without_derating_returns_full_power[-40.0]",
+      "test_default_profile_without_derating_returns_full_power[0.0]",
+      "test_default_profile_without_derating_returns_full_power[100.0]",
+      "test_default_profile_without_derating_returns_full_power[25.0]"
+     ],
+     "types/1": [
+      "test_exact_only_derating_at_breakpoints[40.0-0.9]",
+      "test_exact_only_derating_at_breakpoints[60.0-0.5]",
+      "test_generic_profile_without_derating_returns_one",
+      "test_linear_derating_at_breakpoints[40.0-0.9]",
+      "test_linear_derating_at_breakpoints[60.0-0.5]"
+     ],
+     "types/2": [
+      "test_accepts_numpy_scalar_temperature",
+      "test_clamping_curve_holds_edge_values[80.0-0.5]",
+      "test_linear_derating_interpolates_over_temperature[31.0-0.96]",
+      "test_linear_derating_interpolates_over_temperature[32.5-0.95]",
+      "test_linear_derating_interpolates_over_temperature[40.0-0.9]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 97,
+    "before": [
+     "return 1.0"
+    ],
+    "after": [
+     "return 2.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_power_fraction_accepts_numpy_float_temperature",
+      "test_power_fraction_is_one_for_generic_profile_without_nominal_power",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[-10.0]",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[25.0]",
+      "test_power_fraction_is_one_when_derating_is_explicitly_none[70.0]"
+     ],
+     "old/2": [
+      "test_default_derating_allows_full_power[-10.0]",
+      "test_default_derating_allows_full_power[-40.0]",
+      "test_default_derating_allows_full_power[0.0]",
+      "test_default_derating_allows_full_power[100.0]",
+      "test_default_derating_allows_full_power[25.0]"
+     ],
+     "prop/1": [
+      "test_default_derating_gives_full_power[-20.0]",
+      "test_default_derating_gives_full_power[0.0]",
+      "test_default_derating_gives_full_power[25.0]",
+      "test_default_derating_gives_full_power[40.0]",
+      "test_default_derating_gives_full_power[60.0]"
+     ],
+     "prop/2": [
+      "test_default_profile_without_derating_returns_full_power[-10.0]",
+      "test_default_profile_without_derating_returns_full_power[-40.0]",
+      "test_default_profile_without_derating_returns_full_power[0.0]",
+      "test_default_profile_without_derating_returns_full_power[100.0]",
+      "test_default_profile_without_derating_returns_full_power[25.0]"
+     ],
+     "types/1": [
+      "test_generic_profile_without_derating_returns_one",
+      "test_without_derating_returns_one[-40.0]",
+      "test_without_derating_returns_one[0.0]",
+      "test_without_derating_returns_one[25.0]",
+      "test_without_derating_returns_one[45.0]"
+     ],
+     "types/2": [
+      "test_without_derating_curve_returns_one[-20.0]",
+      "test_without_derating_curve_returns_one[0.0]",
+      "test_without_derating_curve_returns_one[25.0]",
+      "test_without_derating_curve_returns_one[45.0]",
+      "test_without_derating_curve_returns_one[80.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 30
+ },
+ {
+  "function": "akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup",
+  "sets": {
+   "old/1": {
+    "pass": 61,
+    "of": 65,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 104,
+    "of": 110,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 50,
+    "of": 50,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 65,
+    "of": 67,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 88,
+    "of": 88,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 86,
+    "of": 86,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 99,
+    "before": [
+     "return y[0] if query < x[0] else y[-1]"
+    ],
+    "after": [
+     "return y[0] if not query < x[0] else y[-1]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_clamp_outside_range_returns_edge_value[-0.5-5.0-linear]",
+      "test_clamp_outside_range_returns_edge_value[-0.5-5.0-nearest]",
+      "test_clamp_outside_range_returns_edge_value[-100.0-5.0-linear]",
+      "test_clamp_outside_range_returns_edge_value[-100.0-5.0-nearest]",
+      "test_clamp_outside_range_returns_edge_value[1000.0-45.0-linear]"
+     ],
+     "types/2": [
+      "test_clamp_returns_edge_value_outside_range[-0.5-10.0-linear]",
+      "test_clamp_returns_edge_value_outside_range[-0.5-10.0-nearest]",
+      "test_clamp_returns_edge_value_outside_range[-100.0-10.0-linear]",
+      "test_clamp_returns_edge_value_outside_range[-100.0-10.0-nearest]",
+      "test_clamp_returns_edge_value_outside_range[100.0-5.0-linear]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 107,
+    "before": [
+     "if interpolation == CurveInterpolation.NEAREST:"
+    ],
+    "after": [
+     "if not interpolation == CurveInterpolation.NEAREST:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [
+      "test_linear_interpolation_inside_range[15.0-22.5-clamp_to_nearest]",
+      "test_linear_interpolation_inside_range[15.0-22.5-reject]",
+      "test_linear_interpolation_inside_range[2.5-10.0-clamp_to_nearest]",
+      "test_linear_interpolation_inside_range[2.5-10.0-reject]",
+      "test_linear_interpolation_inside_range[25.0-17.5-clamp_to_nearest]"
+     ],
+     "prop/2": [
+      "test_linear_interpolation[1.25-15.0]",
+      "test_linear_interpolation[1.5-20.0]",
+      "test_linear_interpolation[3.0-25.0]",
+      "test_linear_interpolation[5.0-14.0]",
+      "test_linear_interpolation[7.0-2.0]"
+     ],
+     "types/1": [
+      "test_accepts_numpy_arrays",
+      "test_linear_interpolation[15.0-22.5-clamp_to_nearest]",
+      "test_linear_interpolation[15.0-22.5-reject]",
+      "test_linear_interpolation[2.5-10.0-clamp_to_nearest]",
+      "test_linear_interpolation[2.5-10.0-reject]"
+     ],
+     "types/2": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_linear_interpolates_between_neighbours[clamp_to_nearest-0.5-15.0]",
+      "test_linear_interpolates_between_neighbours[clamp_to_nearest-1.0-20.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 108,
+    "before": [
+     "index = min(range(len(x)), key=lambda i: abs(x[i] - query))"
+    ],
+    "after": [
+     "index = min(range(len(x)), key=lambda i: abs(x[i] + query))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_exact_breakpoint_returns_its_value[2.0--5.0-nearest-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[2.0--5.0-nearest-reject]",
+      "test_exact_breakpoint_returns_its_value[4.0-7.5-nearest-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[4.0-7.5-nearest-reject]",
+      "test_exact_breakpoint_returns_its_value[8.0-3.0-nearest-clamp_to_nearest]"
+     ],
+     "old/2": [
+      "test_exact_breakpoint_returns_its_value[0-nearest-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[0-nearest-reject]",
+      "test_exact_breakpoint_returns_its_value[2-nearest-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[2-nearest-reject]",
+      "test_exact_breakpoint_returns_its_value[3-nearest-clamp_to_nearest]"
+     ],
+     "prop/1": [
+      "test_exact_breakpoint_returns_its_value[10.0-25.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[10.0-25.0-reject-nearest]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-reject-nearest]"
+     ],
+     "prop/2": [
+      "test_exact_breakpoint_returns_its_value[1-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[1-reject-nearest]",
+      "test_exact_breakpoint_returns_its_value[2-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[2-reject-nearest]",
+      "test_exact_breakpoint_returns_its_value[3-clamp_to_nearest-nearest]"
+     ],
+     "types/1": [
+      "test_exact_breakpoint_returns_its_value[10.0-25.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[10.0-25.0-reject-nearest]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-reject-nearest]",
+      "test_exact_breakpoint_returns_its_value[60.0-45.0-clamp_to_nearest-nearest]"
+     ],
+     "types/2": [
+      "test_exact_breakpoints_return_their_values[2.0-30.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoints_return_their_values[2.0-30.0-reject-nearest]",
+      "test_exact_breakpoints_return_their_values[6.0--10.0-clamp_to_nearest-nearest]",
+      "test_exact_breakpoints_return_their_values[6.0--10.0-reject-nearest]",
+      "test_exact_breakpoints_return_their_values[7.0-5.0-clamp_to_nearest-nearest]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 115,
+    "before": [
+     "fraction = (query - lower) / (upper - lower)"
+    ],
+    "after": [
+     "fraction = (query - lower) / (upper + lower)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_exact_breakpoint_returns_its_value[2.0--5.0-linear-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[2.0--5.0-linear-reject]",
+      "test_exact_breakpoint_returns_its_value[4.0-7.5-linear-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[4.0-7.5-linear-reject]",
+      "test_exact_breakpoint_returns_its_value[8.0-3.0-linear-clamp_to_nearest]"
+     ],
+     "old/2": [
+      "test_exact_breakpoint_returns_its_value[1-linear-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[1-linear-reject]",
+      "test_exact_breakpoint_returns_its_value[3-linear-clamp_to_nearest]",
+      "test_exact_breakpoint_returns_its_value[3-linear-reject]",
+      "test_exact_breakpoint_returns_its_value[4-linear-clamp_to_nearest]"
+     ],
+     "prop/1": [
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-clamp_to_nearest-linear]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-reject-linear]",
+      "test_linear_interpolation_inside_range[15.0-22.5-clamp_to_nearest]",
+      "test_linear_interpolation_inside_range[15.0-22.5-reject]",
+      "test_linear_interpolation_inside_range[25.0-17.5-clamp_to_nearest]"
+     ],
+     "prop/2": [
+      "test_exact_breakpoint_returns_its_value[1-clamp_to_nearest-linear]",
+      "test_exact_breakpoint_returns_its_value[1-reject-linear]",
+      "test_exact_breakpoint_returns_its_value[2-clamp_to_nearest-linear]",
+      "test_exact_breakpoint_returns_its_value[2-reject-linear]",
+      "test_exact_breakpoint_returns_its_value[3-clamp_to_nearest-linear]"
+     ],
+     "types/1": [
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-clamp_to_nearest-linear]",
+      "test_exact_breakpoint_returns_its_value[30.0-15.0-reject-linear]",
+      "test_exact_breakpoint_returns_its_value[60.0-45.0-clamp_to_nearest-linear]",
+      "test_exact_breakpoint_returns_its_value[60.0-45.0-reject-linear]",
+      "test_linear_interpolation[15.0-22.5-clamp_to_nearest]"
+     ],
+     "types/2": [
+      "test_accepts_different_sequence_types[array]",
+      "test_accepts_different_sequence_types[list]",
+      "test_accepts_different_sequence_types[tuple]",
+      "test_exact_breakpoints_return_their_values[6.0--10.0-clamp_to_nearest-linear]",
+      "test_exact_breakpoints_return_their_values[6.0--10.0-reject-linear]"
+     ]
+    }
+   }
+  ],
+  "pass": 104
+ },
+ {
+  "function": "akkudoktoreos.optimization.kernel.core.idle_standby_wh",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 181,
+    "before": [
+     "if inverter == left_out or (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "after": [
+     "if inverter == left_out and (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 181,
+    "before": [
+     "if inverter == left_out or (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "after": [
+     "if inverter != left_out or (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 182,
+    "before": [
+     "if inverter == left_out or (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "after": [
+     "if inverter == left_out or (battery >= 1 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 182,
+    "before": [
+     "if inverter == left_out or (battery >= 0 and (grid_factor[inverter] > 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "after": [
+     "if inverter == left_out or (battery >= 0 and (grid_factor[inverter] >= 0.0 or discharged_raw[battery] > 0.0)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "akkudoktoreos.optimization.kernel.simulate.initial_state",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "s                                                                        [100%]\n1 skipped in 0.86s\n"
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 6,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssssss                                                                   [100%]\n6 skipped in 0.87s\n"
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 18,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 1
+ },
+ {
+  "function": "akkudoktoreos.optimization.kernel.simulate.thermal_load_wh",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "s                                                                        [100%]\n1 skipped in 0.86s\n"
+   },
+   "prop/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "s                                                                        [100%]\n1 skipped in 0.86s\n"
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 253,
+    "before": [
+     "load[result.start_slot:] = result.electric_wh.sum(axis=0)"
+    ],
+    "after": [
+     "load[result.start_slot:] = result.electric_wh.sum(axis=1)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.Objective.break_even_cost_per_level",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "ss                                                                       [100%]\n2 skipped in 1.82s\n"
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssss                                                                     [100%]\n4 skipped in 1.82s\n"
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssssss                                                                   [100%]\n6 skipped in 1.81s\n"
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 35,
+    "of": 35,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1193,
+    "before": [
+     "scale = problem.first_slot_fraction if slot == 0 else 1.0"
+    ],
+    "after": [
+     "scale = problem.first_slot_fraction if not slot == 0 else 1.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1193,
+    "before": [
+     "scale = problem.first_slot_fraction if slot == 0 else 1.0"
+    ],
+    "after": [
+     "scale = problem.first_slot_fraction if slot == 1 else 1.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1193,
+    "before": [
+     "scale = problem.first_slot_fraction if slot == 0 else 1.0"
+    ],
+    "after": [
+     "scale = problem.first_slot_fraction if slot == 0 else 2.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1199,
+    "before": [
+     "costs[slot] = break_even_unit_cost(self._battery_columns, battery, problem.import_price_per_wh[slot], self._break_even_best[slot], problem.slot_duration_h * scale, self.settings.ac_break_even_factor)"
+    ],
+    "after": [
+     "costs[slot] = break_even_unit_cost(self._battery_columns, battery, problem.import_price_per_wh[slot], self._break_even_best[slot], problem.slot_duration_h / scale, self.settings.ac_break_even_factor)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 35
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.Objective.reserve_wh",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "ssssss                                                                   [100%]\n6 skipped in 1.83s\n"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 13,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssssssss                                                                [100%]\n9 skipped in 1.81s\n"
+   },
+   "types/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1221,
+    "before": [
+     "if not self.has_reserve:"
+    ],
+    "after": [
+     "if not not self.has_reserve:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1224,
+    "before": [
+     "return np.asarray(self._reserve_pct[battery] / 100.0 * capacity)"
+    ],
+    "after": [
+     "return np.asarray(self._reserve_pct[battery] / 100.0 / capacity)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1224,
+    "before": [
+     "return np.asarray(self._reserve_pct[battery] / 100.0 * capacity)"
+    ],
+    "after": [
+     "return np.asarray(self._reserve_pct[battery] * 100.0 * capacity)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1224,
+    "before": [
+     "return np.asarray(self._reserve_pct[battery] / 100.0 * capacity)"
+    ],
+    "after": [
+     "return np.asarray(self._reserve_pct[battery] / 101.0 * capacity)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 8
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.Objective.vehicle_value",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 2
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.best_uncovered_prices",
+  "sets": {
+   "old/1": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 27,
+    "of": 27,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 481,
+    "before": [
+     "if hour + 1 >= count:"
+    ],
+    "after": [
+     "if hour + 1 > count:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 481,
+    "before": [
+     "if hour + 1 >= count:"
+    ],
+    "after": [
+     "if hour + 2 >= count:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_current_slot_is_not_a_future_price",
+      "test_empty_battery_gives_highest_future_price",
+      "test_matches_documented_rule_on_random_inputs[17]",
+      "test_partially_covered_hour_defines_the_price",
+      "test_past_prices_are_ignored"
+     ],
+     "old/2": [],
+     "prop/1": [
+      "test_no_stored_energy_gives_highest_future_price"
+     ],
+     "prop/2": [
+      "test_current_and_past_slots_do_not_count",
+      "test_equal_prices_give_that_price",
+      "test_little_stored_energy_leaves_most_expensive_future_hour_uncovered",
+      "test_matches_documented_rule_on_random_inputs[17]"
+     ],
+     "types/1": [
+      "test_past_prices_are_ignored",
+      "test_small_stored_energy_leaves_highest_future_price_uncovered"
+     ],
+     "types/2": [
+      "test_current_hour_is_not_a_future_hour",
+      "test_empty_battery_gives_highest_future_price",
+      "test_past_hours_do_not_count"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 483,
+    "before": [
+     "order = np.argsort(-prices[hour + 1:count], kind='mergesort')"
+    ],
+    "after": [
+     "order = np.argsort(-prices[hour - 1:count], kind='mergesort')"
+    ],
+    "caught": {
+     "old/1": [
+      "test_current_slot_is_not_a_future_price",
+      "test_empty_battery_gives_highest_future_price",
+      "test_exactly_covered_hour_counts_as_fully_covered",
+      "test_fractional_prices",
+      "test_matches_documented_rule_on_random_inputs[0]"
+     ],
+     "old/2": [
+      "test_coverage_uses_the_load_of_each_hour[100-0.5]",
+      "test_coverage_uses_the_load_of_each_hour[400-0.3]",
+      "test_each_slot_is_evaluated_with_the_stored_energy",
+      "test_negative_prices",
+      "test_past_prices_are_ignored"
+     ],
+     "prop/1": [
+      "test_current_load_does_not_use_stored_energy",
+      "test_equal_loads_most_expensive_hours_covered_first",
+      "test_exactly_covered_hour_counts_as_covered",
+      "test_more_stored_energy_never_raises_price",
+      "test_unequal_loads_large_storage"
+     ],
+     "prop/2": [
+      "test_current_and_past_slots_do_not_count",
+      "test_exactly_covered_hour_is_skipped",
+      "test_matches_documented_rule_on_random_inputs[0]",
+      "test_matches_documented_rule_on_random_inputs[10]",
+      "test_matches_documented_rule_on_random_inputs[11]"
+     ],
+     "types/1": [
+      "test_cheap_hour_first_in_time_does_not_consume_energy_first",
+      "test_each_slot_applies_the_full_stored_energy_to_its_own_future",
+      "test_energy_is_consumed_by_most_expensive_hours_first[350.0-0.4]",
+      "test_energy_is_consumed_by_most_expensive_hours_first[450.0-0.3]",
+      "test_expensive_hour_without_load_is_not_reported_as_uncovered"
+     ],
+     "types/2": [
+      "test_current_hour_is_not_a_future_hour",
+      "test_hour_without_load_needs_no_energy",
+      "test_past_hours_do_not_count",
+      "test_stored_energy_covers_most_expensive_hour_first",
+      "test_stored_energy_covers_two_expensive_hours"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 483,
+    "before": [
+     "order = np.argsort(-prices[hour + 1:count], kind='mergesort')"
+    ],
+    "after": [
+     "order = np.argsort(-prices[hour + 2:count], kind='mergesort')"
+    ],
+    "caught": {
+     "old/1": [
+      "test_current_slot_is_not_a_future_price",
+      "test_empty_battery_gives_highest_future_price",
+      "test_exactly_covered_hour_counts_as_fully_covered",
+      "test_fractional_prices",
+      "test_matches_documented_rule_on_random_inputs[0]"
+     ],
+     "old/2": [
+      "test_coverage_uses_the_load_of_each_hour[100-0.5]",
+      "test_coverage_uses_the_load_of_each_hour[400-0.3]",
+      "test_each_slot_is_evaluated_with_the_stored_energy",
+      "test_negative_prices",
+      "test_past_prices_are_ignored"
+     ],
+     "prop/1": [
+      "test_current_load_does_not_use_stored_energy",
+      "test_equal_loads_most_expensive_hours_covered_first",
+      "test_more_stored_energy_never_raises_price",
+      "test_no_stored_energy_gives_highest_future_price",
+      "test_unequal_loads_large_storage"
+     ],
+     "prop/2": [
+      "test_current_and_past_slots_do_not_count",
+      "test_equal_prices_give_that_price",
+      "test_exactly_covered_hour_is_skipped",
+      "test_little_stored_energy_leaves_most_expensive_future_hour_uncovered",
+      "test_matches_documented_rule_on_random_inputs[0]"
+     ],
+     "types/1": [
+      "test_cheap_hour_first_in_time_does_not_consume_energy_first",
+      "test_each_slot_applies_the_full_stored_energy_to_its_own_future",
+      "test_energy_is_consumed_by_most_expensive_hours_first[450.0-0.3]",
+      "test_no_stored_energy_gives_highest_future_price_with_load",
+      "test_past_prices_are_ignored"
+     ],
+     "types/2": [
+      "test_current_hour_is_not_a_future_hour",
+      "test_empty_battery_gives_highest_future_price",
+      "test_hour_without_load_needs_no_energy",
+      "test_past_hours_do_not_count",
+      "test_past_load_does_not_consume_stored_energy"
+     ]
+    }
+   }
+  ],
+  "pass": 31
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.break_even_unit_cost",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 518,
+    "before": [
+     "if round_trip <= 0.0:"
+    ],
+    "after": [
+     "if round_trip <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_linear_in_best_uncovered_price",
+      "test_positive_when_break_even_price_exceeds_future_price"
+     ],
+     "old/2": [
+      "test_higher_charge_price_raises_penalty",
+      "test_penalty_is_linear_in_best_uncovered_price",
+      "test_penalty_is_proportional_to_factor[0.5]",
+      "test_penalty_is_proportional_to_factor[2.0]",
+      "test_penalty_is_proportional_to_factor[3.0]"
+     ],
+     "prop/1": [
+      "test_falls_linearly_as_best_uncovered_price_rises",
+      "test_positive_and_finite_when_break_even_exceeds_best_future_price",
+      "test_rises_linearly_with_charge_price"
+     ],
+     "prop/2": [
+      "test_penalty_falls_linearly_with_best_uncovered_price",
+      "test_penalty_is_finite_and_positive_when_future_price_is_below_break_even",
+      "test_penalty_rises_with_charge_price"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_penalty_is_linear_in_the_price_gap",
+      "test_penalty_is_proportional_to_factor[0.5]",
+      "test_penalty_is_proportional_to_factor[2.0]",
+      "test_penalty_is_proportional_to_factor[3.0]",
+      "test_penalty_is_proportional_to_slot_energy[0.25]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 521,
+    "before": [
+     "break_even_price = charge_price / round_trip + battery_columns[battery, B_LCOS_PER_WH] / battery_columns[battery, B_REFERENCE_EFFICIENCY]"
+    ],
+    "after": [
+     "break_even_price = charge_price / round_trip - battery_columns[battery, B_LCOS_PER_WH] / battery_columns[battery, B_REFERENCE_EFFICIENCY]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_linear_in_best_uncovered_price",
+      "test_positive_when_break_even_price_exceeds_future_price"
+     ],
+     "old/2": [
+      "test_higher_charge_price_raises_penalty",
+      "test_penalty_is_linear_in_best_uncovered_price",
+      "test_penalty_is_proportional_to_factor[0.5]",
+      "test_penalty_is_proportional_to_factor[2.0]",
+      "test_penalty_is_proportional_to_factor[3.0]"
+     ],
+     "prop/1": [
+      "test_falls_linearly_as_best_uncovered_price_rises",
+      "test_positive_and_finite_when_break_even_exceeds_best_future_price",
+      "test_rises_linearly_with_charge_price"
+     ],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 522,
+    "before": [
+     "break_even_price = charge_price / round_trip + battery_columns[battery, B_LCOS_PER_WH] / battery_columns[battery, B_REFERENCE_EFFICIENCY]"
+    ],
+    "after": [
+     "break_even_price = charge_price / round_trip + battery_columns[battery, B_LCOS_PER_WH] * battery_columns[battery, B_REFERENCE_EFFICIENCY]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 524,
+    "before": [
+     "if best_uncovered >= break_even_price:"
+    ],
+    "after": [
+     "if not best_uncovered >= break_even_price:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_linear_in_best_uncovered_price",
+      "test_positive_when_break_even_price_exceeds_future_price",
+      "test_zero_when_future_price_far_exceeds_break_even_price"
+     ],
+     "old/2": [
+      "test_higher_charge_price_raises_penalty",
+      "test_no_penalty_when_future_price_far_exceeds_break_even",
+      "test_penalty_is_linear_in_best_uncovered_price",
+      "test_penalty_is_proportional_to_factor[0.5]",
+      "test_penalty_is_proportional_to_factor[2.0]"
+     ],
+     "prop/1": [
+      "test_falls_linearly_as_best_uncovered_price_rises",
+      "test_no_penalty_when_future_price_far_exceeds_break_even",
+      "test_positive_and_finite_when_break_even_exceeds_best_future_price",
+      "test_rises_linearly_with_charge_price"
+     ],
+     "prop/2": [
+      "test_no_penalty_when_future_price_far_exceeds_break_even",
+      "test_penalty_falls_linearly_with_best_uncovered_price",
+      "test_penalty_is_finite_and_positive_when_future_price_is_below_break_even",
+      "test_penalty_rises_with_charge_price"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_no_penalty_when_future_price_far_exceeds_break_even",
+      "test_penalty_is_linear_in_the_price_gap",
+      "test_penalty_is_proportional_to_factor[0.5]",
+      "test_penalty_is_proportional_to_factor[2.0]",
+      "test_penalty_is_proportional_to_factor[3.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "akkudoktoreos.optimization.objective.stored_energy_value",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 311,
+    "before": [
+     "if upper > segments[segment, VS_LOWER_WH]:"
+    ],
+    "after": [
+     "if not upper > segments[segment, VS_LOWER_WH]:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 311,
+    "before": [
+     "if upper > segments[segment, VS_LOWER_WH]:"
+    ],
+    "after": [
+     "if upper >= segments[segment, VS_LOWER_WH]:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 312,
+    "before": [
+     "value += (upper - segments[segment, VS_LOWER_WH]) * segments[segment, VS_EUR_PER_WH]"
+    ],
+    "after": [
+     "value -= (upper - segments[segment, VS_LOWER_WH]) * segments[segment, VS_EUR_PER_WH]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 312,
+    "before": [
+     "value += (upper - segments[segment, VS_LOWER_WH]) * segments[segment, VS_EUR_PER_WH]"
+    ],
+    "after": [
+     "value += (upper - segments[segment, VS_LOWER_WH]) / segments[segment, VS_EUR_PER_WH]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 24
+ },
+ {
+  "function": "akkudoktoreos.optimization.request.grid.TimeGrid.slot_duration_h",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 56,
+    "before": [
+     "return self.interval_seconds / 3600"
+    ],
+    "after": [
+     "return self.interval_seconds * 3600"
+    ],
+    "caught": {
+     "old/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_independent_of_horizon_settings[3600-1.0]",
+      "test_slot_duration_h_independent_of_horizon_settings[900-0.25]",
+      "test_slot_duration_h_is_reciprocal_of_slots_per_hour[3600]"
+     ],
+     "old/2": [
+      "test_slot_duration_h_converts_slot_count_to_hours[3600-24-24.0]",
+      "test_slot_duration_h_converts_slot_count_to_hours[900-96-24.0]",
+      "test_slot_duration_h_follows_interval_of_replaced_grid",
+      "test_slot_duration_h_for_supported_intervals[3600-1.0]",
+      "test_slot_duration_h_for_supported_intervals[900-0.25]"
+     ],
+     "prop/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_ignores_observation_within_slot[3600-1.0]",
+      "test_slot_duration_h_ignores_observation_within_slot[900-0.25]",
+      "test_slot_duration_h_independent_of_horizon_lengths[3600-1.0]"
+     ],
+     "prop/2": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_does_not_depend_on_position_or_horizon[3600]",
+      "test_slot_duration_h_does_not_depend_on_position_or_horizon[900]",
+      "test_slot_duration_h_over_one_day_of_slots_gives_24_hours[3600-24]"
+     ],
+     "types/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[3600-0-1800-1.0]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[900-15-0-0.25]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[900-45-450-0.25]"
+     ],
+     "types/2": [
+      "test_slot_duration_converts_power_to_energy_per_slot",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[192]",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[1]",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[24]",
+      "test_slot_duration_does_not_depend_on_the_moment_within_slot_zero[3600-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 56,
+    "before": [
+     "return self.interval_seconds / 3600"
+    ],
+    "after": [
+     "return self.interval_seconds / 3601"
+    ],
+    "caught": {
+     "old/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_independent_of_horizon_settings[3600-1.0]",
+      "test_slot_duration_h_independent_of_horizon_settings[900-0.25]",
+      "test_slot_duration_h_is_reciprocal_of_slots_per_hour[3600]"
+     ],
+     "old/2": [
+      "test_slot_duration_h_converts_slot_count_to_hours[3600-24-24.0]",
+      "test_slot_duration_h_converts_slot_count_to_hours[900-96-24.0]",
+      "test_slot_duration_h_follows_interval_of_replaced_grid",
+      "test_slot_duration_h_for_supported_intervals[3600-1.0]",
+      "test_slot_duration_h_for_supported_intervals[900-0.25]"
+     ],
+     "prop/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_ignores_observation_within_slot[3600-1.0]",
+      "test_slot_duration_h_ignores_observation_within_slot[900-0.25]",
+      "test_slot_duration_h_independent_of_horizon_lengths[3600-1.0]"
+     ],
+     "prop/2": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_does_not_depend_on_position_or_horizon[3600]",
+      "test_slot_duration_h_does_not_depend_on_position_or_horizon[900]",
+      "test_slot_duration_h_over_one_day_of_slots_gives_24_hours[3600-24]"
+     ],
+     "types/1": [
+      "test_slot_duration_h_converts_seconds_to_hours[3600-1.0]",
+      "test_slot_duration_h_converts_seconds_to_hours[900-0.25]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[3600-0-1800-1.0]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[900-15-0-0.25]",
+      "test_slot_duration_h_is_full_slot_regardless_of_run_time[900-45-450-0.25]"
+     ],
+     "types/2": [
+      "test_slot_duration_converts_power_to_energy_per_slot",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[192]",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[1]",
+      "test_slot_duration_does_not_depend_on_the_horizon_length[24]",
+      "test_slot_duration_does_not_depend_on_the_moment_within_slot_zero[3600-1.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "akkudoktoreos.optimization.request.thermal.max_heat_w",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 9,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "min and max",
+    "line": 121,
+    "before": [
+     "return max([point.thermal_power_w for point in profile.thermal_max_points] + [point.thermal_power_w for point in profile.operating_points])"
+    ],
+    "after": [
+     "return min([point.thermal_power_w for point in profile.thermal_max_points] + [point.thermal_power_w for point in profile.operating_points])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_fractional_power_is_not_rounded",
+      "test_large_map",
+      "test_largest_across_delivery_temperature_slices",
+      "test_largest_across_outdoor_temperatures",
+      "test_largest_is_not_at_an_end_of_the_map"
+     ],
+     "types/2": [
+      "test_defrost_flag_does_not_scale_size[False]",
+      "test_defrost_flag_does_not_scale_size[None]",
+      "test_defrost_flag_does_not_scale_size[True]",
+      "test_largest_value_across_delivery_slices",
+      "test_largest_value_at_coldest_temperature"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 122,
+    "before": [
+     "return max([point.thermal_power_w for point in profile.thermal_max_points] + [point.thermal_power_w for point in profile.operating_points])"
+    ],
+    "after": [
+     "return max([point.thermal_power_w for point in profile.thermal_max_points] - [point.thermal_power_w for point in profile.operating_points])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_fractional_power_is_not_rounded",
+      "test_large_map",
+      "test_largest_across_delivery_temperature_slices",
+      "test_largest_across_outdoor_temperatures",
+      "test_largest_is_not_at_an_end_of_the_map"
+     ],
+     "types/2": [
+      "test_defrost_flag_does_not_scale_size[False]",
+      "test_defrost_flag_does_not_scale_size[None]",
+      "test_defrost_flag_does_not_scale_size[True]",
+      "test_largest_value_across_delivery_slices",
+      "test_largest_value_at_coldest_temperature"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "akkudoktoreos.optimization.search.actions.slot_scale",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 17,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 145,
+    "before": [
+     "if problem.slots:"
+    ],
+    "after": [
+     "if not problem.slots:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 146,
+    "before": [
+     "scale[0] = problem.first_slot_fraction"
+    ],
+    "after": [
+     "scale[1] = problem.first_slot_fraction"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "akkudoktoreos.optimization.search.dpkernel.solve_single",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "s                                                                        [100%]\n1 skipped in 2.53s\n"
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssssssss                                                                [100%]\n9 skipped in 2.48s\n"
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 288,
+    "before": [
+     "slots = pv.shape[0]"
+    ],
+    "after": [
+     "slots = pv.shape[1]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 320,
+    "before": [
+     "if vehicle_value.shape[0] > 0:"
+    ],
+    "after": [
+     "if vehicle_value.shape[1] > 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 347,
+    "before": [
+     "if valid[slot, action] == 0:"
+    ],
+    "after": [
+     "if valid[slot, action] == 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 372,
+    "before": [
+     "total_open = cost + extra[slot, action] + interpolate(nodes, open_value[slot + 1], soc[storage], False)"
+    ],
+    "after": [
+     "total_open = cost + extra[slot, action] + interpolate(nodes, open_value[slot + 2], soc[storage], False)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "akkudoktoreos.optimization.search.settings.ApplianceSchedule.starts_before",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 176,
+    "before": [
+     "return allowed[np.where(allowed == 0, self.next_start(0) <= following, fits)]"
+    ],
+    "after": [
+     "return allowed[np.where(allowed != 0, self.next_start(0) <= following, fits)]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_gap_of_zero_excludes_only_later_starts",
+      "test_filters_the_given_array_rather_than_the_stored_starts",
+      "test_first_gap_applies_to_start_in_slot_zero",
+      "test_first_gap_does_not_apply_to_later_slots",
+      "test_first_gap_none_uses_minimum_gap_for_slot_zero"
+     ],
+     "old/2": [
+      "test_distance_equal_to_min_gap_is_allowed",
+      "test_filters_the_given_array_not_the_schedules_allowed_starts",
+      "test_first_gap_applies_to_start_in_slot_zero_and_excludes_it",
+      "test_first_gap_does_not_apply_to_later_slots",
+      "test_first_gap_none_uses_min_gap_for_slot_zero"
+     ],
+     "prop/1": [
+      "test_distance_equal_to_min_gap_is_enough",
+      "test_first_gap_applies_only_to_slot_zero",
+      "test_keeps_only_starts_at_least_min_gap_before_following",
+      "test_no_start_kept_when_following_is_too_early",
+      "test_result_agrees_with_next_start[3]"
+     ],
+     "prop/2": [
+      "test_filters_the_array_passed_in",
+      "test_first_gap_does_not_apply_to_first_array_element_other_than_slot_zero",
+      "test_keeps_only_starts_with_at_least_the_minimum_gap",
+      "test_no_start_kept_when_following_is_too_early",
+      "test_result_agrees_with_next_start[14]"
+     ],
+     "types/1": [
+      "test_agrees_with_next_start[3]",
+      "test_agrees_with_next_start[4]",
+      "test_agrees_with_next_start[5]",
+      "test_agrees_with_next_start[9]",
+      "test_filters_the_given_array_not_the_stored_allowed_starts"
+     ],
+     "types/2": [
+      "test_distance_equal_to_gap_is_allowed_and_one_less_is_not",
+      "test_first_gap_applies_only_to_a_start_in_slot_zero",
+      "test_longer_first_gap_drops_slot_zero_only",
+      "test_no_start_leaves_the_gap",
+      "test_result_follows_the_position_of_the_next_cycle[6-expected0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 176,
+    "before": [
+     "return allowed[np.where(allowed == 0, self.next_start(0) <= following, fits)]"
+    ],
+    "after": [
+     "return allowed[np.where(allowed == 1, self.next_start(0) <= following, fits)]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_first_gap_applies_to_start_in_slot_zero",
+      "test_first_gap_does_not_apply_to_later_slots",
+      "test_first_gap_none_uses_minimum_gap_for_slot_zero"
+     ],
+     "old/2": [
+      "test_first_gap_applies_to_start_in_slot_zero_and_excludes_it",
+      "test_first_gap_none_uses_min_gap_for_slot_zero",
+      "test_slot_zero_excluded_while_slot_one_is_kept"
+     ],
+     "prop/1": [
+      "test_first_gap_applies_only_to_slot_zero",
+      "test_result_agrees_with_next_start[3]",
+      "test_slot_zero_uses_longer_first_gap",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "prop/2": [
+      "test_result_agrees_with_next_start[3]",
+      "test_slot_zero_dropped_when_first_gap_does_not_fit",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "types/1": [
+      "test_agrees_with_next_start[3]",
+      "test_first_gap_does_not_apply_to_first_element_other_than_slot_zero",
+      "test_first_gap_none_falls_back_to_min_gap",
+      "test_slot_zero_dropped_while_later_slot_is_kept",
+      "test_slot_zero_uses_first_gap"
+     ],
+     "types/2": [
+      "test_first_gap_applies_only_to_a_start_in_slot_zero",
+      "test_longer_first_gap_drops_slot_zero_only",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 176,
+    "before": [
+     "return allowed[np.where(allowed == 0, self.next_start(0) <= following, fits)]"
+    ],
+    "after": [
+     "return allowed[np.where(allowed == 0, self.next_start(0) < following, fits)]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_first_gap_none_uses_minimum_gap_for_slot_zero",
+      "test_slot_zero_is_kept_when_first_gap_is_met_exactly"
+     ],
+     "old/2": [
+      "test_first_gap_does_not_apply_to_later_slots",
+      "test_first_gap_none_uses_min_gap_for_slot_zero"
+     ],
+     "prop/1": [
+      "test_slot_zero_kept_when_first_gap_is_met",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "prop/2": [
+      "test_result_agrees_with_next_start[4]",
+      "test_slot_zero_uses_first_gap",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "types/1": [
+      "test_agrees_with_next_start[4]",
+      "test_first_gap_none_falls_back_to_min_gap",
+      "test_slot_zero_kept_when_first_gap_is_met_exactly"
+     ],
+     "types/2": [
+      "test_longer_first_gap_drops_slot_zero_only",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 176,
+    "before": [
+     "return allowed[np.where(allowed == 0, self.next_start(0) <= following, fits)]"
+    ],
+    "after": [
+     "return allowed[np.where(allowed == 0, self.next_start(1) <= following, fits)]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_first_gap_does_not_apply_to_later_slots",
+      "test_first_gap_none_uses_minimum_gap_for_slot_zero"
+     ],
+     "old/2": [
+      "test_first_gap_none_uses_min_gap_for_slot_zero",
+      "test_slot_zero_excluded_while_slot_one_is_kept"
+     ],
+     "prop/1": [
+      "test_first_gap_applies_only_to_slot_zero",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "prop/2": [
+      "test_slot_zero_dropped_when_first_gap_does_not_fit",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ],
+     "types/1": [
+      "test_first_gap_none_falls_back_to_min_gap",
+      "test_slot_zero_dropped_while_later_slot_is_kept"
+     ],
+     "types/2": [
+      "test_first_gap_applies_only_to_a_start_in_slot_zero",
+      "test_slot_zero_uses_min_gap_when_first_gap_is_none"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "akkudoktoreos.optimization.solution.appliance_energy",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "c.py:2844: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]\n    ) -> NDArray[Shape[\"*\"], Any]:\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 skipped, 3 warnings in 2.74s\n"
+   },
+   "prop/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 6,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 506,
+    "before": [
+     "if params.pinned_load_wh is not None:"
+    ],
+    "after": [
+     "if not params.pinned_load_wh is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 511,
+    "before": [
+     "if start >= 0:"
+    ],
+    "after": [
+     "if not start >= 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 511,
+    "before": [
+     "if start >= 0:"
+    ],
+    "after": [
+     "if start > 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 513,
+    "before": [
+     "energy[int(start):end] += profile[:end - int(start)]"
+    ],
+    "after": [
+     "energy[int(start):end] -= profile[:end - int(start)]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "akkudoktoreos.optimization.solution.planned_import_w",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "c.py:2844: DeprecationWarning: String shape expressions like '*' are deprecated, use type expressions instead, e.g. Shape[L[3], int, Range[L[2], L[4]], *Repeat]\n    ) -> NDArray[Shape[\"*\"], Any]:\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 skipped, 3 warnings in 2.79s\n"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 17,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 18,
+    "of": 19,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 739,
+    "before": [
+     "storage = batteries + index"
+    ],
+    "after": [
+     "storage = batteries - index"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 745,
+    "before": [
+     "if problem.slots and problem.first_slot_fraction < 1.0:"
+    ],
+    "after": [
+     "if problem.slots or problem.first_slot_fraction < 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 745,
+    "before": [
+     "if problem.slots and problem.first_slot_fraction < 1.0:"
+    ],
+    "after": [
+     "if problem.slots and problem.first_slot_fraction <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 749,
+    "before": [
+     "extra_w[0] += energy_wh / problem.slot_duration_h - energy_wh / hours[0]"
+    ],
+    "after": [
+     "extra_w[0] += energy_wh / problem.slot_duration_h - energy_wh * hours[0]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [
+      "test_appliance_correction_counts_pv_stored_in_battery"
+     ],
+     "types/2": [
+      "test_cycle_started_in_running_first_slot_counts_over_whole_slot",
+      "test_started_cycle_correction_counts_pv",
+      "test_started_cycle_correction_counts_pv_surplus_over_base_load"
+     ]
+    }
+   }
+  ],
+  "pass": 18
+ },
+ {
+  "function": "akkudoktoreos.optimization.terminalvalue.ValueCurve.value",
+  "sets": {
+   "old/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 57,
+    "before": [
+     "if self.empty:"
+    ],
+    "after": [
+     "if not self.empty:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_concave_curve_interpolates_linearly[1500.0-0.4]",
+      "test_concave_curve_interpolates_linearly[2500.0-0.6]",
+      "test_concave_curve_interpolates_linearly[4500.0-0.85]",
+      "test_concave_curve_interpolates_linearly[500.0-0.15]",
+      "test_concave_curve_returns_value_at_breakpoints[1000.0-0.3]"
+     ],
+     "old/2": [
+      "test_concave_curve_interpolates_linearly[1500.0-0.4]",
+      "test_concave_curve_interpolates_linearly[500.0-0.15]",
+      "test_concave_curve_interpolates_linearly[5000.0-0.9]",
+      "test_concave_curve_returns_breakpoint_values[1000.0-0.3]",
+      "test_concave_curve_returns_breakpoint_values[3000.0-0.7]"
+     ],
+     "prop/1": [
+      "test_concave_breakpoints[1000.0-0.3]",
+      "test_concave_breakpoints[3000.0-0.5]",
+      "test_concave_interpolates_linearly[2000.0-0.4]",
+      "test_concave_interpolates_linearly[250.0-0.075]",
+      "test_concave_interpolates_linearly[2500.0-0.45]"
+     ],
+     "prop/2": [
+      "test_concave_interpolates_linearly[1500.0-0.4]",
+      "test_concave_interpolates_linearly[2000.0-0.5]",
+      "test_concave_interpolates_linearly[250.0-0.075]",
+      "test_concave_interpolates_linearly[500.0-0.15]",
+      "test_concave_returns_breakpoint_values[1000.0-0.3]"
+     ],
+     "types/1": [
+      "test_concave_linear_between_breakpoints[1500.0-0.4]",
+      "test_concave_linear_between_breakpoints[2000.0-0.5]",
+      "test_concave_linear_between_breakpoints[4000.0-0.8]",
+      "test_concave_linear_between_breakpoints[500.0-0.15]",
+      "test_concave_value_at_breakpoints[1000.0-0.3]"
+     ],
+     "types/2": [
+      "test_concave_curve_interpolates_linearly[1500.0-0.35]",
+      "test_concave_curve_interpolates_linearly[2000.0-0.4]",
+      "test_concave_curve_interpolates_linearly[3750.0-0.5375]",
+      "test_concave_curve_interpolates_linearly[500.0-0.15]",
+      "test_concave_curve_returns_credit_at_breakpoints[1000.0-0.3]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 58,
+    "before": [
+     "return 0.0"
+    ],
+    "after": [
+     "return 1.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 24
+ },
+ {
+  "function": "akkudoktoreos.optimization.terminalvalue.highest_soc_wh",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 193,
+    "before": [
+     "above_wh = sum((max(b.initial_soc_pct - b.max_soc_pct, 0.0) / 100 * b.capacity_wh for b in batteries))"
+    ],
+    "after": [
+     "above_wh = sum((max(b.initial_soc_pct - b.max_soc_pct, 1.0) / 100 * b.capacity_wh for b in batteries))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_battery_order_does_not_matter",
+      "test_excess_is_not_netted_against_other_battery_headroom",
+      "test_result_across_start_levels[2000.0]",
+      "test_result_across_start_levels[3500.0]",
+      "test_result_across_start_levels[500.0]"
+     ],
+     "prop/1": [
+      "test_excess_is_not_netted_against_other_batteries_headroom",
+      "test_order_of_batteries_does_not_matter",
+      "test_result_is_finite_scalar",
+      "test_result_over_range_of_initial_energy",
+      "test_several_batteries_all_below_ceiling"
+     ],
+     "prop/2": [],
+     "types/1": [
+      "test_excess_of_one_battery_is_not_offset_by_room_in_another",
+      "test_excess_of_several_batteries_adds_up",
+      "test_full_ceiling_is_capacity",
+      "test_order_of_batteries_does_not_matter",
+      "test_result_over_range_of_initial_soc[0.0]"
+     ],
+     "types/2": [
+      "test_excess_of_one_is_not_offset_by_headroom_of_another",
+      "test_floor_and_efficiencies_do_not_change_stored_energy",
+      "test_full_ceiling_is_capacity",
+      "test_house_battery_and_vehicle",
+      "test_random_fleets_match_sum_of_larger_of_ceiling_and_initial"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 195,
+    "before": [
+     "return pool.max_soc_pct / 100 * pool.capacity_wh + above_wh"
+    ],
+    "after": [
+     "return pool.max_soc_pct / 100 * pool.capacity_wh - above_wh"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_battery_order_does_not_matter",
+      "test_excess_is_not_netted_against_other_battery_headroom",
+      "test_result_across_start_levels[8000.0]",
+      "test_result_across_start_levels[9500.0]",
+      "test_single_battery_above_ceiling_adds_excess"
+     ],
+     "prop/1": [
+      "test_excess_is_not_netted_against_other_batteries_headroom",
+      "test_excess_of_every_battery_is_added",
+      "test_order_of_batteries_does_not_matter",
+      "test_result_over_range_of_initial_energy",
+      "test_single_battery_above_ceiling_adds_excess"
+     ],
+     "prop/2": [],
+     "types/1": [
+      "test_efficiencies_do_not_change_stored_energy",
+      "test_excess_of_one_battery_is_not_offset_by_room_in_another",
+      "test_excess_of_several_batteries_adds_up",
+      "test_minimum_soc_does_not_change_result",
+      "test_order_of_batteries_does_not_matter"
+     ],
+     "types/2": [
+      "test_both_batteries_above_their_ceilings",
+      "test_excess_of_one_is_not_offset_by_headroom_of_another",
+      "test_house_battery_and_vehicle",
+      "test_random_fleets_match_sum_of_larger_of_ceiling_and_initial",
+      "test_single_battery_above_ceiling_returns_initial_energy"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 195,
+    "before": [
+     "return pool.max_soc_pct / 100 * pool.capacity_wh + above_wh"
+    ],
+    "after": [
+     "return pool.max_soc_pct * 100 * pool.capacity_wh + above_wh"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_battery_order_does_not_matter",
+      "test_excess_is_not_netted_against_other_battery_headroom",
+      "test_result_across_start_levels[2000.0]",
+      "test_result_across_start_levels[3500.0]",
+      "test_result_across_start_levels[500.0]"
+     ],
+     "prop/1": [
+      "test_excess_is_not_netted_against_other_batteries_headroom",
+      "test_excess_of_every_battery_is_added",
+      "test_order_of_batteries_does_not_matter",
+      "test_result_is_finite_scalar",
+      "test_result_over_range_of_initial_energy"
+     ],
+     "prop/2": [],
+     "types/1": [
+      "test_efficiencies_do_not_change_stored_energy",
+      "test_excess_of_one_battery_is_not_offset_by_room_in_another",
+      "test_excess_of_several_batteries_adds_up",
+      "test_full_ceiling_is_capacity",
+      "test_minimum_soc_does_not_change_result"
+     ],
+     "types/2": [
+      "test_both_batteries_above_their_ceilings",
+      "test_excess_of_one_is_not_offset_by_headroom_of_another",
+      "test_floor_and_efficiencies_do_not_change_stored_energy",
+      "test_full_ceiling_is_capacity",
+      "test_house_battery_and_vehicle"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 195,
+    "before": [
+     "return pool.max_soc_pct / 100 * pool.capacity_wh + above_wh"
+    ],
+    "after": [
+     "return pool.max_soc_pct / 101 * pool.capacity_wh + above_wh"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_battery_order_does_not_matter",
+      "test_excess_is_not_netted_against_other_battery_headroom",
+      "test_result_across_start_levels[2000.0]",
+      "test_result_across_start_levels[3500.0]",
+      "test_result_across_start_levels[500.0]"
+     ],
+     "prop/1": [
+      "test_excess_is_not_netted_against_other_batteries_headroom",
+      "test_excess_of_every_battery_is_added",
+      "test_order_of_batteries_does_not_matter",
+      "test_result_is_finite_scalar",
+      "test_result_over_range_of_initial_energy"
+     ],
+     "prop/2": [],
+     "types/1": [
+      "test_efficiencies_do_not_change_stored_energy",
+      "test_excess_of_one_battery_is_not_offset_by_room_in_another",
+      "test_excess_of_several_batteries_adds_up",
+      "test_full_ceiling_is_capacity",
+      "test_minimum_soc_does_not_change_result"
+     ],
+     "types/2": [
+      "test_both_batteries_above_their_ceilings",
+      "test_excess_of_one_is_not_offset_by_headroom_of_another",
+      "test_floor_and_efficiencies_do_not_change_stored_energy",
+      "test_full_ceiling_is_capacity",
+      "test_house_battery_and_vehicle"
+     ]
+    }
+   }
+  ],
+  "pass": 22
+ },
+ {
+  "function": "akkudoktoreos.prediction.elecpriceresidualloadcore.TailCurve.predict_tree",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 11
+ },
+ {
+  "function": "akkudoktoreos.prediction.elecpriceresidualloadcore.weather_lead",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 186,
+    "before": [
+     "return 3 if n == 1 else n + 1"
+    ],
+    "after": [
+     "return 3 if not n == 1 else n + 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_d_plus_1_and_d_plus_2_share_lead",
+      "test_d_plus_1_is_special_case",
+      "test_lead_increases_by_one_per_day_from_d_plus_2",
+      "test_other_days_are_n_plus_1[10-11]",
+      "test_other_days_are_n_plus_1[14-15]"
+     ],
+     "old/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_is_special_case",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "prop/1": [
+      "test_consecutive_days_from_two_increase_lead_by_one",
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_uses_lead_three",
+      "test_other_days_use_n_plus_one[10-11]",
+      "test_other_days_use_n_plus_one[14-15]"
+     ],
+     "prop/2": [
+      "test_day_ahead_uses_lead_three",
+      "test_day_one_and_day_two_share_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "types/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_returns_three",
+      "test_later_days_return_n_plus_one[10-11]",
+      "test_later_days_return_n_plus_one[14-15]",
+      "test_later_days_return_n_plus_one[3-4]"
+     ],
+     "types/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_uses_lead_three",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 186,
+    "before": [
+     "return 3 if n == 1 else n + 1"
+    ],
+    "after": [
+     "return 3 if n == 2 else n + 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_d_plus_1_and_d_plus_2_share_lead",
+      "test_d_plus_1_is_special_case"
+     ],
+     "old/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_is_special_case"
+     ],
+     "prop/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_uses_lead_three"
+     ],
+     "prop/2": [
+      "test_day_ahead_uses_lead_three",
+      "test_day_one_and_day_two_share_lead"
+     ],
+     "types/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_returns_three"
+     ],
+     "types/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_day_one_uses_lead_three"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 186,
+    "before": [
+     "return 3 if n == 1 else n + 1"
+    ],
+    "after": [
+     "return 3 if n == 1 else n - 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_d_plus_1_and_d_plus_2_share_lead",
+      "test_other_days_are_n_plus_1[10-11]",
+      "test_other_days_are_n_plus_1[14-15]",
+      "test_other_days_are_n_plus_1[2-3]",
+      "test_other_days_are_n_plus_1[3-4]"
+     ],
+     "old/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "prop/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_other_days_use_n_plus_one[10-11]",
+      "test_other_days_use_n_plus_one[14-15]",
+      "test_other_days_use_n_plus_one[2-3]",
+      "test_other_days_use_n_plus_one[3-4]"
+     ],
+     "prop/2": [
+      "test_day_one_and_day_two_share_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "types/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_return_n_plus_one[10-11]",
+      "test_later_days_return_n_plus_one[14-15]",
+      "test_later_days_return_n_plus_one[2-3]",
+      "test_later_days_return_n_plus_one[3-4]"
+     ],
+     "types/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 186,
+    "before": [
+     "return 3 if n == 1 else n + 1"
+    ],
+    "after": [
+     "return 3 if n == 1 else n + 2"
+    ],
+    "caught": {
+     "old/1": [
+      "test_d_plus_1_and_d_plus_2_share_lead",
+      "test_other_days_are_n_plus_1[10-11]",
+      "test_other_days_are_n_plus_1[14-15]",
+      "test_other_days_are_n_plus_1[2-3]",
+      "test_other_days_are_n_plus_1[3-4]"
+     ],
+     "old/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "prop/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_other_days_use_n_plus_one[10-11]",
+      "test_other_days_use_n_plus_one[14-15]",
+      "test_other_days_use_n_plus_one[2-3]",
+      "test_other_days_use_n_plus_one[3-4]"
+     ],
+     "prop/2": [
+      "test_day_one_and_day_two_share_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ],
+     "types/1": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_return_n_plus_one[10-11]",
+      "test_later_days_return_n_plus_one[14-15]",
+      "test_later_days_return_n_plus_one[2-3]",
+      "test_later_days_return_n_plus_one[3-4]"
+     ],
+     "types/2": [
+      "test_day_one_and_day_two_share_the_same_lead",
+      "test_later_days_use_n_plus_one[10-11]",
+      "test_later_days_use_n_plus_one[14-15]",
+      "test_later_days_use_n_plus_one[2-3]",
+      "test_later_days_use_n_plus_one[3-4]"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "akkudoktoreos.prediction.interpolator.SelfConsumptionProbabilityInterpolator.calculate_self_consumption",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 14,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 29,
+    "of": 29,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 43,
+    "of": 43,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 140,
+    "before": [
+     "return float(np.clip(probabilities.sum(), 0.0, 1.0))"
+    ],
+    "after": [
+     "return float(np.clip(probabilities.sum(), 1.0, 1.0))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_repeated_call_returns_same_value",
+      "test_returns_cumulative_probability[100.0-0.0]",
+      "test_returns_cumulative_probability[1000.0-0.75]",
+      "test_returns_cumulative_probability[400.0-0.25]",
+      "test_returns_cumulative_probability[425.0-0.25]"
+     ],
+     "old/2": [],
+     "prop/1": [
+      "test_cache_distinguishes_different_inputs",
+      "test_probability_differs_between_small_and_large_pv[1000.0]",
+      "test_probability_differs_between_small_and_large_pv[200.0]",
+      "test_probability_differs_between_small_and_large_pv[500.0]"
+     ],
+     "prop/2": [
+      "test_higher_mean_load_lowers_probability",
+      "test_probability_differs_for_clearly_different_pv_power"
+     ],
+     "types/1": [
+      "test_consistent_with_expected_direct_consumption[1500.0-1000.0]",
+      "test_consistent_with_expected_direct_consumption[300.0-1000.0]",
+      "test_consistent_with_expected_direct_consumption[300.0-200.0]",
+      "test_consistent_with_expected_direct_consumption[300.0-500.0]",
+      "test_consistent_with_expected_direct_consumption[800.0-1000.0]"
+     ],
+     "types/2": [
+      "test_probability_is_consistent_with_expected_direct_consumption[1000.0-2000.0-1000.0]",
+      "test_probability_is_consistent_with_expected_direct_consumption[200.0-700.0-1000.0]",
+      "test_probability_is_consistent_with_expected_direct_consumption[200.0-700.0-500.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 140,
+    "before": [
+     "return float(np.clip(probabilities.sum(), 0.0, 1.0))"
+    ],
+    "after": [
+     "return float(np.clip(probabilities.sum(), 0.0, 2.0))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 43
+ },
+ {
+  "function": "akkudoktoreos.prediction.pvakkuadaptstore.PVLearningStore.milliseconds",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 374,
+    "before": [
+     "if value.tzinfo is None:"
+    ],
+    "after": [
+     "if not value.tzinfo is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_named_zone_in_summer_time",
+      "test_quarter_hour_series_has_constant_step"
+     ],
+     "old/2": [
+      "test_before_epoch_is_negative",
+      "test_fixed_offset_timestamp",
+      "test_known_utc_timestamp",
+      "test_one_second_after_epoch_is_one_thousand",
+      "test_repeated_autumn_hour_gives_distinct_instants"
+     ],
+     "prop/1": [
+      "test_before_epoch_is_negative",
+      "test_epoch_is_zero",
+      "test_fractional_hour_offset_is_applied",
+      "test_known_utc_date",
+      "test_millisecond_part_is_kept"
+     ],
+     "prop/2": [
+      "test_differences_equal_elapsed_milliseconds",
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T14:00:00+14:00]"
+     ],
+     "types/1": [
+      "test_before_epoch_is_negative",
+      "test_epoch_is_zero",
+      "test_fixed_offsets_denote_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T05:45:00+05:45]"
+     ],
+     "types/2": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:30:00+05:30]",
+      "test_known_utc_instants[1969-12-31T23:59:59+00:00--1000]",
+      "test_known_utc_instants[1970-01-01T00:00:00+00:00-0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 376,
+    "before": [
+     "return int(value.timestamp() * 1000)"
+    ],
+    "after": [
+     "return int(value.timestamp() / 1000)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_named_zone_in_summer_time",
+      "test_quarter_hour_series_has_constant_step"
+     ],
+     "old/2": [
+      "test_before_epoch_is_negative",
+      "test_fixed_offset_timestamp",
+      "test_known_utc_timestamp",
+      "test_one_second_after_epoch_is_one_thousand",
+      "test_repeated_autumn_hour_gives_distinct_instants"
+     ],
+     "prop/1": [
+      "test_before_epoch_is_negative",
+      "test_fractional_hour_offset_is_applied",
+      "test_known_utc_date",
+      "test_millisecond_part_is_kept",
+      "test_negative_utc_offset_is_applied"
+     ],
+     "prop/2": [
+      "test_differences_equal_elapsed_milliseconds",
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T14:00:00+14:00]"
+     ],
+     "types/1": [
+      "test_before_epoch_is_negative",
+      "test_fixed_offsets_denote_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_known_utc_date"
+     ],
+     "types/2": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:30:00+05:30]",
+      "test_known_utc_instants[1969-12-31T23:59:59+00:00--1000]",
+      "test_known_utc_instants[1970-01-01T00:00:01+00:00-1000]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 376,
+    "before": [
+     "return int(value.timestamp() * 1000)"
+    ],
+    "after": [
+     "return int(value.timestamp() * 1001)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_named_zone_in_summer_time",
+      "test_quarter_hour_series_has_constant_step"
+     ],
+     "old/2": [
+      "test_before_epoch_is_negative",
+      "test_fixed_offset_timestamp",
+      "test_known_utc_timestamp",
+      "test_one_second_after_epoch_is_one_thousand",
+      "test_repeated_autumn_hour_gives_distinct_instants"
+     ],
+     "prop/1": [
+      "test_before_epoch_is_negative",
+      "test_fractional_hour_offset_is_applied",
+      "test_known_utc_date",
+      "test_millisecond_part_is_kept",
+      "test_negative_utc_offset_is_applied"
+     ],
+     "prop/2": [
+      "test_differences_equal_elapsed_milliseconds",
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T14:00:00+14:00]"
+     ],
+     "types/1": [
+      "test_before_epoch_is_negative",
+      "test_fixed_offsets_denote_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_same_instant[2024-01-01T05:45:00+05:45]",
+      "test_known_utc_date"
+     ],
+     "types/2": [
+      "test_fixed_offsets_denote_the_same_instant[2023-12-31T19:00:00-05:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T01:00:00+01:00]",
+      "test_fixed_offsets_denote_the_same_instant[2024-01-01T05:30:00+05:30]",
+      "test_known_utc_instants[1969-12-31T23:59:59+00:00--1000]",
+      "test_known_utc_instants[1970-01-01T00:00:01+00:00-1000]"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "akkudoktoreos.server.dash.wizard.peakpower_from_modules",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 865,
+    "before": [
+     "if count < 1 or not 0.0 < power <= 2000.0:"
+    ],
+    "after": [
+     "if count < 1 and (not 0.0 < power <= 2000.0):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 865,
+    "before": [
+     "if count < 1 or not 0.0 < power <= 2000.0:"
+    ],
+    "after": [
+     "if count <= 1 or not 0.0 < power <= 2000.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 865,
+    "before": [
+     "if count < 1 or not 0.0 < power <= 2000.0:"
+    ],
+    "after": [
+     "if count < 1 or not 1.0 < power <= 2000.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 871,
+    "before": [
+     "return round(count * power / 1000.0, 3)"
+    ],
+    "after": [
+     "return round(count * power / 1001.0, 3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "akkudoktoreos.server.server.get_default_port",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 36,
+    "before": [
+     "return 8503"
+    ],
+    "after": [
+     "return 8504"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "akkudoktoreos.thermal.thermallearning.rc2_transition",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 0,
+    "of": 15,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssss                                                                    [100%]\n5 skipped in 0.60s\n"
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssssssss                                                                [100%]\n9 skipped in 0.61s\n"
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 97,
+    "before": [
+     "if isinstance(seconds, bool) or not math.isfinite(seconds) or seconds < 0:"
+    ],
+    "after": [
+     "if isinstance(seconds, bool) or not math.isfinite(seconds) or seconds < 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 112,
+    "before": [
+     "a[0, 2], a[0, 3] = (gain / 1000, loss)"
+    ],
+    "after": [
+     "a[1, 2], a[0, 3] = (gain / 1000, loss)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 112,
+    "before": [
+     "a[0, 2], a[0, 3] = (gain / 1000, loss)"
+    ],
+    "after": [
+     "a[0, 2], a[0, 4] = (gain / 1000, loss)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 113,
+    "before": [
+     "return np.asarray(expm(a * seconds / 3600), dtype=float)"
+    ],
+    "after": [
+     "return np.asarray(expm(a / seconds / 3600), dtype=float)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "prop/1": [],
+     "prop/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "akkudoktoreos.utils.gridinterpolator.LinearGridInterpolator.values",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "prop/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "prop/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 18
+ }
+]

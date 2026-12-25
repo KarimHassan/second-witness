@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.thermal.thermallearning.rc2_transition/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/thermal/thermallearning.py
+
+1 were skipped, so they say nothing: test_exact_transition_values
+
+The author said this is not settled by what it was given:
+  - RoomModel's fields, units and two-node network are not given, so which resistances, capacitances and heat-input paths define the room/mass equations?
+  - "transition" does not define the returned array, so what are its shape, state order (room, mass) and input column order (watts, outdoor °C), and are the input matrices included?

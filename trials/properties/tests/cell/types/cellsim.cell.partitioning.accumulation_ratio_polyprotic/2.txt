@@ -1,0 +1,6 @@
+56 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.partitioning.accumulation_ratio_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+The author said this is not settled by what it was given:
+  - no formula is given for total_in/total_out, so the meaning of the
+  - the accepted ion_type strings and their semantics are unstated —

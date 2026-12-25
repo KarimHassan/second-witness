@@ -1,0 +1,11 @@
+19 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.ic50/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the second pass is "13 points across that bracket (1.1-fold steps)", but 12 steps of 1.1 span only 1.1**12 = 3.138-fold while the first-pass bracket is 3.2-fold wide, so the refinement leaves ~2 % of the bracket uncovered; 14 points (1.1**13 = 3.45) or a step of 3.2**(1/12) = 1.1013 would cover it.
+  - a spread "below 1 %" with het_sigma=0 is not representable by a search whose final resolution is 1.1-fold, since adjacent answers differ by 10 %; either the result is interpolated between grid points (not stated) or the claim means "identical for every seed".
+  - "17-point grid over eight decades ... (3.2-fold steps)" is self-consistent only loosely — 16 steps of 3.2 span 10**8.08, i.e. 8.08 decades, so either the step is 10**0.5 = 3.162 or the span is not exactly eight decades.
+
+The author said this is not settled by what it was given:
+  - "half kill" has no reference point — half of the untreated control's population at t_end_h, half the seeded count, or half the control's net growth; the author should state which denominator the 50 % is taken against.
+  - with an even n_seeds (e.g. n_seeds=2 or 4) the median is ambiguous — is it the mean of the two middle runs or the lower middle one, and is the mean of two grid points even a legal return value?

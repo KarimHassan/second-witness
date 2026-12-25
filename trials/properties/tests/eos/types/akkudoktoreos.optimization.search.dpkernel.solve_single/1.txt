@@ -1,0 +1,11 @@
+1 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.search.dpkernel.solve_single/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/dpkernel.py
+
+1 were skipped, so they say nothing: test_value_and_chosen_actions_are_not_verified
+
+The author thinks this is stated wrongly. Check it first:
+  - `penalty_per_wh` and `reserve_per_wh` are given in [EUR], but I would expect [EUR/Wh], because each prices a missing Wh and `import_penalty_per_wh` uses [EUR/Wh].
+
+The author said this is not settled by what it was given:
+  - the contents of `kern` and the four columns of `values` and `chosen` are not defined here; what are the K_* entries, their shapes and dtypes, and the meaning and units of each column?
+  - the axis order of `available` and `soc_path` is not stated; are they indexed as (storage, slot) or (slot, storage)?

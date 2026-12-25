@@ -1,0 +1,8 @@
+22 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.prediction.interpolator.SelfConsumptionProbabilityInterpolator.calculate_self_consumption/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/interpolator.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns: Self-consumption rate as a float", I would expect "Cumulative probability (0 to 1)", because the same docstring says the result is not a self-consumption ratio.
+
+The author said this is not settled by what it was given:
+  - The constructor's file format and contents are not given; what file must `filepath` point to, and does it store per-bin or cumulative probabilities?

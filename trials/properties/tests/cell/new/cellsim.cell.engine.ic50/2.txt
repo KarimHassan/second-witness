@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.engine.ic50/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the refinement is "13 points across that bracket (1.1-fold steps)", but 1.1**12 = 3.138 < 3.2, so 13 points at 1.1-fold cannot span a 3.2-fold bracket; 14 points (1.1**13 = 3.45) or a 1.102-fold step would be needed.
+  - "a 17-point grid over eight decades ... (3.2-fold steps)" spans 3.2**16 = 10**8.08, i.e. 8.08 decades; either the step is 10**0.5 = 3.162 (exactly eight decades) or the span is not exactly eight.
+
+The author said this is not settled by what it was given:
+  - "half kill" has no reference point — 50 % of the untreated control's cell count at t_end_h, or 50 % of the seeded population, or 50 % of the control's net growth; these give different IC50s for a growing population and the choice should be stated.
+  - the 10-20 % / "below 1 %" spread is quoted with no definition — is it a coefficient of variation, a relative range (max-min)/median, or an interquartile range over seeds?

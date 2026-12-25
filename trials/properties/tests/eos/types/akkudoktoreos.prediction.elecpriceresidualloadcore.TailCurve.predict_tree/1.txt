@@ -1,0 +1,9 @@
+11 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.prediction.elecpriceresidualloadcore.TailCurve.predict_tree/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/elecpriceresidualloadcore.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "The curve is monotone in the residual load", I would expect this only if the tree is itself monotone, because max(tree(r), increasing line) can still fall where a falling tree lies above the line.
+  - "above it never flatter than its own line", I would expect "never below its own line", because max(tree, line) is flat wherever a flat tree lies above the line.
+
+The author said this is not settled by what it was given:
+  - the column names and order of X are only referred to as "see _curve_X", so which columns must a caller supply for residual load, hour and weekday?

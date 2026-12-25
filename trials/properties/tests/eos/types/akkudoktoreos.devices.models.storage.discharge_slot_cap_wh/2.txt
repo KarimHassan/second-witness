@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.models.storage.discharge_slot_cap_wh/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/storage.py
+
+The author said this is not settled by what it was given:
+  - the shapes, dtypes, rows, columns and units of `fields` and `tables`, and what `storage` indexes, are not given; what layout must a caller supply?
+  - "raw discharge energy" has no formula and `scale` no meaning; is it energy drawn from the store or delivered after efficiency, and how do SoC limits, power limits, slot duration and `scale` enter it?

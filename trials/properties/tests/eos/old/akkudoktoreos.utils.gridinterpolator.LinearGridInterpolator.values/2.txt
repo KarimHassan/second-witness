@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.utils.gridinterpolator.LinearGridInterpolator.values/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/gridinterpolator.py
+
+The author said this is not settled by what it was given:
+  - the `values` property may return a copy, a read-only view or the live array (possibly shared with the caller's input); should mutating either one change the interpolator?

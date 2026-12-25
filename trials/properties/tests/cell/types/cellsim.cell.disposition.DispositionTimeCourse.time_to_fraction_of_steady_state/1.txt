@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.disposition.DispositionTimeCourse.time_to_fraction_of_steady_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/disposition.py
+
+The author said this is not settled by what it was given:
+  - a crossing between two samples could be reported as the first sample at or above the target or as an interpolated time; which should be returned?
+  - if free starts above frac times steady state (e.g. washout or overshoot from a high initial value), does "reaches" mean the initial time (already at or above) or the first time it falls to the target?

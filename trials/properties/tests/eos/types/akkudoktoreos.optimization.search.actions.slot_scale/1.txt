@@ -1,0 +1,55 @@
+0 agree, 17 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.search.actions.slot_scale/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/actions.py
+
+  test_full_first_slot_by_default
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[1e-06]
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[0.25]
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[0.5]
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[0.75]
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[0.999]
+    ValueError: At least one inverter is required.
+
+  test_only_first_slot_is_scaled[1.0]
+    ValueError: At least one inverter is required.
+
+  test_single_slot_horizon
+    ValueError: At least one inverter is required.
+
+  test_result_is_a_fraction_not_hours[0.25]
+    ValueError: At least one inverter is required.
+
+  test_result_is_a_fraction_not_hours[0.5]
+    ValueError: At least one inverter is required.
+
+  test_result_is_a_fraction_not_hours[1.0]
+    ValueError: At least one inverter is required.
+
+  test_result_is_a_fraction_not_hours[2.0]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_series_values
+    ValueError: At least one inverter is required.
+
+  test_integer_series_do_not_truncate_fraction
+    ValueError: At least one inverter is required.
+
+  test_tail_series_do_not_add_slots
+    ValueError: At least one inverter is required.
+
+  test_long_quarter_hour_horizon
+    ValueError: At least one inverter is required.
+
+  test_problem_is_not_modified_and_calls_are_repeatable
+    ValueError: At least one inverter is required.
+
+The author named nothing that looks wrong or is left open.

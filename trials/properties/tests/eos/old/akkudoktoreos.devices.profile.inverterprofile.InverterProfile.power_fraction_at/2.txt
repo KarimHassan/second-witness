@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.inverterprofile.InverterProfile.power_fraction_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/inverterprofile.py
+
+The author said this is not settled by what it was given:
+  - the derating curve's construction and evaluation are not described, so how should the fraction be computed between and beyond its temperature points?

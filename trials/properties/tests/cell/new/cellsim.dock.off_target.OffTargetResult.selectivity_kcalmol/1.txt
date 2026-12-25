@@ -1,0 +1,53 @@
+0 agree, 15 disagree (tests saved in T/cell/new/cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/off_target.py
+
+  test_magnitude_equals_gap_between_two_strongest
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_equal_two_best_gives_zero
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_only_two_entries
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_independent_of_entry_insertion_order
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_finite_for_ordinary_input
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_differs_for_clearly_different_panels
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_magnitude_grows_as_best_binder_strengthens
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_magnitude_shrinks_as_runner_up_strengthens
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_weaker_entries_do_not_change_result
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_sign_convention_is_consistent_across_panels
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_shifting_all_affinities_leaves_result_unchanged
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_none_when_there_is_no_second_best
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_result_is_not_mutated_by_the_call
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_positive_delta_g_entries_are_handled
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+  test_agrees_with_sorted_by_affinity_ordering
+    AttributeError: '_StubEntry' object has no attribute 'ok'
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring gives ΔG(best) − ΔG(second-best) and says "Positive = the best target is preferentially bound", but with ΔG ascending ordering (strongest binder = lowest ΔG, per sorted_by_affinity) that difference is always ≤ 0, so a positive value is impossible; preferential binding corresponds to ΔG(second-best) − ΔG(best), or to the absolute gap.
+
+The author said this is not settled by what it was given:
+  - "best target" is taken as the strongest binder in the whole panel, but an off-target panel normally has a designated on-target; should selectivity be measured from the intended target versus the strongest off-target instead, and what does it mean when an off-target outranks the intended one?

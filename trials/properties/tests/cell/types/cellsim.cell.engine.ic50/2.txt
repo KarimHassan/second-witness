@@ -1,0 +1,43 @@
+13 agree, 10 disagree (tests saved in T/cell/types/cellsim.cell.engine.ic50/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+  test_returns_a_positive_finite_float_in_micromolar
+    assert False
+    False = <built-in function isfinite>(inf) + where <built-in function isfinite> = math.isfinite
+
+  test_single_seed_run_is_also_a_positive_finite_number
+    assert False
+    False = <built-in function isfinite>(inf) + where <built-in function isfinite> = math.isfinite
+
+  test_result_lies_inside_the_first_pass_grid_around_the_guess
+    assert inf <= (1.0 * 10995.116277760006)
+
+  test_result_lies_inside_the_grid_for_a_shifted_guess
+    assert inf <= (10.0 * 10995.116277760006)
+
+  test_value_is_a_property_of_line_and_drug_not_of_the_guess
+    assert nan == 1.0 ± 1
+
+  test_a_more_potent_drug_has_a_lower_ic50
+    AssertionError: assert inf < inf
+
+  test_spread_across_seeds_collapses_when_het_sigma_is_zero
+    assert nan < 0.01
+
+  test_het_sigma_zero_result_is_still_a_sane_ic50
+    assert False
+    False = <built-in function isfinite>(inf) + where <built-in function isfinite> = math.isfinite
+
+  test_more_cells_do_not_remove_the_seed_to_seed_spread
+    assert nan >= (nan / 10.0)
+
+  test_median_default_is_insensitive_to_the_starting_seed
+    assert 0.5 <= (inf / inf)
+
+The author thinks this is stated wrongly. Check it first:
+  - the refining pass is "13 points across that bracket (1.1-fold steps)", but 12 steps of 1.1 span 1.1**12 = 3.138-fold while the bracket from the first pass is 3.2-fold wide, so either the step is not exactly 1.1 or the 13 points do not cover the bracket (3.2**(1/12) = 1.1015 would).
+  - "switch `Params.het_sigma` to 0 and it collapses below 1%" sits oddly with a second pass quantised to 1.1-fold steps: two runs either land on the same grid point (0% apart) or on neighbours (~10% apart), so no spread between 1% and 10% is representable and the 1% figure can only mean "always the same point".
+
+The author said this is not settled by what it was given:
+  - "half kill" has no reference point — 50% of the untreated control's cell count at t_end_h, 50% of the cells seeded, or 50% cumulative death probability per cell? The three give different IC50s whenever the control grows.
+  - with an even `n_seeds` the median of an even-sized sample is undefined here — mean of the two central runs, or the lower/upper of them (the latter keeps the result an actually-observed grid point)?

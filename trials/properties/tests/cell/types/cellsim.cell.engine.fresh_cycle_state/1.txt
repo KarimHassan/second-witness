@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.engine.fresh_cycle_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives no length, variable order, units or early-G1 values, only a reference to the prototype's resetForNewCycle(gs=1), so these tests do not check correctness of the values; what are the expected variables and their values?

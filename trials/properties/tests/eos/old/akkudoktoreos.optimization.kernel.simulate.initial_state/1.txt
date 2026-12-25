@@ -1,0 +1,23 @@
+0 agree, 6 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.kernel.simulate.initial_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_returns_numpy_array_with_one_entry_per_storage
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_batteries_come_before_vehicles
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_order_within_each_group_is_kept
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_only_batteries
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_only_vehicles
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_fractional_watt_hours_are_not_truncated
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+The author said this is not settled by what it was given:
+  - the documentation does not say which PlanningProblem fields hold each storage's slot-0 charge or in what unit; are they stored directly in Wh, or derived from a percentage and a capacity?

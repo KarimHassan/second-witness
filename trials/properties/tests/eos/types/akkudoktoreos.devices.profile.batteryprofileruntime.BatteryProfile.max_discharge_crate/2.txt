@@ -1,0 +1,9 @@
+31 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.max_discharge_crate/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the method is named max_discharge_crate (a C-rate), but limit_unit says it defines the unit of the limit accessors; I would expect either always C-rate or a unit-neutral name, since a caller could read another unit as a C-rate.
+  - fill is described as "used for clamp-to-edge semantics", but a separate clamp flag moves queries to the nearest edge; one constant fill cannot reproduce edge values that vary along the edge.
+
+The author said this is not settled by what it was given:
+  - technical_min_soc_percent and technical_max_soc_percent: should this method itself return None outside them, or are they only reflected through the precomputed map or enforced by the caller?

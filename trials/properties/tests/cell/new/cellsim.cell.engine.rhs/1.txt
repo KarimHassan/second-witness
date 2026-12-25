@@ -1,0 +1,34 @@
+0 agree, 7 disagree (tests saved in T/cell/new/cellsim.cell.engine.rhs/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+  test_returns_one_finite_derivative_per_state_and_cell
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_does_not_modify_state_or_aux
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_repeated_evaluation_gives_same_result
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_identical_cells_have_identical_derivatives
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_each_cell_matches_its_single_cell_evaluation
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_reordering_cells_reorders_derivatives
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+  test_external_concentration_is_inert_without_a_drug
+    TypeError: CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'
+    Failed: SETUP: cannot build default CellLine/Params: TypeError("CellLine.__init__() missing 3 required positional arguments: 'name', 'doubling_time_h', and 'p53_functional'")
+
+The author said this is not settled by what it was given:
+  - the state layout and equations are not given, so which variables, in what order and array orientation, does Y hold, and what equation and time unit govern each derivative?
+  - the heterogeneity multiplier keys and the CellLine, Drug and Params fields are not named, so what are they, with what units and neutral values?

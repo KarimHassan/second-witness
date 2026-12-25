@@ -1,0 +1,6 @@
+18 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.objective.stored_energy_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - The columns of `segments` are not defined (order, bounds or widths, EUR per Wh, EUR per kWh or total EUR per range), so no nonzero value can be computed; what does each column hold, in which unit?
+  - It is not stated how a partly filled range counts; is its value credited pro rata to the energy inside it, or only once the range is completely filled?

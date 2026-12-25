@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.request.thermal.max_heat_w/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "The delivered heat of a defrost cannot take more heat from the room than this", I would expect "the heat a defrost takes from the room cannot exceed this", because a defrost draws heat rather than delivering it.
+
+The author said this is not settled by what it was given:
+  - "performance map" may or may not include operating_points; should an operating point's heat above every thermal_max_points value set the size?
+  - the map may hold samples outside minimum/maximum_operating_outdoor_temperature_c; should those samples count towards the size?

@@ -1,0 +1,34 @@
+0 agree, 10 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.request.thermal.max_heat_w/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+  test_returns_largest_value_of_the_map
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_finds_the_maximum_at_any_position[rows0]
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_finds_the_maximum_at_any_position[rows1]
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_finds_the_maximum_at_any_position[rows2]
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_finds_the_maximum_at_any_position[rows3]
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_single_operating_point
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_equal_values
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_fractional_values_are_not_rounded
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_result_is_a_finite_number
+    Failed: could not build profile: 3 candidate heat fields found
+
+  test_many_points_match_numpy_maximum
+    Failed: could not build profile: 3 candidate heat fields found
+
+The author named nothing that looks wrong or is left open.

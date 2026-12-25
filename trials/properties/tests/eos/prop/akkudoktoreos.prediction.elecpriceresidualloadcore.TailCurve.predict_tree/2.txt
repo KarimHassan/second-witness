@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.prediction.elecpriceresidualloadcore.TailCurve.predict_tree/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/elecpriceresidualloadcore.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "above it never flatter than its own line" is stated, I would expect "never below its own line", because max(tree, line) is flat where a flat tree lies above the line.
+  - "The curve is monotone in the residual load" is stated, I would expect this only for a non-decreasing tree and growth >= 0, because max(tree, line) can otherwise fall and the constructor states neither condition.
+
+The author said this is not settled by what it was given:
+  - the columns of X are only referred to as "see _curve_X"; which column names, order and units must a caller supply?

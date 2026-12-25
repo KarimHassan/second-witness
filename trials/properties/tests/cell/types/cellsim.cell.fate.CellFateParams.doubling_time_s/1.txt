@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.fate.CellFateParams.doubling_time_s/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+The author said this is not settled by what it was given:
+  - whether "untreated doubling time" uses gross proliferation or net growth when basal death is nonzero, so should it be ln2/k_prolif or ln2/(k_prolif - k_death_basal), with None when death is at least proliferation?

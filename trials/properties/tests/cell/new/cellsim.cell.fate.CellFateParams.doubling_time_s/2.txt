@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.fate.CellFateParams.doubling_time_s/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+The author said this is not settled by what it was given:
+  - whether the doubling time with nonzero basal death is ln2/k_prolif or ln2/(k_prolif - k_death_basal), which also decides whether cells with death at or above proliferation give None, so should "untreated doubling time" be net of basal death?

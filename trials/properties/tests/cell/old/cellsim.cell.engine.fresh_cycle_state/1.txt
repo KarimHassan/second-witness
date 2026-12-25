@@ -1,0 +1,5 @@
+3 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.fresh_cycle_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - The documentation gives no variable names, order, array shape, initial values or units, only a reference to the prototype's resetForNewCycle(gs=1), so what exact array should be returned for early G1?

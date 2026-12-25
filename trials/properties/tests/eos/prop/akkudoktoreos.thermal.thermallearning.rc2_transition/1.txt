@@ -1,0 +1,51 @@
+0 agree, 15 disagree (tests saved in T/eos/prop/akkudoktoreos.thermal.thermallearning.rc2_transition/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/thermal/thermallearning.py
+
+  test_result_is_finite_real_array
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_zero_duration_is_identity
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_uniform_temperature_without_power_is_equilibrium[0.01]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_uniform_temperature_without_power_is_equilibrium[0.3]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_uniform_temperature_without_power_is_equilibrium[1.0]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_uniform_temperature_without_power_is_equilibrium[3.0]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_exact_transition_composes[0.1-0.1]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_exact_transition_composes[0.2-0.7]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_exact_transition_composes[1.0-2.0]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_temperature_response_is_bounded_and_monotone[0.01]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_temperature_response_is_bounded_and_monotone[0.5]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_temperature_response_is_bounded_and_monotone[2.0]
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_longer_duration_changes_transition
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_long_duration_forgets_initial_state_and_reaches_outdoor_temperature
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+  test_constant_power_has_finite_nonzero_steady_response
+    TypeError: akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters is not a callable object
+
+The author said this is not settled by what it was given:
+  - the returned array's layout is not stated; is it [A | B] (2x4) or augmented (4x4), and in what state and input order?
+  - "input watts" has no destination or sign stated; does positive power heat the room node, the mass node, or both?

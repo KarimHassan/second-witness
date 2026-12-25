@@ -1,0 +1,12 @@
+3 agree, 2 disagree (tests saved in T/cell/old/cellsim.cell.synchrony.PhaseTrajectory.log10_kill/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/synchrony.py
+
+  test_unchanged_population_has_zero_net_kill
+    assert -3.0 == 0.0 ± 1.0e-09
+
+  test_full_regrowth_gives_zero_net_kill
+    assert -3.0 == 0.0 ± 1.0e-09
+
+The author said this is not settled by what it was given:
+  - "Net log-kill" has no formula or sign convention; is it log10(initial/final), so that a reduction is positive, or something else, such as a value relative to the peak or an untreated control?
+  - the population counted is not stated; does log10_kill use `total` alone or include quiescent cells, as `total_with_quiescent` does?

@@ -1,0 +1,5 @@
+32 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.partitioning.neutral_fraction/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+The author said this is not settled by what it was given:
+  - The accepted `ion_type` strings are not listed (these tests assume "acid", "base" and "neutral"); which exact values should the function accept?

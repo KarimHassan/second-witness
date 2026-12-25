@@ -1,0 +1,5 @@
+21 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.terminalvalue.ValueCurve.value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+The author said this is not settled by what it was given:
+  - credit above the last breakpoint of the concave curve (clamp_at_zero=True); should it stay at the last value or continue along the last slope?

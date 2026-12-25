@@ -1,0 +1,6 @@
+21 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.partitioning.accumulation_ratio_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+The author said this is not settled by what it was given:
+  - the accepted spellings of ion_type are not given — is it
+  - whether pKas must be supplied as macroscopic acid-dissociation

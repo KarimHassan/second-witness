@@ -1,0 +1,11 @@
+18 agree, 1 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.solution.planned_import_w/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+  test_vehicle_full_within_slot_counts_rated_power
+    [1]: 11500.0 (ACTUAL), 500.0 (DESIRED)
+    ACTUAL: array([11500., 11500.])
+    DESIRED: array([11500.,   500.])
+
+The author said this is not settled by what it was given:
+  - whether the result covers only the simulated slots or the whole horizon when start_slot > 0 is not stated; what length and indexing should it have?
+  - a corrected slot whose PV surplus exceeds the corrected load has a negative net exchange; should the result be negative or clipped to zero?

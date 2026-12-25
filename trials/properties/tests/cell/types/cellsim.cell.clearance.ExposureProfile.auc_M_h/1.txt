@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.clearance.ExposureProfile.auc_M_h/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/clearance.py
+
+The author said this is not settled by what it was given:
+  - the method does not say whether t_h must be ascending; for a descending or unsorted t_h, should the AUC come out negative, be computed from sorted times, or be rejected?

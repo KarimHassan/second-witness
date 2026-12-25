@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.core.idle_standby_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/core.py
+
+The author said this is not settled by what it was given:
+  - the layout of i_fields (axis order, columns for standby power and battery, "no battery" marker) is not given, so the standby sum and idle rules are untested; what is it?
+  - scale has no stated unit or role (and grid_factor and discharged_raw no stated indexing); what does it multiply, and are those arrays indexed by battery or by inverter?

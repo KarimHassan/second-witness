@@ -1,0 +1,9 @@
+9 agree, 0 disagree (tests saved in T/cell/types/cellsim.dock.export.export_poses_sdf/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/export.py
+
+The author thinks this is stated wrongly. Check it first:
+  - Kd_nM is listed as a plain pose property, I would expect it to be labelled an estimate, because a docking score is not a measured binding free energy and the implied Kd can be badly off.
+
+The author said this is not settled by what it was given:
+  - Kd_nM has no formula or temperature; which equation and temperature convert affinity_kcalmol into Kd_nM?
+  - top_k does not define "top"; are these the first k entries of result.poses or the k lowest affinities?

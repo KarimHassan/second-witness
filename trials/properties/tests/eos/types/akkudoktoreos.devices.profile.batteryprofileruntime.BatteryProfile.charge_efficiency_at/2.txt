@@ -1,0 +1,16 @@
+59 agree, 2 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.charge_efficiency_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+  test_no_interpolation_returns_none_outside_curve_even_with_clamp[0.125]
+    AssertionError: assert 0.9 is None
+    0.9 = charge_efficiency_at(0.125) + where charge_efficiency_ ... cale_efficiency_curves=False).charge_efficiency_at
+
+  test_no_interpolation_returns_none_outside_curve_even_with_clamp[2.0]
+    AssertionError: assert 0.8 is None
+    0.8 = charge_efficiency_at(2.0) + where charge_efficiency_at ... cale_efficiency_curves=False).charge_efficiency_at
+
+The author thinks this is stated wrongly. Check it first:
+  - CLAMP_TO_NEAREST is said to return the edge value outside the axis, but NONE interpolation and the method say a non-breakpoint gives None; I would expect the clamp documentation to state that NONE takes precedence, as these tests assume.
+
+The author said this is not settled by what it was given:
+  - BatteryProfile has scale_efficiency_curves and efficiency_reference_capacity_wh with no description; when scaling is on, should charge_efficiency_at rescale the queried C-rate, and by what formula?

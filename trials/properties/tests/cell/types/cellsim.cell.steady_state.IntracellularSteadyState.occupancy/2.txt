@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.steady_state.IntracellularSteadyState.occupancy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/steady_state.py
+
+The author said this is not settled by what it was given:
+  - `occupancy(prior)` does not define the type or interface of `prior`; which class is it, and which of its members supply the target's binding parameters?
+  - "Target occupancy" has no formula or stated return scale; which binding model is used, and is the result a fraction from 0 to 1 or a percentage?

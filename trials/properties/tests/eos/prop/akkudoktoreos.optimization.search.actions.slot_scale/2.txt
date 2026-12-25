@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.search.actions.slot_scale/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/actions.py
+
+1 were skipped, so they say nothing: test_slot_scale_is_one_after_slot_zero
+
+The author said this is not settled by what it was given:
+  - The fields of PlanningProblem that define the slots are not given; which fields set the slot count, slot duration and simulation start?
+  - The simulated part of slot 0 has no formula; is it the remaining time in the slot divided by the slot duration, or is it rounded to some time step?

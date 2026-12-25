@@ -1,0 +1,6 @@
+120 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.partitioning.accumulation_ratio_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+The author said this is not settled by what it was given:
+  - the ratio total_in/total_out has no formula in the docstring — is it the pH-partition result in which only the fully neutral species crosses the membrane, and are the pKas to be read as sequential macroscopic constants in the order given?
+  - the accepted strings for ion_type are never listed — are they "acid"/"base", and what happens for a zwitterion or an ampholyte, which a polyprotic drug may well be?

@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.engine.SimResult.viability/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - the layout of alive_weight is not given (these tests assume (time, group), last row = final); what are its axes, and does it hold one column per group or per cell, with `groups` mapping cells to groups?

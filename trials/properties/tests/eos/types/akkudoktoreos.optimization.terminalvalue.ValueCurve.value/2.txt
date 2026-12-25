@@ -1,0 +1,6 @@
+21 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.terminalvalue.ValueCurve.value/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+The author said this is not settled by what it was given:
+  - credit above the last breakpoint when clamp_at_zero is True, should it stay at the last value or continue along the last slope?
+  - clamped curve whose first breakpoint is above 0 Wh, should energy between 0 and it be interpolated from (0, 0) or take the first breakpoint's value?

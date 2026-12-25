@@ -1,0 +1,14 @@
+27 agree, 2 disagree (tests saved in T/cell/new/cellsim.cell.partitioning.neutral_fraction_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_diprotic_acid_two_pka_general_case
+    assert False
+    False = <built-in function isclose>(9.09008271975275e-05, 9. ... + where <built-in function isclose> = math.isclose
+
+  test_triprotic_base_three_pka_general_case
+    assert False
+    False = <built-in function isclose>(4.975121902924426e-07, 4 ... + where <built-in function isclose> = math.isclose
+
+The author said this is not settled by what it was given:
+  - the accepted spellings of `ion_type` — are "base"/"acid" the
+  - the required order of `pKas` — Z's intermediate products are

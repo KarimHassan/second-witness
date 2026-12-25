@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.prediction.pvakkuadaptstore.PVLearningStore.milliseconds/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/pvakkuadaptstore.py
+
+The author said this is not settled by what it was given:
+  - the docstring does not say how sub-millisecond precision is handled; should microseconds and nanoseconds be truncated, floored or rounded (this also matters before 1970)?

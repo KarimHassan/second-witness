@@ -1,0 +1,8 @@
+3 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.solution.appliance_energy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+1 were skipped, so they say nothing: test_appliance_energy_values_per_slot
+
+The author said this is not settled by what it was given:
+  - a planned cycle may share slots with a run in progress, so should their energies be added, or does one take precedence?
+  - how a cycle or remaining run is spread over slots (especially a partly used slot) is unstated, so what energy in Wh belongs in each slot?

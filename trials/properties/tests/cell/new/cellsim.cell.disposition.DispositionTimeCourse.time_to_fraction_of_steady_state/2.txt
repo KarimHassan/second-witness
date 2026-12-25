@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.disposition.DispositionTimeCourse.time_to_fraction_of_steady_state/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/disposition.py
+
+The author said this is not settled by what it was given:
+  - a crossing that falls between two samples, should the method return the first sample time at or above the target, or an interpolated time?
+  - a trajectory that starts above the target and falls toward steady state (washout or overshoot), does "reaches" mean being at or above the target (the first time point) or first arriving at it from above?

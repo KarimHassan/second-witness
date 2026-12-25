@@ -1,0 +1,10 @@
+31 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.max_discharge_crate/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the method is named max_discharge_crate, but BatteryProfile.limit_unit says limit accessors return values in a configurable unit; I would expect either a unit-neutral name or a guaranteed C-rate, because a caller could read a non-C-rate value as a C-rate.
+  - PrecomputedChargeDischargeLimitMap.fill says a float fill is "used for clamp-to-edge semantics", but one constant cannot reproduce differing edge values and a separate clamp flag exists; I would expect that remark to be removed.
+
+The author said this is not settled by what it was given:
+  - max_discharge_power_w is described as an absolute discharge limit; should max_discharge_crate cap its result by it (and with which capacity to convert W to C-rate), or is that left to the caller?
+  - should max_discharge_crate return None below technical_min_soc_percent even if the map has a value there, or is enforcing the technical SOC limits left to the caller?

@@ -1,0 +1,11 @@
+0 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.prediction.interpolator.SelfConsumptionProbabilityInterpolator.calculate_self_consumption/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/interpolator.py
+
+14 could not run, so they say nothing: test_returns_cumulative_probability[500.0-50.0-0.0], test_returns_cumulative_probability[500.0-100.0-0.2], test_returns_cumulative_probability[500.0-150.0-0.2], test_returns_cumulative_probability[500.0-200.0-0.5], test_returns_cumulative_probability[500.0-500.0-0.9]
+
+The author thinks this is stated wrongly. Check it first:
+  - the method name and "Returns: Self-consumption rate" describe an energy ratio, I would expect "cumulative probability of minute load <= pv_power_w", because the same docstring says it is not a self-consumption ratio.
+
+The author said this is not settled by what it was given:
+  - the outline does not define the file behind `filepath`; what format, axes, grid spacing and value type (mass per bin or density) must it have?
+  - for a PV power between tabulated load points, should the probability stop at the lower point, include the next one, or interpolate between them?

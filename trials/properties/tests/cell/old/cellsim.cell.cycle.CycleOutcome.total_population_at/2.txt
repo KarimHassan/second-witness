@@ -1,0 +1,6 @@
+44 agree, 0 disagree (tests saved in T/cell/old/cellsim.cell.cycle.CycleOutcome.total_population_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/cycle.py
+
+The author said this is not settled by what it was given:
+  - The growth/decay law is not stated, so no intermediate values are tested numerically; is the cycling population N0*exp(growth_rate_per_h * t_h), or something else such as a phase-dependent or saturating law?
+  - The normalization of cycling_population_at is not stated; does it start at 1 (so total = q + (1 - q) * cycling) or at 1 - q (so total = q + cycling)?

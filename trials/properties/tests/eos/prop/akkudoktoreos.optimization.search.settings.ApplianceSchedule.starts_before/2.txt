@@ -1,0 +1,5 @@
+17 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.search.settings.ApplianceSchedule.starts_before/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/settings.py
+
+The author said this is not settled by what it was given:
+  - with min_gap_slots=0 (the default), "minimum distance" permits two cycles to start in the same slot, but "after the one at start" may not; may a start equal to `following` be returned?

@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.engine.SimResult.viability/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - the layout of alive_weight is not stated; is it (n_times, n_groups) or (n_groups, n_times)?
+  - "group 0" could mean the first position or the entry labelled 0 in groups; which is the reference if groups is unordered or has no 0?

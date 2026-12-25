@@ -1,0 +1,11 @@
+12 agree, 1 disagree (tests saved in T/eos/types/akkudoktoreos.devices.appliancehistory.touched_orders/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancehistory.py
+
+  test_known_run_touches_something
+    assert 0 > 0
+
+The author thinks this is stated wrongly. Check it first:
+  - "Return all orders" with return type int, I would expect a set of orders or a stated encoding (or "number of orders"), because a plain int does not say which orders are meant.
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int; is it the number of touched orders, a bit mask of their indices, or something else?

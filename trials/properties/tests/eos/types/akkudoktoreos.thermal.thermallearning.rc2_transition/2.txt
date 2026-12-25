@@ -1,0 +1,10 @@
+2 agree, 1 disagree (tests saved in T/eos/types/akkudoktoreos.thermal.thermallearning.rc2_transition/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/thermal/thermallearning.py
+
+  test_annotations_match_documented_types
+    assert 'RoomModel' in 'akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters | akkudoktoreos.thermal.thermalmodels.ThermalBuildingRC2Parameters'
+    'akkudoktoreos.thermal.thermalmodels.ThermalRC2Parameters |  ... almodels.ThermalBuildingRC2Parameters">.annotation
+
+The author said this is not settled by what it was given:
+  - RoomModel's fields, units and room/mass circuit (where heat and outdoor coupling enter) are not given; what are they, and which differential equations do they define?
+  - the returned array's shape and ordering are not given; is it an augmented matrix or separate blocks stacked, and in what order are room, mass, watts and outdoor temperature?

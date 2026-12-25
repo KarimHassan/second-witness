@@ -1,0 +1,51 @@
+1 agree, 14 disagree (tests saved in T/cell/old/cellsim.dock.export.export_poses_sdf/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/export.py
+
+  test_returns_number_of_poses_written
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_accepts_string_path
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_top_k_limits_pose_count[1-1]
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_top_k_limits_pose_count[2-2]
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_top_k_limits_pose_count[10-3]
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_top_k_keeps_best_poses
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_every_block_has_documented_properties
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_unknown_crystal_rmsd_has_no_value
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_affinity_kcalmol_values
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_affinity_kjmol_conversion
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_kd_is_positive_and_finite
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_ranks_are_distinct
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_include_properties_false_omits_documented_properties
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+  test_extra_props_attached_to_every_pose
+    Failed: SETUP: implement make_result() using the real DockingResult type
+
+The author thinks this is stated wrongly. Check it first:
+  - `Kd_nM` is written for docked poses as if it were a dissociation constant; I would expect it to be labelled as a score-derived estimate, because docking scores are only rough predictors of measured binding affinity.
+
+The author said this is not settled by what it was given:
+  - `Kd_nM` has no formula or temperature; which relation between affinity and Kd, and what temperature, should be used?
+  - `extra_props` with `include_properties=False` could be written or suppressed; which is intended?

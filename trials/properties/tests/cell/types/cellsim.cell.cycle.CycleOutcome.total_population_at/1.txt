@@ -1,0 +1,5 @@
+38 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.cycle.CycleOutcome.total_population_at/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/cycle.py
+
+The author said this is not settled by what it was given:
+  - no formula or normalisation is given for the cycling population, so its value over time is untested; is it exp(growth_rate_per_h * t_h), and does it start at 1 or at 1 - quiescent_fraction?

@@ -1,0 +1,12 @@
+25 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.engine.rhs/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author thinks this is stated wrongly. Check it first:
+  - Drug.tau_efflux_h defaults to 0.0 h while tau_uptake_h defaults to 0.1 h; a zero time constant in a first-order uptake/efflux term is a division by zero (infinite rate), so the "no efflux" default should be an infinite tau or a separate rate constant of 0.
+  - two incompatible efflux descriptions coexist - Params.efflux_vmax_uM_per_h/efflux_km_uM (saturable Michaelis-Menten) and Drug.tau_efflux_h (first-order relaxation) - with nothing saying whether they are alternatives or act together.
+  - quiescent_fraction is declared on both CellLine (default 0.0) and Params (default 0.0) with no rule for precedence, so the same quantity can be set twice to conflicting values.
+  - Params.p53_time_scale is written as the bare ratio 3.03/5.5 with no units or cited periods; a time scale for p53 pulses stated as a dimensionless quotient cannot be checked against the source it claims.
+
+The author said this is not settled by what it was given:
+  - the layout of Y is unstated - are cells the rows and state variables the columns (or the transpose), and in what order are the state variables packed?
+  - the key names of "the heterogeneity multipliers" in aux, and which quantity each one scales, are never given.

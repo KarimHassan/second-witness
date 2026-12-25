@@ -1,0 +1,56 @@
+1 agree, 17 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.kernel.simulate.initial_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_single_battery_percent_converted_to_wh
+    ValueError: At least one inverter is required.
+
+  test_single_vehicle_without_battery
+    ValueError: At least one inverter is required.
+
+  test_batteries_come_before_vehicles_and_keep_their_order
+    ValueError: At least one inverter is required.
+
+  test_empty_and_full_storage
+    ValueError: At least one inverter is required.
+
+  test_fractional_percent
+    ValueError: At least one inverter is required.
+
+  test_zero_capacity_battery_stores_nothing
+    ValueError: At least one inverter is required.
+
+  test_no_storages_gives_empty_array
+    ValueError: At least one inverter is required.
+
+  test_soc_is_relative_to_capacity_not_to_min_max_window
+    ValueError: At least one inverter is required.
+
+  test_efficiencies_do_not_change_stored_energy
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[0.1-0.25]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[0.1-1.0]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[0.5-0.25]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[0.5-1.0]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[1.0-0.25]
+    ValueError: At least one inverter is required.
+
+  test_independent_of_slot_duration_and_first_slot_fraction[1.0-1.0]
+    ValueError: At least one inverter is required.
+
+  test_integer_inputs_are_not_truncated
+    ValueError: At least one inverter is required.
+
+  test_repeated_calls_return_independent_results
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - an initial_soc_pct below min_soc_pct or above max_soc_pct may be returned as given or clipped to the window; should initial_state keep the measured value?

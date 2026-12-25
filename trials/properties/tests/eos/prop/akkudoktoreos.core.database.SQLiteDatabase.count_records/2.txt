@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.core.database.SQLiteDatabase.count_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+25 could not run, so they say nothing: test_empty_database_counts_zero, test_counts_all_records_without_bounds, test_half_open_range[b-d-2], test_half_open_range[a-e-4], test_half_open_range[c-None-3]
+
+The author named nothing that looks wrong or is left open.

@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.core.database.SQLiteDatabase.count_records/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+16 could not run, so they say nothing: test_empty_namespace_counts_zero, test_no_bounds_counts_all_records, test_start_key_is_inclusive, test_end_key_is_exclusive, test_both_bounds_are_half_open
+
+The author named nothing that looks wrong or is left open.

@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.core.database.SQLiteDatabase.count_records/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+24 could not run, so they say nothing: test_empty_namespace_counts_zero, test_empty_namespace_with_bounds_counts_zero, test_unbounded_counts_all_records, test_return_type_is_int, test_start_key_is_inclusive
+
+The author said this is not settled by what it was given:
+  - namespace=None when open() set no default, with records also stored under named namespaces | Should count_records() count only the un-namespaced records, or the records of all namespaces?

@@ -1,0 +1,15 @@
+9 agree, 2 disagree (tests saved in T/eos/types/akkudoktoreos.devices.appliancehistory.touched_orders/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancehistory.py
+
+  test_single_run_serving_order_zero
+    assert 0 == 1
+
+  test_repeated_order_zero_is_counted_once
+    assert 0 == 1
+
+The author thinks this is stated wrongly. Check it first:
+  - "Return all orders" with return type int, I would expect a set[int], or documentation saying how an int encodes the orders (count, bit mask or other), because a single int does not by itself list orders.
+
+The author said this is not settled by what it was given:
+  - The meaning of `unknown` and `possible` is not stated; is `unknown` the number of past runs with no identified order, each able to have served any order in `possible`, and is `possible` ignored when `unknown` is 0?
+  - The int result has no stated encoding; is it the number of touched orders, a bit mask with bit i for order i, or something else?

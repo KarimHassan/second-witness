@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.core.database.SQLiteDatabase.count_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+29 could not run, so they say nothing: test_count_without_bounds_counts_all_records, test_count_uses_half_open_interval[d-h-2], test_count_uses_half_open_interval[c-g-2], test_count_uses_half_open_interval[b-j-4], test_count_uses_half_open_interval[a-z-5]
+
+The author said this is not settled by what it was given:
+  - namespace=None when open() set no default namespace could mean all namespaces or only un-namespaced records; which should be counted?

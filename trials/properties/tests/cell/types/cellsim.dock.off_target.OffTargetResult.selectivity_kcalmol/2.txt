@@ -1,0 +1,47 @@
+0 agree, 13 disagree (tests saved in T/cell/types/cellsim.dock.off_target.OffTargetResult.selectivity_kcalmol/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/dock/off_target.py
+
+  test_selectivity_two_entries_magnitude
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_uses_only_two_strongest_of_many
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_independent_of_input_order
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_is_zero_for_tied_strongest_pair
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_sign_is_consistent_across_panels
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_returns_plain_float
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_accepts_numpy_valued_entries
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_all_positive_affinities
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_mixed_sign_affinities
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_none_with_fewer_than_two_entries
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_does_not_mutate_entry_list
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_repeatable_on_same_object
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+  test_selectivity_agrees_with_sorted_by_affinity_ordering
+    AttributeError: '_Entry' object has no attribute 'ok'
+
+The author thinks this is stated wrongly. Check it first:
+  - "ΔG(best) − ΔG(second-best)" with "Positive = the best target is preferentially bound" contradicts sorted_by_affinity's "ΔG ascending (strongest binder first)" — if best is the most negative ΔG, that difference is always ≤ 0, so preferential binding would read as negative; the formula should be ΔG(second-best) − ΔG(best).
+
+The author said this is not settled by what it was given:
+  - which attribute of an entry holds the ΔG used here (e.g. affinity_kcalmol vs delta_g vs score), and whether entries with the same target are collapsed before picking the second-best — the outline types entries only as a bare list.

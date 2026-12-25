@@ -1,0 +1,6 @@
+6 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+The author said this is not settled by what it was given:
+  - AppliancePlanInput is not defined in what was provided; what are its fields, types and units, so that runs with real appliances can be tested?
+  - the signature has no slot duration; how long is a slot, or which input defines it?

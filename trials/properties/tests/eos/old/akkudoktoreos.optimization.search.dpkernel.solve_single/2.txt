@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.search.dpkernel.solve_single/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/search/dpkernel.py
+
+The author said this is not settled by what it was given:
+  - `kern` is documented only as "see K_*"; what are the index, shape, unit and meaning of each of its arrays, and how is a valid one built?
+  - `values` and `chosen` have four columns with no stated meaning; what does each column hold, with what unit and sign?

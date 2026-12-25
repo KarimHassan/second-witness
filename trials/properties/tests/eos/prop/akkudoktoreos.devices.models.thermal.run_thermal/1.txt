@@ -1,0 +1,8 @@
+2 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.models.thermal.run_thermal/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/thermal.py
+
+1 were skipped, so they say nothing: test_simulated_values_are_not_verified
+
+The author said this is not settled by what it was given:
+  - the layout of `data` and the rules turning heat_w into share, electric_wh and temperatures are not given; what are each D_* array's meaning, unit and shape, and which equations apply?
+  - "the 1-based slot" could count from the start of the horizon or from start_slot; which is returned when start_slot > 0?

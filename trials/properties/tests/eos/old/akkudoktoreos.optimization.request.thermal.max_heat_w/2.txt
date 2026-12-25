@@ -1,0 +1,10 @@
+3 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.request.thermal.max_heat_w/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/request/thermal.py
+
+1 were skipped, so they say nothing: test_max_heat_w_returns_largest_heat_of_performance_map
+
+The author thinks this is stated wrongly. Check it first:
+  - "The delivered heat of a defrost cannot take more heat from the room than this", but I would expect a limit on the heat a defrost removes from the room, because a defrost that takes heat from the room is not delivering it.
+
+The author said this is not settled by what it was given:
+  - The documentation does not define the profile's fields or performance map layout; which field and unit hold the heat output whose maximum is returned?

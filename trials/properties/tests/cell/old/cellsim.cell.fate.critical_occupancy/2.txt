@@ -1,0 +1,55 @@
+1 agree, 15 disagree (tests saved in T/cell/old/cellsim.cell.fate.critical_occupancy/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/fate.py
+
+  test_recovered_efficacy_is_positive
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_maxkill[0.15]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_maxkill[0.5]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_maxkill[1.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_maxkill[5.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_growth_and_death[0.08-0.01-0.2]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_growth_and_death[0.03-0.0-0.1]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_growth_and_death[0.05-0.04-0.4]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_values_follow_closed_form_across_growth_and_death[1.0-0.2-2.0]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_tau_and_c_are_consistent_between_rate_settings
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_scaling_all_rates_leaves_occupancy_unchanged
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_faster_proliferation_raises_the_bar
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_shrinking_population_returns_none[0.01-0.02]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_shrinking_population_returns_none[0.03-0.1]
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+  test_unstoppable_cells_return_none
+    TypeError: CellFateParams.__init__() got an unexpected keyword argument 'k_prolif'
+
+The author thinks this is stated wrongly. Check it first:
+  - None is returned only when E* >= 1, but I would expect it also when E*/(τ(1−E*)) > 1, because an occupancy above 1 cannot be reached by any drug concentration.
+  - θ* = E*/(τ(1−E*)) is described as inverting Black–Leff, but it holds only for transducer slope n = 1 and maximal effect 1; the general operational model includes n, and neither restriction is stated.
+  - None means both "the drug can never stop these cells" and "the cells are not growing", but I would expect distinct results (such as θ* = 0 for non-growing cells), because these are opposite outcomes.
+
+The author said this is not settled by what it was given:
+  - c and τ are not defined and their CellFateParams fields are not named; which fields are they, and what range is c allowed to take?

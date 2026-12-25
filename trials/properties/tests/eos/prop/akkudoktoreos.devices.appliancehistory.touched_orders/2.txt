@@ -1,0 +1,26 @@
+9 agree, 6 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.appliancehistory.touched_orders/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancehistory.py
+
+  test_result_encodes_the_union[known0-0-possible0]
+    assert 0 in (1, 1)
+
+  test_result_encodes_the_union[known1-0-possible1]
+    assert 3 in (2, 10)
+
+  test_result_encodes_the_union[known2-0-possible2]
+    assert 6 in (3, 21)
+
+  test_result_encodes_the_union[known3-1-possible3]
+    assert 3 in (2, 12)
+
+  test_result_encodes_the_union[known4-2-possible4]
+    assert 7 in (3, 41)
+
+  test_result_encodes_the_union[known5-1-possible5]
+    assert 7 in (3, 70)
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary says "Return all orders" but the return type is int, I would expect a set[int] or a stated encoding, because one plain int does not say which orders are meant.
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int: is it a bitmask (bit i for order i), a number of orders, or something else?

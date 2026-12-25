@@ -1,0 +1,12 @@
+12 agree, 2 disagree (tests saved in T/cell/types/cellsim.fep.binding.main/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+  test_validate_missing_yaml_is_not_success
+    ModuleNotFoundError: No module named 'yaml'
+
+  test_bench_missing_yaml_is_not_success
+    ModuleNotFoundError: No module named 'yaml'
+
+The author said this is not settled by what it was given:
+  - The sign of ΔΔG(A→B) is not defined by "two runs + subtraction". Is it ΔG_bind(B) − ΔG_bind(A), or the reverse?
+  - The meaning of the returned int is not documented. Which status codes mean success, validation warnings, validation failure and Ctrl-C interruption?

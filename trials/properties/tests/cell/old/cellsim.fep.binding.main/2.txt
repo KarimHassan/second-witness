@@ -1,0 +1,6 @@
+17 agree, 0 disagree (tests saved in T/cell/old/cellsim.fep.binding.main/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+The author said this is not settled by what it was given:
+  - ddg is described as "A→B" by subtraction, without an explicit order or unit. Is it ΔG(B) − ΔG(A), and is it reported in kcal/mol or kJ/mol?
+  - validate runs Lipinski, stereo and pKa checks. Should a readable compound that only triggers one of these findings return zero (warning) or non-zero (failure)?

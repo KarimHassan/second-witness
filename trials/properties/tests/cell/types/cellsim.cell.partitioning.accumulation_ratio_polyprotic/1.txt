@@ -1,0 +1,6 @@
+44 agree, 0 disagree (tests saved in T/cell/types/cellsim.cell.partitioning.accumulation_ratio_polyprotic/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+The author said this is not settled by what it was given:
+  - the ratio itself has no formula in the docstring — which speciation model (stepwise Henderson–Hasselbalch macroscopic pKas, neutral-species-only permeability, binding/volume terms?) defines total_in and total_out?
+  - ion_type has no stated vocabulary — which exact strings are accepted ("acid"/"base", "zwitterion", "ampholyte", "neutral"), and are they case-sensitive?

@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.objective.Objective.vehicle_value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+The author said this is not settled by what it was given:
+  - the return value is only described as "see stored_energy_value"; what are its rows and columns, units (Wh or %, AC or DC, EUR or EUR/Wh), reference point and calculation?
+  - the inputs behind "(active) value steps" are not described; how is a PlanningProblem with a vehicle and its value steps built, and what makes a step active?

@@ -1,0 +1,4 @@
+22 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.terminalvalue.highest_soc_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+The author named nothing that looks wrong or is left open.

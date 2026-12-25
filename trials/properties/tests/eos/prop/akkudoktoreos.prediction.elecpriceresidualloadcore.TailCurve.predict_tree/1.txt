@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.prediction.elecpriceresidualloadcore.TailCurve.predict_tree/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/prediction/elecpriceresidualloadcore.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "above the knee never flatter than its own line", expected a curve whose slope is at least the line's, but max(tree(r), line) is flat wherever a constant tree segment lies above the line.
+  - "the curve is monotone in the residual load", expected this only for a tree that is itself monotone, since max(tree, line) falls where a falling tree lies above the line and nothing given constrains the tree.
+
+The author said this is not settled by what it was given:
+  - the columns of X are only referred to as "see _curve_X", so which column or combination gives the residual load, and in what unit, should be documented for `predict`.

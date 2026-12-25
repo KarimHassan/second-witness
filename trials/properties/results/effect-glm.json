@@ -1,0 +1,179 @@
+{
+ "akkudoktoreos.core.database.LMDBDatabase.count_records": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.core.database.SQLiteDatabase.count_records": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.appliancehistory.touched_orders": [
+  "breaks",
+  "unsaid"
+ ],
+ "akkudoktoreos.devices.appliancescheduling.estimate_daily_load": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.appliancescheduling.resample_power_to_slot_energy": [
+  "unsaid",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.devicesabc.interpolate_efficiency_curve": [
+  "breaks",
+  "nothing",
+  "nothing",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.models.inverter.solve_ac_for_charge_dc_energy": [
+  "nothing",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.models.storage.discharge_slot_cap_wh": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "unsaid"
+ ],
+ "akkudoktoreos.devices.models.thermal.run_thermal": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.profile.inverterprofile.InverterProfile.power_fraction_at": [
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.devices.profile.profilecurve.reference_curve_lookup": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.kernel.core.idle_standby_wh": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.kernel.simulate.thermal_load_wh": [
+  "unsaid"
+ ],
+ "akkudoktoreos.optimization.objective.Objective.break_even_cost_per_level": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "akkudoktoreos.optimization.objective.Objective.reserve_wh": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "akkudoktoreos.optimization.objective.best_uncovered_prices": [
+  "nothing",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.objective.break_even_unit_cost": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.objective.stored_energy_value": [
+  "breaks",
+  "nothing",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.request.grid.TimeGrid.slot_duration_h": [
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.request.thermal.max_heat_w": [
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.search.actions.slot_scale": [
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.search.dpkernel.solve_single": [
+  "breaks",
+  "nothing",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.search.settings.ApplianceSchedule.starts_before": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "akkudoktoreos.optimization.solution.appliance_energy": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.solution.planned_import_w": [
+  "breaks",
+  "breaks",
+  "nothing",
+  "breaks"
+ ],
+ "akkudoktoreos.optimization.terminalvalue.ValueCurve.value": [
+  "breaks",
+  "unsaid"
+ ],
+ "akkudoktoreos.optimization.terminalvalue.highest_soc_wh": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.prediction.elecpriceresidualloadcore.weather_lead": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.prediction.interpolator.SelfConsumptionProbabilityInterpolator.calculate_self_consumption": [
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.prediction.pvakkuadaptstore.PVLearningStore.milliseconds": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.server.dash.wizard.peakpower_from_modules": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "akkudoktoreos.server.server.get_default_port": [
+  "unsaid"
+ ],
+ "akkudoktoreos.thermal.thermallearning.rc2_transition": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ]
+}

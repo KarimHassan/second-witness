@@ -1,0 +1,15 @@
+22 agree, 3 disagree (tests saved in T/cell/types/cellsim.cell.partitioning.neutral_fraction_polyprotic/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_triprotic_base_three_sites
+    assert 8.332638946754438e-05 == 8.33194467588...e-05 ± 1.0e-12
+
+  test_triprotic_acid_three_sites
+    assert 8.332638946754438e-05 == 8.33194467588...e-05 ± 1.0e-12
+
+  test_acid_approaches_one_far_below_all_pkas
+    assert 0.9999990000009901 == 0.9999990000019999 ± 1.0e-12
+
+The author said this is not settled by what it was given:
+  - the pKa list is order-dependent under the stated Z (for pH 7.4,
+  - the "~2.3e5x lysosomal accumulation" figure has no formula or pH

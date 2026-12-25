@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.max_discharge_crate/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the method is named `max_discharge_crate` (a C-rate, 1/h), but `limit_unit` says the unit of limit accessor values varies per profile; I would expect a fixed C-rate or a unit-neutral name, or a caller may read another unit as a C-rate.
+
+The author said this is not settled by what it was given:
+  - `max_discharge_power_w` is an absolute model limit; should this method cap its result by it (converted using which capacity and unit), or is the caller responsible?
+  - below `technical_min_soc_percent`, must this method return None itself, or is that guaranteed by the precomputed map or left to the caller?

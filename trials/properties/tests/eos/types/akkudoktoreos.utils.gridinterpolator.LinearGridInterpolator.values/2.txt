@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.utils.gridinterpolator.LinearGridInterpolator.values/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/gridinterpolator.py
+
+The author said this is not settled by what it was given:
+  - the documentation does not say whether `values` is a copy or shares memory with the input, so should later changes to the caller's array (or to the returned array) affect the interpolator?

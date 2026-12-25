@@ -1,0 +1,9 @@
+22 agree, 1 disagree (tests saved in T/cell/old/cellsim.cell.partitioning.neutral_fraction_polyprotic/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/partitioning.py
+
+  test_chloroquine_diprotic_base_at_cytosolic_ph
+    assert 0.0001440604429132583 == 0.00014406093 ± 1.4e-10
+
+The author said this is not settled by what it was given:
+  - the ~2.3e5 chloroquine accumulation figure is quoted without the
+  - whether the caller must supply pKas already ordered by

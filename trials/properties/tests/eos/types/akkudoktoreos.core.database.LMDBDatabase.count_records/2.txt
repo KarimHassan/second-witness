@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.core.database.LMDBDatabase.count_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+20 could not run, so they say nothing: test_empty_database_counts_zero, test_count_all_without_bounds, test_start_key_is_inclusive, test_end_key_is_exclusive, test_half_open_range_on_existing_keys
+
+The author named nothing that looks wrong or is left open.

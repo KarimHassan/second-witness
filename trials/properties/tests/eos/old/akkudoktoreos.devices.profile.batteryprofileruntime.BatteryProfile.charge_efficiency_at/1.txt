@@ -1,0 +1,9 @@
+6 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.charge_efficiency_at/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author thinks this is stated wrongly. Check it first:
+  - max_charge_crate and max_discharge_crate are named as C-rates, I would expect a unit-neutral name or a fixed C-rate unit, because limit_unit says the limit accessors' unit can vary.
+
+The author said this is not settled by what it was given:
+  - efficiency_reference_capacity_wh and scale_efficiency_curves are undocumented: when scaling is enabled, how should c_rate be converted before the curve lookup?
+  - the unit of the returned efficiency is unstated: is it a fraction from 0 to 1 or a percentage from 0 to 100?

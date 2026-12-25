@@ -1,0 +1,36 @@
+0 agree, 10 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.solution.planned_import_w/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+  test_household_only_hour_slot
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_household_only_quarter_hour_slot
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_pv_surplus_without_devices_imports_nothing
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_vehicle_charging_whole_slot
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_vehicle_full_after_half_slot_counts_whole_slot
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_full_vehicle_uses_planned_level
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_fed_in_pv_surplus_counts_against_corrected_load
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_stored_pv_surplus_counts_against_corrected_load
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_corrected_slot_with_large_pv_is_not_negative
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+  test_appliance_in_running_first_slot_is_counted_over_whole_slot
+    Failed: _build() is not written: map Scenario onto the real input classes
+
+The author said this is not settled by what it was given:
+  - in a first slot already running, is household load and PV surplus in a corrected appliance slot averaged over the part ahead or over the whole slot?
+  - in a corrected slot, does planned battery discharge reduce the expected import, or is only PV surplus set against the load?

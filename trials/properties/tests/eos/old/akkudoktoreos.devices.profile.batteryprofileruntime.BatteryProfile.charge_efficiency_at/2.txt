@@ -1,0 +1,5 @@
+5 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.profile.batteryprofileruntime.BatteryProfile.charge_efficiency_at/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/profile/batteryprofileruntime.py
+
+The author said this is not settled by what it was given:
+  - scale_efficiency_curves and efficiency_reference_capacity_wh are undocumented; when scaling is enabled, how is the given C-rate converted before the curve lookup?

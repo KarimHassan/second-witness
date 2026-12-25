@@ -1,0 +1,12 @@
+18 agree, 2 disagree (tests saved in T/cell/types/cellsim.fep.binding.main/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/fep/binding.py
+
+  test_nonexistent_yaml_does_not_report_success[validate]
+    ModuleNotFoundError: No module named 'yaml'
+
+  test_nonexistent_yaml_does_not_report_success[bench]
+    ModuleNotFoundError: No module named 'yaml'
+
+The author said this is not settled by what it was given:
+  - the exit status of `validate` for a readable input with advisory findings (Lipinski violation, unassigned stereo, pKa concern) is not given; which findings should return nonzero, and with what code?
+  - the sign and unit of ΔΔG(A→B) are not stated; is it ΔG(B) − ΔG(A) or the reverse, and is it reported in kcal/mol or kJ/mol?

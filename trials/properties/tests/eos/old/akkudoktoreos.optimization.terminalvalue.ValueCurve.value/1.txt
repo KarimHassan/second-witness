@@ -1,0 +1,6 @@
+22 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.optimization.terminalvalue.ValueCurve.value/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/terminalvalue.py
+
+The author said this is not settled by what it was given:
+  - with clamp_at_zero=True, what is credited above the last breakpoint: the last value held flat, or an extension of the curve?
+  - with clamp_at_zero=True and a first breakpoint above 0 Wh, is energy between 0 and that breakpoint interpolated from (0, 0) or credited the first value?

@@ -1,0 +1,15 @@
+12 agree, 1 disagree (tests saved in T/eos/types/akkudoktoreos.devices.appliancescheduling.estimate_daily_load/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/appliancescheduling.py
+
+  test_range_cuts_runs_at_both_ends
+    [1]: 1000.0 (ACTUAL), 0.0 (DESIRED)
+    [23]: 0.0 (ACTUAL), 1000.0 (DESIRED)
+    ACTUAL: array([1000., 1000.,    0.,    0.,    0.,    0.,    0.,    0.,    0.,
+
+The author thinks this is stated wrongly. Check it first:
+  - ConsumerScheduleMode says DAILY "runs once per local calendar day", I would expect "once per day and cycle", because estimate_daily_load places each (day, cycle) run.
+  - settings docstring says num_cycles is required when cycle_time_windows is None, I would expect "optional", because the field defaults to 1.
+  - load_profile_power_w is "mutually exclusive with consumption_wh/duration_h", I would expect those to default to None, because their defaults 3000 and 3 would accompany every profile.
+
+The author said this is not settled by what it was given:
+  - for a range that includes the current day, should cycles already completed or in progress (and so absent from runs) still be counted in the estimate?

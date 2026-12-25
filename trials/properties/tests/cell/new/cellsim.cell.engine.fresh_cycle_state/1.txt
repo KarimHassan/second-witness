@@ -1,0 +1,5 @@
+5 agree, 0 disagree (tests saved in T/cell/new/cellsim.cell.engine.fresh_cycle_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/engine.py
+
+The author said this is not settled by what it was given:
+  - The array's length, variable order, values and units are not given (only a reference to the prototype's resetForNewCycle(gs=1)); what is each element and its early-G1 value?

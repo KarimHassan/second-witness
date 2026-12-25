@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.devices.models.thermal.run_thermal/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/thermal.py
+
+1 were skipped, so they say nothing: test_run_thermal_simulation_results_are_unverified
+
+The author said this is not settled by what it was given:
+  - the contents, order, shapes and units of `data`, and the equations for temperatures, share and electric energy (including slot duration), are not given; what are they?
+  - "the 1-based slot" may count from the start of the horizon or from `start_slot`; which is returned when `start_slot` is greater than 0?

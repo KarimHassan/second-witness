@@ -1,0 +1,45 @@
+0 agree, 13 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.objective.Objective.reserve_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/objective.py
+
+  test_reserve_has_one_value_per_slot_start_and_one_after_last[1]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_reserve_has_one_value_per_slot_start_and_one_after_last[24]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_reserve_has_one_value_per_slot_start_and_one_after_last[96]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_reserve_is_finite_and_not_negative
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_configured_reserve_appears_in_result
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_battery_without_reserve_is_all_zero_when_another_has_one[0-1]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_battery_without_reserve_is_all_zero_when_another_has_one[1-0]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_empty_when_no_battery_has_a_reserve[1]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_empty_when_no_battery_has_a_reserve[2]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_emptiness_agrees_with_has_reserve[reserve_batteries0-False]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_emptiness_agrees_with_has_reserve[reserve_batteries1-True]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_emptiness_agrees_with_has_reserve[reserve_batteries2-True]
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+  test_repeated_calls_return_the_same_values
+    Failed: Test setup incomplete: build_problem() needs the PlanningProblem constructor. This failure says nothing about reserve_wh.
+
+The author said this is not settled by what it was given:
+  - the reserve has no stated formula or configuration input; which problem fields and calculation determine its value in each slot?
+  - the Wh reference is unstated; is the reserve stored (DC) or delivered (AC) energy, and is it counted from empty or from the minimum state of charge?

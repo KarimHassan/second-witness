@@ -1,0 +1,6 @@
+0 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.core.database.LMDBDatabase.count_records/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/core/database.py
+
+27 could not run, so they say nothing: test_empty_namespace_counts_zero, test_empty_namespace_with_bounds_counts_zero, test_unbounded_counts_all_records, test_returns_int, test_start_key_is_inclusive
+
+The author named nothing that looks wrong or is left open.

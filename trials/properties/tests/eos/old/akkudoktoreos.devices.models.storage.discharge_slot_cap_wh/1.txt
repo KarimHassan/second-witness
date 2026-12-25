@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/eos/old/akkudoktoreos.devices.models.storage.discharge_slot_cap_wh/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/models/storage.py
+
+The author said this is not settled by what it was given:
+  - the layout of `fields` and `tables` (shapes, axes, column meanings, units, how `storage` indexes them) is not given; what is it?
+  - "raw discharge energy" has no formula; how do SoC, minimum SoC, power limit, `slot_duration_h`, `scale` and efficiency determine it, and is it measured before or after losses?

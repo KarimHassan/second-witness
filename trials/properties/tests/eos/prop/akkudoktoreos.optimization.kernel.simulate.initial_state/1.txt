@@ -1,0 +1,29 @@
+0 agree, 6 disagree (tests saved in T/eos/prop/akkudoktoreos.optimization.kernel.simulate.initial_state/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/kernel/simulate.py
+
+  test_returns_numpy_array_with_one_entry_per_storage
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_batteries_come_before_vehicles
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_order_within_each_group_is_preserved
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_fractional_watt_hours_are_not_truncated
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_batteries_only
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+  test_vehicles_only
+    AttributeError: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+    Failed: Stand-in mismatch, correctness NOT assessed: 'types.SimpleNamespace' object has no attribute 'kernel_arrays'
+
+The author said this is not settled by what it was given:
+  - the documentation given does not describe how PlanningProblem holds storages or their initial charge, so which fields and units should supply the slot 0 value in Wh?

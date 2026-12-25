@@ -1,0 +1,14 @@
+2 agree, 2 disagree (tests saved in T/cell/old/cellsim.cell.steady_state.IntracellularSteadyState.occupancy/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/cellsim/cellsim/cell/steady_state.py
+
+  test_occupancy_is_evaluated_at_free_concentration
+    assert False
+    False = contains_in_any_molar_unit([1.0], 3e-07)
+
+  test_occupancy_input_follows_free_concentration
+    assert False
+    False = contains_in_any_molar_unit([1.0], 4e-08)
+
+The author said this is not settled by what it was given:
+  - `prior` has no documented type, attributes or concentration unit, so no occupancy value can be computed; what object is it, and what must it provide?
+  - "Target occupancy" names no binding model (for example Hill coefficient or target depletion); what formula gives the returned value?

@@ -1,0 +1,47 @@
+3 agree, 14 disagree (tests saved in T/eos/types/akkudoktoreos.optimization.solution.planned_import_w/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/optimization/solution.py
+
+  test_mean_import_hourly_slots
+    ValueError: At least one inverter is required.
+
+  test_mean_import_quarter_hour_slots
+    ValueError: At least one inverter is required.
+
+  test_mean_import_partial_first_slot
+    ValueError: At least one inverter is required.
+
+  test_vehicle_charging_whole_slot_keeps_mean_import
+    ValueError: At least one inverter is required.
+
+  test_vehicle_full_after_part_of_slot_counts_rated_power
+    ValueError: At least one inverter is required.
+
+  test_vehicle_full_uses_planned_level_quarter_hour
+    ValueError: At least one inverter is required.
+
+  test_vehicle_full_in_later_slot
+    ValueError: At least one inverter is required.
+
+  test_vehicle_correction_counts_fed_in_pv_surplus
+    ValueError: At least one inverter is required.
+
+  test_vehicle_correction_with_large_surplus_is_not_negative
+    ValueError: At least one inverter is required.
+
+  test_appliance_started_in_running_first_slot
+    ValueError: At least one inverter is required.
+
+  test_appliance_correction_counts_pv_surplus
+    ValueError: At least one inverter is required.
+
+  test_appliance_started_in_whole_first_slot
+    ValueError: At least one inverter is required.
+
+  test_appliance_started_later_keeps_mean_import
+    ValueError: At least one inverter is required.
+
+  test_pinned_appliance_load_is_not_a_started_cycle
+    ValueError: At least one inverter is required.
+
+The author said this is not settled by what it was given:
+  - whether the returned array covers the whole horizon or only the simulated slots from start_slot on: which length and indexing should it have when start_slot > 0?

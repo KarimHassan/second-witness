@@ -1,0 +1,4 @@
+18 agree, 0 disagree (tests saved in T/eos/prop/akkudoktoreos.devices.devicesabc.interpolate_efficiency_curve/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/devices/devicesabc.py
+
+The author named nothing that looks wrong or is left open.

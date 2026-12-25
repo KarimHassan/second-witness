@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in T/eos/types/akkudoktoreos.utils.gridinterpolator.LinearGridInterpolator.values/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/prop/eos/src/akkudoktoreos/utils/gridinterpolator.py
+
+The author said this is not settled by what it was given:
+  - "Values on the grid" does not say whether `values` is an independent copy or shares memory with the caller's array and the interpolator; should mutating either one change later results?
