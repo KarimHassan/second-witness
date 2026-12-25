@@ -25,7 +25,7 @@ import sys
 import sysconfig
 import tempfile
 
-from . import collect, guard
+from . import collect, guard, reach
 from .faults import FAULTS
 from .shadow import build
 
@@ -38,9 +38,10 @@ def _pytest(testfile, pathdir, package, python, timeout):
     return (data["tests"] if data else None), err
 
 
-def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, protect=True):
+def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, protect=True, target=""):
     """The same, with failure text. `fresh` ignores all bytecode compiled earlier, and
-    `protect` keeps the tests from the network and from files outside a temporary folder."""
+    `protect` keeps the tests from the network and from files outside a temporary folder.
+    `target` is the function they check, module:name; which tests call it is then recorded."""
     with tempfile.TemporaryDirectory() as tmp:
         report = os.path.join(tmp, "r.json")
         env = dict(os.environ)
@@ -49,7 +50,9 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         # and the installed library would hide the copy under test.
         shutil.copy(collect.__file__, os.path.join(tmp, "_secondwitness_collect.py"))
         shutil.copy(guard.__file__, os.path.join(tmp, "_secondwitness_guard.py"))
+        shutil.copy(reach.__file__, os.path.join(tmp, "_secondwitness_reach.py"))
         env.pop("SECONDWITNESS_ROOM", None)
+        env["SECONDWITNESS_TARGET"] = target
         if protect:
             env |= {"SECONDWITNESS_ROOM": tmp, "TMPDIR": tmp, "NUMBA_CACHE_DIR": tmp}
         env["PYTHONPATH"] = os.pathsep.join(
@@ -70,7 +73,8 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         testfile = os.path.abspath(testfile)
         cmd = [*(guard.box(tmp) if protect else []), python, "-m", "pytest", testfile, "-c", settings,
                "--rootdir", os.path.dirname(testfile), "-p", "no:cacheprovider",
-               "-p", "_secondwitness_guard", "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",
+               "-p", "_secondwitness_guard", "-p", "_secondwitness_reach",
+               "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",
                "--no-header", "--tb=no"]
         try:
             # `python -m` puts the working directory first on the path, so run

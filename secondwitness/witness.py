@@ -46,6 +46,14 @@ def miswritten(detail, files, package):
     return not names & defined(package)
 
 
+def unreached(test, data, function, package):
+    """True when the test stopped because an object of the package could not be made, and
+    had not called the function, so it says nothing about it. Nothing else counts: not a
+    failed assertion, and not an error from any other code."""
+    return (test in data["unmade"] and test in data["uncalled"] and not function.endswith("__")
+            and data["unmade"][test] in defined(package))
+
+
 def defined(package):
     """Every function and class name in the package."""
     files = [package] if os.path.isfile(package) else [
@@ -164,7 +172,8 @@ def main(argv=None):
         if not re.search(rf"\b{re.escape(a.function.split('.')[-1])}\b", text):
             sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
     try:
-        data, err = run_detailed(path, root, package, sys.executable, 600, True, not a.unprotected)
+        data, err = run_detailed(path, root, package, sys.executable, 600, True, not a.unprotected,
+                                 f"{module}:{a.function}")
     except RuntimeError as exc:
         sys.exit(str(exc))
     if data is None:
@@ -179,7 +188,9 @@ def main(argv=None):
     kept = [t for t in [*failed, *errors] if t in data["blocked"]]
     wrong = [t for t in failed if t not in kept and miswritten(
         data["detail"][t], data["files"].get(t, []), os.path.abspath(a.package))]
-    bad = [t for t in failed if t not in wrong and t not in kept]
+    short = [t for t in failed if t not in kept and t not in wrong and unreached(
+        t, data, a.function, os.path.abspath(a.package))]
+    bad = [t for t in failed if t not in wrong and t not in kept and t not in short]
     print(f"{len(data['tests']) - len(failed) - len(errors)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     print(f"checked: {source}")
@@ -204,6 +215,10 @@ def main(argv=None):
     if wrong:
         reason = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
         print(f"\n{len(wrong)} are written wrongly, so they say nothing: {reason}")
+    if short:
+        print(f"\n{len(short)} could not make the {data['unmade'][short[0]]} to call the function with, "
+              f"so they say nothing: {why(data['detail'][short[0]])} "
+              f"({', '.join(t.split('::', 1)[-1] for t in short[:3])})")
     if kept:
         print(f"\n{len(kept)} were stopped by the protection, so they say nothing: "
               f"{data['blocked'][kept[0]][0]}")

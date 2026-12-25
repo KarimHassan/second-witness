@@ -6,8 +6,8 @@ replay described first.
 In [the trial before](../properties/README.md) an outline of the classes a function takes helped the author
 catch more planted mistakes and gave too many false alarms. Most of these came before the function was ever
 called: the test could not build an object. The tool now watches whether a failing test called the function
-(`secondwitness/reach.py`) and lists the test apart if it did not. When that cannot be seen for
-certain, the failure stays a disagreement.
+(`secondwitness/reach.py`). It lists the test apart only if two things hold: what stopped it is an error from making an object of the
+package, and the function had not been called. Everything else stays a disagreement.
 
 ## Replay on tests already read
 
@@ -16,9 +16,14 @@ python trials/reach/replay.py
 ```
 
 The tests written for EOS in that trial were run again with this. The two readers had said for each failing test who is right.
-False alarms, by the reading of GPT-6.3 Astra: 9 to 5 sets with the present request, 14 to 5 with
-*properties* and 17 to 5 with *types*. No test that either reader had called right about the documentation
+False alarms, by the reading of GPT-6.3 Astra: 9 to 8 sets with the present request, 14 to 14 with
+*properties* and 17 to 6 with *types*. No test that either reader had called right about the documentation
 was put apart. This shows what the change does to known cases. It was written because of them, so it proves nothing about others.
+
+A first version put apart every failing test that had not called the function. It gave 5, 5 and 5 on the same
+tests, and looked better for it. Three reviewers, agents asked to make it hide a real disagreement, then did so in
+more than ten ways: a wrong default value, a setter, an overridden method, a result made while the
+module loads. The narrower rule was written for that, before anything was run on the two applications below.
 
 ## The test: the outline of classes, on applications not used so far
 

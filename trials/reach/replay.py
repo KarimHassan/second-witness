@@ -15,8 +15,8 @@ def one(x):
     out={}
     for t,ok in d['tests'].items():
         if not ok and t not in d['errors'] and t not in d['blocked']:
-            b=re.sub(r'\[.*','',t.split('::')[-1]); out.setdefault(b,[]).append(unreached(t,d,f))
-    return x,out,len(d['reached'])
+            b=re.sub(r'\[.*','',t.split('::')[-1]); out.setdefault(b,[]).append(unreached(t,d,f,root+"/akkudoktoreos"))
+    return x,out,0
 old_false={}
 with ThreadPoolExecutor(6) as p:
     for (n,name,key,_),out,extra in p.map(one,sets(str(R/'eos.json'),str(T/'tests/eos'))):

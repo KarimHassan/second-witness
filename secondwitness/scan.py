@@ -27,7 +27,7 @@ from .gen import BACKENDS
 from .merge import ALIKE_ACROSS, points
 from .witness import within
 
-WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection), so they say nothing: (.+)", re.M)
+WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection|could not make the \w+ to call the function with), so they say nothing: (.+)", re.M)
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
 LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
          ("NOT SETTLED", "Not settled"))
@@ -89,7 +89,7 @@ def one(job):
 def failures(text):
     """{what went wrong: [tests]} from what witness mode printed."""
     block = text.split("\n\n", 1)[1] if "\n\n" in text else ""
-    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|were skipped|were stopped|are written))", "\n\n" + block)[0]
+    block = re.split(r"\n\n(?=The author |\d+ (?:could not run|could not make|were skipped|were stopped|are written))", "\n\n" + block)[0]
     found = {}
     for part in re.split(r"\n\n(?=  \S)", block):
         if part.strip():
@@ -180,7 +180,7 @@ def report(package, chosen, runs, out, model):
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
     if spoilt:
         lines += ["", "## Tests that say nothing", "",
-                  "Written wrongly, or stopped by the protection. These say nothing about the code and are not counted above.", ""]
+                  "Written wrongly, stopped by the protection, or not able to make an object the function takes. These say nothing about the code and are not counted above.", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in spoilt]
     path = os.path.join(out, "report.md")
     with open(path, "w", encoding="utf-8") as fh:
