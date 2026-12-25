@@ -157,7 +157,9 @@ it. On 25 functions drawn at random, 19 of the 22 points named in all three runs
 right, and 7 of the 15 named only once ([trials/repeats](trials/repeats/README.md)).
 
 From 0.5.1 a test that is itself wrong Python, such as a helper called with an argument it
-does not take, is listed apart and not counted as a disagreement.
+does not take, is listed apart and not counted as a disagreement. From 0.5.2 a remark made of three
+or more functions stands in one place, "Said of several functions", because one correction
+may settle them all.
 
 The tests call the functions for real. Leave out functions that delete files, write
 settings or use the network: scan one module's file, or use `--match`.

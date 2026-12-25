@@ -40,7 +40,7 @@ no model and prints how many calls a scan would make. Tell the user that number 
 agree on `--draw N` or `--all`, and on `--match TEXT`, before you start: the tests call
 the functions for real, so leave out any that delete files or use the network. Read
 `report.md` from the top. Each remark carries the number of runs that made it. Check the
-ones made in every run first.
+ones made in every run first, and settle a group under "Said of several functions" once.
 
 Exit status 0 means no disagreement. 1 means at least one, or that the run
 failed: read the message.

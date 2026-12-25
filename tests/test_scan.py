@@ -131,6 +131,27 @@ def test_tests_that_are_wrong_are_listed_apart(toy, capsys):
     assert "| `shapes.edge` | 0 of 1 |" in text
 
 
+def test_a_remark_on_many_functions_is_shown_in_one_place(toy, capsys):
+    (toy / "toy" / "shapes.py").write_text("".join(
+        f'def {name}(w):\n    """{name}."""\n    return w\n\n\n' for name in ("a", "b", "c", "d")))
+    (toy / "bin" / "claude").write_text("""#!/bin/sh
+f=$(grep -o "def [abcd](" | head -1 | cut -c5)
+echo "from toy.shapes import $f"
+echo "def test_it():"
+echo "    assert $f(1) == 1"
+[ $f = d ] || echo "# LOOKS WRONG: the width w is given in degrees, I would expect metres."
+echo "# LOOKS WRONG: $f$f$f has no $f$f unit."
+""")
+    scan.main(["toy", "--all", "--model", "any", "--runs", "1", "--out", "o"])
+    text = (toy / "o" / "report.md").read_text()
+    top, rest = text.split("## `shapes.", 1)
+    assert "Stated wrongly, the author thinks, of 3 functions:" in top
+    for name in "abc":
+        assert f"- `shapes.{name}`, **1 of 1** the width w" in top
+    assert "the width w" not in rest and rest.count("1 more under") == 3
+    assert "ddd has no dd unit" in rest and "aaa has no aa unit" in rest
+
+
 def test_failures_with_one_message_are_put_together():
     text = ("0 agree, 3 disagree (tests saved in x)\nchecked: y\n\n  test_a\n    boom 1\n\n"
             "  test_b\n    boom 1\n\n  test_c\n    other\n\nThe author named nothing.\n")

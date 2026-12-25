@@ -23,7 +23,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from .gen import BACKENDS
-from .merge import points
+from .merge import ALIKE_ACROSS, points
 from .witness import within
 
 WRONG = re.compile(r"^(\d+) are written wrongly, so they say nothing: (.+)", re.M)
@@ -94,6 +94,12 @@ def failures(text):
     return found
 
 
+def across(rows, mark):
+    """Remarks made of three or more functions: [[(function, remark)]]."""
+    said = [(name, p[0][1]) for *_, name, _, _, merged in rows for p in merged[mark]]
+    return [g for g in points(said, ALIKE_ACROSS) if len(g) > 2]
+
+
 def report(package, chosen, runs, out, model):
     """Write report.md: the functions to look at first on top."""
     rows, failed, spoilt = [], [], []
@@ -135,6 +141,18 @@ def report(package, chosen, runs, out, model):
              "|---|---|---|---|"]
     lines += [f"| `{name}` | {bad} of {ran} | {every} | {some} |"
               for bad, every, some, name, ran, _, _ in rows]
+    elsewhere = {}
+    for mark, title in LISTS:
+        for group in across(rows, mark):
+            if not elsewhere:
+                lines += ["", "## Said of several functions", "",
+                          "One correction or one answer may settle each of these groups."]
+            lines += ["", f"{title}, of {len(group)} functions:", ""]
+            for name, text in group:
+                elsewhere.setdefault(name, set()).add((mark, text))
+                times, ran = next((len(p), r[4]) for r in rows if r[3] == name
+                                  for p in r[6][mark] if p[0][1] == text)
+                lines.append(f"- `{name}`, **{times} of {ran}** {text}")
     for bad, every, some, name, ran, wrong, merged in rows:
         if not bad and not every and not some:
             continue
@@ -149,9 +167,12 @@ def report(package, chosen, runs, out, model):
                 lines += [what, ""]
             lines[-1] = "```"
         for mark, title in LISTS:
-            if merged[mark]:
+            own = [p for p in merged[mark] if (mark, p[0][1]) not in elsewhere.get(name, ())]
+            if own:
                 lines += ["", title + ":", ""]
-                lines += [f"- **{len(p)} of {ran}** {p[0][1]}" for p in merged[mark]]
+                lines += [f"- **{len(p)} of {ran}** {p[0][1]}" for p in own]
+        if name in elsewhere:
+            lines += ["", f"{len(elsewhere[name])} more under \"Said of several functions\"."]
     if failed:
         lines += ["", "## Runs without a result", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]

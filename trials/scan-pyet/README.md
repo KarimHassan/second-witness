@@ -53,6 +53,9 @@ and the report counted those 21 tests as disagreements. From version 0.5.1 such 
 listed apart. All 63 saved files were run again with no new model calls: those 21 moved,
 and no other count changed. `report.md` is still the one version 0.5.0 wrote.
 
+From version 0.5.2 remarks made of three or more functions are gathered in one place. On
+this scan that puts 25 of the 113 remarks shown into five groups; none is left out.
+
 ## Points that did not hold
 
 - `romanenko`: k = 4.5 was doubted in three of three runs. It is a published value.
