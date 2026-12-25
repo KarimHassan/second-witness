@@ -143,7 +143,7 @@ results with it and without.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.9.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.10.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -183,8 +183,33 @@ secondwitness settle 0cd7f11d --why "daylight is counted per half day here"
 A settled disagreement comes back when the function, or what it uses in its file, changes. A
 settled remark on the documentation comes back when that or the signature does. `settle --list` shows them, and
 `--undo` brings one back. Commit `.secondwitness` if others should share the tests and the
-decisions; then `secondwitness check --since main` can run on a build server without a
-model, for functions whose tests are saved.
+decisions.
+
+**On every pull request, without a model or a key.** With `.secondwitness` committed, `--saved`
+runs the tests there are and never calls a model. It fails when the code of a changed function
+stops agreeing with them, and names the changed functions that have none. As a GitHub workflow:
+
+```yaml
+name: second witness
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install . secondwitness
+      - run: secondwitness check --saved --since origin/${{ github.base_ref }}
+```
+
+Replace `pip install .` with whatever installs your project. The files in the pull request are
+the ones checked, not an installed copy.
 
 We tried it on a copy of pyet 1.5.0 with one mistake put into each of two functions, half
 the daylight hours and a humidity correction with its sign turned round. Both were found,

@@ -294,3 +294,26 @@ def test_a_function_that_only_raises_may_need_a_setup(repo, capsys):
     check.main(["--model", "any"])
     out = capsys.readouterr().out
     assert "NameError: name 'session'" in out and "Every test stopped with an error" in out
+
+
+def test_saved_tests_need_no_model_in_another_clone(repo, capsys, monkeypatch, tmp_path_factory):
+    def git(*words, at=repo):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *words],
+                       cwd=at, check=True, capture_output=True)
+    git("checkout", "-b", "work")
+    edit(repo, "return w + h", "return w * h")
+    check.main(["--model", "any"])
+    git("add", ".")
+    git("commit", "-m", "y")
+    edit(repo, "return w * h", "return w - h")
+    edit(repo, "return 2 * (w + h)", "return 2 * w + 2 * h")
+    git("commit", "-am", "z")
+    clone = tmp_path_factory.mktemp("clone") / "c"
+    git("clone", "-q", str(repo), str(clone))
+    monkeypatch.chdir(clone)
+    capsys.readouterr()
+    assert check.main(["--since", "origin/main", "--saved"]) == 1
+    out = capsys.readouterr().out
+    assert "1 function to check, changed since origin/main: 0 calls" in out
+    assert "assert -1 == 12" in out and calls(repo) == 1
+    assert "no saved tests for the present signature and documentation: toy.shapes.edge" in out

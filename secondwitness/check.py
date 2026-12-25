@@ -253,6 +253,8 @@ def main(argv=None):
     ap.add_argument("--usage", help="one line every author must know; remembered")
     ap.add_argument("--questions", action="store_true",
                     help="also show what the documentation leaves open")
+    ap.add_argument("--saved", action="store_true",
+                    help="only run saved tests and never call a model, as on a build server")
     ap.add_argument("--again", action="store_true", help="ask for new tests, even where some are saved")
     ap.add_argument("--most", type=int, default=10, metavar="N",
                     help="stop before the first call if more than N are needed (default 10)")
@@ -262,6 +264,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.jobs < 1:
         ap.error("--jobs must be at least 1")
+    if a.saved and a.again:
+        ap.error("--saved runs the tests there are, and --again asks for new ones")
 
     top = repository()
     path, _, only = (a.path or "").partition("::")
@@ -285,6 +289,10 @@ def main(argv=None):
         f["tests key"] = key(f["name"], f["signature"], f["doc"], settings["usage"])
         f["tests"] = os.path.join(box, "tests", f["name"], f["tests key"] + ".py")
         f["ask"] = a.again or not os.path.isfile(f["tests"])
+    if a.saved:
+        left += [(f["name"], "no saved tests for the present signature and documentation")
+                 for f in found if f["ask"]]
+        found = [f for f in found if not f["ask"]]
     asked = sum(f["ask"] for f in found)
     if only and not found and not left:
         sys.exit(f"there is no {only} at the top of {os.path.relpath(path)}")
@@ -302,7 +310,7 @@ def main(argv=None):
     for why, names in groups.items():
         short = names if a.list or len(names) < 4 else [*names[:2], f"and {len(names) - 2} more"]
         print(f"  {why}: {', '.join(short)}")
-    if since and not found:
+    if since and not found and not a.saved:
         print("\nTo check code that did not change: secondwitness check FILE.py --all, or "
               "FILE.py::FUNCTION.\nTo check a whole branch: --since main")
     if a.list or not found:
@@ -315,7 +323,8 @@ def main(argv=None):
     if asked and settings["backend"] != "claude":
         print(f"note: {settings['backend']} keeps its own tools, so it could look the code up. "
               "Only the claude backend turns them off.")
-    save(os.path.join(box, "settings.json"), settings)
+    if not a.saved:
+        save(os.path.join(box, "settings.json"), settings)
     with open(os.path.join(box, ".gitignore"), "w") as fh:
         fh.write("last.json\n")
 
