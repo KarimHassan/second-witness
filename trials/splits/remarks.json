@@ -1,0 +1,1933 @@
+[
+ {
+  "id": "L01",
+  "function": "density.barometric",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L01-1",
+    "run": 1,
+    "text": "the method is called the \"barometric height equation\", but I would expect that name to mean the exponential pressure-height law; the stated equation is a linear approximation with a fixed -1/8 hPa/m gradient, which loses accuracy over large height differences or far from near-surface conditions."
+   },
+   {
+    "id": "L01-2",
+    "run": 2,
+    "text": "the function is said to use \"the barometric height equation\", I would expect that name to mean the exponential pressure-height law, and the stated equation is instead a linear approximation with a fixed -1/8 hPa/m gradient that loses accuracy over large height differences or away from near-surface conditions."
+   },
+   {
+    "id": "L01-3",
+    "run": 2,
+    "text": "p_0, rho_0 and T_0 are called \"ambient\" values, I would expect \"standard reference\" values, since they are fixed normalising constants and not the conditions measured at the site."
+   },
+   {
+    "id": "L01-4",
+    "run": 3,
+    "text": "the function is called the \"barometric height equation\", but I would expect that name to mean the exponential pressure-height law, whereas the stated equation is a linear -1/8 hPa/m approximation that loses accuracy as the height difference or departure from near-ground conditions grows."
+   },
+   {
+    "id": "L01-5",
+    "run": 3,
+    "text": "p_0, rho_0 and T_0 are called \"ambient\" values, but I would expect fixed standard (reference) values, since actual ambient conditions at the site are what the inputs and result describe."
+   }
+  ]
+ },
+ {
+  "id": "L02",
+  "function": "density.barometric",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L02-1",
+    "run": 1,
+    "text": "no values are given for rho_0, T_0 and p_0 (the tests assume 1.225 kg/m\u00b3, 288.15 K and 101325 Pa); which values, including 101325 or 101330 Pa, does the author intend?"
+   },
+   {
+    "id": "L02-2",
+    "run": 2,
+    "text": "the numerical values of rho_0, T_0 and p_0 are not given; are they 1.225 kg/m\u00b3, 288.15 K and 101325 Pa, or a rounded or different reference set?"
+   },
+   {
+    "id": "L02-3",
+    "run": 2,
+    "text": "the height datum is not stated; are pressure_height and hub_height both measured above ground, and how should pressure data referenced to sea level be supplied?"
+   },
+   {
+    "id": "L02-4",
+    "run": 3,
+    "text": "the numerical values of p_0, rho_0 and T_0 are not given (the tests assume 101325 Pa, 1.225 kg/m^3 and 288.15 K); which values, including any rounding of p_0, are intended?"
+   }
+  ]
+ },
+ {
+  "id": "L03",
+  "function": "power_curves.smooth_power_curve",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L03-1",
+    "run": 1,
+    "text": "Staffell_Pfenninger is given as sigma = 0.6 * 0.2 * v_std, I would expect sigma = 0.6 + 0.2 * v_std, because that is the paper's formula as I recall it (please check the source)."
+   },
+   {
+    "id": "L03-2",
+    "run": 1,
+    "text": "Staffell and Pfenninger is dated 2005, I would expect 2016, because that is when the paper of this title appeared in Energy, as I recall it."
+   },
+   {
+    "id": "L03-3",
+    "run": 1,
+    "text": "the optional parameter is named \"turbulence intensity\", I would expect \"turbulence_intensity\", because a name with a space cannot be written as an ordinary keyword argument."
+   },
+   {
+    "id": "L03-4",
+    "run": 1,
+    "text": "N\u00f8rgaard and Holttinen is dated both 1.\u20132.3.2004 and 2000, I would expect one consistent year (2004), because a paper's date should match its conference."
+   },
+   {
+    "id": "L03-5",
+    "run": 2,
+    "text": "Staffell_Pfenninger is given as sigma = 0.6 * 0.2 * v_std, I would expect sigma = 0.6 + 0.2 * v_std, as I recall the cited paper (not checked here), so I wrote no test of this method's values."
+   },
+   {
+    "id": "L03-6",
+    "run": 2,
+    "text": "reference [4] is dated 2005, I would expect 2016, the year I recall for Staffell and Pfenninger's bias-corrected reanalysis paper."
+   },
+   {
+    "id": "L03-7",
+    "run": 2,
+    "text": "the optional parameter is documented as \"turbulence intensity\", I would expect \"turbulence_intensity\", as a keyword name cannot be written directly with a space."
+   },
+   {
+    "id": "L03-8",
+    "run": 2,
+    "text": "reference [2] gives both a 2004 conference date and the year 2000, I would expect one consistent year."
+   },
+   {
+    "id": "L03-9",
+    "run": 3,
+    "text": "Staffell_Pfenninger is given as sigma = 0.6*0.2*v_std, I would expect sigma = 0.6 + 0.2*v_std (m/s), as I recall the cited paper; the test above uses the sum."
+   },
+   {
+    "id": "L03-10",
+    "run": 3,
+    "text": "the keyword is documented as \"turbulence intensity\", I would expect \"turbulence_intensity\", since a Python keyword written directly cannot contain a space."
+   },
+   {
+    "id": "L03-11",
+    "run": 3,
+    "text": "Staffell and Pfenninger is dated 2005, I would expect 2016, the year of their Energy paper on bias-corrected reanalysis."
+   },
+   {
+    "id": "L03-12",
+    "run": 3,
+    "text": "N\u00f8rgaard and Holttinen is dated both 2004 (conference date) and 2000, I would expect a single year, 2004, matching the conference date."
+   }
+  ]
+ },
+ {
+  "id": "L04",
+  "function": "power_curves.smooth_power_curve",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L04-1",
+    "run": 1,
+    "text": "P(v_i) between or beyond the supplied points is undefined, so should it be interpolated linearly, and set to zero outside the curve?"
+   },
+   {
+    "id": "L04-2",
+    "run": 2,
+    "text": "how P(v_i) is obtained between tabulated speeds and beyond the table: should it be linearly interpolated, and set to zero or held at the end value outside?"
+   },
+   {
+    "id": "L04-3",
+    "run": 3,
+    "text": "P(v_i) beyond the tabulated speeds is undefined; should it be zero, or hold the end value, especially above the last speed of a curve that ends at rated power?"
+   }
+  ]
+ },
+ {
+  "id": "L05",
+  "function": "power_output.power_coefficient_curve",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L05-1",
+    "run": 1,
+    "text": "the value of cp between tabulated wind speeds is not defined; should cp be interpolated linearly in wind speed, or by another method?"
+   },
+   {
+    "id": "L05-2",
+    "run": 2,
+    "text": "the value of cp between tabulated wind speeds is not defined; should cp be linearly interpolated, or should another method (e.g. interpolating power, or a spline) be used?"
+   },
+   {
+    "id": "L05-3",
+    "run": 3,
+    "text": "the documentation does not say how cp is obtained between curve points; should cp be interpolated linearly over wind speed, or by another method?"
+   }
+  ]
+ },
+ {
+  "id": "L06",
+  "function": "power_output.power_curve_density_correction",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L06-1",
+    "run": 1,
+    "text": "rho_0 = 1.225 kg/m\u00b3 is called the \"ambient density\", I would expect \"standard (reference) air density\", because ambient density normally means the density at the site, which here is rho_site."
+   },
+   {
+    "id": "L06-2",
+    "run": 2,
+    "text": "rho_0 = 1.225 kg/m\u00b3 is called the \"ambient density\", I would expect \"standard (reference) air density\", because ambient density suggests the conditions at the site, which are rho_site."
+   },
+   {
+    "id": "L06-3",
+    "run": 3,
+    "text": "rho_0 = 1.225 kg/m\u00b3 is called the \"ambient density\", I would expect \"standard (reference) air density\", because ambient density normally means the local value, which here is rho_site."
+   }
+  ]
+ },
+ {
+  "id": "L07",
+  "function": "power_output.power_curve_density_correction",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L07-1",
+    "run": 1,
+    "text": "the documentation does not name an interpolation method, so should power between corrected curve points be interpolated linearly or in some other way?"
+   },
+   {
+    "id": "L07-2",
+    "run": 1,
+    "text": "the zero-output limits could be the original or the density-corrected end points of the curve, so which applies to a wind speed lying between the two?"
+   },
+   {
+    "id": "L07-3",
+    "run": 2,
+    "text": "the interpolation between corrected power curve points is not stated, so should it be linear or something else?"
+   },
+   {
+    "id": "L07-4",
+    "run": 2,
+    "text": "\"zero outside the minimum and maximum wind speed given in the power curve\" may mean the standard or the density-corrected curve, so which limits apply to a wind speed lying between the two?"
+   },
+   {
+    "id": "L07-5",
+    "run": 3,
+    "text": "interpolation between power curve points is not stated. Should power between the corrected wind speeds be interpolated linearly or by another method?"
+   },
+   {
+    "id": "L07-6",
+    "run": 3,
+    "text": "\"maximum and minimum wind speed given in the power curve\" could mean the standard or the density-corrected curve. Which limits decide where the power is zero?"
+   }
+  ]
+ },
+ {
+  "id": "L08",
+  "function": "temperature.linear_gradient",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L08-1",
+    "run": 1,
+    "text": "the docstring says ModelChain uses this function when `temperature_model` is 'temperature_gradient', I would expect 'linear_gradient', because that is the function's name and the other value may not select it."
+   },
+   {
+    "id": "L08-2",
+    "run": 2,
+    "text": "the docstring says ModelChain uses this function when `temperature_model` is 'temperature_gradient', but I would expect 'linear_gradient', matching the function name and the option name I recall from windpowerlib's ModelChain."
+   },
+   {
+    "id": "L08-3",
+    "run": 3,
+    "text": "the docstring says the function is used when `temperature_model` is 'temperature_gradient', but I would expect 'linear_gradient', because that matches the function name and, as I recall, the ModelChain option (not verified against the code)."
+   }
+  ]
+ },
+ {
+  "id": "L09",
+  "function": "tools.gauss_distribution",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L09-1",
+    "run": 1,
+    "text": "Returns is described as \"Wind speed at hub height\" with a type depending on `wind_speed`, but I would expect the Gaussian density f(x) with a type depending on `function_variable`, since the equation computes no wind speed and there is no `wind_speed` parameter."
+   },
+   {
+    "id": "L09-2",
+    "run": 1,
+    "text": "`function_variable` is documented as float while the return type is pandas.Series or numpy.array, but I would expect the input and return types to correspond (float to float, array to array), since the equation is evaluated element by element."
+   },
+   {
+    "id": "L09-3",
+    "run": 2,
+    "text": "the Returns section says \"Wind speed at hub height. Data type depends on the type of `wind_speed`\", I would expect Gauss density values typed according to `function_variable`, because the equation gives a density and there is no `wind_speed` parameter."
+   },
+   {
+    "id": "L09-4",
+    "run": 2,
+    "text": "`function_variable` is documented as float but the return type as pandas.Series or numpy.array, I would expect both to allow float or array-like, because the equation is element-wise and a float input should give a scalar."
+   },
+   {
+    "id": "L09-5",
+    "run": 3,
+    "text": "Returns says \"Wind speed at hub height\", I would expect the Gaussian probability density (units of 1/x), because the documented equation computes a density and not a wind speed."
+   },
+   {
+    "id": "L09-6",
+    "run": 3,
+    "text": "Returns says the data type depends on the type of `wind_speed`, I would expect it to depend on `function_variable`, because the signature has no `wind_speed` parameter."
+   },
+   {
+    "id": "L09-7",
+    "run": 3,
+    "text": "`function_variable` is typed as float while Returns lists pandas.Series or numpy.array, I would expect float, array or Series for both, because the two type statements do not match."
+   }
+  ]
+ },
+ {
+  "id": "L10",
+  "function": "tools.linear_interpolation_extrapolation",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L10-1",
+    "run": 1,
+    "text": "\"the two closest heights are used\", I would expect the bracketing pair when one exists, because with heights 10, 80, 200 and target 100 the stated rule extrapolates from 10 and 80 although 80 and 200 enclose the target."
+   },
+   {
+    "id": "L10-2",
+    "run": 1,
+    "text": "the example takes `[0]` from a date-indexed Series, I would expect `.iloc[0]`, because positional lookup through `[]` is deprecated in pandas 2 and fails in pandas 3."
+   },
+   {
+    "id": "L10-3",
+    "run": 1,
+    "text": "the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2."
+   },
+   {
+    "id": "L10-4",
+    "run": 1,
+    "text": "the task says the documentation cites the source paper, I would expect a reference in the Notes, but only the equation is given."
+   },
+   {
+    "id": "L10-5",
+    "run": 2,
+    "text": "the example reads the result with `[0]`, I would expect `.iloc[0]`, because the result of a time series input has a DatetimeIndex and positional `[]` access is deprecated in pandas 2 and fails in pandas 3."
+   },
+   {
+    "id": "L10-6",
+    "run": 2,
+    "text": "the example uses `freq='H'`, I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2 and rejected in pandas 3."
+   },
+   {
+    "id": "L10-7",
+    "run": 3,
+    "text": "\"the two closest heights are used\" means heights 10, 80, 200 m with target 100 m extrapolate from 10 and 80 m, whereas I would expect interpolation between the bracketing 80 and 200 m, as the data there surround the target."
+   },
+   {
+    "id": "L10-8",
+    "run": 3,
+    "text": "the example takes the first value with `[0]` on a date-indexed Series, whereas I would expect `.iloc[0]`, because positional lookup through `[]` is deprecated in pandas 2 and removed in pandas 3."
+   },
+   {
+    "id": "L10-9",
+    "run": 3,
+    "text": "the example uses `freq='H'`, whereas I would expect `freq='h'`, because the uppercase alias is deprecated since pandas 2.2."
+   },
+   {
+    "id": "L10-10",
+    "run": 3,
+    "text": "the docstring containing `\\frac` and `\\cdot` is shown without an `r` prefix, whereas I would expect a raw string, because Python reads `\\f` as a form feed and `\\c` is an invalid escape."
+   },
+   {
+    "id": "L10-11",
+    "run": 3,
+    "text": "the documentation is said to cite the source paper, but the text given contains no citation, so I would expect a reference for the method."
+   }
+  ]
+ },
+ {
+  "id": "L11",
+  "function": "tools.logarithmic_interpolation_extrapolation",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L11-1",
+    "run": 1,
+    "text": "\"two closest heights\" could mean closest in height or in ln(height), which can select different pairs; which distance should be used?"
+   },
+   {
+    "id": "L11-2",
+    "run": 2,
+    "text": "with more than two heights, \"closest\" could mean distance in metres or in ln(height) (e.g. heights 2, 10, 100 and target 40 give different pairs); which distance is intended?"
+   },
+   {
+    "id": "L11-3",
+    "run": 3,
+    "text": "\"the two closest heights\" could mean closest in height or in ln(height) (heights 10, 80, 200 with target 100 give different pairs); which distance is meant?"
+   }
+  ]
+ },
+ {
+  "id": "L12",
+  "function": "wind_speed.hellman",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L12-1",
+    "run": 1,
+    "text": "alpha = 1/ln(hub_height/z0), where I would expect the height in this approximation to be a reference or mean height between h_data and h_hub (e.g. sqrt(h_data*h_hub)), because matching the logarithmic profile over that interval needs an intermediate height, so using hub height gives a smaller exponent when extrapolating upwards; check against the cited pages."
+   },
+   {
+    "id": "L12-2",
+    "run": 1,
+    "text": "the parameter text says alpha = 1/ln(hub_height/z0) if roughness_length is given and hellman_exponent is None, \"otherwise 1/7\", where I would expect 1/7 only when both are None, because read literally it replaces a user-supplied exponent with 1/7."
+   },
+   {
+    "id": "L12-3",
+    "run": 1,
+    "text": "the Notes require `obstacle_height` to share the unit of the other lengths, where I would expect no mention of it, because this function has no such parameter."
+   },
+   {
+    "id": "L12-4",
+    "run": 2,
+    "text": "\"otherwise `hellman_exponent` = 1/7\" covers every case except \"roughness length given and exponent None\", I would expect 1/7 only when both are None, because as written it would discard a user-supplied exponent."
+   },
+   {
+    "id": "L12-5",
+    "run": 2,
+    "text": "the Notes require `obstacle_height` to share the unit of the other heights, I would expect it not to be mentioned, because `hellman` has no such parameter."
+   },
+   {
+    "id": "L12-6",
+    "run": 3,
+    "text": "\"otherwise `hellman_exponent` = 1/7\" after \"If given and `hellman_exponent` is None\", expected 1/7 only when both are None, since as written a user-supplied exponent would be replaced by 1/7."
+   },
+   {
+    "id": "L12-7",
+    "run": 3,
+    "text": "alpha = 1/ln(h_hub/z_0), expected the logarithm to use a representative height of the layer such as sqrt(h_hub*h_data), since a power law fitted to the logarithmic profile between two heights depends on both; please check against the cited pages."
+   },
+   {
+    "id": "L12-8",
+    "run": 3,
+    "text": "the Notes require `obstacle_height` to share the unit of the other lengths, expected no mention of it, since this function has no such parameter."
+   }
+  ]
+ },
+ {
+  "id": "L13",
+  "function": "wind_speed.logarithmic_profile",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L13-1",
+    "run": 1,
+    "text": "\"Set `obstacle_height` to zero for widespread obstacles\", I would expect zero for widely scattered (sparse) obstacles, because the displacement height d = 0.7 * obstacle_height applies where obstacles are widespread and dense."
+   },
+   {
+    "id": "L13-2",
+    "run": 2,
+    "text": "\"Set `obstacle_height` to zero for widespread obstacles\" is stated, I would expect zero for non-widespread (isolated or no) obstacles, because the offset d = 0.7 * obstacle_height exists to account for widespread obstacles."
+   },
+   {
+    "id": "L13-3",
+    "run": 3,
+    "text": "\"Set `obstacle_height` to zero for widespread obstacles\" is stated, but I would expect zero when there are no widespread obstacles, because the offset d = 0.7 * obstacle_height exists to account for widespread, dense obstacles."
+   }
+  ]
+ },
+ {
+  "id": "L14",
+  "function": "combination.kimberly_penman",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L14-1",
+    "run": 1,
+    "text": "w = u2*(0.4+0.14*exp(..173..)) + (0.605+0.345*exp(..243..)); I expect w = (0.4+..173..) + (0.605+..243..)*u2, because in Wright's wind function the second coefficient multiplies wind speed."
+   },
+   {
+    "id": "L14-2",
+    "run": 1,
+    "text": "the first seasonal amplitude is 0.14; I expect 1.4, as in Wright (1982) as tabulated by Jensen et al. (1990)."
+   },
+   {
+    "id": "L14-3",
+    "run": 1,
+    "text": "the aerodynamic term is gamma*(es-ea)*w; I expect gamma*6.43*(es-ea)*w with energy in MJ m-2 d-1 and vapour pressure in kPa, otherwise that term is too small by that factor."
+   },
+   {
+    "id": "L14-4",
+    "run": 1,
+    "text": "the Notes say \"Following oudin_which_2005\" while the summary cites Wright (1982); I expect Wright as the equation's source, because Oudin et al. (2005) is a study of PET inputs for rainfall-runoff models, not the origin of the Kimberly-Penman equation."
+   },
+   {
+    "id": "L14-5",
+    "run": 2,
+    "text": "the aerodynamic term is stated as gamma*(es-ea)*w with no conversion constant; I would expect 6.43*gamma*(es-ea)*w (MJ m-2 d-1 kPa-1), because without it the energy units do not match and the term is far too small."
+   },
+   {
+    "id": "L14-6",
+    "run": 2,
+    "text": "u2 multiplies the day-173 bracket; Wright (1982) has Wf = aw + bw*u2, where u2 multiplies bw = 0.605 + 0.345*exp(-((J-243)/80)^2) and aw stands alone."
+   },
+   {
+    "id": "L14-7",
+    "run": 2,
+    "text": "the day-173 amplitude is 0.14; I would expect 1.4, as in aw = 0.4 + 1.4*exp(-((J-173)/58)^2)."
+   },
+   {
+    "id": "L14-8",
+    "run": 2,
+    "text": "the Notes say \"Following Oudin (2005)\" while the summary cites Wright (1982); Wright should be the source of this equation and its wind function."
+   },
+   {
+    "id": "L14-9",
+    "run": 2,
+    "text": "kab is given the unit [degrees]; I would expect a dimensionless coefficient, since it is derived from as1 and bs1 to estimate clear-sky radiation."
+   },
+   {
+    "id": "L14-10",
+    "run": 3,
+    "text": "w = u2*(0.4+...) + (0.605+...), expected w = (0.4+...) + u2*(0.605+...), because Wright's wind function is aw + bw*u2; the tests follow the documented form, so passing does not show agreement with Wright (1982)."
+   },
+   {
+    "id": "L14-11",
+    "run": 3,
+    "text": "the aw amplitude is stated as 0.14, expected 1.4, because Wright's coefficient is aw = 0.4 + 1.4*exp(-((J-173)/58)^2)."
+   },
+   {
+    "id": "L14-12",
+    "run": 3,
+    "text": "the aerodynamic term is gamma*(es-ea)*w, expected 6.43*gamma*(es-ea)*w, because Penman's equation in MJ m-2 d-1 and kPa needs the 6.43 factor with this wind function."
+   },
+   {
+    "id": "L14-13",
+    "run": 3,
+    "text": "the Notes say \"Following oudin_which_2005\", expected Wright (1982) as in the summary line, because Oudin et al. compare PET formulas for rainfall-runoff modelling and are not the source of this wind function."
+   },
+   {
+    "id": "L14-14",
+    "run": 3,
+    "text": "kab is described as a coefficient in [degrees], expected a dimensionless coefficient, because it is derived from as1 and bs1, which are radiation fractions."
+   }
+  ]
+ },
+ {
+  "id": "L15",
+  "function": "combination.kimberly_penman",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L15-1",
+    "run": 1,
+    "text": "the seasonal terms peak at fixed northern-hemisphere days (173, 243); should J be shifted for southern-hemisphere sites (lat < 0), or used as is?"
+   },
+   {
+    "id": "L15-2",
+    "run": 2,
+    "text": "the day-of-year terms are seasonal and no hemisphere is stated; should J be shifted for southern-hemisphere sites?"
+   },
+   {
+    "id": "L15-3",
+    "run": 2,
+    "text": "when tmax and tmin are supplied, is es the saturation pressure at tmean or the average of those at tmax and tmin?"
+   },
+   {
+    "id": "L15-4",
+    "run": 3,
+    "text": "with tmax and tmin supplied, is es taken at tmean or as the mean of the saturation vapour pressures at tmax and tmin?"
+   },
+   {
+    "id": "L15-5",
+    "run": 3,
+    "text": "is lambda fixed at 2.45 MJ kg-1 or calculated from tmean?"
+   }
+  ]
+ },
+ {
+  "id": "L16",
+  "function": "combination.penman",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L16-1",
+    "run": 1,
+    "text": "the documented equation has gamma*(aw+bw*u2)*(es-ea) with no conversion factor; I would expect 6.43*(aw+bw*u2)*(es-ea)/lambda (about 2.6 times larger), as in Penman and Valiantzas, and the tests use that form."
+   },
+   {
+    "id": "L16-2",
+    "run": 1,
+    "text": "kab is given in [degrees]; I would expect it to be dimensionless [-], because it is described as a coefficient derived from the radiation fractions as1 and bs1."
+   },
+   {
+    "id": "L16-3",
+    "run": 1,
+    "text": "the default albedo is 0.23, a reference grass value; Penman's open-water wind function (aw=1) would normally go with a water albedo of about 0.05 to 0.08."
+   },
+   {
+    "id": "L16-4",
+    "run": 2,
+    "text": "the Notes equation multiplies gamma directly by (aw + bw u2)(es - ea), I would expect gamma * 6.43 (aw + bw u2)(es - ea) / lambda, because Valiantzas (2006) needs that factor to give mm d-1 (the tests use it)."
+   },
+   {
+    "id": "L16-5",
+    "run": 2,
+    "text": "kab is given the unit [degrees], I would expect a dimensionless [-] coefficient, because it is described as derived from as1 and bs1 to estimate clear-sky radiation."
+   },
+   {
+    "id": "L16-6",
+    "run": 3,
+    "text": "the equation multiplies (aw + bw u2)(es - ea) by gamma with no other factor; I would expect 6.43 (aw + bw u2)(es - ea)/lambda, as in Valiantzas (2006), because without it the units are not mm/d and the aerodynamic term is about 2.6 times too small (the tests use the published form)."
+   },
+   {
+    "id": "L16-7",
+    "run": 3,
+    "text": "kab is given in [degrees]; I would expect a dimensionless [-] quantity, because it is described as derived from the regression constants as1 and bs1."
+   }
+  ]
+ },
+ {
+  "id": "L17",
+  "function": "combination.penman",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L17-1",
+    "run": 1,
+    "text": "es when tmax and tmin are given; should it be es(tmean) or the mean of es(tmax) and es(tmin)?"
+   },
+   {
+    "id": "L17-2",
+    "run": 1,
+    "text": "the latent heat of vaporization; should lambda be fixed at 2.45 MJ/kg or vary with tmean?"
+   },
+   {
+    "id": "L17-3",
+    "run": 2,
+    "text": "with tmax and tmin supplied, should es be e0(tmean) or the average of e0(tmax) and e0(tmin)?"
+   }
+  ]
+ },
+ {
+  "id": "L18",
+  "function": "combination.pm",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L18-1",
+    "run": 1,
+    "text": "a_s and a_sh are documented inputs and Schymanski (2017) is cited, but the equation uses neither; I would expect gamma to be scaled by a_sh/a_s, or the parameters to be described as unused."
+   },
+   {
+    "id": "L18-2",
+    "run": 1,
+    "text": "a_sh is described with \"(2)\" while its default is 1; I would expect the text and default to agree or the meaning of 2 to be explained."
+   },
+   {
+    "id": "L18-3",
+    "run": 1,
+    "text": "the example pm(tmean, wind, rn=rn, rh=rh) gives neither pressure nor elevation; I would expect one of them, since gamma and air density depend on pressure and no default is documented."
+   },
+   {
+    "id": "L18-4",
+    "run": 1,
+    "text": "kab is given in [degrees]; I would expect a dimensionless coefficient, since it is derived from as1 and bs1 to estimate clear-sky radiation."
+   },
+   {
+    "id": "L18-5",
+    "run": 2,
+    "text": "the documented PET equation has no a_s or a_sh, I would expect gamma to be scaled by a_sh/a_s as in Schymanski and Or (2017), because both are accepted as parameters and that source is cited."
+   },
+   {
+    "id": "L18-6",
+    "run": 2,
+    "text": "a_sh is described with \"(2)\" but defaults to 1, I would expect the description and default to agree or the meaning of 2 to be explained, because it is unclear which value is intended."
+   },
+   {
+    "id": "L18-7",
+    "run": 2,
+    "text": "kab is given in [degrees], I would expect a dimensionless coefficient, because it is derived from as1 and bs1 to estimate clear-sky radiation."
+   },
+   {
+    "id": "L18-8",
+    "run": 2,
+    "text": "tmean is typed as float or xarray.DataArray only, I would expect pandas.Series to be listed too, because the other daily inputs and the return value allow it."
+   },
+   {
+    "id": "L18-9",
+    "run": 3,
+    "text": "the PET equation has no a_sh or a_s, I would expect them to appear (e.g. gamma scaled by a_sh/a_s, as in Schymanski and Or 2017), because both are documented parameters and that paper is cited."
+   },
+   {
+    "id": "L18-10",
+    "run": 3,
+    "text": "a_sh is described with \"(2)\" but defaults to 1, I would expect the description and default to agree or the meaning of \"(2)\" to be explained, because the two suggest different leaf geometries."
+   },
+   {
+    "id": "L18-11",
+    "run": 3,
+    "text": "kab is given in \"[degrees]\", I would expect a dimensionless coefficient, because it is derived from as1 and bs1, which are fractions used to estimate clear-sky radiation."
+   }
+  ]
+ },
+ {
+  "id": "L19",
+  "function": "combination.pm",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L19-1",
+    "run": 1,
+    "text": "for lai_eff=2 and LAI > 4, \"(LAI>4=4)\" can mean LAI is capped at 4 (LAI_eff = 2) or LAI_eff is 4; which is intended?"
+   },
+   {
+    "id": "L19-2",
+    "run": 1,
+    "text": "when both lai and r_s are omitted, the source of LAI is not stated; is it derived from croph (and by which formula, e.g. 24*croph) or something else?"
+   },
+   {
+    "id": "L19-3",
+    "run": 2,
+    "text": "\"(LAI>4=4)\" for lai_eff=2 can mean LAI is capped at 4 (LAI_eff=2) or LAI_eff is 4 when LAI>4; which is intended?"
+   },
+   {
+    "id": "L19-4",
+    "run": 2,
+    "text": "the documentation does not say how LAI is obtained when both lai and r_s are omitted; is it derived from croph (for example FAO-56 LAI = 24*h), and by which formula?"
+   },
+   {
+    "id": "L19-5",
+    "run": 3,
+    "text": "lai and r_s both omitted (their defaults), should LAI be derived from croph (e.g. 24*croph, giving r_s near 70 s/m for grass), or should the call be rejected?"
+   },
+   {
+    "id": "L19-6",
+    "run": 3,
+    "text": "lai_eff=2 with LAI above 4, does \"(LAI>4=4)\" cap LAI at 4 before halving (LAI_eff=2) or cap LAI_eff at 4?"
+   }
+  ]
+ },
+ {
+  "id": "L20",
+  "function": "combination.pm_asce",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L20-1",
+    "run": 1,
+    "text": "the Notes give the resistance form of Penman-Monteith (r_a, r_s, K_min, lambda), I would expect the ASCE standardized equation with 0.408, Cn, Cd and u2, because the parameters cn and cd do not appear in the stated equation."
+   },
+   {
+    "id": "L20-2",
+    "run": 1,
+    "text": "defaults are cn=900 and cd=0.34 even with etype=\"rs\", I would expect 1600 and 0.38 for daily alfalfa reference, so the function must override the defaults or \"rs\" gives a result that mixes the two surfaces."
+   },
+   {
+    "id": "L20-3",
+    "run": 1,
+    "text": "the summary says \"potential evapotranspiration\" according to Monteith (1965), I would expect \"reference evapotranspiration\" according to ASCE-EWRI (2005), because the standardized method applies to defined grass or alfalfa surfaces."
+   },
+   {
+    "id": "L20-4",
+    "run": 1,
+    "text": "the example is pm_asce(tmean, wind, rn=rn, rh=rh), I would expect pressure or elevation to be passed as well, because the psychrometric constant cannot be computed without one of them."
+   },
+   {
+    "id": "L20-5",
+    "run": 1,
+    "text": "kab is given in \"degrees\", I would expect a dimensionless coefficient, because a clear-sky radiation coefficient derived from as1 and bs1 is a fraction of extraterrestrial radiation."
+   },
+   {
+    "id": "L20-6",
+    "run": 2,
+    "text": "the equation is the general Monteith (1965) form with r_a and r_s, I would expect the ASCE standardized equation with cn, cd and u2, because the method is ASCE-PM and cn and cd do not appear in the stated equation."
+   },
+   {
+    "id": "L20-7",
+    "run": 2,
+    "text": "the defaults are cn=900 and cd=0.34 whatever etype is, I would expect etype=\"rs\" to select 1600 and 0.38, because the grass constants do not describe the alfalfa reference."
+   },
+   {
+    "id": "L20-8",
+    "run": 2,
+    "text": "the example passes neither elevation nor pressure, I would expect one of them, because the psychrometric constant depends on air pressure."
+   },
+   {
+    "id": "L20-9",
+    "run": 2,
+    "text": "kab has unit [degrees], I would expect it to be dimensionless [-], because it is derived from the dimensionless radiation coefficients as1 and bs1."
+   },
+   {
+    "id": "L20-10",
+    "run": 3,
+    "text": "the equation is the full Penman-Monteith form with rho_a, c_p, K_min, r_a and r_s, citing Monteith 1965; I would expect the ASCE standardized equation with cn, cd and u2, because that is what the function name and parameters describe."
+   },
+   {
+    "id": "L20-11",
+    "run": 3,
+    "text": "defaults are cn=900 and cd=0.34 while etype='rs' selects alfalfa; I would expect a statement that 'rs' uses cn=1600 and cd=0.38, because the defaults apply only to the daily short reference."
+   },
+   {
+    "id": "L20-12",
+    "run": 3,
+    "text": "the result is called \"potential evapotranspiration\"; I would expect \"reference evapotranspiration\", because ASCE-PM defines ET for standardized grass or alfalfa surfaces."
+   },
+   {
+    "id": "L20-13",
+    "run": 3,
+    "text": "kab is given in [degrees]; I would expect a dimensionless coefficient, because a quantity derived from as1 and bs1 for scaling radiation is not an angle."
+   },
+   {
+    "id": "L20-14",
+    "run": 3,
+    "text": "bs1 is an \"empirical coefficient for extraterrestrial radiation\"; I would expect it to be described through as1+bs1, the fraction of extraterrestrial radiation reaching the earth on clear days (n = N)."
+   }
+  ]
+ },
+ {
+  "id": "L21",
+  "function": "combination.pm_asce",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L21-1",
+    "run": 1,
+    "text": "wind has no stated measurement height; must the caller supply wind speed at 2 m, as the ASCE equation requires?"
+   },
+   {
+    "id": "L21-2",
+    "run": 1,
+    "text": "with rh and also tmax and tmin, is ea equal to rh/100*e0(tmean) (ASCE) or rh/100*(e0(tmax)+e0(tmin))/2 (FAO-56 equation 19)?"
+   },
+   {
+    "id": "L21-3",
+    "run": 2,
+    "text": "wind is given without a measurement height; must it be the 2 m wind speed, or is it measured elsewhere and to be converted?"
+   },
+   {
+    "id": "L21-4",
+    "run": 2,
+    "text": "with mean rh plus tmax and tmin, should ea be rh/100 times e0(tmean) or times the mean of e0(tmax) and e0(tmin)?"
+   },
+   {
+    "id": "L21-5",
+    "run": 3,
+    "text": "wind has no measurement height; must it be the 2 m wind speed, or will the function convert from another height?"
+   },
+   {
+    "id": "L21-6",
+    "run": 3,
+    "text": "cn and cd can be passed together with etype='rs'; should the explicit values or the etype values take precedence?"
+   }
+  ]
+ },
+ {
+  "id": "L22",
+  "function": "combination.pm_fao56",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L22-1",
+    "run": 1,
+    "text": "the example `pm_fao56(tmean, wind, rn=rn, rh=rh)` gives no pressure or elevation, I would expect one of them, because gamma in the equation depends on atmospheric pressure."
+   },
+   {
+    "id": "L22-2",
+    "run": 1,
+    "text": "`wind` is described as \"mean day wind speed [m/s]\", I would expect \"at 2 m height\", because the equation uses u2 and FAO-56 requires wind at (or converted to) 2 m."
+   },
+   {
+    "id": "L22-3",
+    "run": 1,
+    "text": "`kab` is given in [degrees], I would expect dimensionless [-], because a coefficient derived from as1 and bs1 for clear-sky radiation is a fraction of extraterrestrial radiation."
+   },
+   {
+    "id": "L22-4",
+    "run": 1,
+    "text": "the result is called \"potential evapotranspiration\", I would expect \"reference evapotranspiration (ET0)\", because FAO-56 defines this equation for a hypothetical grass reference surface."
+   },
+   {
+    "id": "L22-5",
+    "run": 2,
+    "text": "the example is `pm_fao56(tmean, wind, rn=rn, rh=rh)`, I would expect it to also pass pressure or elevation, because gamma in the documented equation depends on atmospheric pressure and neither has a default."
+   },
+   {
+    "id": "L22-6",
+    "run": 2,
+    "text": "kab is given in [degrees], I would expect it to be dimensionless [-], because a coefficient derived from as1 and bs1 for clear-sky radiation is a fraction of extraterrestrial radiation."
+   },
+   {
+    "id": "L22-7",
+    "run": 2,
+    "text": "the result is called \"potential evapotranspiration\", I would expect \"reference evapotranspiration (ETo)\", because the cited Allen et al. (1998) method is defined for a hypothetical grass reference surface."
+   },
+   {
+    "id": "L22-8",
+    "run": 3,
+    "text": "the example `pm_fao56(tmean, wind, rn=rn, rh=rh)` is stated as valid usage; I would expect it to include `pressure` or `elevation`, because the psychrometric constant in the equation cannot be determined without one."
+   },
+   {
+    "id": "L22-9",
+    "run": 3,
+    "text": "`kab` is described as a coefficient in [degrees] derived from as1 and bs1; I would expect a dimensionless [-] value, because a clear-sky coefficient such as as1+bs1 is a fraction of extraterrestrial radiation."
+   },
+   {
+    "id": "L22-10",
+    "run": 3,
+    "text": "the result is called \"potential evapotranspiration\"; I would expect \"reference crop evapotranspiration (ET0)\", because that is what the FAO-56 Penman-Monteith equation with these constants defines."
+   }
+  ]
+ },
+ {
+  "id": "L23",
+  "function": "combination.pm_fao56",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L23-1",
+    "run": 1,
+    "text": "several humidity inputs can be supplied together (ea, rhmax/rhmin, rh), so which one takes precedence?"
+   },
+   {
+    "id": "L23-2",
+    "run": 2,
+    "text": "when rs is given with tmean but without tmax and tmin, should net long-wave radiation be computed from tmean, or should the call be rejected?"
+   },
+   {
+    "id": "L23-3",
+    "run": 3,
+    "text": "both `pressure` and `elevation` can be supplied and may disagree; which one takes precedence for the psychrometric constant and, separately, for clear-sky radiation?"
+   },
+   {
+    "id": "L23-4",
+    "run": 3,
+    "text": "net longwave radiation in FAO-56 uses tmax and tmin; when `rs` is given with only `tmean`, should the function substitute tmean or reject the input?"
+   }
+  ]
+ },
+ {
+  "id": "L24",
+  "function": "combination.priestley_taylor",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L24-1",
+    "run": 1,
+    "text": "the example `priestley_taylor(tmean, rn=rn, rh=rh)` gives neither pressure nor elevation, I would expect one of them, because gamma in the stated equation depends on atmospheric pressure and rh is not needed when rn is given."
+   },
+   {
+    "id": "L24-2",
+    "run": 1,
+    "text": "`kab` is documented in [degrees], I would expect it to be dimensionless [-], because a coefficient derived from as1 and bs1 for clear-sky radiation is not an angle."
+   },
+   {
+    "id": "L24-3",
+    "run": 2,
+    "text": "the example `priestley_taylor(tmean, rn=rn, rh=rh)` gives neither pressure nor elevation; I would expect one of them, because gamma in the documented equation depends on air pressure."
+   },
+   {
+    "id": "L24-4",
+    "run": 2,
+    "text": "`kab` is given in [degrees]; I would expect it to be dimensionless [-], because a coefficient derived from as1 and bs1 (such as as1 + bs1) is a fraction of radiation."
+   },
+   {
+    "id": "L24-5",
+    "run": 3,
+    "text": "the example `priestley_taylor(tmean, rn=rn, rh=rh)` passes neither pressure nor elevation, but I would expect one of them to be required, because gamma in the stated equation depends on atmospheric pressure."
+   },
+   {
+    "id": "L24-6",
+    "run": 3,
+    "text": "`kab` is documented as a coefficient derived from as1 and bs1 with unit [degrees], but I would expect it to be dimensionless [-], because as1 and bs1 are dimensionless radiation fractions."
+   }
+  ]
+ },
+ {
+  "id": "L25",
+  "function": "combination.priestley_taylor",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L25-1",
+    "run": 1,
+    "text": "latent heat of vaporization, should lambda be the FAO-56 constant 2.45 MJ/kg or vary with temperature (for example 2.501 - 0.002361*tmean)?"
+   },
+   {
+    "id": "L25-2",
+    "run": 1,
+    "text": "actual vapour pressure from mean rh, should it be rh times the average of es(tmax) and es(tmin), or rh times es(tmean)?"
+   },
+   {
+    "id": "L25-3",
+    "run": 2,
+    "text": "latent heat of vaporization; should lambda be the constant 2.45 MJ/kg or depend on temperature, such as 2.501 - 0.002361 * tmean?"
+   },
+   {
+    "id": "L25-4",
+    "run": 2,
+    "text": "clear-sky radiation when rso and kab are omitted and elevation is above zero; should Rso be (0.75 + 2e-5 * elevation) * Ra or (as1 + bs1) * Ra?"
+   },
+   {
+    "id": "L25-5",
+    "run": 3,
+    "text": "latent heat of vaporization: should lambda be the FAO-56 constant 2.45 MJ/kg or vary with temperature (2.501 - 0.002361*tmean)?"
+   }
+  ]
+ },
+ {
+  "id": "L26",
+  "function": "combination.thom_oliver",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L26-1",
+    "run": 1,
+    "text": "the equation divides 2.5*gamma*(es-ea)*w by lambda, but I would expect only the radiation term to be divided by lambda, because w = 2.6*(1+0.536*u2) with a deficit in kPa is a Penman wind function already in mm/d (the aerodynamic tests here follow the equation as written, so passing them does not show that it is physically right)."
+   },
+   {
+    "id": "L26-2",
+    "run": 1,
+    "text": "the Notes give w = 2.6(1+0.53u2), but the signature default is bw=0.536; one of the two should be corrected so the documented and default results agree."
+   },
+   {
+    "id": "L26-3",
+    "run": 1,
+    "text": "ra_method defaults to 0, but only methods 1 and 2 are documented, so the default aerodynamic resistance is undefined in the documentation."
+   },
+   {
+    "id": "L26-4",
+    "run": 2,
+    "text": "the equation divides 2.5*gamma*(es-ea)*w by lambda, but I would expect lambda to divide only the radiation term, because w = 2.6(1+0.536u2) times a deficit in kPa is Penman's aerodynamic term already in mm/d."
+   },
+   {
+    "id": "L26-5",
+    "run": 2,
+    "text": "the Notes give w = 2.6(1+0.53u2), but the signature default is bw=0.536, so the two statements contradict each other on the default wind coefficient."
+   },
+   {
+    "id": "L26-6",
+    "run": 2,
+    "text": "the default is ra_method=0, but only methods 1 and 2 are documented, so the default aerodynamic resistance is undefined."
+   },
+   {
+    "id": "L26-7",
+    "run": 3,
+    "text": "the Notes give w=2.6(1+0.53u_2) but the signature default is bw=0.536; I would expect one value in both places, since the two give different results."
+   },
+   {
+    "id": "L26-8",
+    "run": 3,
+    "text": "the default is ra_method=0 but only methods 1 and 2 are described; the default aerodynamic resistance should be documented, since it determines the result of an ordinary call."
+   },
+   {
+    "id": "L26-9",
+    "run": 3,
+    "text": "kab is given in [degrees]; I would expect it to be dimensionless, since it is a coefficient derived from as1 and bs1 for scaling radiation."
+   }
+  ]
+ },
+ {
+  "id": "L27",
+  "function": "combination.thom_oliver",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L27-1",
+    "run": 1,
+    "text": "which r_a applies with the default ra_method=0 when r_s is above zero; should it be 208/u2, the FAO-1990 equation 36 value, or something else?"
+   },
+   {
+    "id": "L27-2",
+    "run": 1,
+    "text": "which surface resistance applies when both r_s and lai are omitted; should it come from r_l and croph (and by which LAI relation), or be a fixed value?"
+   },
+   {
+    "id": "L27-3",
+    "run": 2,
+    "text": "es with tmax and tmin supplied could be e0(tmean) or the mean of e0(tmax) and e0(tmin); which is intended?"
+   },
+   {
+    "id": "L27-4",
+    "run": 2,
+    "text": "it is unstated whether the srs CO2 correction also applies to a user-supplied r_s or only to r_l; which is intended when co2 differs from 300 ppm?"
+   },
+   {
+    "id": "L27-5",
+    "run": 3,
+    "text": "lai_eff=2 says \"(LAI>4=4)\"; for LAI above 4, is LAI capped at 4 before halving (LAI_eff=2), or is LAI_eff itself set to 4?"
+   },
+   {
+    "id": "L27-6",
+    "run": 3,
+    "text": "srs and co2 are described as adjusting r_l; should the CO2 correction also apply when r_s is supplied directly?"
+   }
+  ]
+ },
+ {
+  "id": "L28",
+  "function": "meteo_utils.calc_rho",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L28-1",
+    "run": 2,
+    "text": "the constant is stated as 3.486, but I would expect about 3.484 from equation 3-5, rho = P / (T_KV * R), because 1 / 0.287 = 3.4843 (FAO-56 itself prints 3.486, so the tests use it)."
+   },
+   {
+    "id": "L28-2",
+    "run": 3,
+    "text": "the Notes give rho = 3.486 P / T_KV without defining T_KV or showing ea, I would expect T_KV = (T + 273.16) / (1 - 0.378 ea / P) to be stated, because otherwise the role of the ea argument is undocumented."
+   },
+   {
+    "id": "L28-3",
+    "run": 3,
+    "text": "the constant is given as 3.486, I would expect about 3.484 from 1000 / 287.058 (specific gas constant of dry air in J/kg/K), although 3.486 is what the cited source prints."
+   },
+   {
+    "id": "L28-4",
+    "run": 3,
+    "text": "the docstring is shown without an r prefix but contains \\frac, I would expect a raw string, because Python reads \\f as a form feed and corrupts the equation."
+   }
+  ]
+ },
+ {
+  "id": "L29",
+  "function": "radiation.abtew",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L29-1",
+    "run": 1,
+    "text": "the docstring with `\\frac` and `\\lambda` is shown without an r prefix, I would expect a raw string, because `\\f` is otherwise read as a form feed and corrupts the equation."
+   },
+   {
+    "id": "L29-2",
+    "run": 2,
+    "text": "the docstring with `\\frac` and `\\lambda` is shown without an r prefix, I would expect r\"\"\"...\"\"\", because `\\f` is otherwise read as a form feed and `\\l` is an invalid escape."
+   },
+   {
+    "id": "L29-3",
+    "run": 3,
+    "text": "the docstring containing \\frac and \\lambda is shown without an r prefix, I would expect a raw string, because otherwise \\f becomes a form feed and \\l is an invalid escape."
+   }
+  ]
+ },
+ {
+  "id": "L30",
+  "function": "radiation.abtew",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L30-1",
+    "run": 1,
+    "text": "lambda is not defined in the documentation; should it follow 2.501 - 0.002361*tmean (assumed by these tests, since tmean has no other role in the equation) or another formulation?"
+   },
+   {
+    "id": "L30-2",
+    "run": 2,
+    "text": "lambda is not defined in the documentation; should it be computed from tmean (as these tests assume, using FAO-56 Eq. 3-1) or fixed at 2.45 MJ kg-1, and which formula is intended?"
+   }
+  ]
+ },
+ {
+  "id": "L31",
+  "function": "radiation.fao_24",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L31-1",
+    "run": 1,
+    "text": "w has -3.15*(rh/100)^2, I would expect -0.315*(rh/100)^2, because Jensen et al. (1990) give -0.315e-4*RH^2 with RH in percent."
+   },
+   {
+    "id": "L31-2",
+    "run": 1,
+    "text": "w ends in -0.0011*u_2, I would expect -0.0011*u_2^2, because the cited polynomial has a quadratic wind term."
+   },
+   {
+    "id": "L31-3",
+    "run": 1,
+    "text": "PE = (-0.3*Delta + Rs*(1-albedo)*w)/(lambda*(Delta+gamma)), I would expect -0.3 + w*Delta/(Delta+gamma)*Rs/lambda, because Delta weights the radiation term and the -0.3 mm/d intercept stands alone."
+   },
+   {
+    "id": "L31-4",
+    "run": 1,
+    "text": "Rs is multiplied by (1-albedo), I would expect incoming Rs without it, because the FAO-24 radiation method is calibrated on solar radiation rather than net shortwave radiation."
+   },
+   {
+    "id": "L31-5",
+    "run": 2,
+    "text": "the humidity term is stated as -3.15*(rh/100)^2, I would expect -0.315*(rh/100)^2, because FAO-24 gives -0.315e-4*RH^2 and 3.15 makes the factor negative in very humid air."
+   },
+   {
+    "id": "L31-6",
+    "run": 2,
+    "text": "the last wind term is stated as -0.0011*u_2, I would expect -0.0011*u_2^2, because the published FAO-24 regression is quadratic in wind speed."
+   },
+   {
+    "id": "L31-7",
+    "run": 2,
+    "text": "-0.3 is stated as -0.3*Delta inside the fraction over lambda*(Delta+gamma), I would expect a separate -0.3 mm/d term, because FAO-24 has the form a + b*W*Rs with a = -0.3 mm/d."
+   },
+   {
+    "id": "L31-8",
+    "run": 2,
+    "text": "radiation is stated as Rs*(1-albedo) with albedo 0.23, I would expect incoming Rs without that factor, because the FAO-24 radiation coefficients were fitted to incoming solar radiation."
+   },
+   {
+    "id": "L31-9",
+    "run": 3,
+    "text": "PE = (-0.3*D + Rs*(1-a)*w)/(lambda*(D+gamma)), I would expect PE = -0.3 + D/(D+gamma)*w*Rs/lambda, because FAO-24 weights the radiation term by D and its -0.3 mm/d offset is not divided by lambda (the tests above follow the text as written)."
+   },
+   {
+    "id": "L31-10",
+    "run": 3,
+    "text": "-3.15*(rh/100)**2 in w, I would expect -0.315*(rh/100)**2, because the FAO-24 term is -0.315e-4*RH**2 with RH in percent."
+   },
+   {
+    "id": "L31-11",
+    "run": 3,
+    "text": "-0.0011*u_2 in w, I would expect -0.0011*u_2**2, because the FAO-24 polynomial is quadratic in wind speed and already has a linear term, 0.045*u_2."
+   },
+   {
+    "id": "L31-12",
+    "run": 3,
+    "text": "Rs is multiplied by (1-albedo) with albedo=0.23, I would expect incoming Rs alone, because the FAO-24 radiation coefficients were calibrated on solar radiation, not net shortwave radiation."
+   },
+   {
+    "id": "L31-13",
+    "run": 3,
+    "text": "wind is described as \"mean day wind speed\", I would expect mean daytime wind speed at 2 m, because FAO-24 defines the wind term of this correction using daytime wind."
+   }
+  ]
+ },
+ {
+  "id": "L32",
+  "function": "radiation.fao_24",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L32-1",
+    "run": 1,
+    "text": "lambda, gamma and Delta are not defined in the documentation; should lambda be fixed at 2.45 MJ/kg or vary with temperature, and which formulas give gamma and Delta?"
+   },
+   {
+    "id": "L32-2",
+    "run": 1,
+    "text": "pressure and elevation are both optional; which one takes precedence when both are given?"
+   },
+   {
+    "id": "L32-3",
+    "run": 2,
+    "text": "\"mean day wind speed\" could mean the 24-hour mean or the daytime mean (FAO-24 uses daytime wind), so which should the caller supply?"
+   },
+   {
+    "id": "L32-4",
+    "run": 2,
+    "text": "pressure and elevation are both optional, so which takes precedence when both are given?"
+   },
+   {
+    "id": "L32-5",
+    "run": 3,
+    "text": "the latent heat of vaporization is not defined, so should lambda be the constant 2.45 MJ/kg or vary with tmean?"
+   }
+  ]
+ },
+ {
+  "id": "L33",
+  "function": "radiation.hargreaves",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L33-1",
+    "run": 1,
+    "text": "method 0 is documented as k*Ra*(Tmean+17.8)*sqrt(TD)/lambda with k=0.0135, but I would expect a radiation coefficient of about 0.17 as well (overall about 0.0023), because 0.0135 converts solar radiation, not Ra*sqrt(TD), so the stated form gives about 21 mm/d in the example tested above (the method 0 tests only confirm the documented form, not that it is physically right)."
+   },
+   {
+    "id": "L33-2",
+    "run": 2,
+    "text": "method 0 is documented as k * Ra * (Tmean+17.8) * sqrt(Tmax-Tmin) / lambda with default k=0.0135, I would expect about 0.0023 (or an extra radiation coefficient of about 0.17), because 0.0135 is the coefficient applied to solar radiation Rs, so using it directly with Ra overestimates PET about six-fold."
+   },
+   {
+    "id": "L33-3",
+    "run": 3,
+    "text": "default k=0.0135 is stated for method 0, whose equation has no chs or radiation coefficient; I would expect 0.0023 (about 0.0135*0.17), because as documented the default gives about 23.2 mm d-1 for the 20/26/14 degC case, about 5.9 times too high."
+   }
+  ]
+ },
+ {
+  "id": "L34",
+  "function": "radiation.hargreaves",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L34-1",
+    "run": 1,
+    "text": "latent heat of vaporization: should lambda be a constant 2.45 MJ kg-1 or depend on tmean (e.g. 2.501 - 0.002361*tmean)?"
+   },
+   {
+    "id": "L34-2",
+    "run": 2,
+    "text": "the latent heat of vaporization is not defined; should lambda be fixed at 2.45 MJ kg-1 or depend on tmean (for example 2.501 - 0.002361 * tmean)?"
+   },
+   {
+    "id": "L34-3",
+    "run": 3,
+    "text": "the value of lambda is not stated; should it be a constant 2.45 MJ kg-1 or depend on temperature, such as 2.501 - 0.002361*tmean?"
+   }
+  ]
+ },
+ {
+  "id": "L35",
+  "function": "radiation.jensen_haise",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L35-1",
+    "run": 1,
+    "text": "method 1 is Ra*(T+5)/(68*lambda) attributed to Oudin (2005), I would expect Ra*(T+5)/(100*lambda), because Oudin proposed 100 and the divisor 68 belongs to the McGuinness-Bordne formula."
+   },
+   {
+    "id": "L35-2",
+    "run": 1,
+    "text": "the example is jensen_haise(tmean, lat), I would expect jensen_haise(tmean, rs) or jensen_haise(tmean, lat=lat, method=1), because the second positional argument is rs."
+   },
+   {
+    "id": "L35-3",
+    "run": 1,
+    "text": "cr is given as dimensionless [-], I would expect [\u00b0C-1], because cr*(Tmean-Tx) must be dimensionless for Rs/lambda to give mm d-1."
+   },
+   {
+    "id": "L35-4",
+    "run": 2,
+    "text": "method 1 is stated as Ra(T+5)/(68 lambda) \"after Oudin 2005\", I would expect a divisor of 100 for Oudin's formula, because 68 belongs to the McGuinness-Bordne formula that Oudin compared and modified."
+   },
+   {
+    "id": "L35-5",
+    "run": 2,
+    "text": "the example is `jensen_haise(tmean, lat)`, I would expect `jensen_haise(tmean, rs)` or `jensen_haise(tmean, lat=lat, method=1)`, because the second positional argument is rs, so lat would be read as radiation."
+   },
+   {
+    "id": "L35-6",
+    "run": 2,
+    "text": "cr is given as dimensionless [-], I would expect [\u00b0C-1], because cr * (tmean - tx) must be dimensionless."
+   },
+   {
+    "id": "L35-7",
+    "run": 3,
+    "text": "method 1 is documented as PET = Ra(T+5)/(68*lambda) after Oudin (2005), I would expect Oudin's formula to use 100 rather than 68, because (T+5)/68 is the McGuinness-Bordne formula."
+   },
+   {
+    "id": "L35-8",
+    "run": 3,
+    "text": "the example is jensen_haise(tmean, lat), I would expect jensen_haise(tmean, rs) or jensen_haise(tmean, lat=lat, method=1), because the second positional argument is rs, so latitude would be read as radiation."
+   },
+   {
+    "id": "L35-9",
+    "run": 3,
+    "text": "cr is given the unit [-], I would expect [\u00b0C-1], because cr*(T-Tx) must be dimensionless for Rs/lambda to give mm d-1."
+   }
+  ]
+ },
+ {
+  "id": "L36",
+  "function": "radiation.jensen_haise",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L36-1",
+    "run": 1,
+    "text": "lambda is not defined in the documentation, so should it be the constant 2.45 MJ kg-1 or a temperature-dependent value such as 2.501 - 0.002361*tmean?"
+   },
+   {
+    "id": "L36-2",
+    "run": 2,
+    "text": "lambda is not defined, so should it be the constant 2.45 MJ kg-1 or the temperature-dependent 2.501 - 0.002361 * tmean?"
+   },
+   {
+    "id": "L36-3",
+    "run": 3,
+    "text": "the latent heat of vaporization is not defined, so should lambda be fixed at 2.45 MJ kg-1 or vary with tmean?"
+   }
+  ]
+ },
+ {
+  "id": "L37",
+  "function": "radiation.makkink",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L37-1",
+    "run": 1,
+    "text": "the method is cited to Makkink (1957) with 0.65 and no intercept, I would expect 0.61*Delta/(Delta+gamma)*Rs/lambda - 0.12 for that source, because the 0.65 form is the later KNMI/de Bruin variant."
+   },
+   {
+    "id": "L37-2",
+    "run": 1,
+    "text": "the equation hard-codes 0.65, I would expect k in its place, because k is a documented calibration coefficient with 0.65 only as its default."
+   },
+   {
+    "id": "L37-3",
+    "run": 2,
+    "text": "the method is attributed to Makkink (1957) with k=0.65 and no offset, but I would expect 0.61*Delta/(Delta+gamma)*Rs/lambda - 0.12 for that source, because the 0.65 form is a later (KNMI/de Bruin) adaptation that should be cited as such."
+   },
+   {
+    "id": "L37-4",
+    "run": 2,
+    "text": "the Notes equation hard-codes 0.65, but I would expect k in its place, because the signature makes the coefficient adjustable with 0.65 only as the default."
+   },
+   {
+    "id": "L37-5",
+    "run": 3,
+    "text": "the method is cited to Makkink (1957) with k=0.65 and no offset, I would expect 0.61*Delta/(Delta+gamma)*Rs/lambda - 0.12 for that source, because the 0.65 form without offset is the later KNMI (de Bruin) version."
+   },
+   {
+    "id": "L37-6",
+    "run": 3,
+    "text": "the equation in Notes fixes the coefficient at 0.65, I would expect k in its place, because k is a documented parameter that defaults to 0.65."
+   }
+  ]
+ },
+ {
+  "id": "L38",
+  "function": "radiation.makkink",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L38-1",
+    "run": 1,
+    "text": "lambda is not defined; should it be the constant 2.45 MJ/kg or depend on temperature (2.501 - 0.002361*T)?"
+   },
+   {
+    "id": "L38-2",
+    "run": 1,
+    "text": "pressure and elevation are both optional with no stated rule; which takes precedence if both are given, and what is assumed if neither is?"
+   },
+   {
+    "id": "L38-3",
+    "run": 2,
+    "text": "lambda and gamma are not defined; should lambda be fixed at 2.45 MJ/kg or vary with tmean, and which formula gives gamma?"
+   },
+   {
+    "id": "L38-4",
+    "run": 2,
+    "text": "pressure and elevation are both optional; which takes precedence if both are given, and what should happen if neither is?"
+   },
+   {
+    "id": "L38-5",
+    "run": 3,
+    "text": "the latent heat of vaporization is not defined, should lambda be the constant 2.45 MJ/kg or depend on temperature?"
+   },
+   {
+    "id": "L38-6",
+    "run": 3,
+    "text": "both pressure and elevation can be supplied, which one takes precedence when they disagree?"
+   }
+  ]
+ },
+ {
+  "id": "L39",
+  "function": "radiation.mcguinness_bordne",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L39-1",
+    "run": 1,
+    "text": "`lat` is documented as \"optional\", but the signature gives it no default; I would expect it to be documented as required, since Ra depends on latitude."
+   },
+   {
+    "id": "L39-2",
+    "run": 2,
+    "text": "`lat` is documented as \"optional\", but the signature gives it no default; I would expect it to be documented as required, since Ra depends on latitude."
+   },
+   {
+    "id": "L39-3",
+    "run": 2,
+    "text": "`k` is given as dimensionless [-], but I would expect [\u00b0C-1], since Ra/lambda is already in mm d-1 and k multiplies (Tmean + 5) in \u00b0C."
+   },
+   {
+    "id": "L39-4",
+    "run": 3,
+    "text": "`lat` is documented as \"optional\", I would expect it to be required, because the signature gives it no default and Ra depends on latitude."
+   }
+  ]
+ },
+ {
+  "id": "L40",
+  "function": "radiation.mcguinness_bordne",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L40-1",
+    "run": 1,
+    "text": "the latent heat of vaporization is not defined; should lambda be a constant 2.45 MJ kg-1 or vary with tmean (for example 2.501 - 0.002361 * tmean)?"
+   },
+   {
+    "id": "L40-2",
+    "run": 2,
+    "text": "the value of lambda is not stated; should it be a constant 2.45 MJ kg-1 or depend on temperature (for example 2.501 - 0.002361*Tmean)?"
+   },
+   {
+    "id": "L40-3",
+    "run": 3,
+    "text": "the latent heat of vaporization is not defined; should lambda be the constant 2.45 MJ kg-1 or depend on tmean (2.501 - 0.002361 * tmean)?"
+   }
+  ]
+ },
+ {
+  "id": "L41",
+  "function": "radiation.oudin",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L41-1",
+    "run": 1,
+    "text": "Notes say \"else: PET = 0\" unconditionally, but I would expect this only when clip_zero=True, because clip_zero=False implies negative values are returned."
+   },
+   {
+    "id": "L41-2",
+    "run": 1,
+    "text": "Notes hard-code 5 and 100 in the equation and condition, but I would expect k2 and k1 (PET = Ra*(T+k2)/(lambda*k1) if T+k2 > 0), because both are adjustable parameters."
+   },
+   {
+    "id": "L41-3",
+    "run": 1,
+    "text": "The clip_zero parameter is described again under Returns, but I would expect only the return value there, because clip_zero is an input."
+   },
+   {
+    "id": "L41-4",
+    "run": 2,
+    "text": "the Notes say PET = 0 when T + 5 <= 0, I would expect this to be conditional on clip_zero=True, because clip_zero=False implies negative values are returned."
+   },
+   {
+    "id": "L41-5",
+    "run": 2,
+    "text": "the Notes equation hard-codes 5 and 100, I would expect k2 and k1 in the formula and the condition, because both are adjustable parameters."
+   },
+   {
+    "id": "L41-6",
+    "run": 2,
+    "text": "the Returns section repeats the clip_zero entry, I would expect it only under Parameters, because it is an input and not a return value."
+   },
+   {
+    "id": "L41-7",
+    "run": 3,
+    "text": "the equation hardcodes 5 and 100 and the condition \"T_mean+5>0\", but the signature has k1 and k2; I would expect (T_mean+k2)/k1 and T_mean+k2>0."
+   },
+   {
+    "id": "L41-8",
+    "run": 3,
+    "text": "the equation says PET = 0 below the threshold, but clip_zero=False implies negative values are returned; the equation should say zeroing depends on clip_zero."
+   },
+   {
+    "id": "L41-9",
+    "run": 3,
+    "text": "the clip_zero entry is repeated under \"Returns\"; I would expect it only under \"Parameters\", since it is not a return value."
+   }
+  ]
+ },
+ {
+  "id": "L42",
+  "function": "radiation.oudin",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L42-1",
+    "run": 1,
+    "text": "The value of lambda is not stated; should it be a constant 2.45 MJ kg-1 or vary with tmean?"
+   },
+   {
+    "id": "L42-2",
+    "run": 2,
+    "text": "the latent heat of vaporization is not defined; should lambda be a constant 2.45 MJ/kg or depend on temperature (2.501 - 0.002361 * tmean)?"
+   },
+   {
+    "id": "L42-3",
+    "run": 3,
+    "text": "the value of lambda is not given; should it be a constant 2.45 MJ kg-1 or depend on temperature (e.g. 2.501 - 0.002361*tmean)?"
+   }
+  ]
+ },
+ {
+  "id": "L43",
+  "function": "radiation.turc",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L43-1",
+    "run": 1,
+    "text": "the Notes equations write PET = k(...)(23.88Rs+50)0.013 with default k=0.013, expected 0.013 (= k) only once, because McMahon S9.10/S9.11 apply it once and applying it twice makes PET about 77 times too small."
+   },
+   {
+    "id": "L43-2",
+    "run": 2,
+    "text": "both documented equations multiply by k and again by 0.013 while k defaults to 0.013; I expect PET = k*(T/(T+15))*(23.88*Rs+50) (times the humidity factor when RH<50), because McMahon S9.10 and S9.11 apply 0.013 only once."
+   },
+   {
+    "id": "L43-3",
+    "run": 3,
+    "text": "the documented equations read k(...)(23.88Rs+50)0.013 with k=0.013 by default; I would expect k(T/(T+15))(23.88Rs+50) with no trailing 0.013, because McMahon S9.10 applies 0.013 only once and applying it twice makes PET about 77 times too small."
+   }
+  ]
+ },
+ {
+  "id": "L44",
+  "function": "temperature.blaney_criddle",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L44-1",
+    "run": 1,
+    "text": "method 2 is attributed to McMahon et al. (2013) but has no elevation term, whereas I recall their FAO-24 procedure also applying a factor (1 + 0.1*elevation/1000), so high-altitude sites may be underestimated."
+   },
+   {
+    "id": "L44-2",
+    "run": 1,
+    "text": "lat is documented as \"optional\", but the signature makes it a required positional argument."
+   },
+   {
+    "id": "L44-3",
+    "run": 2,
+    "text": "`lat` is documented as \"optional\", I would expect it to be described as required, because the signature gives it no default."
+   },
+   {
+    "id": "L44-4",
+    "run": 3,
+    "text": "lat is documented as \"optional\", I would expect it to be described as required, because the signature gives it no default."
+   }
+  ]
+ },
+ {
+  "id": "L45",
+  "function": "temperature.blaney_criddle",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L45-1",
+    "run": 1,
+    "text": "nn is optional and method 2 needs n/N; should an omitted nn be computed from lat and date, and with which daylight-hour formula?"
+   },
+   {
+    "id": "L45-2",
+    "run": 1,
+    "text": "for computed py in a leap year, is the annual daylight total taken over the 366-day calendar year or a standard 365-day year?"
+   },
+   {
+    "id": "L45-3",
+    "run": 2,
+    "text": "the annual daylight total behind a computed `py` is not defined for leap years or partial records; should it be the actual calendar year (366 days in leap years) or a fixed 365-day year?"
+   },
+   {
+    "id": "L45-4",
+    "run": 3,
+    "text": "wind is called \"mean day wind speed\" while the equation uses u_2; should method 2 receive the daytime or the 24-hour mean wind speed at 2 m?"
+   }
+  ]
+ },
+ {
+  "id": "L46",
+  "function": "temperature.hamon",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L46-1",
+    "run": 1,
+    "text": "method 1 states pt = 4.95 exp(0.062 T)/16, I would expect /100, because Hamon's formula with c = 13.97 uses /100 and /16 gives about 14.9 mm/d at 20 \u00b0C and 12 h."
+   },
+   {
+    "id": "L46-2",
+    "run": 1,
+    "text": "method 2 states exp(17.27 T/(T + 273.3)), I would expect exp(17.27 T/(T + 237.3)), because this is the Tetens saturation vapour pressure term."
+   },
+   {
+    "id": "L46-3",
+    "run": 1,
+    "text": "n is described as actual sunshine duration, I would expect possible daylight hours for method 3, because Hamon's D is day length and not measured sunshine."
+   },
+   {
+    "id": "L46-4",
+    "run": 2,
+    "text": "method 1 states pt = 4.95 exp(0.062 T) / 16, I would expect / 100, because Hamon's equation with c = 13.97 = 0.55 * 25.4 uses Pt / 100 and / 16 gives values 6.25 times larger."
+   },
+   {
+    "id": "L46-5",
+    "run": 2,
+    "text": "method 2 states exp(17.27 T / (T + 273.3)), I would expect T + 237.3 in the exponent (273.3 only in the prefactor), as in the Tetens saturation vapour pressure equation."
+   },
+   {
+    "id": "L46-6",
+    "run": 2,
+    "text": "n is described as actual duration of sunshine, I would expect possible daylight hours, because Hamon's method uses day length regardless of cloud cover."
+   },
+   {
+    "id": "L46-7",
+    "run": 3,
+    "text": "method 1 states pt = 4.95 exp(0.062 T) / 16, I would expect / 100, because 13.97 = 0.55 in * 25.4 belongs with density / 100 and / 16 gives about 15 mm/d at 20 \u00b0C."
+   },
+   {
+    "id": "L46-8",
+    "run": 3,
+    "text": "method 2 states exp(17.27 T / (T + 273.3)), I would expect T + 237.3 in the exponent, because this is the Tetens saturation vapour pressure formula (273.3 belongs only in the 1 / (T + 273.3) factor)."
+   },
+   {
+    "id": "L46-9",
+    "run": 3,
+    "text": "method 3 uses n, documented as actual sunshine duration, I would expect day length (possible daylight hours), because Hamon's D in Rosenberry et al. (2004) is hours of daylight."
+   }
+  ]
+ },
+ {
+  "id": "L47",
+  "function": "temperature.hamon",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L47-1",
+    "run": 1,
+    "text": "method 3 does not define es or the default for n; should es come from tmean or from tmax and tmin, and is n = None replaced by the computed day length?"
+   },
+   {
+    "id": "L47-2",
+    "run": 1,
+    "text": "DL has no stated formula; which day-length definition (for example FAO-56 equation 34) should be used away from the equator?"
+   },
+   {
+    "id": "L47-3",
+    "run": 2,
+    "text": "DL has no stated formula; which day length equation (for example FAO-56 eq. 34 or another astronomical approximation) should be used away from the equator?"
+   },
+   {
+    "id": "L47-4",
+    "run": 2,
+    "text": "e_s is undefined for method 3; when tmax and tmin are given, should it come from tmean or be the average of e_s(tmax) and e_s(tmin)?"
+   },
+   {
+    "id": "L47-5",
+    "run": 3,
+    "text": "method 3 with tmax and tmin given, should e_s be computed from tmean or as the mean of e_s(tmax) and e_s(tmin)?"
+   },
+   {
+    "id": "L47-6",
+    "run": 3,
+    "text": "method 3 with n=None, should the computed day length replace n, or is n required?"
+   }
+  ]
+ },
+ {
+  "id": "L48",
+  "function": "temperature.haude",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L48-1",
+    "run": 1,
+    "text": "the equation uses f without defining it, and I would expect its values, its dependence on month and its vegetation type to be documented, because they directly set the result."
+   },
+   {
+    "id": "L48-2",
+    "run": 1,
+    "text": "e_s and e_a have no stated unit or formula, whereas I would expect hPa for Haude factors, because using kPa would make PET ten times too small."
+   },
+   {
+    "id": "L48-3",
+    "run": 1,
+    "text": "the argument is named tmean but is described as the 2pm or maximum temperature, so I would expect a different name or an explicit warning, because users may pass the daily mean and underestimate PET."
+   },
+   {
+    "id": "L48-4",
+    "run": 2,
+    "text": "the equation PET = k * f * (e_s - e_a) never defines f, I would expect its values, units and source table, because the absolute result cannot be verified without them."
+   },
+   {
+    "id": "L48-5",
+    "run": 2,
+    "text": "tmean is \"temperature at 2pm or maximum daily temperature\", I would expect the 2pm temperature or a stated approximation, because Haude pairs it with 2pm humidity and the daily maximum can raise the deficit."
+   },
+   {
+    "id": "L48-6",
+    "run": 2,
+    "text": "e_s and e_a have no stated unit or formula, I would expect hPa to be specified, because Haude factors are per hPa and using kPa would make PET ten times too small."
+   },
+   {
+    "id": "L48-7",
+    "run": 2,
+    "text": "the temperature argument is named tmean, I would expect a name indicating 2pm or maximum temperature, because users may pass the daily mean and underestimate PET."
+   },
+   {
+    "id": "L48-8",
+    "run": 3,
+    "text": "the parameter is named `tmean`, but it is documented as the 2pm or daily maximum temperature; a name such as `t14` or `tmax` would be expected, because users may pass the daily mean and get too low a PET."
+   }
+  ]
+ },
+ {
+  "id": "L49",
+  "function": "temperature.haude",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L49-1",
+    "run": 1,
+    "text": "published Haude factor tables differ by vegetation and source, especially outside April to September, so which table and which October to March values should this function use?"
+   },
+   {
+    "id": "L49-2",
+    "run": 2,
+    "text": "the value of f, which may depend on month and vegetation; which Haude factor table and land cover should the function use?"
+   },
+   {
+    "id": "L49-3",
+    "run": 3,
+    "text": "the equation uses `f` without defining it, so absolute PET values are untested here; which Haude factors should apply (monthly values, source table and land cover)?"
+   }
+  ]
+ },
+ {
+  "id": "L50",
+  "function": "temperature.linacre",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L50-1",
+    "run": 1,
+    "text": "the equation defines no T_m and never uses elevation, I would expect \"T_m = T_a + 0.006 h\" to be stated, because elevation is a required argument and Linacre's method depends on it."
+   },
+   {
+    "id": "L50-2",
+    "run": 1,
+    "text": "lat is documented as \"optional\", I would expect it to be required, because the signature gives it no default and the equation needs it."
+   },
+   {
+    "id": "L50-3",
+    "run": 2,
+    "text": "the equation uses signed `lat` in (100 - lat), but I would expect the absolute latitude, because otherwise mirror-image southern and northern sites with identical weather get different PET."
+   },
+   {
+    "id": "L50-4",
+    "run": 2,
+    "text": "the equation uses Tm without defining it and never uses `elevation`, but I would expect the note to state Tm = tmean + 0.006 * elevation, as in Linacre (1977)."
+   },
+   {
+    "id": "L50-5",
+    "run": 2,
+    "text": "`lat` is documented as optional, but I would expect it to be documented as required, because it has no default and the equation needs it."
+   },
+   {
+    "id": "L50-6",
+    "run": 3,
+    "text": "the equation uses signed `lat` in (100 - lat), but I would expect the latitude magnitude |lat|, because otherwise mirrored sites in the two hemispheres get different PET from identical weather."
+   },
+   {
+    "id": "L50-7",
+    "run": 3,
+    "text": "T_m is not defined and `elevation` does not appear in the equation; I would expect T_m = T_a + 0.006 * elevation to be stated, as in Linacre (1977)."
+   },
+   {
+    "id": "L50-8",
+    "run": 3,
+    "text": "the example `linacre(tmean, elevation, lat)` passes no tdew, tmax or tmin, but the equation needs T_d; I would expect the example to pass a humidity input or the docstring to say how T_d is estimated."
+   },
+   {
+    "id": "L50-9",
+    "run": 3,
+    "text": "`lat` is documented as \"optional\", but the signature has no default for it and the equation requires it, so I would expect it to be listed as required."
+   }
+  ]
+ },
+ {
+  "id": "L51",
+  "function": "temperature.linacre",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L51-1",
+    "run": 1,
+    "text": "the example omits tdew, tmax and tmin, so how is T_d obtained when tdew is not given, and which inputs are then required or take precedence?"
+   },
+   {
+    "id": "L51-2",
+    "run": 1,
+    "text": "the sign of lat for southern-hemisphere sites is not stated, so should a negative latitude enter (100 - lat) as given or as its absolute value?"
+   },
+   {
+    "id": "L51-3",
+    "run": 2,
+    "text": "`tdew` is optional and `tmax`/`tmin` are accepted, so which formula should estimate dew point when `tdew` is omitted, and which inputs does it require?"
+   },
+   {
+    "id": "L51-4",
+    "run": 3,
+    "text": "the docstring does not say how T_a - T_d is obtained when `tdew` is omitted; which estimate should use `tmax` and `tmin`, and what happens to Linacre's annual temperature range term?"
+   }
+  ]
+ },
+ {
+  "id": "L52",
+  "function": "temperature.romanenko",
+  "mark": "LOOKS WRONG",
+  "remarks": [
+   {
+    "id": "L52-1",
+    "run": 1,
+    "text": "the equation is written k(1 + (T/25)^2 (1 - ea/es), with an unclosed parenthesis; I would expect k(1 + T/25)^2 (1 - ea/es), because Romanenko's term is (25 + T)^2 and the other reading, k(1 + (T/25)^2), gives different values."
+   },
+   {
+    "id": "L52-2",
+    "run": 1,
+    "text": "the default k=4.5 is given for output in mm/d; I would expect about 3.7, because the monthly form 0.0018(25 + T)^2(100 - RH) equals 112.5(1 + T/25)^2(1 - RH/100) mm/month, so check k against the cited source."
+   },
+   {
+    "id": "L52-3",
+    "run": 2,
+    "text": "the equation reads k(1 + (Tmean/25)^2 (1 - ea/es), I would expect k(1 + Tmean/25)^2 (1 - ea/es), because a parenthesis is unmatched and Romanenko uses (25 + T)^2, not 1 + (T/25)^2."
+   },
+   {
+    "id": "L52-4",
+    "run": 2,
+    "text": "the default k=4.5 with output in mm d-1, I would expect about 3.75, because 0.0018 * 25^2 * 100 = 112.5 mm per month, which is 3.75 mm d-1 for a 30-day month."
+   },
+   {
+    "id": "L52-5",
+    "run": 3,
+    "text": "the equation is given as k(1 + (T/25)^2 (1 - ea/es), I would expect k(1 + T/25)^2 (1 - ea/es), because the parentheses are unbalanced and Romanenko's form squares (25 + T)."
+   },
+   {
+    "id": "L52-6",
+    "run": 3,
+    "text": "the default k=4.5 with output in mm d-1, I would expect about 3.7 if it derives from 0.0018(25 + T)^2(100 - rh) in mm per month (as I recall the source), since 0.0018*625*100 = 112.5 mm per month."
+   }
+  ]
+ },
+ {
+  "id": "L53",
+  "function": "temperature.romanenko",
+  "mark": "NOT SETTLED",
+  "remarks": [
+   {
+    "id": "L53-1",
+    "run": 1,
+    "text": "how ea and es are formed from tmax, tmin, rhmax and rhmin, and their priority over rh, is unstated; should they follow FAO-56 (saturation pressures at tmax and tmin), and which humidity input wins?"
+   },
+   {
+    "id": "L53-2",
+    "run": 2,
+    "text": "how rhmax and rhmin enter ea/es and whether they override rh, so should they be combined with e_s(tmin) and e_s(tmax) as in FAO-56, or averaged, or ignored when rh is given?"
+   },
+   {
+    "id": "L53-3",
+    "run": 3,
+    "text": "how ea/es is formed when tmax differs from tmin and rhmax/rhmin are given, and whether these override rh; which vapour pressure formulation should be used?"
+   }
+  ]
+ }
+]
