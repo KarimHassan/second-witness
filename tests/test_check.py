@@ -355,7 +355,7 @@ def g(x: float) -> float:
     'Doc.'
 """)
     text = types(str(tmp_path), "p.m", "f")
-    assert "# from p.sub.cells import Cell\nclass Cell:" in text and "    rate: float\n" in text
+    assert "# from p.sub.cells import Cell\n@dataclass\nclass Cell:" in text and "    rate: float\n" in text
     assert "    SLOW = 1" in text and "    def __init__(self, n: int):" in text
     assert "SECRET" not in text and "grow" not in text and text.count("class Cell") == 1
     assert types(str(tmp_path), "p.m", "g") == ""
