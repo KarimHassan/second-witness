@@ -65,7 +65,8 @@ def _watch(event, args):
                 _stop(f"writing to {full}")
     elif event in CHANGES:
         for where, folder in CHANGES[event]:
-            full = _outside(args[where], args[folder] if folder is not None else -1)
+            # Python 3.10 does not give the folder for every event
+            full = _outside(args[where], args[folder] if folder is not None and folder < len(args) else -1)
             if full:
                 _stop(f"changing or deleting {full}")
     elif event in ("socket.connect", "socket.sendto", "socket.sendmsg"):
