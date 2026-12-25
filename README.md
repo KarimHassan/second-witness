@@ -222,6 +222,11 @@ freqtrade's `data/metrics.py`, shaped 0.7.0. Four functions disagreed with their
 in all four the code does something its documentation does not say. One is a p-value that
 comes out near 0 where the documentation promises 1.
 
+[How much it misses](trials/planted/README.md) was measured on the same application. Of 40
+functions drawn at random, 37 could be checked. A script then planted small mistakes: 46 of the 52 that
+two other models agreed were against the documentation were caught (88 %), and few of those the
+documentation does not rule out. Clear documentation is what the tool lives on.
+
 It does not see async functions, functions without documentation, methods of a class whose
 `__init__` is in another file, or a change in another file. A method that needs a database or a
 service will only raise errors.

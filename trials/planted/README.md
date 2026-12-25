@@ -37,3 +37,44 @@ the tests no longer finish or load. Tests that already disagree with the real co
 **What follows from it.** If fewer than 70 % are caught in 3, the next work is on the request to
 the author, with other code to test it on. If fewer than half of the drawn functions can be checked at all in 1, the next work
 is on that. The numbers are reported whatever they are.
+
+## Result
+
+```bash
+python trials/planted/count.py trials/planted/results -v
+```
+
+| | Drawn at random | Known, all calculations |
+|---|---|---|
+| Functions that can be checked | 37 of 40 | 35 of 36 |
+| Mistakes planted | 83 | 116 |
+| caught, of all | 50 (60 %) | 69 (59 %) |
+| **caught, where both readers say the documentation is broken** | **46 of 52 (88 %)** | **65 of 80 (81 %)** |
+| caught, where only one says so | 3 of 11 | 4 of 20 |
+| caught, where neither does | 1 of 20 | 0 of 16 |
+
+Both conditions of the rule are met: more than 70 % caught, and more than half of the drawn functions can
+be checked. With so few mistakes the 88 % could be anything from 77 to 94 %, and the 81 % from 71 to 88 %
+(95 % intervals, which take each mistake as separate although up to four share a function).
+
+The documentation sets the limit. Of the changes that it does not clearly rule out, 8 of 67 were caught.
+
+**What was missed.** Eleven of the 15 misses among the known functions are in ratios such as Calmar and
+Sortino, whose formula the documentation does not state. The request tells the author not to
+test a formula it only remembers, which removed false alarms in the
+[trial before](../app-freqtrade/README.md) and has this price: `calculate_calmar` could be changed to skip its
+calculation for every list of trades, and no test noticed. The six misses among the drawn functions are conditions
+turned round or joined differently, in branches that no test reached or told apart, and one number.
+
+**What did not go as written.**
+
+- Ten of the drawn functions first failed to load, because the optional parts of freqtrade had not
+  been installed. They were installed and those ten were run again.
+- One drawn function, `BasePyTorchClassifier.predict`, can be checked by the tool (6 tests pass) but not by
+  `plant.py`, since its folder is not a package. It is among the 37, and no mistake was planted in it.
+- GLM gave no usable answer on the known functions the first time and was asked again with the same text.
+
+**What it does not show.** One application, one model writing the tests, one set of tests for each
+function. The mistakes are small and made by a script. Mistakes that people make can be
+harder or easier to see. The two readers judged by reading and saw the original code.
+The number is about noticing: a person still has to settle each disagreement.

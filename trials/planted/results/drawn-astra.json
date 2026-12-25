@@ -1,0 +1,143 @@
+{
+ "freqtrade.configuration.configuration.Configuration.get_config": [
+  "breaks"
+ ],
+ "freqtrade.data.btanalysis.bt_fileutils.load_backtest_analysis_data": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.converter.orderflow.trades_orderflow_to_imbalances": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.converter.trade_converter.trades_convert_types": [
+  "unsaid"
+ ],
+ "freqtrade.data.converter.trade_converter.trades_to_ohlcv": [
+  "breaks",
+  "nothing"
+ ],
+ "freqtrade.data.history.datahandlers.idatahandler.IDataHandler.rebuild_pair_from_filename": [
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.history.history_utils.load_data": [
+  "nothing",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.exchange.exchange.Exchange.get_next_limit_in_list": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.exchange.exchange_utils.list_available_exchanges": [
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.freqai.data_drawer.FreqaiDataDrawer.update_metric_tracker": [
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.freqai.prediction_models.PyTorchMLPRegressor.PyTorchMLPRegressor.fit": [
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.freqai.utils.record_params": [
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.freqtradebot.FreqtradeBot.create_trade": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.misc.remove_entry_exit_signals": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.optimize.backtest_caching.get_backtest_metadata_filename": [
+  "breaks"
+ ],
+ "freqtrade.optimize.backtesting.Backtesting.handle_similar_order": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.optimize.hyperopt.hyperopt_interface.IHyperOpt.max_open_trades_space": [
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.optimize.hyperopt.hyperopt_output.HyperoptOutput.add_data": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.optimize.optimize_reports.optimize_reports.generate_pair_metrics": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.persistence.pairlock_middleware.PairLocks.unlock_reason": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.fully_canceled_entry_order_count": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.usedb_context.disable_database_use": [
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.plugins.pairlist.pairlist_helpers.expand_pairlist": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.rpc.api_server.webserver.ApiServer.send_msg": [
+  "breaks"
+ ],
+ "freqtrade.rpc.webhook.Webhook.send_msg": [
+  "breaks"
+ ],
+ "freqtrade.strategy.interface.IStrategy.gather_informative_pairs": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.strategy.interface.IStrategy.get_exit_signal": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.util.datetime_helpers.dt_ts_def": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.util.datetime_helpers.format_date": [
+  "breaks"
+ ]
+}

@@ -79,6 +79,8 @@ def mistakes(root, name):
         path = pathlib.Path(root, *parts[:n]).with_suffix(".py")
         if path.is_file():
             break
+    else:
+        return None, []                        # a file in a folder that is not a package
     source, inner = path.read_text(), ".".join(parts[n:])
     count = len(places(find(ast.parse(source), inner)))
     chosen = sorted(random.Random(f"0 {name}").sample(range(count), min(MOST, count)))

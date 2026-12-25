@@ -1,0 +1,2073 @@
+[
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.adjust_start_if_necessary",
+  "pass": 13,
+  "of": 13,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 143,
+    "before": [
+     "if not self.starttype or (startup_candles and min_date.timestamp() >= self.startts):"
+    ],
+    "after": [
+     "if not (not self.starttype or (startup_candles and min_date.timestamp() >= self.startts)):"
+    ],
+    "caught": true,
+    "by": [
+     "test_adjusting_a_copy_leaves_original_unchanged",
+     "test_data_beginning_after_start_moves_start_at_least_by_startup_candles",
+     "test_data_beginning_at_start_moves_start_forward[300-20-1609465200]",
+     "test_data_beginning_at_start_moves_start_forward[3600-30-1609567200]",
+     "test_data_beginning_at_start_moves_start_forward[60-1-1609459260]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 143,
+    "before": [
+     "if not self.starttype or (startup_candles and min_date.timestamp() >= self.startts):"
+    ],
+    "after": [
+     "if not self.starttype and (startup_candles and min_date.timestamp() >= self.startts):"
+    ],
+    "caught": true,
+    "by": [
+     "test_adjusting_a_copy_leaves_original_unchanged",
+     "test_data_beginning_after_start_moves_start_at_least_by_startup_candles",
+     "test_data_beginning_at_start_moves_start_forward[300-20-1609465200]",
+     "test_data_beginning_at_start_moves_start_forward[3600-30-1609567200]",
+     "test_data_beginning_at_start_moves_start_forward[60-1-1609459260]"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 143,
+    "before": [
+     "if not self.starttype or (startup_candles and min_date.timestamp() >= self.startts):"
+    ],
+    "after": [
+     "if not self.starttype or (startup_candles and min_date.timestamp() > self.startts):"
+    ],
+    "caught": true,
+    "by": [
+     "test_adjusting_a_copy_leaves_original_unchanged",
+     "test_data_beginning_at_start_moves_start_forward[300-20-1609465200]",
+     "test_data_beginning_at_start_moves_start_forward[3600-30-1609567200]",
+     "test_data_beginning_at_start_moves_start_forward[60-1-1609459260]",
+     "test_data_beginning_at_start_moves_start_forward[86400-10-1610323200]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 148,
+    "before": [
+     "self.startts = int(min_date.timestamp() + timeframe_secs * startup_candles)"
+    ],
+    "after": [
+     "self.startts = int(min_date.timestamp() - timeframe_secs * startup_candles)"
+    ],
+    "caught": true,
+    "by": [
+     "test_adjusting_a_copy_leaves_original_unchanged",
+     "test_data_beginning_at_start_moves_start_forward[300-20-1609465200]",
+     "test_data_beginning_at_start_moves_start_forward[3600-30-1609567200]",
+     "test_data_beginning_at_start_moves_start_forward[60-1-1609459260]",
+     "test_data_beginning_at_start_moves_start_forward[86400-10-1610323200]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.copy",
+  "pass": 22,
+  "of": 22,
+  "error": "",
+  "mistakes": []
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.parse_timerange",
+  "pass": 17,
+  "of": 17,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 180,
+    "before": [
+     "return cls(None, None, 0, 0)"
+    ],
+    "after": [
+     "return cls(None, None, 0, 1)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 182,
+    "before": [
+     "if len(parts) != 2 or not any(parts):"
+    ],
+    "after": [
+     "if len(parts) != 3 or not any(parts):"
+    ],
+    "caught": true,
+    "by": [
+     "test_date_formats_as_start[20210115-1610668800]",
+     "test_date_formats_as_start[20210115T1234-1610714040]",
+     "test_date_formats_as_start[20210115T123456-1610714096]",
+     "test_date_formats_as_stop[20210120-1611100800]",
+     "test_date_formats_as_stop[20210120T1234-1611146040]"
+    ]
+   },
+   {
+    "kind": "condition",
+    "line": 191,
+    "before": [
+     "if start > stop > 0:"
+    ],
+    "after": [
+     "if not start > stop > 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_date_formats_as_start[20210115-1610668800]",
+     "test_date_formats_as_start[20210115T1234-1610714040]",
+     "test_date_formats_as_start[20210115T123456-1610714096]",
+     "test_date_formats_as_stop[20210120-1611100800]",
+     "test_date_formats_as_stop[20210120T1234-1611146040]"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 191,
+    "before": [
+     "if start > stop > 0:"
+    ],
+    "after": [
+     "if start > stop > 1:"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.start_fmt",
+  "pass": 10,
+  "of": 10,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 98,
+    "before": [
+     "if (startdt := self.startdt) is not None:"
+    ],
+    "after": [
+     "if not (startdt := self.startdt) is not None:"
+    ],
+    "caught": true,
+    "by": [
+     "test_start_fmt_contains_day_of_month[1623758400-15]",
+     "test_start_fmt_contains_day_of_month[1679572800-23]",
+     "test_start_fmt_describes_start_not_stop",
+     "test_start_fmt_differs_between_consecutive_days",
+     "test_start_fmt_is_string_containing_start_year[1623758400-2021]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.stop_fmt",
+  "pass": 8,
+  "of": 8,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 106,
+    "before": [
+     "if (stopdt := self.stopdt) is not None:"
+    ],
+    "after": [
+     "if not (stopdt := self.stopdt) is not None:"
+    ],
+    "caught": true,
+    "by": [
+     "test_stop_fmt_distinguishes_consecutive_days",
+     "test_stop_fmt_follows_stop_not_start",
+     "test_stop_fmt_shows_year_of_stop_date[1560600000-2019]",
+     "test_stop_fmt_shows_year_of_stop_date[1623758400-2021]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.subtract_start",
+  "pass": 11,
+  "of": 11,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 128,
+    "before": [
+     "if self.startts:"
+    ],
+    "after": [
+     "if not self.startts:"
+    ],
+    "caught": true,
+    "by": [
+     "test_subtract_start_accumulates_over_repeated_calls",
+     "test_subtract_start_does_not_affect_earlier_copy",
+     "test_subtract_start_does_nothing_to_unset_start",
+     "test_subtract_start_leaves_stop_and_types_unchanged",
+     "test_subtract_start_subtracts_seconds_from_startts[1000000-300-999700]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 129,
+    "before": [
+     "self.startts = self.startts - seconds"
+    ],
+    "after": [
+     "self.startts = self.startts + seconds"
+    ],
+    "caught": true,
+    "by": [
+     "test_subtract_start_accumulates_over_repeated_calls",
+     "test_subtract_start_does_not_affect_earlier_copy",
+     "test_subtract_start_leaves_stop_and_types_unchanged",
+     "test_subtract_start_subtracts_seconds_from_startts[1000000-300-999700]",
+     "test_subtract_start_subtracts_seconds_from_startts[1600000000-1-1599999999]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.configuration.timerange.TimeRange.timerange_str",
+  "pass": 18,
+  "of": 20,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 88,
+    "before": [
+     "if (startdt := self.startdt):"
+    ],
+    "after": [
+     "if not (startdt := self.startdt):"
+    ],
+    "caught": true,
+    "by": [
+     "test_constructed_both_dates_at_midnight",
+     "test_constructed_not_aligned_with_seconds",
+     "test_constructed_not_aligned_without_seconds",
+     "test_constructed_start_only",
+     "test_constructed_stop_only"
+    ]
+   },
+   {
+    "kind": "condition",
+    "line": 90,
+    "before": [
+     "if (stopdt := self.stopdt):"
+    ],
+    "after": [
+     "if not (stopdt := self.stopdt):"
+    ],
+    "caught": true,
+    "by": [
+     "test_constructed_both_dates_at_midnight",
+     "test_constructed_not_aligned_with_seconds",
+     "test_constructed_not_aligned_without_seconds",
+     "test_constructed_start_only",
+     "test_constructed_stop_only"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_cagr",
+  "pass": 30,
+  "of": 30,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 302,
+    "before": [
+     "if final_balance < 0 or starting_balance <= 0 or days_passed <= 0:"
+    ],
+    "after": [
+     "if final_balance < 0 or starting_balance <= 0 or days_passed < 0:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 306,
+    "before": [
+     "return (final_balance / starting_balance) ** (1 / (days_passed / 365)) - 1"
+    ],
+    "after": [
+     "return (final_balance / starting_balance) ** (1 / (days_passed / 365)) + 1"
+    ],
+    "caught": true,
+    "by": [
+     "test_annualisation_uses_one_consistent_year_length[100-1000.0-1200.0]",
+     "test_annualisation_uses_one_consistent_year_length[1500-250.0-100.0]",
+     "test_annualisation_uses_one_consistent_year_length[45-10.0-9.0]",
+     "test_annualisation_uses_one_consistent_year_length[730-1000.0-5000.0]",
+     "test_loss_gives_rate_between_minus_one_and_zero[1000]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 306,
+    "before": [
+     "return (final_balance / starting_balance) ** (1 / (days_passed / 365)) - 1"
+    ],
+    "after": [
+     "return (final_balance / starting_balance) ** (1 * (days_passed / 365)) - 1"
+    ],
+    "caught": true,
+    "by": [
+     "test_annualisation_uses_one_consistent_year_length[100-1000.0-1200.0]",
+     "test_annualisation_uses_one_consistent_year_length[1500-250.0-100.0]",
+     "test_annualisation_uses_one_consistent_year_length[45-10.0-9.0]",
+     "test_annualisation_uses_one_consistent_year_length[730-1000.0-5000.0]",
+     "test_constant_growth_rate_is_independent_of_period_length"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 306,
+    "before": [
+     "return (final_balance / starting_balance) ** (1 / (days_passed / 365)) - 1"
+    ],
+    "after": [
+     "return (final_balance / starting_balance) ** (1 / (days_passed * 365)) - 1"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_calmar",
+  "pass": 4,
+  "of": 4,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 551,
+    "before": [
+     "if len(trades) == 0 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "after": [
+     "if len(trades) != 0 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 551,
+    "before": [
+     "if len(trades) == 0 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "after": [
+     "if len(trades) == 1 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 559,
+    "before": [
+     "expected_returns_mean = total_profit / days_period * 100"
+    ],
+    "after": [
+     "expected_returns_mean = total_profit / days_period / 100"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 559,
+    "before": [
+     "expected_returns_mean = total_profit / days_period * 100"
+    ],
+    "after": [
+     "expected_returns_mean = total_profit * days_period * 100"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_calmar_from_balance",
+  "pass": 5,
+  "of": 5,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 592,
+    "before": [
+     "if len(wallet) < 2:"
+    ],
+    "after": [
+     "if len(wallet) < 3:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 597,
+    "before": [
+     "days_period = max(1, (wallet[date_col].iloc[-1] - wallet[date_col].iloc[0]).days)"
+    ],
+    "after": [
+     "days_period = max(2, (wallet[date_col].iloc[-1] - wallet[date_col].iloc[0]).days)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 597,
+    "before": [
+     "days_period = max(1, (wallet[date_col].iloc[-1] - wallet[date_col].iloc[0]).days)"
+    ],
+    "after": [
+     "days_period = max(1, (wallet[date_col].iloc[-2] - wallet[date_col].iloc[0]).days)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 600,
+    "before": [
+     "expected_returns_mean = total_profit / days_period * 100"
+    ],
+    "after": [
+     "expected_returns_mean = total_profit / days_period * 101"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_csum",
+  "pass": 7,
+  "of": 7,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 283,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if not len(trades) == 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_starting_balance_is_zero",
+     "test_empty_trades_raises_value_error",
+     "test_extremes_are_of_running_total_not_single_trades",
+     "test_fractional_profits_and_balance",
+     "test_min_and_max_of_cumulative_profit"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 283,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if len(trades) != 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_starting_balance_is_zero",
+     "test_empty_trades_raises_value_error",
+     "test_extremes_are_of_running_total_not_single_trades",
+     "test_fractional_profits_and_balance",
+     "test_min_and_max_of_cumulative_profit"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 288,
+    "before": [
+     "csum_min = csum_df['sum'].min() + starting_balance"
+    ],
+    "after": [
+     "csum_min = csum_df['sum'].min() - starting_balance"
+    ],
+    "caught": true,
+    "by": [
+     "test_fractional_profits_and_balance",
+     "test_starting_balance_is_added_to_both_results"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 289,
+    "before": [
+     "csum_max = csum_df['sum'].max() + starting_balance"
+    ],
+    "after": [
+     "csum_max = csum_df['sum'].max() - starting_balance"
+    ],
+    "caught": true,
+    "by": [
+     "test_fractional_profits_and_balance",
+     "test_starting_balance_is_added_to_both_results"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_expectancy",
+  "pass": 4,
+  "of": 4,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 330,
+    "before": [
+     "average_win = profit_sum / nb_win_trades if nb_win_trades > 0 else 0"
+    ],
+    "after": [
+     "average_win = profit_sum / nb_win_trades if nb_win_trades >= 0 else 0"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 331,
+    "before": [
+     "average_loss = loss_sum / nb_loss_trades if nb_loss_trades > 0 else 0"
+    ],
+    "after": [
+     "average_loss = loss_sum / nb_loss_trades if nb_loss_trades > 0 else 1"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 338,
+    "before": [
+     "expectancy_ratio = (1 + risk_reward_ratio) * winrate - 1"
+    ],
+    "after": [
+     "expectancy_ratio = (2 + risk_reward_ratio) * winrate - 1"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 338,
+    "before": [
+     "expectancy_ratio = (1 + risk_reward_ratio) * winrate - 1"
+    ],
+    "after": [
+     "expectancy_ratio = (1 + risk_reward_ratio) * winrate - 2"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_market_change",
+  "pass": 13,
+  "of": 13,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 33,
+    "before": [
+     "df1 = df1[df1['date'] >= min_date]"
+    ],
+    "after": [
+     "df1 = df1[df1['date'] > min_date]"
+    ],
+    "caught": true,
+    "by": [
+     "test_min_date_includes_row_on_that_date"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 37,
+    "before": [
+     "start = df1[column].dropna().iloc[0]"
+    ],
+    "after": [
+     "start = df1[column].dropna().iloc[1]"
+    ],
+    "caught": true,
+    "by": [
+     "test_custom_column_is_used",
+     "test_default_column_is_close",
+     "test_leading_and_trailing_nulls_are_skipped",
+     "test_min_date_applies_to_every_pair",
+     "test_min_date_excludes_earlier_rows"
+    ]
+   },
+   {
+    "kind": "condition",
+    "line": 41,
+    "before": [
+     "if not tmp_means:"
+    ],
+    "after": [
+     "if not not tmp_means:"
+    ],
+    "caught": true,
+    "by": [
+     "test_custom_column_is_used",
+     "test_default_column_is_close",
+     "test_leading_and_trailing_nulls_are_skipped",
+     "test_min_date_applies_to_every_pair",
+     "test_min_date_excludes_earlier_rows"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 42,
+    "before": [
+     "return 0.0"
+    ],
+    "after": [
+     "return 1.0"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_max_drawdown",
+  "pass": 8,
+  "of": 8,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 244,
+    "before": [
+     "high_idx = max_drawdown_df.iloc[:idxmin + 1]['high_value'].idxmax()"
+    ],
+    "after": [
+     "high_idx = max_drawdown_df.iloc[:idxmin - 1]['high_value'].idxmax()"
+    ],
+    "caught": true,
+    "by": [
+     "test_relative_false_selects_largest_absolute_drawdown"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 245,
+    "before": [
+     "high_date = profit_results.at[max(high_idx - 1, 0), date_col]"
+    ],
+    "after": [
+     "high_date = profit_results.at[max(high_idx - 2, 0), date_col]"
+    ],
+    "caught": true,
+    "by": [
+     "test_absolute_max_drawdown_amount_dates_and_values",
+     "test_custom_column_names",
+     "test_relative_false_selects_largest_absolute_drawdown",
+     "test_row_order_does_not_change_chronological_result"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 253,
+    "before": [
+     "current_high_date = profit_results.at[max(current_high_idx - 1, 0), date_col]"
+    ],
+    "after": [
+     "current_high_date = profit_results.at[max(current_high_idx + 1, 0), date_col]"
+    ],
+    "caught": true,
+    "by": [
+     "test_current_drawdown",
+     "test_relative_false_selects_largest_absolute_drawdown",
+     "test_relative_true_selects_largest_relative_drawdown"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 257,
+    "before": [
+     "current_drawdown_relative = max_drawdown_df.iloc[-1]['drawdown_relative']"
+    ],
+    "after": [
+     "current_drawdown_relative = max_drawdown_df.iloc[-2]['drawdown_relative']"
+    ],
+    "caught": true,
+    "by": [
+     "test_relative_drawdown_uses_starting_balance"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_max_drawdown_from_balance",
+  "pass": 10,
+  "of": 10,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 525,
+    "before": [
+     "if len(wallet) < 2:"
+    ],
+    "after": [
+     "if not len(wallet) < 2:"
+    ],
+    "caught": true,
+    "by": [
+     "test_custom_column_names",
+     "test_default_selects_largest_absolute_drawdown",
+     "test_drawdown_ending_at_last_snapshot",
+     "test_drawdown_spans_intermediate_recovery[False]",
+     "test_drawdown_spans_intermediate_recovery[True]"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 525,
+    "before": [
+     "if len(wallet) < 2:"
+    ],
+    "after": [
+     "if len(wallet) <= 2:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 525,
+    "before": [
+     "if len(wallet) < 2:"
+    ],
+    "after": [
+     "if len(wallet) < 3:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 529,
+    "before": [
+     "wallet.loc[:, 'total_balance'] = wallet[balance_col].diff().fillna(0.0)"
+    ],
+    "after": [
+     "wallet.loc[:, 'total_balance'] = wallet[balance_col].diff().fillna(1.0)"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_selects_largest_absolute_drawdown",
+     "test_drawdown_ending_at_last_snapshot",
+     "test_drawdown_spans_intermediate_recovery[False]",
+     "test_drawdown_spans_intermediate_recovery[True]",
+     "test_relative_selects_largest_relative_drawdown"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_p_value",
+  "pass": 22,
+  "of": 23,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 656,
+    "before": [
+     "if len(trades) < 2:"
+    ],
+    "after": [
+     "if len(trades) <= 2:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 656,
+    "before": [
+     "if len(trades) < 2:"
+    ],
+    "after": [
+     "if len(trades) < 3:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 659,
+    "before": [
+     "if returns.std() == 0:"
+    ],
+    "after": [
+     "if returns.std() == 1:"
+    ],
+    "caught": true,
+    "by": [
+     "test_zero_variance_returns_one[-10.0-5]",
+     "test_zero_variance_returns_one[0.0-10]",
+     "test_zero_variance_returns_one[10.0-2]",
+     "test_zero_variance_returns_one[10.0-3]"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 661,
+    "before": [
+     "_, p_value = stats.ttest_1samp(returns, popmean=0)"
+    ],
+    "after": [
+     "_, p_value = stats.ttest_1samp(returns, popmean=1)"
+    ],
+    "caught": true,
+    "by": [
+     "test_noisy_near_zero_mean_is_not_significant",
+     "test_zero_mean_gives_two_sided_p_of_one[values0]",
+     "test_zero_mean_gives_two_sided_p_of_one[values1]",
+     "test_zero_mean_gives_two_sided_p_of_one[values2]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_sharpe",
+  "pass": 2,
+  "of": 2,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 468,
+    "before": [
+     "if len(trades) == 0 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "after": [
+     "if len(trades) == 1 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "min and max",
+    "line": 472,
+    "before": [
+     "days_period = max(1, (max_date - min_date).days)"
+    ],
+    "after": [
+     "days_period = min(1, (max_date - min_date).days)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 472,
+    "before": [
+     "days_period = max(1, (max_date - min_date).days)"
+    ],
+    "after": [
+     "days_period = max(2, (max_date - min_date).days)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 472,
+    "before": [
+     "days_period = max(1, (max_date - min_date).days)"
+    ],
+    "after": [
+     "days_period = max(1, (max_date + min_date).days)"
+    ],
+    "caught": true,
+    "by": [
+     "test_returns_float_for_ordinary_trades"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_sharpe_from_balance",
+  "pass": 6,
+  "of": 6,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 495,
+    "before": [
+     "if len(daily_returns) == 0:"
+    ],
+    "after": [
+     "if not len(daily_returns) == 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_consistent_large_gains_give_positive_sharpe",
+     "test_consistent_large_losses_give_negative_sharpe",
+     "test_selected_balance_column_is_used"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 495,
+    "before": [
+     "if len(daily_returns) == 0:"
+    ],
+    "after": [
+     "if len(daily_returns) != 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_consistent_large_gains_give_positive_sharpe",
+     "test_consistent_large_losses_give_negative_sharpe",
+     "test_selected_balance_column_is_used"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 495,
+    "before": [
+     "if len(daily_returns) == 0:"
+    ],
+    "after": [
+     "if len(daily_returns) == 1:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 499,
+    "before": [
+     "up_stdev = daily_returns.std(ddof=0)"
+    ],
+    "after": [
+     "up_stdev = daily_returns.std(ddof=1)"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_sortino",
+  "pass": 4,
+  "of": 4,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 420,
+    "before": [
+     "if len(trades) == 0 or min_date is None or max_date is None or (min_date == max_date):"
+    ],
+    "after": [
+     "if len(trades) == 0 and min_date is None and (max_date is None) and (min_date == max_date):"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 423,
+    "before": [
+     "total_profit = trades['profit_abs'] / starting_balance"
+    ],
+    "after": [
+     "total_profit = trades['profit_abs'] * starting_balance"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "min and max",
+    "line": 424,
+    "before": [
+     "days_period = max(1, (max_date - min_date).days)"
+    ],
+    "after": [
+     "days_period = min(1, (max_date - min_date).days)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 428,
+    "before": [
+     "down_stdev = np.std(trades.loc[trades['profit_abs'] < 0, 'profit_abs'] / starting_balance)"
+    ],
+    "after": [
+     "down_stdev = np.std(trades.loc[trades['profit_abs'] < 0, 'profit_abs'] * starting_balance)"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_sortino_from_balance",
+  "pass": 5,
+  "of": 5,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 448,
+    "before": [
+     "if len(daily_returns) == 0:"
+    ],
+    "after": [
+     "if len(daily_returns) != 0:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 448,
+    "before": [
+     "if len(daily_returns) == 0:"
+    ],
+    "after": [
+     "if len(daily_returns) == 1:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 449,
+    "before": [
+     "return 0.0"
+    ],
+    "after": [
+     "return 1.0"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 452,
+    "before": [
+     "downside_returns = daily_returns[daily_returns < 0]"
+    ],
+    "after": [
+     "downside_returns = daily_returns[daily_returns < 1]"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_sqn",
+  "pass": 3,
+  "of": 3,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 625,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if not len(trades) == 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_result_takes_number_of_trades_into_account",
+     "test_result_takes_standard_deviation_into_account"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 635,
+    "before": [
+     "if profits_std != 0 and (not np.isnan(profits_std)):"
+    ],
+    "after": [
+     "if profits_std == 0 and (not np.isnan(profits_std)):"
+    ],
+    "caught": true,
+    "by": [
+     "test_result_takes_number_of_trades_into_account",
+     "test_result_takes_standard_deviation_into_account"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 636,
+    "before": [
+     "sqn = math.sqrt(number_of_trades) * (average_profits / profits_std)"
+    ],
+    "after": [
+     "sqn = math.sqrt(number_of_trades) * (average_profits * profits_std)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 641,
+    "before": [
+     "return round(sqn, 4)"
+    ],
+    "after": [
+     "return round(sqn, 5)"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.calculate_underwater",
+  "pass": 1,
+  "of": 8,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 183,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if not len(trades) == 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_empty_trades_raise_value_error"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 183,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if len(trades) != 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_empty_trades_raise_value_error"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 183,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if len(trades) == 1:"
+    ],
+    "caught": true,
+    "by": [
+     "test_empty_trades_raise_value_error"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 185,
+    "before": [
+     "profit_results = trades.sort_values(date_col).reset_index(drop=True)"
+    ],
+    "after": [
+     "profit_results = trades.sort_values(date_col).reset_index(drop=False)"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.combine_dataframes_by_column",
+  "pass": 6,
+  "of": 6,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 56,
+    "before": [
+     "if not data:"
+    ],
+    "after": [
+     "if not not data:"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_column_is_close_and_renamed_to_keys",
+     "test_many_pairs_keep_their_own_values",
+     "test_selected_column_is_used[open-expected_a0-expected_b0]",
+     "test_selected_column_is_used[volume-expected_a1-expected_b1]",
+     "test_single_pair"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 59,
+    "before": [
+     "df_comb = pd.concat([data[pair].set_index('date').rename({column: pair}, axis=1)[pair] for pair in data], axis=1)"
+    ],
+    "after": [
+     "df_comb = pd.concat([data[pair].set_index('date').rename({column: pair}, axis=2)[pair] for pair in data], axis=1)"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_column_is_close_and_renamed_to_keys",
+     "test_many_pairs_keep_their_own_values",
+     "test_selected_column_is_used[open-expected_a0-expected_b0]",
+     "test_selected_column_is_used[volume-expected_a1-expected_b1]",
+     "test_single_pair"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 59,
+    "before": [
+     "df_comb = pd.concat([data[pair].set_index('date').rename({column: pair}, axis=1)[pair] for pair in data], axis=1)"
+    ],
+    "after": [
+     "df_comb = pd.concat([data[pair].set_index('date').rename({column: pair}, axis=1)[pair] for pair in data], axis=2)"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_column_is_close_and_renamed_to_keys",
+     "test_many_pairs_keep_their_own_values",
+     "test_selected_column_is_used[open-expected_a0-expected_b0]",
+     "test_selected_column_is_used[volume-expected_a1-expected_b1]",
+     "test_single_pair"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.combine_dataframes_with_mean",
+  "pass": 7,
+  "of": 7,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 100,
+    "before": [
+     "return pd.concat([df_comb, df_comb.mean(axis=1).rename('mean')], axis=1)"
+    ],
+    "after": [
+     "return pd.concat([df_comb, df_comb.mean(axis=2).rename('mean')], axis=1)"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_column_is_close",
+     "test_explicit_column_is_used",
+     "test_mean_is_row_wise_mean_of_all_pairs",
+     "test_negative_and_fractional_values",
+     "test_returns_dataframe_with_pair_columns_and_mean"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 100,
+    "before": [
+     "return pd.concat([df_comb, df_comb.mean(axis=1).rename('mean')], axis=1)"
+    ],
+    "after": [
+     "return pd.concat([df_comb, df_comb.mean(axis=1).rename('mean')], axis=2)"
+    ],
+    "caught": true,
+    "by": [
+     "test_default_column_is_close",
+     "test_explicit_column_is_used",
+     "test_mean_is_row_wise_mean_of_all_pairs",
+     "test_negative_and_fractional_values",
+     "test_returns_dataframe_with_pair_columns_and_mean"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.combined_dataframes_with_rel_mean",
+  "pass": 3,
+  "of": 7,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 77,
+    "before": [
+     "df_comb = df_comb.iloc[(df_comb.index >= fromdt) & (df_comb.index < todt)]"
+    ],
+    "after": [
+     "df_comb = df_comb.iloc[(df_comb.index >= fromdt) & (df_comb.index <= todt)]"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 80,
+    "before": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=1), 'rel_mean': df_comb.pct_change().mean(axis=1).fillna(0).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "after": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=2), 'rel_mean': df_comb.pct_change().mean(axis=1).fillna(0).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "caught": true,
+    "by": [
+     "test_mean_is_mean_of_all_pairs",
+     "test_returns_dataframe_with_one_row_per_date"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 81,
+    "before": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=1), 'rel_mean': df_comb.pct_change().mean(axis=1).fillna(0).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "after": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=1), 'rel_mean': df_comb.pct_change().mean(axis=2).fillna(0).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "caught": true,
+    "by": [
+     "test_mean_is_mean_of_all_pairs",
+     "test_returns_dataframe_with_one_row_per_date"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 81,
+    "before": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=1), 'rel_mean': df_comb.pct_change().mean(axis=1).fillna(0).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "after": [
+     "return pd.DataFrame({'mean': df_comb.mean(axis=1), 'rel_mean': df_comb.pct_change().mean(axis=1).fillna(1).cumsum(), 'count': df_comb.count(axis=1)})"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.data.metrics.create_cum_profit",
+  "pass": 8,
+  "of": 9,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 115,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if not len(trades) == 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_adds_exactly_one_column_and_keeps_data",
+     "test_cumulative_sum_of_profits_and_losses",
+     "test_empty_trades_raises_value_error",
+     "test_hourly_timeframe",
+     "test_multiple_trades_at_same_time_are_summed"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 115,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if len(trades) != 0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_adds_exactly_one_column_and_keeps_data",
+     "test_cumulative_sum_of_profits_and_losses",
+     "test_empty_trades_raises_value_error",
+     "test_hourly_timeframe",
+     "test_multiple_trades_at_same_time_are_summed"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 115,
+    "before": [
+     "if len(trades) == 0:"
+    ],
+    "after": [
+     "if len(trades) == 1:"
+    ],
+    "caught": true,
+    "by": [
+     "test_adds_exactly_one_column_and_keeps_data",
+     "test_empty_trades_raises_value_error",
+     "test_uses_requested_column_name"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 126,
+    "before": [
+     "df.loc[df.iloc[0].name, col_name] = 0"
+    ],
+    "after": [
+     "df.loc[df.iloc[0].name, col_name] = 1"
+    ],
+    "caught": true,
+    "by": [
+     "test_cumulative_sum_of_profits_and_losses",
+     "test_hourly_timeframe",
+     "test_multiple_trades_at_same_time_are_summed",
+     "test_trades_inside_candles_are_included_in_later_rows",
+     "test_unsorted_trades_accumulate_by_close_date"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.adjust_min_max_rates",
+  "pass": 8,
+  "of": 8,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "min and max",
+    "line": 782,
+    "before": [
+     "self.max_rate = max(current_price, self.max_rate or self.open_rate)"
+    ],
+    "after": [
+     "self.max_rate = min(current_price, self.max_rate or self.open_rate)"
+    ],
+    "caught": true,
+    "by": [
+     "test_first_observation_sets_both_extremes",
+     "test_new_high_and_new_low_update_both",
+     "test_only_maximum_moves",
+     "test_only_minimum_moves",
+     "test_prices_inside_range_leave_extremes_unchanged"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 782,
+    "before": [
+     "self.max_rate = max(current_price, self.max_rate or self.open_rate)"
+    ],
+    "after": [
+     "self.max_rate = max(current_price, self.max_rate and self.open_rate)"
+    ],
+    "caught": true,
+    "by": [
+     "test_first_observation_sets_both_extremes",
+     "test_only_minimum_moves",
+     "test_prices_inside_range_leave_extremes_unchanged",
+     "test_sequence_tracks_running_extremes[False]",
+     "test_sequence_tracks_running_extremes[True]"
+    ]
+   },
+   {
+    "kind": "min and max",
+    "line": 783,
+    "before": [
+     "self.min_rate = min(current_price_low, self.min_rate or self.open_rate)"
+    ],
+    "after": [
+     "self.min_rate = max(current_price_low, self.min_rate or self.open_rate)"
+    ],
+    "caught": true,
+    "by": [
+     "test_first_observation_sets_both_extremes",
+     "test_new_high_and_new_low_update_both",
+     "test_only_maximum_moves",
+     "test_only_minimum_moves",
+     "test_prices_inside_range_leave_extremes_unchanged"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 783,
+    "before": [
+     "self.min_rate = min(current_price_low, self.min_rate or self.open_rate)"
+    ],
+    "after": [
+     "self.min_rate = min(current_price_low, self.min_rate and self.open_rate)"
+    ],
+    "caught": true,
+    "by": [
+     "test_first_observation_sets_both_extremes",
+     "test_only_maximum_moves",
+     "test_prices_inside_range_leave_extremes_unchanged",
+     "test_same_price_for_high_and_low",
+     "test_sequence_tracks_running_extremes[False]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.adjust_stop_loss",
+  "pass": 16,
+  "of": 16,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 827,
+    "before": [
+     "if stoploss is None or (initial and (not (self.stop_loss is None or self.stop_loss == 0))):"
+    ],
+    "after": [
+     "if not (stoploss is None or (initial and (not (self.stop_loss is None or self.stop_loss == 0)))):"
+    ],
+    "caught": true,
+    "by": [
+     "test_initial_sets_stop_above_current_price_for_short",
+     "test_initial_sets_stop_below_current_price_for_long[100.0--0.05-95.0]",
+     "test_initial_sets_stop_below_current_price_for_long[200.0--0.1-180.0]",
+     "test_initial_sets_stop_below_current_price_for_long[50.0--0.2-40.0]",
+     "test_initial_skips_when_stop_already_set_long[150.0]"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 831,
+    "before": [
+     "leverage = self.leverage or 1.0"
+    ],
+    "after": [
+     "leverage = self.leverage or 2.0"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 835,
+    "before": [
+     "new_loss = float(current_price * (1 - abs(stoploss / leverage)))"
+    ],
+    "after": [
+     "new_loss = float(current_price / (1 - abs(stoploss / leverage)))"
+    ],
+    "caught": true,
+    "by": [
+     "test_initial_sets_stop_below_current_price_for_long[100.0--0.05-95.0]",
+     "test_initial_sets_stop_below_current_price_for_long[200.0--0.1-180.0]",
+     "test_initial_sets_stop_below_current_price_for_long[50.0--0.2-40.0]",
+     "test_initial_skips_when_stop_already_set_long[150.0]",
+     "test_initial_skips_when_stop_already_set_long[50.0]"
+    ]
+   },
+   {
+    "kind": "condition",
+    "line": 868,
+    "before": [
+     "if not allow_refresh:"
+    ],
+    "after": [
+     "if not not allow_refresh:"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calc_close_rate_for_roi",
+  "pass": 67,
+  "of": 67,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1238,
+    "before": [
+     "s = -1.0 if self.is_short else 1.0"
+    ],
+    "after": [
+     "s = -1.0 if not self.is_short else 1.0"
+    ],
+    "caught": true,
+    "by": [
+     "test_long_rate_increases_with_target_roi",
+     "test_round_trip_different_price_scales[2e-05-1000000.0]",
+     "test_round_trip_different_price_scales[50000.0-0.01]",
+     "test_round_trip_futures[False-1.0--0.05]",
+     "test_round_trip_futures[False-1.0--0.2]"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 1239,
+    "before": [
+     "adj = 1.0 + deleveraged_roi / s"
+    ],
+    "after": [
+     "adj = 2.0 + deleveraged_roi / s"
+    ],
+    "caught": true,
+    "by": [
+     "test_round_trip_different_price_scales[2e-05-1000000.0]",
+     "test_round_trip_different_price_scales[50000.0-0.01]",
+     "test_round_trip_futures[False-1.0--0.05]",
+     "test_round_trip_futures[False-1.0--0.2]",
+     "test_round_trip_futures[False-1.0-0.05]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 1240,
+    "before": [
+     "return (adj * open_value - beta) / alpha"
+    ],
+    "after": [
+     "return (adj * open_value + beta) / alpha"
+    ],
+    "caught": true,
+    "by": [
+     "test_round_trip_futures_with_funding_fees[False--3.0]",
+     "test_round_trip_futures_with_funding_fees[False-3.0]",
+     "test_round_trip_futures_with_funding_fees[True--3.0]",
+     "test_round_trip_futures_with_funding_fees[True-3.0]",
+     "test_round_trip_margin_with_interest[False--0.1]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 1240,
+    "before": [
+     "return (adj * open_value - beta) / alpha"
+    ],
+    "after": [
+     "return (adj / open_value - beta) / alpha"
+    ],
+    "caught": true,
+    "by": [
+     "test_long_break_even_covers_fees",
+     "test_round_trip_different_price_scales[2e-05-1000000.0]",
+     "test_round_trip_different_price_scales[50000.0-0.01]",
+     "test_round_trip_futures[False-1.0--0.05]",
+     "test_round_trip_futures[False-1.0--0.2]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calc_close_trade_value",
+  "pass": 15,
+  "of": 15,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 1083,
+    "before": [
+     "if rate is None and (not self.close_rate):"
+    ],
+    "after": [
+     "if rate is None or not self.close_rate:"
+    ],
+    "caught": true,
+    "by": [
+     "test_amount_none_uses_trade_amount",
+     "test_explicit_amount_overrides_trade_amount",
+     "test_futures_long_without_funding_fees",
+     "test_futures_short_adds_close_fee_to_buyback_cost",
+     "test_margin_long_with_zero_interest"
+    ]
+   },
+   {
+    "kind": "compare",
+    "line": 1102,
+    "before": [
+     "elif trading_mode == TradingMode.FUTURES:"
+    ],
+    "after": [
+     "elif trading_mode != TradingMode.FUTURES:"
+    ],
+    "caught": true,
+    "by": [
+     "test_futures_long_without_funding_fees",
+     "test_futures_short_adds_close_fee_to_buyback_cost"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 1103,
+    "before": [
+     "funding_fees = self.funding_fees or 0.0"
+    ],
+    "after": [
+     "funding_fees = self.funding_fees or 1.0"
+    ],
+    "caught": true,
+    "by": [
+     "test_futures_long_without_funding_fees",
+     "test_futures_short_adds_close_fee_to_buyback_cost"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 1107,
+    "before": [
+     "return float(self._calc_base_close(amount1, rate, self.fee_close)) - funding_fees"
+    ],
+    "after": [
+     "return float(self._calc_base_close(amount1, rate, self.fee_close)) + funding_fees"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calc_profit",
+  "pass": 22,
+  "of": 22,
+  "error": "",
+  "mistakes": []
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calc_profit_ratio",
+  "pass": 21,
+  "of": 21,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1203,
+    "before": [
+     "if open_trade_value == 0.0:"
+    ],
+    "after": [
+     "if not open_trade_value == 0.0:"
+    ],
+    "caught": true,
+    "by": [
+     "test_each_fee_reduces_ratio[make_short-fee_close]",
+     "test_each_fee_reduces_ratio[make_short-fee_open]",
+     "test_each_fee_reduces_ratio[make_trade-fee_close]",
+     "test_each_fee_reduces_ratio[make_trade-fee_open]",
+     "test_long_ratio_increases_with_rate"
+    ]
+   },
+   {
+    "kind": "condition",
+    "line": 1206,
+    "before": [
+     "elif self.is_short:"
+    ],
+    "after": [
+     "elif not self.is_short:"
+    ],
+    "caught": true,
+    "by": [
+     "test_each_fee_reduces_ratio[make_short-fee_close]",
+     "test_each_fee_reduces_ratio[make_short-fee_open]",
+     "test_each_fee_reduces_ratio[make_trade-fee_close]",
+     "test_each_fee_reduces_ratio[make_trade-fee_open]",
+     "test_long_ratio_increases_with_rate"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 1207,
+    "before": [
+     "profit_ratio = (1 - close_trade_value / open_trade_value) * self.leverage"
+    ],
+    "after": [
+     "profit_ratio = (2 - close_trade_value / open_trade_value) * self.leverage"
+    ],
+    "caught": true,
+    "by": [
+     "test_short_sign_is_opposite_to_price",
+     "test_unchanged_price_with_fees_is_a_loss[make_short]",
+     "test_unchanged_price_without_fees_is_zero[make_short]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 1209,
+    "before": [
+     "profit_ratio = (close_trade_value / open_trade_value - 1) * self.leverage"
+    ],
+    "after": [
+     "profit_ratio = (close_trade_value / open_trade_value - 1) / self.leverage"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calculate_interest",
+  "pass": 11,
+  "of": 11,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 1054,
+    "before": [
+     "if self.trading_mode != TradingMode.MARGIN or self.has_no_leverage:"
+    ],
+    "after": [
+     "if self.trading_mode == TradingMode.MARGIN or self.has_no_leverage:"
+    ],
+    "caught": true,
+    "by": [
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-3.0-binance]"
+    ]
+   },
+   {
+    "kind": "operator",
+    "line": 1058,
+    "before": [
+     "now = (self.close_date or datetime.now(UTC)).replace(tzinfo=None)"
+    ],
+    "after": [
+     "now = (self.close_date and datetime.now(UTC)).replace(tzinfo=None)"
+    ],
+    "caught": true,
+    "by": [
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-3.0-binance]"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 1059,
+    "before": [
+     "sec_per_hour = FtPrecise(3600)"
+    ],
+    "after": [
+     "sec_per_hour = FtPrecise(3601)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 1060,
+    "before": [
+     "total_seconds = FtPrecise((now - open_date).total_seconds())"
+    ],
+    "after": [
+     "total_seconds = FtPrecise((now + open_date).total_seconds())"
+    ],
+    "caught": true,
+    "by": [
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[False-3.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-binance]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-1.0-kraken]",
+     "test_borrowing_on_margin_accrues_positive_interest[True-3.0-binance]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.calculate_profit",
+  "pass": 16,
+  "of": 16,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 1147,
+    "before": [
+     "open_trade_value = self._calc_open_trade_value(amount or self.amount, open_rate or self.open_rate)"
+    ],
+    "after": [
+     "open_trade_value = self._calc_open_trade_value(amount and self.amount, open_rate or self.open_rate)"
+    ],
+    "caught": true,
+    "by": [
+     "test_explicit_amount_and_open_rate",
+     "test_explicit_amount_uses_trade_open_rate",
+     "test_explicit_open_rate_uses_trade_amount"
+    ]
+   },
+   {
+    "kind": "constant",
+    "line": 1167,
+    "before": [
+     "max_stake = self.max_stake_amount * (1 - self.fee_open if self.is_short else 1 + self.fee_open)"
+    ],
+    "after": [
+     "max_stake = self.max_stake_amount * (2 - self.fee_open if self.is_short else 1 + self.fee_open)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 1167,
+    "before": [
+     "max_stake = self.max_stake_amount * (1 - self.fee_open if self.is_short else 1 + self.fee_open)"
+    ],
+    "after": [
+     "max_stake = self.max_stake_amount * (1 - self.fee_open if self.is_short else 2 + self.fee_open)"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 1173,
+    "before": [
+     "profit_abs = round(profit_abs, 8)"
+    ],
+    "after": [
+     "profit_abs = round(profit_abs, 9)"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.set_liquidation_price",
+  "pass": 6,
+  "of": 8,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 790,
+    "before": [
+     "if liquidation_price is None:"
+    ],
+    "after": [
+     "if not liquidation_price is None:"
+    ],
+    "caught": true,
+    "by": [
+     "test_liquidation_price_can_be_updated[False-90.0-81.0-85.0]",
+     "test_liquidation_price_can_be_updated[True-110.0-119.0-115.0]",
+     "test_sets_liquidation_price[False-90.0-81.0]",
+     "test_sets_liquidation_price[True-110.0-119.0]"
+    ]
+   }
+  ]
+ },
+ {
+  "function": "freqtrade.persistence.trade_model.LocalTrade.stoploss_reinitialization",
+  "pass": 0,
+  "of": 6,
+  "error": "",
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1578,
+    "before": [
+     "if not trade.is_stop_loss_trailing and trade.initial_stop_loss_pct != desired_stoploss:"
+    ],
+    "after": [
+     "if not (not trade.is_stop_loss_trailing and trade.initial_stop_loss_pct != desired_stoploss):"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "operator",
+    "line": 1578,
+    "before": [
+     "if not trade.is_stop_loss_trailing and trade.initial_stop_loss_pct != desired_stoploss:"
+    ],
+    "after": [
+     "if not trade.is_stop_loss_trailing or trade.initial_stop_loss_pct != desired_stoploss:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "compare",
+    "line": 1578,
+    "before": [
+     "if not trade.is_stop_loss_trailing and trade.initial_stop_loss_pct != desired_stoploss:"
+    ],
+    "after": [
+     "if not trade.is_stop_loss_trailing and trade.initial_stop_loss_pct == desired_stoploss:"
+    ],
+    "caught": false,
+    "by": []
+   },
+   {
+    "kind": "constant",
+    "line": 1583,
+    "before": [
+     "trade.stop_loss = 0.0"
+    ],
+    "after": [
+     "trade.stop_loss = 1.0"
+    ],
+    "caught": false,
+    "by": []
+   }
+  ]
+ }
+]

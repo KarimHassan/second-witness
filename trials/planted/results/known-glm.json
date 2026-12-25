@@ -1,0 +1,184 @@
+{
+ "freqtrade.configuration.timerange.TimeRange.adjust_start_if_necessary": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.configuration.timerange.TimeRange.parse_timerange": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.configuration.timerange.TimeRange.start_fmt": [
+  "breaks"
+ ],
+ "freqtrade.configuration.timerange.TimeRange.stop_fmt": [
+  "breaks"
+ ],
+ "freqtrade.configuration.timerange.TimeRange.subtract_start": [
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.configuration.timerange.TimeRange.timerange_str": [
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_cagr": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_calmar": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_calmar_from_balance": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_csum": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_expectancy": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_market_change": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_max_drawdown": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_max_drawdown_from_balance": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_p_value": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_sharpe": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_sharpe_from_balance": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_sortino": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_sortino_from_balance": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.calculate_sqn": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.calculate_underwater": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "freqtrade.data.metrics.combine_dataframes_by_column": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.combine_dataframes_with_mean": [
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.data.metrics.combined_dataframes_with_rel_mean": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.data.metrics.create_cum_profit": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.adjust_min_max_rates": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.adjust_stop_loss": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.calc_close_rate_for_roi": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.calc_close_trade_value": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.calc_profit_ratio": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.calculate_interest": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.calculate_profit": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "freqtrade.persistence.trade_model.LocalTrade.set_liquidation_price": [
+  "breaks"
+ ]
+}
