@@ -37,3 +37,31 @@ disputed. The present method has 58 right and none wrong.
 ```bash
 python trials/across/measure.py pyet
 ```
+
+## Result: not kept
+
+```bash
+python trials/across/measure.py scores full 2 jaccard mean 0.1
+```
+
+| On scores | Right pairs | Wrong pairs |
+|---|---|---|
+| present method | 37 | 0 |
+| chosen method | 57 | 12 (17 %) |
+
+It finds more than half as many again, but the limit for wrong pairs was 5 %. So the
+present method stays. The other settings were not tried on scores, since picking one there
+would use up the test.
+
+Seven of the twelve wrong pairs come from one remark on `multiplicative_bias`, joined to a
+group on missing values. Two more join questions about weights, and three join remarks
+about the words "absolute error".
+
+The two models agreed less on scores than on pyet. In its list of open questions they
+agreed on 149 pairs that belong together and disagreed on 105, most of all on how far the
+questions about missing values are one question. No method can score better than that
+line is drawn.
+
+What remains true for a reader: a group in the report can be trusted more than its
+absence. The same question may stand under other functions as well. `SKILL.md` now tells
+the assistant that reads the report to look for them.

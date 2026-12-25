@@ -159,7 +159,9 @@ right, and 7 of the 15 named only once ([trials/repeats](trials/repeats/README.m
 From 0.5.1 a test that is itself wrong Python, such as a helper called with an argument it
 does not take, is listed apart and not counted as a disagreement. From 0.5.2 a remark made of three
 or more functions stands in one place, "Said of several functions", because one correction
-may settle them all.
+may settle them all. The groups are made by shared words and miss some. A method that
+found more also joined too many different points, so it was dropped
+([trials/across](trials/across/README.md)).
 
 The tests call the functions for real. Leave out functions that delete files, write
 settings or use the network: scan one module's file, or use `--match`.
