@@ -143,7 +143,7 @@ results with it and without.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.10.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.10.1. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -226,6 +226,11 @@ comes out near 0 where the documentation promises 1.
 functions drawn at random, 37 could be checked. A script then planted small mistakes: 46 of the 52 that
 two other models agreed were against the documentation were caught (88 %), and few of those the
 documentation does not rule out. Clear documentation is what the tool lives on.
+
+On a second application, [an energy planner](trials/properties/README.md), it did much worse: 31 % of all
+planted mistakes, against 60 % on the first. Many functions there take large objects
+that cannot be built from the signature and the documentation. Two changes meant to help gave too little or too many false alarms, and were
+dropped. Expect most from functions that take numbers, arrays and tables.
 
 It does not see async functions, functions without documentation, methods of a class whose
 `__init__` is in another file, or a change in another file. A method that needs a database or a
