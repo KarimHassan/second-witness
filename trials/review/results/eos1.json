@@ -1,0 +1,1344 @@
+{
+ "eos/1": {
+  "test_idle_appliance_uses_no_energy_in_any_slot": [
+   "wrong",
+   "Zeros follow logically, but MagicMock appliance objects are unsupported; correct code may read run-in-progress energy from them."
+  ],
+  "test_other_appliance_cycle_is_not_counted": [
+   "wrong",
+   "Isolation is sound, but mocked params, schedules and inputs may break correct code that reads their undocumented fields."
+  ],
+  "test_plan_is_not_modified": [
+   "wrong",
+   "Non-mutation is only implied, and the call relies on MagicMock appliance objects that correct code may not tolerate."
+  ],
+  "test_several_unused_cycles_use_no_energy": [
+   "wrong",
+   "-1 means not run, but MagicMock inputs could make correct code fail when reading run-in-progress data."
+  ]
+ },
+ "eos/2": {
+  "test_batteries_come_before_vehicles": [
+   "wrong",
+   "Stand-in invents initial_soc_wh; StorageParams documents capacity_wh and initial_soc_pct, so correct code fails."
+  ],
+  "test_batteries_only": [
+   "wrong",
+   "Fake storages lack capacity_wh and initial_soc_pct; the initial_soc_wh attribute doesn't exist."
+  ],
+  "test_fractional_watt_hours_are_not_truncated": [
+   "wrong",
+   "Uses nonexistent initial_soc_wh; Wh must derive from capacity_wh and initial_soc_pct."
+  ],
+  "test_order_within_each_group_is_preserved": [
+   "wrong",
+   "Ordering expectation is reasonable, but stand-in storages don't match documented StorageParams fields."
+  ],
+  "test_returns_numpy_array_with_one_entry_per_storage": [
+   "wrong",
+   "Array shape is supported, but stand-in storages lack the documented capacity and SoC percent fields."
+  ],
+  "test_vehicles_only": [
+   "wrong",
+   "Vehicles are StorageParams without initial_soc_wh; the stand-in misrepresents the documented class."
+  ]
+ },
+ "eos/4": {
+  "test_equal_values": [
+   "wrong",
+   "`_build` finds three heat candidates (max, min, operating points), so fails before calling `max_heat_w`."
+  ],
+  "test_finds_the_maximum_at_any_position": [
+   "wrong",
+   "Helper matches `thermal_max_points`, `thermal_min_points` and `operating_points`; `len(found) != 1` always fails."
+  ],
+  "test_fractional_values_are_not_rounded": [
+   "wrong",
+   "Arithmetic is right, but `_build` cannot construct any profile from the documented three heat fields."
+  ],
+  "test_many_points_match_numpy_maximum": [
+   "wrong",
+   "Expected maximum is sound, but the helper's single-heat-field assumption contradicts the documented class."
+  ],
+  "test_result_is_a_finite_number": [
+   "wrong",
+   "4000 is correct, but `_build` calls `pytest.fail` because three candidate fields exist."
+  ],
+  "test_returns_largest_value_of_the_map": [
+   "wrong",
+   "6000 is correct, but the helper fails on the documented class before testing anything."
+  ],
+  "test_single_operating_point": [
+   "wrong",
+   "`_build` fails with three candidates; it never chooses `operating_points` or a maximum map."
+  ]
+ },
+ "eos/5": {
+  "test_no_interpolation_returns_none_outside_curve_even_with_clamp": [
+   "backed",
+   "Method and NONE docs both say non-breakpoints yield None; 0.125 and 2.0 aren't breakpoints."
+  ]
+ },
+ "eos/6": {
+  "test_battery_order_does_not_matter": [
+   "wrong",
+   "Helper omits `max_soc_pct` and `initial_soc_pct`, so `storage` always fails setup: no ceiling field found."
+  ],
+  "test_excess_is_not_offset_by_headroom_of_another_battery": [
+   "wrong",
+   "Arithmetic gives 13000, but `storage` fails first because `max_soc_pct` isn't in `FIELD_NAMES`."
+  ],
+  "test_excess_of_each_battery_is_summed": [
+   "wrong",
+   "Arithmetic gives 15000, but helper never maps `max_soc_pct` or `initial_soc_pct`, so setup fails."
+  ],
+  "test_several_batteries_all_below_ceiling": [
+   "wrong",
+   "Arithmetic gives 12000, but helper uses nonexistent field names and fails before calling the function."
+  ],
+  "test_single_battery_above_ceiling_adds_excess": [
+   "wrong",
+   "Arithmetic gives 9500, but `storage` calls `pytest.fail` since no documented ceiling field is mapped."
+  ],
+  "test_single_battery_below_ceiling_returns_ceiling": [
+   "wrong",
+   "Arithmetic gives 8000, but `storage` cannot set the documented percent fields, so setup fails."
+  ]
+ },
+ "eos/7": {
+  "test_constant_efficiency": [
+   "backed",
+   "500 \u00d7 0.9 = 450, directly satisfying the documented equation with load as a/rated_wh."
+  ],
+  "test_each_piece_of_multi_point_curve": [
+   "backed",
+   "Arithmetic gives 140, 651 and 1425; quadratic pieces imply linear interpolation, and each solution is unique."
+  ],
+  "test_falling_efficiency_takes_smaller_root": [
+   "backed",
+   "Roots are 400 and 9100; the documentation says the smallest consistent value is returned."
+  ],
+  "test_inverter_index_selects_curve": [
+   "backed",
+   "The inverter argument selects a row; 360/0.9 = 400 and 360/0.8 = 450."
+  ],
+  "test_points_excludes_padding": [
+   "backed",
+   "The name points indicates the valid point count; 500 \u00d7 0.85 = 425."
+  ],
+  "test_rising_efficiency_solves_quadratic": [
+   "backed",
+   "At load 0.5 efficiency is 0.85, and 500 \u00d7 0.85 = 425."
+  ],
+  "test_round_trip_satisfies_defining_equation": [
+   "backed",
+   "a \u00d7 efficiency rises strictly on every piece, so each solution is unique and satisfies the equation."
+  ],
+  "test_scales_with_rated_energy": [
+   "backed",
+   "Load is 2000/4000 = 0.5, efficiency 0.85, giving 1700."
+  ],
+  "test_smallest_solution_across_pieces": [
+   "backed",
+   "Valid solutions are 450 and about 930; the documentation requires the smallest."
+  ],
+  "test_smallest_solution_within_one_piece": [
+   "backed",
+   "Both roots, 0.561 and 0.772, lie on piece two; the smaller is expected."
+  ]
+ },
+ "eos/10": {
+  "test_battery_without_reserve_is_all_zero_when_another_has_one": [
+   "wrong",
+   "Reserves come from settings.reserve_targets; Objective gets no settings, so expect empty, not 25 zeros."
+  ],
+  "test_configured_reserve_appears_in_result": [
+   "wrong",
+   "No ObjectiveSettings passed; defaults have no targets, so build_problem alone cannot configure a positive reserve."
+  ],
+  "test_emptiness_agrees_with_has_reserve": [
+   "wrong",
+   "Cases {0} and {1} expect reserves, but Objective receives no reserve_targets; defaults have none."
+  ],
+  "test_empty_when_no_battery_has_a_reserve": [
+   "backed",
+   "Documented: empty without reserves; default settings have no targets. Helper still needs completing."
+  ],
+  "test_repeated_calls_return_the_same_values": [
+   "backed",
+   "A read of unchanged, once-prepared data should repeat. Needs helper completed; empty results also pass."
+  ],
+  "test_reserve_has_one_value_per_slot_start_and_one_after_last": [
+   "wrong",
+   "n+1 is documented, but without reserve_targets in settings the result should be empty."
+  ],
+  "test_reserve_is_finite_and_not_negative": [
+   "backed",
+   "A reserve energy, zero where none applies, should be finite and non-negative. Helper needs completing."
+  ]
+ },
+ "eos/12": {
+  "test_constant_efficiency": [
+   "backed",
+   "Constant 0.9 efficiency gives a = dc/0.9: 500, 100 and 800, following the documented equation."
+  ],
+  "test_each_piece_of_multi_point_curve": [
+   "backed",
+   "Quadratic pieces imply linear interpolation; 70, 325.5 and 712.5 check out, each with a unique solution."
+  ],
+  "test_inverter_index_selects_its_curve": [
+   "backed",
+   "The inverter argument selects a curve; 400/0.95 is correct, and both natural array layouts are handled."
+  ],
+  "test_only_solution_lies_on_a_later_piece": [
+   "backed",
+   "Root 684.4 is valid; earlier pieces peak at 361.25, not the commented 360, without affecting the result."
+  ],
+  "test_rated_energy_scales_the_load_ratio": [
+   "backed",
+   "Load 1750/5000 = 0.35 gives efficiency 0.93, and 1750 \u00d7 0.93 = 1627.5."
+  ],
+  "test_round_trip_satisfies_defining_equation": [
+   "backed",
+   "Inputs lie within the curve and a \u00d7 efficiency increases, so each solution is unique."
+  ],
+  "test_single_linear_piece_falling_efficiency": [
+   "backed",
+   "At a = 500, efficiency is 0.90, giving 450; this is the only solution within the curve."
+  ],
+  "test_single_linear_piece_rising_efficiency": [
+   "backed",
+   "At a = 500, efficiency is 0.85, giving 425, as the documented equation requires."
+  ],
+  "test_smallest_of_solutions_on_different_pieces": [
+   "backed",
+   "First-piece roots 366.67 and 388.89 are valid and smallest, matching the documented smallest-value rule."
+  ],
+  "test_smallest_of_two_roots_within_one_piece": [
+   "backed",
+   "Roots 400 and 800 both lie on the second piece; documentation says return the smallest."
+  ],
+  "test_solution_at_interior_knot": [
+   "backed",
+   "200 \u00d7 0.9 = 180 and 500 \u00d7 0.96 = 480, both unique solutions at knots."
+  ]
+ },
+ "eos/13": {
+  "test_appliances_add_up": [
+   "wrong",
+   "make_input requires consumption_wh, but AppliancePlanInput has model, runs, separation; setup fails."
+  ],
+  "test_cycles_keep_minimum_gap": [
+   "wrong",
+   "Helper passes nonexistent fields; gap and cycles belong in settings behind model, plus runs and separation."
+  ],
+  "test_deadline_does_not_cap_following_days": [
+   "wrong",
+   "AppliancePlanInput has no consumption or deadline fields; documented model and runs are never built."
+  ],
+  "test_once_appliance_is_left_out": [
+   "wrong",
+   "Schedule mode belongs to HomeApplianceCommonSettings; helper's AppliancePlanInput construction fails before testing anything."
+  ],
+  "test_range_beyond_first_day_is_relative_to_start_slot": [
+   "wrong",
+   "Slot arithmetic is right, but make_input cannot construct the documented AppliancePlanInput."
+  ],
+  "test_range_cuts_through_run": [
+   "wrong",
+   "Expected [1000, 0, 0] is right, but make_input fails on the nonexistent consumption_wh field."
+  ],
+  "test_run_repeats_every_day": [
+   "wrong",
+   "Daily slots are right, but AppliancePlanInput is constructed with fields it does not have."
+  ],
+  "test_single_run_at_window_start": [
+   "wrong",
+   "Expected load follows documentation, but setup cannot create AppliancePlanInput from these invented fields."
+  ],
+  "test_skip_planned_days_omits_only_the_planned_day": [
+   "wrong",
+   "No planned_days field exists; planned cycles are in runs. Setup fails on consumption_wh first."
+  ],
+  "test_slot0_not_at_midnight": [
+   "wrong",
+   "Slots 4 and 5 are correct, but the input object construction contradicts the documented dataclass."
+  ],
+  "test_window_follows_local_time_across_dst": [
+   "wrong",
+   "DST slots 33 and 34 are correct, but make_input cannot construct AppliancePlanInput."
+  ]
+ },
+ "eos/14": {
+  "test_ac_energy_increases_with_dc_energy_on_monotonic_output": [
+   "backed",
+   "Output rises strictly to 9400 Wh, covering 100\u20139300, so the required AC must increase."
+  ],
+  "test_constant_efficiency": [
+   "backed",
+   "900 / 0.9 = 1000, at load 0.2, matching the defining equation."
+  ],
+  "test_lossless_conversion_draws_exactly_dc_energy": [
+   "backed",
+   "With efficiency 1, AC equals DC: 1234, well within the curve."
+  ],
+  "test_only_root_is_in_a_later_piece": [
+   "backed",
+   "Load 0.7 gives 420; earlier pieces peak near 361, so 700 is the only root."
+  ],
+  "test_result_satisfies_defining_equation": [
+   "backed",
+   "All energies are below the 9400 Wh maximum, and results must satisfy the documented equation."
+  ],
+  "test_scaling_energy_and_rating_scales_result": [
+   "backed",
+   "Load 0.3 has efficiency 0.93, so 300 \u00d7 0.93 = 279."
+  ],
+  "test_single_linear_piece_solves_quadratic": [
+   "backed",
+   "500 \u00d7 0.9 = 450, and the other quadratic root is negative."
+  ],
+  "test_smallest_root_across_pieces": [
+   "backed",
+   "First-piece root 366.67 is the smallest, as the documented smallest-value rule requires."
+  ],
+  "test_smallest_root_within_one_piece": [
+   "backed",
+   "Roots are loads 0.5 and 0.75; documentation requires the smaller, giving 500."
+  ],
+  "test_solution_at_interior_curve_points": [
+   "backed",
+   "1000 \u00d7 0.9 = 900 and 5000 \u00d7 0.96 = 4800; both are the smallest solutions."
+  ],
+  "test_solution_inside_each_piece": [
+   "backed",
+   "All three interpolated efficiencies and products check out: 350, 2790 and 7584."
+  ]
+ },
+ "eos/15": {
+  "test_vehicle_value_has_no_rows_at_any_state_of_charge": [
+   "backed",
+   "Default settings have no targets, so no value steps; documented result has no rows at any charge."
+  ],
+  "test_vehicle_value_has_no_rows_for_every_vehicle_without_target": [
+   "backed",
+   "All three targets are None, so no value steps exist; documented result has no rows."
+  ],
+  "test_vehicle_value_has_no_rows_with_default_settings": [
+   "backed",
+   "Defaults mean no targets, hence no value steps; docstring promises no rows."
+  ],
+  "test_vehicle_value_has_no_rows_with_explicit_none_target": [
+   "backed",
+   "A None target supplies no value steps; docstring promises no rows."
+  ],
+  "test_vehicle_value_has_no_rows_with_partial_availability_and_first_slot": [
+   "backed",
+   "Valid construction; availability and slot fraction configure no value steps, so no rows."
+  ],
+  "test_vehicle_value_is_not_created_by_the_battery_terminal_value": [
+   "backed",
+   "Terminal value settings concern batteries; with a None vehicle target there are no value steps."
+  ],
+  "test_vehicle_value_is_the_same_on_repeated_calls": [
+   "backed",
+   "Both calls must have no rows; repeated queries on one prepared objective should match."
+  ]
+ },
+ "eos/16": {
+  "test_delete_accepts_one_shot_iterable": [
+   "backed",
+   "Signature accepts any Iterable; a generator qualifies, and deleting k1 and k2 leaves k3."
+  ],
+  "test_delete_all_records": [
+   "backed",
+   "Three existing keys give 3 actually deleted, leaving no contents and a count of zero."
+  ],
+  "test_delete_binary_keys": [
+   "backed",
+   "Keys are documented as bytes; two exact matches are deleted, leaving the third."
+  ],
+  "test_delete_duplicate_key_is_counted_once": [
+   "backed",
+   "Return value counts records actually deleted, so one record repeated thrice counts once."
+  ],
+  "test_delete_empty_iterable": [
+   "backed",
+   "No keys means zero records deleted and all three records remain."
+  ],
+  "test_delete_key_present_only_in_other_namespace": [
+   "backed",
+   "Deletion applies to the specified namespace, so beta has nothing matching to delete."
+  ],
+  "test_delete_many_records": [
+   "backed",
+   "1000 of 2000 are deleted; reverse flag and key bounds imply ascending key iteration."
+  ],
+  "test_delete_matches_whole_key_only": [
+   "backed",
+   "Delete records by key means exact key match, so only ab is removed."
+  ],
+  "test_delete_missing_key_is_not_counted": [
+   "backed",
+   "Only actually deleted records are counted, so a missing key gives zero."
+  ],
+  "test_delete_mix_of_existing_and_missing_keys": [
+   "backed",
+   "Two of four requested keys exist, so two are deleted and k2 remains."
+  ],
+  "test_delete_multiple_existing_records": [
+   "backed",
+   "k1 and k3 exist, giving 2 deleted and only k2 remaining."
+  ],
+  "test_delete_only_affects_given_namespace": [
+   "backed",
+   "Deletion is documented per specified namespace; beta stays intact while alpha keeps k3."
+  ],
+  "test_delete_same_key_twice_in_separate_calls": [
+   "backed",
+   "First call removes the record, second deletes nothing; two records remain."
+  ],
+  "test_delete_single_existing_record": [
+   "backed",
+   "One existing key gives 1 deleted, leaving two records."
+  ],
+  "test_delete_without_namespace_uses_default_namespace": [
+   "backed",
+   "open sets the default namespace, which applies when delete_records receives no namespace."
+  ]
+ },
+ "eos/17": {
+  "test_battery_order_does_not_matter": [
+   "wrong",
+   "Setup lacks max_soc_pct and initial_soc_pct, so make_storage always fails; expected 15300 is correct."
+  ],
+  "test_headroom_of_one_battery_does_not_offset_excess_of_another": [
+   "wrong",
+   "make_storage rejects documented _pct fields, failing before the call; expected 13500 is correct."
+  ],
+  "test_result_follows_starting_energy_only_above_ceiling": [
+   "wrong",
+   "Helper doesn't recognise max_soc_pct or initial_soc_pct, so setup fails; expected values are correct."
+  ],
+  "test_result_is_finite_scalar": [
+   "wrong",
+   "make_storage calls pytest.fail on the documented fields, so the function is never reached."
+  ],
+  "test_single_battery_above_ceiling_adds_excess": [
+   "wrong",
+   "Setup fails on documented max_soc_pct and initial_soc_pct names; expected 9500 is correct."
+  ],
+  "test_single_battery_at_ceiling_returns_ceiling": [
+   "wrong",
+   "Helper's name list omits the _pct fields, so setup fails; expected 8000 is correct."
+  ],
+  "test_single_battery_below_ceiling_returns_ceiling": [
+   "wrong",
+   "StorageParams construction helper fails on documented field names; expected 8000 is correct."
+  ],
+  "test_three_batteries_mixed": [
+   "wrong",
+   "Setup fails before the call because _pct names are unrecognised; expected 14600 is correct."
+  ],
+  "test_two_batteries_both_above_ceiling": [
+   "wrong",
+   "make_storage cannot map max_soc_pct or initial_soc_pct and fails; expected 13500 is correct."
+  ],
+  "test_two_batteries_both_below_ceiling": [
+   "wrong",
+   "make_storage cannot map max_soc_pct or initial_soc_pct and fails; expected 12000 is correct."
+  ]
+ },
+ "eos/19": {
+  "test_constant_power_has_finite_nonzero_steady_response": [
+   "unstated",
+   "Steady-state reasoning holds, but it requires an undocumented 2x4 or 4x4 [A, B] layout."
+  ],
+  "test_exact_transition_composes": [
+   "unstated",
+   "Composition algebra is correct for exact transitions, but the block layout it slices is undocumented."
+  ],
+  "test_long_duration_forgets_initial_state_and_reaches_outdoor_temperature": [
+   "unstated",
+   "Limit arithmetic is sound for lossy models, but the matrix layout and losses are not documented."
+  ],
+  "test_longer_duration_changes_transition": [
+   "unstated",
+   "Physically reasonable, but depends on an undocumented array layout to extract A and B."
+  ],
+  "test_result_is_finite_real_array": [
+   "backed",
+   "Signature promises an ndarray; an exact thermal transition for a valid model should be finite and real."
+  ],
+  "test_temperature_response_is_bounded_and_monotone": [
+   "unstated",
+   "Passive-network properties hold, but the assumed A and B layout is nowhere stated."
+  ],
+  "test_uniform_temperature_without_power_is_equilibrium": [
+   "unstated",
+   "Equilibrium physics is right, but state and input placement in the returned array is undocumented."
+  ],
+  "test_zero_duration_is_identity": [
+   "unstated",
+   "Identity A and zero B follow, but 2x4 or augmented 4x4 layout is assumed."
+  ]
+ },
+ "eos/21": {
+  "test_base_load_is_not_included": [
+   "backed",
+   "The function returns thermal electricity only; with start 0, values 1.5, 2.5, 3.5 carry over."
+  ],
+  "test_combined_electricity_of_two_devices_is_not_counted_twice": [
+   "backed",
+   "electric_wh has no device axis, unlike heat_w, so it is the total; padding gives [0,800,1200]."
+  ],
+  "test_energy_is_not_rescaled_by_first_slot_fraction": [
+   "backed",
+   "electric_wh is already energy per slot; the fraction scales slot 0 power limits only."
+  ],
+  "test_energy_is_not_rescaled_by_slot_duration": [
+   "backed",
+   "Input and requested output are both Wh per slot, so no duration factor applies."
+  ],
+  "test_full_horizon_returns_electricity_per_slot": [
+   "backed",
+   "With start_slot 0, simulated slots equal the horizon, so electric_wh is the answer."
+  ],
+  "test_idle_devices_give_zero_over_whole_horizon": [
+   "backed",
+   "Idle simulated slots are zero; unsimulated earlier slots have no thermal electricity in the result."
+  ],
+  "test_inputs_are_not_modified": [
+   "backed",
+   "A function returning a derived series from frozen inputs should not alter their arrays."
+  ],
+  "test_later_start_is_placed_at_its_slots_of_the_whole_horizon": [
+   "backed",
+   "start_slot, sibling trajectory lengths and \"whole horizon\" imply offset placement, zeros before; arithmetic correct."
+  ],
+  "test_repeated_calls_give_the_same_result": [
+   "backed",
+   "Same offset placement gives [0,400,600], and nothing suggests the function keeps state."
+  ]
+ },
+ "eos/22": {
+  "test_batteries_come_before_vehicles_in_given_order": [
+   "backed",
+   "Documented order is batteries then vehicles, each in given order; 6000, 500, 32000, 23100 are correct."
+  ],
+  "test_efficiencies_do_not_change_the_stored_energy": [
+   "backed",
+   "State of charge is stored energy; 40% of 10000 is 4000, with no conversion involved."
+  ],
+  "test_first_slot_fraction_does_not_scale_the_state": [
+   "backed",
+   "Documentation says the fraction scales slot 0 power limits; 60% of 10000 is 6000."
+  ],
+  "test_fractional_percentage": [
+   "backed",
+   "12.5% of 9600 Wh is 1200 Wh, following the documented percent and Wh units."
+  ],
+  "test_no_storages_gives_empty_state": [
+   "backed",
+   "One entry per storage, batteries then vehicles, so no storages means an empty array."
+  ],
+  "test_range_of_initial_soc": [
+   "backed",
+   "0%, 1% and 100% of 12000 Wh give 0, 120 and 12000 Wh."
+  ],
+  "test_single_battery_percent_is_converted_to_wh": [
+   "backed",
+   "Returns Wh from a percent SoC and Wh capacity: 50% of 10000 is 5000."
+  ],
+  "test_single_vehicle_without_batteries": [
+   "backed",
+   "Vehicles are included after batteries; 25% of 60000 Wh is 15000 Wh."
+  ],
+  "test_soc_is_relative_to_full_capacity_not_usable_window": [
+   "backed",
+   "SoC percent refers to capacity; min and max only stop discharging and charging."
+  ],
+  "test_zero_capacity_battery_stores_nothing": [
+   "backed",
+   "Documented: zero capacity stores nothing; the other battery holds 1000 Wh, order preserved."
+  ]
+ },
+ "eos/24": {
+  "test_accepts_one_shot_iterable": [
+   "wrong",
+   "Backend omits delete_records; documented abstract base offers no deletion primitive to remove these in-memory records."
+  ],
+  "test_default_namespace_delete_leaves_named_namespace": [
+   "wrong",
+   "Relies on an undocumented base deletion, which has no documented way to delete from the subclass's store."
+  ],
+  "test_delete_all_keys": [
+   "wrong",
+   "Count of 3 is right, but the backend lacks its own delete_records; base cannot reach its storage."
+  ],
+  "test_delete_in_named_namespace_only": [
+   "wrong",
+   "Namespace expectation is reasonable, but the subclass relies on an unsupported base implementation of deletion."
+  ],
+  "test_delete_multiple_existing_keys": [
+   "wrong",
+   "Arithmetic is right, but nothing says the abstract base implements deletion for subclasses."
+  ],
+  "test_delete_single_existing_key": [
+   "wrong",
+   "Expected result matches the docs, but the object lacks the delete_records a concrete backend must supply."
+  ],
+  "test_duplicate_key_is_counted_once": [
+   "wrong",
+   "Counting once follows \"actually deleted\", but the backend relies on a nonexistent documented base implementation."
+  ],
+  "test_empty_iterable_deletes_nothing": [
+   "wrong",
+   "Zero is right, but the test backend is built without delete_records, which the abstract interface leaves to subclasses."
+  ],
+  "test_missing_key_is_not_counted": [
+   "wrong",
+   "Zero follows the docs, but the backend depends on base behaviour the documentation never provides."
+  ],
+  "test_mixed_existing_and_missing_keys": [
+   "wrong",
+   "Count of 1 is right, but the base class has no documented means to delete these records."
+  ],
+  "test_second_deletion_returns_zero": [
+   "wrong",
+   "Expected counts are right, but the subclass omits delete_records and relies on an unsupported base version."
+  ]
+ },
+ "eos/25": {
+  "test_repeated_order_zero_is_not_counted_twice": [
+   "unstated",
+   "Int encoding is unspecified: count or bit mask give 1, but e.g. largest order gives 0."
+  ],
+  "test_single_run_with_order_zero": [
+   "unstated",
+   "Int meaning is unspecified; count or bit mask give 1, other valid encodings need not."
+  ]
+ },
+ "eos/26": {
+  "test_idle_appliance_uses_no_energy": [
+   "backed",
+   "Starts of -1 and pinned end 0 mean no cycle or run, so all 8 slots are 0 Wh."
+  ],
+  "test_other_appliance_does_not_contribute": [
+   "backed",
+   "Function returns one appliance's energy; the requested one is idle, so 8 zeros for either index."
+  ]
+ },
+ "eos/27": {
+  "test_repeated_order_zero_is_counted_once": [
+   "unstated",
+   "No int encoding is given; 1 assumes a count or bit mask, not, say, highest order."
+  ],
+  "test_single_run_serving_order_zero": [
+   "unstated",
+   "Count and bit mask both give 1, but neither encoding is stated anywhere above."
+  ]
+ },
+ "eos/28": {
+  "test_none_interpolation_off_breakpoint_returns_none": [
+   "backed",
+   "Queries 0.5, 1.5, 3.0, 7.999, 9.0 are not breakpoints; docstring says NONE yields None."
+  ]
+ },
+ "eos/30": {
+  "test_fractional_watts_are_kept": [
+   "wrong",
+   "Stand-in uses nonexistent performance_map/heat_w; HeatPumpProfile has thermal_max_points with thermal_power_w."
+  ],
+  "test_largest_heat_first": [
+   "wrong",
+   "Arithmetic gives 9000, but the invented performance_map/heat_w layout contradicts the documented class."
+  ],
+  "test_largest_heat_in_middle": [
+   "wrong",
+   "Arithmetic gives 8500, but correct code reading documented fields would fail on this stand-in."
+  ],
+  "test_largest_heat_last": [
+   "wrong",
+   "Arithmetic gives 11000, but the profile object lacks thermal_max_points and thermal_power_w."
+  ],
+  "test_repeated_maximum_is_not_summed": [
+   "wrong",
+   "Maximum 6000 is right, but the stand-in's performance_map/heat_w attributes are unsupported by documentation."
+  ],
+  "test_result_does_not_depend_on_point_order": [
+   "wrong",
+   "Maximum 10000 is right, but the fabricated profile layout doesn't match HeatPumpProfile."
+  ],
+  "test_single_point_is_the_size": [
+   "wrong",
+   "Value 5000 is right, but the object is built with attributes the documented class doesn't have."
+  ]
+ },
+ "eos/32": {
+  "test_none_interpolation_outside_curve_returns_none": [
+   "backed",
+   "Outside queries aren't exact breakpoints, and NONE documents None for those, regardless of out-of-range behaviour."
+  ],
+  "test_none_interpolation_requires_exact_breakpoint": [
+   "backed",
+   "nextafter yields a distinct float, even at zero; documentation says only exact breakpoints yield values."
+  ]
+ },
+ "eos/33": {
+  "test_first_slot_is_a_fraction_of_a_slot": [
+   "backed",
+   "A simulated part of a slot lies between 0 and 1; the default-built problem is valid."
+  ],
+  "test_later_slots_are_fully_simulated": [
+   "backed",
+   "Docstring says below 1 only for slot 0, so later slots are whole, equal to 1."
+  ],
+  "test_returns_one_value_per_slot": [
+   "backed",
+   "Signature returns ndarray; docstring says each slot; all required series have length n."
+  ]
+ },
+ "eos/34": {
+  "test_known_run_touches_something": [
+   "backed",
+   "One known run serving order 0 gives a nonempty result: count 1 or bit mask 1, both positive."
+  ]
+ },
+ "eos/36": {
+  "test_base_load_is_not_included": [
+   "unstated",
+   "Excluding base load is backed, but `electric_wh` length with `start_slot` 1 and zero padding aren't stated."
+  ],
+  "test_fractional_energies_are_preserved_with_integer_like_base_load": [
+   "unstated",
+   "Assumes `electric_wh` covers only simulated slots and earlier slots are zero; neither is stated."
+  ],
+  "test_full_horizon_returns_electricity_per_slot": [
+   "backed",
+   "At `start_slot` 0, the total per-slot electricity over the horizon is returned unchanged."
+  ],
+  "test_inputs_are_not_modified": [
+   "unstated",
+   "Calls with a two-value `electric_wh` on four slots; that length convention isn't documented."
+  ],
+  "test_later_start_is_placed_at_its_horizon_slots": [
+   "unstated",
+   "Placement is plausible, but `electric_wh` length and zeros before `start_slot` aren't documented."
+  ],
+  "test_partial_first_slot_energy_is_not_scaled_again": [
+   "backed",
+   "`electric_wh` is already energy per slot in Wh; the fraction scales slot 0 power limits."
+  ],
+  "test_repeated_calls_give_the_same_load": [
+   "unstated",
+   "Repeatability is reasonable, but the expected [0, 40, 50] relies on undocumented length and padding."
+  ],
+  "test_result_has_one_value_per_slot_of_whole_horizon": [
+   "unstated",
+   "Shape (48,) is backed, but the 9500 Wh sum assumes a 38-value input and zero padding."
+  ],
+  "test_total_of_several_devices_is_not_counted_again": [
+   "backed",
+   "`electric_wh` is described per slot without a device axis, so it already totals the devices."
+  ]
+ },
+ "eos/37": {
+  "test_default_fraction_simulates_every_slot_completely": [
+   "backed",
+   "Default fraction is 1.0, so all six slots, including slot 0, are simulated wholly."
+  ],
+  "test_does_not_modify_the_forecasts": [
+   "backed",
+   "A function returning slot scales should not mutate inputs; forecasts are documented as already reduced."
+  ],
+  "test_long_quarter_hour_horizon": [
+   "backed",
+   "192 slots; only slot 0 equals 2/3, matching 10 of 15 minutes ahead."
+  ],
+  "test_only_slot_zero_is_scaled_by_fraction": [
+   "backed",
+   "Slot 0 takes the fraction still ahead, others are 1; all values lie in (0, 1]."
+  ],
+  "test_result_is_a_fraction_independent_of_slot_duration": [
+   "backed",
+   "Documented as part of each slot, not hours, so duration does not affect it."
+  ],
+  "test_returns_numpy_array_with_one_value_per_slot": [
+   "backed",
+   "Signature gives ndarray; 'part of each slot' means one value for each of 24 slots."
+  ],
+  "test_single_slot_horizon": [
+   "backed",
+   "The only slot is slot 0, so the result is [0.3]."
+  ],
+  "test_tail_series_do_not_add_slots": [
+   "backed",
+   "Tail series are separate from per-slot series; simulated slots number three, matching pv and load."
+  ]
+ },
+ "eos/39": {
+  "test_none_interpolation_outside_curve_returns_none": [
+   "backed",
+   "NONE yields a value only at exact breakpoints; -100, 0.5, 9, 100 aren't, so None under either behavior."
+  ]
+ },
+ "eos/40": {
+  "test_appliance_correction_counts_pv_surplus": [
+   "backed",
+   "Surplus -400 Wh over 0.5 h is -800 W; adding the cycle's 1000 W gives 200 W."
+  ],
+  "test_appliance_started_in_running_first_slot": [
+   "backed",
+   "Base 400 W plus cycle 1000 W over a whole slot gives 1400 W; slot 1 is 800 W."
+  ],
+  "test_appliance_started_in_whole_first_slot": [
+   "backed",
+   "With a whole first slot, mean import is (200+1000) Wh over 1 h, 1200 W."
+  ],
+  "test_appliance_started_later_keeps_mean_import": [
+   "backed",
+   "Correction applies only to first-slot starts; means are 400 W and 1300 W."
+  ],
+  "test_mean_import_hourly_slots": [
+   "backed",
+   "Mean import with no corrections: 500, 1200 and 0 W for surplus."
+  ],
+  "test_mean_import_partial_first_slot": [
+   "backed",
+   "Slot 0 forecast covers the remaining half hour: 200 Wh gives 400 W."
+  ],
+  "test_mean_import_quarter_hour_slots": [
+   "backed",
+   "250 Wh and 300 Wh over 0.25 h give 1000 W and 1200 W."
+  ],
+  "test_pinned_appliance_load_is_not_a_started_cycle": [
+   "backed",
+   "Pinned load is not a plan-started cycle, so mean applies: 600 Wh over 0.5 h."
+  ],
+  "test_vehicle_charging_whole_slot_keeps_mean_import": [
+   "backed",
+   "Vehicle is not full, so mean import is 11000 Wh over 1 h."
+  ],
+  "test_vehicle_correction_counts_fed_in_pv_surplus": [
+   "backed",
+   "Full vehicle counted at rated power, less PV: 500+10000-4000 is 6500 W."
+  ],
+  "test_vehicle_correction_with_large_surplus_is_not_negative": [
+   "backed",
+   "Net is -9500 W; planned grid import cannot be negative, so 0 W."
+  ],
+  "test_vehicle_full_after_part_of_slot_counts_rated_power": [
+   "backed",
+   "2000 Wh fills the vehicle early: 1000+10000 W; slot 1 is base only."
+  ],
+  "test_vehicle_full_in_later_slot": [
+   "backed",
+   "Slot 1 fills after 3000 of 5000 Wh, so both slots give 5500 W."
+  ],
+  "test_vehicle_full_uses_planned_level_quarter_hour": [
+   "backed",
+   "400 Wh room versus 1000 Wh planned; 1000 W base plus 0.5\u00d78000 W is 5000 W."
+  ]
+ },
+ "eos/41": {
+  "test_batteries_come_before_vehicles_and_keep_their_order": [
+   "backed",
+   "Documented order is batteries then vehicles; 3000, 4000, 24000, 4000 are correct."
+  ],
+  "test_efficiencies_do_not_change_stored_energy": [
+   "backed",
+   "State of charge is stored energy; conversion efficiencies don't apply. 6000 is correct."
+  ],
+  "test_empty_and_full_storage": [
+   "backed",
+   "0% of 8000 is 0; 100% of 50000 is 50000; both within default limits."
+  ],
+  "test_fractional_percent": [
+   "backed",
+   "12345 \u00d7 0.333 = 4110.885, and the tolerance suits floating-point arithmetic."
+  ],
+  "test_independent_of_slot_duration_and_first_slot_fraction": [
+   "backed",
+   "Initial SoC is at horizon start; the slot fraction scales only power limits and forecasts."
+  ],
+  "test_integer_inputs_are_not_truncated": [
+   "backed",
+   "1001 Wh at 50% is 500.5 Wh; truncating would misreport stored energy."
+  ],
+  "test_no_storages_gives_empty_array": [
+   "backed",
+   "All storages of none is an empty one-dimensional array, shape (0,)."
+  ],
+  "test_repeated_calls_return_independent_results": [
+   "unstated",
+   "Nothing promises a fresh array per call; a cached result could be correct."
+  ],
+  "test_single_battery_percent_converted_to_wh": [
+   "backed",
+   "Percent of capacity in Wh: 10000 \u00d7 0.50 = 5000."
+  ],
+  "test_single_vehicle_without_battery": [
+   "backed",
+   "Vehicles are included in storages: 60000 \u00d7 0.25 = 15000."
+  ],
+  "test_soc_is_relative_to_capacity_not_to_min_max_window": [
+   "backed",
+   "SoC percentages refer to capacity; 50% lies inside the window, giving 5000."
+  ],
+  "test_zero_capacity_battery_stores_nothing": [
+   "backed",
+   "Documented: capacity 0 stores nothing; the other battery holds 1000."
+  ]
+ },
+ "eos/43": {
+  "test_default_settings_give_no_rows": [
+   "backed",
+   "Defaults have no targets, so no value steps; documentation says no rows then."
+  ],
+  "test_each_of_several_vehicles_without_target_gives_no_rows": [
+   "backed",
+   "One None per vehicle is the documented format; no value steps means no rows."
+  ],
+  "test_house_terminal_price_creates_no_vehicle_value_steps": [
+   "backed",
+   "Terminal value concerns batteries; vehicle target is None, so no vehicle value steps."
+  ],
+  "test_partial_first_slot_without_target_gives_no_rows": [
+   "backed",
+   "A 0.25 first slot is valid; without a target there are no value steps."
+  ],
+  "test_repeated_calls_give_the_same_empty_result": [
+   "backed",
+   "Both calls lack value steps, so both have no rows; identical calls should match shape."
+  ],
+  "test_stored_energy_alone_creates_no_value_rows": [
+   "backed",
+   "Rows depend on active value steps, not stored energy; none are configured."
+  ],
+  "test_vehicle_without_target_gives_no_rows": [
+   "backed",
+   "Empty or None targets both mean no target, hence no value steps and no rows."
+  ]
+ },
+ "eos/44": {
+  "test_disjoint_orders_add_up": [
+   "unstated",
+   "Sum is right for bit masks or counts, but no encoding is documented; another int encoding needn't add."
+  ]
+ },
+ "eos/46": {
+  "test_annotations_match_documented_types": [
+   "backed",
+   "Signature states all three annotations; substring checks work for both evaluated and postponed forms."
+  ]
+ },
+ "eos/47": {
+  "test_delete_accepts_generator": [
+   "backed",
+   "Signature accepts any Iterable, including generators; both keys exist, so 1 + 1 = 2."
+  ],
+  "test_delete_all_records": [
+   "backed",
+   "Three existing keys give 3 actual deletions, leaving 3 - 3 = 0 records."
+  ],
+  "test_delete_duplicate_keys_counts_record_once": [
+   "backed",
+   "Return value counts records actually deleted; k1 can be deleted once, leaving k2 and k3."
+  ],
+  "test_delete_in_explicit_namespace_leaves_others": [
+   "backed",
+   "Deletion applies to the specified namespace, so only a loses k1; count is 1."
+  ],
+  "test_delete_key_only_in_other_namespace_counts_zero": [
+   "backed",
+   "The key is absent from namespace b, so nothing is deleted and both namespaces stay unchanged."
+  ],
+  "test_delete_missing_key_counts_zero": [
+   "backed",
+   "An absent key deletes no record, so the count is 0 and contents are unchanged."
+  ],
+  "test_delete_mixed_existing_and_missing": [
+   "backed",
+   "Only k1 and k3 exist among the keys: count 2, with k2 remaining."
+  ],
+  "test_delete_no_keys": [
+   "backed",
+   "An empty iterable provides nothing to delete, so 0 and unchanged contents follow."
+  ],
+  "test_delete_preserves_metadata": [
+   "backed",
+   "Metadata is stored separately from records, and only the three record keys are deleted."
+  ],
+  "test_delete_single_record": [
+   "backed",
+   "One existing key gives 1 deletion, and 3 - 1 = 2 records remain."
+  ],
+  "test_delete_twice_second_call_counts_zero": [
+   "backed",
+   "First call deletes k1; the second finds nothing to delete, so returns 0."
+  ],
+  "test_delete_without_namespace_uses_default": [
+   "backed",
+   "open sets the default namespace, which None selects; other namespace remains untouched."
+  ]
+ },
+ "eos/48": {
+  "test_batteries_come_before_vehicles": [
+   "wrong",
+   "Stand-in uses undocumented initial_soc_wh; StorageParams gives initial_soc_pct and capacity_wh."
+  ],
+  "test_fractional_watt_hours_are_not_truncated": [
+   "wrong",
+   "Stand-in lacks capacity_wh and initial_soc_pct; initial_soc_wh is not a documented attribute."
+  ],
+  "test_only_batteries": [
+   "wrong",
+   "Fake storages carry invented initial_soc_wh instead of documented percentage and capacity fields."
+  ],
+  "test_only_vehicles": [
+   "wrong",
+   "Fake vehicle carries invented initial_soc_wh; real StorageParams has initial_soc_pct and capacity_wh."
+  ],
+  "test_order_within_each_group_is_kept": [
+   "wrong",
+   "Expected order is documented, but stand-in storages use an unsupported initial_soc_wh attribute."
+  ],
+  "test_returns_numpy_array_with_one_entry_per_storage": [
+   "wrong",
+   "Shape expectation is sound, but the stand-in problem's storages don't match documented StorageParams."
+  ]
+ },
+ "eos/49": {
+  "test_cycles_keep_minimum_gap": [
+   "wrong",
+   "make_input passes nonexistent fields; AppliancePlanInput takes model, runs, separation. Gap arithmetic itself is consistent."
+  ],
+  "test_daily_run_at_earliest_start_on_each_day": [
+   "wrong",
+   "make_input uses undocumented device_id, profile_wh, time_windows; the documented constructor rejects them."
+  ],
+  "test_daylight_saving_change_keeps_local_start_time": [
+   "wrong",
+   "DST slot arithmetic is correct, but make_input builds AppliancePlanInput with nonexistent fields."
+  ],
+  "test_deadline_does_not_cap_following_days": [
+   "wrong",
+   "deadline_slot isn't an AppliancePlanInput field; deadlines belong to the appliance settings."
+  ],
+  "test_far_beyond_first_day": [
+   "wrong",
+   "Slot arithmetic works for 1 h slots, but make_input's constructor call is unsupported."
+  ],
+  "test_loads_of_two_appliances_add_up": [
+   "wrong",
+   "Sum is correct, but both inputs are built with fields AppliancePlanInput doesn't have."
+  ],
+  "test_once_appliance_is_left_out": [
+   "wrong",
+   "daily=False isn't a field; schedule mode comes from HomeApplianceCommonSettings via model."
+  ],
+  "test_planned_day_is_kept_by_default": [
+   "wrong",
+   "planned_starts doesn't exist; planned cycles cannot be set up this way."
+  ],
+  "test_planned_day_is_skipped_when_requested": [
+   "wrong",
+   "planned_starts isn't a field; planned runs are given as ApplianceRun objects in runs."
+  ],
+  "test_range_starting_inside_a_run_keeps_the_remainder": [
+   "wrong",
+   "Remainder arithmetic is consistent, but make_input cannot construct the documented class."
+  ],
+  "test_result_is_relative_to_start_slot": [
+   "wrong",
+   "Indices are right, but make_input passes unsupported constructor arguments and omits model, runs, separation."
+  ],
+  "test_windows_follow_local_time_when_slot0_is_not_midnight": [
+   "wrong",
+   "Index 10 is correct, but the AppliancePlanInput construction contradicts the documented fields."
+  ]
+ },
+ "eos/50": {
+  "test_constant_efficiency": [
+   "backed",
+   "400 / 0.8 = 500 solves the documented equation; row layout reasonably follows from the signature."
+  ],
+  "test_falling_linear_efficiency_returns_smaller_root": [
+   "backed",
+   "Roots are 500 and 4500; documentation says the smallest consistent value is returned."
+  ],
+  "test_inverter_index_selects_curve": [
+   "backed",
+   "The `inverter` name implies curve selection by row; 800 and 500 are correct."
+  ],
+  "test_load_fraction_uses_rated_energy": [
+   "backed",
+   "Load fraction 1250/5000 = 0.25 gives efficiency 0.88, and 1250 \u00d7 0.88 = 1100."
+  ],
+  "test_multi_piece_curve": [
+   "backed",
+   "All four values satisfy the equation on linear pieces; output rises monotonically, so solutions are unique."
+  ],
+  "test_result_satisfies_defining_equation": [
+   "backed",
+   "Checks the documented equation; every target is reachable, since output rises from 0 to 900."
+  ],
+  "test_rising_linear_efficiency": [
+   "backed",
+   "500 \u00d7 0.9 = 450, and it is the only non-negative root."
+  ],
+  "test_smallest_of_several_consistent_values": [
+   "backed",
+   "Solutions are 400, about 566 and 652; documentation requires the smallest, 400."
+  ],
+  "test_solution_only_on_last_piece_of_dipping_curve": [
+   "backed",
+   "Earlier pieces peak at 450; last-piece root of f(f \u2212 0.1) = 0.68 is correct."
+  ]
+ },
+ "eos/51": {
+  "test_result_encodes_the_union": [
+   "unstated",
+   "Arithmetic checks out, but nothing says the int is a count or bitmask; other encodings could be correct."
+  ]
+ },
+ "eos/52": {
+  "test_full_first_slot_by_default": [
+   "backed",
+   "Default fraction is 1.0 and only slot 0 may be below 1, giving four ones."
+  ],
+  "test_independent_of_series_values": [
+   "backed",
+   "The simulated part of slot 0 is the fraction still ahead, regardless of forecast values."
+  ],
+  "test_integer_series_do_not_truncate_fraction": [
+   "backed",
+   "The fraction in (0, 1] is the simulated part; truncating it to 0 would contradict that."
+  ],
+  "test_long_quarter_hour_horizon": [
+   "backed",
+   "Slot 0 is 0.2, the other 191 are 1, and the sum 191.2 is correct."
+  ],
+  "test_only_first_slot_is_scaled": [
+   "backed",
+   "All fractions lie in (0, 1]; slot 0 takes the fraction, returned directly, so tolerance is reasonable."
+  ],
+  "test_problem_is_not_modified_and_calls_are_repeatable": [
+   "backed",
+   "A function returning slot parts should be repeatable and leave the already-reduced forecasts unchanged."
+  ],
+  "test_result_is_a_fraction_not_hours": [
+   "backed",
+   "The docstring says \"part of each slot\", below 1 only for slot 0, so duration is irrelevant."
+  ],
+  "test_single_slot_horizon": [
+   "backed",
+   "The only slot is slot 0, so its simulated part is 0.4."
+  ],
+  "test_tail_series_do_not_add_slots": [
+   "backed",
+   "Series have one value per slot; tail data is separate from the planned slots, giving three values."
+  ]
+ },
+ "eos/53": {
+  "test_range_cutting_through_a_run_keeps_the_part_inside": [
+   "backed",
+   "Run at 10:00 fills slots 34 and 35 at 1000 Wh each; range [35,37) gives [1000, 0]."
+  ]
+ },
+ "eos/54": {
+  "test_constant_efficiency": [
+   "backed",
+   "Each a\u00d70.9 equals dc_wh, within rated load. Row-per-inverter layout is a reasonable reading of the signature."
+  ],
+  "test_entries_beyond_points_are_ignored": [
+   "backed",
+   "`points` naturally means the valid curve entries in the row; 450/0.9 gives 500."
+  ],
+  "test_falling_linear_efficiency": [
+   "backed",
+   "500\u00d70.90 = 450; the other root, f=9, is off the curve."
+  ],
+  "test_load_fraction_is_relative_to_rated_energy": [
+   "backed",
+   "Documented a/rated_wh gives f=0.5, efficiency 0.85, and 2000\u00d70.85 = 1700."
+  ],
+  "test_lossless_conversion_draws_the_dc_energy": [
+   "backed",
+   "With efficiency 1, the equation gives a = dc_wh = 300."
+  ],
+  "test_rising_linear_efficiency": [
+   "backed",
+   "Linear pieces follow from the quadratic description; 500\u00d70.85 = 425, the only valid root."
+  ],
+  "test_round_trip_on_monotonic_curve": [
+   "backed",
+   "a\u00d7efficiency increases strictly on every piece, including the falling last one, so roots are unique."
+  ],
+  "test_selected_inverter_curve_is_used": [
+   "backed",
+   "`inverter` selects a row: 200/0.5 = 400 and 200/0.8 = 250."
+  ],
+  "test_smallest_of_roots_on_different_pieces": [
+   "backed",
+   "Valid roots are 450 and about 930; documentation says the smallest is returned."
+  ],
+  "test_smallest_of_two_roots_on_same_piece": [
+   "backed",
+   "Both roots, about 561 and 772, lie on the second piece; the smaller matches."
+  ],
+  "test_solution_at_breakpoint": [
+   "backed",
+   "At f=0.2 efficiency is 0.9, so 200\u00d70.9 = 180."
+  ],
+  "test_solution_on_first_piece": [
+   "backed",
+   "Slope 2 gives efficiency 0.7 at f=0.1, so 100\u00d70.7 = 70."
+  ],
+  "test_solution_on_second_piece": [
+   "backed",
+   "Slope 0.0625 gives efficiency 0.925 at f=0.6, so 600\u00d70.925 = 555."
+  ]
+ },
+ "eos/55": {
+  "test_no_interpolation_non_breakpoint_returns_none": [
+   "backed",
+   "NONE and the method docstring both say non-breakpoints yield None; this covers out-of-range values under clamping too."
+  ]
+ },
+ "eos/58": {
+  "test_constant_efficiency": [
+   "backed",
+   "450/0.9 = 500, directly from the defining equation; array layout is a reasonable reading of the signature."
+  ],
+  "test_each_piece_of_curve": [
+   "backed",
+   "All three points check out; quadratic pieces imply linear interpolation of efficiency against load fraction."
+  ],
+  "test_ideal_efficiency_returns_dc_energy": [
+   "backed",
+   "With efficiency 1, the equation gives a = 730."
+  ],
+  "test_inverter_index_and_point_count_select_the_curve": [
+   "unstated",
+   "Arithmetic is right, but row-per-inverter layout, padding and per-row point count are never documented."
+  ],
+  "test_linear_efficiency_solves_quadratic": [
+   "backed",
+   "At a = 500, efficiency is 0.9, giving 450; the other root is negative."
+  ],
+  "test_result_scales_with_rated_energy": [
+   "backed",
+   "Load fraction is a/rated_wh, so 0.35\u00b7rated with efficiency 0.93 is correct."
+  ],
+  "test_smallest_of_roots_on_different_pieces": [
+   "backed",
+   "Roots are about 466.7 and 964.6; documentation says the smallest consistent value is returned."
+  ],
+  "test_smallest_of_two_roots_on_same_piece": [
+   "backed",
+   "Roots 600 and 800 are correct, first piece is inconsistent, so smallest is 600."
+  ],
+  "test_solution_satisfies_defining_equation": [
+   "backed",
+   "All targets are below the 1840 maximum, and exact solving supports the tolerance."
+  ],
+  "test_zero_dc_energy_needs_zero_ac_energy": [
+   "backed",
+   "Zero satisfies the equation and is the smallest non-negative energy."
+  ]
+ },
+ "eos/59": {
+  "test_vehicle_full_within_slot_counts_rated_power": [
+   "backed",
+   "Slot 0 fills partway: 500+11000=11500 W. Slot 1 starts full, so no correction: 500 W."
+  ]
+ },
+ "eos/60": {
+  "test_changing_a_smaller_point_does_not_change_size": [
+   "wrong",
+   "Helper picks cop_points first; COP points state no heat, so its assertion fails before max_heat_w."
+  ],
+  "test_many_points": [
+   "wrong",
+   "3750 is correct, but _profile() fails: cop_points is chosen instead of thermal_max_points."
+  ],
+  "test_non_integer_heat_is_not_rounded": [
+   "wrong",
+   "Maximum is right, but the helper asserts on HeatPumpCOPPoint, which has no heat field."
+  ],
+  "test_repeated_largest_value_is_not_added_up": [
+   "wrong",
+   "7000 is correct, but the profile is never built: helper mistakes cop_points for the heat map."
+  ],
+  "test_result_is_finite_number": [
+   "wrong",
+   "_profile() cannot construct the documented HeatPumpProfile; it fails on cop_points before calling max_heat_w."
+  ],
+  "test_returns_largest_heat_when_it_is_first": [
+   "wrong",
+   "Expected 9000 is right, but the helper builds the wrong map and fails its own assertion."
+  ],
+  "test_returns_largest_heat_when_it_is_in_the_middle": [
+   "wrong",
+   "Expected 11000 is right, but heats belong in thermal_max_points; helper targets cop_points and fails."
+  ],
+  "test_returns_largest_heat_when_it_is_last": [
+   "wrong",
+   "Expected 8000 is right, but _profile() fails on cop_points, so the call is never reached."
+  ],
+  "test_single_point_map": [
+   "wrong",
+   "6500 is correct, but the helper cannot state heat in a COP point, so construction fails."
+  ]
+ },
+ "eos/61": {
+  "test_range_cuts_runs_at_both_ends": [
+   "backed",
+   "Runs occupy slots 58\u201359 and 82\u201383; range [59, 83) keeps 59 and 82, indices 0 and 23."
+  ]
+ },
+ "eos/62": {
+  "test_appliance_in_running_first_slot_is_counted_over_whole_slot": [
+   "backed",
+   "Full 2000 Wh over a whole 1 h slot gives 2000 W, as documented; no other loads."
+  ],
+  "test_corrected_slot_with_large_pv_is_not_negative": [
+   "backed",
+   "500+11000\u221214000 is negative; PV counts against load, and grid import cannot be below zero."
+  ],
+  "test_fed_in_pv_surplus_counts_against_corrected_load": [
+   "backed",
+   "500+11000\u22122000=9500 W. PV counts against corrected load, though despite the name nothing is actually fed in."
+  ],
+  "test_full_vehicle_uses_planned_level": [
+   "backed",
+   "Full halfway through the slot, so planned level applies throughout: 500+0.5\u00d711000=6000 W."
+  ],
+  "test_household_only_hour_slot": [
+   "backed",
+   "Without PV or devices, mean import equals the 500 W household load."
+  ],
+  "test_household_only_quarter_hour_slot": [
+   "backed",
+   "250 Wh over 0.25 h is 1000 W mean import."
+  ],
+  "test_pv_surplus_without_devices_imports_nothing": [
+   "backed",
+   "PV of 3000 W exceeds the 500 W load, so grid import is zero."
+  ],
+  "test_stored_pv_surplus_counts_against_corrected_load": [
+   "backed",
+   "Stored surplus explicitly counts against load: 500+11000\u22129000=2500 W."
+  ],
+  "test_vehicle_charging_whole_slot": [
+   "backed",
+   "Lossless 11000 W charging all hour plus 500 W household gives 11500 W."
+  ],
+  "test_vehicle_full_after_half_slot_counts_whole_slot": [
+   "backed",
+   "Documented correction counts rated power for the whole slot: 500+11000=11500 W."
+  ]
+ }
+}

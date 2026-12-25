@@ -29,3 +29,15 @@ doubtful; then the mean of each over the sets that have such tests, so that a se
 2. at least 50 % of the false tests are.
 
 Both are reported with intervals, drawn again by function.
+
+## The request, settled on EOS before the test
+
+The first request marked 45 % of the false tests and none of the right ones. The reviewer often called a guess
+reasonable, such as one row for each inverter, and backed it. One sentence was added, that a reasonable guess is still a guess.
+
+| On EOS, mean over sets | First request | Second, kept |
+|---|---|---|
+| right tests marked doubtful | 0 % (7 sets, 8 tests) | 0 % |
+| false tests marked doubtful | 45.5 % (38 sets, 296 tests) | 61.4 % |
+
+Eight right tests are too few to say much about the first line. The request is in `secondwitness/review.py`.
