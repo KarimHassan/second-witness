@@ -16,7 +16,8 @@ def pieces(module, funcname, source=None):
         mod = importlib.import_module(module)
         source = inspect.getsource(mod)
     tree = ast.parse(source)
-    for node in tree.body:
+    # the last definition is the one Python keeps; typing.overload stubs come before it
+    for node in reversed(tree.body):
         if isinstance(node, ast.FunctionDef) and node.name == funcname:
             lines = source.splitlines()
             whole = "\n".join(lines[node.lineno - 1: node.end_lineno])

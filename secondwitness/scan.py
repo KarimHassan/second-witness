@@ -49,11 +49,13 @@ def functions(package, match=""):
     for module, path in files:
         with open(path, encoding="utf-8") as fh:
             tree = ast.parse(fh.read())
-        found += [(module, node.name) for node in tree.body
-                  if isinstance(node, ast.FunctionDef) and not node.name.startswith("_")
+        # the last definition of a name is the one Python keeps
+        last = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+        found += [(module, node.name) for node in last.values()
+                  if not node.name.startswith("_")
                   and (ast.get_docstring(node) or "").strip()
                   and match in ast.get_docstring(node)]
-    return list(dict.fromkeys(found))
+    return found
 
 
 def label(module, function):

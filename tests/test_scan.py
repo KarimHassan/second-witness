@@ -152,6 +152,14 @@ echo "# LOOKS WRONG: $f$f$f has no $f$f unit."
     assert "ddd has no dd unit" in rest and "aaa has no aa unit" in rest
 
 
+def test_overload_stubs_do_not_hide_the_documentation(toy, capsys):
+    (toy / "toy" / "shapes.py").write_text(
+        "from typing import overload\n\n\n@overload\ndef edge(w: int, h: int) -> int: ...\n\n\n"
+        'def edge(w, h):\n    """Edge: 2 * (w + h)."""\n    return 2 * (w + h)\n')
+    assert scan.functions(str(toy / "toy")) == [("shapes", "edge")]
+    assert scan.main(["toy", "--all", "--model", "any", "--runs", "1", "--out", "o"]) == 0
+
+
 def test_failures_with_one_message_are_put_together():
     text = ("0 agree, 3 disagree (tests saved in x)\nchecked: y\n\n  test_a\n    boom 1\n\n"
             "  test_b\n    boom 1\n\n  test_c\n    other\n\nThe author named nothing.\n")

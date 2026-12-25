@@ -168,6 +168,8 @@ settings or use the network: scan one module's file, or use `--match`.
 printed with a product where the cited paper has a sum.
 [The second](trials/scan-pyet/README.md), of pyet, named seven faults that other people had
 reported since October, each in three of three runs, and some that nobody had.
+[The third](trials/scan-scores/README.md), of scores, found six places where the code does
+not do what its documentation says.
 
 #### A wrong docstring, and what the two options did with it
 
