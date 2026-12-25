@@ -37,9 +37,9 @@ secondwitness witness PATH/TO/PACKAGE MODULE FUNCTION --model MODEL
 
 After changing code in a git repository, use `secondwitness check --list`, tell the user how
 many calls it would make, then `secondwitness check --model MODEL`. It checks the
-documented functions that changed. Its tests are saved in `.secondwitness` and run again without a
+documented functions and methods that changed. Its tests are saved in `.secondwitness` and run again without a
 model while the signature and documentation stay the same, so run it again after a fix.
-`check FILE.py::FUNCTION` and `check FILE.py --all` cover code that did not change, and
+`check FILE.py::FUNCTION`, `FILE.py::Class.method` and `check FILE.py --all` cover code that did not change, and
 `--questions` adds what the documentation leaves open. `secondwitness settle ID --why "..."` puts a point away. Do that only when the user has
 decided it is not a mistake, with their reason.
 

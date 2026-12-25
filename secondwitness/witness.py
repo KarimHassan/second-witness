@@ -20,17 +20,10 @@ import subprocess
 import sys
 import tempfile
 
-from .extract import pieces
+from .extract import outline
 from .gen import BACKENDS, strip_fence
 from .prompts import witness_prompt
 from .run import run_detailed
-
-
-def bare_signature(source):
-    """The def line without comments or decorators, which can describe the code."""
-    fn = ast.parse(source).body[0]
-    fn.body, fn.decorator_list = [], []
-    return ast.unparse(fn)
 
 
 def within(path, package):
@@ -90,7 +83,7 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("package", help="path to the package directory or file")
     ap.add_argument("module", help='module inside it, "" for a one-file package')
-    ap.add_argument("function")
+    ap.add_argument("function", help="its name, or Class.method")
     ap.add_argument("--backend", choices=BACKENDS, default="claude")
     ap.add_argument("--model", help="the model that writes the tests")
     ap.add_argument("--tests", help="run this saved file again; no model is called")
@@ -117,8 +110,10 @@ def main(argv=None):
         sys.exit("PACKAGE must be a package directory or a .py file, and MODULE a "
                  f"module inside it: no {source}")
     with open(source) as fh:
-        _, doc, _, whole = pieces(module, a.function, fh.read())
-    signature = bare_signature(whole)
+        try:
+            signature, doc, _ = outline(fh.read(), a.function)
+        except LookupError:
+            sys.exit(f"there is no function {a.function} at the top of {source}")
     given = ""
     if a.source:
         if within(a.source, a.package):
@@ -163,7 +158,7 @@ def main(argv=None):
 
     with open(path) as fh:
         text = fh.read()
-        if not re.search(rf"\b{re.escape(a.function)}\b", text):
+        if not re.search(rf"\b{re.escape(a.function.split('.')[-1])}\b", text):
             sys.exit(f"{path} never mentions {a.function}, so it cannot check it")
     try:
         data, err = run_detailed(path, root, package, sys.executable, 600, fresh=True)
@@ -203,8 +198,8 @@ def main(argv=None):
             print(f"\n{len(tests)} {what}, so they say nothing: "
                   + ", ".join(t.split("::", 1)[-1] for t in tests[:5]))
     if wrong:
-        why = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
-        print(f"\n{len(wrong)} are written wrongly, so they say nothing: {why}")
+        reason = data["detail"][wrong[0]].split("E ", 1)[1].splitlines()[0].strip()
+        print(f"\n{len(wrong)} are written wrongly, so they say nothing: {reason}")
     named = False
     for mark, title in (("LOOKS WRONG", "The author thinks this is stated wrongly. Check it first:"),
                         ("NOT SETTLED", "The author said this is not settled by what it was given:")):

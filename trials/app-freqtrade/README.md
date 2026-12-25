@@ -42,4 +42,17 @@ The two mistakes put into pyet for 0.6.0 were tried again with the new request. 
 were flagged. For `daylight_hours` the tests stopped at the return type, an array where a Series
 is documented, so the halved hours themselves were not shown.
 
-The tests are in [first](first) (0.6.0) and [last](last).
+## Methods, with 0.8.0
+
+Methods were added the same day and tried on `TimeRange` (7) and ten methods of `LocalTrade` that
+calculate profit, interest and stop prices. Fourteen agreed with their tests. The other three:
+
+- `set_liquidation_price` is documented to assure that `stop_loss` does not pass the liquidation
+  price. It does not change `stop_loss`; another property, `stoploss_or_liquidation`, allows for it.
+- `timerange_str` leaves out the parts "that are not set". It goes by the dates and not by
+  `starttype` and `stoptype`, so the tests, which set a date and gave the type `None`, disagree. A
+  matter of what "not set" means.
+- `stoploss_reinitialization` needs a database session. All its tests stopped with an error and say
+  nothing about it. The result now says so.
+
+These tests are in [methods](methods). The tests above are in [first](first) (0.6.0) and [last](last).

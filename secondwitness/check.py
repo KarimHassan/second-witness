@@ -9,7 +9,7 @@
 Looks at what differs from the last commit, or from --since; with --all, or for
 a function given by name, whether it changed does not matter. A function counts as
 changed when it, or something in the same file that it uses, is different. Only
-public functions with documentation are checked.
+public functions and methods with documentation are checked.
 
 The tests are written from the signature and the documentation, so they are saved
 in .secondwitness and used again, without a model, until one of those changes. The
@@ -29,9 +29,10 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
+from .extract import makes, members, outline
 from .gen import BACKENDS
 from .scan import COUNT, LISTS, WRONG, failures, read
-from .witness import bare_signature, within
+from .witness import within
 
 FOLDER = ".secondwitness"
 
@@ -72,14 +73,33 @@ def definitions(source):
     the statement and, without their documentation, of all it uses in the same module.
     Comments and layout are not in it."""
     nodes, own, uses = {}, {}, {}
+
+    def put(name, node):
+        # the last definition of a name is the one Python keeps
+        nodes[name], own[name] = node, [ast.unparse(node)]
+        bare = ast.parse(ast.unparse(node)).body[0]
+        if ast.get_docstring(bare) is not None:
+            bare.body = bare.body[1:] or [ast.Pass()]
+        uses[name] = [ast.unparse(bare)], {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+
     for node in ast.parse(source).body:
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            # the last definition of a name is the one Python keeps
-            nodes[node.name], own[node.name] = node, [ast.unparse(node)]
-            names, bare = [node.name], ast.parse(ast.unparse(node)).body[0]
-            if ast.get_docstring(bare) is not None:
-                bare.body = bare.body[1:] or [ast.Pass()]
-            uses[node.name] = [ast.unparse(bare)], set()
+            put(node.name, node)
+            if isinstance(node, ast.ClassDef):
+                # a method also depends on what it uses of its object, on how that is made,
+                # and on the fields and bases of the class
+                rest = [n for n in node.body if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+                frame = f"{node.name}."
+                uses[frame] = ([ast.unparse(x) for x in [*node.decorator_list, *node.bases, *rest]],
+                               {n.id for x in [*node.decorator_list, *node.bases, *rest]
+                                for n in ast.walk(x) if isinstance(n, ast.Name)})
+                for name, method in members(node).items():
+                    put(frame + name, method)
+                    uses[frame + name][1].update(
+                        [frame, frame + "__init__"],
+                        (frame + n.attr for n in ast.walk(method) if isinstance(n, ast.Attribute)
+                         and isinstance(n.value, ast.Name) and n.value.id in ("self", "cls")))
+            continue
         elif isinstance(node, (ast.Import, ast.ImportFrom)):
             names = []
             for one in node.names:
@@ -161,7 +181,8 @@ def changed(top, since, path, only=""):
     for new, old in differ:
         full = os.path.join(top, new)
         try:
-            now = definitions(read(full))
+            source = read(full)
+            now, tree = definitions(source), ast.parse(source)
         except (SyntaxError, UnicodeDecodeError) as exc:
             left.append((f"{new} ({exc})", "not valid Python"))
             continue
@@ -171,21 +192,25 @@ def changed(top, since, path, only=""):
             before = {}
         package, module = home(full)
         for name, (node, text) in now.items():
-            if only and name != only or name in before and before[name][1] == text:
+            owner, _, method = name.rpartition(".")
+            if isinstance(node, ast.ClassDef) or re.fullmatch(r"__\w+__", method):
                 continue
-            why = (isinstance(node, ast.ClassDef) and "classes"
-                   or isinstance(node, ast.AsyncFunctionDef) and "async functions"
-                   or name.startswith("_") and "private, seen only through what uses them"
+            if only and only not in (name, owner) or name in before and before[name][1] == text:
+                continue
+            why = (isinstance(node, ast.AsyncFunctionDef) and "async functions"
+                   or (method.startswith("_") or owner.startswith("_")) and "private, seen only through what uses them"
                    or not (ast.get_docstring(node) or "").strip() and "without documentation"
-                   or os.path.basename(new) == "__init__.py" and "defined in __init__.py")
+                   or os.path.basename(new) == "__init__.py" and "defined in __init__.py"
+                   or owner and makes(tree, now[owner][0])[2]
+                   and "methods of a class built on one from another file")
             shown = ".".join(x for x in (os.path.basename(package).removesuffix(".py"), module, name) if x)
             if why:
                 left.append((shown, why))
             else:
+                signature, doc, depends = outline(source, name)
                 found.append({"package": package, "module": module, "function": name,
                               "name": shown, "text": text,
-                              "at": f"{os.path.relpath(full)}:{node.lineno}", "signature": bare_signature(ast.unparse(node)),
-                              "doc": ast.get_docstring(node, clean=False)})
+                              "at": f"{os.path.relpath(full)}:{node.lineno}", "signature": depends, "doc": doc})
     return found, left
 
 
@@ -331,6 +356,10 @@ def show(results, nothing, settled, box, questions):
             trouble = True
             more = f" and {len(tests) - 3} more" if len(tests) > 3 else ""
             print(f"  [{i}] {', '.join(tests[:3])}{more}\n{what}")
+        if bad and said[1] == "0" and all(
+                re.match(r"\s*(?!Assertion)\w+(Error|Exception)\b", p[2]) for p in bad):
+            print("  Every test stopped with an error. The code may need something the tests did "
+                  "not set up,\n  such as a database or a service. Then this says nothing about it.")
         for note in notes:
             trouble = trouble or "could not run" in note
             print("  " + note)

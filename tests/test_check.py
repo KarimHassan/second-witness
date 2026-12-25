@@ -7,6 +7,7 @@ import pytest
 from test_scan import CLAUDE, calls, toy  # noqa: F401
 
 from secondwitness import check
+from secondwitness.extract import outline
 from secondwitness.prompts import witness_prompt
 
 
@@ -107,7 +108,7 @@ def test_new_files_and_what_is_left_out(repo, capsys):
     check.main(["--list"])
     out = capsys.readouterr().out
     assert "1 function to" in out and "  solo.area\n" in out and "helper" not in out
-    assert "without documentation: solo.bare" in out and "classes: solo.Box" in out
+    assert "without documentation: solo.bare" in out and "Box" not in out
     assert "not valid Python: broken.py (" in out
 
 
@@ -186,3 +187,110 @@ def test_the_author_is_not_told_of_an_equation_that_may_not_exist():
     text = witness_prompt("Doc.", gaps=True, **given)
     assert "equation it implements" not in text and "cited definitions" not in text
     assert "documented equation" not in text and "numpy only" not in text
+
+
+BOX = '''
+class Box:
+    """A box."""
+
+    def __init__(self, w, h):
+        """Width and height."""
+        self.w, self.h = w, h      # SECRET
+
+    def area(self):
+        """Area: w * h."""
+        return self._times(1)
+
+    def _times(self, n):
+        return n * self.w + self.h
+
+    @property
+    def edge(self):
+        """Edge: 2 * (w + h).
+
+        More on it.
+        """
+        return 2 * (self.w + self.h)
+
+    @edge.setter
+    def edge(self, value):
+        raise ValueError
+
+    def bare(self):
+        return 1
+
+
+class Far(Other):
+    def f(self):
+        """Doc."""
+'''
+
+
+def test_an_outline_shows_what_a_caller_sees_and_no_code():
+    signature, doc, depends = outline(BOX, "Box.area")
+    assert doc == "Area: w * h." and signature.endswith("    def area(self):")
+    assert "def __init__(self, w, h):" in signature and '"""Edge: 2 * (w + h)."""' in signature
+    for hidden in ("SECRET", "self.w", "return", "_times", "More on it", "setter"):
+        assert hidden not in signature
+    assert "edge" not in depends                 # a change there does not call for new tests
+    text = witness_prompt(doc, gaps=True, package="p", module="p.m", signature=signature, usage="")
+    assert "Import the class from" in text and '    def area(self):\n        """Area: w * h."""' in text
+
+
+def test_the_fields_are_shown_where_they_say_how_to_make_an_object():
+    code = """@dataclass
+class P:
+    x: float = 0.5
+    def f(self):
+        'Doc.'
+        return SECRET
+class Q:
+    y: int
+    def __init__(self, **kwargs): ...
+    def f(self):
+        'Doc.'
+class R(Elsewhere, P):
+    pass
+"""
+    assert outline(code, "P.f")[2] == "@dataclass\nclass P:\n    x: float = 0.5\n    def f(self):"
+    assert "    y: int\n    def __init__(self, **kwargs):" in outline(code, "Q.f")[2]
+
+
+def test_methods_are_checked_when_they_or_what_they_use_change(repo, capsys):
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("toy.shapes import area", "toy.boxes import Box").replace(
+        "assert area(3, 4) == 12", "assert Box(3, 4).area() == 12"))
+    path = repo / "toy" / "boxes.py"
+    path.write_text("Other = object\n" + BOX)
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com",
+                    "commit", "-qm", "y"], cwd=repo, check=True)
+    path.write_text(path.read_text().replace("n * self.w + self.h", "n + self.w + self.h"))
+    check.main(["--list"])
+    out = capsys.readouterr().out
+    assert "1 function to" in out and "  toy.boxes.Box.area\n" in out
+    assert check.main(["--model", "any"]) == 1
+    assert "assert 8 == 12" in capsys.readouterr().out
+    path.write_text(path.read_text().replace("n + self.w + self.h", "n * self.w * self.h"))
+    assert check.main([]) == 0
+    capsys.readouterr()
+    check.main(["toy/boxes.py::Box", "--list"])
+    out = capsys.readouterr().out
+    assert "Box.area (saved tests)" in out and "Box.edge\n" in out and "Far" not in out
+    check.main(["toy/boxes.py::Box.edge", "--list"])
+    assert "1 function to" in capsys.readouterr().out
+    check.main(["toy/boxes.py", "--all", "--list"])
+    assert "one from another file: toy.boxes.Far.f" in capsys.readouterr().out
+
+
+def test_tests_that_cannot_be_read_are_explained(repo, capsys):
+    (repo / "bin" / "claude").write_text(CLAUDE.replace("import area", "import area, nowhere"))
+    edit(repo, "return w + h", "return w * h")
+    assert check.main(["--model", "any"]) == 1
+    assert "cannot import name 'nowhere'" in capsys.readouterr().out
+
+
+def test_a_function_that_only_raises_may_need_a_setup(repo, capsys):
+    edit(repo, "return w + h", "return w + h + session")
+    check.main(["--model", "any"])
+    out = capsys.readouterr().out
+    assert "NameError: name 'session'" in out and "Every test stopped with an error" in out

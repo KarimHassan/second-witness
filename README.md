@@ -134,13 +134,13 @@ Use a container or a sandbox if that matters to you.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.7.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.8.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
 ```
 
-It finds the public, documented functions that differ from the last commit, or that use
+It finds the public, documented functions and methods that differ from the last commit, or that use
 something in the same file that does, and runs witness mode with `--gaps` on each. `--list`
 shows them and the number of calls without calling a model, and `--since main` covers a
 whole branch. For code that did not change, name it:
@@ -152,6 +152,10 @@ secondwitness check mypackage/metrics.py --all
 ```bash
 secondwitness check mypackage/metrics.py::sharpe_ratio
 ```
+
+`FILE.py::Class` and `FILE.py::Class.method` work too, and `witness` takes `Class.method`. For a
+method the author sees the class from outside: its documentation, its `__init__` or its fields, and
+the first line on each other public method. No code is shown.
 
 Disagreements come first, then what looks wrong in the documentation. What the documentation
 leaves open is only counted, and `--questions` shows it. It stops before the first call if more than 10 are needed (`--most`).
@@ -184,8 +188,10 @@ freqtrade's `data/metrics.py`, shaped 0.7.0. Four functions disagreed with their
 in all four the code does something its documentation does not say. One is a p-value that
 comes out near 0 where the documentation promises 1.
 
-It does not see classes, async functions, functions without documentation, or a change in
-another file. It asks once per function, and `scan` asks three times: one run misses
+It does not see async functions, functions without documentation, methods of a class whose
+`__init__` is in another file, or a change in another file. A method that needs a database or a
+service will only raise errors, and the tests do call it: leave out what sends, deletes or buys.
+`scan` covers plain functions only. It asks once per function, and `scan` asks three times: one run misses
 things that another names.
 
 ### Scan: many functions at once

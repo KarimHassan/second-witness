@@ -16,6 +16,8 @@ undocumented  the code-visible request with the docstring removed. Added after
            became what happens to code that has none.
 """
 
+import re
+
 PREAMBLE = """\
 You are writing pytest tests for one function from {package}, a library used in
 published research. Your tests will be run as evidence that the function is
@@ -145,6 +147,18 @@ PLAIN = ((CLAIM, "."),
          ("yourself from the\nequation and the cited definitions;", "yourself from\nit;"))
 
 
+# For a method the signature is an outline of its class.
+METHOD = (("tests for one function from", "tests for one method of a class from"),
+          ("Import the function from", "Import the class from"),
+          ("Here is the function's signature and its documentation",
+           "Here is an outline of the class: how to make one, its other public methods, and last\n"
+           "the method to test with its documentation"),
+          ("Here is the function's signature. It has no documentation.",
+           "Here is an outline of the class. The method to test is the last one. It has no\n"
+           "documentation."),
+          ('    \"\"\"{doc}\"\"\"', '        \"\"\"{doc}\"\"\"'))
+
+
 def witness_prompt(doc, source="", gaps=False, **names):
     """With neither option this is the pilot's doc-only prompt, word for word."""
     if not source:
@@ -155,4 +169,7 @@ def witness_prompt(doc, source="", gaps=False, **names):
         for old, new in PLAIN:
             text = text.replace(old, new)
         text += GAPS
+    if re.match(r"class |@", names["signature"]):
+        for old, new in METHOD:
+            text = text.replace(old, new)
     return text.format(doc=doc, source=source.strip(), **names)
