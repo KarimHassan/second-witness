@@ -144,7 +144,7 @@ results with it and without.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.11.0. In a git repository, before you commit:
+From version 0.6.0; this describes 0.12.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -170,6 +170,9 @@ classes, it sees in the same way how those are made. No code is shown.
 
 A test that cannot make such an object is shown in a line of its own, "could not make the X to call the
 function with", because it most likely says nothing about the function. It can be settled like any other point.
+If all tests stop at a database or connection that is not there, that is one line too, and the function counts as not
+checked. A model that reads the failing tests once more, without the code, was tried and dropped: it found a third of the
+wrong ones ([trials/review](trials/review/README.md)).
 
 Disagreements come first, then what looks wrong in the documentation. What the documentation
 leaves open is only counted, and `--questions` shows it. It stops before the first call if more than 10 are needed (`--most`).

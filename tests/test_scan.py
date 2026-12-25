@@ -164,3 +164,15 @@ def test_failures_with_one_message_are_put_together():
     text = ("0 agree, 3 disagree (tests saved in x)\nchecked: y\n\n  test_a\n    boom 1\n\n"
             "  test_b\n    boom 1\n\n  test_c\n    other\n\nThe author named nothing.\n")
     assert scan.failures(text) == {"    boom 1": ["test_a", "test_b"], "    other": ["test_c"]}
+
+
+def test_a_missing_database_is_listed_apart(toy, capsys):
+    path = toy / "toy" / "shapes.py"
+    path.write_text(path.read_text().replace(
+        "return w + h", "import sqlite3\n    return sqlite3.connect(':memory:').execute('select 1 from t')"))
+    assert scan.main(["toy", "--all", "--model", "any", "--runs", "2", "--out", "o"]) == 1
+    assert "1 could not be checked" in capsys.readouterr().out
+    text = (toy / "o" / "report.md").read_text()
+    apart = text.split("## Not checked: a database or connection is not there")[1]
+    assert "`shapes.area`, run 2: 1 tests, sqlite3.OperationalError: no such table: t" in apart
+    assert "| `shapes.area` | 0 of 2, not checked: see below |" in text

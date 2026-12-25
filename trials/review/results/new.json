@@ -1,0 +1,1850 @@
+{
+ "vibe/1": {
+  "test_concurrent_increments_are_atomic": [
+   "backed",
+   "\"Atomic\" increment returning the new count implies 40 concurrent calls yield 1\u201340 uniquely, then 41."
+  ]
+ },
+ "vibe/2": {
+  "test_invalid_option_type_raises": [
+   "backed",
+   "Docstring says ValueError for anything neither call nor put; \"straddle\", \"c\" and \"\" qualify."
+  ]
+ },
+ "vibe/4": {
+  "test_non_real_scalar_raises_type_error": [
+   "backed",
+   "Docs require TypeError for any non-real-scalar argument; arrays, lists, strings, None and complex all qualify."
+  ]
+ },
+ "vibe/5": {
+  "test_reads_limit_when_request_size_comes_first": [
+   "unstated",
+   "200000 is the stated maximum, but nothing above says this Anthropic-style wording is recognised."
+  ]
+ },
+ "vibe/6": {
+  "test_anthropic_style_prompt_too_long": [
+   "unstated",
+   "200000 is the stated limit, but nothing says this provider wording must be recognised."
+  ]
+ },
+ "vibe/7": {
+  "test_fallback_result_stays_within_range_when_default_below_one": [
+   "backed",
+   "Returns promises one to cap, with no exception for fallbacks; -5 must not pass through."
+  ],
+  "test_fallback_result_stays_within_range_when_default_exceeds_cap": [
+   "backed",
+   "Returns promises one to the inclusive cap, so a fallback of 500 must be bounded."
+  ]
+ },
+ "vibe/8": {
+  "test_change_in_environment_is_seen": [
+   "backed",
+   "The function reads an environment setting, so a later read should reflect the updated value; 3 and 4 are in bounds."
+  ],
+  "test_negative_value_within_negative_bounds": [
+   "backed",
+   "-3.5 lies within -10 to -1, so reading it should return -3.5."
+  ],
+  "test_non_finite_value_is_refused": [
+   "backed",
+   "A bounded setting must refuse infinities as out of range, and NaN as lying within no bounds."
+  ],
+  "test_non_numeric_value_is_refused": [
+   "backed",
+   "Documentation says invalid values are refused; these are not numbers, and any exception is accepted."
+  ],
+  "test_out_of_bounds_value_is_refused": [
+   "backed",
+   "All four values fall outside 0 to 10, and the setting is documented as bounded."
+  ],
+  "test_reads_the_named_variable": [
+   "backed",
+   "The name parameter selects the setting; 3 and 8 are both within bounds."
+  ],
+  "test_valid_value_is_read": [
+   "unstated",
+   "Arithmetic is right, but nothing says exponent notation such as \"1e0\" is an accepted format."
+  ]
+ },
+ "vibe/9": {
+  "test_reads_the_current_environment_on_each_call": [
+   "backed",
+   "The function reads an environment setting, so 3 then 4 should yield 3.0 then 4.0."
+  ],
+  "test_refuses_non_finite_value_with_finite_bounds": [
+   "backed",
+   "Infinities fall outside 0\u2013100 and NaN is not within bounds, so all should be refused."
+  ],
+  "test_refuses_non_numeric_text": [
+   "backed",
+   "None of these strings is a number, and the documentation says invalid values are refused."
+  ],
+  "test_refuses_value_outside_bounds": [
+   "backed",
+   "-0.5, -1000, 100.5 and 1000000 all lie outside 0\u2013100; bounded settings refuse them."
+  ],
+  "test_returns_negative_value_within_negative_bounds": [
+   "backed",
+   "-3.5 lies within -10 to -1, so reading it should return -3.5."
+  ],
+  "test_returns_value_from_environment": [
+   "backed",
+   "All conversions are correct, within bounds, and returned as floats, matching the signature."
+  ]
+ },
+ "vibe/10": {
+  "test_hypothesis_idea_raises_value_error": [
+   "backed",
+   "The docstring says ValueError is raised for a hypothesis idea."
+  ],
+  "test_missing_idea_raises_key_error": [
+   "backed",
+   "The docstring says KeyError is raised if the idea does not exist."
+  ],
+  "test_once_ignores_run_dir_and_category": [
+   "backed",
+   "Documentation says duplicates are skipped whatever their run directory or category, returning None."
+  ],
+  "test_once_is_scoped_to_the_idea": [
+   "backed",
+   "Deduplication applies to measurements stored for this idea, so another idea's result is stored."
+  ],
+  "test_once_skips_identical_measurement": [
+   "backed",
+   "Identical windows and metrics with `once` return None and store nothing."
+  ],
+  "test_once_stores_a_new_measurement": [
+   "backed",
+   "A first measurement is no duplicate, so it is appended and its row id returned."
+  ],
+  "test_once_stores_result_with_different_metrics": [
+   "backed",
+   "All metrics differ, so it is not the same measurement under any reading."
+  ],
+  "test_once_stores_result_with_different_window": [
+   "backed",
+   "Duplicates require the same train and test windows; each case changes one boundary."
+  ],
+  "test_record_returns_row_id_and_stores_values": [
+   "backed",
+   "Appending returns the bench row id; non-hypothesis ideas accept results with these fields."
+  ],
+  "test_recorded_result_survives_reopening_the_store": [
+   "backed",
+   "Files are the durable record, so the result persists and still blocks duplicates."
+  ],
+  "test_unknown_bench_type_raises_value_error": [
+   "backed",
+   "ValueError is documented for unknown bench types; a rejected result should not be stored."
+  ],
+  "test_without_once_identical_results_are_both_appended": [
+   "backed",
+   "Deduplication applies only with `once`; otherwise each call appends a new row."
+  ]
+ },
+ "vibe/11": {
+  "test_default_above_cap_is_bounded_when_used": [
+   "backed",
+   "Returns promises one to cap; clamping fallback 500 to cap 100 gives 100."
+  ],
+  "test_default_below_one_is_bounded_when_used": [
+   "backed",
+   "Returns promises one to cap; clamping fallback -5 to the lower bound gives 1."
+  ]
+ },
+ "vibe/12": {
+  "test_default_above_cap_still_returns_at_most_cap": [
+   "backed",
+   "Returns promises at most the cap; bounding the fallback of 500 to 100 gives 100."
+  ],
+  "test_default_below_one_still_returns_at_least_one": [
+   "backed",
+   "Returns promises at least one; bounding a fallback of 0 or -5 gives 1."
+  ]
+ },
+ "vibe/13": {
+  "test_bisection_fallback_finds_same_root": [
+   "backed",
+   "max_iter limits only Newton before bisection; vega about 38.7, so price tolerance easily gives 1e-4 accuracy."
+  ]
+ },
+ "vibe/14": {
+  "test_custom_kinds_accepts_one_shot_iterable": [
+   "wrong",
+   "make_series omits required CashFlow currency; TypeError, then fallback fails, raising RuntimeError."
+  ],
+  "test_custom_kinds_replace_default": [
+   "wrong",
+   "Setup omits required currency, so the series is never built; expected 40 is otherwise right."
+  ],
+  "test_every_default_kind_is_counted": [
+   "wrong",
+   "CashFlow built without required currency; setup raises before the correct arithmetic is checked."
+  ],
+  "test_many_small_distributions": [
+   "wrong",
+   "Setup omits required currency and fallback keywords don't exist; test cannot run."
+  ],
+  "test_net_outflow_raises_value_error": [
+   "wrong",
+   "make_series raises RuntimeError inside setup because currency is missing, before ValueError can occur."
+  ],
+  "test_no_distributions_returns_zero": [
+   "wrong",
+   "Documented 0.0 is right, but CashFlow construction omits required currency."
+  ],
+  "test_returns_positive_float": [
+   "wrong",
+   "CashFlow requires currency; the helper omits it, so setup fails."
+  ],
+  "test_reversal_is_netted_against_distributions": [
+   "wrong",
+   "Netting gives 120, but setup omits required currency and cannot build flows."
+  ],
+  "test_sums_distributions_and_ignores_other_kinds": [
+   "wrong",
+   "Sum 350.5 is right, but flows lack the required currency argument."
+  ]
+ },
+ "vibe/15": {
+  "test_constant_flow_returns_zero": [
+   "backed",
+   "Docstring promises `0.0` for zero or constant flow; every case has constant flow and at least two observations."
+  ]
+ },
+ "vibe/16": {
+  "test_first_sync_requests_every_month_from_start_year": [
+   "backed",
+   "start_year and today imply January 2023 through June: six monthly reports on a first sync."
+  ],
+  "test_last_two_months_span_year_boundary": [
+   "backed",
+   "Last two months at January 2023 are December 2022 and January 2023, both always refreshed."
+  ],
+  "test_missing_hist_archive_is_tried_only_once": [
+   "unstated",
+   "One attempt is documented, but returning normally after HIST also 404s is not; raising could be correct."
+  ],
+  "test_missing_month_falls_back_to_that_years_hist_archive_once": [
+   "backed",
+   "One missing 2019 month means one fallback to the 2019 yearly HIST archive, as documented."
+  ],
+  "test_no_hist_request_when_no_month_is_missing": [
+   "backed",
+   "HIST is documented as the fallback for a 404; with no 404, none is expected."
+  ],
+  "test_recent_months_are_not_recorded_done_until_they_age": [
+   "backed",
+   "August run fetches unfinished 05\u201306 plus 07\u201308; the next run only 07\u201308."
+  ],
+  "test_second_sync_refreshes_only_last_two_months": [
+   "backed",
+   "January\u2013April are older and recorded done; May and June are always refreshed."
+  ]
+ },
+ "vibe/17": {
+  "test_404_month_falls_back_to_hist_archive": [
+   "unstated",
+   "Fallback is documented, but HIST also returns 404 here; nothing says the call then completes without raising."
+  ],
+  "test_hist_fallback_is_not_repeated_beyond_once_per_month": [
+   "unstated",
+   "The bound fits \"once\", but the test assumes a failed HIST request is tolerated, which isn't documented."
+  ],
+  "test_last_two_months_are_requested_again_on_second_run": [
+   "unstated",
+   "Refreshing is documented, but both runs assume total 404s, including HIST, don't raise."
+  ],
+  "test_returns_int_when_nothing_is_published": [
+   "unstated",
+   "The int return is annotated, but returning rather than raising when everything 404s isn't stated."
+  ]
+ },
+ "vibe/18": {
+  "test_constant_flow_returns_zero": [
+   "backed",
+   "Every flow is one constant value with matching lengths, where the documentation promises exactly 0.0."
+  ]
+ },
+ "vibe/19": {
+  "test_bisection_fallback_without_newton_iterations": [
+   "backed",
+   "max_iter limits only Newton; bisection with tol 1e-6 and vega \u224837.5 pins sigma=0.2 well within 1e-5."
+  ]
+ },
+ "vibe/20": {
+  "test_concurrent_increments_are_atomic": [
+   "backed",
+   "Docstring promises atomic increment returning new count, so concurrent calls yield 1..n, then n+1; arithmetic correct."
+  ]
+ },
+ "vibe/21": {
+  "test_bisection_fallback_after_newton_budget": [
+   "backed",
+   "Documented bisection follows max_iter; vega near 40 makes 1e-6 price tolerance ample for 1e-5 sigma."
+  ]
+ },
+ "vibe/22": {
+  "test_all_flows_on_one_date_raises": [
+   "wrong",
+   "make_series omits required kind and currency in CashFlow, so TypeError occurs before npv runs."
+  ],
+  "test_single_flow_raises": [
+   "wrong",
+   "CashFlow(date, amount) lacks required kind and currency; construction raises TypeError, not ValueError."
+  ]
+ },
+ "vibe/23": {
+  "test_empty_series_without_as_of_raises": [
+   "backed",
+   "The docstring says ValueError is raised when `as_of` is omitted for an empty series."
+  ]
+ },
+ "vibe/24": {
+  "test_insert_returns_number_of_rows_written": [
+   "backed",
+   "A new store is empty; three distinct keys give 3 written and row_count 3, as documented."
+  ]
+ },
+ "vibe/25": {
+  "test_array_argument_raises_type_error": [
+   "backed",
+   "Docs require TypeError for any non-real-scalar argument; each parametrised name matches the signature."
+  ]
+ },
+ "vibe/27": {
+  "test_bisection_fallback_when_newton_is_exhausted": [
+   "backed",
+   "max_iter limits only Newton, so bisection follows; vega near 34 identifies 0.45 precisely."
+  ]
+ },
+ "vibe/29": {
+  "test_first_sync_fetches_every_month_from_start_year_to_today": [
+   "backed",
+   "Monthly reports from start_year through today: 12 months of 2025 plus 3 of 2026."
+  ],
+  "test_last_two_months_span_a_year_boundary": [
+   "backed",
+   "The last two months at 2026-01-10 are 2025-12 and 2026-01; older months are done."
+  ],
+  "test_missing_month_does_not_stop_later_months": [
+   "backed",
+   "A 404 has a documented fallback, so later monthly reports should still be fetched."
+  ],
+  "test_missing_month_falls_back_to_yearly_hist_once": [
+   "backed",
+   "One missing month means one fallback to the 2025 HIST archive, as documented."
+  ],
+  "test_no_hist_request_when_every_month_is_available": [
+   "backed",
+   "HIST is documented only as a fallback for 404s, and none occur here."
+  ],
+  "test_recent_months_are_not_recorded_as_done": [
+   "backed",
+   "First run records only January, so the May run fetches February through May."
+  ],
+  "test_returns_an_int": [
+   "backed",
+   "The signature annotates the return type as int."
+  ],
+  "test_second_sync_refreshes_only_last_two_months": [
+   "backed",
+   "Older months are recorded as done; only February and March 2026 are refreshed."
+  ]
+ },
+ "vibe/30": {
+  "test_insert_returns_number_written": [
+   "backed",
+   "Store starts empty; three distinct (strategy_id, regime) keys give 3 written and 3 stored."
+  ],
+  "test_upsert_keeps_unrelated_rows": [
+   "backed",
+   "Upsert only inserts or replaces by key; 2+1=3, ids sorted, stored values persist."
+  ]
+ },
+ "vibe/31": {
+  "test_concurrent_increments_are_not_lost": [
+   "backed",
+   "Documented atomic increment returning the new count implies 40 concurrent calls yield 1\u201340, then 41."
+  ]
+ },
+ "vibe/32": {
+  "test_hypothesis_idea_raises_value_error": [
+   "backed",
+   "ValueError is documented for hypothesis ideas; a rejected result leaves nothing stored."
+  ],
+  "test_missing_idea_raises_key_error": [
+   "backed",
+   "KeyError is documented when the idea does not exist."
+  ],
+  "test_once_ignores_bench_type": [
+   "backed",
+   "Documentation says duplicates are skipped whatever the bench type; it skips if two types aren't found."
+  ],
+  "test_once_ignores_category": [
+   "wrong",
+   "\"alpha\" and \"beta\" are not BenchCategory values; the field is typed BenchCategory or None."
+  ],
+  "test_once_ignores_run_directory": [
+   "backed",
+   "Documentation says duplicates are skipped whatever the run directory."
+  ],
+  "test_once_is_scoped_to_the_idea": [
+   "backed",
+   "Deduplication covers measurements stored for this idea, so another idea's append is stored."
+  ],
+  "test_once_skips_identical_measurement": [
+   "backed",
+   "Identical windows and metrics under one definition are not stored again with once."
+  ],
+  "test_once_skips_same_launch_definition": [
+   "backed",
+   "Same definition, windows and metrics: the second call returns None; 1 stored."
+  ],
+  "test_once_stores_a_first_measurement": [
+   "backed",
+   "A first measurement is no duplicate, so a row id returns and one is stored."
+  ],
+  "test_once_stores_different_window": [
+   "backed",
+   "Duplicates require the same train and test windows; changed windows give 2 stored."
+  ],
+  "test_record_returns_row_id_and_result_is_listed": [
+   "backed",
+   "record_bench appends, returns the row id, and benches lists the idea's results."
+  ],
+  "test_recorded_result_survives_reopen_and_index_rebuild": [
+   "backed",
+   "Files are the record and index rebuild loses nothing, so the duplicate is still detected."
+  ],
+  "test_strategy_idea_is_accepted": [
+   "backed",
+   "Only hypothesis ideas are documented as rejected; strategy ideas take bench results."
+  ],
+  "test_unknown_bench_type_raises_value_error": [
+   "backed",
+   "ValueError is documented for an unknown bench type, so nothing is stored."
+  ],
+  "test_without_once_identical_results_are_both_appended": [
+   "backed",
+   "Deduplication applies only with once, so two appends give two distinct rows."
+  ]
+ },
+ "vibe/33": {
+  "test_negative_value_inside_negative_bounds": [
+   "backed",
+   "-3.5 lies within [-10, -1], so this bounded numeric setting should return it."
+  ],
+  "test_non_finite_value_is_refused": [
+   "backed",
+   "Bounded reading refusing invalid values: nan and infinities are not within [0, 10]."
+  ],
+  "test_non_numeric_value_is_refused": [
+   "backed",
+   "Non-numeric strings are invalid for a numeric setting; any Exception is accepted."
+  ],
+  "test_out_of_bounds_value_is_refused": [
+   "backed",
+   "All values fall outside [0, 10]; documentation says invalid values are refused in bounded reading."
+  ],
+  "test_reads_the_named_variable": [
+   "backed",
+   "The name parameter identifies the environment setting; both values lie within bounds."
+  ],
+  "test_set_value_inside_bounds_is_returned": [
+   "backed",
+   "7, 2.5 and 1e0 are valid numbers within bounds; float return matches signature."
+  ]
+ },
+ "vibe/34": {
+  "test_non_real_scalar_raises_type_error": [
+   "backed",
+   "Docs require TypeError for any non-real-scalar argument; arrays, lists, strings, None and complex all qualify."
+  ]
+ },
+ "vibe/35": {
+  "test_every_running_job_is_reset": [
+   "backed",
+   "All three RUNNING jobs are reset, so the int count is 3; assumes the fake matches store calls."
+  ],
+  "test_first_call_with_nothing_stale_still_counts_as_the_one_run": [
+   "backed",
+   "Recovery runs at most once per instance, so the later RUNNING job stays and returns 0."
+  ],
+  "test_job_running_after_recovery_is_treated_as_live": [
+   "backed",
+   "Documentation explicitly says jobs becoming RUNNING after recovery are live; counts 1 then 0."
+  ],
+  "test_mixed_store_resets_only_running_jobs": [
+   "backed",
+   "Only the two RUNNING jobs are stale, giving 2; the other status is untouched."
+  ],
+  "test_new_executor_instance_recovers_again": [
+   "backed",
+   "The once-only limit is per instance, so a new executor resets the one leftover job."
+  ],
+  "test_non_running_job_is_left_alone": [
+   "backed",
+   "Recovery targets only jobs left RUNNING, so other statuses stay unchanged and count is 0."
+  ],
+  "test_single_running_job_is_reset": [
+   "backed",
+   "One leftover RUNNING job is reset, giving 1; no particular target status is assumed."
+  ],
+  "test_tick_does_not_rerun_recovery_after_explicit_call": [
+   "backed",
+   "Recovery already ran, and later RUNNING jobs are live and skipped by due dispatch."
+  ]
+ },
+ "vibe/37": {
+  "test_empty_series_without_as_of_raises": [
+   "backed",
+   "Documented: ValueError when as_of is omitted for an empty series; CashFlowSeries() defaults are valid."
+  ]
+ },
+ "vibe/38": {
+  "test_reads_limit_rather_than_prompt_size": [
+   "unstated",
+   "200000 is clearly the limit, but nothing says this \"tokens > maximum\" wording is recognised; None is possible."
+  ]
+ },
+ "vibe/39": {
+  "test_change_in_environment_is_seen_on_next_read": [
+   "backed",
+   "The function reads an environment setting, so a changed value should be read; 3 then 4 are within bounds."
+  ],
+  "test_negative_setting_within_negative_bounds": [
+   "backed",
+   "-3.5 is numeric and lies within [-10, -1], so it should be returned."
+  ],
+  "test_non_finite_setting_is_refused": [
+   "backed",
+   "NaN and infinities are not within the finite bounds, so they are invalid and refused."
+  ],
+  "test_non_numeric_setting_is_refused": [
+   "backed",
+   "A numeric reader refusing invalid values must reject these; any exception type is accepted."
+  ],
+  "test_out_of_bounds_setting_is_refused": [
+   "backed",
+   "0.5, -20, 100.5 and 1000 fall outside [1, 100]; documentation says invalid values are refused."
+  ],
+  "test_setting_is_read_under_the_given_name": [
+   "backed",
+   "The name parameter identifies the environment setting; both values lie within [0, 10]."
+  ],
+  "test_valid_setting_is_returned_as_number": [
+   "backed",
+   "Standard numeric strings within bounds, correct arithmetic, and the signature promises a float."
+  ]
+ },
+ "vibe/40": {
+  "test_straddling_bar_is_split_in_its_own_buy_sell_ratio": [
+   "wrong",
+   "Total volume is 14, so only one 8-unit bucket completes; the 6-unit remainder shouldn't yield 0.375."
+  ]
+ },
+ "vibe/41": {
+  "test_distinct_keys_are_all_written": [
+   "backed",
+   "Three distinct (strategy_id, regime) keys in an empty store give 3 written; each filter matches 2."
+  ],
+  "test_tuple_input_is_accepted": [
+   "backed",
+   "A tuple is a Sequence; two distinct keys give 2 written and a row count of 2."
+  ]
+ },
+ "vibe/43": {
+  "test_anthropic_style_message_returns_maximum": [
+   "unstated",
+   "200000 is clearly the limit, but nothing says this provider phrasing must be recognised; None is possible."
+  ]
+ },
+ "vibe/44": {
+  "test_concurrent_increments_are_atomic": [
+   "backed",
+   "Documented atomic increment returning new count implies unique returns 1..n, then n+1; arithmetic is correct."
+  ]
+ },
+ "vibe/45": {
+  "test_non_real_scalar_raises_type_error": [
+   "backed",
+   "Docstring requires TypeError for any non-real-scalar argument; arrays, lists, strings, None and complex all qualify."
+  ]
+ },
+ "vibe/46": {
+  "test_missing_idea_raises_key_error": [
+   "backed",
+   "The docstring says KeyError is raised if the idea does not exist; `artifact_id` names it."
+  ],
+  "test_once_deduplicates_per_idea": [
+   "backed",
+   "Duplicates are scoped to \"this idea definition\", so another idea's first measurement is stored."
+  ],
+  "test_strategy_idea_accepts_results": [
+   "backed",
+   "Only hypothesis ideas are rejected; a strategy append returns a row id, giving one result."
+  ]
+ },
+ "vibe/47": {
+  "test_all_flows_on_one_date_raises": [
+   "wrong",
+   "Helper omits required kind and currency; fallbacks unsupported, so setup fails before the expected ValueError."
+  ],
+  "test_days_per_year_changes_year_fraction": [
+   "wrong",
+   "Arithmetic is right, but make_series builds CashFlow without required kind and currency."
+  ],
+  "test_fewer_than_two_flows_raises": [
+   "wrong",
+   "make_series omits required kind and currency, so RuntimeError occurs instead of ValueError."
+  ],
+  "test_flows_sharing_a_later_date_are_both_counted": [
+   "wrong",
+   "Sum is right, but setup cannot validly construct flows without kind and currency."
+  ],
+  "test_fractional_year": [
+   "wrong",
+   "Formula is right, but the helper's CashFlow(date, amount) call lacks required kind and currency."
+  ],
+  "test_multiple_periods": [
+   "wrong",
+   "63.100137174 is correct, but the series construction omits required CashFlow fields."
+  ],
+  "test_negative_rate_above_minus_one": [
+   "wrong",
+   "20 is correct, but make_series cannot build documented CashFlow objects from date and amount alone."
+  ],
+  "test_omitted_keywords_match_documented_defaults": [
+   "wrong",
+   "Comparison is sound, but setup omits required kind and currency, so no valid series exists."
+  ],
+  "test_one_year_break_even": [
+   "wrong",
+   "Arithmetic is right, but the helper constructs CashFlow without required kind and currency."
+  ],
+  "test_present_value_is_at_earliest_date_regardless_of_input_order": [
+   "wrong",
+   "50 is correct, but series setup contradicts the documented CashFlow signature."
+  ],
+  "test_rate_at_or_below_minus_one_raises": [
+   "wrong",
+   "Expected error is documented, but make_series fails with RuntimeError before npv is called."
+  ],
+  "test_unknown_policy_raises": [
+   "wrong",
+   "Expected error is documented, but invalid series setup fails before npv is reached."
+  ],
+  "test_zero_rate_is_sum_of_amounts": [
+   "wrong",
+   "150 is correct, but setup omits required kind and currency when making flows."
+  ]
+ },
+ "vibe/48": {
+  "test_upsert_returns_number_of_rows_written": [
+   "backed",
+   "Returns rows written; a new store starts empty, so three distinct keys give count 3."
+  ]
+ },
+ "vibe/49": {
+  "test_near_coincident_returns_stay_accurate": [
+   "backed",
+   "Docstring promises near-coincidence accuracy; symmetric form's relative error is at most about 3e-13, within 1e-8."
+  ]
+ },
+ "vibe/50": {
+  "test_as_of_before_a_contribution_raises": [
+   "wrong",
+   "`draw` omits the required `currency`, so `CashFlow` construction raises TypeError before the function runs."
+  ],
+  "test_as_of_omitted_for_empty_series_raises": [
+   "backed",
+   "Documented ValueError for omitted `as_of` on an empty series; no `CashFlow` is constructed."
+  ],
+  "test_bad_rate_raises": [
+   "wrong",
+   "`draw` omits required `currency`, raising TypeError instead of the documented ValueError for bad rates."
+  ],
+  "test_unknown_compounding_raises": [
+   "wrong",
+   "`draw` omits required `currency`, so TypeError occurs before compounding is ever checked."
+  ]
+ },
+ "vibe/51": {
+  "test_empty_series_without_as_of_raises": [
+   "backed",
+   "Documented ValueError for omitted as_of on empty series; no CashFlow is constructed."
+  ],
+  "test_invalid_rate_raises": [
+   "wrong",
+   "Helper omits required CashFlow currency, so construction raises TypeError before the rate is checked."
+  ],
+  "test_unknown_compounding_raises": [
+   "wrong",
+   "Helper omits required CashFlow currency, raising TypeError before the compounding convention is checked."
+  ]
+ },
+ "vibe/52": {
+  "test_fraction_quantity_is_floored": [
+   "backed",
+   "599/2 is 299.5, floored to whole lots of 100 gives 200; qty is typed object, so Fraction is reasonable."
+  ]
+ },
+ "vibe/53": {
+  "test_404_month_falls_back_to_hist": [
+   "backed",
+   "Documentation says a 404 month falls back to the HIST archive; every request here returns 404."
+  ],
+  "test_last_two_months_are_requested_again_on_second_run": [
+   "backed",
+   "Last two months are always refreshed, so at least two monthly URLs repeat across runs."
+  ],
+  "test_returns_int": [
+   "backed",
+   "The signature declares an int return type."
+  ],
+  "test_single_404_month_tries_that_years_hist_once": [
+   "backed",
+   "Only January 2026 is in range; one 404 month falls back to the yearly archive once."
+  ]
+ },
+ "vibe/54": {
+  "test_nearly_equal_returns_stay_accurate": [
+   "backed",
+   "Docstring promises near-coincidence accuracy; symmetric form's error at gaps \u22641e-8 is about 1e-16, within 1e-9."
+  ]
+ },
+ "vibe/55": {
+  "test_every_stale_running_job_is_reset": [
+   "unstated",
+   "Resetting all is documented, but FakeStore's methods, the models module and job constructor fields are guesses."
+  ],
+  "test_job_that_becomes_running_after_recovery_is_left_alone": [
+   "unstated",
+   "Once-only behaviour is documented, but the store methods and job construction it depends on are guesses."
+  ],
+  "test_new_executor_instance_recovers_again": [
+   "unstated",
+   "Per-instance recovery is documented; the store interface, JobStatus location and job fields are not."
+  ],
+  "test_non_running_job_keeps_its_status": [
+   "unstated",
+   "Only RUNNING jobs being reset fits the documentation, but store methods and job fields are invented."
+  ],
+  "test_returns_an_integer": [
+   "unstated",
+   "The int return is declared, but reaching it relies on guessed store methods and job constructor."
+  ],
+  "test_runs_at_most_once_even_if_first_call_found_nothing": [
+   "unstated",
+   "At-most-once is documented, but the fake store's method names and job fields are not."
+  ],
+  "test_stale_running_job_is_reset_and_persisted": [
+   "unstated",
+   "Reset is documented; how it is persisted through the store, and job construction, are not."
+  ]
+ },
+ "vibe/56": {
+  "test_measurement_survives_index_deletion": [
+   "backed",
+   "Deleting index.db loses nothing, and once=True skips the identical stored measurement, leaving one row."
+  ],
+  "test_missing_idea_raises_key_error": [
+   "backed",
+   "record_bench documents KeyError when the idea does not exist."
+  ],
+  "test_strategy_idea_accepts_bench_result": [
+   "backed",
+   "Only hypothesis ideas are rejected; default bench type 'initial' on a strategy appends one row."
+  ]
+ },
+ "vibe/57": {
+  "test_fallback_result_is_at_least_one": [
+   "backed",
+   "Returns promises a count between one and the cap, with no exception for fallback defaults."
+  ],
+  "test_fallback_result_stays_within_cap": [
+   "backed",
+   "Returns and the inclusive cap require at most 100, even when the default is 500."
+  ]
+ },
+ "onw/1": {
+  "test_connector_without_rows_drops_nothing": [
+   "backed",
+   "A fresh random ID has no rows, so the documented dropped-row count is zero."
+  ],
+  "test_repeated_call_on_connector_without_rows_drops_nothing": [
+   "backed",
+   "No rows exist initially, and revocation only drops rows, so both calls return zero."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "The signature declares `int`, and the documentation describes a count of dropped rows."
+  ]
+ },
+ "onw/2": {
+  "test_no_matching_rows_returns_zero": [
+   "unstated",
+   "Nothing says inverted date ranges or unknown account IDs yield zero rather than being rejected."
+  ],
+  "test_no_matching_rows_with_meta_out_returns_zero": [
+   "unstated",
+   "Same assumption: inverted dates and unknown account or batch IDs are accepted, not rejected."
+  ],
+  "test_unresolvable_category_is_refused": [
+   "backed",
+   "Documentation says an unresolvable category ref raises ValidationError instead of silently deleting nothing."
+  ],
+  "test_unresolvable_category_is_refused_with_other_filters": [
+   "backed",
+   "The unresolvable-category refusal is stated without exception, so other filters shouldn't suppress ValidationError."
+  ]
+ },
+ "onw/3": {
+  "test_prune_after_double_promote_still_protects_row": [
+   "backed",
+   "Promote is idempotent and referenced rows are never pruned, so zero rows are removed."
+  ],
+  "test_prune_keeps_the_newest_unreferenced_rows": [
+   "unstated",
+   "Counts are right, but survivors assume `stash` sets `stashed_at`; the documentation never says who does."
+  ],
+  "test_prune_never_deletes_referenced_rows": [
+   "unstated",
+   "Count 2 is right, but keeping u3 assumes `stash` assigns `stashed_at` in call order."
+  ],
+  "test_prune_orders_by_stash_time_not_message_id": [
+   "unstated",
+   "Ordering by `stashed_at` is documented, but that `stash` sets it from call time is not."
+  ],
+  "test_prune_restash_does_not_replace_first_snapshot": [
+   "backed",
+   "First-seen-wins keeps the original subject; two distinct rows with keep=2 removes none."
+  ],
+  "test_prune_second_call_removes_nothing": [
+   "unstated",
+   "Counts 2 then 0 are right, but survivors c and d assume `stash` sets `stashed_at`."
+  ],
+  "test_prune_zero_leaves_only_referenced_rows": [
+   "backed",
+   "With keep=0, both unreferenced rows go and referenced b stays, regardless of ordering."
+  ]
+ },
+ "onw/4": {
+  "test_connector_with_no_stored_decisions_drops_zero_rows": [
+   "backed",
+   "Returns rows dropped; a fresh random id has no stored decisions, so zero."
+  ],
+  "test_repeated_clear_drops_zero_rows": [
+   "backed",
+   "Nothing is stored before either call, so each drops zero rows."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "Signature declares `-> int`, documented as a row count, so not a bool."
+  ]
+ },
+ "onw/5": {
+  "test_count_is_not_negative": [
+   "backed",
+   "A number of updated signals cannot be negative."
+  ],
+  "test_repeat_call_does_not_report_more_updates": [
+   "backed",
+   "With no new signals, counting all or only unread both give second <= first."
+  ],
+  "test_returns_an_integer_count": [
+   "backed",
+   "The signature returns int and the docstring says it is a count, so a bool would be wrong."
+  ]
+ },
+ "onw/6": {
+  "test_connector_without_rows_returns_zero": [
+   "backed",
+   "Returns number of deleted rows; a fresh random connector has none, so zero."
+  ],
+  "test_repeated_reset_of_connector_without_rows_stays_zero": [
+   "backed",
+   "No rows before either call, and resetting only deletes, so both return zero."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "Signature declares int and documentation says it returns how many."
+  ]
+ },
+ "onw/7": {
+  "test_fractional_units_and_prices": [
+   "backed",
+   "Documented formula gives 12.5 \u00d7 (33.40 \u2212 8.15) = 315.625; call and default tolerance are appropriate."
+  ]
+ },
+ "onw/8": {
+  "test_bulk_delete_commits_once": [
+   "backed",
+   "One transaction is documented; four unreferenced rows with keep=1 removes three, whatever their order."
+  ],
+  "test_keeps_only_the_newest_unreferenced_rows": [
+   "unstated",
+   "Arithmetic holds, but survivors assume stash assigns stashed_at from call time; nothing says so."
+  ],
+  "test_old_referenced_rows_are_never_touched": [
+   "unstated",
+   "Expecting u2 and u3 to survive assumes stash records stashed_at itself, which is undocumented."
+  ],
+  "test_referenced_rows_survive_keep_zero": [
+   "backed",
+   "Referenced rows are never touched; keep=0 removes all three unreferenced rows, regardless of timestamps."
+  ],
+  "test_removes_nothing_when_keep_covers_all_rows": [
+   "backed",
+   "Only rows beyond keep are deleted, so keep of at least three removes none."
+  ],
+  "test_restash_does_not_make_a_row_newer": [
+   "unstated",
+   "First-seen-wins is documented, but ordering still assumes stash assigns stashed_at when first called."
+  ],
+  "test_second_prune_removes_nothing": [
+   "unstated",
+   "Counts follow, but expecting c and d to survive assumes stash sets stashed_at, undocumented."
+  ]
+ },
+ "onw/10": {
+  "test_fractional_strike": [
+   "unstated",
+   "17.5\u00d73\u00d7100=5250 is correct, but dict keys and CSP markers are never documented."
+  ],
+  "test_large_position": [
+   "unstated",
+   "1234.5\u00d740\u00d7100=4938000 is correct, but the contract's field names and CSP markers are guessed."
+  ],
+  "test_multiple_contracts": [
+   "unstated",
+   "42\u00d77\u00d7100=29400 is correct, but the dict schema identifying keys and CSP type is assumed."
+  ],
+  "test_non_standard_multiplier_is_used": [
+   "unstated",
+   "250\u00d72\u00d710=5000 is correct, but the \"multiplier\" key and CSP markers are not documented."
+  ],
+  "test_premium_does_not_reduce_collateral": [
+   "unstated",
+   "Formula excludes premium and 20000 is correct, but key names and CSP markers are guessed."
+  ],
+  "test_single_contract_standard_multiplier": [
+   "unstated",
+   "50\u00d71\u00d7100=5000 is correct, but field names and how CSP is marked are unspecified."
+  ]
+ },
+ "onw/11": {
+  "test_total_now_returns_none_or_a_finite_amount": [
+   "unstated",
+   "Nothing says `base` is a currency code or that \"USD\" is valid; correct code could reject it."
+  ]
+ },
+ "onw/12": {
+  "test_fractional_units_and_prices": [
+   "backed",
+   "Documented formula: 12.5 \u00d7 (33.40 \u2212 7.15) = 12.5 \u00d7 26.25 = 328.125, within tolerance."
+  ],
+  "test_random_inputs_with_price_below_fmv": [
+   "backed",
+   "Matches documented formula; price stays below FMV, avoiding the unsettled negative case."
+  ]
+ },
+ "onw/13": {
+  "test_does_not_add_to_callers_transaction_list": [
+   "backed",
+   "A documented sum of accounts is a query; appending to the caller's list would contradict that."
+  ],
+  "test_repeated_calls_give_same_total": [
+   "unstated",
+   "Nothing says the sum is deterministic across calls; rates or account sources for base could vary."
+  ],
+  "test_returns_finite_float": [
+   "backed",
+   "Signature returns float; a sum over an explicitly empty transaction list should be a finite number."
+  ]
+ },
+ "onw/14": {
+  "test_changed_base_recomputes_foreign_leg_with_unit_rates": [
+   "unstated",
+   "850 is correct arithmetic, but the native `currency` key and code-keyed `rates` format are guesses."
+  ],
+  "test_changed_base_recomputes_net_in_native_currency_equal_to_new_base": [
+   "unstated",
+   "Net 850 follows, but nothing says `currency` is the key identifying EUR as native."
+  ],
+  "test_legacy_row_without_stamp_or_base_amount_is_recomputed": [
+   "unstated",
+   "Recompute is documented and 850 correct, but `currency` key and `rates` shape are assumed."
+  ],
+  "test_recompute_is_gross_minus_tax": [
+   "unstated",
+   "Subtractions are correct and documented, but relying on `currency` for native EUR is a guess."
+  ],
+  "test_unstamped_row_without_base_currency_is_recomputed": [
+   "unstated",
+   "Unstamped recompute is documented, but EUR conversion assumes unnamed `currency` key and `rates` format."
+  ]
+ },
+ "onw/15": {
+  "test_identical_lines_correlate_perfectly": [
+   "backed",
+   "A non-constant series against itself gives r = 1, whether inputs are returns or levels."
+  ],
+  "test_opposite_alternating_lines_correlate_negatively": [
+   "backed",
+   "Returns, simple or log from levels, are perfectly anti-correlated, so r = -1 either way."
+  ],
+  "test_positively_scaled_line_correlates_perfectly": [
+   "backed",
+   "Doubling preserves r as returns, and leaves returns unchanged as levels, so r = 1."
+  ],
+  "test_result_is_within_pearson_range": [
+   "backed",
+   "Pearson correlation lies in [-1, 1] under any input reading; tolerance is adequate."
+  ],
+  "test_value_is_pearson_correlation": [
+   "backed",
+   "Arithmetic is right (0.8), and it accepts returns, simple-return and log-return readings."
+  ]
+ },
+ "onw/17": {
+  "test_connector_without_rows_returns_zero": [
+   "backed",
+   "Returns how many rows were deleted; a fresh random connector has none, so zero."
+  ],
+  "test_repeated_reset_returns_zero": [
+   "backed",
+   "A new connector has no rows, so both deletions remove nothing and return zero."
+  ],
+  "test_return_value_is_an_int": [
+   "backed",
+   "The signature declares an int return, described as a count of deleted rows."
+  ]
+ },
+ "onw/18": {
+  "test_can_set_again_after_clearing": [
+   "backed",
+   "None clears and a later set persists and returns 600, as documented."
+  ],
+  "test_clear_persists_across_store_instances": [
+   "backed",
+   "Clearing is persisted, and the getter returns None when unset."
+  ],
+  "test_later_value_replaces_earlier_one": [
+   "backed",
+   "Persisting a new limit replaces the stored one; the setter returns the stored value."
+  ],
+  "test_none_clears_a_stored_value": [
+   "backed",
+   "Documented: None clears; setter returns stored value; unset reads as None."
+  ],
+  "test_none_clears_a_stored_zero": [
+   "backed",
+   "None clears back to unset, which is distinct from 0 meaning no limit."
+  ],
+  "test_none_when_already_unset": [
+   "backed",
+   "Clearing an unset limit leaves nothing stored, so both calls give None."
+  ],
+  "test_set_returns_and_persists_value": [
+   "backed",
+   "Setter persists and returns the stored value; no limits or rounding are documented."
+  ],
+  "test_setting_and_clearing_leaves_other_settings_alone": [
+   "backed",
+   "Budget is a separate persisted setting; changing the time limit shouldn't alter it."
+  ],
+  "test_value_persists_across_store_instances": [
+   "backed",
+   "The value is documented as persisted, so another store on the same engine reads 900."
+  ],
+  "test_zero_is_stored_as_no_limit_not_unset": [
+   "backed",
+   "Documentation says 0 means no limit, while None means unset."
+  ]
+ },
+ "onw/19": {
+  "test_repeated_reads_of_unchanged_data_agree": [
+   "backed",
+   "A read of today's total from unchanged data should agree; None-handling and approximate comparison are correctly written."
+  ],
+  "test_returns_none_or_a_finite_amount": [
+   "backed",
+   "Optional[float] total: None or a number; a finite, non-boolean amount follows from the signature and documentation."
+  ]
+ },
+ "onw/20": {
+  "test_later_value_replaces_earlier_value": [
+   "backed",
+   "Persisting a new limit replaces the old; setter returns the stored value. 1200 seconds is correct."
+  ],
+  "test_none_clears_a_stored_limit": [
+   "backed",
+   "Documentation says None clears to default, returns stored value, and getter gives None when unset."
+  ],
+  "test_none_clears_a_stored_no_limit": [
+   "backed",
+   "None clears the setting, including stored 0; getter returns None when unset."
+  ],
+  "test_set_returns_and_persists_value": [
+   "backed",
+   "Setter persists and returns the stored value; no documented bounds affect these ordinary limits."
+  ],
+  "test_setting_and_clearing_limit_leaves_budget_alone": [
+   "backed",
+   "Separately named settings with their own setters; changing the time limit shouldn't alter budget."
+  ],
+  "test_value_can_be_set_again_after_clearing": [
+   "backed",
+   "Clearing returns to unset; a later set persists 900 seconds normally."
+  ],
+  "test_value_is_visible_to_a_new_store_on_the_same_engine": [
+   "backed",
+   "\"Persist\" and the engine parameter support a new store reading the saved 1800."
+  ],
+  "test_zero_is_stored_as_no_limit_not_as_unset": [
+   "backed",
+   "Documentation states 0 means no limit, None means unset, and setter returns stored value."
+  ]
+ },
+ "onw/21": {
+  "test_fractional_strike": [
+   "unstated",
+   "12.5\u00d74\u00d7100=5000 is correct, but dictionary keys and CSP marker values are undocumented guesses."
+  ],
+  "test_input_dict_is_not_needed_to_change_between_calls": [
+   "unstated",
+   "60\u00d72\u00d7100=12000 is correct, but it relies on undocumented keys and CSP markers."
+  ],
+  "test_large_position": [
+   "unstated",
+   "1234.5\u00d7250\u00d7100=30862500 is correct, but field names and CSP identification are not documented."
+  ],
+  "test_multiple_contracts": [
+   "unstated",
+   "45\u00d73\u00d7100=13500 is correct, but the contract's keys and CSP markers are assumed."
+  ],
+  "test_non_standard_multiplier_is_used": [
+   "unstated",
+   "200\u00d72\u00d710=4000 is correct, but the \"multiplier\" key and CSP markers are not documented."
+  ],
+  "test_product_of_strike_contracts_multiplier": [
+   "unstated",
+   "All four products are correct, but dictionary keys and CSP marker values are guessed."
+  ],
+  "test_scales_linearly_with_contracts": [
+   "unstated",
+   "8000, 48000 and ratio 6 are correct, but keys and CSP markers are undocumented."
+  ],
+  "test_single_contract_standard_multiplier": [
+   "unstated",
+   "50\u00d71\u00d7100=5000 is correct, but the documentation never names keys or CSP markers."
+  ]
+ },
+ "onw/22": {
+  "test_combined_filters_with_unmatched_batch_return_zero": [
+   "backed",
+   "Filtered deletion with an int return: an unmatched batch_id leaves nothing to delete, so zero."
+  ],
+  "test_no_match_reports_no_released_links": [
+   "backed",
+   "No deleted rows means no released links; the assertion accepts an absent or empty value."
+  ],
+  "test_unmatched_account_id_returns_zero": [
+   "backed",
+   "No rows match the nonexistent account; refusal is documented only for missing filters and bad categories."
+  ],
+  "test_unmatched_batch_id_returns_zero": [
+   "backed",
+   "A supplied filter matching nothing deletes nothing, so the int count is zero."
+  ],
+  "test_unresolvable_category_raises_validation_error": [
+   "backed",
+   "Documentation explicitly says an unresolvable category ref raises ValidationError."
+  ]
+ },
+ "onw/23": {
+  "test_assigned_is_summed_over_envelopes": [
+   "unstated",
+   "45000 is correct, but plan keys, category layout and month format are guesses."
+  ],
+  "test_assigning_more_than_income_is_negative": [
+   "unstated",
+   "-15000 follows from the formula, but the plan layout and field names are guessed."
+  ],
+  "test_current_hold_is_deducted": [
+   "unstated",
+   "70000 is correct, but the `buffered` key and plan layout are undocumented."
+  ],
+  "test_earlier_hold_comes_back": [
+   "unstated",
+   "100000 matches the hold rule, but the plan layout and hold field are guessed."
+  ],
+  "test_income_less_assigned": [
+   "unstated",
+   "70000 is correct, but `income`, `budgeted` and the plan structure are undocumented."
+  ],
+  "test_later_months_do_not_affect_earlier_month": [
+   "unstated",
+   "100000 is correct, but it depends on a guessed plan layout and month format."
+  ],
+  "test_leftover_rolls_into_next_month": [
+   "unstated",
+   "110000 is correct, but the month list and field names are assumptions."
+  ],
+  "test_only_this_months_hold_counts": [
+   "unstated",
+   "140000 and 150000 are correct, but the hold field and layout are guessed."
+  ],
+  "test_overspending_is_not_deducted_in_its_own_month": [
+   "unstated",
+   "80000 follows the documented timing, but balance fields and layout are guessed."
+  ],
+  "test_overspending_with_carryover_is_not_deducted": [
+   "unstated",
+   "80000 is correct, but `carryover` placement, `balance` and layout are undocumented."
+  ],
+  "test_overspending_without_carryover_is_deducted_next_month": [
+   "unstated",
+   "75000 is correct, but how the plan represents overspending is guessed."
+  ],
+  "test_positive_envelope_balance_is_not_returned_to_budget": [
+   "unstated",
+   "80000 is correct, but the envelope balance field and plan layout are guessed."
+  ],
+  "test_tracking_budget_returns_none": [
+   "unstated",
+   "None is documented, but the `budget_type` marker for tracking budgets is guessed."
+  ]
+ },
+ "onw/24": {
+  "test_distinct_files_keep_their_order": [
+   "backed",
+   "Each real-shaped name has one number; those increase in listed order, and the NumPy check is correct."
+  ],
+  "test_large_timestamp_is_exact": [
+   "backed",
+   "Ordinary Actual-shaped .sql name; its only number, 1700000000001, is the evident integer result."
+  ],
+  "test_returns_leading_number_of_actual_migration_name": [
+   "backed",
+   "These are Actual-style migration names, and each leading timestamp is the only migration number."
+  ]
+ },
+ "onw/25": {
+  "test_files_with_different_timestamps_get_different_numbers": [
+   "unstated",
+   "Subtraction is correct (5184595680), but nothing says the recorded number is the filename's leading timestamp."
+  ],
+  "test_returns_leading_number_of_migration_file": [
+   "unstated",
+   "Documentation never defines Actual's filename shape or says the leading digits are the recorded number."
+  ]
+ },
+ "onw/26": {
+  "test_connector_with_no_rows_drops_nothing": [
+   "backed",
+   "Returns the number of rows dropped; a fresh random id has no rows, so zero."
+  ],
+  "test_repeated_revoke_with_no_rows_stays_zero": [
+   "backed",
+   "Neither call has rows to drop, so both documented counts are zero."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "Signature declares an int return, documented as a count of dropped rows."
+  ]
+ },
+ "onw/27": {
+  "test_zero_spend_months_are_history": [
+   "backed",
+   "Median of [0, 0, 60] is 0; documented median applies, and nothing says zero months are excluded."
+  ]
+ },
+ "onw/28": {
+  "test_count_is_not_negative": [
+   "backed",
+   "A count of updated signals cannot be negative, so result >= 0 follows from the documentation."
+  ],
+  "test_repeat_call_does_not_update_more_than_first_call": [
+   "unstated",
+   "Live feed may gain signals between calls, so second could exceed first; nothing promises no new arrivals."
+  ],
+  "test_returns_an_integer_count": [
+   "backed",
+   "Annotated -> int and documented as returning the number updated; the assertions accept integers, excluding bool."
+  ]
+ },
+ "onw/30": {
+  "test_identical_lines_have_correlation_one": [
+   "backed",
+   "Identical non-constant series give Pearson r = 1, whether floats are returns or levels."
+  ],
+  "test_opposite_alternating_lines_have_correlation_minus_one": [
+   "backed",
+   "Returns, simple or log, and direct values all give exactly opposite deviations, so r = -1."
+  ],
+  "test_result_is_within_pearson_bounds": [
+   "backed",
+   "Pearson r is bounded by \u00b11; both series vary, so a number is expected."
+  ],
+  "test_scaled_line_has_correlation_one": [
+   "backed",
+   "Doubling gives y = 2x as returns, or identical returns as levels; r = 1."
+  ],
+  "test_weeks_only_one_line_has_are_ignored": [
+   "backed",
+   "Docstring restricts to shared weeks; the five shared weeks give r = -1 under either reading."
+  ]
+ },
+ "onw/32": {
+  "test_mark_all_read_repeat_call_does_not_update_more": [
+   "backed",
+   "After marking every signal read, a repeat call cannot update more, under either counting interpretation."
+  ],
+  "test_mark_all_read_returns_int": [
+   "backed",
+   "Signature declares int and documentation says it returns the number updated."
+  ],
+  "test_mark_all_read_returns_non_negative_count": [
+   "backed",
+   "A number of updated signals is a count, which cannot be negative."
+  ]
+ },
+ "onw/33": {
+  "test_connector_without_decisions_drops_no_rows": [
+   "backed",
+   "Returns rows dropped; a fresh random id has no stored decisions, so zero."
+  ],
+  "test_repeated_clear_drops_no_rows": [
+   "backed",
+   "First call forgets every decision for the id, so a second drops zero rows."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "Signature declares int and documentation says it returns a row count, not a boolean."
+  ]
+ },
+ "onw/34": {
+  "test_zero_months_count_as_history": [
+   "backed",
+   "Sorted [0, 0, 80] has median 0; zero-spend months are monthly amounts, so history includes them."
+  ]
+ },
+ "onw/35": {
+  "test_all_referenced_removes_nothing": [
+   "unstated",
+   "Referenced rows surviving is documented, but nothing says stash accepts a row containing only message_id."
+  ],
+  "test_empty_store_removes_nothing": [
+   "backed",
+   "Returns count removed; an empty store has nothing to delete, so zero."
+  ],
+  "test_keeps_newest_unreferenced_rows": [
+   "unstated",
+   "Arithmetic is right, but assumes the store assigns stashed_at to rows containing only message_id."
+  ],
+  "test_old_referenced_rows_are_not_removed_or_counted": [
+   "unstated",
+   "Count holds under either keep reading, but store-assigned stashed_at and minimal rows are unstated."
+  ],
+  "test_order_follows_stash_time_not_message_id": [
+   "unstated",
+   "Ordering by stashed_at is documented, but that stash assigns it at insertion time is not."
+  ],
+  "test_referenced_rows_survive_keep_zero": [
+   "unstated",
+   "Expected deletions follow the docstring, but stash accepting rows with only message_id is unstated."
+  ],
+  "test_restash_does_not_make_a_row_newer": [
+   "unstated",
+   "First-seen-wins supports keeping m0 oldest, but store-assigned stashed_at for minimal rows is unstated."
+  ],
+  "test_second_prune_removes_nothing_more": [
+   "unstated",
+   "Arithmetic is right, but which rows survive depends on the store assigning stashed_at, which is unstated."
+  ]
+ },
+ "onw/36": {
+  "test_collateral_is_product_of_three_terms": [
+   "unstated",
+   "Products are correct, but dict keys and CSP markers (strategy, option_type, side) are undocumented guesses."
+  ],
+  "test_fractional_strike_collateral": [
+   "unstated",
+   "12.5\u00d74\u00d7100=5000 is right, but the dict schema and CSP markers are guessed."
+  ],
+  "test_large_multiplier_is_used": [
+   "unstated",
+   "7.25\u00d75\u00d71000=36250 is right, but key names and CSP identification are undocumented."
+  ],
+  "test_multiple_contracts_collateral": [
+   "unstated",
+   "45\u00d73\u00d7100=13500 is right, but the contract's field names and CSP values are assumed."
+  ],
+  "test_non_default_multiplier_is_used": [
+   "unstated",
+   "200\u00d72\u00d710=4000 is right, but the \"multiplier\" key and CSP markers are not documented."
+  ],
+  "test_single_contract_collateral": [
+   "unstated",
+   "50\u00d71\u00d7100=5000 is right, but the dict keys and CSP marker values are guesses."
+  ]
+ },
+ "onw/37": {
+  "test_connector_without_rows_drops_nothing": [
+   "backed",
+   "A fresh id has no rows, and the function returns the number dropped, so zero."
+  ],
+  "test_repeated_revocation_drops_nothing": [
+   "backed",
+   "No rows exist before either call, so each drops zero."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "The signature declares an `int` return, documented as a count of dropped rows."
+  ]
+ },
+ "onw/39": {
+  "test_count_is_non_negative": [
+   "backed",
+   "The function returns the number updated, and a count cannot be negative."
+  ],
+  "test_repeat_call_does_not_report_more_updates": [
+   "unstated",
+   "Live feed may gain new unread signals between calls; nothing says no additions occur."
+  ],
+  "test_returns_integer_count": [
+   "backed",
+   "Signature declares int return; excluding bool is consistent with returning a count."
+  ]
+ },
+ "onw/40": {
+  "test_connector_without_rows_returns_zero": [
+   "backed",
+   "A fresh connector ID has no rows to delete, so the returned count is zero."
+  ],
+  "test_repeated_reset_returns_zero": [
+   "backed",
+   "A fresh ID has no rows, so both resets delete nothing and return zero."
+  ],
+  "test_return_value_is_an_int": [
+   "backed",
+   "The signature declares an int return type."
+  ]
+ },
+ "onw/41": {
+  "test_combined_unknown_filters_delete_nothing": [
+   "backed",
+   "Only matching rows are deleted; fresh random ids match none, so the int count is 0."
+  ],
+  "test_unknown_account_id_deletes_nothing": [
+   "backed",
+   "account_id is an id filter; refusal is documented only for category refs, so no matches gives 0."
+  ],
+  "test_unknown_batch_id_deletes_nothing": [
+   "backed",
+   "A batch_id filter satisfies the guard; a fresh random batch matches no rows, so 0."
+  ],
+  "test_unresolvable_category_raises_validation_error": [
+   "backed",
+   "Documentation says an unresolvable category ref refuses with ValidationError."
+  ],
+  "test_unresolvable_category_refuses_even_with_other_filters": [
+   "backed",
+   "The refusal for unresolvable category refs is unconditional; other filters do not waive it."
+  ]
+ },
+ "onw/42": {
+  "test_already_revoked_grant_is_left_as_it_was": [
+   "backed",
+   "Only live grants are revoked, so an already revoked record should stay unchanged; zero remain live."
+  ],
+  "test_caller_connection_applies_changes": [
+   "backed",
+   "revoke_all accepts a connection, deletes every token and revokes the one live grant."
+  ],
+  "test_deletes_every_token_including_several_per_grant": [
+   "backed",
+   "\"Delete every token\" covers all three; get_token's Optional return supports None for missing tokens."
+  ],
+  "test_deletes_token_of_already_revoked_grant": [
+   "backed",
+   "\"Delete every token\" is unqualified, so tokens of revoked grants are included."
+  ],
+  "test_empty_database_returns_zero": [
+   "backed",
+   "Safe on an empty database; any integer count of affected items is zero."
+  ],
+  "test_empty_database_with_caller_connection_returns_zero": [
+   "backed",
+   "Optional conn is in the signature, and nothing exists to count, so zero."
+  ],
+  "test_revokes_every_live_grant": [
+   "backed",
+   "Three unrevoked, unexpired grants are live; revoking every one leaves zero."
+  ],
+  "test_revokes_live_grant_without_tokens": [
+   "backed",
+   "\"Every live grant\" has no token requirement, so one minus one leaves zero."
+  ],
+  "test_second_call_finds_nothing": [
+   "backed",
+   "After the first call no live grants or tokens remain, so any count is zero."
+  ]
+ },
+ "onw/43": {
+  "test_csp_collateral_is_strike_times_contracts_times_multiplier": [
+   "unstated",
+   "Arithmetic is correct, but dict keys and CSP-identifying fields and values are guesses; documentation gives no schema."
+  ],
+  "test_csp_collateral_scales_linearly_with_contracts": [
+   "unstated",
+   "2500 and 12500 are correct, but key names and CSP markers are not documented."
+  ],
+  "test_csp_collateral_uses_the_contract_multiplier": [
+   "unstated",
+   "Products are correct, but the \"multiplier\" key and other schema fields are assumed, not documented."
+  ]
+ },
+ "onw/44": {
+  "test_numbers_preserve_migration_order": [
+   "backed",
+   "Returned numbers are the leading timestamps; 1548\u2026 < 1550\u2026 < 1632\u2026, so the expected order is correct."
+  ],
+  "test_refuses_paths_and_url_tricks": [
+   "backed",
+   "Server paths and URL suffixes aren't Actual's filename shape; an int signature implies refusal by raising."
+  ],
+  "test_result_is_int": [
+   "backed",
+   "The signature declares an int return, and the input is an ordinary Actual migration name."
+  ],
+  "test_returns_leading_number_of_actual_migration_name": [
+   "backed",
+   "A migration's number is its timestamp prefix in Actual's .sql and .js names; values match."
+  ]
+ },
+ "onw/46": {
+  "test_returns_none_or_a_finite_amount": [
+   "backed",
+   "Optional[float] with None when off: result is None or a numeric total; finiteness is reasonable for an amount."
+  ]
+ },
+ "onw/47": {
+  "test_accepts_points_in_any_order": [
+   "backed",
+   "Any order is documented; three new dates give 3, with matching earliest and latest dates."
+  ],
+  "test_all_invalid_returns_zero": [
+   "backed",
+   "Zero, negative and NaN prices are all documented as dropped, so nothing is written."
+  ],
+  "test_backfilled_points_visible_to_as_of_maps": [
+   "backed",
+   "as_of_maps documents on-or-before lookup: 07-03 gives 3.0, 07-05 gives 4.0."
+  ],
+  "test_cap_applies_to_combined_old_and_new_points": [
+   "backed",
+   "Stored series is capped keeping newest; the pre-trim count of two older dates is 2."
+  ],
+  "test_cap_keeps_newest_and_count_is_before_trim": [
+   "backed",
+   "Count precedes trimming; newest cap dates remain, and index-based prices are computed correctly."
+  ],
+  "test_drops_invalid_price": [
+   "backed",
+   "Each value is non-finite, non-positive or plainly above any ceiling, leaving two valid points."
+  ],
+  "test_empty_list_writes_nothing": [
+   "backed",
+   "No input points means zero newly written and an empty series."
+  ],
+  "test_inserts_all_new_points_and_returns_count": [
+   "backed",
+   "Three new valid dates give 3; series fields follow the documented date/price point shape."
+  ],
+  "test_instruments_are_independent": [
+   "backed",
+   "Skipping applies per instrument's series, so the other instrument's same date does not block insertion."
+  ],
+  "test_preserves_existing_live_point": [
+   "backed",
+   "Existing live closes are documented as preserved; only the second date is new."
+  ],
+  "test_preserves_prior_backfill": [
+   "backed",
+   "Prior backfill is documented as preserved; the second call adds only 02-03."
+  ],
+  "test_repeated_date_within_points_first_wins": [
+   "backed",
+   "First occurrence wins is documented; two distinct dates give 2."
+  ],
+  "test_repeating_same_call_adds_nothing": [
+   "backed",
+   "Dates already holding a point are skipped, so the repeated call returns 0."
+  ],
+  "test_small_positive_and_fractional_prices_kept": [
+   "backed",
+   "Only non-finite, non-positive or over-ceiling prices are dropped; both values are valid."
+  ]
+ },
+ "onw/48": {
+  "test_combined_filters_matching_no_row_return_zero": [
+   "backed",
+   "No row has the fresh batch id, so matching all filters gives 0; only category refs are documented to refuse."
+  ],
+  "test_repeating_a_no_match_delete_still_returns_zero": [
+   "backed",
+   "A fresh batch id matches no rows on either call, so both integer counts are 0."
+  ],
+  "test_unknown_batch_id_deletes_nothing": [
+   "backed",
+   "batch_id satisfies the filter requirement, matches nothing, and the int return is therefore 0."
+  ],
+  "test_unresolvable_category_is_refused_even_with_other_filters": [
+   "backed",
+   "Documentation says unresolvable category refs raise ValidationError before destructive deletion; other filters grant no exception."
+  ],
+  "test_unresolvable_category_raises_validation_error": [
+   "backed",
+   "Documentation explicitly says an unresolvable category ref refuses with ValidationError instead of deleting nothing."
+  ]
+ },
+ "onw/49": {
+  "test_matches_lower_median_for_many_lengths": [
+   "backed",
+   "Documented lower-middle median is index (n-1)//2 of sorted values; returning an occurred value supports exact equality."
+  ]
+ },
+ "onw/50": {
+  "test_recomputed_net_can_be_negative": [
+   "unstated",
+   "Arithmetic (-34) is right, but the native-currency key \"currency\" is documented nowhere; code could read another."
+  ],
+  "test_stamp_mismatch_recomputes_from_native_gross_less_tax": [
+   "unstated",
+   "170 follows from the documented recompute, but relies on the undocumented \"currency\" key for identity conversion."
+  ],
+  "test_unstamped_legacy_row_recomputes": [
+   "unstated",
+   "Recompute to 67.5 is documented, but the \"currency\" key naming the native currency is guessed."
+  ],
+  "test_unstamped_row_without_stored_amount_recomputes": [
+   "unstated",
+   "45 is correct arithmetic, but depends on the unnamed native-currency field being \"currency\"."
+  ]
+ },
+ "onw/51": {
+  "test_unreferenced_old_id_rewrites_nothing": [
+   "unstated",
+   "Nothing says the returned int counts rewrites, so zero for no matches is a reasonable guess."
+  ]
+ },
+ "onw/52": {
+  "test_repeated_clear_drops_no_rows": [
+   "backed",
+   "A fresh id has no stored rows, so both calls should report zero dropped."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "The signature declares int, and the documentation describes the value as a row count."
+  ],
+  "test_unknown_connector_drops_no_rows": [
+   "backed",
+   "Nothing was stored for a fresh id, so zero rows can be dropped."
+  ],
+  "test_unknown_ids_with_ordinary_punctuation_drop_no_rows": [
+   "backed",
+   "Any string is allowed by the signature; these fresh ids have no rows to drop."
+  ]
+ },
+ "onw/53": {
+  "test_returns_finite_float_for_empty_transaction_list": [
+   "backed",
+   "Signature promises a float; a sum should be finite; `_base` naming reasonably supports passing currency code \"USD\"."
+  ]
+ },
+ "onw/54": {
+  "test_changed_base_recomputes_net_from_native_leg": [
+   "unstated",
+   "1000\u2212150=850 is right, but the native-currency key \"currency\", needed for no conversion, is never given."
+  ],
+  "test_none_stamp_is_treated_as_unstamped": [
+   "unstated",
+   "Recompute and 850 follow, but USD-to-USD relies on the undocumented \"currency\" key with empty rates."
+  ],
+  "test_recomputed_amount_is_gross_minus_tax": [
+   "unstated",
+   "All four subtractions are correct, but skipping conversion assumes the undocumented \"currency\" key names native currency."
+  ],
+  "test_unstamped_legacy_row_recomputes": [
+   "unstated",
+   "Recompute is documented and 850 is right, but the \"currency\" key and empty-rates handling are assumed."
+  ]
+ },
+ "onw/55": {
+  "test_changed_base_recomputes_net_at_current_rate": [
+   "unstated",
+   "85 is right arithmetically, but USD\u2192EUR lookup relies on an undocumented `rates` shape and `currency` key."
+  ],
+  "test_changed_base_to_native_currency_returns_native_net": [
+   "backed",
+   "Stamp mismatch forces recompute; native equals base, so 100 \u2212 15 = 85 without real conversion."
+  ],
+  "test_legacy_row_without_stamp_or_stored_amount_recomputes": [
+   "backed",
+   "Unstamped rows recompute; EUR to EUR needs no conversion, and 250 \u2212 40 = 210."
+  ],
+  "test_recomputed_amount_is_net_of_zero_tax": [
+   "backed",
+   "Unstamped row recomputes gross \u2212 tax in the base currency: 80 \u2212 0 = 80."
+  ],
+  "test_unstamped_row_recomputes_instead_of_using_stored_amount": [
+   "unstated",
+   "Recompute is documented, but USD\u2192EUR conversion relies on an undocumented `rates` format and `currency` key."
+  ]
+ },
+ "onw/56": {
+  "test_digits_later_in_the_name_are_not_part_of_the_number": [
+   "unstated",
+   "Nothing above says the number is the prefix before the first underscore, excluding later digits."
+  ],
+  "test_js_migration_is_recorded_under_its_leading_number": [
+   "unstated",
+   "A `.js` filename shape and recording its leading digits are plausible, but never documented."
+  ],
+  "test_names_not_shaped_like_actual_migrations_are_refused": [
+   "unstated",
+   "Refusal is documented, but Actual's shape isn't defined, so which names are invalid is assumed."
+  ],
+  "test_result_is_an_int": [
+   "unstated",
+   "The `int` type is backed by the signature, but the expected leading-digits value isn't documented."
+  ],
+  "test_sql_migration_is_recorded_under_its_leading_number": [
+   "unstated",
+   "Neither the `<digits>_<name>.sql` shape nor using leading digits as the number is documented."
+  ]
+ },
+ "onw/57": {
+  "test_later_value_replaces_earlier_value": [
+   "backed",
+   "Setter persists and returns the stored value in seconds; 20 \u00d7 60 = 1200."
+  ],
+  "test_none_clears_stored_limit": [
+   "backed",
+   "None clears the limit, and the getter returns None when unset."
+  ],
+  "test_none_clears_stored_zero": [
+   "backed",
+   "None clears any stored choice, including 0; nothing stored reads as None."
+  ],
+  "test_set_returns_stored_value": [
+   "backed",
+   "Setter returns the stored value; 600 seconds is an ordinary limit to persist."
+  ],
+  "test_set_value_is_read_back": [
+   "backed",
+   "Getter returns the stored limit in seconds; 10 \u00d7 60 = 600."
+  ],
+  "test_setting_and_clearing_limit_keeps_other_settings": [
+   "backed",
+   "Persisting or clearing one named setting should not alter the budget or flags."
+  ],
+  "test_value_can_be_set_again_after_clearing": [
+   "backed",
+   "Clearing returns to default, so a later set persists; 15 \u00d7 60 = 900."
+  ],
+  "test_value_persists_for_new_store_on_same_engine": [
+   "backed",
+   "The documentation says the limit is persisted; 30 \u00d7 60 = 1800."
+  ],
+  "test_zero_is_persisted_distinct_from_unset": [
+   "backed",
+   "0 means no limit, while None is reserved for unset."
+  ],
+  "test_zero_is_returned_as_zero_not_none": [
+   "backed",
+   "0 is a documented value, and the setter returns the stored value."
+  ],
+  "test_zero_replaces_positive_limit": [
+   "backed",
+   "0 is documented as no limit and persists over the earlier value."
+  ]
+ },
+ "onw/58": {
+  "test_returns_finite_amount_for_empty_transaction_list": [
+   "backed",
+   "A documented sum of account balances returning float should be a finite amount, never NaN or infinity."
+  ],
+  "test_returns_float_for_empty_transaction_list": [
+   "backed",
+   "Signature declares a float return; an empty list is a valid argument, so float is expected."
+  ]
+ },
+ "onw/59": {
+  "test_connector_without_rows_returns_zero": [
+   "backed",
+   "It returns the number of rows deleted; a fresh random id has none, so zero."
+  ],
+  "test_each_unused_connector_returns_zero": [
+   "backed",
+   "Each parametrized call uses a fresh id with no rows, so deletes zero."
+  ],
+  "test_repeated_reset_returns_zero": [
+   "backed",
+   "No rows exist before either call, so both deletion counts are zero."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "The signature declares an int return, and the call passes a string id correctly."
+  ]
+ },
+ "onw/60": {
+  "test_repeated_clear_of_unknown_connector_stays_zero": [
+   "backed",
+   "A never-used id has no rows, so both calls drop zero and return 0."
+  ],
+  "test_return_value_is_an_integer_count": [
+   "backed",
+   "The signature declares `-> int`, and the documentation says it returns a row count."
+  ],
+  "test_unknown_connector_drops_no_rows": [
+   "backed",
+   "The function returns rows dropped; a fresh random id has none stored, giving 0."
+  ],
+  "test_unknown_ids_of_various_spellings_drop_no_rows": [
+   "backed",
+   "The signature accepts any `str`, no format restriction is documented, and fresh ids have no rows."
+  ]
+ },
+ "onw/61": {
+  "test_result_is_finite_for_explicit_empty_transaction_list": [
+   "backed",
+   "A float sum of account balances is a money amount, so NaN or infinity would indicate a fault."
+  ],
+  "test_returns_float_for_explicit_empty_transaction_list": [
+   "backed",
+   "Signature declares `-> float` and permits a list for `txns`, including an empty one."
+  ]
+ },
+ "onw/62": {
+  "test_connector_without_rows_drops_nothing": [
+   "backed",
+   "A fresh random id has no rows, so the documented count of dropped rows is 0."
+  ],
+  "test_repeated_call_still_drops_nothing": [
+   "backed",
+   "No rows exist and revoking only withdraws grants, so both calls drop 0."
+  ],
+  "test_return_value_is_an_int": [
+   "backed",
+   "The signature declares an int return, and the documentation describes it as a row count."
+  ]
+ }
+}

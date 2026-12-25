@@ -65,7 +65,7 @@ def defined(package):
 def why(text):
     """The line that says what went wrong, out of all that was printed."""
     lines = [x.strip() for x in text.splitlines() if x.strip()] or ["nothing was printed"]
-    told = [x for x in lines if re.match(r"E +\w+(Error|Exception|Exit)\b", x)] \
+    told = [x for x in lines if re.match(r"E +[\w.]+(Error|Exception|Exit)\b", x)] \
         or [x for x in lines if re.search(r"\berror: ", x)]
     return re.sub(r"^E +", "", (told or lines)[-1])
 
@@ -204,6 +204,10 @@ def main(argv=None):
     print(f"{len(data['tests']) - len(failed) - len(errors) - len(through)} agree, {len(bad)} disagree "
           f"(tests saved in {path})")
     print(f"checked: {source}")
+    reasons = {re.sub(r"0x[0-9a-fA-F]+", "0x", why(data["detail"][t])) for t in bad}
+    if len(bad) == len(data["tests"]) and len(reasons) == 1 and all(data["raised"].get(t) for t in bad):
+        # anything wider would take in real mistakes, such as a documented input that never works
+        print(f"\nall of them stopped at a database or connection that is not there: {reasons.pop()}")
     for t in bad:
         detail = data["detail"][t].splitlines()
         said = [x[1:].strip() for x in detail if x.startswith("E ")]

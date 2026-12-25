@@ -11,11 +11,11 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 here = pathlib.Path(__file__).resolve().parent
-sys.path[:0] = [str(here.parent / "properties"), str(here.parent / "planted")]
+sys.path[:0] = [str(here), str(here.parent / "properties"), str(here.parent / "planted")]
 import alarms  # noqa: E402
+import review  # noqa: E402
 import run  # noqa: E402
 
-from secondwitness import review  # noqa: E402
 from secondwitness.extract import outline, types  # noqa: E402
 from secondwitness.gen import BACKENDS  # noqa: E402
 

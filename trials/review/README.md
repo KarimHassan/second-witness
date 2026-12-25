@@ -41,3 +41,38 @@ reasonable, such as one row for each inverter, and backed it. One sentence was a
 | false tests marked doubtful | 45.5 % (38 sets, 296 tests) | 61.4 % |
 
 Eight right tests are too few to say much about the first line. The request is in `secondwitness/review.py`.
+
+## Result: not kept
+
+```bash
+python trials/review/run.py count new CLONES trials/review/results/new.json
+```
+
+| On Vibe-Trading and open-net-worth, mean over sets | | Limit |
+|---|---|---|
+| right tests marked doubtful | 3.6 % (95 % interval 0 to 13.8), 28 sets | at most 10 % |
+| **false tests marked doubtful** | **32.4 %** (18.8 to 48.9), 75 sets | at least 50 % |
+
+The second condition failed, so the tool does not get a reviewer. It ran on 108 of the 119 sets: in 11 no failing test was left to judge.
+The request and the scripts stay here.
+
+**Why it missed so many.** 232 of the 356 false tests were not marked. For 153 of these the function has no passing test at all and all
+of its failures are errors, most often a database without tables. The documentation backs such a test. What
+is missing cannot be read from it, and a second reading of the documentation cannot find it.
+
+## What came of it
+
+`stopped.py` looks at that without a model. In 54 sets no test passed and every failure was an error. 53 were false alarms, on one the readers
+differed, and none was right. So a rule was written that put all such sets in one line, "needs a set-up or never works".
+It was wrong, and two checks showed it before it was released:
+
+- In the earlier scan of windpowerlib it would have taken in `smooth_power_curve`, where every run had 8 to 12 tests that all stop
+  because a documented input is refused. That is a real mistake, [reported](https://github.com/wind-python/windpowerlib/issues/151), and
+  the first of our reports that somebody took up.
+- Two reviewers, agents with the change and nothing else, reproduced the same with a documented key that is not returned, a documented argument
+  that is refused, and more.
+
+What is kept is narrow: all tests of the file stopped with one and the same error, and it is a missing database or connection
+(`OperationalError` or `ConnectionError`). They are shown in one line. This holds for 29 of the 113 false-alarm sets on all three
+applications and for no right one. It was chosen from these sets, so the numbers say what it does here and not how
+it does elsewhere.

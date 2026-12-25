@@ -14,6 +14,7 @@ _RESULTS = {}
 _DETAIL = {}
 _UNMADE = {}                 # {test: [for each error, the object that could not be made, or None]}
 _FAILURES = {}
+_RAISED = {}                 # {test: True if only a missing database or connection stopped it}
 _FILES = {}                  # the files the error passed through
 _SKIPPED = []
 _STOPPED = []                # why the file could not be read
@@ -45,6 +46,10 @@ def pytest_exception_interact(node, call, report):
     trace = list(call.excinfo.traceback)
     _FILES.setdefault(report.nodeid, []).extend(
         [str(entry.path), entry.frame.code.name] for entry in trace)
+    error = call.excinfo.value
+    _RAISED[report.nodeid] = _RAISED.get(report.nodeid, True) and any(
+        # sqlite3, SQLAlchemy and the drivers of other databases share the first name
+        c.__name__ in ("OperationalError", "ConnectionError") for c in type(error).__mro__)
     if hasattr(node, "path"):
         _UNMADE.setdefault(report.nodeid, []).append(
             _unmade(trace, str(node.path), call.excinfo.value) if report.when == "call" else None)
@@ -89,7 +94,7 @@ def pytest_sessionfinish(session, exitstatus):
             json.dump({"tests": _RESULTS, "detail": _DETAIL, "files": _FILES,
                        "skipped": _SKIPPED, "errors": _ERRORS, "stopped": _STOPPED,
                        "blocked": getattr(sys.modules.get("_secondwitness_guard"), "BLOCKED", {}),
-                       "unmade": _UNMADE, "called": sorted(getattr(reach, "HERE", ())), "failures": _FAILURES, "uncalled": sorted(
+                       "unmade": _UNMADE, "called": sorted(getattr(reach, "HERE", ())), "failures": _FAILURES, "raised": _RAISED, "uncalled": sorted(
                            getattr(reach, "WATCHED", set()) - getattr(reach, "CALLED", set())),
                        "exit": int(exitstatus),
                        "loaded": getattr(sys.modules.get(

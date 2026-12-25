@@ -290,11 +290,26 @@ def test_tests_that_cannot_be_read_are_explained(repo, capsys):
     assert "cannot import name 'nowhere'" in capsys.readouterr().out
 
 
-def test_a_function_that_only_raises_may_need_a_setup(repo, capsys):
-    edit(repo, "return w + h", "return w + h + session")
+def test_a_database_that_is_not_there_is_one_point(repo, capsys):
+    edit(repo, "return w + h", "import sqlite3\n    return sqlite3.connect(':memory:').execute('select 1 from t')")
+    assert check.main(["--model", "any"]) == 1
+    out = capsys.readouterr().out
+    assert "] all 1 tests stopped at a database or connection that is not there: sqlite3.OperationalError" in out
+    assert "nothing is known of 1" in out and "0 of 1 function agree" in out
+    # shown until it is settled; that no test passed is still said
+    check.settle(["toy.shapes.area"])
+    capsys.readouterr()
+    assert check.main([]) == 0
+    out = capsys.readouterr().out
+    assert "Operational" not in out and "nothing is known of 1" in out
+
+
+def test_other_errors_stay_disagreements(repo, capsys):
+    edit(repo, "return w + h", "return w.shape + h")
     check.main(["--model", "any"])
     out = capsys.readouterr().out
-    assert "NameError: name 'session'" in out and "Every test stopped with an error" in out
+    assert "] test_product" in out and "has no attribute 'shape'" in out and "Every test stopped with an error" in out
+    assert "not there" not in out and "nothing is known" not in out
 
 
 def test_saved_tests_need_no_model_in_another_clone(repo, capsys, monkeypatch, tmp_path_factory):

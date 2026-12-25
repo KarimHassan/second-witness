@@ -29,6 +29,7 @@ from .witness import within
 
 WRONG = re.compile(r"^(\d+) (?:are written wrongly|were stopped by the protection|could not make the \w+ to call the function with), so they (?:most likely )?say nothing: (.+)", re.M)
 COUNT = re.compile(r"^(\d+) agree, (\d+) disagree", re.M)
+STOPPED = re.compile(r"^all of them stopped at a database or connection that is not there: (.+)", re.M)
 LISTS = (("LOOKS WRONG", "Stated wrongly, the author thinks"),
          ("NOT SETTLED", "Not settled"))
 
@@ -88,7 +89,8 @@ def one(job):
 
 def failures(text):
     """{what went wrong: [tests]} from what witness mode printed."""
-    block = text.split("\n\n", 1)[1] if "\n\n" in text else ""
+    block = STOPPED.sub("", text)
+    block = block.split("\n\n", 1)[1] if "\n\n" in block else ""
     block = re.split(r"\n\n(?=The author |\d+ (?:could not run|could not make|were skipped|were stopped|are written))", "\n\n" + block)[0]
     found = {}
     for part in re.split(r"\n\n(?=  \S)", block):
@@ -106,7 +108,7 @@ def across(rows, mark):
 
 def report(package, chosen, runs, out, model):
     """Write report.md: the functions to look at first on top."""
-    rows, failed, spoilt = [], [], []
+    rows, failed, spoilt, stopped = [], [], [], []
     for module, function in chosen:
         name, results, wrong = label(module, function), [], {}
         remarks = {mark: [] for mark, _ in LISTS}
@@ -117,9 +119,12 @@ def report(package, chosen, runs, out, model):
             if not said:
                 failed.append((name, n, (text.strip().splitlines() or ["nothing"])[-1]))
                 continue
-            results.append((n, int(said[2])))
+            halt = STOPPED.search(text)
+            if halt:
+                stopped.append((name, n, f"{said[2]} tests, {halt[1]}"))
+            results.append((n, 0 if halt else int(said[2])))
             spoilt += [(name, n, f"{x[1]} tests, {x[2]}") for x in WRONG.finditer(text)]
-            if int(said[2]):
+            if int(said[2]) and not halt:
                 for what, tests in failures(text).items():
                     wrong.setdefault(what, []).append((n, tests))
             for mark in remarks:
@@ -141,8 +146,9 @@ def report(package, chosen, runs, out, model):
              "correct.", "",
              "| Function | Runs that disagree | Suspicions in every run | In some runs |",
              "|---|---|---|---|"]
-    lines += [f"| `{name}` | {bad} of {ran} | {every} | {some} |"
-              for bad, every, some, name, ran, _, _ in rows]
+    halted = {name for name, _, _ in stopped}
+    lines += [f"| `{name}` | {bad} of {ran}{', not checked: see below' if name in halted else ''} "
+              f"| {every} | {some} |" for bad, every, some, name, ran, _, _ in rows]
     elsewhere = {}
     for mark, title in LISTS:
         for group in across(rows, mark):
@@ -178,6 +184,10 @@ def report(package, chosen, runs, out, model):
     if failed:
         lines += ["", "## Runs without a result", ""]
         lines += [f"- `{name}`, run {n}: {why}" for name, n, why in failed]
+    if stopped:
+        lines += ["", "## Not checked: a database or connection is not there", "",
+                  "Every test stopped there, so nothing is known of these functions.", ""]
+        lines += [f"- `{name}`, run {n}: {why}" for name, n, why in stopped]
     if spoilt:
         lines += ["", "## Tests that say nothing", "",
                   "Written wrongly, stopped by the protection, or not able to make an object the function takes. These say nothing about the code and are not counted above.", ""]
@@ -185,7 +195,7 @@ def report(package, chosen, runs, out, model):
     path = os.path.join(out, "report.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    return path, rows, failed
+    return path, rows, failed, halted
 
 
 def main(argv=None):
@@ -251,10 +261,12 @@ def main(argv=None):
     with ThreadPoolExecutor(a.jobs) as pool:
         for i, line in enumerate(pool.map(one, jobs), 1):
             print(f"[{i}/{len(jobs)}] {line}", flush=True)
-    path, rows, failed = report(package, chosen, a.runs, out, a.model)
+    path, rows, failed, halted = report(package, chosen, a.runs, out, a.model)
     print(f"\n{sum(bool(r[0]) for r in rows)} functions disagree with their tests in some run, "
           f"{sum(bool(r[1]) for r in rows)} have documentation that looks wrong in every run")
+    if halted:
+        print(f"{len(halted)} could not be checked: they need a database or connection that is not there")
     if failed:
         print(f"{len(failed)} runs gave no result. Give the same command again to repeat them.")
     print(f"report: {path}")
-    return 1 if failed or any(r[0] for r in rows) else 0
+    return 1 if failed or halted or any(r[0] for r in rows) else 0

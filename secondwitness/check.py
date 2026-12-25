@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .extract import makes, members, outline, types
 from .gen import BACKENDS
-from .scan import COUNT, LISTS, WRONG, failures, read
+from .scan import COUNT, LISTS, STOPPED, WRONG, failures, read
 from .witness import within
 
 FOLDER = ".secondwitness"
@@ -228,7 +228,12 @@ def one(job):
     said, found = COUNT.search(p.stdout), []
     if not said:
         return f, None, ((p.stdout + p.stderr).strip().splitlines() or ["nothing"])[-1], []
-    if int(said[2]):
+    halt = STOPPED.search(p.stdout)
+    if halt:
+        steady = re.sub(r"0x[0-9a-fA-F]+", "0x", re.sub(r"[^\s'\"]*/tmp\w{8}\b", "TMP", halt[1]))
+        found.append((key(f["name"], "stopped", steady, f["text"]), "stopped",
+                      f"all {said[2]} tests stopped at a database or connection that is not there: {halt[1]}", []))
+    elif int(said[2]):
         for what, tests in failures(p.stdout).items():
             steady = re.sub(r"0x[0-9a-fA-F]+", "0x", re.sub(r"[^\s'\"]*/tmp\w{8}\b", "TMP", what))
             found.append((key(f["name"], "disagree", steady, f["text"]), "disagree", what, tests))
@@ -364,30 +369,33 @@ def show(results, nothing, settled, box, questions):
     for f, said, notes, points in results:
         fresh = [p for p in points if p[0] not in settled]
         put += len(points) - len(fresh)
-        bad = [p for p in fresh if p[1] in ("disagree", "unmade")]
+        bad = [p for p in fresh if p[1] in ("disagree", "unmade", "stopped")]
         if bad or notes:
             differ.append((f, said, notes, bad))
         for p in fresh:
-            {"disagree": [], "unmade": [], "LOOKS WRONG": remarks, "NOT SETTLED": asked}[p[1]].append((f, p))
+            {"disagree": [], "unmade": [], "stopped": [], "LOOKS WRONG": remarks, "NOT SETTLED": asked}[p[1]].append((f, p))
             if p[1] != "NOT SETTLED" or questions:
                 last[p[0]] = {"function": f["name"], "kind": p[1], "what": p[2].strip()}
     for f, said, _, points in results:
         # settled points do not make an empty result a good one
         if said[1] == said[2] == "0":
             trouble, mute = True, mute + 1
+        elif any(p[1] == "stopped" for p in points):
+            mute += 1                          # settled or not, no test has passed
     for f, said, notes, bad in differ:
         print(f"\n{f['name']}  ({f['at']})\n  tests: {said[0]}  ({os.path.relpath(f['tests'])})")
         for i, kind, what, tests in bad:
-            if kind == "unmade":
+            if kind != "disagree":
+                trouble = trouble or kind == "stopped"
                 print(f"  [{i}] {what}")
                 continue
             trouble = True
             more = f" and {len(tests) - 3} more" if len(tests) > 3 else ""
             print(f"  [{i}] {', '.join(tests[:3])}{more}\n{what}")
-        if bad and said[1] == "0" and said[2] != "0" and all(
-                re.match(r"\s*(?!Assertion)\w+(Error|Exception)\b", p[2]) for p in bad):
-            print("  Every test stopped with an error. The code may need something the tests did "
-                  "not set up,\n  such as a database or a service. Then this says nothing about it.")
+        if bad and said[1] == "0" and bad[0][1] == "disagree" and all(
+                re.match(r"\s*(?!Assertion)[\w.]+(Error|Exception)\b", p[2]) for p in bad):
+            print("  Every test stopped with an error: the code needs something the tests did not set "
+                  "up, or it\n  does not work as documented.")
         for note in notes:
             trouble = trouble or "could not run" in note
             print("  " + note)
