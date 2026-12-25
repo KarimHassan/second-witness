@@ -163,6 +163,10 @@ may settle them all. The groups are made by shared words and miss some. A method
 found more also joined too many different points, so it was dropped
 ([trials/across](trials/across/README.md)).
 
+The report does not say which remarks change a result and which are only wording. Having
+a model sort them put 4 of 27 that matter among the wording, so that was dropped as well
+([trials/sorting](trials/sorting/README.md)).
+
 The tests call the functions for real. Leave out functions that delete files, write
 settings or use the network: scan one module's file, or use `--match`.
 

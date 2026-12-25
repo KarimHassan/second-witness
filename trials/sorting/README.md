@@ -49,3 +49,23 @@ choice when in doubt; the full text is in [sort.py](sort.py). All three models w
 | references agree | 64 of 68 |
 | "number" remarks called wording | 0 of 56 |
 | "wording" remarks called wording | 8 of 8 |
+
+## Result: not kept
+
+```bash
+python trials/sorting/measure.py scores
+```
+
+| On scores | | Limit |
+|---|---|---|
+| references agree | 43 of 52 (83 %) | at least 75 % |
+| "number" remarks called wording | 4 of 27 (15 %) | at most 5 % |
+| "wording" remarks called wording | 16 of 16 | at least 70 % |
+
+The first condition failed, so `scan` does not sort its remarks. The request was not
+changed and tried again on scores, since that would use up the test.
+
+All four are remarks that a quantity is called by the wrong name. Three say that the text
+names another score than the one returned. The fourth is that `interval_score` calls alpha
+the confidence level where it is the opposite, and a reader who believes it would pass in
+the wrong value. It would have stood among the spelling mistakes.
