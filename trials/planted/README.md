@@ -54,7 +54,7 @@ python trials/planted/count.py trials/planted/results -v
 | caught, where neither does | 1 of 20 | 0 of 16 |
 
 Both conditions of the rule are met: more than 70 % caught, and more than half of the drawn functions can
-be checked. With so few mistakes the 88 % could be anything from 77 to 94 %, and the 81 % from 71 to 88 %
+be checked. With so few mistakes the 88 % could be anything from 77 to 95 %, and the 81 % from 71 to 88 %
 (95 % intervals, which take each mistake as separate although up to four share a function).
 
 The documentation sets the limit. Of the changes that it does not clearly rule out, 8 of 67 were caught.
@@ -72,6 +72,8 @@ turned round or joined differently, in branches that no test reached or told apa
   been installed. They were installed and those ten were run again.
 - One drawn function, `BasePyTorchClassifier.predict`, can be checked by the tool (6 tests pass) but not by
   `plant.py`, since its folder is not a package. It is among the 37, and no mistake was planted in it.
+- After the rule was published, `plant.py` was changed once, before any mistake was planted, so that it
+  passes over such a folder instead of stopping.
 - GLM gave no usable answer on the known functions the first time and was asked again with the same text.
 
 **What it does not show.** One application, one model writing the tests, one set of tests for each
