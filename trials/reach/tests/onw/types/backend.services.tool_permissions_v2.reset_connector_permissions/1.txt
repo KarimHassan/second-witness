@@ -1,0 +1,14 @@
+0 agree, 3 disagree (tests saved in T/onw/types/backend.services.tool_permissions_v2.reset_connector_permissions/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/tool_permissions_v2.py
+
+  test_connector_without_rows_returns_zero
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_return_value_is_an_integer_count
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_repeated_reset_of_connector_without_rows_stays_zero
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions

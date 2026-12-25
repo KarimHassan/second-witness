@@ -1,0 +1,89 @@
+0 agree, 21 disagree (tests saved in T/onw/types/backend.db.price_history_store.PriceHistoryStore.record_backfill_series/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/price_history_store.py
+
+  test_inserts_all_new_points_and_returns_count
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_accepts_points_in_any_order
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_empty_list_writes_nothing
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_preserves_existing_live_point
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_preserves_prior_backfill
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_repeating_same_call_adds_nothing
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_repeated_date_within_points_first_wins
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[nan0]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[inf]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[-inf]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[0.0]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[-0.0]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[-5.0]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[1e+300]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_drops_invalid_price[nan1]
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_all_invalid_returns_zero
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_small_positive_and_fractional_prices_kept
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_instruments_are_independent
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_backfilled_points_visible_to_as_of_maps
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_cap_keeps_newest_and_count_is_before_trim
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+  test_cap_applies_to_combined_old_and_new_points
+    sqlite3.OperationalError: no such table: price_points
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: price_points
+
+The author said this is not settled by what it was given:
+  - when a date's first occurrence in `points` has an invalid price and a later one is valid, is the later one written, or does the invalid first occurrence still claim the date?

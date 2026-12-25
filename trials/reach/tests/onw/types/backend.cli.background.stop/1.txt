@@ -1,0 +1,5 @@
+7 agree, 0 disagree (tests saved in T/onw/types/backend.cli.background.stop/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/background.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not given; which value means stopped, nothing was running, failed to stop, or left alone because it is a boot service?

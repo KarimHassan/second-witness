@@ -1,0 +1,6 @@
+7 agree, 0 disagree (tests saved in T/onw/old/backend.services.paper_trading.book.Book.cost_home/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/book.py
+
+The author said this is not settled by what it was given:
+  - the lot dict layout is not documented; which keys hold a lot's quantity, cost (and fees) and stamped rate?
+  - the direction of the stamped rate and current_rate is not stated; are they home units per cost-currency unit (multiply) or the inverse (divide)?

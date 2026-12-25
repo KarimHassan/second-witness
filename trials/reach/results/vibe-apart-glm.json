@@ -1,0 +1,92 @@
+{
+ "1": {},
+ "2": {},
+ "3": {
+  "test_every_default_kind_is_counted": "unstated",
+  "test_multiple_distributions_are_summed": "unstated",
+  "test_single_distribution": "unstated"
+ },
+ "4": {},
+ "5": {},
+ "6": {},
+ "7": {},
+ "8": {},
+ "9": {},
+ "10": {},
+ "11": {},
+ "12": {},
+ "13": {},
+ "14": {},
+ "15": {},
+ "16": {},
+ "17": {},
+ "18": {},
+ "19": {},
+ "20": {},
+ "21": {},
+ "22": {
+  "test_one_year_at_break_even_rate": "test",
+  "test_two_years_compounds_annually": "test",
+  "test_zero_rate_is_sum_of_amounts": "test"
+ },
+ "23": {},
+ "24": {
+  "test_all_fields_round_trip": "test",
+  "test_existing_key_is_replaced": "test",
+  "test_unrecorded_optional_fields_stay_none": "test",
+  "test_upsert_preserves_other_rows": "test"
+ },
+ "25": {},
+ "26": {},
+ "27": {},
+ "28": {},
+ "29": {},
+ "30": {
+  "test_inserted_values_round_trip": "test",
+  "test_key_uses_both_strategy_and_regime": "test",
+  "test_same_key_replaces_row": "test"
+ },
+ "31": {},
+ "32": {},
+ "33": {},
+ "34": {},
+ "35": {},
+ "36": {},
+ "37": {},
+ "38": {},
+ "39": {},
+ "40": {},
+ "41": {
+  "test_existing_key_is_replaced_not_duplicated": "test",
+  "test_single_insert_returns_one_and_stores_row": "test",
+  "test_upsert_preserves_unrelated_rows": "test"
+ },
+ "42": {},
+ "43": {},
+ "44": {},
+ "45": {},
+ "46": {},
+ "47": {},
+ "48": {
+  "test_upsert_replaces_row_with_same_key": "unstated",
+  "test_upsert_round_trips_every_field": "unstated",
+  "test_upsert_round_trips_unrecorded_optional_fields_as_none": "unstated"
+ },
+ "49": {},
+ "50": {
+  "test_compound_each_draw_accrues_from_own_date": "test",
+  "test_compound_single_contribution": "test",
+  "test_simple_single_contribution": "test"
+ },
+ "51": {
+  "test_compound_each_draw_accrues_from_own_date": "test",
+  "test_compound_single_draw_two_years": "test",
+  "test_simple_single_draw_two_years": "test"
+ },
+ "52": {},
+ "53": {},
+ "54": {},
+ "55": {},
+ "56": {},
+ "57": {}
+}

@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in T/onw/types/backend.db.price_history_store.PriceHistoryStore.record_backfill_series/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/price_history_store.py
+
+The author said this is not settled by what it was given:
+  - a date appears first with an invalid price and later with a valid one; is the later point written, or does the invalid first occurrence claim the date?

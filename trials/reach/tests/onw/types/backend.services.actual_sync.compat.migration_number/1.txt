@@ -1,0 +1,20 @@
+15 agree, 5 disagree (tests saved in T/onw/types/backend.services.actual_sync.compat.migration_number/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/actual_sync/compat.py
+
+  test_returns_leading_number_of_migration_file[1632571489012_remove_cache.js-1632571489012]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_returns_leading_number_of_migration_file[1548957970627_remove_db_version.sql-1548957970627]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_returns_leading_number_of_migration_file[1550601598648_payees.sql-1550601598648]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_returns_leading_number_of_migration_file[1555786194328_remove_category_group_unique.sql-1555786194328]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_files_with_different_timestamps_get_different_numbers
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+The author said this is not settled by what it was given:
+  - "the shape Actual uses" is not defined, so which extensions, name characters and digit counts are valid? These tests assume digits, underscore, name, then .sql or .js.

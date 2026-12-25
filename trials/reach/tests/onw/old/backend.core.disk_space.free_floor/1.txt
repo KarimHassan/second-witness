@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in T/onw/old/backend.core.disk_space.free_floor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/core/disk_space.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives no rule for the floor (fraction of total_bytes, fixed reserve, minimum or cap), so what number of bytes should be returned for a given filesystem size?

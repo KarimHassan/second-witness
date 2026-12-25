@@ -1,0 +1,8 @@
+1 agree, 0 disagree (tests saved in T/onw/old/backend.services.lots.amend_rate/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/lots.py
+
+2 were skipped, so they say nothing: test_same_currency_new_cost_keeps_trusted_stamp, test_other_changes_use_acquire_authority
+
+The author said this is not settled by what it was given:
+  - the structure of `lot` and `change` is not given; which keys hold the existing cost currency, the trusted rate stamp, the new cost and the new currency, and what makes a stamp "trusted"?
+  - "the same authority as an acquire" is undefined; which rate sources does an acquire use, in what priority and quote direction (base per cost_ccy or the reverse), and when does it return None?

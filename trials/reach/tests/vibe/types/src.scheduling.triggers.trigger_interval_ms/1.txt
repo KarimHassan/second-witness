@@ -1,0 +1,5 @@
+21 agree, 0 disagree (tests saved in T/vibe/types/src.scheduling.triggers.trigger_interval_ms/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduling/triggers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "any other bare/empty/unknown non-empty spec" returns the default, I would expect the empty and None cases to be stated separately, because a spec cannot be both empty and non-empty and so the result for "" and None is unclear.

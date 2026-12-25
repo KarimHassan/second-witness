@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/onw/types/backend.cli.autostart.install_service/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/autostart.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not given; is it an exit status with 0 for success, and which values signal failure?
+  - "matches the flags last typed" names no observable result; where are the flags recorded, and does a later call with auto_upgrade=False turn off a previously installed auto-upgrade?

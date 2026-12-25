@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.npv/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+The author said this is not settled by what it was given:
+  - VALUATION_POLICIES, the default policy, how NAV marks are labelled and the default days_per_year are not given; what are they, and what does each policy do with NAV marks?
+  - if a policy drops the earliest flow, is discounting from the original series' first date or from the first surviving flow's date?

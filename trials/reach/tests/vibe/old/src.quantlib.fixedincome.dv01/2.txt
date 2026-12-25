@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.fixedincome.dv01/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the value of DEFAULT_COMPOUNDING and the discounting formula for each convention are not given; which formulas apply, and which is the default?
+  - a short position (negative par_amount) could give a negative DV01 or a positive magnitude; does "reported as a positive number" apply to it?

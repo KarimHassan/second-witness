@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in T/onw/old/backend.services.watch_stats.bench_today/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/watch_stats.py
+
+The author said this is not settled by what it was given:
+  - no live price and `bench_day` is None, so should the function return the unmoved last close or None?
+  - if the last entry in `bench` is already dated today and there is no live price, should it be returned as is or moved again by `bench_day`?

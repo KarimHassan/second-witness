@@ -1,0 +1,18 @@
+1 agree, 3 disagree (tests saved in T/onw/old/backend.services.untracked_holdings.total_now/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/untracked_holdings.py
+
+  test_returns_none_or_a_finite_amount[USD]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_returns_none_or_a_finite_amount[EUR]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_repeated_reads_of_unchanged_data_agree
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+The author said this is not settled by what it was given:
+  - the flag that turns the result into None is not named or located, so which setting controls it, and what is its default?
+  - the fold's output and the band's part of it are not described, so which entries of ledger.net_worth are summed, and are they converted into `base`?

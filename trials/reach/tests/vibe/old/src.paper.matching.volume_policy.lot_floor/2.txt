@@ -1,0 +1,5 @@
+22 agree, 0 disagree (tests saved in T/vibe/old/src.paper.matching.volume_policy.lot_floor/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/paper/matching/volume_policy.py
+
+The author said this is not settled by what it was given:
+  - negative quantities (e.g. -150 with lot 100) could floor to -200 or truncate toward zero to -100; are sells passed as signed quantities, and does "never rounds up" refer to the signed value or its magnitude?

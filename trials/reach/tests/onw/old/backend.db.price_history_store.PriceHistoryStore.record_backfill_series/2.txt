@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in T/onw/old/backend.db.price_history_store.PriceHistoryStore.record_backfill_series/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/price_history_store.py
+
+The author said this is not settled by what it was given:
+  - the price ceiling has no stated value or unit (the tests only use 1e300 as clearly above it); what is the largest accepted price?
+  - if the first occurrence of a repeated date has an invalid price and a later one is valid, is the later one written or is the date skipped?

@@ -1,0 +1,6 @@
+6 agree, 0 disagree (tests saved in T/onw/old/backend.ai.skill_runtime.catalog_budget_chars/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/ai/skill_runtime.py
+
+The author said this is not settled by what it was given:
+  - "2% metadata budget" does not name its base or how it is found for a model and base_url; is it 2% of the full context window, the usable input window, or another limit, and what applies when that limit is unknown?
+  - The rounding is unstated; should the result be truncated in tokens before multiplying by 4, or only after computing the character count?

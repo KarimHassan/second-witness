@@ -1,0 +1,5 @@
+17 agree, 0 disagree (tests saved in T/onw/types/backend.services.matching.MatchPolicy.amount_tol/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/matching.py
+
+The author said this is not settled by what it was given:
+  - the unit of amount_tolerance_pct is unstated (the name suggests percent, the direct min with a relative class cap suggests a fraction); does 1.0 mean 1% or 100%?

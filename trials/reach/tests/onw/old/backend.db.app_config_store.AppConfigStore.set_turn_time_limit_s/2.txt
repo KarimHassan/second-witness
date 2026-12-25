@@ -1,0 +1,45 @@
+0 agree, 10 disagree (tests saved in T/onw/old/backend.db.app_config_store.AppConfigStore.set_turn_time_limit_s/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/app_config_store.py
+
+  test_set_returns_and_persists_value[600]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_set_returns_and_persists_value[900]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_set_returns_and_persists_value[3600]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_zero_is_stored_as_no_limit_not_as_unset
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_none_clears_a_stored_limit
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_none_clears_a_stored_no_limit
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_later_value_replaces_earlier_value
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_value_can_be_set_again_after_clearing
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_value_is_visible_to_a_new_store_on_the_same_engine
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_setting_and_clearing_limit_leaves_budget_alone
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+The author said this is not settled by what it was given:
+  - bounds on positive limits are not stated, so should a very small or very large value (e.g. 1 or 604800 seconds) be stored unchanged, clamped, or rejected?

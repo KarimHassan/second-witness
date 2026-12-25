@@ -1,0 +1,17 @@
+1 agree, 3 disagree (tests saved in T/vibe/types/src.projects.store.ProjectStore.record_bench/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/store.py
+
+  test_strategy_idea_accepts_bench_result
+    ValueError: a strategy or factor needs a universe
+
+  test_measurement_survives_index_deletion
+    ValueError: a strategy or factor needs a universe
+
+  test_missing_idea_raises_key_error
+    ValueError: not a valid idea id: 'no_such_idea'
+
+18 could not run, so they say nothing: test_record_returns_row_id_and_stores_measurement, test_without_once_identical_measurements_are_both_appended, test_once_stores_a_new_measurement, test_once_skips_exact_duplicate, test_once_skips_duplicate_of_result_stored_without_once
+
+The author said this is not settled by what it was given:
+  - "same metrics" names no field list or tolerance. Which BenchResult fields are compared, and do floats differing only by rounding noise count as the same?
+  - the definition can come from `launch_sha256` or `result.launch_sha256`. Which one wins when they differ, and is a result with neither stamped with the current definition or left unversioned?

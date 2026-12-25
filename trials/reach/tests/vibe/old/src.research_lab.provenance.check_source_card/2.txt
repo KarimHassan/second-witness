@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/vibe/old/src.research_lab.provenance.check_source_card/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/research_lab/provenance.py
+
+The author said this is not settled by what it was given:
+  - the card's file name, format and way of declaring files are not given, so what layout of the source directory counts as a valid original backtest?
+  - the digest algorithm and encoding for the card and its declared files are not given, so how is `expected` computed and compared?

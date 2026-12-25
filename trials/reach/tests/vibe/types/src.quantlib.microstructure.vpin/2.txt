@@ -1,0 +1,8 @@
+29 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.microstructure.vpin/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+The author thinks this is stated wrongly. Check it first:
+  - VPIN is expanded as "Volume-Synchronized Probability of Toxicity", I would expect "Volume-Synchronized Probability of Informed Trading", which is the name used by Easley et al. (2012).
+
+The author said this is not settled by what it was given:
+  - output before n_buckets buckets have completed: should those positions be omitted, filled with NaN, or computed over the partial window (and with which denominator)?

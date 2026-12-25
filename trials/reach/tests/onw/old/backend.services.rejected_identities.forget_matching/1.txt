@@ -1,0 +1,6 @@
+5 agree, 0 disagree (tests saved in T/onw/old/backend.services.rejected_identities.forget_matching/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/rejected_identities.py
+
+The author said this is not settled by what it was given:
+  - what makes a row "hit" a record, and which row keys it uses, is not stated; which fields and normalisation decide a match?
+  - the meaning of the returned int is not stated; is it the number of records dropped or the number of input rows that matched?

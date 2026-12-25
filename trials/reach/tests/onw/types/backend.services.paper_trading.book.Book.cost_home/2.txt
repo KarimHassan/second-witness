@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/onw/types/backend.services.paper_trading.book.Book.cost_home/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/book.py
+
+The author said this is not settled by what it was given:
+  - the lot dictionary schema is not given, so which keys hold quantity, price or cost, fees and the stamped rate?
+  - for a home-currency lot with no stamp and current_rate=None, is the rate taken as 1 or is the result None?

@@ -1,0 +1,5 @@
+28 agree, 0 disagree (tests saved in T/vibe/old/src.projects.evidence_models.breakeven_fee_bps/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/evidence_models.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the formula ln(1+R)/(2*trades*size) is called an identity, but if each round trip multiplies equity by (1 - 2*size*fee), the exact breakeven is (1 - (1+R)**(-1/trades))/(2*size), because the stated formula is exact only for fees compounded as exp(-2*size*fee) and otherwise is an approximation.

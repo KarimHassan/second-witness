@@ -1,0 +1,12 @@
+20 agree, 2 disagree (tests saved in T/vibe/types/src.tools._result_paging.clamp_limit/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/tools/_result_paging.py
+
+  test_default_above_cap_is_bounded_when_used
+    assert 500 == 100
+
+  test_default_below_one_is_bounded_when_used
+    assert -5 == 1
+
+The author said this is not settled by what it was given:
+  - fractional row counts such as 2.7 have no stated conversion. Should they be truncated, rounded, rounded up, or replaced by the default?
+  - numeric strings such as "25" could count as numeric or non-numeric. Should they be parsed, or should they fall back to the default?

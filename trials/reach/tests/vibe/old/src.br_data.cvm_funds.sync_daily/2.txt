@@ -1,0 +1,18 @@
+0 agree, 4 disagree (tests saved in T/vibe/old/src.br_data.cvm_funds.sync_daily/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/br_data/cvm_funds.py
+
+  test_returns_int_when_nothing_is_published
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_404_month_falls_back_to_hist_archive
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_hist_fallback_is_not_repeated_beyond_once_per_month
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_last_two_months_are_requested_again_on_second_run
+    sqlite3.OperationalError: no such table: sync_log
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not given; does it count rows stored, months fetched or files downloaded, and are refreshed data counted again?
+  - "last two months" and "falls back once" are not defined; does the former include the current month, and is the yearly HIST archive tried once per month or once per year per run?

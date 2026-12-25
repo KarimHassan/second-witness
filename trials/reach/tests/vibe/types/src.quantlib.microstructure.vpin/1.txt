@@ -1,0 +1,9 @@
+22 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.microstructure.vpin/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+The author thinks this is stated wrongly. Check it first:
+  - VPIN is expanded as "Volume-Synchronized Probability of Toxicity", I would expect "Volume-Synchronized Probability of Informed Trading", because that is the name Easley et al. 2012 use.
+
+The author said this is not settled by what it was given:
+  - When a bar with both buy and sell volume straddles a bucket boundary, should it be split pro rata by its buy/sell mix or allocated in some other order?
+  - For the first n_buckets-1 completed buckets, should the output omit them, hold NaN, or use a partial window?

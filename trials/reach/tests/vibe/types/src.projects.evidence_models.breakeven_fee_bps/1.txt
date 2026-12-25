@@ -1,0 +1,5 @@
+31 agree, 0 disagree (tests saved in T/vibe/types/src.projects.evidence_models.breakeven_fee_bps/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/evidence_models.py
+
+The author thinks this is stated wrongly. Check it first:
+  - ln(1 + gross_return) / (2 * trades * position_size) is called the breakeven "identity", I would expect it to be labelled an approximation unless fees compound as exp(-2*fee*size), since a multiplicative cost (1 - 2*fee*size) per round trip breaks even at (1 - (1 + gross_return)^(-1/trades)) / (2*size).

@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/onw/types/backend.services.demo_quota.tokens_used/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/demo_quota.py
+
+The author said this is not settled by what it was given:
+  - "tokens consumed" is not defined; do input, output, cached and reserved or failed-request tokens all count toward the total?
+  - "this IP" is not defined for equivalent spellings; should compressed, expanded and IPv4-mapped IPv6 forms of one address share a total?

@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in T/vibe/types/src.providers.content_filter.get_content_filter_threshold/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/providers/content_filter.py
+
+The author said this is not settled by what it was given:
+  - the source of the configured value and its default are not stated, so the returned number is not checked; which setting, environment variable or file supplies it, and what applies when it is unset?

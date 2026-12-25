@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.npv/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+The author said this is not settled by what it was given:
+  - the value of DEFAULT_DAYS_PER_YEAR is not given, so what day basis should apply when days_per_year is omitted (365, 365.25 or another)?
+  - the VALUATION_POLICIES names and their treatment of NAV marks are not given, so which NAV marks should each policy, including the default, count in the present value?

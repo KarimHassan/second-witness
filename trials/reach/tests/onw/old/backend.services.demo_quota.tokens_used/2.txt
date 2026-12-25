@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in T/onw/old/backend.services.demo_quota.tokens_used/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/demo_quota.py
+
+The author said this is not settled by what it was given:
+  - "tokens consumed" is not defined; should it count input and output tokens together (including cached ones), or only one kind?

@@ -1,0 +1,5 @@
+33 agree, 0 disagree (tests saved in T/vibe/types/src.paper.matching.volume_policy.lot_floor/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/paper/matching/volume_policy.py
+
+The author said this is not settled by what it was given:
+  - negative quantities: should -150 with lot 100 give -200 (mathematical floor, never rounds up) or -100 (floor the size of a sell order, toward zero), or is it invalid?

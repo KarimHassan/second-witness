@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in T/onw/old/backend.services.paper_trading.autopilot_sizing.units/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/autopilot_sizing.py
+
+The author said this is not settled by what it was given:
+  - "six decimals" does not give the rounding direction (2 / 3 could be 0.666666 or 0.666667), so should fractional quantities be truncated so the cost never exceeds `amount`, or rounded to nearest?

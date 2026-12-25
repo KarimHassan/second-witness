@@ -1,0 +1,5 @@
+6 agree, 0 disagree (tests saved in T/onw/old/backend.cli.background.stop/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/background.py
+
+The author said this is not settled by what it was given:
+  - return value, what int should stop() return when the server is stopped, when none is running, when it does not stop within the wait, and when it runs as a boot service?

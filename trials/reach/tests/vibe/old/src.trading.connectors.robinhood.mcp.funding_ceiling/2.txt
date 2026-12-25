@@ -1,0 +1,9 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.trading.connectors.robinhood.mcp.funding_ceiling/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/trading/connectors/robinhood/mcp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "all three constraints" is stated, but only equity and unleveraged buying power are named; I would expect the third to be identified or the count to be two.
+
+The author said this is not settled by what it was given:
+  - the envelope's layout is unstated; which keys and nesting hold each balance, and in what value types?
+  - the third constraint is unidentified; is it a cash balance, a mandate limit or something else, and where is it read from?

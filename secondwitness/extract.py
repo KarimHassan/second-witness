@@ -3,6 +3,7 @@
 import ast
 import importlib
 import inspect
+import os
 import textwrap
 
 
@@ -125,3 +126,95 @@ def outline(source, name):
               for m, n in members(one).items() if not m.startswith("_") and m != method]
     return ("\n\n".join(["\n".join(top), *others, own]),
             ast.get_docstring(node, clean=False) or "", "\n".join([*top, own]))
+
+
+def types(root, module, name, most=8):
+    """How to make the objects of the package that a function takes and returns: the
+    outline of each class named in its annotations, and in the fields of those. "" if
+    there are none. `module` is the full name, `root` the folder that holds the package."""
+    trees = {}
+
+    def tree(where):
+        if where not in trees:
+            path = os.path.join(root, *where.split("."))
+            path = next((p for p in (path + ".py", os.path.join(path, "__init__.py"))
+                         if os.path.isfile(p)), None)
+            try:
+                with open(path or os.devnull, encoding="utf-8") as fh:
+                    trees[where] = ast.parse(fh.read()), bool(path) and path.endswith("__init__.py")
+            except (SyntaxError, UnicodeDecodeError):
+                trees[where] = ast.parse(""), False
+        return trees[where]
+
+    def find(where, wanted, steps=6):
+        """(module, class) of a name as used in a module, through imports in the package."""
+        code, is_folder = tree(where)
+        for node in ast.walk(code):
+            if isinstance(node, ast.ClassDef) and node.name == wanted and node in code.body:
+                return where, node
+            if isinstance(node, ast.ImportFrom) and steps:
+                for one in node.names:
+                    if (one.asname or one.name) == wanted:
+                        parts = where.split(".") if is_folder else where.split(".")[:-1]
+                        parts = parts[:len(parts) - node.level + 1] if node.level else []
+                        source = ".".join([*parts, *([node.module] if node.module else [])])
+                        if source.split(".")[0] == module.split(".")[0]:
+                            return find(source, one.name, steps - 1)
+        return None
+
+    def named(note):
+        """The names in an annotation, which may be text."""
+        if note is None:
+            return []
+        found = []
+        for n in ast.walk(note):
+            if isinstance(n, ast.Name):
+                found.append(n.id)
+            elif isinstance(n, ast.Constant) and isinstance(n.value, str):
+                try:
+                    found += named(ast.parse(n.value, mode="eval").body)
+                except SyntaxError:
+                    pass
+        return found
+
+    def asked(fn):
+        a = fn.args
+        return [w for x in [*a.posonlyargs, *a.args, *a.kwonlyargs] for w in named(x.annotation)]
+
+    code, _ = tree(module)
+    owner, _, method = name.rpartition(".")
+    left, seen, shown = [], set(), []
+    if owner:
+        cls = [n for n in code.body if isinstance(n, ast.ClassDef) and n.name == owner][-1]
+        fn = members(cls)[method]
+        init, fields, _ = makes(code, cls)
+        left += asked(init) if init else []
+        left += [w for f in fields for w in named(ast.parse(f).body[0].annotation)]
+        seen.add((module, owner))
+    else:
+        fn = [n for n in code.body if isinstance(n, ast.FunctionDef) and n.name == name][-1]
+    left = [(module, w) for w in [*asked(fn), *left, *named(fn.returns)]]
+    while left and len(shown) < most:
+        found = find(*left.pop(0))
+        if not found or (found[0], found[1].name) in seen:
+            continue
+        where, cls = found
+        seen.add((where, cls.name))
+        init, fields, _ = makes(tree(where)[0], cls)
+        top = [f"# from {where} import {cls.name}"]
+        top += [f"@{d}" for d in map(ast.unparse, cls.decorator_list) if "dataclass" in d]
+        bases = ", ".join(map(ast.unparse, cls.bases))
+        top += [f"class {cls.name}({bases}):" if bases else f"class {cls.name}:"]
+        doc = ast.get_docstring(cls) or ""
+        if doc:
+            top.append(textwrap.indent(f'"""{doc[:1500]}"""', "    "))
+        if "Enum" in bases or "Flag" in bases:
+            fields = [ast.unparse(n) for n in cls.body if isinstance(n, ast.Assign)]
+        top += [textwrap.indent(f, "    ") for f in fields]
+        if init:
+            top.append(textwrap.indent(bare(init), "    "))
+            left += [(where, w) for w in asked(init)]
+        shown.append("\n".join(top if fields or init else [*top, "    ..."]))
+        left += [(where, w) for f in fields for w in named(getattr(ast.parse(f).body[0], "annotation", None))]
+        left += [(where, w) for b in cls.bases for w in named(b)]
+    return "\n\n".join(shown)

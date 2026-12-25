@@ -1,0 +1,11 @@
+28 agree, 1 disagree (tests saved in T/vibe/types/src.quantlib.microstructure.kyles_lambda/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+  test_constant_flow_returns_zero[0.1-3]
+    assert 10.666666666666666 == 0.0
+
+The author thinks this is stated wrongly. Check it first:
+  - the through-origin slope bias is given as alpha * mean(flow) / var(flow), but expected alpha * mean(flow) / mean(flow^2), because the no-intercept slope is sum(flow*dP) / sum(flow^2), where mean(flow^2) = var(flow) + mean(flow)^2.
+
+The author said this is not settled by what it was given:
+  - two pandas Series with differing indexes could be paired by label or by position; which should be used?

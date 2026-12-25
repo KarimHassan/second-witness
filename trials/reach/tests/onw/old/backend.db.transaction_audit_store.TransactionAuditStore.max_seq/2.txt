@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in T/onw/old/backend.db.transaction_audit_store.TransactionAuditStore.max_seq/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/transaction_audit_store.py
+
+The author said this is not settled by what it was given:
+  - After the newest event is deleted or the table is cleared, should max_seq() return the highest remaining seq (-1 if none) or the highest seq ever issued?

@@ -1,0 +1,11 @@
+5 agree, 1 disagree (tests saved in T/vibe/old/src.live.daily_count.increment_daily_count/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/live/daily_count.py
+
+  test_concurrent_increments_are_atomic
+    assert [1, 1, 1, 1, 1, 1, ...] == [1, 2, 3, 4, 5, 6, ...]
+
+1 were stopped by the protection, so they say nothing: starting ['/private/tmp/claude-501/s/588181966757/scratchpad/r2/vv/bin/python', '-c', 'import sys\nfrom src.live.daily_count import increment_daily_count\npr...
+
+The author said this is not settled by what it was given:
+  - repeated `action_id` values are undocumented; should a second call with the same id leave the count unchanged, or increment it again?
+  - "today" has no stated time zone or cutoff; does the day roll over in UTC, local time, or the broker's or exchange's trading day?

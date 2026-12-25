@@ -1,0 +1,5 @@
+12 agree, 0 disagree (tests saved in T/onw/old/backend.core.disk_space.free_floor/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/core/disk_space.py
+
+The author said this is not settled by what it was given:
+  - no formula is given for the floor (fraction of total_bytes, fixed byte count, minimum, maximum or rounding), so what number of bytes should be returned for a given total_bytes?

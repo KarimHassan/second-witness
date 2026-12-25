@@ -1,0 +1,9 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.trading.connectors.robinhood.mcp.funding_ceiling/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/trading/connectors/robinhood/mcp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary names two limits ("both equity and unleveraged buying power") but Returns says "all three constraints"; I would expect the counts to match or the third limit to be named.
+
+The author said this is not settled by what it was given:
+  - the reply's field names and nesting are not given, so no returned value or nonpositive-input case is tested here; what exact keys and layout does `envelope` have?
+  - the third constraint is not identified; is it the USD mandate, cash, or another balance, and where is it read from?

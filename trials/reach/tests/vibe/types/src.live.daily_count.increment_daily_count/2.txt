@@ -1,0 +1,12 @@
+5 agree, 2 disagree (tests saved in T/vibe/types/src.live.daily_count.increment_daily_count/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/live/daily_count.py
+
+  test_concurrent_increments_are_not_lost[2]
+    assert [1, 1, 2, 2, 3, 3, ...] == [1, 2, 3, 4, 5, 6, ...]
+
+  test_concurrent_increments_are_not_lost[8]
+    assert [1, 1, 1, 1, 1, 1, ...] == [1, 2, 3, 4, 5, 6, ...]
+
+The author said this is not settled by what it was given:
+  - the effect of a repeated action_id is unstated; should a second call with the same id increment again or return the count unchanged?
+  - "today" has no stated time zone or cutoff; does the day roll over at UTC midnight, local midnight, or the broker's trading-session boundary?

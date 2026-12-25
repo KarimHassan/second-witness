@@ -1,0 +1,5 @@
+3 agree, 0 disagree (tests saved in T/onw/types/backend.cli.self_update.AutoUpgrader.exit_code/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/self_update.py
+
+The author said this is not settled by what it was given:
+  - The exit status values are not given, nor whether a stop with no installed upgrade differs from one after an upgrade; which status should a service return in each case, and does a terminal re-execute only after an upgrade?

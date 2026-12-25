@@ -1,0 +1,2 @@
+26 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.risk.monte_carlo_gbm/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/risk.py

@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in T/onw/old/backend.services.prices.backfill_symbol_history/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/prices.py
+
+The author said this is not settled by what it was given:
+  - the meaning of a successful return value; is it the number of closes fetched and upserted, or only of newly inserted rows (so that an identical second call returns 0)?
+  - the meaning of `before`; what string format does it take, and is a close dated exactly `before` included?

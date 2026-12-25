@@ -1,0 +1,1 @@
+T/onw/types/backend.cli.self_update.AutoUpgrader.exit_code/1.py never mentions AutoUpgrader.exit_code, so it cannot check it

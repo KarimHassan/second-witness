@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.distributed_capital/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+The author said this is not settled by what it was given:
+  - the members of DISTRIBUTION_KINDS are not listed, so which labels (for example coupons, dividends or recallable distributions) count as capital returned by default?
+  - flow kinds are normalized, but should caller-supplied distribution_kinds such as "Distribution" be normalized the same way before matching?

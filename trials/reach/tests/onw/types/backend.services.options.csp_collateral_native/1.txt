@@ -1,0 +1,24 @@
+2 agree, 6 disagree (tests saved in T/onw/types/backend.services.options.csp_collateral_native/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/options.py
+
+  test_single_contract_standard_multiplier
+    assert None == 5000.0 ± 0.005
+
+  test_multiple_contracts
+    assert None == 29400.0 ± 0.0294
+
+  test_fractional_strike
+    assert None == 5250.0 ± 0.00525
+
+  test_non_standard_multiplier_is_used
+    assert None == 5000.0 ± 0.005
+
+  test_large_position
+    assert None == 4938000.0 ± 4.938
+
+  test_premium_does_not_reduce_collateral
+    assert None == 20000.0 ± 0.02
+
+The author said this is not settled by what it was given:
+  - the dict schema is not given, so which keys and values mark a contract as a CSP, and are the numeric keys exactly "strike", "contracts" and "multiplier"?
+  - short positions may be stored with negative contract counts and the multiplier may be omitted, so should collateral use the absolute count, and what multiplier applies by default?

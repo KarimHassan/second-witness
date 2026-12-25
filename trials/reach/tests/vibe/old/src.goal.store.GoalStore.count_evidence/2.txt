@@ -1,0 +1,2 @@
+10 agree, 0 disagree (tests saved in T/vibe/old/src.goal.store.GoalStore.count_evidence/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/goal/store.py

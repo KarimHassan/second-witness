@@ -1,0 +1,14 @@
+0 agree, 2 disagree (tests saved in T/onw/old/backend.services.cashflow.fixed_deposit_base/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/cashflow.py
+
+  test_returns_float_for_explicit_empty_transaction_list
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_result_is_finite_for_explicit_empty_transaction_list
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+The author said this is not settled by what it was given:
+  - the `txns` keys and the source of accounts, types and opening balances are not given; which fields determine each `fixed_deposit` account's balance?
+  - `base` is not defined; is it the reporting currency code, and if so, at what rate and date are deposits in other currencies converted?

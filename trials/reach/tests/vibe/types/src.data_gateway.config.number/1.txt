@@ -1,0 +1,60 @@
+1 agree, 18 disagree (tests saved in T/vibe/types/src.data_gateway.config.number/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/data_gateway/config.py
+
+  test_valid_setting_is_returned_as_number[7-7.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1031a1870>(50.0, 7.0, rto ... ere <function isclose at 0x1031a1870> = np.isclose
+
+  test_valid_setting_is_returned_as_number[2.5-2.5]
+    assert np.False_
+    np.False_ = <function isclose at 0x1031a1870>(50.0, 2.5, rto ... ere <function isclose at 0x1031a1870> = np.isclose
+
+  test_valid_setting_is_returned_as_number[1e1-10.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1031a1870>(50.0, 10.0, rt ... ere <function isclose at 0x1031a1870> = np.isclose
+
+  test_valid_setting_is_returned_as_number[99.75-99.75]
+    assert np.False_
+    np.False_ = <function isclose at 0x1031a1870>(50.0, 99.75, r ... ere <function isclose at 0x1031a1870> = np.isclose
+
+  test_negative_setting_within_negative_bounds
+    AssertionError: assert -5.0 == -3.5
+
+  test_setting_is_read_under_the_given_name
+    AssertionError: assert 5.0 == 3.0
+
+  test_change_in_environment_is_seen_on_next_read
+    AssertionError: assert 5.0 == 3.0
+
+  test_non_numeric_setting_is_refused[abc]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_setting_is_refused[12abc]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_setting_is_refused[1.2.3]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_setting_is_refused[ten]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_setting_is_refused[0.5]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_setting_is_refused[-20]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_setting_is_refused[100.5]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_setting_is_refused[1000]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_setting_is_refused[nan]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_setting_is_refused[inf]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_setting_is_refused[-inf]
+    Failed: DID NOT RAISE Exception

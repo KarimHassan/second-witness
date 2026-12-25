@@ -1,0 +1,57 @@
+0 agree, 17 disagree (tests saved in T/vibe/types/src.projects.store.ProjectStore.record_bench/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/store.py
+
+  test_record_returns_row_id_and_stores_values[factor]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_record_returns_row_id_and_stores_values[strategy]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_without_once_identical_results_are_both_appended
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_a_new_measurement
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_skips_identical_measurement
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_ignores_run_dir_and_category[overrides0]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_ignores_run_dir_and_category[overrides1]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_result_with_different_window[overrides0]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_result_with_different_window[overrides1]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_result_with_different_window[overrides2]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_result_with_different_window[overrides3]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_result_with_different_metrics
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_is_scoped_to_the_idea
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_recorded_result_survives_reopening_the_store
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_missing_idea_raises_key_error
+    ValueError: not a valid idea id: 'no_such_idea'
+
+  test_unknown_bench_type_raises_value_error
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_hypothesis_idea_raises_value_error
+    AttributeError: 'Project' object has no attribute 'id'
+
+The author said this is not settled by what it was given:
+  - "same metrics" names neither the fields compared nor a tolerance; which metric fields count, and are floats compared exactly or after rounding?
+  - a launch_sha256 may differ from the idea's current definition; is such a result stored, and which definition does `once` compare it against?

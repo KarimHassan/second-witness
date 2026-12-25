@@ -1,0 +1,30 @@
+0 agree, 8 disagree (tests saved in T/vibe/types/src.br_data.cvm_funds.sync_daily/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/br_data/cvm_funds.py
+
+  test_returns_an_int
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_first_sync_fetches_every_month_from_start_year_to_today
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_no_hist_request_when_every_month_is_available
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_second_sync_refreshes_only_last_two_months
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_last_two_months_span_a_year_boundary
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_recent_months_are_not_recorded_as_done
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_missing_month_falls_back_to_yearly_hist_once
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_missing_month_does_not_stop_later_months
+    sqlite3.OperationalError: no such table: sync_log
+
+The author said this is not settled by what it was given:
+  - the returned int has no stated meaning; does it count rows written, months fetched, or something else?
+  - "falls back to the yearly HIST archive once" with several missing months in one year; is the archive downloaded once per year or once per missing month?

@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/types/src.run_store.runtime.cancel_runs_for_session/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/run_store/runtime.py
+
+The author said this is not settled by what it was given:
+  - a run already signalled but not yet stopped may or may not accept again; should a repeat call count it?
+  - a session may spawn child sessions; do runs started by those children count as runs the parent session started?

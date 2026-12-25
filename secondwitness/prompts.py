@@ -159,12 +159,22 @@ METHOD = (("tests for one function from", "tests for one method of a class from"
           ('    \"\"\"{doc}\"\"\"', '        \"\"\"{doc}\"\"\"'))
 
 
-def witness_prompt(doc, source="", gaps=False, **names):
+TYPES = """
+It takes or returns objects of these classes from the same package. This is how they
+are made; their code is not shown. Use these names, and do not guess others.
+
+```python
+{types}
+```
+"""
+
+
+def witness_prompt(doc, source="", gaps=False, types="", **names):
     """With neither option this is the pilot's doc-only prompt, word for word."""
     if not source:
-        text = PROMPTS["doc-only"]
+        text = UNSEEN + (TYPES if types else "") + DERIVE
     else:
-        text = (UNSEEN if doc.strip() else SOURCE_ONLY) + SOURCE + DERIVE_SOURCE
+        text = (UNSEEN if doc.strip() else SOURCE_ONLY) + (TYPES if types else "") + SOURCE + DERIVE_SOURCE
     if gaps:
         for old, new in PLAIN:
             text = text.replace(old, new)
@@ -172,4 +182,4 @@ def witness_prompt(doc, source="", gaps=False, **names):
     if re.match(r"class |@", names["signature"]):
         for old, new in METHOD:
             text = text.replace(old, new)
-    return text.format(doc=doc, source=source.strip(), **names)
+    return text.format(doc=doc, types=types, source=source.strip(), **names)

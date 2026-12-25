@@ -1,0 +1,361 @@
+{
+ "1": {
+  "test_connector_without_rows_drops_nothing": "test",
+  "test_repeated_call_on_connector_without_rows_drops_nothing": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "2": {
+  "test_no_matching_rows_returns_zero": "test",
+  "test_no_matching_rows_with_meta_out_returns_zero": "test",
+  "test_unresolvable_category_is_refused": "test",
+  "test_unresolvable_category_is_refused_with_other_filters": "test"
+ },
+ "3": {
+  "test_prune_after_double_promote_still_protects_row": "test",
+  "test_prune_keeps_the_newest_unreferenced_rows": "test",
+  "test_prune_never_deletes_referenced_rows": "test",
+  "test_prune_orders_by_stash_time_not_message_id": "test",
+  "test_prune_restash_does_not_replace_first_snapshot": "test",
+  "test_prune_second_call_removes_nothing": "test",
+  "test_prune_zero_leaves_only_referenced_rows": "test"
+ },
+ "4": {
+  "test_connector_with_no_stored_decisions_drops_zero_rows": "test",
+  "test_repeated_clear_drops_zero_rows": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "5": {
+  "test_count_is_not_negative": "test",
+  "test_repeat_call_does_not_report_more_updates": "test",
+  "test_returns_an_integer_count": "test"
+ },
+ "6": {
+  "test_connector_without_rows_returns_zero": "test",
+  "test_repeated_reset_of_connector_without_rows_stays_zero": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "7": {
+  "test_fractional_units_and_prices": "documentation"
+ },
+ "8": {
+  "test_bulk_delete_commits_once": "test",
+  "test_keeps_only_the_newest_unreferenced_rows": "test",
+  "test_old_referenced_rows_are_never_touched": "test",
+  "test_referenced_rows_survive_keep_zero": "test",
+  "test_removes_nothing_when_keep_covers_all_rows": "test",
+  "test_restash_does_not_make_a_row_newer": "test",
+  "test_second_prune_removes_nothing": "test"
+ },
+ "9": {},
+ "10": {
+  "test_fractional_strike": "unstated",
+  "test_large_position": "unstated",
+  "test_multiple_contracts": "unstated",
+  "test_non_standard_multiplier_is_used": "unstated",
+  "test_premium_does_not_reduce_collateral": "unstated",
+  "test_single_contract_standard_multiplier": "unstated"
+ },
+ "11": {
+  "test_total_now_returns_none_or_a_finite_amount": "test"
+ },
+ "12": {
+  "test_fractional_units_and_prices": "documentation",
+  "test_random_inputs_with_price_below_fmv": "documentation"
+ },
+ "13": {
+  "test_does_not_add_to_callers_transaction_list": "test",
+  "test_repeated_calls_give_same_total": "test",
+  "test_returns_finite_float": "test"
+ },
+ "14": {
+  "test_changed_base_recomputes_foreign_leg_with_unit_rates": "unstated",
+  "test_changed_base_recomputes_net_in_native_currency_equal_to_new_base": "unstated",
+  "test_legacy_row_without_stamp_or_base_amount_is_recomputed": "unstated",
+  "test_recompute_is_gross_minus_tax": "unstated",
+  "test_unstamped_row_without_base_currency_is_recomputed": "unstated"
+ },
+ "15": {
+  "test_identical_lines_correlate_perfectly": "unstated",
+  "test_opposite_alternating_lines_correlate_negatively": "unstated",
+  "test_positively_scaled_line_correlates_perfectly": "unstated",
+  "test_result_is_within_pearson_range": "unstated",
+  "test_value_is_pearson_correlation": "unstated"
+ },
+ "16": {},
+ "17": {
+  "test_connector_without_rows_returns_zero": "test",
+  "test_repeated_reset_returns_zero": "test",
+  "test_return_value_is_an_int": "test"
+ },
+ "18": {
+  "test_can_set_again_after_clearing": "test",
+  "test_clear_persists_across_store_instances": "test",
+  "test_later_value_replaces_earlier_one": "test",
+  "test_none_clears_a_stored_value": "test",
+  "test_none_clears_a_stored_zero": "test",
+  "test_none_when_already_unset": "test",
+  "test_set_returns_and_persists_value": "test",
+  "test_setting_and_clearing_leaves_other_settings_alone": "test",
+  "test_value_persists_across_store_instances": "test",
+  "test_zero_is_stored_as_no_limit_not_unset": "test"
+ },
+ "19": {
+  "test_repeated_reads_of_unchanged_data_agree": "test",
+  "test_returns_none_or_a_finite_amount": "test"
+ },
+ "20": {
+  "test_later_value_replaces_earlier_value": "test",
+  "test_none_clears_a_stored_limit": "test",
+  "test_none_clears_a_stored_no_limit": "test",
+  "test_set_returns_and_persists_value": "test",
+  "test_setting_and_clearing_limit_leaves_budget_alone": "test",
+  "test_value_can_be_set_again_after_clearing": "test",
+  "test_value_is_visible_to_a_new_store_on_the_same_engine": "test",
+  "test_zero_is_stored_as_no_limit_not_as_unset": "test"
+ },
+ "21": {
+  "test_fractional_strike": "unstated",
+  "test_input_dict_is_not_needed_to_change_between_calls": "unstated",
+  "test_large_position": "unstated",
+  "test_multiple_contracts": "unstated",
+  "test_non_standard_multiplier_is_used": "unstated",
+  "test_product_of_strike_contracts_multiplier": "unstated",
+  "test_scales_linearly_with_contracts": "unstated",
+  "test_single_contract_standard_multiplier": "unstated"
+ },
+ "22": {
+  "test_combined_filters_with_unmatched_batch_return_zero": "test",
+  "test_no_match_reports_no_released_links": "test",
+  "test_unmatched_account_id_returns_zero": "test",
+  "test_unmatched_batch_id_returns_zero": "test",
+  "test_unresolvable_category_raises_validation_error": "test"
+ },
+ "23": {
+  "test_assigned_is_summed_over_envelopes": "unstated",
+  "test_assigning_more_than_income_is_negative": "unstated",
+  "test_current_hold_is_deducted": "unstated",
+  "test_earlier_hold_comes_back": "unstated",
+  "test_income_less_assigned": "unstated",
+  "test_later_months_do_not_affect_earlier_month": "unstated",
+  "test_leftover_rolls_into_next_month": "unstated",
+  "test_only_this_months_hold_counts": "unstated",
+  "test_overspending_is_not_deducted_in_its_own_month": "unstated",
+  "test_overspending_with_carryover_is_not_deducted": "unstated",
+  "test_overspending_without_carryover_is_deducted_next_month": "unstated",
+  "test_positive_envelope_balance_is_not_returned_to_budget": "unstated",
+  "test_tracking_budget_returns_none": "unstated"
+ },
+ "24": {
+  "test_distinct_files_keep_their_order": "unstated",
+  "test_large_timestamp_is_exact": "unstated",
+  "test_returns_leading_number_of_actual_migration_name": "unstated"
+ },
+ "25": {
+  "test_files_with_different_timestamps_get_different_numbers": "unstated",
+  "test_returns_leading_number_of_migration_file": "unstated"
+ },
+ "26": {
+  "test_connector_with_no_rows_drops_nothing": "test",
+  "test_repeated_revoke_with_no_rows_stays_zero": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "27": {
+  "test_zero_spend_months_are_history": "documentation"
+ },
+ "28": {
+  "test_count_is_not_negative": "test",
+  "test_repeat_call_does_not_update_more_than_first_call": "test",
+  "test_returns_an_integer_count": "test"
+ },
+ "29": {},
+ "30": {
+  "test_identical_lines_have_correlation_one": "unstated",
+  "test_opposite_alternating_lines_have_correlation_minus_one": "unstated",
+  "test_result_is_within_pearson_bounds": "unstated",
+  "test_scaled_line_has_correlation_one": "unstated",
+  "test_weeks_only_one_line_has_are_ignored": "unstated"
+ },
+ "31": {},
+ "32": {
+  "test_mark_all_read_repeat_call_does_not_update_more": "test",
+  "test_mark_all_read_returns_int": "test",
+  "test_mark_all_read_returns_non_negative_count": "test"
+ },
+ "33": {
+  "test_connector_without_decisions_drops_no_rows": "test",
+  "test_repeated_clear_drops_no_rows": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "34": {
+  "test_zero_months_count_as_history": "documentation"
+ },
+ "35": {
+  "test_all_referenced_removes_nothing": "test",
+  "test_empty_store_removes_nothing": "test",
+  "test_keeps_newest_unreferenced_rows": "test",
+  "test_old_referenced_rows_are_not_removed_or_counted": "test",
+  "test_order_follows_stash_time_not_message_id": "test",
+  "test_referenced_rows_survive_keep_zero": "test",
+  "test_restash_does_not_make_a_row_newer": "test",
+  "test_second_prune_removes_nothing_more": "test"
+ },
+ "36": {
+  "test_collateral_is_product_of_three_terms": "unstated",
+  "test_fractional_strike_collateral": "unstated",
+  "test_large_multiplier_is_used": "unstated",
+  "test_multiple_contracts_collateral": "unstated",
+  "test_non_default_multiplier_is_used": "unstated",
+  "test_single_contract_collateral": "unstated"
+ },
+ "37": {
+  "test_connector_without_rows_drops_nothing": "test",
+  "test_repeated_revocation_drops_nothing": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "38": {},
+ "39": {
+  "test_count_is_non_negative": "test",
+  "test_repeat_call_does_not_report_more_updates": "test",
+  "test_returns_integer_count": "test"
+ },
+ "40": {
+  "test_connector_without_rows_returns_zero": "test",
+  "test_repeated_reset_returns_zero": "test",
+  "test_return_value_is_an_int": "test"
+ },
+ "41": {
+  "test_combined_unknown_filters_delete_nothing": "test",
+  "test_unknown_account_id_deletes_nothing": "test",
+  "test_unknown_batch_id_deletes_nothing": "test",
+  "test_unresolvable_category_raises_validation_error": "test",
+  "test_unresolvable_category_refuses_even_with_other_filters": "test"
+ },
+ "42": {
+  "test_already_revoked_grant_is_left_as_it_was": "test",
+  "test_caller_connection_applies_changes": "test",
+  "test_deletes_every_token_including_several_per_grant": "test",
+  "test_deletes_token_of_already_revoked_grant": "test",
+  "test_empty_database_returns_zero": "test",
+  "test_empty_database_with_caller_connection_returns_zero": "test",
+  "test_revokes_every_live_grant": "test",
+  "test_revokes_live_grant_without_tokens": "test",
+  "test_second_call_finds_nothing": "test"
+ },
+ "43": {
+  "test_csp_collateral_is_strike_times_contracts_times_multiplier": "unstated",
+  "test_csp_collateral_scales_linearly_with_contracts": "unstated",
+  "test_csp_collateral_uses_the_contract_multiplier": "unstated"
+ },
+ "44": {
+  "test_numbers_preserve_migration_order": "unstated",
+  "test_refuses_paths_and_url_tricks": "unstated",
+  "test_result_is_int": "unstated",
+  "test_returns_leading_number_of_actual_migration_name": "unstated"
+ },
+ "45": {},
+ "46": {
+  "test_returns_none_or_a_finite_amount": "test"
+ },
+ "47": {
+  "test_accepts_points_in_any_order": "test",
+  "test_all_invalid_returns_zero": "test",
+  "test_backfilled_points_visible_to_as_of_maps": "test",
+  "test_cap_applies_to_combined_old_and_new_points": "test",
+  "test_cap_keeps_newest_and_count_is_before_trim": "test",
+  "test_drops_invalid_price": "test",
+  "test_empty_list_writes_nothing": "test",
+  "test_inserts_all_new_points_and_returns_count": "test",
+  "test_instruments_are_independent": "test",
+  "test_preserves_existing_live_point": "test",
+  "test_preserves_prior_backfill": "test",
+  "test_repeated_date_within_points_first_wins": "test",
+  "test_repeating_same_call_adds_nothing": "test",
+  "test_small_positive_and_fractional_prices_kept": "test"
+ },
+ "48": {
+  "test_combined_filters_matching_no_row_return_zero": "test",
+  "test_repeating_a_no_match_delete_still_returns_zero": "test",
+  "test_unknown_batch_id_deletes_nothing": "test",
+  "test_unresolvable_category_is_refused_even_with_other_filters": "test",
+  "test_unresolvable_category_raises_validation_error": "test"
+ },
+ "49": {
+  "test_matches_lower_median_for_many_lengths": "documentation"
+ },
+ "50": {
+  "test_recomputed_net_can_be_negative": "unstated",
+  "test_stamp_mismatch_recomputes_from_native_gross_less_tax": "unstated",
+  "test_unstamped_legacy_row_recomputes": "unstated",
+  "test_unstamped_row_without_stored_amount_recomputes": "unstated"
+ },
+ "51": {
+  "test_unreferenced_old_id_rewrites_nothing": "test"
+ },
+ "52": {
+  "test_repeated_clear_drops_no_rows": "test",
+  "test_return_value_is_an_integer_count": "test",
+  "test_unknown_connector_drops_no_rows": "test",
+  "test_unknown_ids_with_ordinary_punctuation_drop_no_rows": "test"
+ },
+ "53": {
+  "test_returns_finite_float_for_empty_transaction_list": "unstated"
+ },
+ "54": {
+  "test_changed_base_recomputes_net_from_native_leg": "unstated",
+  "test_none_stamp_is_treated_as_unstamped": "unstated",
+  "test_recomputed_amount_is_gross_minus_tax": "unstated",
+  "test_unstamped_legacy_row_recomputes": "unstated"
+ },
+ "55": {
+  "test_changed_base_recomputes_net_at_current_rate": "unstated",
+  "test_changed_base_to_native_currency_returns_native_net": "unstated",
+  "test_legacy_row_without_stamp_or_stored_amount_recomputes": "unstated",
+  "test_recomputed_amount_is_net_of_zero_tax": "unstated",
+  "test_unstamped_row_recomputes_instead_of_using_stored_amount": "unstated"
+ },
+ "56": {
+  "test_digits_later_in_the_name_are_not_part_of_the_number": "unstated",
+  "test_js_migration_is_recorded_under_its_leading_number": "unstated",
+  "test_names_not_shaped_like_actual_migrations_are_refused": "unstated",
+  "test_result_is_an_int": "unstated",
+  "test_sql_migration_is_recorded_under_its_leading_number": "unstated"
+ },
+ "57": {
+  "test_later_value_replaces_earlier_value": "test",
+  "test_none_clears_stored_limit": "test",
+  "test_none_clears_stored_zero": "test",
+  "test_set_returns_stored_value": "test",
+  "test_set_value_is_read_back": "test",
+  "test_setting_and_clearing_limit_keeps_other_settings": "test",
+  "test_value_can_be_set_again_after_clearing": "test",
+  "test_value_persists_for_new_store_on_same_engine": "test",
+  "test_zero_is_persisted_distinct_from_unset": "test",
+  "test_zero_is_returned_as_zero_not_none": "test",
+  "test_zero_replaces_positive_limit": "test"
+ },
+ "58": {
+  "test_returns_finite_amount_for_empty_transaction_list": "test",
+  "test_returns_float_for_empty_transaction_list": "test"
+ },
+ "59": {
+  "test_connector_without_rows_returns_zero": "test",
+  "test_each_unused_connector_returns_zero": "test",
+  "test_repeated_reset_returns_zero": "test",
+  "test_return_value_is_an_integer_count": "test"
+ },
+ "60": {
+  "test_repeated_clear_of_unknown_connector_stays_zero": "test",
+  "test_return_value_is_an_integer_count": "test",
+  "test_unknown_connector_drops_no_rows": "test",
+  "test_unknown_ids_of_various_spellings_drop_no_rows": "test"
+ },
+ "61": {
+  "test_result_is_finite_for_explicit_empty_transaction_list": "test",
+  "test_returns_float_for_explicit_empty_transaction_list": "test"
+ },
+ "62": {
+  "test_connector_without_rows_drops_nothing": "test",
+  "test_repeated_call_still_drops_nothing": "test",
+  "test_return_value_is_an_int": "test"
+ }
+}

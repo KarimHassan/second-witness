@@ -1,0 +1,8 @@
+11 agree, 1 disagree (tests saved in T/vibe/types/src.session.context_budget.parse_context_limit/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/session/context_budget.py
+
+  test_reads_limit_rather_than_prompt_size
+    AssertionError: assert None == 200000
+
+The author said this is not settled by what it was given:
+  - an error may state several limits (e.g. total context window and maximum input or output tokens); which one should be returned?

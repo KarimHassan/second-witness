@@ -1,0 +1,8 @@
+23 agree, 1 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.preferred_return_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_empty_series_without_as_of_raises
+    Failed: DID NOT RAISE ValueError
+
+The author said this is not settled by what it was given:
+  - whether distributions reduce the capital that accrues or the preferred return still owed, so should "owed" be net of earlier distributions, and if so in what order are they applied?

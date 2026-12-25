@@ -1,0 +1,14 @@
+2 agree, 2 disagree (tests saved in T/onw/types/backend.services.automations.transaction_events.rewrite_category_refs/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/automations/transaction_events.py
+
+  test_unreferenced_old_id_rewrites_nothing[new_id_str]
+    sqlite3.OperationalError: no such table: automations
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: automations
+
+  test_unreferenced_old_id_rewrites_nothing[new_id_none]
+    sqlite3.OperationalError: no such table: automations
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: automations
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int. Does it count rewritten actions, rewritten automation rows, or something else when one row has several matching actions?
+  - the effect of new_id=None. Should matching category actions be removed, set to uncategorised, or left in a disabled state, and what should the regenerated instructions say?

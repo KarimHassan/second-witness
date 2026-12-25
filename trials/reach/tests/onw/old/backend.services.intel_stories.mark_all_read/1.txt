@@ -1,0 +1,17 @@
+0 agree, 3 disagree (tests saved in T/onw/old/backend.services.intel_stories.mark_all_read/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/intel_stories.py
+
+  test_returns_an_integer_count
+    sqlite3.OperationalError: no such table: intel_stories
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: intel_stories
+
+  test_count_is_not_negative
+    sqlite3.OperationalError: no such table: intel_stories
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: intel_stories
+
+  test_repeat_call_does_not_report_more_updates
+    sqlite3.OperationalError: no such table: intel_stories
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: intel_stories
+
+The author said this is not settled by what it was given:
+  - "number updated" may count every live-feed signal or only those that were unread before the call; should an immediate second call return 0 or the full total?

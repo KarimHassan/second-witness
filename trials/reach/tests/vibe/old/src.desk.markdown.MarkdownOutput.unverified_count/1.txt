@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.desk.markdown.MarkdownOutput.unverified_count/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/desk/markdown.py
+
+The author said this is not settled by what it was given:
+  - MarkdownParagraph's representation of unsupported figures and unavailable citations is not given; which fields or values identify each one?
+  - the same unsupported figure or unavailable citation may appear more than once; should each occurrence count, or each distinct item only once?

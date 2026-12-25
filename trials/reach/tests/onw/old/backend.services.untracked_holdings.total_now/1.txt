@@ -1,0 +1,10 @@
+2 agree, 1 disagree (tests saved in T/onw/old/backend.services.untracked_holdings.total_now/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/untracked_holdings.py
+
+  test_total_now_returns_none_or_a_finite_amount
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+The author said this is not settled by what it was given:
+  - the flag and the source of the total are not specified, so which setting turns the flag off, and which part of ledger.net_worth's result is the band's total?
+  - "today" has no stated timezone or cut-off, so which calendar date should be used when the server's, the user's and UTC dates differ?

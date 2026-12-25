@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in T/onw/types/backend.core.disk_space.free_floor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/core/disk_space.py
+
+The author said this is not settled by what it was given:
+  - how the floor is calculated from total_bytes is not stated (fixed amount, fraction, minimum or maximum, and rounding); what exact formula and constants should it follow?

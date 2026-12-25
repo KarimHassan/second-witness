@@ -1,0 +1,12 @@
+82 agree, 1 disagree (tests saved in T/vibe/old/src.quantlib.options.implied_volatility/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/options.py
+
+  test_bisection_fallback_without_newton_iterations
+    assert nan == 0.2 ± 1.0e-05
+
+The author thinks this is stated wrongly. Check it first:
+  - a 20-day call struck at half spot "prices identically to 16 decimal places" for sigma 0.05 to 0.60, but I expect about 8e-7 of time value at sigma 0.60 (S=100, K=50, r=0), so the prices agree only to within about the default tol.
+
+The author said this is not settled by what it was given:
+  - MIN_SIGMA and MAX_SIGMA are not given, so what are they, and should a quote implying a very high or very low volatility return a number or nan?
+  - the vega level below which a quote "carries no volatility information" is not given, so what threshold, in what units, decides between a number and nan?

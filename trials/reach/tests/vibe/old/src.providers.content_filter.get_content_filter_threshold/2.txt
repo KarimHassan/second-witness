@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.providers.content_filter.get_content_filter_threshold/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/providers/content_filter.py
+
+The author said this is not settled by what it was given:
+  - the source of the "configured" value is not stated; which setting, file or environment variable supplies it, and which takes precedence if there are several?
+  - the value when nothing is configured is not stated; what default threshold should be returned?

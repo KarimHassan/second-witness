@@ -1,0 +1,14 @@
+28 agree, 2 disagree (tests saved in T/vibe/old/src.projects.evidence_store.EvidenceStore.upsert_rows/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/evidence_store.py
+
+  test_distinct_keys_are_all_written
+    ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural')
+
+  test_tuple_input_is_accepted
+    ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural')
+
+13 could not make the EvidenceRow to call the function with, so they most likely say nothing: ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural') (test_single_insert_returns_one_and_stores_row, test_existing_key_is_replaced_not_duplicated, test_upsert_preserves_unrelated_rows)
+
+The author said this is not settled by what it was given:
+  - the return value when one batch repeats a (strategy_id, regime) key, should it count input rows or distinct rows stored?
+  - whether valid rows in a batch that also has a NaN/Inf row are written before the ValueError, is the whole batch atomic?

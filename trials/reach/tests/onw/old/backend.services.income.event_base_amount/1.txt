@@ -1,0 +1,27 @@
+5 agree, 7 disagree (tests saved in T/onw/old/backend.services.income.event_base_amount/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/income.py
+
+  test_changed_base_recomputes_net_in_native_currency_equal_to_new_base
+    assert 0.0 == 850.0 ± 8.5e-04
+
+  test_changed_base_recomputes_foreign_leg_with_unit_rates
+    assert 0.0 == 850.0 ± 8.5e-04
+
+  test_unstamped_row_without_base_currency_is_recomputed
+    assert 0.0 == 850.0 ± 8.5e-04
+
+  test_legacy_row_without_stamp_or_base_amount_is_recomputed
+    assert 0.0 == 850.0 ± 8.5e-04
+
+  test_recompute_is_gross_minus_tax[500.0-0.0-500.0]
+    assert 0.0 == 500.0 ± 5.0e-04
+
+  test_recompute_is_gross_minus_tax[200.0-30.0-170.0]
+    assert 0.0 == 170.0 ± 1.7e-04
+
+  test_recompute_is_gross_minus_tax[1234.56-185.18-1049.38]
+    assert 0.0 == 1049.38 ± 0.00104938
+
+The author said this is not settled by what it was given:
+  - the format of `rates` and its quoting direction are not stated; is each value units of that currency per one base unit, per one reference currency, or base units per one unit of that currency?
+  - the event keys for the native currency, gross and tax are not named (these tests take them to be "currency", "gross" and "tax"); what are the exact keys?

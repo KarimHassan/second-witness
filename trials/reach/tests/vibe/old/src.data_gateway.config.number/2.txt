@@ -1,0 +1,60 @@
+1 agree, 18 disagree (tests saved in T/vibe/old/src.data_gateway.config.number/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/data_gateway/config.py
+
+  test_valid_value_is_read[7-7.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1070a33b0>(5.0, 7.0, rtol ... ere <function isclose at 0x1070a33b0> = np.isclose
+
+  test_valid_value_is_read[2.5-2.5]
+    assert np.False_
+    np.False_ = <function isclose at 0x1070a33b0>(5.0, 2.5, rtol ... ere <function isclose at 0x1070a33b0> = np.isclose
+
+  test_valid_value_is_read[1e0-1.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1070a33b0>(5.0, 1.0, rtol ... ere <function isclose at 0x1070a33b0> = np.isclose
+
+  test_valid_value_is_read[2.5e0-2.5]
+    assert np.False_
+    np.False_ = <function isclose at 0x1070a33b0>(5.0, 2.5, rtol ... ere <function isclose at 0x1070a33b0> = np.isclose
+
+  test_negative_value_within_negative_bounds
+    AssertionError: assert -5.0 == -3.5
+
+  test_reads_the_named_variable
+    AssertionError: assert 5.0 == 3.0
+
+  test_change_in_environment_is_seen
+    AssertionError: assert 5.0 == 3.0
+
+  test_non_numeric_value_is_refused[abc]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_value_is_refused[1.2.3]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_value_is_refused[12abc]
+    Failed: DID NOT RAISE Exception
+
+  test_non_numeric_value_is_refused[five]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_value_is_refused[-0.5]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_value_is_refused[-100]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_value_is_refused[10.5]
+    Failed: DID NOT RAISE Exception
+
+  test_out_of_bounds_value_is_refused[1000]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_value_is_refused[nan]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_value_is_refused[inf]
+    Failed: DID NOT RAISE Exception
+
+  test_non_finite_value_is_refused[-inf]
+    Failed: DID NOT RAISE Exception

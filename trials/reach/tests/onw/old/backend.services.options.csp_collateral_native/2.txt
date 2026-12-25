@@ -1,0 +1,39 @@
+1 agree, 11 disagree (tests saved in T/onw/old/backend.services.options.csp_collateral_native/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/options.py
+
+  test_single_contract_standard_multiplier
+    assert None == 5000.0 ± 0.005
+
+  test_multiple_contracts
+    assert None == 13500.0 ± 0.0135
+
+  test_fractional_strike
+    assert None == 5000.0 ± 0.005
+
+  test_non_standard_multiplier_is_used
+    assert None == 4000.0 ± 0.004
+
+  test_large_position
+    assert None == 30862500.0 ± 30.8625
+
+  test_product_of_strike_contracts_multiplier[1.0-1-100-100.0]
+    assert None == 100.0 ± 1.0e-04
+
+  test_product_of_strike_contracts_multiplier[7.25-8-100-5800.0]
+    assert None == 5800.0 ± 0.0058
+
+  test_product_of_strike_contracts_multiplier[99.99-1-100-9999.0]
+    assert None == 9999.0 ± 0.009999
+
+  test_product_of_strike_contracts_multiplier[30.0-5-1000-150000.0]
+    assert None == 150000.0 ± 0.15
+
+  test_scales_linearly_with_contracts
+    assert None == 8000.0 ± 0.008
+
+  test_input_dict_is_not_needed_to_change_between_calls
+    assert None == 12000.0 ± 0.012
+
+The author said this is not settled by what it was given:
+  - the dictionary keys and the values that identify a CSP are not documented, so which fields must the contract carry, and is the multiplier defaulted when absent?
+  - the sign convention for short positions is not stated, so if contracts is negative, should the collateral be returned as a positive amount?

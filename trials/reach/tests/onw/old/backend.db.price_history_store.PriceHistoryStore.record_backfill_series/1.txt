@@ -1,0 +1,5 @@
+17 agree, 0 disagree (tests saved in T/onw/old/backend.db.price_history_store.PriceHistoryStore.record_backfill_series/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/price_history_store.py
+
+The author said this is not settled by what it was given:
+  - a date repeats in one batch and its first entry has an invalid price; should the later valid entry be written, or does the invalid first occurrence still claim the date?

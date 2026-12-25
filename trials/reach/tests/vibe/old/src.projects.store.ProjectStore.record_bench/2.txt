@@ -1,0 +1,17 @@
+1 agree, 3 disagree (tests saved in T/vibe/old/src.projects.store.ProjectStore.record_bench/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/store.py
+
+  test_strategy_idea_accepts_results
+    ValueError: a strategy or factor needs a universe
+
+  test_once_deduplicates_per_idea
+    ValueError: a strategy or factor needs a universe
+
+  test_missing_idea_raises_key_error
+    ValueError: not a valid idea id: 'no-such-idea'
+
+12 could not run, so they say nothing: test_record_returns_row_id_and_stores_one_result, test_without_once_identical_measurement_is_appended_again, test_once_stores_a_new_measurement, test_once_skips_identical_measurement, test_once_ignores_run_directory
+
+The author said this is not settled by what it was given:
+  - "same metrics" does not say whether floats must match exactly, or whether an added or missing metric makes a new measurement; what comparison is meant?
+  - "idea definition" is not defined; which idea fields, when changed, allow once=True to store the same measurement again?

@@ -1,0 +1,5 @@
+49 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.fixedincome.ytm_solve/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the compounding names, their discounting formulas and the default are not given; which formula does each convention, including DEFAULT_COMPOUNDING, use?

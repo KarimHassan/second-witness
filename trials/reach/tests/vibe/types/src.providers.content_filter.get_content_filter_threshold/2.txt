@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in T/vibe/types/src.providers.content_filter.get_content_filter_threshold/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/providers/content_filter.py
+
+The author said this is not settled by what it was given:
+  - the docstring names no configuration source or default value, so the exact return value is untested; where is the threshold configured, and what is it when unset?

@@ -1,0 +1,278 @@
+{
+ "1": {
+  "test_concurrent_increments_are_atomic": "documentation"
+ },
+ "2": {
+  "test_invalid_option_type_raises": "documentation"
+ },
+ "3": {},
+ "4": {
+  "test_non_real_scalar_raises_type_error": "documentation"
+ },
+ "5": {
+  "test_reads_limit_when_request_size_comes_first": "documentation"
+ },
+ "6": {
+  "test_anthropic_style_prompt_too_long": "unstated"
+ },
+ "7": {
+  "test_fallback_result_stays_within_range_when_default_below_one": "documentation",
+  "test_fallback_result_stays_within_range_when_default_exceeds_cap": "documentation"
+ },
+ "8": {
+  "test_change_in_environment_is_seen": "unstated",
+  "test_negative_value_within_negative_bounds": "unstated",
+  "test_non_finite_value_is_refused": "unstated",
+  "test_non_numeric_value_is_refused": "unstated",
+  "test_out_of_bounds_value_is_refused": "unstated",
+  "test_reads_the_named_variable": "unstated",
+  "test_valid_value_is_read": "unstated"
+ },
+ "9": {
+  "test_reads_the_current_environment_on_each_call": "unstated",
+  "test_refuses_non_finite_value_with_finite_bounds": "unstated",
+  "test_refuses_non_numeric_text": "unstated",
+  "test_refuses_value_outside_bounds": "unstated",
+  "test_returns_negative_value_within_negative_bounds": "unstated",
+  "test_returns_value_from_environment": "unstated"
+ },
+ "10": {
+  "test_hypothesis_idea_raises_value_error": "test",
+  "test_missing_idea_raises_key_error": "test",
+  "test_once_ignores_run_dir_and_category": "test",
+  "test_once_is_scoped_to_the_idea": "test",
+  "test_once_skips_identical_measurement": "test",
+  "test_once_stores_a_new_measurement": "test",
+  "test_once_stores_result_with_different_metrics": "test",
+  "test_once_stores_result_with_different_window": "test",
+  "test_record_returns_row_id_and_stores_values": "test",
+  "test_recorded_result_survives_reopening_the_store": "test",
+  "test_unknown_bench_type_raises_value_error": "test",
+  "test_without_once_identical_results_are_both_appended": "test"
+ },
+ "11": {
+  "test_default_above_cap_is_bounded_when_used": "documentation",
+  "test_default_below_one_is_bounded_when_used": "documentation"
+ },
+ "12": {
+  "test_default_above_cap_still_returns_at_most_cap": "documentation",
+  "test_default_below_one_still_returns_at_least_one": "documentation"
+ },
+ "13": {
+  "test_bisection_fallback_finds_same_root": "documentation"
+ },
+ "14": {
+  "test_custom_kinds_accepts_one_shot_iterable": "test",
+  "test_custom_kinds_replace_default": "test",
+  "test_every_default_kind_is_counted": "test",
+  "test_many_small_distributions": "test",
+  "test_net_outflow_raises_value_error": "test",
+  "test_no_distributions_returns_zero": "test",
+  "test_returns_positive_float": "test",
+  "test_reversal_is_netted_against_distributions": "test",
+  "test_sums_distributions_and_ignores_other_kinds": "test"
+ },
+ "15": {
+  "test_constant_flow_returns_zero": "documentation"
+ },
+ "16": {
+  "test_first_sync_requests_every_month_from_start_year": "unstated",
+  "test_last_two_months_span_year_boundary": "unstated",
+  "test_missing_hist_archive_is_tried_only_once": "unstated",
+  "test_missing_month_falls_back_to_that_years_hist_archive_once": "unstated",
+  "test_no_hist_request_when_no_month_is_missing": "unstated",
+  "test_recent_months_are_not_recorded_done_until_they_age": "unstated",
+  "test_second_sync_refreshes_only_last_two_months": "unstated"
+ },
+ "17": {
+  "test_404_month_falls_back_to_hist_archive": "test",
+  "test_hist_fallback_is_not_repeated_beyond_once_per_month": "test",
+  "test_last_two_months_are_requested_again_on_second_run": "test",
+  "test_returns_int_when_nothing_is_published": "test"
+ },
+ "18": {
+  "test_constant_flow_returns_zero": "documentation"
+ },
+ "19": {
+  "test_bisection_fallback_without_newton_iterations": "documentation"
+ },
+ "20": {
+  "test_concurrent_increments_are_atomic": "documentation"
+ },
+ "21": {
+  "test_bisection_fallback_after_newton_budget": "documentation"
+ },
+ "22": {
+  "test_all_flows_on_one_date_raises": "test",
+  "test_single_flow_raises": "test"
+ },
+ "23": {
+  "test_empty_series_without_as_of_raises": "documentation"
+ },
+ "24": {
+  "test_insert_returns_number_of_rows_written": "test"
+ },
+ "25": {
+  "test_array_argument_raises_type_error": "documentation"
+ },
+ "26": {},
+ "27": {
+  "test_bisection_fallback_when_newton_is_exhausted": "documentation"
+ },
+ "28": {},
+ "29": {
+  "test_first_sync_fetches_every_month_from_start_year_to_today": "test",
+  "test_last_two_months_span_a_year_boundary": "test",
+  "test_missing_month_does_not_stop_later_months": "test",
+  "test_missing_month_falls_back_to_yearly_hist_once": "test",
+  "test_no_hist_request_when_every_month_is_available": "test",
+  "test_recent_months_are_not_recorded_as_done": "test",
+  "test_returns_an_int": "test",
+  "test_second_sync_refreshes_only_last_two_months": "test"
+ },
+ "30": {
+  "test_insert_returns_number_written": "test",
+  "test_upsert_keeps_unrelated_rows": "test"
+ },
+ "31": {
+  "test_concurrent_increments_are_not_lost": "documentation"
+ },
+ "32": {
+  "test_hypothesis_idea_raises_value_error": "unstated",
+  "test_missing_idea_raises_key_error": "test",
+  "test_once_ignores_bench_type": "unstated",
+  "test_once_ignores_category": "unstated",
+  "test_once_ignores_run_directory": "unstated",
+  "test_once_is_scoped_to_the_idea": "unstated",
+  "test_once_skips_identical_measurement": "unstated",
+  "test_once_skips_same_launch_definition": "unstated",
+  "test_once_stores_a_first_measurement": "unstated",
+  "test_once_stores_different_window": "unstated",
+  "test_record_returns_row_id_and_result_is_listed": "unstated",
+  "test_recorded_result_survives_reopen_and_index_rebuild": "unstated",
+  "test_strategy_idea_is_accepted": "unstated",
+  "test_unknown_bench_type_raises_value_error": "unstated",
+  "test_without_once_identical_results_are_both_appended": "unstated"
+ },
+ "33": {
+  "test_negative_value_inside_negative_bounds": "unstated",
+  "test_non_finite_value_is_refused": "unstated",
+  "test_non_numeric_value_is_refused": "unstated",
+  "test_out_of_bounds_value_is_refused": "unstated",
+  "test_reads_the_named_variable": "unstated",
+  "test_set_value_inside_bounds_is_returned": "unstated"
+ },
+ "34": {
+  "test_non_real_scalar_raises_type_error": "documentation"
+ },
+ "35": {
+  "test_every_running_job_is_reset": "test",
+  "test_first_call_with_nothing_stale_still_counts_as_the_one_run": "test",
+  "test_job_running_after_recovery_is_treated_as_live": "test",
+  "test_mixed_store_resets_only_running_jobs": "test",
+  "test_new_executor_instance_recovers_again": "test",
+  "test_non_running_job_is_left_alone": "test",
+  "test_single_running_job_is_reset": "test",
+  "test_tick_does_not_rerun_recovery_after_explicit_call": "test"
+ },
+ "36": {},
+ "37": {
+  "test_empty_series_without_as_of_raises": "documentation"
+ },
+ "38": {
+  "test_reads_limit_rather_than_prompt_size": "documentation"
+ },
+ "39": {
+  "test_change_in_environment_is_seen_on_next_read": "unstated",
+  "test_negative_setting_within_negative_bounds": "unstated",
+  "test_non_finite_setting_is_refused": "unstated",
+  "test_non_numeric_setting_is_refused": "unstated",
+  "test_out_of_bounds_setting_is_refused": "unstated",
+  "test_setting_is_read_under_the_given_name": "unstated",
+  "test_valid_setting_is_returned_as_number": "unstated"
+ },
+ "40": {
+  "test_straddling_bar_is_split_in_its_own_buy_sell_ratio": "test"
+ },
+ "41": {
+  "test_distinct_keys_are_all_written": "test",
+  "test_tuple_input_is_accepted": "test"
+ },
+ "42": {},
+ "43": {
+  "test_anthropic_style_message_returns_maximum": "documentation"
+ },
+ "44": {
+  "test_concurrent_increments_are_atomic": "documentation"
+ },
+ "45": {
+  "test_non_real_scalar_raises_type_error": "documentation"
+ },
+ "46": {
+  "test_missing_idea_raises_key_error": "test",
+  "test_once_deduplicates_per_idea": "test",
+  "test_strategy_idea_accepts_results": "test"
+ },
+ "47": {
+  "test_all_flows_on_one_date_raises": "test",
+  "test_days_per_year_changes_year_fraction": "test",
+  "test_fewer_than_two_flows_raises": "test",
+  "test_flows_sharing_a_later_date_are_both_counted": "test",
+  "test_fractional_year": "test",
+  "test_multiple_periods": "test",
+  "test_negative_rate_above_minus_one": "test",
+  "test_omitted_keywords_match_documented_defaults": "test",
+  "test_one_year_break_even": "test",
+  "test_present_value_is_at_earliest_date_regardless_of_input_order": "test",
+  "test_rate_at_or_below_minus_one_raises": "test",
+  "test_unknown_policy_raises": "test",
+  "test_zero_rate_is_sum_of_amounts": "test"
+ },
+ "48": {
+  "test_upsert_returns_number_of_rows_written": "test"
+ },
+ "49": {
+  "test_near_coincident_returns_stay_accurate": "documentation"
+ },
+ "50": {
+  "test_as_of_before_a_contribution_raises": "test",
+  "test_as_of_omitted_for_empty_series_raises": "documentation",
+  "test_bad_rate_raises": "test",
+  "test_unknown_compounding_raises": "test"
+ },
+ "51": {
+  "test_empty_series_without_as_of_raises": "documentation",
+  "test_invalid_rate_raises": "test",
+  "test_unknown_compounding_raises": "test"
+ },
+ "52": {
+  "test_fraction_quantity_is_floored": "unstated"
+ },
+ "53": {
+  "test_404_month_falls_back_to_hist": "test",
+  "test_last_two_months_are_requested_again_on_second_run": "test",
+  "test_returns_int": "test",
+  "test_single_404_month_tries_that_years_hist_once": "test"
+ },
+ "54": {
+  "test_nearly_equal_returns_stay_accurate": "documentation"
+ },
+ "55": {
+  "test_every_stale_running_job_is_reset": "test",
+  "test_job_that_becomes_running_after_recovery_is_left_alone": "test",
+  "test_new_executor_instance_recovers_again": "test",
+  "test_non_running_job_keeps_its_status": "test",
+  "test_returns_an_integer": "test",
+  "test_runs_at_most_once_even_if_first_call_found_nothing": "test",
+  "test_stale_running_job_is_reset_and_persisted": "test"
+ },
+ "56": {
+  "test_measurement_survives_index_deletion": "test",
+  "test_missing_idea_raises_key_error": "test",
+  "test_strategy_idea_accepts_bench_result": "test"
+ },
+ "57": {
+  "test_fallback_result_is_at_least_one": "documentation",
+  "test_fallback_result_stays_within_cap": "documentation"
+ }
+}

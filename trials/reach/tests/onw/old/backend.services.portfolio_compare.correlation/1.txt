@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in T/onw/old/backend.services.portfolio_compare.correlation/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/portfolio_compare.py
+
+The author said this is not settled by what it was given:
+  - whether each float is already a weekly return or a price/value level from which returns are derived (and if so, simple or log, and across gaps how); which should the inputs be?
+  - what the string labels are (week-ending date, any daily date, ISO week) and how few shared weeks give None; what format and minimum sample are intended?

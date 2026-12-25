@@ -1,0 +1,5 @@
+25 agree, 0 disagree (tests saved in T/vibe/types/src.paper.matching.volume_policy.lot_floor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/paper/matching/volume_policy.py
+
+The author said this is not settled by what it was given:
+  - negative quantities (e.g. -150 with lot 100): should the result be -200 (toward negative infinity) or -100 (magnitude floored, for sells), or are negatives not allowed?

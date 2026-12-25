@@ -1,0 +1,18 @@
+5 agree, 4 disagree (tests saved in T/onw/old/backend.services.income.event_base_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/income.py
+
+  test_stamp_mismatch_recomputes_from_native_gross_less_tax
+    assert 0.0 == 170.0 ± 1.7e-04
+
+  test_unstamped_legacy_row_recomputes
+    assert 0.0 == 67.5 ± 6.8e-05
+
+  test_unstamped_row_without_stored_amount_recomputes
+    assert 0.0 == 45.0 ± 4.5e-05
+
+  test_recomputed_net_can_be_negative
+    assert 0.0 == -34.0 ± 3.4e-05
+
+The author said this is not settled by what it was given:
+  - the layout and quote direction of `rates` are not given, so cross-currency conversion is untested; is each value base units per foreign unit or foreign units per base unit, and how is it keyed?
+  - the event key holding the native currency is not named (these tests assume "currency"); what is the documented event schema?

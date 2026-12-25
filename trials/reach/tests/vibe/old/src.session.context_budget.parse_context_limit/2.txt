@@ -1,0 +1,8 @@
+15 agree, 1 disagree (tests saved in T/vibe/old/src.session.context_budget.parse_context_limit/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/session/context_budget.py
+
+  test_anthropic_style_message_returns_maximum
+    AssertionError: assert None == 200000
+
+The author said this is not settled by what it was given:
+  - the documentation names no error formats or number notations, so which provider phrasings and forms such as "128,000" or "128k" must be parsed?

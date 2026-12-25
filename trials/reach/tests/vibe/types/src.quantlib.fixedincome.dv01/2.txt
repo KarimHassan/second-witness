@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fixedincome.dv01/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - "price change for a 1bp rise" can mean a full one-sided reprice, a central difference or the analytic derivative times 1bp; which is intended?
+  - for a short position (negative par_amount), should the result stay positive as "reported as a positive number" suggests, or turn negative with the position?

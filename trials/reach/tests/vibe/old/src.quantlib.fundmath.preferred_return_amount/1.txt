@@ -1,0 +1,29 @@
+2 agree, 7 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.preferred_return_amount/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_bad_rate_raises[-0.01]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_bad_rate_raises[nan]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_bad_rate_raises[inf]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_bad_rate_raises[-inf]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_unknown_compounding_raises
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_as_of_before_a_contribution_raises
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_as_of_omitted_for_empty_series_raises
+    Failed: DID NOT RAISE ValueError
+
+21 could not make the CashFlow to call the function with, so they most likely say nothing: TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency' (test_compound_single_contribution, test_simple_single_contribution, test_compound_each_draw_accrues_from_own_date)
+
+The author said this is not settled by what it was given:
+  - distributions are not mentioned in the accrual rule; should a return of capital or a pref payment before as_of reduce the accruing balance or the amount owed?
+  - the sign of contribution amounts in the series is not stated; are capital calls negative (as these tests assume), positive, or counted by absolute value?

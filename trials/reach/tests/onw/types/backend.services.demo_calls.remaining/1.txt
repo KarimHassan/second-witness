@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/onw/types/backend.services.demo_calls.remaining/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/demo_calls.py
+
+The author said this is not settled by what it was given:
+  - "off a demo" may refer to the whole deployment or to the individual room, and no way to set either is given; what makes a call a demo call, and how is one started?
+  - an unknown room off a demo matches both "None off a demo" and "0 once it is over or unknown"; which takes precedence?

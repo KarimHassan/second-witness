@@ -1,0 +1,14 @@
+43 agree, 2 disagree (tests saved in T/vibe/old/src.projects.evidence_store.EvidenceStore.upsert_rows/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/evidence_store.py
+
+  test_insert_returns_number_written
+    ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural')
+
+  test_upsert_keeps_unrelated_rows
+    ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural')
+
+13 could not make the EvidenceRow to call the function with, so they most likely say nothing: ValueError: invalid regime 'bull'; expected one of ('bear_market', 'bull_market', 'structural') (test_inserted_values_round_trip, test_same_key_replaces_row, test_key_uses_both_strategy_and_regime)
+
+The author said this is not settled by what it was given:
+  - a batch mixing valid and NaN/Inf rows raises, but should the valid rows be written or should the whole batch be rejected atomically?
+  - when one batch repeats a (strategy_id, regime) key, should the returned count be input rows or distinct stored rows?

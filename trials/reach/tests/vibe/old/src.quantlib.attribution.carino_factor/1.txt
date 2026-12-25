@@ -1,0 +1,5 @@
+39 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.attribution.carino_factor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/attribution.py
+
+The author thinks this is stated wrongly. Check it first:
+  - 2 / ((1 + Rp) + (1 + Rb)) is called an "equivalent" form, but I would expect "approximation near Rp = Rb", since it equals the log ratio only in the limit and differs for distinct returns (0.930233 against 0.930400 at 10% and 5%).

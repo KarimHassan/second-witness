@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.var_backtest.violation_indicator/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/var_backtest.py
+
+The author said this is not settled by what it was given:
+  - pd.Series inputs whose indexes differ in order or coverage can be paired by label or by position; should they be matched by label, matched by position, or rejected?
+  - a missing value (NaN) in returns or var could count as no breach, be dropped, or be rejected; which should happen on a day with missing data?

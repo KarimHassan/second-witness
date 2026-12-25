@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in T/onw/types/backend.services.watch_stats.bench_today/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/watch_stats.py
+
+The author said this is not settled by what it was given:
+  - there is no live price and `bench_day` is None, so should the result be the unmoved last close or None?
+  - if the last entry in `bench` is already today's close, should today's % still be applied to it, or to the previous close?

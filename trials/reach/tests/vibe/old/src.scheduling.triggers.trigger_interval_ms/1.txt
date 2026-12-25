@@ -1,0 +1,8 @@
+22 agree, 0 disagree (tests saved in T/vibe/old/src.scheduling.triggers.trigger_interval_ms/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduling/triggers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "any other bare/empty/unknown non-empty spec" maps to the default, I would expect the empty case to be stated separately from "non-empty", because a spec cannot be both and this leaves the result for "" unclear.
+
+The author said this is not settled by what it was given:
+  - case and surrounding whitespace, should specs such as "ONCE" or " once " count as "once" or fall back to the default interval?

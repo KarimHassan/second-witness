@@ -1,0 +1,204 @@
+{
+ "src.br_data.cvm_funds.sync_daily": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "src.data_gateway.config.number": [
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "src.desk.markdown.MarkdownOutput.unverified_count": [
+  "breaks",
+  "breaks"
+ ],
+ "src.entities.cashflow.CashFlowSeries.total": [
+  "breaks"
+ ],
+ "src.goal.store.GoalStore.count_evidence": [
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "src.live.daily_count.increment_daily_count": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "src.paper.matching.schema.parse_order_volume_ratio": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.paper.matching.volume_policy.lot_floor": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "src.product.resources.skills.SkillSection.chars": [
+  "breaks"
+ ],
+ "src.projects.evidence_models.breakeven_fee_bps": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.projects.evidence_store.EvidenceStore.upsert_rows": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.projects.store.ProjectStore.record_bench": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "src.quantlib.attribution.BrinsonResult.total_effect": [
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.attribution.carino_factor": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.credit.expected_loss": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.credit.hazard_rate_to_survival_probability": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.fixedincome.dv01": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.fixedincome.ytm_solve": [
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "src.quantlib.fundmath.distributed_capital": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.fundmath.npv": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.fundmath.preferred_return_amount": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.impact.sqrt_impact": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.microstructure.kyles_lambda": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.microstructure.vpin": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.options.bs_price": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.options.implied_volatility": [
+  "unsaid",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "src.quantlib.portfolio.inverse_variance_weights": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.risk.monte_carlo_gbm": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.valuation.contracts.require_finite": [
+  "breaks"
+ ],
+ "src.quantlib.valuation.threestatement.BalanceSheet.total_assets": [
+  "breaks",
+  "breaks"
+ ],
+ "src.quantlib.var_backtest.violation_indicator": [
+  "breaks"
+ ],
+ "src.research_lab.provenance.check_source_card": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.run_store.runtime.cancel_runs_for_session": [
+  "breaks"
+ ],
+ "src.scheduled_research.executor.ScheduledResearchExecutor.recover_stale_running": [
+  "unsaid",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "src.scheduling.triggers.trigger_interval_ms": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.session.context_budget.parse_context_limit": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.tools._result_paging.clamp_limit": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "src.trading.connectors.robinhood.mcp.funding_ceiling": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ]
+}

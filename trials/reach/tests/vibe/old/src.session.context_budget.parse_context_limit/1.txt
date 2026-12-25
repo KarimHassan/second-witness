@@ -1,0 +1,9 @@
+11 agree, 1 disagree (tests saved in T/vibe/old/src.session.context_budget.parse_context_limit/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/session/context_budget.py
+
+  test_anthropic_style_prompt_too_long
+    AssertionError: assert None == 200000
+
+The author said this is not settled by what it was given:
+  - the recognised wordings and number formats are not listed; which provider messages, and forms such as "200,000" or "128k", must be parsed?
+  - an error may state several limits (total context, input, output); which one should be returned?

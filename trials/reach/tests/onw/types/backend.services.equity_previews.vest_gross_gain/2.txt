@@ -1,0 +1,11 @@
+7 agree, 2 disagree (tests saved in T/onw/types/backend.services.equity_previews.vest_gross_gain/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/equity_previews.py
+
+  test_fractional_units_and_prices
+    assert 328.12 == 328.125 ± 3.3e-04
+
+  test_random_inputs_with_price_below_fmv
+    assert 2653.97 == 2653.96559233...3 ± 0.00265397
+
+The author said this is not settled by what it was given:
+  - price paid above FMV at vest, where the formula gives a negative value, so should the gross gain be returned as negative or floored at zero?

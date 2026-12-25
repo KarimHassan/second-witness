@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.var_backtest.violation_indicator/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/var_backtest.py
+
+The author said this is not settled by what it was given:
+  - a missing (NaN) return or VaR forecast could give False, be dropped or raise; should such days be counted as non-breaches, excluded or rejected?
+  - two pandas Series with differing or reordered indexes could be matched by label or by position; which is meant?

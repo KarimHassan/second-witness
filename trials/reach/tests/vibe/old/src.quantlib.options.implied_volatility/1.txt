@@ -1,0 +1,14 @@
+47 agree, 2 disagree (tests saved in T/vibe/old/src.quantlib.options.implied_volatility/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/options.py
+
+  test_bisection_fallback_when_newton_is_exhausted[0]
+    assert nan == 0.45 ± 1.0e-05
+
+  test_bisection_fallback_when_newton_is_exhausted[1]
+    assert nan == 0.45 ± 1.0e-05
+
+The author thinks this is stated wrongly. Check it first:
+  - the 20-day half-strike call is said to price identically to 16 decimals for sigma 0.05 to 0.60, but I expect a time value near 1e-6 at 0.60 (zero or small positive rate), because d2 is only about 4.9 there.
+
+The author said this is not settled by what it was given:
+  - "vega at the candidate solution" has no stated cutoff for carrying no volatility information; below what vega (or what other measure) should the result be nan?

@@ -1,0 +1,8 @@
+20 agree, 0 disagree (tests saved in T/vibe/types/src.scheduling.triggers.trigger_interval_ms/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduling/triggers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "any other bare/empty/unknown non-empty spec", expected "any other spec, whether bare, empty or unknown", because an empty spec cannot also be non-empty.
+
+The author said this is not settled by what it was given:
+  - letter case and surrounding whitespace (e.g. "ONCE" or " once "), should these be normalised before matching or treated as unknown specs that recur at the default interval?

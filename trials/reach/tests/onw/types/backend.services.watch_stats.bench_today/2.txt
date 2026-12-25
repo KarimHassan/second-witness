@@ -1,0 +1,6 @@
+11 agree, 0 disagree (tests saved in T/onw/types/backend.services.watch_stats.bench_today/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/watch_stats.py
+
+The author said this is not settled by what it was given:
+  - no live price and today's % is None, should the function return the unmoved last close or None?
+  - the history's final entry may already be dated today, should today's % then be applied to the previous close, or not applied at all?

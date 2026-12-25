@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fixedincome.dv01/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the value of DEFAULT_COMPOUNDING and the discounting formula of each convention are not given; which formula applies by default at a non-zero yield?
+  - "price change for a 1bp rise" could be a full reprice at ytm+0.0001, a central difference or the analytic derivative times 0.0001; which is intended?

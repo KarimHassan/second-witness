@@ -1,0 +1,23 @@
+54 agree, 5 disagree (tests saved in T/vibe/old/src.quantlib.impact.sqrt_impact/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/impact.py
+
+  test_non_real_scalar_raises_type_error[bad0-direction]
+    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+  test_non_real_scalar_raises_type_error[bad1-direction]
+    ValueError: direction must be 1 (buy) or -1 (sell), got [1.0]
+
+  test_non_real_scalar_raises_type_error[1-direction]
+    ValueError: direction must be 1 (buy) or -1 (sell), got '1'
+
+  test_non_real_scalar_raises_type_error[None-direction]
+    ValueError: direction must be 1 (buy) or -1 (sell), got None
+
+  test_non_real_scalar_raises_type_error[(1+1j)-direction]
+    ValueError: direction must be 1 (buy) or -1 (sell), got (1+1j)
+
+The author thinks this is stated wrongly. Check it first:
+  - the square-root term is called "familiar from the Almgren-Chriss literature", but I would expect it to be attributed to the empirical square-root law, because the Almgren-Chriss (2000) model uses linear impact and Almgren et al. (2005) estimated a 3/5 power for temporary impact.
+
+The author said this is not settled by what it was given:
+  - the numerical value of DEFAULT_SQRT_IMPACT_ETA is not given, so only its use as the default is tested; what value is intended, and from which calibration or source?

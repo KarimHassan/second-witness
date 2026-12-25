@@ -65,7 +65,9 @@ failed: read the message.
 3. Show what the author thinks is stated wrongly first, then what is not settled.
    Check the first against the source: some will be false and some only wording.
    The second are questions for the user or for the source. Do not answer them from the code.
-4. If nothing disagrees, say that these tests found nothing. Do not say the
+4. A line "could not make the X to call the function with" is most likely the test's own
+   mistake. Look whether the documentation promises the case. If not, it says nothing.
+5. If nothing disagrees, say that these tests found nothing. Do not say the
    function is correct.
 
 ## Do not

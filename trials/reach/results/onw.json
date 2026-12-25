@@ -1,0 +1,3654 @@
+[
+ {
+  "function": "backend.ai.skill_runtime.catalog_budget_chars",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 209,
+    "before": [
+     "return int(context_tokens * 0.02 * 4) if context_tokens > 0 else 8000"
+    ],
+    "after": [
+     "return int(context_tokens * 0.02 * 4) if not context_tokens > 0 else 8000"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 209,
+    "before": [
+     "return int(context_tokens * 0.02 * 4) if context_tokens > 0 else 8000"
+    ],
+    "after": [
+     "return int(context_tokens * 0.02 / 4) if context_tokens > 0 else 8000"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 209,
+    "before": [
+     "return int(context_tokens * 0.02 * 4) if context_tokens > 0 else 8000"
+    ],
+    "after": [
+     "return int(context_tokens / 0.02 * 4) if context_tokens > 0 else 8000"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 209,
+    "before": [
+     "return int(context_tokens * 0.02 * 4) if context_tokens > 0 else 8000"
+    ],
+    "after": [
+     "return int(context_tokens * 0.02 * 4) if context_tokens > 0 else 8001"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "backend.cli.autostart.install_service",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 9
+ },
+ {
+  "function": "backend.cli.background.stop",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 221,
+    "before": [
+     "if server is None:"
+    ],
+    "after": [
+     "if not server is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 223,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 224,
+    "before": [
+     "if boot_service_runs_this_folder():"
+    ],
+    "after": [
+     "if not boot_service_runs_this_folder():"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 230,
+    "before": [
+     "if _wait_until(_gone(server), stop_wait, poll):"
+    ],
+    "after": [
+     "if not _wait_until(_gone(server), stop_wait, poll):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 9
+ },
+ {
+  "function": "backend.cli.self_update.AutoUpgrader.exit_code",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 297,
+    "before": [
+     "if not (self.installed and self.exit_requested):"
+    ],
+    "after": [
+     "if not not (self.installed and self.exit_requested):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 297,
+    "before": [
+     "if not (self.installed and self.exit_requested):"
+    ],
+    "after": [
+     "if not (self.installed or self.exit_requested):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 298,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 6
+ },
+ {
+  "function": "backend.core.disk_space.free_floor",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "min and max",
+    "line": 46,
+    "before": [
+     "return min(int(total_bytes * MIN_FREE_AFTER_WRITE), MAX_FREE_FLOOR_BYTES)"
+    ],
+    "after": [
+     "return max(int(total_bytes * MIN_FREE_AFTER_WRITE), MAX_FREE_FLOOR_BYTES)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 46,
+    "before": [
+     "return min(int(total_bytes * MIN_FREE_AFTER_WRITE), MAX_FREE_FLOOR_BYTES)"
+    ],
+    "after": [
+     "return min(int(total_bytes / MIN_FREE_AFTER_WRITE), MAX_FREE_FLOOR_BYTES)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "backend.core.fx.allocated_leg_amount",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 166,
+    "before": [
+     "amt = t.get('to_amount') if kind == 'income' else t.get('from_amount')"
+    ],
+    "after": [
+     "amt = t.get('to_amount') if not kind == 'income' else t.get('from_amount')"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 166,
+    "before": [
+     "amt = t.get('to_amount') if kind == 'income' else t.get('from_amount')"
+    ],
+    "after": [
+     "amt = t.get('to_amount') if kind != 'income' else t.get('from_amount')"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 167,
+    "before": [
+     "return abs(float(amt)) if amt is not None else None"
+    ],
+    "after": [
+     "return abs(float(amt)) if not amt is not None else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_transaction_with_no_legs_returns_none"
+     ],
+     "old/2": [
+      "test_transaction_with_no_legs_returns_none"
+     ],
+     "types/1": [
+      "test_transaction_with_no_legs_returns_none"
+     ],
+     "types/2": [
+      "test_empty_transaction_has_no_leg_so_returns_none",
+      "test_empty_transaction_is_not_modified"
+     ]
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "backend.db.app_config_store.AppConfigStore.set_turn_time_limit_s",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 304,
+    "before": [
+     "if value is None:"
+    ],
+    "after": [
+     "if not value is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_later_value_replaces_earlier_one",
+      "test_none_clears_stored_value",
+      "test_none_clears_stored_zero",
+      "test_none_when_already_unset",
+      "test_set_returns_and_persists_value[1800]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 307,
+    "before": [
+     "raw[TURN_TIME_LIMIT_KEY] = max(0, int(value))"
+    ],
+    "after": [
+     "raw[TURN_TIME_LIMIT_KEY] = min(0, int(value))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_later_value_replaces_earlier_one",
+      "test_set_returns_and_persists_value[1800]",
+      "test_set_returns_and_persists_value[3600]",
+      "test_set_returns_and_persists_value[600]",
+      "test_value_can_be_set_again_after_clearing"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 307,
+    "before": [
+     "raw[TURN_TIME_LIMIT_KEY] = max(0, int(value))"
+    ],
+    "after": [
+     "raw[TURN_TIME_LIMIT_KEY] = max(1, int(value))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_later_value_replaces_earlier_one",
+      "test_zero_means_no_limit_and_is_stored_as_zero"
+     ]
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "backend.db.email_snapshot_store.EmailSnapshotStore.prune_unreferenced",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 71,
+    "before": [
+     "unreferenced = sorted((r for r in rows if not r['payload'].get('referenced')), key=lambda r: r['payload'].get('stashed_at') or '', reverse=True)"
+    ],
+    "after": [
+     "unreferenced = sorted((r for r in rows if not r['payload'].get('referenced')), key=lambda r: r['payload'].get('stashed_at') and '', reverse=True)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_keeps_newest_and_returns_removed_count[1]",
+      "test_keeps_newest_and_returns_removed_count[3]",
+      "test_keeps_newest_and_returns_removed_count[4]",
+      "test_newest_is_decided_by_stashed_at_not_insertion_order",
+      "test_old_referenced_rows_are_never_removed"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 72,
+    "before": [
+     "unreferenced = sorted((r for r in rows if not r['payload'].get('referenced')), key=lambda r: r['payload'].get('stashed_at') or '', reverse=True)"
+    ],
+    "after": [
+     "unreferenced = sorted((r for r in rows if not r['payload'].get('referenced')), key=lambda r: r['payload'].get('stashed_at') or '', reverse=False)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_keeps_newest_and_returns_removed_count[1]",
+      "test_keeps_newest_and_returns_removed_count[3]",
+      "test_keeps_newest_and_returns_removed_count[4]",
+      "test_newest_is_decided_by_stashed_at_not_insertion_order",
+      "test_old_referenced_rows_are_never_removed"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 75,
+    "before": [
+     "if not stale:"
+    ],
+    "after": [
+     "if not not stale:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_keep_zero_removes_only_unreferenced_rows",
+      "test_keeps_newest_and_returns_removed_count[0]",
+      "test_keeps_newest_and_returns_removed_count[1]",
+      "test_keeps_newest_and_returns_removed_count[3]",
+      "test_keeps_newest_and_returns_removed_count[4]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 76,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_all_referenced_removes_nothing",
+      "test_empty_store_removes_nothing",
+      "test_nothing_removed_when_keep_covers_all_rows[10]",
+      "test_nothing_removed_when_keep_covers_all_rows[3]",
+      "test_second_prune_removes_nothing"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "backend.db.mcp_oauth_store.McpOAuthStore.revoke_all",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 5,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 5,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 3
+ },
+ {
+  "function": "backend.db.notification_log_store.NotificationLogStore.count_signals",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 19,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 15,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 0
+ },
+ {
+  "function": "backend.db.price_history_store.PriceHistoryStore.record_backfill_series",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 21,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 385,
+    "before": [
+     "if not price_source_id or not points:"
+    ],
+    "after": [
+     "if not price_source_id and (not points):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 386,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_empty_points_writes_nothing"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_empty_points_writes_nothing"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 401,
+    "before": [
+     "if not d or not _is_valid_price(p) or d in existing_dates:"
+    ],
+    "after": [
+     "if not d and (not _is_valid_price(p)) and (d in existing_dates):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_existing_live_close_is_preserved",
+      "test_invalid_prices_are_dropped[-5.0]",
+      "test_invalid_prices_are_dropped[-inf]",
+      "test_invalid_prices_are_dropped[0.0]",
+      "test_invalid_prices_are_dropped[1e+300]"
+     ],
+     "old/2": [
+      "test_existing_live_point_is_preserved",
+      "test_invalid_price_is_dropped_and_not_counted[-5.0]",
+      "test_invalid_price_is_dropped_and_not_counted[-inf]",
+      "test_invalid_price_is_dropped_and_not_counted[0.0]",
+      "test_invalid_price_is_dropped_and_not_counted[1e+300]"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_existing_live_close_is_preserved",
+      "test_invalid_price_is_dropped[-5.0]",
+      "test_invalid_price_is_dropped[-inf]",
+      "test_invalid_price_is_dropped[0.0]",
+      "test_invalid_price_is_dropped[1e+300]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 412,
+    "before": [
+     "added += 1"
+    ],
+    "after": [
+     "added += 2"
+    ],
+    "caught": {
+     "old/1": [
+      "test_cap_applies_to_existing_plus_new_points",
+      "test_cap_keeps_newest_and_count_is_before_trim",
+      "test_existing_live_close_is_preserved",
+      "test_inserts_points_given_in_any_order_and_returns_count",
+      "test_invalid_prices_are_dropped[-5.0]"
+     ],
+     "old/2": [
+      "test_cap_applies_to_existing_and_new_points_together",
+      "test_cap_keeps_newest_and_count_is_before_trimming",
+      "test_existing_live_point_is_preserved",
+      "test_inserts_points_given_in_any_order_and_returns_count",
+      "test_invalid_price_is_dropped_and_not_counted[-5.0]"
+     ],
+     "types/1": [],
+     "types/2": [
+      "test_cap_applies_to_combined_existing_and_new_points",
+      "test_cap_keeps_newest_and_count_is_before_trim",
+      "test_existing_live_close_is_preserved",
+      "test_fractional_price_is_stored_unchanged",
+      "test_inserts_unordered_points_and_returns_count"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "backend.db.transaction_audit_store.TransactionAuditStore.max_seq",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 156,
+    "before": [
+     "return conn.execute(select(func.coalesce(func.max(self._table.c.seq), -1))).scalar_one()"
+    ],
+    "after": [
+     "return conn.execute(select(func.coalesce(func.max(self._table.c.seq), -2))).scalar_one()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_empty_table_returns_minus_one"
+     ],
+     "old/2": [
+      "test_empty_table_returns_minus_one"
+     ],
+     "types/1": [
+      "test_empty_table_returns_minus_one"
+     ],
+     "types/2": [
+      "test_empty_table_returns_minus_one"
+     ]
+    }
+   }
+  ],
+  "pass": 9
+ },
+ {
+  "function": "backend.services.actual_sync.available.to_budget",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssssssssssss                                                            [100%]\n13 skipped in 2.41s\n"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "sssssssssss                                                              [100%]\n11 skipped in 2.66s\n"
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 77,
+    "before": [
+     "current = left + got - assigned + overspent - (held.get(key, 0) if key == month else 0)"
+    ],
+    "after": [
+     "current = left + got - assigned - overspent - (held.get(key, 0) if key == month else 0)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 77,
+    "before": [
+     "current = left + got - assigned + overspent - (held.get(key, 0) if key == month else 0)"
+    ],
+    "after": [
+     "current = left + got + assigned + overspent - (held.get(key, 0) if key == month else 0)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 78,
+    "before": [
+     "if key == month:"
+    ],
+    "after": [
+     "if key != month:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 84,
+    "before": [
+     "overspent = sum((c['balance'] for c in cats if c['id'] not in income and c.get('balance', 0) < 0 and (not c.get('carryover'))))"
+    ],
+    "after": [
+     "overspent = sum((c['balance'] for c in cats if c['id'] not in income or c.get('balance', 0) < 0 or (not c.get('carryover'))))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "backend.services.actual_sync.compat.migration_number",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 16,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 15,
+    "of": 20,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 19,
+    "of": 25,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 94,
+    "before": [
+     "if match is None:"
+    ],
+    "after": [
+     "if not match is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 98,
+    "before": [
+     "return int(match[1])"
+    ],
+    "after": [
+     "return int(match[2])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 19
+ },
+ {
+  "function": "backend.services.automations.transaction_events.rewrite_category_refs",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 488,
+    "before": [
+     "migration = dict(provenance.get('lucius_execution_migration') or {})"
+    ],
+    "after": [
+     "migration = dict(provenance.get('lucius_execution_migration') and {})"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 494,
+    "before": [
+     "if (automation.get('execution') or {}).get('kind') != 'lucius' or migration.get('from_kind') != 'transaction_transform' or action.get('category') != old_id:"
+    ],
+    "after": [
+     "if (automation.get('execution') or {}).get('kind') != 'lucius' or migration.get('from_kind') != 'transaction_transform' or action.get('category') == old_id:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 505,
+    "before": [
+     "remaining = bool(action.get('category') or action.get('tags') or action.get('note_append') or action.get('memo_append') or action.get('route_to_account'))"
+    ],
+    "after": [
+     "remaining = bool(action.get('category') and action.get('tags') and action.get('note_append') and action.get('memo_append') and action.get('route_to_account'))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 525,
+    "before": [
+     "changed += 1"
+    ],
+    "after": [
+     "changed -= 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 7
+ },
+ {
+  "function": "backend.services.bank_data_sync.relink.reissued",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 147,
+    "before": [
+     "if not any((_unbooked(r, accounts) for r in rows)):"
+    ],
+    "after": [
+     "if not not any((_unbooked(r, accounts) for r in rows)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_inputs_selecting_accounts_are_not_modified",
+      "test_no_listed_rows_matches_nothing[read0-skip0]",
+      "test_no_listed_rows_matches_nothing[read1-skip1]",
+      "test_no_listed_rows_matches_nothing[read2-skip2]",
+      "test_no_listed_rows_matches_nothing[read3-skip3]"
+     ],
+     "old/2": [
+      "test_no_rows_and_no_accounts_matches_nothing",
+      "test_no_rows_for_an_account_read_whole_matches_nothing",
+      "test_no_rows_with_the_only_account_skipped_matches_nothing"
+     ],
+     "types/1": [
+      "test_no_rows_means_nothing_is_matched[read0-skip0]",
+      "test_no_rows_means_nothing_is_matched[read1-skip1]",
+      "test_no_rows_means_nothing_is_matched[read2-skip2]",
+      "test_no_rows_means_nothing_is_matched[read3-skip3]"
+     ],
+     "types/2": [
+      "test_no_listed_rows_matches_nothing[read0-skip0]",
+      "test_no_listed_rows_matches_nothing[read1-skip1]",
+      "test_no_listed_rows_matches_nothing[read2-skip2]",
+      "test_no_listed_rows_matches_nothing[read3-skip3]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 152,
+    "before": [
+     "if start is None:"
+    ],
+    "after": [
+     "if not start is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 154,
+    "before": [
+     "floor = (start + timedelta(days=_EDGE_DAYS)).isoformat()"
+    ],
+    "after": [
+     "floor = (start - timedelta(days=_EDGE_DAYS)).isoformat()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 155,
+    "before": [
+     "pool[account] = [t for t in txns if str(t.get('date') or '')[:10] >= floor]"
+    ],
+    "after": [
+     "pool[account] = [t for t in txns if str(t.get('date') or '')[:11] >= floor]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 5
+ },
+ {
+  "function": "backend.services.budget_engines.draft_signals.suggest_amount",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 18,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 19,
+    "of": 20,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 34,
+    "of": 34,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 10,
+    "of": 23,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 129,
+    "before": [
+     "amounts = sorted((a for a in monthly_amounts if a > 0))"
+    ],
+    "after": [
+     "amounts = sorted((a for a in monthly_amounts if a > 1))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_twelve_distinct_months"
+     ],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 130,
+    "before": [
+     "if not amounts:"
+    ],
+    "after": [
+     "if not not amounts:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_even_count_takes_lower_middle",
+      "test_no_history_returns_zero",
+      "test_odd_count_sorted",
+      "test_odd_count_unsorted",
+      "test_one_large_payment_does_not_inflate"
+     ],
+     "old/2": [
+      "test_annual_payment_in_twelve_months",
+      "test_cent_values_returned_as_occurred",
+      "test_even_count_returns_lower_middle_not_average",
+      "test_input_list_is_not_reordered",
+      "test_no_history_returns_zero"
+     ],
+     "types/1": [
+      "test_annual_payment_in_a_year_does_not_inflate",
+      "test_cent_amounts_even_count",
+      "test_even_count_takes_lower_middle",
+      "test_matches_lower_median_and_is_an_observed_value[10]",
+      "test_matches_lower_median_and_is_an_observed_value[11]"
+     ],
+     "types/2": [
+      "test_empty_history_returns_zero",
+      "test_even_count_takes_lower_middle",
+      "test_even_count_unsorted_takes_lower_middle",
+      "test_fractional_amounts_are_returned_as_they_occurred",
+      "test_odd_count_sorted_returns_middle"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 132,
+    "before": [
+     "return round(amounts[(len(amounts) - 1) // 2], 2)"
+    ],
+    "after": [
+     "return round(amounts[(len(amounts) - 1) // 3], 2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_odd_count_sorted",
+      "test_odd_count_unsorted",
+      "test_one_large_payment_does_not_inflate",
+      "test_result_is_lower_median_of_random_history[23]",
+      "test_result_is_lower_median_of_random_history[24]"
+     ],
+     "old/2": [
+      "test_input_list_is_not_reordered",
+      "test_odd_count_returns_middle_value",
+      "test_random_histories_match_lower_median[12]",
+      "test_random_histories_match_lower_median[13]",
+      "test_random_histories_match_lower_median[24]"
+     ],
+     "types/1": [
+      "test_matches_lower_median_and_is_an_observed_value[10]",
+      "test_matches_lower_median_and_is_an_observed_value[11]",
+      "test_matches_lower_median_and_is_an_observed_value[12]",
+      "test_matches_lower_median_and_is_an_observed_value[13]",
+      "test_matches_lower_median_and_is_an_observed_value[14]"
+     ],
+     "types/2": [
+      "test_even_count_unsorted_takes_lower_middle",
+      "test_fractional_amounts_are_returned_as_they_occurred",
+      "test_odd_count_sorted_returns_middle",
+      "test_odd_count_unsorted_returns_median",
+      "test_single_outlier_does_not_inflate_result"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 132,
+    "before": [
+     "return round(amounts[(len(amounts) - 1) // 2], 2)"
+    ],
+    "after": [
+     "return round(amounts[(len(amounts) - 1) // 2], 3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 34
+ },
+ {
+  "function": "backend.services.cashflow.fixed_deposit_base",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 2,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 1,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 0
+ },
+ {
+  "function": "backend.services.client_diagnostics.record",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 52,
+    "before": [
+     "tag = session[:40]"
+    ],
+    "after": [
+     "tag = session[:41]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "backend.services.demo_calls.remaining",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 179,
+    "before": [
+     "if not enabled():"
+    ],
+    "after": [
+     "if not not enabled():"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 184,
+    "before": [
+     "return max(0.0, call.stops_at() - now) if call is not None and call.live(now) else 0.0"
+    ],
+    "after": [
+     "return max(0.0, call.stops_at() - now) if call is not None or call.live(now) else 0.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 184,
+    "before": [
+     "return max(0.0, call.stops_at() - now) if call is not None and call.live(now) else 0.0"
+    ],
+    "after": [
+     "return min(0.0, call.stops_at() - now) if call is not None and call.live(now) else 0.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 184,
+    "before": [
+     "return max(0.0, call.stops_at() - now) if call is not None and call.live(now) else 0.0"
+    ],
+    "after": [
+     "return max(0.0, call.stops_at() + now) if call is not None and call.live(now) else 0.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 7
+ },
+ {
+  "function": "backend.services.demo_quota.tokens_used",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 7
+ },
+ {
+  "function": "backend.services.equity_previews.vest_gross_gain",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 7,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 44,
+    "before": [
+     "return round(max(units, 0) * (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "after": [
+     "return round(max(units, 0) / (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_for_large_grant",
+      "test_gain_for_single_unit_is_price_difference",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units",
+      "test_gain_with_fractional_prices"
+     ],
+     "old/2": [
+      "test_gain_is_negative_when_price_paid_exceeds_fmv",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units[10.0]",
+      "test_gain_scales_linearly_with_units[2.0]",
+      "test_gain_with_fractional_units"
+     ],
+     "types/1": [
+      "test_basic_gain",
+      "test_fmv_below_price_paid_gives_negative_gain",
+      "test_fmv_equal_to_price_paid_gives_zero",
+      "test_formula_cases[1.0-100.0-40.0-60.0]",
+      "test_formula_cases[1000.0-2.75-1.25-1500.0]"
+     ],
+     "types/2": [
+      "test_argument_order_by_keyword",
+      "test_basic_gain",
+      "test_large_values",
+      "test_linear_in_units",
+      "test_price_paid_equals_fmv"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 44,
+    "before": [
+     "return round(max(units, 0) * (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "after": [
+     "return round(max(units, 1) * (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_zero_units_gives_zero"
+     ],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 44,
+    "before": [
+     "return round(max(units, 0) * (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "after": [
+     "return round(max(units, 0) * (fmv_per_unit + max(price_paid_per_unit, 0)), 2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_for_large_grant",
+      "test_gain_for_single_unit_is_price_difference",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units",
+      "test_gain_with_fractional_prices"
+     ],
+     "old/2": [
+      "test_gain_is_negative_when_price_paid_exceeds_fmv",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units[10.0]",
+      "test_gain_scales_linearly_with_units[2.0]",
+      "test_gain_with_fractional_units"
+     ],
+     "types/1": [
+      "test_basic_gain",
+      "test_fmv_below_price_paid_gives_negative_gain",
+      "test_fmv_equal_to_price_paid_gives_zero",
+      "test_formula_cases[1.0-100.0-40.0-60.0]",
+      "test_formula_cases[1000.0-2.75-1.25-1500.0]"
+     ],
+     "types/2": [
+      "test_argument_order_by_keyword",
+      "test_basic_gain",
+      "test_large_values",
+      "test_linear_in_units",
+      "test_price_paid_equals_fmv"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 44,
+    "before": [
+     "return round(max(units, 0) * (fmv_per_unit - max(price_paid_per_unit, 0)), 2)"
+    ],
+    "after": [
+     "return round(max(units, 0) * (fmv_per_unit - min(price_paid_per_unit, 0)), 2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_for_large_grant",
+      "test_gain_for_single_unit_is_price_difference",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units",
+      "test_gain_with_fractional_prices"
+     ],
+     "old/2": [
+      "test_gain_is_negative_when_price_paid_exceeds_fmv",
+      "test_gain_is_zero_when_price_paid_equals_fmv",
+      "test_gain_scales_linearly_with_units[10.0]",
+      "test_gain_scales_linearly_with_units[2.0]",
+      "test_gain_with_fractional_units"
+     ],
+     "types/1": [
+      "test_basic_gain",
+      "test_fmv_below_price_paid_gives_negative_gain",
+      "test_fmv_equal_to_price_paid_gives_zero",
+      "test_formula_cases[1.0-100.0-40.0-60.0]",
+      "test_formula_cases[1000.0-2.75-1.25-1500.0]"
+     ],
+     "types/2": [
+      "test_argument_order_by_keyword",
+      "test_basic_gain",
+      "test_large_values",
+      "test_linear_in_units",
+      "test_price_paid_equals_fmv"
+     ]
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "backend.services.income.event_base_amount",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 9,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 6,
+    "of": 13,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 78,
+    "before": [
+     "if (event.get('base_currency') or '').upper() == base and event.get('base_amount') is not None:"
+    ],
+    "after": [
+     "if not ((event.get('base_currency') or '').upper() == base and event.get('base_amount') is not None):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_matching_stamp_is_not_revalued_when_rates_move[0.25]",
+      "test_matching_stamp_is_not_revalued_when_rates_move[1.0]",
+      "test_matching_stamp_is_not_revalued_when_rates_move[4.0]",
+      "test_matching_stamp_returns_stored_base_amount",
+      "test_matching_stamp_trusts_base_amount_for_random_values"
+     ],
+     "old/2": [
+      "test_matching_stamp_is_not_revalued_when_rates_change",
+      "test_matching_stamp_trusts_stored_base_amount[-42.5--50.0--7.5]",
+      "test_matching_stamp_trusts_stored_base_amount[0.5-1000.0-0.0]",
+      "test_matching_stamp_trusts_stored_base_amount[123456.78-10.0-1.0]",
+      "test_matching_stamp_trusts_stored_base_amount[87.25-100.0-15.0]"
+     ],
+     "types/1": [
+      "test_matching_stamp_does_not_need_rates",
+      "test_matching_stamp_returns_stored_base_amount",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[1.5]",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[12345.67]",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[850.0]"
+     ],
+     "types/2": [
+      "test_matching_stamp_does_not_recompute_from_native_leg",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[0.5]",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[1.0]",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 78,
+    "before": [
+     "if (event.get('base_currency') or '').upper() == base and event.get('base_amount') is not None:"
+    ],
+    "after": [
+     "if (event.get('base_currency') or '').upper() == base or event.get('base_amount') is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 78,
+    "before": [
+     "if (event.get('base_currency') or '').upper() == base and event.get('base_amount') is not None:"
+    ],
+    "after": [
+     "if (event.get('base_currency') or '').upper() != base and event.get('base_amount') is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_matching_stamp_is_not_revalued_when_rates_move[0.25]",
+      "test_matching_stamp_is_not_revalued_when_rates_move[1.0]",
+      "test_matching_stamp_is_not_revalued_when_rates_move[4.0]",
+      "test_matching_stamp_returns_stored_base_amount",
+      "test_matching_stamp_trusts_base_amount_for_random_values"
+     ],
+     "old/2": [
+      "test_matching_stamp_is_not_revalued_when_rates_change",
+      "test_matching_stamp_trusts_stored_base_amount[-42.5--50.0--7.5]",
+      "test_matching_stamp_trusts_stored_base_amount[0.5-1000.0-0.0]",
+      "test_matching_stamp_trusts_stored_base_amount[123456.78-10.0-1.0]",
+      "test_matching_stamp_trusts_stored_base_amount[87.25-100.0-15.0]"
+     ],
+     "types/1": [
+      "test_matching_stamp_does_not_need_rates",
+      "test_matching_stamp_returns_stored_base_amount",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[1.5]",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[12345.67]",
+      "test_matching_stamp_trusts_stored_value_over_native_leg[850.0]"
+     ],
+     "types/2": [
+      "test_matching_stamp_does_not_recompute_from_native_leg",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[0.5]",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[1.0]",
+      "test_matching_stamp_returns_stored_amount_at_any_current_rate[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 80,
+    "before": [
+     "if rates is None:"
+    ],
+    "after": [
+     "if not rates is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 6
+ },
+ {
+  "function": "backend.services.intel_stories.mark_all_read",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 163,
+    "before": [
+     "updated = 0"
+    ],
+    "after": [
+     "updated = 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 167,
+    "before": [
+     "store.update_by_id(s['id'], {'read': True})"
+    ],
+    "after": [
+     "store.update_by_id(s['id'], {'read': False})"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 168,
+    "before": [
+     "updated += 1"
+    ],
+    "after": [
+     "updated -= 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 169,
+    "before": [
+     "if updated:"
+    ],
+    "after": [
+     "if not updated:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "backend.services.ledger.delete_transactions_where",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 4,
+    "of": 9,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 5505,
+    "before": [
+     "if deleted and batch_id is None:"
+    ],
+    "after": [
+     "if not (deleted and batch_id is None):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 5505,
+    "before": [
+     "if deleted and batch_id is None:"
+    ],
+    "after": [
+     "if deleted or batch_id is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 5510,
+    "before": [
+     "if meta_out is not None:"
+    ],
+    "after": [
+     "if not meta_out is not None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 5512,
+    "before": [
+     "if deleted:"
+    ],
+    "after": [
+     "if not deleted:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 4
+ },
+ {
+  "function": "backend.services.lots.amend_rate",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 1,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 1493,
+    "before": [
+     "same_ccy = cost_ccy == (lot.get('cost_currency') or base).upper()"
+    ],
+    "after": [
+     "same_ccy = cost_ccy != (lot.get('cost_currency') or base).upper()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1494,
+    "before": [
+     "trusted = lot.get('fx_rate') and (lot.get('base_currency') or '').upper() == base"
+    ],
+    "after": [
+     "trusted = lot.get('fx_rate') or (lot.get('base_currency') or '').upper() == base"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1498,
+    "before": [
+     "funding = change['funding_account_id'] if 'funding_account_id' in change else _funding_account_from_txn(lot.get('txn_id'))"
+    ],
+    "after": [
+     "funding = change['funding_account_id'] if not 'funding_account_id' in change else _funding_account_from_txn(lot.get('txn_id'))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1502,
+    "before": [
+     "day = change.get('acquired_at') or lot.get('acquired_at') or user_today().isoformat()"
+    ],
+    "after": [
+     "day = change.get('acquired_at') and lot.get('acquired_at') and user_today().isoformat()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "backend.services.matching.MatchPolicy.amount_tol",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 186,
+    "before": [
+     "if self.amount_tolerance_pct is None:"
+    ],
+    "after": [
+     "if not self.amount_tolerance_pct is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_date_drift_setting_does_not_change_amount_tolerance",
+      "test_default_policy_returns_class_tolerance[0.005]",
+      "test_default_policy_returns_class_tolerance[0.01]",
+      "test_default_policy_returns_class_tolerance[0.0]",
+      "test_default_policy_returns_class_tolerance[0.25]"
+     ],
+     "old/2": [
+      "test_default_policy_keeps_class_tolerance[0.005]",
+      "test_default_policy_keeps_class_tolerance[0.02]",
+      "test_default_policy_keeps_class_tolerance[0.25]",
+      "test_explicit_none_keeps_class_tolerance",
+      "test_one_policy_applies_separately_to_each_class"
+     ],
+     "types/1": [
+      "test_default_policy_returns_class_tolerance",
+      "test_explicit_none_returns_class_tolerance",
+      "test_one_policy_applies_independently_to_each_class",
+      "test_other_knobs_do_not_change_amount_tolerance",
+      "test_result_is_minimum_over_a_grid_of_class_tolerances[0.001]"
+     ],
+     "types/2": [
+      "test_default_policy_returns_class_tolerance[0.001]",
+      "test_default_policy_returns_class_tolerance[0.01]",
+      "test_default_policy_returns_class_tolerance[0.05]",
+      "test_default_policy_returns_class_tolerance[0.0]",
+      "test_default_policy_returns_class_tolerance[0.5]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 188,
+    "before": [
+     "return min(self.amount_tolerance_pct, class_tol)"
+    ],
+    "after": [
+     "return max(self.amount_tolerance_pct, class_tol)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_looser_policy_cannot_raise_tolerance",
+      "test_non_numeric_knobs_do_not_change_amount_tolerance",
+      "test_one_policy_applies_each_class_cap_independently",
+      "test_result_is_minimum_over_grid_and_never_exceeds_class_tolerance",
+      "test_tighter_policy_lowers_tolerance"
+     ],
+     "old/2": [
+      "test_looser_policy_cannot_raise_tolerance",
+      "test_one_policy_applies_separately_to_each_class",
+      "test_result_never_exceeds_class_tolerance[0.0-0.001]",
+      "test_result_never_exceeds_class_tolerance[0.0-0.02]",
+      "test_result_never_exceeds_class_tolerance[0.0-0.5]"
+     ],
+     "types/1": [
+      "test_looser_policy_cannot_raise_tolerance",
+      "test_one_policy_applies_independently_to_each_class",
+      "test_result_is_minimum_over_a_grid_of_class_tolerances[0.001]",
+      "test_result_is_minimum_over_a_grid_of_class_tolerances[0.01]",
+      "test_result_is_minimum_over_a_grid_of_class_tolerances[0.025]"
+     ],
+     "types/2": [
+      "test_looser_policy_cannot_raise_tolerance",
+      "test_policy_cannot_widen_exact_class",
+      "test_result_is_minimum_of_policy_and_class[0.001-0.002-0.001]",
+      "test_result_is_minimum_of_policy_and_class[0.002-0.001-0.001]",
+      "test_result_is_minimum_of_policy_and_class[0.25-0.5-0.25]"
+     ]
+    }
+   }
+  ],
+  "pass": 31
+ },
+ {
+  "function": "backend.services.move_significance.notable_threshold",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 35,
+    "of": 35,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 35,
+    "of": 35,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 46,
+    "of": 46,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 60,
+    "before": [
+     "if sigma:"
+    ],
+    "after": [
+     "if not sigma:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_omitted_asset_class_matches_explicit_none[None]",
+      "test_returns_usable_threshold_without_asset_class[None]"
+     ],
+     "old/2": [
+      "test_keyword_and_positional_calls_agree[None-None]",
+      "test_keyword_and_positional_calls_agree[None-equity]",
+      "test_omitted_asset_class_equals_none[None]",
+      "test_returns_finite_float[None-None]",
+      "test_returns_finite_float[None-equity]"
+     ],
+     "types/1": [
+      "test_asset_class_defaults_to_none[None]",
+      "test_returns_finite_float[None-None]",
+      "test_returns_finite_float[None-crypto]",
+      "test_returns_finite_float[None-equity]",
+      "test_threshold_is_not_negative_for_absolute_move[None-None]"
+     ],
+     "types/2": [
+      "test_asset_class_defaults_to_none[None]",
+      "test_keyword_call_matches_positional_call[None-None]",
+      "test_keyword_call_matches_positional_call[None-crypto]",
+      "test_keyword_call_matches_positional_call[None-equity]",
+      "test_keyword_call_matches_positional_call[None-fx]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 61,
+    "before": [
+     "return max(MIN_ABS_MOVE_PCT, Z_NOTABLE * sigma)"
+    ],
+    "after": [
+     "return min(MIN_ABS_MOVE_PCT, Z_NOTABLE * sigma)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 61,
+    "before": [
+     "return max(MIN_ABS_MOVE_PCT, Z_NOTABLE * sigma)"
+    ],
+    "after": [
+     "return max(MIN_ABS_MOVE_PCT, Z_NOTABLE / sigma)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 46
+ },
+ {
+  "function": "backend.services.options.csp_collateral_native",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 2,
+    "of": 8,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 1,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 155,
+    "before": [
+     "if (contract.get('strategy_tag') or '').lower() != 'csp':"
+    ],
+    "after": [
+     "if (contract.get('strategy_tag') and '').lower() != 'csp':"
+    ],
+    "caught": {
+     "old/1": [
+      "test_covered_call_returns_none",
+      "test_covered_call_with_other_size_returns_none"
+     ],
+     "old/2": [
+      "test_covered_call_returns_none"
+     ],
+     "types/1": [
+      "test_covered_call_returns_none",
+      "test_long_put_returns_none"
+     ],
+     "types/2": [
+      "test_covered_call_returns_none"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 157,
+    "before": [
+     "strike = float(contract.get('strike') or 0)"
+    ],
+    "after": [
+     "strike = float(contract.get('strike') and 0)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 157,
+    "before": [
+     "strike = float(contract.get('strike') or 0)"
+    ],
+    "after": [
+     "strike = float(contract.get('strike') or 1)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 160,
+    "before": [
+     "return round(strike * contracts * multiplier, 2)"
+    ],
+    "after": [
+     "return round(strike * contracts * multiplier, 3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 2
+ },
+ {
+  "function": "backend.services.paper_trading.autopilot_sizing.units",
+  "sets": {
+   "old/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 70,
+    "before": [
+     "if price <= 0 or amount <= 0:"
+    ],
+    "after": [
+     "if price <= 0 and amount <= 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 71,
+    "before": [
+     "return 0.0"
+    ],
+    "after": [
+     "return 1.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 73,
+    "before": [
+     "return float(math.floor(raw)) if not fractional else math.floor(raw * 1000000.0) / 1000000.0"
+    ],
+    "after": [
+     "return float(math.floor(raw)) if not fractional else math.floor(raw * 1000001.0) / 1000000.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fractional_units[10.0-4.0-2.5]",
+      "test_fractional_units[100.0-3.0-33.333333]",
+      "test_fractional_units[500.0-100.0-5.0]",
+      "test_fractional_units_match_quotient_to_six_decimals",
+      "test_returns_float[True]"
+     ],
+     "old/2": [
+      "test_fractional_exact_value",
+      "test_fractional_non_terminating_value",
+      "test_fractional_repeating_value_is_cut_to_six_decimals",
+      "test_numpy_float_inputs[True-2.5]"
+     ],
+     "types/1": [
+      "test_fractional_flag_changes_result",
+      "test_fractional_units_have_six_decimals[100.0-7.0-14.285714]",
+      "test_fractional_units_have_six_decimals[100.0-8.0-12.5]",
+      "test_returns_float[True]"
+     ],
+     "types/2": [
+      "test_fractional_result_has_at_most_six_decimals",
+      "test_fractional_units[10.0-3.0-3.333333]",
+      "test_fractional_units[100.0-3.0-33.333333]",
+      "test_fractional_units[100.0-8.0-12.5]",
+      "test_fractional_units[500.0-100.0-5.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 73,
+    "before": [
+     "return float(math.floor(raw)) if not fractional else math.floor(raw * 1000000.0) / 1000000.0"
+    ],
+    "after": [
+     "return float(math.floor(raw)) if not fractional else math.floor(raw * 1000000.0) / 1000001.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fractional_units[1.0-7.0-0.142857]",
+      "test_fractional_units[1.0-8.0-0.125]",
+      "test_fractional_units[10.0-4.0-2.5]",
+      "test_fractional_units[100.0-3.0-33.333333]",
+      "test_fractional_units[1000.0-30000.0-0.033333]"
+     ],
+     "old/2": [
+      "test_fractional_amount_below_price",
+      "test_fractional_exact_value",
+      "test_fractional_exactly_six_decimals",
+      "test_fractional_non_terminating_value",
+      "test_fractional_repeating_value_is_cut_to_six_decimals"
+     ],
+     "types/1": [
+      "test_fractional_flag_changes_result",
+      "test_fractional_units_have_six_decimals[1.0-3.0-0.333333]",
+      "test_fractional_units_have_six_decimals[1.0-64.0-0.015625]",
+      "test_fractional_units_have_six_decimals[100.0-7.0-14.285714]",
+      "test_fractional_units_have_six_decimals[100.0-8.0-12.5]"
+     ],
+     "types/2": [
+      "test_fractional_result_has_at_most_six_decimals",
+      "test_fractional_units[1.0-64.0-0.015625]",
+      "test_fractional_units[10.0-3.0-3.333333]",
+      "test_fractional_units[100.0-3.0-33.333333]",
+      "test_fractional_units[100.0-30000.0-0.003333]"
+     ]
+    }
+   }
+  ],
+  "pass": 18
+ },
+ {
+  "function": "backend.services.paper_trading.book.Book.cost_home",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 56,
+    "before": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) * qty * float(rate)"
+    ],
+    "after": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) * qty / float(rate)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 56,
+    "before": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) * qty * float(rate)"
+    ],
+    "after": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) / qty * float(rate)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 56,
+    "before": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) * qty * float(rate)"
+    ],
+    "after": [
+     "total += (lot_math.effective_unit_cost(lot) and 0.0) * qty * float(rate)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 56,
+    "before": [
+     "total += (lot_math.effective_unit_cost(lot) or 0.0) * qty * float(rate)"
+    ],
+    "after": [
+     "total += (lot_math.effective_unit_cost(lot) or 1.0) * qty * float(rate)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 7
+ },
+ {
+  "function": "backend.services.portfolio_compare.correlation",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 8,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 171,
+    "before": [
+     "mx, my = (sum(x) / n, sum(y) / n)"
+    ],
+    "after": [
+     "mx, my = (sum(x) * n, sum(y) / n)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_correlation_is_symmetric",
+      "test_identical_lines_have_correlation_one",
+      "test_lines_moving_oppositely_have_correlation_minus_one",
+      "test_lines_moving_together_have_correlation_one",
+      "test_weeks_are_matched_by_label_not_by_position"
+     ],
+     "old/2": [
+      "test_correlation_is_symmetric",
+      "test_identical_lines_have_correlation_one",
+      "test_opposite_alternating_lines_have_correlation_minus_one",
+      "test_positive_multiple_has_correlation_one",
+      "test_weeks_held_by_only_one_line_are_ignored"
+     ],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 172,
+    "before": [
+     "cov = sum(((x[i] - mx) * (y[i] - my) for i in range(n)))"
+    ],
+    "after": [
+     "cov = sum(((x[i] + mx) * (y[i] - my) for i in range(n)))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 173,
+    "before": [
+     "vx = sum(((v - mx) ** 2 for v in x))"
+    ],
+    "after": [
+     "vx = sum(((v - mx) ** 3 for v in x))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_identical_lines_have_correlation_one",
+      "test_lines_moving_oppositely_have_correlation_minus_one",
+      "test_lines_moving_together_have_correlation_one",
+      "test_result_is_a_float_within_pearson_bounds",
+      "test_weeks_are_matched_by_label_not_by_position"
+     ],
+     "old/2": [
+      "test_correlation_is_symmetric",
+      "test_correlation_lies_between_minus_one_and_one",
+      "test_identical_lines_have_correlation_one",
+      "test_opposite_alternating_lines_have_correlation_minus_one",
+      "test_positive_multiple_has_correlation_one"
+     ],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 175,
+    "before": [
+     "if vx <= 0 or vy <= 0:"
+    ],
+    "after": [
+     "if vx <= 0 or vy < 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "backend.services.positions.coerce_cost",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 145,
+    "before": [
+     "if value in (None, ''):"
+    ],
+    "after": [
+     "if not value in (None, ''):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_numeric_string_is_converted_to_float[0.5-0.5]",
+      "test_numeric_string_is_converted_to_float[12.5-12.5]",
+      "test_numeric_string_is_converted_to_float[150-150.0]",
+      "test_positive_number_is_returned_as_float[1-1.0]",
+      "test_positive_number_is_returned_as_float[12.5-12.5]"
+     ],
+     "old/2": [
+      "test_nonzero_number_is_returned_as_float[0.0001-0.0001]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[1234567.89-1234567.89]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ],
+     "types/1": [
+      "test_numeric_text_is_converted_to_float[0.01-0.01]",
+      "test_numeric_text_is_converted_to_float[100-100.0]",
+      "test_numeric_text_is_converted_to_float[12.50-12.5]",
+      "test_numpy_scalar_is_converted_to_float[3.75-3.75]",
+      "test_numpy_scalar_is_converted_to_float[value0-25.0]"
+     ],
+     "types/2": [
+      "test_nonzero_number_is_returned_as_float[0.01-0.01]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[1000000-1000000.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 151,
+    "before": [
+     "return f if f != 0 else None"
+    ],
+    "after": [
+     "return f if not f != 0 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_numeric_string_is_converted_to_float[0.5-0.5]",
+      "test_numeric_string_is_converted_to_float[12.5-12.5]",
+      "test_numeric_string_is_converted_to_float[150-150.0]",
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]"
+     ],
+     "old/2": [
+      "test_nonzero_number_is_returned_as_float[0.0001-0.0001]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[1234567.89-1234567.89]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ],
+     "types/1": [
+      "test_numeric_text_is_converted_to_float[0.01-0.01]",
+      "test_numeric_text_is_converted_to_float[100-100.0]",
+      "test_numeric_text_is_converted_to_float[12.50-12.5]",
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]"
+     ],
+     "types/2": [
+      "test_nonzero_number_is_returned_as_float[0.01-0.01]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[1000000-1000000.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 151,
+    "before": [
+     "return f if f != 0 else None"
+    ],
+    "after": [
+     "return f if f == 0 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_numeric_string_is_converted_to_float[0.5-0.5]",
+      "test_numeric_string_is_converted_to_float[12.5-12.5]",
+      "test_numeric_string_is_converted_to_float[150-150.0]",
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]"
+     ],
+     "old/2": [
+      "test_nonzero_number_is_returned_as_float[0.0001-0.0001]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[1234567.89-1234567.89]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ],
+     "types/1": [
+      "test_numeric_text_is_converted_to_float[0.01-0.01]",
+      "test_numeric_text_is_converted_to_float[100-100.0]",
+      "test_numeric_text_is_converted_to_float[12.50-12.5]",
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]"
+     ],
+     "types/2": [
+      "test_nonzero_number_is_returned_as_float[0.01-0.01]",
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_nonzero_number_is_returned_as_float[1000000-1000000.0]",
+      "test_nonzero_number_is_returned_as_float[12.5-12.5]",
+      "test_nonzero_number_is_returned_as_float[150-150.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 151,
+    "before": [
+     "return f if f != 0 else None"
+    ],
+    "after": [
+     "return f if f != 1 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]",
+      "test_numeric_zero_is_unknown[0.0_1]",
+      "test_numeric_zero_is_unknown[0]",
+      "test_numeric_zero_is_unknown[value3]"
+     ],
+     "old/2": [
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]",
+      "test_numeric_zero_is_unknown[0.0_1]",
+      "test_numeric_zero_is_unknown[0]"
+     ],
+     "types/1": [
+      "test_numeric_zero_is_unknown[-0.0]",
+      "test_numeric_zero_is_unknown[0.0_0]",
+      "test_numeric_zero_is_unknown[0.0_1]",
+      "test_numeric_zero_is_unknown[0]",
+      "test_numeric_zero_is_unknown[value3]"
+     ],
+     "types/2": [
+      "test_nonzero_number_is_returned_as_float[1-1.0]",
+      "test_zero_is_unknown[0.0_0]",
+      "test_zero_is_unknown[0.0_1]",
+      "test_zero_is_unknown[0.0_2]",
+      "test_zero_is_unknown[0_0]"
+     ]
+    }
+   }
+  ],
+  "pass": 23
+ },
+ {
+  "function": "backend.services.prices.backfill_symbol_history",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 33,
+    "of": 33,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 2369,
+    "before": [
+     "if not symbol:"
+    ],
+    "after": [
+     "if not not symbol:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2370,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2373,
+    "before": [
+     "return PriceHistoryStore().record_backfill_series(symbol, points) if points else 0"
+    ],
+    "after": [
+     "return PriceHistoryStore().record_backfill_series(symbol, points) if points else 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_repeated_failed_calls_each_return_zero"
+     ],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2376,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_returns_zero_on_failure_with_explicit_before",
+      "test_returns_zero_when_fetch_fails"
+     ],
+     "old/2": [
+      "test_io_failure_returns_zero_for_yahoo_symbol_shapes[AAPL]",
+      "test_io_failure_returns_zero_for_yahoo_symbol_shapes[BRK-B]",
+      "test_io_failure_returns_zero_for_yahoo_symbol_shapes[EURUSD=X]",
+      "test_io_failure_returns_zero_for_yahoo_symbol_shapes[VOD.L]",
+      "test_io_failure_returns_zero_for_yahoo_symbol_shapes[^GSPC]"
+     ],
+     "types/1": [
+      "test_fetch_failure_returns_zero",
+      "test_fetch_failure_with_before_returns_zero",
+      "test_fetch_failure_with_explicit_lookback_returns_zero",
+      "test_repeated_failures_keep_returning_zero"
+     ],
+     "types/2": [
+      "test_failure_returns_zero_for_various_yahoo_symbol_forms[ConnectionError-BRK-B]",
+      "test_failure_returns_zero_for_various_yahoo_symbol_forms[ConnectionError-BTC-USD]",
+      "test_failure_returns_zero_for_various_yahoo_symbol_forms[ConnectionError-EURUSD=X]",
+      "test_failure_returns_zero_for_various_yahoo_symbol_forms[ConnectionError-MSFT]",
+      "test_failure_returns_zero_for_various_yahoo_symbol_forms[ConnectionError-^GSPC]"
+     ]
+    }
+   }
+  ],
+  "pass": 33
+ },
+ {
+  "function": "backend.services.rejected_identities.forget_matching",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 5,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 141,
+    "before": [
+     "removed = 0"
+    ],
+    "after": [
+     "removed = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_no_rows_drops_no_records",
+      "test_repeated_call_with_no_rows_still_drops_nothing"
+     ],
+     "old/2": [],
+     "types/1": [],
+     "types/2": [
+      "test_no_rows_hits_no_records"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 143,
+    "before": [
+     "if store.forget(record['id'], conn=conn):"
+    ],
+    "after": [
+     "if not store.forget(record['id'], conn=conn):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 144,
+    "before": [
+     "removed += 1"
+    ],
+    "after": [
+     "removed -= 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 144,
+    "before": [
+     "removed += 1"
+    ],
+    "after": [
+     "removed += 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 5
+ },
+ {
+  "function": "backend.services.tool_permissions.clear_connector_permissions",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 7,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 415,
+    "before": [
+     "connector_id = (connector_id or '').strip()"
+    ],
+    "after": [
+     "connector_id = (connector_id and '').strip()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 416,
+    "before": [
+     "if not connector_id:"
+    ],
+    "after": [
+     "if not not connector_id:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 417,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "backend.services.tool_permissions.revoke_allowed_tools",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 4,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 435,
+    "before": [
+     "connector_id = (connector_id or '').strip()"
+    ],
+    "after": [
+     "connector_id = (connector_id and '').strip()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 436,
+    "before": [
+     "if not connector_id:"
+    ],
+    "after": [
+     "if not not connector_id:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 437,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 439,
+    "before": [
+     "if dropped:"
+    ],
+    "after": [
+     "if not dropped:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "backend.services.tool_permissions_v2.reset_connector_permissions",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 6,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 0
+ },
+ {
+  "function": "backend.services.untracked_holdings.total_now",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 4,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 74,
+    "before": [
+     "if not account_value.enabled():"
+    ],
+    "after": [
+     "if not not account_value.enabled():"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 79,
+    "before": [
+     "return round(float(classes.get(BAND) or 0.0), 2)"
+    ],
+    "after": [
+     "return round(float(classes.get(BAND) and 0.0), 2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 79,
+    "before": [
+     "return round(float(classes.get(BAND) or 0.0), 2)"
+    ],
+    "after": [
+     "return round(float(classes.get(BAND) or 1.0), 2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 79,
+    "before": [
+     "return round(float(classes.get(BAND) or 0.0), 2)"
+    ],
+    "after": [
+     "return round(float(classes.get(BAND) or 0.0), 3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "backend.services.watch_stats.bench_today",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 55,
+    "before": [
+     "if not bench or bench_day is None:"
+    ],
+    "after": [
+     "if not bench and bench_day is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_no_price_and_no_history_gives_none"
+     ],
+     "old/2": [],
+     "types/1": [
+      "test_no_live_price_and_no_history_gives_none"
+     ],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 57,
+    "before": [
+     "return bench[-1][1] * (1 + bench_day / 100)"
+    ],
+    "after": [
+     "return bench[-1][1] / (1 + bench_day / 100)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fallback_accepts_numpy_floats",
+      "test_fallback_negative_day_change",
+      "test_fallback_positive_day_change",
+      "test_fallback_single_close",
+      "test_fallback_uses_only_last_close"
+     ],
+     "old/2": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_last_close_moved_down",
+      "test_last_close_moved_up",
+      "test_long_history_uses_only_last_close"
+     ],
+     "types/1": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_many_moves_match_percent_arithmetic",
+      "test_negative_percent_moves_last_close_down",
+      "test_only_last_close_is_used",
+      "test_positive_percent_moves_last_close_up"
+     ],
+     "types/2": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_negative_day_move_applied_to_last_close",
+      "test_only_last_close_matters",
+      "test_positive_day_move_applied_to_last_close"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 57,
+    "before": [
+     "return bench[-1][1] * (1 + bench_day / 100)"
+    ],
+    "after": [
+     "return bench[-1][2] * (1 + bench_day / 100)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fallback_accepts_numpy_floats",
+      "test_fallback_negative_day_change",
+      "test_fallback_positive_day_change",
+      "test_fallback_single_close",
+      "test_fallback_uses_only_last_close"
+     ],
+     "old/2": [
+      "test_flat_day_returns_last_close",
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_last_close_moved_down",
+      "test_last_close_moved_up"
+     ],
+     "types/1": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_many_moves_match_percent_arithmetic",
+      "test_negative_percent_moves_last_close_down",
+      "test_only_last_close_is_used"
+     ],
+     "types/2": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_negative_day_move_applied_to_last_close",
+      "test_only_last_close_matters",
+      "test_positive_day_move_applied_to_last_close"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 57,
+    "before": [
+     "return bench[-1][1] * (1 + bench_day / 100)"
+    ],
+    "after": [
+     "return bench[-1][1] * (1 + bench_day / 101)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_fallback_accepts_numpy_floats",
+      "test_fallback_negative_day_change",
+      "test_fallback_positive_day_change",
+      "test_fallback_single_close",
+      "test_fallback_uses_only_last_close"
+     ],
+     "old/2": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_last_close_moved_down",
+      "test_last_close_moved_up",
+      "test_long_history_uses_only_last_close"
+     ],
+     "types/1": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_many_moves_match_percent_arithmetic",
+      "test_negative_percent_moves_last_close_down",
+      "test_only_last_close_is_used",
+      "test_positive_percent_moves_last_close_up"
+     ],
+     "types/2": [
+      "test_fractional_percent_is_in_percent_units",
+      "test_input_history_is_not_modified",
+      "test_negative_day_move_applied_to_last_close",
+      "test_only_last_close_matters",
+      "test_positive_day_move_applied_to_last_close"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ }
+]

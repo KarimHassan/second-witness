@@ -1,0 +1,39 @@
+0 agree, 11 disagree (tests saved in T/vibe/old/src.scheduled_research.executor.ScheduledResearchExecutor.recover_stale_running/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduled_research/executor.py
+
+  test_stale_running_job_is_reset_and_persisted
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_every_stale_running_job_is_reset
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_non_running_job_keeps_its_status[pending]
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_non_running_job_keeps_its_status[completed]
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_non_running_job_keeps_its_status[failed]
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_non_running_job_keeps_its_status[cancelled]
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_non_running_job_keeps_its_status[expired]
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_returns_an_integer
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_job_that_becomes_running_after_recovery_is_left_alone
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_runs_at_most_once_even_if_first_call_found_nothing
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+  test_new_executor_instance_recovers_again
+    AttributeError: 'FakeStore' object has no attribute 'load'
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not stated; is it the number of jobs reset by this call, and 0 on later calls?
+  - "reset" names no target state; which status should a recovered job get, and should its next_run_at or failure count change?

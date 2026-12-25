@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.valuation.threestatement.BalanceSheet.total_assets/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/valuation/threestatement.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Every field is a rollforward, never an input", I would expect this to apply only to periods after 0, because the same docstring says the period=0 balance sheet is supplied by the caller.

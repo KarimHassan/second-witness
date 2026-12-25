@@ -1,0 +1,15 @@
+35 agree, 2 disagree (tests saved in T/vibe/types/src.quantlib.options.implied_volatility/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/options.py
+
+  test_bisection_fallback_finds_same_root[0]
+    assert nan == 0.45 ± 1.0e-04
+
+  test_bisection_fallback_finds_same_root[1]
+    assert nan == 0.45 ± 1.0e-04
+
+The author thinks this is stated wrongly. Check it first:
+  - a 20-day half-spot-strike call is said to price identically to 16 decimals for sigma 0.05 to 0.60, but at r=q=0, T=20/365 and S=100 its time value at 0.60 is about 7e-7 (against essentially 0 at 0.05), so the prices differ, though by less than the default tol.
+
+The author said this is not settled by what it was given:
+  - how small must vega be for a quote to count as carrying no volatility information, and does that threshold depend on tol or the scale of S?
+  - what are the values of MIN_SIGMA and MAX_SIGMA, which decide whether a very low or very high implied volatility is returned or gives nan?

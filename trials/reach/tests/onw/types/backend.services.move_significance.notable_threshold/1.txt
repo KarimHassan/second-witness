@@ -1,0 +1,6 @@
+35 agree, 0 disagree (tests saved in T/onw/types/backend.services.move_significance.notable_threshold/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/move_significance.py
+
+The author said this is not settled by what it was given:
+  - how the threshold is calculated from sigma and asset_class is not stated; which multiplier, floors or per-class values apply, and what is returned when sigma is None?
+  - the unit and horizon of sigma are not stated; is it a daily or annualised volatility, and is it in percent or as a fraction?

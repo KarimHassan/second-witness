@@ -1,0 +1,15 @@
+27 agree, 3 disagree (tests saved in T/vibe/old/src.tools._result_paging.clamp_limit/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/tools/_result_paging.py
+
+  test_default_above_cap_still_returns_at_most_cap
+    assert 500 == 100
+
+  test_default_below_one_still_returns_at_least_one[0]
+    assert 0 == 1
+
+  test_default_below_one_still_returns_at_least_one[-5]
+    assert -5 == 1
+
+The author said this is not settled by what it was given:
+  - numeric strings such as "25" may count as numeric or non-numeric; should they be parsed or replaced by the default?
+  - a fractional count such as 2.7 has no stated conversion to int; should it be truncated, rounded, rounded up or replaced by the default?

@@ -1,0 +1,22 @@
+2 agree, 5 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.preferred_return_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_invalid_rate_raises[-0.01]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_invalid_rate_raises[nan]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_invalid_rate_raises[inf]
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_unknown_compounding_raises
+    TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency'
+
+  test_empty_series_without_as_of_raises
+    Failed: DID NOT RAISE ValueError
+
+16 could not make the CashFlow to call the function with, so they most likely say nothing: TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency' (test_compound_single_draw_two_years, test_simple_single_draw_two_years, test_compound_each_draw_accrues_from_own_date)
+
+The author said this is not settled by what it was given:
+  - the effect of earlier distributions is not stated; should distributions reduce the capital accruing or the preferred return still owed, or is the result gross of them?

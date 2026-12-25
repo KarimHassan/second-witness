@@ -1,0 +1,4798 @@
+[
+ {
+  "function": "src.br_data.cvm_funds.sync_daily",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 4,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 152,
+    "before": [
+     "prev = (today.year - 1, 12) if today.month == 1 else (today.year, today.month - 1)"
+    ],
+    "after": [
+     "prev = (today.year - 1, 12) if today.month == 2 else (today.year, today.month - 1)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 157,
+    "before": [
+     "if (year, month) not in recent and is_done(conn, 'cvm_fund_daily', item):"
+    ],
+    "after": [
+     "if (year, month) not in recent or is_done(conn, 'cvm_fund_daily', item):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 161,
+    "before": [
+     "if year in hist_years_done or is_done(conn, 'cvm_fund_daily', f'HIST{year}'):"
+    ],
+    "after": [
+     "if not (year in hist_years_done or is_done(conn, 'cvm_fund_daily', f'HIST{year}')):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 169,
+    "before": [
+     "total += rows"
+    ],
+    "after": [
+     "total -= rows"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "src.channels.bus.queue.MessageBus.outbound_size",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 12
+ },
+ {
+  "function": "src.data_gateway.config.number",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 19,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 19,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 1,
+    "of": 19,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 11,
+    "before": [
+     "value = float(get_env_value('VIBE_GATEWAY_' + name, str(default)))"
+    ],
+    "after": [
+     "value = float(get_env_value('VIBE_GATEWAY_' - name, str(default)))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_unset_returns_default"
+     ],
+     "old/2": [
+      "test_unset_returns_default"
+     ],
+     "types/1": [
+      "test_unset_setting_gives_default"
+     ],
+     "types/2": [
+      "test_returns_default_when_setting_is_absent"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 12,
+    "before": [
+     "if not minimum <= value <= maximum:"
+    ],
+    "after": [
+     "if not not minimum <= value <= maximum:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_unset_returns_default"
+     ],
+     "old/2": [
+      "test_unset_returns_default"
+     ],
+     "types/1": [
+      "test_unset_setting_gives_default"
+     ],
+     "types/2": [
+      "test_returns_default_when_setting_is_absent"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 12,
+    "before": [
+     "if not minimum <= value <= maximum:"
+    ],
+    "after": [
+     "if not minimum < value <= maximum:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "src.desk.markdown.MarkdownOutput.unverified_count",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 8,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 130,
+    "before": [
+     "return sum((len(part.unavailable_citations) + sum((figure.role == 'unverified' for figure in part.figures)) for part in self.paragraphs))"
+    ],
+    "after": [
+     "return sum((len(part.unavailable_citations) - sum((figure.role == 'unverified' for figure in part.figures)) for part in self.paragraphs))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 130,
+    "before": [
+     "return sum((len(part.unavailable_citations) + sum((figure.role == 'unverified' for figure in part.figures)) for part in self.paragraphs))"
+    ],
+    "after": [
+     "return sum((len(part.unavailable_citations) + sum((figure.role != 'unverified' for figure in part.figures)) for part in self.paragraphs))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "src.entities.cashflow.CashFlowSeries.total",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 425,
+    "before": [
+     "return float(sum((flow.amount for flow in self.flows if include_valuations or not flow.is_valuation)))"
+    ],
+    "after": [
+     "return float(sum((flow.amount for flow in self.flows if include_valuations and (not flow.is_valuation))))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_total_counts_every_same_day_flow",
+      "test_total_does_not_depend_on_input_order",
+      "test_total_does_not_modify_series",
+      "test_total_excludes_nav_by_default",
+      "test_total_explicit_false_excludes_nav"
+     ],
+     "old/2": [
+      "test_total_counts_same_date_flows_separately",
+      "test_total_excludes_nav_by_default",
+      "test_total_explicit_false_excludes_nav",
+      "test_total_includes_terminal_nav_when_requested",
+      "test_total_is_independent_of_input_order"
+     ],
+     "types/1": [
+      "test_total_can_be_negative",
+      "test_total_counts_every_same_day_flow",
+      "test_total_does_not_depend_on_input_order",
+      "test_total_does_not_modify_series",
+      "test_total_excludes_nav_by_default"
+     ],
+     "types/2": [
+      "test_total_can_be_negative",
+      "test_total_excludes_nav_by_default",
+      "test_total_explicit_false_excludes_nav",
+      "test_total_fractional_amounts",
+      "test_total_includes_nav_when_requested"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "src.goal.store.GoalStore.count_evidence",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 549,
+    "before": [
+     "return int(row[0]) if row else 0"
+    ],
+    "after": [
+     "return int(row[0]) if not row else 0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_count_increases_by_one_per_append",
+      "test_count_is_per_goal_across_sessions",
+      "test_count_is_total_beyond_snapshot_default_limit",
+      "test_count_persists_across_store_instances",
+      "test_count_unaffected_by_limited_listing"
+     ],
+     "old/2": [
+      "test_count_increases_with_each_append",
+      "test_count_matches_unlimited_listing",
+      "test_count_persists_across_store_instances",
+      "test_counts_are_separate_per_goal",
+      "test_deleting_session_removes_only_its_evidence"
+     ],
+     "types/1": [
+      "test_count_equals_number_of_appended_rows[1]",
+      "test_count_equals_number_of_appended_rows[2]",
+      "test_count_equals_number_of_appended_rows[7]",
+      "test_count_is_scoped_to_the_goal",
+      "test_count_is_total_beyond_default_snapshot_limit"
+     ],
+     "types/2": [
+      "test_count_increases_by_one_per_append",
+      "test_count_is_scoped_to_goal_across_sessions",
+      "test_count_is_total_beyond_snapshot_default_limit",
+      "test_count_persists_across_store_instances",
+      "test_deleting_session_removes_only_its_rows"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 549,
+    "before": [
+     "return int(row[0]) if row else 0"
+    ],
+    "after": [
+     "return int(row[1]) if row else 0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_count_increases_by_one_per_append",
+      "test_count_is_per_goal_across_sessions",
+      "test_count_is_total_beyond_snapshot_default_limit",
+      "test_count_persists_across_store_instances",
+      "test_count_unaffected_by_limited_listing"
+     ],
+     "old/2": [
+      "test_count_increases_with_each_append",
+      "test_count_matches_unlimited_listing",
+      "test_count_persists_across_store_instances",
+      "test_counts_are_separate_per_goal",
+      "test_deleting_session_removes_only_its_evidence"
+     ],
+     "types/1": [
+      "test_count_equals_number_of_appended_rows[1]",
+      "test_count_equals_number_of_appended_rows[2]",
+      "test_count_equals_number_of_appended_rows[7]",
+      "test_count_is_scoped_to_the_goal",
+      "test_count_is_total_beyond_default_snapshot_limit"
+     ],
+     "types/2": [
+      "test_count_increases_by_one_per_append",
+      "test_count_is_scoped_to_goal_across_sessions",
+      "test_count_is_total_beyond_snapshot_default_limit",
+      "test_count_persists_across_store_instances",
+      "test_deleting_session_removes_only_its_rows"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 549,
+    "before": [
+     "return int(row[0]) if row else 0"
+    ],
+    "after": [
+     "return int(row[0]) if row else 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "src.live.daily_count.increment_daily_count",
+  "sets": {
+   "old/1": {
+    "pass": 5,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 8,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 5,
+    "of": 9,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 5,
+    "of": 7,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 126,
+    "before": [
+     "if action_id is not None and (not 1 <= len(action_id) <= 128):"
+    ],
+    "after": [
+     "if action_id is not None or not 1 <= len(action_id) <= 128:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_brokers_are_counted_separately",
+      "test_distinct_action_ids_each_increment",
+      "test_explicit_none_action_id_increments",
+      "test_first_increment_returns_one",
+      "test_successive_increments_count_up_by_one"
+     ],
+     "old/2": [
+      "test_brokers_are_counted_separately",
+      "test_distinct_action_ids_each_increment",
+      "test_first_increment_returns_one",
+      "test_return_value_is_int",
+      "test_successive_increments_count_up_by_one"
+     ],
+     "types/1": [
+      "test_brokers_are_counted_independently",
+      "test_distinct_action_ids_each_increment",
+      "test_first_increment_returns_one",
+      "test_return_value_is_int",
+      "test_successive_calls_count_up_by_one"
+     ],
+     "types/2": [
+      "test_brokers_are_counted_independently",
+      "test_count_persists_across_module_reload",
+      "test_distinct_action_ids_each_increment",
+      "test_first_increment_returns_one",
+      "test_successive_increments_count_up_by_one"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 126,
+    "before": [
+     "if action_id is not None and (not 1 <= len(action_id) <= 128):"
+    ],
+    "after": [
+     "if action_id is not None and (not 2 <= len(action_id) <= 128):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 131,
+    "before": [
+     "if counter_date != today:"
+    ],
+    "after": [
+     "if not counter_date != today:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 131,
+    "before": [
+     "if counter_date != today:"
+    ],
+    "after": [
+     "if counter_date == today:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 5
+ },
+ {
+  "function": "src.paper.matching.schema.parse_order_volume_ratio",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 26,
+    "of": 26,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 337,
+    "before": [
+     "if isinstance(value, bool) or not isinstance(value, (int, float)):"
+    ],
+    "after": [
+     "if not (isinstance(value, bool) or not isinstance(value, (int, float))):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_bool_is_rejected_without_invalid_operation[False]",
+      "test_bool_is_rejected_without_invalid_operation[True]",
+      "test_smallest_step_above_zero_is_accepted",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]"
+     ],
+     "old/2": [
+      "test_bool_is_rejected_without_invalid_operation[False]",
+      "test_bool_is_rejected_without_invalid_operation[True]",
+      "test_in_range_number_is_returned_as_float[0.1-0.1]",
+      "test_in_range_number_is_returned_as_float[0.25-0.25]",
+      "test_in_range_number_is_returned_as_float[0.5-0.5]"
+     ],
+     "types/1": [
+      "test_bool_is_rejected_without_invalid_operation[False]",
+      "test_bool_is_rejected_without_invalid_operation[True]",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]"
+     ],
+     "types/2": [
+      "test_numpy_float64_is_returned_as_finite_float",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999-0.999999]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 340,
+    "before": [
+     "if not ratio.is_finite():"
+    ],
+    "after": [
+     "if not not ratio.is_finite():"
+    ],
+    "caught": {
+     "old/1": [
+      "test_smallest_step_above_zero_is_accepted",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999-0.999999]"
+     ],
+     "old/2": [
+      "test_in_range_number_is_returned_as_float[0.1-0.1]",
+      "test_in_range_number_is_returned_as_float[0.25-0.25]",
+      "test_in_range_number_is_returned_as_float[0.5-0.5]",
+      "test_in_range_number_is_returned_as_float[0.999999-0.999999]",
+      "test_in_range_number_is_returned_as_float[1-1.0]"
+     ],
+     "types/1": [
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999999-0.999999999]",
+      "test_valid_ratio_is_returned_as_float[1-1.0]"
+     ],
+     "types/2": [
+      "test_numpy_float64_is_returned_as_finite_float",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999-0.999999]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 342,
+    "before": [
+     "if ratio <= 0 or ratio > 1:"
+    ],
+    "after": [
+     "if ratio <= 1 or ratio > 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_smallest_step_above_zero_is_accepted",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999-0.999999]"
+     ],
+     "old/2": [
+      "test_in_range_number_is_returned_as_float[0.1-0.1]",
+      "test_in_range_number_is_returned_as_float[0.25-0.25]",
+      "test_in_range_number_is_returned_as_float[0.5-0.5]",
+      "test_in_range_number_is_returned_as_float[0.999999-0.999999]",
+      "test_in_range_number_is_returned_as_float[1-1.0]"
+     ],
+     "types/1": [
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999999-0.999999999]",
+      "test_valid_ratio_is_returned_as_float[1-1.0]"
+     ],
+     "types/2": [
+      "test_numpy_float64_is_returned_as_finite_float",
+      "test_valid_ratio_is_returned_as_float[0.1-0.1]",
+      "test_valid_ratio_is_returned_as_float[0.25-0.25]",
+      "test_valid_ratio_is_returned_as_float[0.5-0.5]",
+      "test_valid_ratio_is_returned_as_float[0.999999-0.999999]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 342,
+    "before": [
+     "if ratio <= 0 or ratio > 1:"
+    ],
+    "after": [
+     "if ratio <= 0 or ratio > 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_out_of_range_value_is_rejected_not_clamped[1.0000000000000002]",
+      "test_out_of_range_value_is_rejected_not_clamped[1.000001]",
+      "test_out_of_range_value_is_rejected_not_clamped[2]"
+     ],
+     "old/2": [
+      "test_out_of_range_value_is_rejected_not_clamped[1.0000000000000002]",
+      "test_out_of_range_value_is_rejected_not_clamped[1.5]",
+      "test_out_of_range_value_is_rejected_not_clamped[2]"
+     ],
+     "types/1": [
+      "test_out_of_range_value_is_rejected_not_clamped[1.0000000000000002]",
+      "test_out_of_range_value_is_rejected_not_clamped[1.000001]",
+      "test_out_of_range_value_is_rejected_not_clamped[2]"
+     ],
+     "types/2": [
+      "test_out_of_range_is_rejected_not_clamped[1.0000000000000002]",
+      "test_out_of_range_is_rejected_not_clamped[1.000001]",
+      "test_out_of_range_is_rejected_not_clamped[2]"
+     ]
+    }
+   }
+  ],
+  "pass": 32
+ },
+ {
+  "function": "src.paper.matching.volume_policy.lot_floor",
+  "sets": {
+   "old/1": {
+    "pass": 29,
+    "of": 30,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 25,
+    "of": 25,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 33,
+    "of": 33,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 69,
+    "before": [
+     "if isinstance(lot, bool) or not isinstance(lot, int) or lot <= 0:"
+    ],
+    "after": [
+     "if isinstance(lot, bool) and (not isinstance(lot, int)) and (lot <= 0):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 69,
+    "before": [
+     "if isinstance(lot, bool) or not isinstance(lot, int) or lot <= 0:"
+    ],
+    "after": [
+     "if isinstance(lot, bool) or not isinstance(lot, int) or lot < 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 69,
+    "before": [
+     "if isinstance(lot, bool) or not isinstance(lot, int) or lot <= 0:"
+    ],
+    "after": [
+     "if isinstance(lot, bool) or not isinstance(lot, int) or lot <= 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_float_quantity_never_rounds_up[10.9-1-10]",
+      "test_integer_quantity_is_floored_to_lot[1234-1-1234]"
+     ],
+     "old/2": [
+      "test_floors_to_whole_lot[1234-1-1234]",
+      "test_fractional_quantity_never_rounds_up[10.9-1-10]"
+     ],
+     "types/1": [
+      "test_fractional_quantity_never_rounds_up[7.9-1-7]",
+      "test_lot_of_one_keeps_whole_shares"
+     ],
+     "types/2": [
+      "test_lot_of_one_keeps_whole_shares[0]",
+      "test_lot_of_one_keeps_whole_shares[1000]",
+      "test_lot_of_one_keeps_whole_shares[1]",
+      "test_lot_of_one_keeps_whole_shares[57]",
+      "test_result_is_largest_multiple_not_above_quantity[1]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 73,
+    "before": [
+     "return int(whole_lots) * lot"
+    ],
+    "after": [
+     "return int(whole_lots) / lot"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decimal_quantity_is_floored",
+      "test_exact_multiple_is_unchanged[100-100-100]",
+      "test_exact_multiple_is_unchanged[3000-1000-3000]",
+      "test_exact_multiple_is_unchanged[500-100-500]",
+      "test_float_just_below_lot_boundary_is_not_rounded_up"
+     ],
+     "old/2": [
+      "test_exact_multiple_is_unchanged[100-100-100]",
+      "test_exact_multiple_is_unchanged[3000-1000-3000]",
+      "test_exact_multiple_is_unchanged[500-100-500]",
+      "test_floors_to_whole_lot[17-5-15]",
+      "test_floors_to_whole_lot[1999-1000-1000]"
+     ],
+     "types/1": [
+      "test_exact_multiple_is_unchanged[100-100-100]",
+      "test_exact_multiple_is_unchanged[3000-1000-3000]",
+      "test_exact_multiple_is_unchanged[500-100-500]",
+      "test_floors_down_to_whole_lot[101-100-100]",
+      "test_floors_down_to_whole_lot[12345-200-12200]"
+     ],
+     "types/2": [
+      "test_exact_multiple_is_unchanged[100-100]",
+      "test_exact_multiple_is_unchanged[21-7]",
+      "test_exact_multiple_is_unchanged[3000-1000]",
+      "test_exact_multiple_is_unchanged[500-100]",
+      "test_floors_down_to_whole_lot[1234-500-1000]"
+     ]
+    }
+   }
+  ],
+  "pass": 33
+ },
+ {
+  "function": "src.product.resources.skills.SkillSection.chars",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 254,
+    "before": [
+     "return self.end - self.start"
+    ],
+    "after": [
+     "return self.end + self.start"
+    ],
+    "caught": {
+     "old/1": [
+      "test_chars_counts_the_characters_of_the_spanned_text",
+      "test_chars_does_not_depend_on_heading_level[1]",
+      "test_chars_does_not_depend_on_heading_level[2]",
+      "test_chars_does_not_depend_on_heading_level[6]",
+      "test_chars_does_not_depend_on_title_or_summary"
+     ],
+     "old/2": [
+      "test_chars_does_not_depend_on_level_title_or_summary",
+      "test_chars_includes_nested_subsections",
+      "test_chars_is_span_between_offsets[1000-251000-250000]",
+      "test_chars_is_span_between_offsets[25-100-75]",
+      "test_chars_is_span_between_offsets[7-8-1]"
+     ],
+     "types/1": [
+      "test_chars_does_not_depend_on_heading_level[1]",
+      "test_chars_does_not_depend_on_heading_level[2]",
+      "test_chars_does_not_depend_on_heading_level[3]",
+      "test_chars_does_not_depend_on_heading_level[6]",
+      "test_chars_does_not_depend_on_title_or_summary"
+     ],
+     "types/2": [
+      "test_chars_accepts_numpy_integer_offsets",
+      "test_chars_counts_characters_of_non_ascii_text",
+      "test_chars_does_not_depend_on_heading_level[1]",
+      "test_chars_does_not_depend_on_heading_level[2]",
+      "test_chars_does_not_depend_on_heading_level[3]"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "src.projects.evidence_models.breakeven_fee_bps",
+  "sets": {
+   "old/1": {
+    "pass": 27,
+    "of": 27,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 28,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 28,
+    "of": 28,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 481,
+    "before": [
+     "s = 1.0 if position_size is None else position_size"
+    ],
+    "after": [
+     "s = 1.0 if not position_size is None else position_size"
+    ],
+    "caught": {
+     "old/1": [
+      "test_half_position_doubles_breakeven_fee",
+      "test_leveraged_position_follows_identity",
+      "test_loss_above_minus_100_percent_gives_negative_fee",
+      "test_non_finite_position_size_returns_none[-inf]",
+      "test_non_finite_position_size_returns_none[inf]"
+     ],
+     "old/2": [
+      "test_half_position_doubles_breakeven_fee",
+      "test_keyword_arguments_match_documented_names",
+      "test_large_return_small_position",
+      "test_log_return_of_one_single_trade",
+      "test_loss_above_minus_100_percent_gives_negative_fee"
+     ],
+     "types/1": [
+      "test_explicit_none_position_size_means_full_capital",
+      "test_fee_offsets_log_growth[0.1]",
+      "test_fee_offsets_log_growth[0.5]",
+      "test_fractional_position_size",
+      "test_negative_return_above_total_loss_gives_negative_fee"
+     ],
+     "types/2": [
+      "test_basic_value_with_default_position_size",
+      "test_fractional_position_size",
+      "test_half_position_size",
+      "test_keyword_arguments",
+      "test_loss_gives_negative_breakeven"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 491,
+    "before": [
+     "if n_trades <= 0 or gross <= -1.0 or size <= 0:"
+    ],
+    "after": [
+     "if not (n_trades <= 0 or gross <= -1.0 or size <= 0):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_identity_full_position",
+      "test_half_position_doubles_breakeven_fee",
+      "test_leveraged_position_follows_identity",
+      "test_loss_above_minus_100_percent_gives_negative_fee",
+      "test_non_positive_position_size_returns_none[-0.5]"
+     ],
+     "old/2": [
+      "test_documented_example_return_full_position",
+      "test_half_position_doubles_breakeven_fee",
+      "test_keyword_arguments_match_documented_names",
+      "test_large_return_small_position",
+      "test_log_return_of_one_single_trade"
+     ],
+     "types/1": [
+      "test_basic_value_with_full_capital",
+      "test_explicit_none_position_size_means_full_capital",
+      "test_fee_offsets_log_growth[0.1]",
+      "test_fee_offsets_log_growth[0.5]",
+      "test_fee_offsets_log_growth[1.0]"
+     ],
+     "types/2": [
+      "test_basic_value_with_default_position_size",
+      "test_fractional_position_size",
+      "test_half_position_size",
+      "test_keyword_arguments",
+      "test_loss_gives_negative_breakeven"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 494,
+    "before": [
+     "return math.log(1.0 + gross) / (2.0 * n_trades * size) * 10000.0"
+    ],
+    "after": [
+     "return math.log(1.0 + gross) / (2.0 * n_trades / size) * 10000.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_half_position_doubles_breakeven_fee",
+      "test_leveraged_position_follows_identity",
+      "test_small_position_many_trades"
+     ],
+     "old/2": [
+      "test_half_position_doubles_breakeven_fee",
+      "test_keyword_arguments_match_documented_names",
+      "test_large_return_small_position",
+      "test_quarter_position_many_trades"
+     ],
+     "types/1": [
+      "test_fee_offsets_log_growth[0.1]",
+      "test_fee_offsets_log_growth[0.5]",
+      "test_fractional_position_size",
+      "test_numpy_scalar_inputs",
+      "test_position_size_above_one_follows_identity"
+     ],
+     "types/2": [
+      "test_fractional_position_size",
+      "test_half_position_size",
+      "test_keyword_arguments",
+      "test_numpy_scalar_inputs"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 494,
+    "before": [
+     "return math.log(1.0 + gross) / (2.0 * n_trades * size) * 10000.0"
+    ],
+    "after": [
+     "return math.log(1.0 + gross) / (3.0 * n_trades * size) * 10000.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_identity_full_position",
+      "test_half_position_doubles_breakeven_fee",
+      "test_leveraged_position_follows_identity",
+      "test_loss_above_minus_100_percent_gives_negative_fee",
+      "test_position_size_none_means_full_capital"
+     ],
+     "old/2": [
+      "test_documented_example_return_full_position",
+      "test_half_position_doubles_breakeven_fee",
+      "test_keyword_arguments_match_documented_names",
+      "test_large_return_small_position",
+      "test_log_return_of_one_single_trade"
+     ],
+     "types/1": [
+      "test_basic_value_with_full_capital",
+      "test_explicit_none_position_size_means_full_capital",
+      "test_fee_offsets_log_growth[0.1]",
+      "test_fee_offsets_log_growth[0.5]",
+      "test_fee_offsets_log_growth[1.0]"
+     ],
+     "types/2": [
+      "test_basic_value_with_default_position_size",
+      "test_fractional_position_size",
+      "test_half_position_size",
+      "test_keyword_arguments",
+      "test_loss_gives_negative_breakeven"
+     ]
+    }
+   }
+  ],
+  "pass": 31
+ },
+ {
+  "function": "src.projects.evidence_store.EvidenceStore.upsert_rows",
+  "sets": {
+   "old/1": {
+    "pass": 43,
+    "of": 58,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 43,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 1,
+    "of": 33,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 33,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 246,
+    "before": [
+     "count = 0"
+    ],
+    "after": [
+     "count = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_empty_batch_writes_nothing"
+     ],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 251,
+    "before": [
+     "count += 1"
+    ],
+    "after": [
+     "count -= 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 251,
+    "before": [
+     "count += 1"
+    ],
+    "after": [
+     "count += 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 43
+ },
+ {
+  "function": "src.projects.store.ProjectStore.record_bench",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 16,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 0,
+    "of": 17,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 1,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 842,
+    "before": [
+     "if current is None or current.idea_id != idea.idea_id or current.project_id != idea.project_id or (idea_definition_sha256(current) != launch_sha256):"
+    ],
+    "after": [
+     "if current is None or current.idea_id == idea.idea_id or current.project_id != idea.project_id or (idea_definition_sha256(current) != launch_sha256):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 849,
+    "before": [
+     "if once and any(((launch_sha256 is None or row.get('launch_sha256', launch_sha256) == launch_sha256) and self._bench_key(row) == self._bench_key(values) for row in rows)):"
+    ],
+    "after": [
+     "if once and any(((launch_sha256 is None or row.get('launch_sha256', launch_sha256) != launch_sha256) and self._bench_key(row) == self._bench_key(values) for row in rows)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 866,
+    "before": [
+     "row_id = max((int(row.get('id', 0)) for row in rows), default=0) + 1"
+    ],
+    "after": [
+     "row_id = max((int(row.get('id', 0)) for row in rows), default=0) + 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 870,
+    "before": [
+     "append_jsonl(path, {'id': row_id, 'bench_type': result.bench_type, **({'launch_sha256': launch_sha256} if launch_sha256 else {}), 'category': result.category.value if result.category else None, **values, 'run_ref': ref, 'created_at': result.created_at or now_iso()}, allow_nan=True)"
+    ],
+    "after": [
+     "append_jsonl(path, {'id': row_id, 'bench_type': result.bench_type, **({'launch_sha256': launch_sha256} if not launch_sha256 else {}), 'category': result.category.value if result.category else None, **values, 'run_ref': ref, 'created_at': result.created_at or now_iso()}, allow_nan=True)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "src.providers.content_filter.get_content_filter_threshold",
+  "sets": {
+   "old/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [],
+  "pass": 4
+ },
+ {
+  "function": "src.quantlib.attribution.BrinsonResult.total_effect",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 139,
+    "before": [
+     "return self.allocation + self.selection + self.interaction"
+    ],
+    "after": [
+     "return self.allocation + self.selection - self.interaction"
+    ],
+    "caught": {
+     "old/1": [
+      "test_total_effect_exact_for_binary_fractions",
+      "test_total_effect_includes_each_effect[0.0-0.0-0.125-0.125]",
+      "test_total_effect_is_computed_from_the_effects",
+      "test_total_effect_is_sum_of_three_effects",
+      "test_total_effect_matches_active_return_for_brinson_decomposition"
+     ],
+     "old/2": [
+      "test_total_effect_accepts_numpy_floats",
+      "test_total_effect_includes_each_effect[0.0-0.0--0.01--0.01]",
+      "test_total_effect_is_computed_from_the_effects",
+      "test_total_effect_is_sum_of_three_effects[-0.01--0.005--0.001-0.024-0.04--0.016]",
+      "test_total_effect_is_sum_of_three_effects[0.004-0.011--0.002-0.083-0.07-0.013]"
+     ],
+     "types/1": [
+      "test_total_effect_equals_active_return",
+      "test_total_effect_exact_binary_values[-0.375-0.0625--0.25--0.125--0.0625--0.4375]",
+      "test_total_effect_exact_binary_values[0.125-0.125-0.25--0.375-0.125-0.0]",
+      "test_total_effect_exact_binary_values[0.25-0.125-0.0-0.0-0.125-0.125]",
+      "test_total_effect_exact_binary_values[0.5-0.3125-0.25--0.125-0.0625-0.1875]"
+     ],
+     "types/2": [
+      "test_total_effect_accepts_numpy_floats",
+      "test_total_effect_for_two_sector_portfolio",
+      "test_total_effect_is_stable_and_leaves_fields_unchanged",
+      "test_total_effect_is_sum_of_three_effects[-0.5--0.25--0.125--0.875]",
+      "test_total_effect_is_sum_of_three_effects[0.0-0.0-0.25-0.25]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 139,
+    "before": [
+     "return self.allocation + self.selection + self.interaction"
+    ],
+    "after": [
+     "return self.allocation - self.selection + self.interaction"
+    ],
+    "caught": {
+     "old/1": [
+      "test_total_effect_exact_for_binary_fractions",
+      "test_total_effect_includes_each_effect[0.0-0.25-0.0-0.25]",
+      "test_total_effect_is_computed_from_the_effects",
+      "test_total_effect_is_sum_of_three_effects",
+      "test_total_effect_with_mixed_signs"
+     ],
+     "old/2": [
+      "test_total_effect_accepts_numpy_floats",
+      "test_total_effect_includes_each_effect[0.0-0.02-0.0-0.02]",
+      "test_total_effect_is_computed_from_the_effects",
+      "test_total_effect_is_sum_of_three_effects[-0.01--0.005--0.001-0.024-0.04--0.016]",
+      "test_total_effect_is_sum_of_three_effects[0.004-0.011--0.002-0.083-0.07-0.013]"
+     ],
+     "types/1": [
+      "test_total_effect_equals_active_return",
+      "test_total_effect_exact_binary_values[-0.375-0.0625--0.25--0.125--0.0625--0.4375]",
+      "test_total_effect_exact_binary_values[0.125-0.125-0.25--0.375-0.125-0.0]",
+      "test_total_effect_exact_binary_values[0.25-0.125-0.0-0.125-0.0-0.125]",
+      "test_total_effect_exact_binary_values[0.5-0.3125-0.25--0.125-0.0625-0.1875]"
+     ],
+     "types/2": [
+      "test_total_effect_accepts_numpy_floats",
+      "test_total_effect_is_stable_and_leaves_fields_unchanged",
+      "test_total_effect_is_sum_of_three_effects[-0.5--0.25--0.125--0.875]",
+      "test_total_effect_is_sum_of_three_effects[0.0-0.25-0.0-0.25]",
+      "test_total_effect_is_sum_of_three_effects[0.5--0.25--0.25-0.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "src.quantlib.attribution.carino_factor",
+  "sets": {
+   "old/1": {
+    "pass": 39,
+    "of": 39,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 50,
+    "of": 50,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 40,
+    "of": 41,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 47,
+    "of": 51,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 365,
+    "before": [
+     "portfolio_wealth = 1.0 + portfolio_return"
+    ],
+    "after": [
+     "portfolio_wealth = 1.0 - portfolio_return"
+    ],
+    "caught": {
+     "old/1": [
+      "test_distinct_returns_use_log_ratio[-0.2-0.25-0.9917491169520433]",
+      "test_distinct_returns_use_log_ratio[0.1-0.05-0.9304003126978564]",
+      "test_distinct_returns_use_log_ratio[1.0-0.0-0.6931471805599453]",
+      "test_distinct_returns_use_log_ratio[3.0--0.5-0.5941261547656673]",
+      "test_equal_returns_give_analytic_limit[-0.5-2.0]"
+     ],
+     "old/2": [
+      "test_distinct_returns_match_log_ratio[-0.1--0.2-1.1778303565638344]",
+      "test_distinct_returns_match_log_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_match_log_ratio[0.05-0.1-0.9304003126978581]",
+      "test_distinct_returns_match_log_ratio[0.1-0.05-0.9304003126978581]",
+      "test_distinct_returns_match_log_ratio[0.2--0.15-0.9852585322620846]"
+     ],
+     "types/1": [
+      "test_distinct_returns_use_log_difference_quotient[-0.05-0.02-1.015656024053289]",
+      "test_distinct_returns_use_log_difference_quotient[-0.5-0.5-1.09861228866811]",
+      "test_distinct_returns_use_log_difference_quotient[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_quotient[0.1-0.05-0.930400312697858]",
+      "test_distinct_returns_use_log_difference_quotient[1.0-0.0-0.693147180559945]"
+     ],
+     "types/2": [
+      "test_distinct_returns_use_log_difference_ratio[-0.2--0.1-1.1778303565638337]",
+      "test_distinct_returns_use_log_difference_ratio[-0.5-0.0-1.3862943611198906]",
+      "test_distinct_returns_use_log_difference_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_ratio[0.1-0.05-0.9304003126978581]",
+      "test_distinct_returns_use_log_difference_ratio[0.5--0.5-1.0986122886681098]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 366,
+    "before": [
+     "benchmark_wealth = 1.0 + benchmark_return"
+    ],
+    "after": [
+     "benchmark_wealth = 2.0 + benchmark_return"
+    ],
+    "caught": {
+     "old/1": [
+      "test_distinct_returns_use_log_ratio[-0.2-0.25-0.9917491169520433]",
+      "test_distinct_returns_use_log_ratio[0.0--0.5-1.3862943611198906]",
+      "test_distinct_returns_use_log_ratio[0.1-0.05-0.9304003126978564]",
+      "test_distinct_returns_use_log_ratio[1.0-0.0-0.6931471805599453]",
+      "test_distinct_returns_use_log_ratio[3.0--0.5-0.5941261547656673]"
+     ],
+     "old/2": [
+      "test_distinct_returns_match_log_ratio[-0.1--0.2-1.1778303565638344]",
+      "test_distinct_returns_match_log_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_match_log_ratio[0.05-0.1-0.9304003126978581]",
+      "test_distinct_returns_match_log_ratio[0.1-0.05-0.9304003126978581]",
+      "test_distinct_returns_match_log_ratio[0.2--0.15-0.9852585322620846]"
+     ],
+     "types/1": [
+      "test_distinct_returns_use_log_difference_quotient[-0.05-0.02-1.015656024053289]",
+      "test_distinct_returns_use_log_difference_quotient[-0.5-0.5-1.09861228866811]",
+      "test_distinct_returns_use_log_difference_quotient[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_quotient[0.1-0.05-0.930400312697858]",
+      "test_distinct_returns_use_log_difference_quotient[1.0-0.0-0.693147180559945]"
+     ],
+     "types/2": [
+      "test_distinct_returns_use_log_difference_ratio[-0.2--0.1-1.1778303565638337]",
+      "test_distinct_returns_use_log_difference_ratio[-0.5-0.0-1.3862943611198906]",
+      "test_distinct_returns_use_log_difference_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_ratio[0.1-0.05-0.9304003126978581]",
+      "test_distinct_returns_use_log_difference_ratio[0.5--0.5-1.0986122886681098]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 367,
+    "before": [
+     "if portfolio_wealth <= 0.0 or benchmark_wealth <= 0.0:"
+    ],
+    "after": [
+     "if portfolio_wealth <= 0.0 or benchmark_wealth <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_distinct_returns_use_log_ratio[0.0--0.5-1.3862943611198906]",
+      "test_distinct_returns_use_log_ratio[1.0-0.0-0.6931471805599453]",
+      "test_distinct_returns_use_log_ratio[3.0--0.5-0.5941261547656673]",
+      "test_equal_returns_give_analytic_limit[-0.5-2.0]",
+      "test_equal_returns_give_analytic_limit[-0.99-100.0]"
+     ],
+     "old/2": [
+      "test_distinct_returns_match_log_ratio[-0.1--0.2-1.1778303565638344]",
+      "test_distinct_returns_match_log_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_match_log_ratio[0.2--0.15-0.9852585322620846]",
+      "test_distinct_returns_match_log_ratio[1.0-0.0-0.6931471805599453]",
+      "test_distinct_returns_match_log_ratio[3.0--0.5-0.5941261547656673]"
+     ],
+     "types/1": [
+      "test_distinct_returns_use_log_difference_quotient[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_quotient[1.0-0.0-0.693147180559945]",
+      "test_equal_returns_give_analytic_limit[-0.2-1.25]",
+      "test_equal_returns_give_analytic_limit[-0.99-100.0]",
+      "test_equal_returns_give_analytic_limit[0.0-1.0]"
+     ],
+     "types/2": [
+      "test_distinct_returns_use_log_difference_ratio[-0.2--0.1-1.1778303565638337]",
+      "test_distinct_returns_use_log_difference_ratio[-0.5-0.0-1.3862943611198906]",
+      "test_distinct_returns_use_log_difference_ratio[-0.99-0.0-4.651687056553628]",
+      "test_distinct_returns_use_log_difference_ratio[0.5--0.5-1.0986122886681098]",
+      "test_distinct_returns_use_log_difference_ratio[1.0-0.0-0.6931471805599453]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 378,
+    "before": [
+     "return 2.0 / (portfolio_wealth + benchmark_wealth)"
+    ],
+    "after": [
+     "return 3.0 / (portfolio_wealth + benchmark_wealth)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_equal_returns_give_analytic_limit[-0.5-2.0]",
+      "test_equal_returns_give_analytic_limit[-0.99-100.0]",
+      "test_equal_returns_give_analytic_limit[0.0-1.0]",
+      "test_equal_returns_give_analytic_limit[0.05-0.9523809523809523]",
+      "test_equal_returns_give_analytic_limit[0.25-0.8]"
+     ],
+     "old/2": [
+      "test_equal_returns_use_analytic_limit[-0.5-2.0]",
+      "test_equal_returns_use_analytic_limit[-0.99-100.0]",
+      "test_equal_returns_use_analytic_limit[0.0-1.0]",
+      "test_equal_returns_use_analytic_limit[0.07-0.9345794392523364]",
+      "test_equal_returns_use_analytic_limit[0.25-0.8]"
+     ],
+     "types/1": [
+      "test_equal_returns_give_analytic_limit[-0.2-1.25]",
+      "test_equal_returns_give_analytic_limit[-0.99-100.0]",
+      "test_equal_returns_give_analytic_limit[0.0-1.0]",
+      "test_equal_returns_give_analytic_limit[0.25-0.8]",
+      "test_equal_returns_give_analytic_limit[1.0-0.5]"
+     ],
+     "types/2": [
+      "test_equal_returns_give_analytic_limit[-0.5-2.0]",
+      "test_equal_returns_give_analytic_limit[-0.99-100.0]",
+      "test_equal_returns_give_analytic_limit[0.0-1.0]",
+      "test_equal_returns_give_analytic_limit[0.25-0.8]",
+      "test_equal_returns_give_analytic_limit[1.0-0.5]"
+     ]
+    }
+   }
+  ],
+  "pass": 50
+ },
+ {
+  "function": "src.quantlib.credit.expected_loss",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 26,
+    "of": 26,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 26,
+    "of": 26,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 896,
+    "before": [
+     "if ead < 0.0:"
+    ],
+    "after": [
+     "if not ead < 0.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_invalid_inputs_raise[-1.0-0.5-0.5]",
+      "test_large_exposure",
+      "test_lgd_one",
+      "test_linear_in_ead",
+      "test_numpy_float_inputs"
+     ],
+     "old/2": [
+      "test_certain_default_partial_loss",
+      "test_fractional_exposure",
+      "test_integer_inputs",
+      "test_keyword_arguments",
+      "test_large_exposure"
+     ],
+     "types/1": [
+      "test_exactly_representable_values",
+      "test_invalid_inputs_raise[-1.0-0.1-0.5]",
+      "test_invalid_inputs_raise[-1e-09-0.1-0.5]",
+      "test_large_exposure",
+      "test_lgd_one"
+     ],
+     "types/2": [
+      "test_expected_loss_at_inclusive_bounds[0.0-0.3-0.4-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.0-0.4-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.3-0.0-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.3-1.0-300.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-1.0-0.4-400.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 898,
+    "before": [
+     "if not 0.0 <= pd <= 1.0:"
+    ],
+    "after": [
+     "if not 0.0 < pd <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_zero_pd"
+     ],
+     "old/2": [
+      "test_zero_pd"
+     ],
+     "types/1": [
+      "test_zero_pd"
+     ],
+     "types/2": [
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.0-0.4-0.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 900,
+    "before": [
+     "if not 0.0 <= lgd <= 1.0:"
+    ],
+    "after": [
+     "if not 1.0 <= lgd <= 1.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_large_exposure",
+      "test_linear_in_ead",
+      "test_numpy_float_inputs",
+      "test_pd_and_lgd_not_interchanged_with_complements",
+      "test_pd_one"
+     ],
+     "old/2": [
+      "test_certain_default_partial_loss",
+      "test_fractional_exposure",
+      "test_keyword_arguments",
+      "test_large_exposure",
+      "test_matches_formula_on_random_inputs"
+     ],
+     "types/1": [
+      "test_exactly_representable_values",
+      "test_large_exposure",
+      "test_linear_in_ead",
+      "test_matches_product_formula[1.0]",
+      "test_matches_product_formula[10.0]"
+     ],
+     "types/2": [
+      "test_expected_loss_at_inclusive_bounds[0.0-0.3-0.4-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.0-0.4-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-0.3-0.0-0.0]",
+      "test_expected_loss_at_inclusive_bounds[1000.0-1.0-0.4-400.0]",
+      "test_expected_loss_is_product_of_inputs[0.01-0.5-0.2-0.001]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 900,
+    "before": [
+     "if not 0.0 <= lgd <= 1.0:"
+    ],
+    "after": [
+     "if not 0.0 <= lgd <= 2.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_invalid_inputs_raise[100.0-0.5-1.01]"
+     ],
+     "old/2": [
+      "test_lgd_out_of_range_raises[1.000001]",
+      "test_lgd_out_of_range_raises[2.0]"
+     ],
+     "types/1": [
+      "test_invalid_inputs_raise[100.0-0.1-1.01]"
+     ],
+     "types/2": [
+      "test_lgd_out_of_range_raises[1.000000001]",
+      "test_lgd_out_of_range_raises[2.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 26
+ },
+ {
+  "function": "src.quantlib.credit.hazard_rate_to_survival_probability",
+  "sets": {
+   "old/1": {
+    "pass": 30,
+    "of": 30,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 27,
+    "of": 27,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 44,
+    "of": 44,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 728,
+    "before": [
+     "if hazard_rate < 0.0 or tenor_years < 0.0:"
+    ],
+    "after": [
+     "if not (hazard_rate < 0.0 or tenor_years < 0.0):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_both_zero",
+      "test_decreasing_in_tenor",
+      "test_fractional_tenor",
+      "test_half_life",
+      "test_large_exponent_stays_in_range"
+     ],
+     "old/2": [
+      "test_both_negative_raises",
+      "test_both_zero",
+      "test_fractional_tenor",
+      "test_high_hazard_long_tenor",
+      "test_multiplicative_over_time"
+     ],
+     "types/1": [
+      "test_decreasing_in_hazard_rate",
+      "test_decreasing_in_tenor",
+      "test_depends_only_on_product",
+      "test_known_values[0.02-5.0-0.9048374180359595]",
+      "test_known_values[0.04-0.25-0.9900498337491681]"
+     ],
+     "types/2": [
+      "test_both_zero",
+      "test_decreasing_in_hazard_rate",
+      "test_decreasing_in_tenor",
+      "test_fractional_tenor",
+      "test_half_life"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 728,
+    "before": [
+     "if hazard_rate < 0.0 or tenor_years < 0.0:"
+    ],
+    "after": [
+     "if hazard_rate <= 0.0 or tenor_years < 0.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_both_zero",
+      "test_zero_hazard_rate"
+     ],
+     "old/2": [
+      "test_both_zero",
+      "test_result_in_unit_interval_over_grid",
+      "test_zero_hazard_rate"
+     ],
+     "types/1": [
+      "test_decreasing_in_hazard_rate",
+      "test_result_within_unit_interval",
+      "test_zero_hazard_gives_certain_survival[0.0]",
+      "test_zero_hazard_gives_certain_survival[0.5]",
+      "test_zero_hazard_gives_certain_survival[1.0]"
+     ],
+     "types/2": [
+      "test_both_zero",
+      "test_decreasing_in_hazard_rate",
+      "test_result_in_unit_interval[0.0-0.0]",
+      "test_result_in_unit_interval[0.25-0.0]",
+      "test_result_in_unit_interval[1.0-0.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 728,
+    "before": [
+     "if hazard_rate < 0.0 or tenor_years < 0.0:"
+    ],
+    "after": [
+     "if hazard_rate < 0.0 or tenor_years <= 0.0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_both_zero",
+      "test_decreasing_in_tenor",
+      "test_zero_tenor"
+     ],
+     "old/2": [
+      "test_both_zero",
+      "test_result_in_unit_interval_over_grid",
+      "test_zero_tenor"
+     ],
+     "types/1": [
+      "test_decreasing_in_tenor",
+      "test_result_within_unit_interval",
+      "test_zero_hazard_gives_certain_survival[0.0]",
+      "test_zero_tenor_gives_certain_survival[0.01]",
+      "test_zero_tenor_gives_certain_survival[0.0]"
+     ],
+     "types/2": [
+      "test_both_zero",
+      "test_decreasing_in_tenor",
+      "test_result_in_unit_interval[0.0-0.001]",
+      "test_result_in_unit_interval[0.0-0.05]",
+      "test_result_in_unit_interval[0.0-0.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 730,
+    "before": [
+     "return float(np.exp(-hazard_rate * tenor_years))"
+    ],
+    "after": [
+     "return float(np.exp(-hazard_rate / tenor_years))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_both_zero",
+      "test_decreasing_in_tenor",
+      "test_fractional_tenor",
+      "test_half_life",
+      "test_large_exponent_stays_in_range"
+     ],
+     "old/2": [
+      "test_both_zero",
+      "test_fractional_tenor",
+      "test_high_hazard_long_tenor",
+      "test_multiplicative_over_time",
+      "test_result_in_unit_interval_over_grid"
+     ],
+     "types/1": [
+      "test_decreasing_in_tenor",
+      "test_depends_only_on_product",
+      "test_known_values[0.02-5.0-0.9048374180359595]",
+      "test_known_values[0.04-0.25-0.9900498337491681]",
+      "test_known_values[0.05-10.0-0.6065306597126334]"
+     ],
+     "types/2": [
+      "test_both_zero",
+      "test_decreasing_in_tenor",
+      "test_fractional_tenor",
+      "test_half_life",
+      "test_large_exponent"
+     ]
+    }
+   }
+  ],
+  "pass": 44
+ },
+ {
+  "function": "src.quantlib.fixedincome.dv01",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 550,
+    "before": [
+     "if face == 0:"
+    ],
+    "after": [
+     "if face == 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_result_does_not_depend_on_quoting_face[1.0]"
+     ],
+     "old/2": [],
+     "types/1": [
+      "test_result_is_per_par_held_not_per_face[1.0]"
+     ],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 557,
+    "before": [
+     "return d_mod * (price / face) * 0.0001 * par_amount"
+    ],
+    "after": [
+     "return d_mod * (price / face) / 0.0001 * par_amount"
+    ],
+    "caught": {
+     "old/1": [
+      "test_one_year_zero_coupon_at_zero_yield",
+      "test_par_amount_equal_to_face_gives_per_bond_value",
+      "test_periods_are_converted_to_years_using_freq",
+      "test_semiannual_coupon_bond_at_zero_yield",
+      "test_stated_par_amount_scales_the_result"
+     ],
+     "old/2": [
+      "test_one_year_zero_default_par",
+      "test_quarterly_zero_uses_years_not_periods",
+      "test_stated_par_amount",
+      "test_ten_year_zero",
+      "test_two_year_annual_coupon_bond"
+     ],
+     "types/1": [
+      "test_one_year_annual_zero_coupon",
+      "test_quarterly_zero_coupon_uses_years_not_periods",
+      "test_result_is_per_par_held_not_per_face[1.0]",
+      "test_result_is_per_par_held_not_per_face[100.0]",
+      "test_result_is_per_par_held_not_per_face[1000.0]"
+     ],
+     "types/2": [
+      "test_annual_coupon_bond_at_zero_yield",
+      "test_default_par_amount_is_one_million",
+      "test_every_convention_agrees_at_zero_yield[continuous]",
+      "test_every_convention_agrees_at_zero_yield[discrete]",
+      "test_quarterly_coupon_bond_at_zero_yield"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 557,
+    "before": [
+     "return d_mod * (price / face) * 0.0001 * par_amount"
+    ],
+    "after": [
+     "return d_mod / (price / face) * 0.0001 * par_amount"
+    ],
+    "caught": {
+     "old/1": [
+      "test_affine_in_coupon_rate",
+      "test_par_amount_equal_to_face_gives_per_bond_value",
+      "test_semiannual_coupon_bond_at_zero_yield",
+      "test_stated_par_amount_scales_the_result",
+      "test_ten_year_annual_coupon_bond_at_zero_yield"
+     ],
+     "old/2": [
+      "test_falls_as_yield_rises",
+      "test_two_year_annual_coupon_bond",
+      "test_two_year_semiannual_coupon_bond"
+     ],
+     "types/1": [
+      "test_higher_yield_gives_smaller_dv01",
+      "test_result_is_per_par_held_not_per_face[1.0]",
+      "test_result_is_per_par_held_not_per_face[100.0]",
+      "test_result_is_per_par_held_not_per_face[1000.0]",
+      "test_semiannual_coupon_bond"
+     ],
+     "types/2": [
+      "test_annual_coupon_bond_at_zero_yield",
+      "test_every_convention_agrees_at_zero_yield[continuous]",
+      "test_every_convention_agrees_at_zero_yield[discrete]",
+      "test_higher_yield_gives_smaller_dv01",
+      "test_quarterly_coupon_bond_at_zero_yield"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 557,
+    "before": [
+     "return d_mod * (price / face) * 0.0001 * par_amount"
+    ],
+    "after": [
+     "return d_mod * (price / face) * 1.0001 * par_amount"
+    ],
+    "caught": {
+     "old/1": [
+      "test_one_year_zero_coupon_at_zero_yield",
+      "test_par_amount_equal_to_face_gives_per_bond_value",
+      "test_periods_are_converted_to_years_using_freq",
+      "test_semiannual_coupon_bond_at_zero_yield",
+      "test_stated_par_amount_scales_the_result"
+     ],
+     "old/2": [
+      "test_one_year_zero_default_par",
+      "test_quarterly_zero_uses_years_not_periods",
+      "test_stated_par_amount",
+      "test_ten_year_zero",
+      "test_two_year_annual_coupon_bond"
+     ],
+     "types/1": [
+      "test_one_year_annual_zero_coupon",
+      "test_quarterly_zero_coupon_uses_years_not_periods",
+      "test_result_is_per_par_held_not_per_face[1.0]",
+      "test_result_is_per_par_held_not_per_face[100.0]",
+      "test_result_is_per_par_held_not_per_face[1000.0]"
+     ],
+     "types/2": [
+      "test_annual_coupon_bond_at_zero_yield",
+      "test_default_par_amount_is_one_million",
+      "test_every_convention_agrees_at_zero_yield[continuous]",
+      "test_every_convention_agrees_at_zero_yield[discrete]",
+      "test_quarterly_coupon_bond_at_zero_yield"
+     ]
+    }
+   }
+  ],
+  "pass": 23
+ },
+ {
+  "function": "src.quantlib.fixedincome.ytm_solve",
+  "sets": {
+   "old/1": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 49,
+    "of": 49,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 36,
+    "of": 36,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 339,
+    "before": [
+     "if low >= high:"
+    ],
+    "after": [
+     "if not low >= high:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_compounding_gives_zero_yield_for_undiscounted_price",
+      "test_price_above_undiscounted_sum_gives_negative_yield[continuous]",
+      "test_price_above_undiscounted_sum_gives_negative_yield[discrete]",
+      "test_price_below_undiscounted_sum_gives_positive_yield[continuous]",
+      "test_price_below_undiscounted_sum_gives_positive_yield[discrete]"
+     ],
+     "old/2": [
+      "test_default_compounding_is_module_default",
+      "test_default_freq_is_one",
+      "test_price_above_cashflow_sum_gives_negative_yield",
+      "test_price_below_cashflow_sum_gives_positive_yield",
+      "test_recovers_yield_used_by_bond_price[-0.02-1-continuous]"
+     ],
+     "types/1": [
+      "test_custom_bracket_containing_root",
+      "test_price_above_undiscounted_sum_gives_negative_yield",
+      "test_price_below_undiscounted_sum_gives_positive_yield",
+      "test_returns_float",
+      "test_scaling_price_and_face_leaves_yield_unchanged"
+     ],
+     "types/2": [
+      "test_custom_bracket_containing_solution",
+      "test_price_above_total_cash_flows_gives_negative_yield[continuous]",
+      "test_price_above_total_cash_flows_gives_negative_yield[discrete]",
+      "test_price_below_total_cash_flows_gives_positive_yield[continuous]",
+      "test_price_below_total_cash_flows_gives_positive_yield[discrete]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 339,
+    "before": [
+     "if low >= high:"
+    ],
+    "after": [
+     "if low > high:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 343,
+    "before": [
+     "return bond_price(face, coupon_rate, y, n_periods, freq, compounding) - price"
+    ],
+    "after": [
+     "return bond_price(face, coupon_rate, y, n_periods, freq, compounding) + price"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_compounding_gives_zero_yield_for_undiscounted_price",
+      "test_price_above_undiscounted_sum_gives_negative_yield[continuous]",
+      "test_price_above_undiscounted_sum_gives_negative_yield[discrete]",
+      "test_price_below_undiscounted_sum_gives_positive_yield[continuous]",
+      "test_price_below_undiscounted_sum_gives_positive_yield[discrete]"
+     ],
+     "old/2": [
+      "test_default_compounding_is_module_default",
+      "test_default_freq_is_one",
+      "test_negative_price_is_unreachable",
+      "test_price_above_cashflow_sum_gives_negative_yield",
+      "test_price_below_cashflow_sum_gives_positive_yield"
+     ],
+     "types/1": [
+      "test_custom_bracket_containing_root",
+      "test_negative_price_is_unreachable",
+      "test_price_above_undiscounted_sum_gives_negative_yield",
+      "test_price_below_undiscounted_sum_gives_positive_yield",
+      "test_returns_float"
+     ],
+     "types/2": [
+      "test_custom_bracket_containing_solution",
+      "test_price_above_total_cash_flows_gives_negative_yield[continuous]",
+      "test_price_above_total_cash_flows_gives_negative_yield[discrete]",
+      "test_price_below_total_cash_flows_gives_positive_yield[continuous]",
+      "test_price_below_total_cash_flows_gives_positive_yield[discrete]"
+     ]
+    }
+   }
+  ],
+  "pass": 49
+ },
+ {
+  "function": "src.quantlib.fundmath.distributed_capital",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 651,
+    "before": [
+     "total = series.filter(kind=distribution_kinds).total(include_valuations=True)"
+    ],
+    "after": [
+     "total = series.filter(kind=distribution_kinds).total(include_valuations=False)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 652,
+    "before": [
+     "if total < 0.0:"
+    ],
+    "after": [
+     "if not total < 0.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_custom_kinds_replace_the_default",
+      "test_custom_kinds_select_only_those_flows",
+      "test_default_kinds_sum_and_ignore_capital_calls",
+      "test_each_default_kind_is_counted",
+      "test_empty_series_returns_zero"
+     ],
+     "types/2": [
+      "test_accepts_one_shot_iterable_of_kinds",
+      "test_default_kinds_count_every_declared_distribution_kind",
+      "test_default_kinds_exclude_capital_calls",
+      "test_empty_series_returns_zero",
+      "test_ignores_unmatched_kinds"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 652,
+    "before": [
+     "if total < 0.0:"
+    ],
+    "after": [
+     "if total <= 0.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_custom_kinds_replace_the_default",
+      "test_empty_series_returns_zero",
+      "test_no_matching_flows_returns_zero"
+     ],
+     "types/2": [
+      "test_default_kinds_exclude_capital_calls",
+      "test_empty_series_returns_zero",
+      "test_no_matching_flows_returns_zero"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 652,
+    "before": [
+     "if total < 0.0:"
+    ],
+    "after": [
+     "if total < 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_custom_kinds_replace_the_default",
+      "test_empty_series_returns_zero",
+      "test_no_matching_flows_returns_zero"
+     ],
+     "types/2": [
+      "test_default_kinds_exclude_capital_calls",
+      "test_empty_series_returns_zero",
+      "test_no_matching_flows_returns_zero"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "src.quantlib.fundmath.npv",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 16,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 334,
+    "before": [
+     "if rate <= -1.0:"
+    ],
+    "after": [
+     "if not rate <= -1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_days_per_year_changes_year_fraction",
+      "test_fractional_year_uses_day_basis",
+      "test_matches_vectorised_discounting",
+      "test_multiple_flows_discounted_from_earliest_date",
+      "test_negative_rate_above_minus_one"
+     ],
+     "types/2": [
+      "test_days_per_year_changes_year_fraction",
+      "test_discounts_to_earliest_date_regardless_of_input_order",
+      "test_first_flow_positive",
+      "test_fractional_year_uses_actual_days",
+      "test_leap_year_counts_366_days"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 334,
+    "before": [
+     "if rate <= -1.0:"
+    ],
+    "after": [
+     "if rate < -1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 334,
+    "before": [
+     "if rate <= -1.0:"
+    ],
+    "after": [
+     "if rate <= -2.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 342,
+    "before": [
+     "if not math.isfinite(value):"
+    ],
+    "after": [
+     "if not not math.isfinite(value):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_days_per_year_changes_year_fraction",
+      "test_fractional_year_uses_day_basis",
+      "test_matches_vectorised_discounting",
+      "test_multiple_flows_discounted_from_earliest_date",
+      "test_negative_rate_above_minus_one"
+     ],
+     "types/2": [
+      "test_days_per_year_changes_year_fraction",
+      "test_discounts_to_earliest_date_regardless_of_input_order",
+      "test_first_flow_positive",
+      "test_fractional_year_uses_actual_days",
+      "test_leap_year_counts_366_days"
+     ]
+    }
+   }
+  ],
+  "pass": 20
+ },
+ {
+  "function": "src.quantlib.fundmath.preferred_return_amount",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 30,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 23,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 23,
+    "of": 24,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 23,
+    "of": 24,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 966,
+    "before": [
+     "if not math.isfinite(days_per_year) or days_per_year <= 0:"
+    ],
+    "after": [
+     "if not math.isfinite(days_per_year) or days_per_year < 0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 973,
+    "before": [
+     "if as_of is None:"
+    ],
+    "after": [
+     "if not as_of is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_as_of_accepted_forms[2022-01-01]",
+      "test_as_of_accepted_forms[as_of0]",
+      "test_as_of_accepted_forms[as_of1]",
+      "test_as_of_before_a_contribution_raises",
+      "test_as_of_omitted_uses_latest_contribution_date"
+     ],
+     "types/2": [
+      "test_as_of_accepted_types[2022-01-01]",
+      "test_as_of_accepted_types[as_of0]",
+      "test_as_of_accepted_types[as_of1]",
+      "test_as_of_before_a_contribution_raises",
+      "test_as_of_omitted_uses_latest_flow_date"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 983,
+    "before": [
+     "if years < 0.0:"
+    ],
+    "after": [
+     "if not years < 0.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_as_of_accepted_forms[2022-01-01]",
+      "test_as_of_accepted_forms[as_of0]",
+      "test_as_of_accepted_forms[as_of1]",
+      "test_as_of_omitted_uses_latest_contribution_date",
+      "test_as_of_omitted_uses_latest_flow_of_any_kind"
+     ],
+     "types/2": [
+      "test_as_of_accepted_types[2022-01-01]",
+      "test_as_of_accepted_types[as_of0]",
+      "test_as_of_accepted_types[as_of1]",
+      "test_as_of_omitted_uses_latest_flow_date",
+      "test_as_of_on_contribution_date_accrues_nothing"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 990,
+    "before": [
+     "total += principal * ((1.0 + rate) ** years - 1.0)"
+    ],
+    "after": [
+     "total += principal * ((1.0 + rate) ** years - 2.0)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_as_of_accepted_forms[2022-01-01]",
+      "test_as_of_accepted_forms[as_of0]",
+      "test_as_of_accepted_forms[as_of1]",
+      "test_as_of_omitted_uses_latest_contribution_date",
+      "test_as_of_omitted_uses_latest_flow_of_any_kind"
+     ],
+     "types/2": [
+      "test_as_of_accepted_types[2022-01-01]",
+      "test_as_of_accepted_types[as_of0]",
+      "test_as_of_accepted_types[as_of1]",
+      "test_as_of_omitted_uses_latest_flow_date",
+      "test_as_of_on_contribution_date_accrues_nothing"
+     ]
+    }
+   }
+  ],
+  "pass": 23
+ },
+ {
+  "function": "src.quantlib.impact.sqrt_impact",
+  "sets": {
+   "old/1": {
+    "pass": 54,
+    "of": 59,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 23,
+    "of": 24,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 49,
+    "of": 54,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 51,
+    "of": 56,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 311,
+    "before": [
+     "if not np.all(np.isfinite(vols)) or not np.all(vols >= 0.0):"
+    ],
+    "after": [
+     "if not np.all(np.isfinite(vols)) or not np.all(vols >= 1.0):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_buy_raises_price",
+      "test_default_eta_is_documented_constant",
+      "test_impact_linear_in_eta",
+      "test_impact_linear_in_volatility",
+      "test_impact_scales_with_price"
+     ],
+     "old/2": [
+      "test_array_argument_raises_type_error[adv]",
+      "test_array_argument_raises_type_error[volume_traded]",
+      "test_buy_raises_price",
+      "test_numpy_scalars_accepted",
+      "test_order_equal_to_adv"
+     ],
+     "types/1": [
+      "test_default_eta_is_module_constant",
+      "test_fill_price_matches_square_root_formula[100.0--1-10000.0-1000000.0-0.02-0.5-99.9]",
+      "test_fill_price_matches_square_root_formula[100.0-1-10000.0-1000000.0-0.02-0.5-100.1]",
+      "test_fill_price_matches_square_root_formula[200.0-1-4000.0-1000.0-0.01-0.7-202.8]",
+      "test_fill_price_matches_square_root_formula[50.0-1-500.0-500.0-0.03-1.0-51.5]"
+     ],
+     "types/2": [
+      "test_buy_fill_price",
+      "test_default_eta_is_module_constant",
+      "test_impact_scales_with_price",
+      "test_marginal_impact_falls_with_size",
+      "test_no_impact_returns_reference_price[-1-overrides0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 313,
+    "before": [
+     "if not np.all(np.isfinite(etas)) or not np.all(etas >= 0.0):"
+    ],
+    "after": [
+     "if not (not np.all(np.isfinite(etas)) or not np.all(etas >= 0.0)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_buy_raises_price",
+      "test_default_eta_is_documented_constant",
+      "test_impact_linear_in_eta",
+      "test_impact_linear_in_volatility",
+      "test_impact_scales_with_price"
+     ],
+     "old/2": [
+      "test_array_argument_raises_type_error[adv]",
+      "test_array_argument_raises_type_error[volume_traded]",
+      "test_buy_raises_price",
+      "test_invalid_value_raises_value_error[eta--0.1]",
+      "test_numpy_scalars_accepted"
+     ],
+     "types/1": [
+      "test_default_eta_is_module_constant",
+      "test_fill_price_matches_square_root_formula[100.0--1-10000.0-1000000.0-0.02-0.5-99.9]",
+      "test_fill_price_matches_square_root_formula[100.0-1-10000.0-1000000.0-0.02-0.5-100.1]",
+      "test_fill_price_matches_square_root_formula[200.0-1-4000.0-1000.0-0.01-0.7-202.8]",
+      "test_fill_price_matches_square_root_formula[50.0-1-500.0-500.0-0.03-1.0-51.5]"
+     ],
+     "types/2": [
+      "test_buy_fill_price",
+      "test_default_eta_is_module_constant",
+      "test_impact_scales_with_price",
+      "test_marginal_impact_falls_with_size",
+      "test_no_impact_returns_reference_price[-1-overrides0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 315,
+    "before": [
+     "impact = etas * vols * np.sqrt(_participation_rate(volume_traded, adv))"
+    ],
+    "after": [
+     "impact = etas * vols / np.sqrt(_participation_rate(volume_traded, adv))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_buy_raises_price",
+      "test_default_eta_is_documented_constant",
+      "test_impact_linear_in_eta",
+      "test_impact_linear_in_volatility",
+      "test_impact_scales_with_price"
+     ],
+     "old/2": [
+      "test_buy_raises_price",
+      "test_numpy_scalars_accepted",
+      "test_order_larger_than_adv",
+      "test_quadrupling_volume_doubles_impact",
+      "test_sell_lowers_price"
+     ],
+     "types/1": [
+      "test_fill_price_matches_square_root_formula[100.0--1-10000.0-1000000.0-0.02-0.5-99.9]",
+      "test_fill_price_matches_square_root_formula[100.0-1-10000.0-1000000.0-0.02-0.5-100.1]",
+      "test_fill_price_matches_square_root_formula[200.0-1-4000.0-1000.0-0.01-0.7-202.8]",
+      "test_fill_price_matches_square_root_formula[80.0--1-250.0-1000.0-0.05-2.0-76.0]",
+      "test_marginal_impact_falls_with_order_size"
+     ],
+     "types/2": [
+      "test_buy_fill_price",
+      "test_impact_scales_with_price",
+      "test_marginal_impact_falls_with_size",
+      "test_no_impact_returns_reference_price[-1-overrides0]",
+      "test_no_impact_returns_reference_price[1-overrides0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 315,
+    "before": [
+     "impact = etas * vols * np.sqrt(_participation_rate(volume_traded, adv))"
+    ],
+    "after": [
+     "impact = etas / vols * np.sqrt(_participation_rate(volume_traded, adv))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_buy_raises_price",
+      "test_default_eta_is_documented_constant",
+      "test_impact_linear_in_eta",
+      "test_impact_linear_in_volatility",
+      "test_impact_scales_with_price"
+     ],
+     "old/2": [
+      "test_buy_raises_price",
+      "test_numpy_scalars_accepted",
+      "test_order_equal_to_adv",
+      "test_order_larger_than_adv",
+      "test_quadrupling_volume_doubles_impact"
+     ],
+     "types/1": [
+      "test_fill_price_matches_square_root_formula[100.0--1-10000.0-1000000.0-0.02-0.5-99.9]",
+      "test_fill_price_matches_square_root_formula[100.0-1-10000.0-1000000.0-0.02-0.5-100.1]",
+      "test_fill_price_matches_square_root_formula[200.0-1-4000.0-1000.0-0.01-0.7-202.8]",
+      "test_fill_price_matches_square_root_formula[50.0-1-500.0-500.0-0.03-1.0-51.5]",
+      "test_fill_price_matches_square_root_formula[80.0--1-250.0-1000.0-0.05-2.0-76.0]"
+     ],
+     "types/2": [
+      "test_buy_fill_price",
+      "test_impact_scales_with_price",
+      "test_no_impact_returns_reference_price[-1-overrides1]",
+      "test_no_impact_returns_reference_price[1-overrides1]",
+      "test_numpy_real_scalars_accepted"
+     ]
+    }
+   }
+  ],
+  "pass": 54
+ },
+ {
+  "function": "src.quantlib.microstructure.kyles_lambda",
+  "sets": {
+   "old/1": {
+    "pass": 28,
+    "of": 28,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 25,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 28,
+    "of": 28,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 28,
+    "of": 29,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 117,
+    "before": [
+     "if dp.shape != flow.shape or len(dp) < 2:"
+    ],
+    "after": [
+     "if dp.shape == flow.shape or len(dp) < 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepted_input_types_and_float_return[Series]",
+      "test_accepted_input_types_and_float_return[array]",
+      "test_accepted_input_types_and_float_return[list]",
+      "test_accepted_input_types_and_float_return[tuple]",
+      "test_constant_price_changes_give_zero_slope"
+     ],
+     "old/2": [
+      "test_constant_flow_returns_zero[flow0]",
+      "test_constant_flow_returns_zero[flow1]",
+      "test_constant_flow_returns_zero[flow3]",
+      "test_constant_flow_returns_zero[flow4]",
+      "test_constant_price_changes_give_zero_slope"
+     ],
+     "types/1": [
+      "test_accepted_input_types[Series]",
+      "test_accepted_input_types[array]",
+      "test_accepted_input_types[list]",
+      "test_accepted_input_types[tuple]",
+      "test_constant_price_changes_give_zero_slope"
+     ],
+     "types/2": [
+      "test_accepted_input_types[Series]",
+      "test_accepted_input_types[array]",
+      "test_accepted_input_types[list]",
+      "test_accepted_input_types[tuple]",
+      "test_constant_flow_returns_zero[-0.7-7]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 117,
+    "before": [
+     "if dp.shape != flow.shape or len(dp) < 2:"
+    ],
+    "after": [
+     "if dp.shape != flow.shape or len(dp) <= 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_two_observations"
+     ],
+     "old/2": [
+      "test_two_observations"
+     ],
+     "types/1": [
+      "test_two_observations"
+     ],
+     "types/2": [
+      "test_two_observations"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 126,
+    "before": [
+     "denom = float(np.sum(flow_centered ** 2))"
+    ],
+    "after": [
+     "denom = float(np.sum(flow_centered ** 3))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepted_input_types_and_float_return[Series]",
+      "test_accepted_input_types_and_float_return[array]",
+      "test_accepted_input_types_and_float_return[list]",
+      "test_accepted_input_types_and_float_return[tuple]",
+      "test_exact_linear_relation_through_origin"
+     ],
+     "old/2": [
+      "test_exact_linear_relation_with_intercept",
+      "test_integer_inputs",
+      "test_negative_slope",
+      "test_noisy_data_gives_ols_slope",
+      "test_non_zero_mean_flow_is_not_fit_through_origin"
+     ],
+     "types/1": [
+      "test_accepted_input_types[Series]",
+      "test_accepted_input_types[array]",
+      "test_accepted_input_types[list]",
+      "test_accepted_input_types[tuple]",
+      "test_exact_linear_relation_recovers_slope"
+     ],
+     "types/2": [
+      "test_accepted_input_types[Series]",
+      "test_accepted_input_types[array]",
+      "test_accepted_input_types[list]",
+      "test_accepted_input_types[tuple]",
+      "test_exact_linear_relation_with_intercept"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 128,
+    "before": [
+     "return 0.0"
+    ],
+    "after": [
+     "return 1.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_varying_flow_returns_zero[flow0]",
+      "test_non_varying_flow_returns_zero[flow1]"
+     ],
+     "old/2": [
+      "test_constant_flow_returns_zero[flow0]",
+      "test_constant_flow_returns_zero[flow1]",
+      "test_constant_flow_returns_zero[flow4]"
+     ],
+     "types/1": [
+      "test_non_varying_flow_returns_zero[flow0]",
+      "test_non_varying_flow_returns_zero[flow1]",
+      "test_non_varying_flow_returns_zero[flow2]",
+      "test_non_varying_flow_returns_zero[flow4]"
+     ],
+     "types/2": [
+      "test_constant_flow_returns_zero[0.0-3]",
+      "test_constant_flow_returns_zero[1000000.1-10]",
+      "test_constant_flow_returns_zero[5.0-4]"
+     ]
+    }
+   }
+  ],
+  "pass": 28
+ },
+ {
+  "function": "src.quantlib.microstructure.vpin",
+  "sets": {
+   "old/1": {
+    "pass": 25,
+    "of": 26,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 25,
+    "of": 25,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 29,
+    "of": 29,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 159,
+    "before": [
+     "if vb.shape != vs.shape or len(vb) == 0:"
+    ],
+    "after": [
+     "if vb.shape != vs.shape and len(vb) == 0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_invalid_volumes_raise[buy0-sell0]",
+      "test_invalid_volumes_raise[buy1-sell1]"
+     ],
+     "old/2": [
+      "test_invalid_volumes_raise[buy0-sell0]",
+      "test_invalid_volumes_raise[buy1-sell1]"
+     ],
+     "types/1": [
+      "test_invalid_volumes_raise[buy0-sell0]",
+      "test_invalid_volumes_raise[buy1-sell1]"
+     ],
+     "types/2": [
+      "test_invalid_volumes_raise[buy0-sell0]",
+      "test_invalid_volumes_raise[buy1-sell1]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 197,
+    "before": [
+     "curr_sell += take_s"
+    ],
+    "after": [
+     "curr_sell -= take_s"
+    ],
+    "caught": {
+     "old/1": [
+      "test_large_bar_fills_several_buckets"
+     ],
+     "old/2": [
+      "test_mixed_bar_split_keeps_its_buy_sell_proportion"
+     ],
+     "types/1": [
+      "test_returns_one_dimensional_array_within_unit_interval"
+     ],
+     "types/2": [
+      "test_bar_straddling_bucket_boundary_one_sided_bars",
+      "test_fractional_volumes",
+      "test_large_bar_is_split_across_buckets_in_proportion",
+      "test_mixed_bar_straddling_boundary_is_split_in_proportion",
+      "test_swapping_buy_and_sell_leaves_vpin_unchanged"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 199,
+    "before": [
+     "rem_s -= take_s"
+    ],
+    "after": [
+     "rem_s += take_s"
+    ],
+    "caught": {
+     "old/1": [
+      "test_absolute_value_is_taken_per_bucket_before_summing",
+      "test_default_window_is_fifty_buckets",
+      "test_extreme_and_balanced_flow[0.0-10.0-1.0]",
+      "test_extreme_and_balanced_flow[10.0-0.0-1.0]",
+      "test_extreme_and_balanced_flow[5.0-5.0-0.0]"
+     ],
+     "old/2": [
+      "test_bar_straddling_a_bucket_boundary_is_split",
+      "test_default_window_is_fifty_buckets",
+      "test_full_window_values_lie_in_unit_interval",
+      "test_incomplete_final_bucket_is_excluded",
+      "test_invalid_volumes_raise[buy0-sell0]"
+     ],
+     "types/1": [
+      "test_returns_one_dimensional_array_within_unit_interval"
+     ],
+     "types/2": [
+      "test_absolute_value_is_taken_per_bucket_not_over_window",
+      "test_bar_straddling_bucket_boundary_one_sided_bars",
+      "test_default_window_is_fifty_buckets",
+      "test_fractional_volumes",
+      "test_full_rolling_windows[2-expected0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 217,
+    "before": [
+     "denom = pd.Series(range(1, len(bucket_imbalances) + 1)).clip(upper=n_buckets) * bucket_size"
+    ],
+    "after": [
+     "denom = pd.Series(range(1, len(bucket_imbalances) + 2)).clip(upper=n_buckets) * bucket_size"
+    ],
+    "caught": {
+     "old/1": [
+      "test_absolute_value_is_taken_per_bucket_before_summing",
+      "test_default_window_is_fifty_buckets",
+      "test_extreme_and_balanced_flow[0.0-10.0-1.0]",
+      "test_extreme_and_balanced_flow[10.0-0.0-1.0]",
+      "test_extreme_and_balanced_flow[5.0-5.0-0.0]"
+     ],
+     "old/2": [
+      "test_bar_straddling_a_bucket_boundary_is_split",
+      "test_default_window_is_fifty_buckets",
+      "test_full_window_values_lie_in_unit_interval",
+      "test_incomplete_final_bucket_is_excluded",
+      "test_large_bar_fills_several_buckets"
+     ],
+     "types/1": [
+      "test_default_window_is_fifty_buckets",
+      "test_imbalance_is_netted_within_a_bucket",
+      "test_incomplete_final_bucket_is_excluded",
+      "test_large_one_sided_bar_fills_several_buckets",
+      "test_one_bar_per_bucket_window_of_one"
+     ],
+     "types/2": [
+      "test_absolute_value_is_taken_per_bucket_not_over_window",
+      "test_bar_straddling_bucket_boundary_one_sided_bars",
+      "test_default_window_is_fifty_buckets",
+      "test_fractional_volumes",
+      "test_full_rolling_windows[2-expected0]"
+     ]
+    }
+   }
+  ],
+  "pass": 29
+ },
+ {
+  "function": "src.quantlib.options.bs_price",
+  "sets": {
+   "old/1": {
+    "pass": 51,
+    "of": 51,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 33,
+    "of": 34,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 255,
+    "before": [
+     "return float(max(spot_pv - strike_pv, 0.0) if option_type == _CALL else max(strike_pv - spot_pv, 0.0))"
+    ],
+    "after": [
+     "return float(max(spot_pv + strike_pv, 0.0) if option_type == _CALL else max(strike_pv - spot_pv, 0.0))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_positive_volatility[110.0-call-0.0--0.2]",
+      "test_non_positive_volatility[110.0-call-0.0-0.0]",
+      "test_non_positive_volatility[90.0-call-12.409219--0.2]",
+      "test_non_positive_volatility[90.0-call-12.409219-0.0]"
+     ],
+     "old/2": [
+      "test_non_positive_volatility[110-call-0.0--0.2]",
+      "test_non_positive_volatility[110-call-0.0-0.0]",
+      "test_non_positive_volatility[90-call-12.409219--0.2]",
+      "test_non_positive_volatility[90-call-12.409219-0.0]",
+      "test_zero_volatility_uses_discounted_strike"
+     ],
+     "types/1": [
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[120-call-24.810991--0.2]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[120-call-24.810991-0.0]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-call-0.0--0.2]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-call-0.0-0.0]"
+     ],
+     "types/2": [
+      "test_non_positive_vol_discounted_forward_intrinsic[120-call-0.0--0.2]",
+      "test_non_positive_vol_discounted_forward_intrinsic[120-call-0.0-0.0]",
+      "test_non_positive_vol_discounted_forward_intrinsic[90-call-14.643576--0.2]",
+      "test_non_positive_vol_discounted_forward_intrinsic[90-call-14.643576-0.0]",
+      "test_zero_vol_uses_forward_not_spot_moneyness"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 255,
+    "before": [
+     "return float(max(spot_pv - strike_pv, 0.0) if option_type == _CALL else max(strike_pv - spot_pv, 0.0))"
+    ],
+    "after": [
+     "return float(max(spot_pv - strike_pv, 1.0) if option_type == _CALL else max(strike_pv - spot_pv, 0.0))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_positive_volatility[110.0-call-0.0--0.2]",
+      "test_non_positive_volatility[110.0-call-0.0-0.0]"
+     ],
+     "old/2": [
+      "test_non_positive_volatility[110-call-0.0--0.2]",
+      "test_non_positive_volatility[110-call-0.0-0.0]"
+     ],
+     "types/1": [
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-call-0.0--0.2]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-call-0.0-0.0]"
+     ],
+     "types/2": [
+      "test_non_positive_vol_discounted_forward_intrinsic[120-call-0.0--0.2]",
+      "test_non_positive_vol_discounted_forward_intrinsic[120-call-0.0-0.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 257,
+    "before": [
+     "return float(max(spot_pv - strike_pv, 0.0) if option_type == _CALL else max(strike_pv - spot_pv, 0.0))"
+    ],
+    "after": [
+     "return float(max(spot_pv - strike_pv, 0.0) if option_type == _CALL else max(strike_pv + spot_pv, 0.0))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_positive_volatility[110.0-put-6.615369--0.2]",
+      "test_non_positive_volatility[110.0-put-6.615369-0.0]",
+      "test_non_positive_volatility[90.0-put-0.0--0.2]",
+      "test_non_positive_volatility[90.0-put-0.0-0.0]"
+     ],
+     "old/2": [
+      "test_non_positive_volatility[110-put-6.615369--0.2]",
+      "test_non_positive_volatility[110-put-6.615369-0.0]",
+      "test_non_positive_volatility[90-put-0.0--0.2]",
+      "test_non_positive_volatility[90-put-0.0-0.0]"
+     ],
+     "types/1": [
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[120-put-0.0--0.2]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[120-put-0.0-0.0]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-put-13.620587--0.2]",
+      "test_non_positive_vol_returns_discounted_forward_intrinsic[80-put-13.620587-0.0]"
+     ],
+     "types/2": [
+      "test_non_positive_vol_discounted_forward_intrinsic[120-put-12.501546--0.2]",
+      "test_non_positive_vol_discounted_forward_intrinsic[120-put-12.501546-0.0]",
+      "test_non_positive_vol_discounted_forward_intrinsic[90-put-0.0--0.2]",
+      "test_non_positive_vol_discounted_forward_intrinsic[90-put-0.0-0.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 264,
+    "before": [
+     "if option_type == _CALL:"
+    ],
+    "after": [
+     "if option_type != _CALL:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_atm_call_value",
+      "test_atm_put_value",
+      "test_call_with_dividend_yield",
+      "test_default_option_type_is_call",
+      "test_documented_example"
+     ],
+     "old/2": [
+      "test_defaults_are_call_and_zero_dividend",
+      "test_dividend_yield[call-9.227006]",
+      "test_dividend_yield[put-6.330081]",
+      "test_documented_example",
+      "test_in_the_money_call_and_out_of_the_money_put[call-4.759422]"
+     ],
+     "types/1": [
+      "test_atm_call_value",
+      "test_atm_put_value",
+      "test_default_option_type_is_call_and_default_q_is_zero",
+      "test_dividend_yield_call",
+      "test_dividend_yield_put"
+     ],
+     "types/2": [
+      "test_atm_call_reference_value",
+      "test_atm_put_reference_value",
+      "test_call_with_dividend_yield",
+      "test_default_option_type_is_call",
+      "test_docstring_example"
+     ]
+    }
+   }
+  ],
+  "pass": 51
+ },
+ {
+  "function": "src.quantlib.options.implied_volatility",
+  "sets": {
+   "old/1": {
+    "pass": 47,
+    "of": 49,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 82,
+    "of": 83,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 35,
+    "of": 37,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 45,
+    "of": 46,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 450,
+    "before": [
+     "if market_price < lower - tol:"
+    ],
+    "after": [
+     "if market_price <= lower - tol:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 479,
+    "before": [
+     "return candidate if resolvable else float('nan')"
+    ],
+    "after": [
+     "return candidate if not resolvable else float('nan')"
+    ],
+    "caught": {
+     "old/1": [
+      "test_at_the_money_zero_rate",
+      "test_deep_in_the_money_short_call_is_unidentified",
+      "test_deep_in_the_money_short_put_is_unidentified",
+      "test_option_type_is_case_insensitive[CALL]",
+      "test_option_type_is_case_insensitive[Call]"
+     ],
+     "old/2": [
+      "test_at_the_money_zero_rate",
+      "test_default_is_call_without_dividends",
+      "test_dividend_yield[call]",
+      "test_dividend_yield[put]",
+      "test_option_type_case_insensitive[CALL]"
+     ],
+     "types/1": [
+      "test_option_type_case_insensitive[CALL]",
+      "test_option_type_case_insensitive[Call]",
+      "test_option_type_case_insensitive[PUT]",
+      "test_option_type_case_insensitive[Put]",
+      "test_round_trip[100-100-1.0-0.05-0.03-1.5-call]"
+     ],
+     "types/2": [
+      "test_negative_rate_round_trip",
+      "test_option_type_is_case_insensitive[CALL]",
+      "test_option_type_is_case_insensitive[Call]",
+      "test_option_type_is_case_insensitive[PUT]",
+      "test_option_type_is_case_insensitive[Put]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 486,
+    "before": [
+     "if abs(diff) < tol:"
+    ],
+    "after": [
+     "if abs(diff) <= tol:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 492,
+    "before": [
+     "sigma = min(max(sigma - diff / vega, MIN_SIGMA), MAX_SIGMA)"
+    ],
+    "after": [
+     "sigma = min(max(sigma + diff / vega, MIN_SIGMA), MAX_SIGMA)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 82
+ },
+ {
+  "function": "src.quantlib.portfolio.inverse_variance_weights",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 82,
+    "before": [
+     "if c.ndim != 2 or c.shape[0] != c.shape[1]:"
+    ],
+    "after": [
+     "if not (c.ndim != 2 or c.shape[0] != c.shape[1]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_covariances_do_not_enter_formula[-1.5]",
+      "test_covariances_do_not_enter_formula[0.0]",
+      "test_covariances_do_not_enter_formula[1.5]",
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights"
+     ],
+     "old/2": [
+      "test_dataframe_input_keeps_column_order",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_enter_formula"
+     ],
+     "types/1": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_off_diagonal_covariances_do_not_affect_weights",
+      "test_output_is_normalized_non_negative_1d_array",
+      "test_scaling_covariance_leaves_weights_unchanged[0.001]"
+     ],
+     "types/2": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_affect_weights"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 82,
+    "before": [
+     "if c.ndim != 2 or c.shape[0] != c.shape[1]:"
+    ],
+    "after": [
+     "if c.ndim != 2 or c.shape[0] == c.shape[1]:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_covariances_do_not_enter_formula[-1.5]",
+      "test_covariances_do_not_enter_formula[0.0]",
+      "test_covariances_do_not_enter_formula[1.5]",
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights"
+     ],
+     "old/2": [
+      "test_dataframe_input_keeps_column_order",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_enter_formula"
+     ],
+     "types/1": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_off_diagonal_covariances_do_not_affect_weights",
+      "test_output_is_normalized_non_negative_1d_array",
+      "test_scaling_covariance_leaves_weights_unchanged[0.001]"
+     ],
+     "types/2": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_affect_weights"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 82,
+    "before": [
+     "if c.ndim != 2 or c.shape[0] != c.shape[1]:"
+    ],
+    "after": [
+     "if c.ndim != 2 or c.shape[0] != c.shape[2]:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_covariances_do_not_enter_formula[-1.5]",
+      "test_covariances_do_not_enter_formula[0.0]",
+      "test_covariances_do_not_enter_formula[1.5]",
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights"
+     ],
+     "old/2": [
+      "test_dataframe_input_keeps_column_order",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_enter_formula"
+     ],
+     "types/1": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_off_diagonal_covariances_do_not_affect_weights",
+      "test_output_is_normalized_non_negative_1d_array",
+      "test_scaling_covariance_leaves_weights_unchanged[0.001]"
+     ],
+     "types/2": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_affect_weights"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 85,
+    "before": [
+     "if not np.isfinite(variances).all() or np.any(variances <= 0.0):"
+    ],
+    "after": [
+     "if not (not np.isfinite(variances).all() or np.any(variances <= 0.0)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_covariances_do_not_enter_formula[-1.5]",
+      "test_covariances_do_not_enter_formula[0.0]",
+      "test_covariances_do_not_enter_formula[1.5]",
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights"
+     ],
+     "old/2": [
+      "test_dataframe_input_keeps_column_order",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_enter_formula"
+     ],
+     "types/1": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_off_diagonal_covariances_do_not_affect_weights",
+      "test_output_is_normalized_non_negative_1d_array",
+      "test_scaling_covariance_leaves_weights_unchanged[0.001]"
+     ],
+     "types/2": [
+      "test_dataframe_input",
+      "test_equal_variances_give_equal_weights",
+      "test_input_is_not_modified",
+      "test_integer_covariance_matrix",
+      "test_off_diagonal_covariances_do_not_affect_weights"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "src.quantlib.risk.monte_carlo_gbm",
+  "sets": {
+   "old/1": {
+    "pass": 26,
+    "of": 26,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 28,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 29,
+    "of": 29,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 27,
+    "of": 27,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 553,
+    "before": [
+     "if n_steps < 1 or n_paths < 1:"
+    ],
+    "after": [
+     "if n_steps < 2 or n_paths < 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_minimum_sizes"
+     ],
+     "old/2": [
+      "test_minimum_sizes"
+     ],
+     "types/1": [
+      "test_minimum_sizes"
+     ],
+     "types/2": [
+      "test_minimum_sizes"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 555,
+    "before": [
+     "if steps_per_year < 1:"
+    ],
+    "after": [
+     "if not steps_per_year < 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_counts_below_one_raise[-1-steps_per_year]",
+      "test_counts_below_one_raise[0-steps_per_year]",
+      "test_custom_shape",
+      "test_default_shape",
+      "test_different_seeds_differ"
+     ],
+     "old/2": [
+      "test_custom_shape",
+      "test_default_shape",
+      "test_default_steps_per_year_is_252_when_n_steps_differs",
+      "test_different_seeds_differ",
+      "test_first_column_is_exactly_s0"
+     ],
+     "types/1": [
+      "test_default_shape",
+      "test_default_steps_per_year_with_other_n_steps",
+      "test_different_seeds_differ",
+      "test_first_column_is_exactly_s0",
+      "test_increments_are_standard_normal_shaped"
+     ],
+     "types/2": [
+      "test_default_shape",
+      "test_default_steps_per_year_is_252",
+      "test_different_seeds_give_different_paths",
+      "test_first_column_is_exactly_s0",
+      "test_invalid_inputs_raise_value_error[kwargs5]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 558,
+    "before": [
+     "dt = 1.0 / steps_per_year"
+    ],
+    "after": [
+     "dt = 2.0 / steps_per_year"
+    ],
+    "caught": {
+     "old/1": [
+      "test_log_increment_mean_and_std",
+      "test_terminal_expectation_and_log_distribution",
+      "test_zero_sigma_custom_steps_per_year",
+      "test_zero_sigma_is_deterministic_path[-0.2]",
+      "test_zero_sigma_is_deterministic_path[0.1]"
+     ],
+     "old/2": [
+      "test_default_steps_per_year_is_252_when_n_steps_differs",
+      "test_log_increment_moments",
+      "test_terminal_expectation",
+      "test_terminal_log_distribution_over_two_years",
+      "test_zero_volatility_follows_deterministic_path"
+     ],
+     "types/1": [
+      "test_default_steps_per_year_with_other_n_steps",
+      "test_increments_are_standard_normal_shaped",
+      "test_log_increment_moments",
+      "test_terminal_expectation",
+      "test_terminal_log_distribution_over_two_years"
+     ],
+     "types/2": [
+      "test_default_steps_per_year_is_252",
+      "test_log_step_mean_std_and_normality",
+      "test_terminal_distribution",
+      "test_total_return_over_two_years_with_zero_sigma",
+      "test_zero_sigma_is_deterministic_compounding[-0.3]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 561,
+    "before": [
+     "log_returns = (mu - 0.5 * sigma ** 2) * dt + sigma * np.sqrt(dt) * shocks"
+    ],
+    "after": [
+     "log_returns = (mu - 0.5 * sigma ** 3) * dt + sigma * np.sqrt(dt) * shocks"
+    ],
+    "caught": {
+     "old/1": [
+      "test_log_increment_mean_and_std",
+      "test_terminal_expectation_and_log_distribution"
+     ],
+     "old/2": [
+      "test_log_increment_moments",
+      "test_terminal_expectation",
+      "test_terminal_log_distribution_over_two_years"
+     ],
+     "types/1": [
+      "test_terminal_expectation",
+      "test_terminal_log_distribution_over_two_years"
+     ],
+     "types/2": [
+      "test_log_step_mean_std_and_normality",
+      "test_terminal_distribution"
+     ]
+    }
+   }
+  ],
+  "pass": 29
+ },
+ {
+  "function": "src.quantlib.valuation.contracts.require_finite",
+  "sets": {
+   "old/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 184,
+    "before": [
+     "if not math.isfinite(numeric):"
+    ],
+    "after": [
+     "if not not math.isfinite(numeric):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_error_message_names_field_and_model",
+      "test_int_is_returned_as_float",
+      "test_negative_float_is_returned_unchanged",
+      "test_non_finite_value_is_refused[-inf0]",
+      "test_non_finite_value_is_refused[-inf1]"
+     ],
+     "old/2": [
+      "test_error_message_identifies_field_and_model[-inf]",
+      "test_error_message_identifies_field_and_model[inf]",
+      "test_error_message_identifies_field_and_model[nan]",
+      "test_finite_float_is_returned_unchanged[-1e+308--1e+308]",
+      "test_finite_float_is_returned_unchanged[-273.25--273.25]"
+     ],
+     "types/1": [
+      "test_error_message_names_field_and_model",
+      "test_finite_float_is_returned_unchanged[-1e+300--1e+300]",
+      "test_finite_float_is_returned_unchanged[-273.25--273.25]",
+      "test_finite_float_is_returned_unchanged[0.0-0.0]",
+      "test_finite_float_is_returned_unchanged[1.5-1.5]"
+     ],
+     "types/2": [
+      "test_error_message_names_field_and_model",
+      "test_finite_float_is_returned_unchanged[-1e+308--1e+308]",
+      "test_finite_float_is_returned_unchanged[-2.25--2.25]",
+      "test_finite_float_is_returned_unchanged[0.0-0.0]",
+      "test_finite_float_is_returned_unchanged[1.5-1.5]"
+     ]
+    }
+   }
+  ],
+  "pass": 24
+ },
+ {
+  "function": "src.quantlib.valuation.threestatement.BalanceSheet.total_assets",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 364,
+    "before": [
+     "return self.cash + self.net_working_capital + self.ppe"
+    ],
+    "after": [
+     "return self.cash + self.net_working_capital - self.ppe"
+    ],
+    "caught": {
+     "old/1": [
+      "test_total_assets_accepts_numpy_scalars",
+      "test_total_assets_does_not_depend_on_financing_mix[0.0-200.0]",
+      "test_total_assets_does_not_depend_on_financing_mix[275.0--75.0]",
+      "test_total_assets_does_not_depend_on_financing_mix[50.0-150.0]",
+      "test_total_assets_fractional_values"
+     ],
+     "old/2": [
+      "test_total_assets_fractional_values",
+      "test_total_assets_ignores_non_asset_fields[paid_in_capital]",
+      "test_total_assets_ignores_non_asset_fields[period]",
+      "test_total_assets_ignores_non_asset_fields[retained_earnings]",
+      "test_total_assets_ignores_non_asset_fields[revolver_balance]"
+     ],
+     "types/1": [
+      "test_total_assets_does_not_depend_on_period",
+      "test_total_assets_fractional_values",
+      "test_total_assets_ignores_liability_and_equity_fields",
+      "test_total_assets_large_values",
+      "test_total_assets_negative_net_working_capital_reduces_total"
+     ],
+     "types/2": [
+      "test_total_assets_each_component_counts_once",
+      "test_total_assets_ignores_liability_equity_and_period_fields",
+      "test_total_assets_is_sum_of_cash_nwc_and_ppe",
+      "test_total_assets_on_opening_balance_sheet",
+      "test_total_assets_with_fractional_values"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 364,
+    "before": [
+     "return self.cash + self.net_working_capital + self.ppe"
+    ],
+    "after": [
+     "return self.cash - self.net_working_capital + self.ppe"
+    ],
+    "caught": {
+     "old/1": [
+      "test_total_assets_accepts_numpy_scalars",
+      "test_total_assets_does_not_depend_on_financing_mix[0.0-200.0]",
+      "test_total_assets_does_not_depend_on_financing_mix[275.0--75.0]",
+      "test_total_assets_does_not_depend_on_financing_mix[50.0-150.0]",
+      "test_total_assets_fractional_values"
+     ],
+     "old/2": [
+      "test_total_assets_fractional_values",
+      "test_total_assets_ignores_non_asset_fields[paid_in_capital]",
+      "test_total_assets_ignores_non_asset_fields[period]",
+      "test_total_assets_ignores_non_asset_fields[retained_earnings]",
+      "test_total_assets_ignores_non_asset_fields[revolver_balance]"
+     ],
+     "types/1": [
+      "test_total_assets_does_not_depend_on_period",
+      "test_total_assets_fractional_values",
+      "test_total_assets_ignores_liability_and_equity_fields",
+      "test_total_assets_large_values",
+      "test_total_assets_negative_net_working_capital_reduces_total"
+     ],
+     "types/2": [
+      "test_total_assets_each_component_counts_once",
+      "test_total_assets_ignores_liability_equity_and_period_fields",
+      "test_total_assets_is_sum_of_cash_nwc_and_ppe",
+      "test_total_assets_on_opening_balance_sheet",
+      "test_total_assets_with_fractional_values"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "src.quantlib.var_backtest.violation_indicator",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 328,
+    "before": [
+     "return ret_values < -var_values"
+    ],
+    "after": [
+     "return ret_values <= -var_values"
+    ],
+    "caught": {
+     "old/1": [
+      "test_loss_equal_to_var_is_not_a_breach",
+      "test_negative_var_is_taken_at_face_value",
+      "test_per_day_var_is_compared_elementwise"
+     ],
+     "old/2": [
+      "test_loss_equal_to_var_is_not_a_breach",
+      "test_negative_scalar_var_is_taken_at_face_value"
+     ],
+     "types/1": [
+      "test_loss_exactly_equal_to_var_is_not_a_breach"
+     ],
+     "types/2": [
+      "test_loss_exactly_equal_to_var_is_not_a_breach",
+      "test_negative_scalar_var_is_taken_at_face_value",
+      "test_zero_var_flags_every_loss_only"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "src.research_lab.provenance.check_source_card",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 391,
+    "before": [
+     "if sha256(raw).hexdigest() != expected:"
+    ],
+    "after": [
+     "if not sha256(raw).hexdigest() != expected:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 391,
+    "before": [
+     "if sha256(raw).hexdigest() != expected:"
+    ],
+    "after": [
+     "if sha256(raw).hexdigest() == expected:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 393,
+    "before": [
+     "return 1 + check_artifacts(source, evidence_json(raw))"
+    ],
+    "after": [
+     "return 1 - check_artifacts(source, evidence_json(raw))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 393,
+    "before": [
+     "return 1 + check_artifacts(source, evidence_json(raw))"
+    ],
+    "after": [
+     "return 2 + check_artifacts(source, evidence_json(raw))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 4
+ },
+ {
+  "function": "src.run_store.runtime.cancel_runs_for_session",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 68,
+    "before": [
+     "run_ids = [run_id for run_id, (owner, _) in _ACTIVE_RUNS.items() if owner == session_id]"
+    ],
+    "after": [
+     "run_ids = [run_id for run_id, (owner, _) in _ACTIVE_RUNS.items() if owner != session_id]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 7
+ },
+ {
+  "function": "src.scheduled_research.executor.ScheduledResearchExecutor.recover_stale_running",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 4,
+    "of": 4,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 400,
+    "before": [
+     "return 0"
+    ],
+    "after": [
+     "return 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [
+      "test_recover_stale_running_repeated_calls_return_zero"
+     ],
+     "types/2": [
+      "test_repeated_calls_on_empty_store_recover_nothing"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 405,
+    "before": [
+     "if job.status != JobStatus.RUNNING:"
+    ],
+    "after": [
+     "if job.status == JobStatus.RUNNING:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 415,
+    "before": [
+     "recovered += 1"
+    ],
+    "after": [
+     "recovered -= 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 415,
+    "before": [
+     "recovered += 1"
+    ],
+    "after": [
+     "recovered += 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 4
+ },
+ {
+  "function": "src.scheduling.triggers.trigger_interval_ms",
+  "sets": {
+   "old/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 362,
+    "before": [
+     "if spec == ONCE_SPEC:"
+    ],
+    "after": [
+     "if spec != ONCE_SPEC:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_positive_interval_falls_back_to_default[interval:-1]",
+      "test_non_positive_interval_falls_back_to_default[interval:-60000]",
+      "test_non_positive_interval_falls_back_to_default[interval:0]",
+      "test_once_has_no_recurrence",
+      "test_other_non_empty_spec_falls_back_to_default[*/5 * * * *]"
+     ],
+     "old/2": [
+      "test_invalid_interval_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_falls_back_to_default[interval:-60000]",
+      "test_invalid_interval_falls_back_to_default[interval:0]",
+      "test_invalid_interval_falls_back_to_default[interval:1.5]",
+      "test_invalid_interval_falls_back_to_default[interval:10s]"
+     ],
+     "types/1": [
+      "test_invalid_interval_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_falls_back_to_default[interval:-5000]",
+      "test_invalid_interval_falls_back_to_default[interval:0]",
+      "test_invalid_interval_falls_back_to_default[interval:1.5]",
+      "test_invalid_interval_falls_back_to_default[interval:10s]"
+     ],
+     "types/2": [
+      "test_invalid_interval_value_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_value_falls_back_to_default[interval:-60000]",
+      "test_invalid_interval_value_falls_back_to_default[interval:0]",
+      "test_invalid_interval_value_falls_back_to_default[interval:1.5]",
+      "test_invalid_interval_value_falls_back_to_default[interval:10s]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 365,
+    "before": [
+     "raw = spec.split(':', 1)[1].strip()"
+    ],
+    "after": [
+     "raw = spec.split(':', 2)[1].strip()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_unparseable_interval_falls_back_to_default[interval:10:20]"
+     ],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 370,
+    "before": [
+     "return ms if ms > 0 else DEFAULT_TRIGGER_INTERVAL_MS"
+    ],
+    "after": [
+     "return ms if not ms > 0 else DEFAULT_TRIGGER_INTERVAL_MS"
+    ],
+    "caught": {
+     "old/1": [
+      "test_non_positive_interval_falls_back_to_default[interval:-1]",
+      "test_non_positive_interval_falls_back_to_default[interval:-60000]",
+      "test_non_positive_interval_falls_back_to_default[interval:0]",
+      "test_positive_integer_interval_is_returned[interval:1-1]",
+      "test_positive_integer_interval_is_returned[interval:1000-1000]"
+     ],
+     "old/2": [
+      "test_invalid_interval_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_falls_back_to_default[interval:-60000]",
+      "test_invalid_interval_falls_back_to_default[interval:0]",
+      "test_positive_integer_interval_is_returned_in_ms[interval:1-1]",
+      "test_positive_integer_interval_is_returned_in_ms[interval:1000-1000]"
+     ],
+     "types/1": [
+      "test_invalid_interval_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_falls_back_to_default[interval:-5000]",
+      "test_invalid_interval_falls_back_to_default[interval:0]",
+      "test_positive_integer_interval_is_returned[interval:1-1]",
+      "test_positive_integer_interval_is_returned[interval:1234-1234]"
+     ],
+     "types/2": [
+      "test_invalid_interval_value_falls_back_to_default[interval:-1]",
+      "test_invalid_interval_value_falls_back_to_default[interval:-60000]",
+      "test_invalid_interval_value_falls_back_to_default[interval:0]",
+      "test_positive_integer_interval_is_returned_in_ms[interval:1-1]",
+      "test_positive_integer_interval_is_returned_in_ms[interval:1000-1000]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 370,
+    "before": [
+     "return ms if ms > 0 else DEFAULT_TRIGGER_INTERVAL_MS"
+    ],
+    "after": [
+     "return ms if ms > 1 else DEFAULT_TRIGGER_INTERVAL_MS"
+    ],
+    "caught": {
+     "old/1": [
+      "test_positive_integer_interval_is_returned[interval:1-1]"
+     ],
+     "old/2": [
+      "test_positive_integer_interval_is_returned_in_ms[interval:1-1]"
+     ],
+     "types/1": [
+      "test_positive_integer_interval_is_returned[interval:1-1]"
+     ],
+     "types/2": [
+      "test_positive_integer_interval_is_returned_in_ms[interval:1-1]"
+     ]
+    }
+   }
+  ],
+  "pass": 22
+ },
+ {
+  "function": "src.session.context_budget.parse_context_limit",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 16,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 10,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 157,
+    "before": [
+     "if not match:"
+    ],
+    "after": [
+     "if not not match:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_limit_below_1000_returns_none[1]",
+      "test_limit_below_1000_returns_none[512]",
+      "test_limit_below_1000_returns_none[999]",
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_large_limit_with_completion_breakdown"
+     ],
+     "old/2": [
+      "test_limit_below_1000_returns_none[1]",
+      "test_limit_below_1000_returns_none[512]",
+      "test_limit_below_1000_returns_none[999]",
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_message_returns_stated_limit_not_request_size"
+     ],
+     "types/1": [
+      "test_limit_below_1000_returns_none[1]",
+      "test_limit_below_1000_returns_none[512]",
+      "test_limit_below_1000_returns_none[999]",
+      "test_limit_of_exactly_1000_is_returned",
+      "test_reads_stated_maximum_context_length[128000-130532]"
+     ],
+     "types/2": [
+      "test_limit_below_one_thousand_gives_none[512]",
+      "test_limit_below_one_thousand_gives_none[999]",
+      "test_limit_of_exactly_one_thousand_is_returned",
+      "test_reads_stated_maximum_context_length[1048576-1100000]",
+      "test_reads_stated_maximum_context_length[128000-130532]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 159,
+    "before": [
+     "value = int(match.group(1).replace(',', ''))"
+    ],
+    "after": [
+     "value = int(match.group(2).replace(',', ''))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_large_limit_with_completion_breakdown",
+      "test_openai_style_maximum_context_length",
+      "test_return_type_is_int"
+     ],
+     "old/2": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_message_returns_stated_limit_not_request_size",
+      "test_openai_style_message_with_completion_breakdown",
+      "test_result_is_an_int",
+      "test_various_stated_limits_are_returned[1048576]"
+     ],
+     "types/1": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_reads_stated_maximum_context_length[128000-130532]",
+      "test_reads_stated_maximum_context_length[4097-5000]",
+      "test_reads_stated_maximum_context_length[8192-9000]"
+     ],
+     "types/2": [
+      "test_limit_of_exactly_one_thousand_is_returned",
+      "test_reads_stated_maximum_context_length[1048576-1100000]",
+      "test_reads_stated_maximum_context_length[128000-130532]",
+      "test_reads_stated_maximum_context_length[4097-5000]",
+      "test_reads_stated_maximum_context_length[8192-9000]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 160,
+    "before": [
+     "return value if value >= 1000 else None"
+    ],
+    "after": [
+     "return value if not value >= 1000 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_large_limit_with_completion_breakdown",
+      "test_openai_style_maximum_context_length",
+      "test_return_type_is_int"
+     ],
+     "old/2": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_openai_style_message_returns_stated_limit_not_request_size",
+      "test_openai_style_message_with_completion_breakdown",
+      "test_result_is_an_int",
+      "test_various_stated_limits_are_returned[1048576]"
+     ],
+     "types/1": [
+      "test_limit_of_exactly_1000_is_returned",
+      "test_reads_stated_maximum_context_length[128000-130532]",
+      "test_reads_stated_maximum_context_length[4097-5000]",
+      "test_reads_stated_maximum_context_length[8192-9000]"
+     ],
+     "types/2": [
+      "test_limit_of_exactly_one_thousand_is_returned",
+      "test_reads_stated_maximum_context_length[1048576-1100000]",
+      "test_reads_stated_maximum_context_length[128000-130532]",
+      "test_reads_stated_maximum_context_length[4097-5000]",
+      "test_reads_stated_maximum_context_length[8192-9000]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 160,
+    "before": [
+     "return value if value >= 1000 else None"
+    ],
+    "after": [
+     "return value if value > 1000 else None"
+    ],
+    "caught": {
+     "old/1": [
+      "test_limit_of_exactly_1000_is_returned"
+     ],
+     "old/2": [
+      "test_limit_of_exactly_1000_is_returned"
+     ],
+     "types/1": [
+      "test_limit_of_exactly_1000_is_returned"
+     ],
+     "types/2": [
+      "test_limit_of_exactly_one_thousand_is_returned"
+     ]
+    }
+   }
+  ],
+  "pass": 15
+ },
+ {
+  "function": "src.tools._result_paging.clamp_limit",
+  "sets": {
+   "old/1": {
+    "pass": 27,
+    "of": 30,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 28,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 27,
+    "of": 31,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 20,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "min and max",
+    "line": 116,
+    "before": [
+     "return max(1, min(count, maximum))"
+    ],
+    "after": [
+     "return min(1, min(count, maximum))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_in_range_value_is_returned_unchanged[2-2]",
+      "test_in_range_value_is_returned_unchanged[37-37]",
+      "test_in_range_value_is_returned_unchanged[99-99]",
+      "test_numpy_integer_is_treated_as_numeric",
+      "test_range_endpoints_are_inclusive[100-100]"
+     ],
+     "old/2": [
+      "test_in_range_value_is_returned[100-100]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]",
+      "test_numpy_integers_are_bounded[value0-7]"
+     ],
+     "types/1": [
+      "test_in_range_value_is_returned[100-100]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]",
+      "test_numpy_integers_are_bounded[value0-7]"
+     ],
+     "types/2": [
+      "test_in_range_value_is_returned[100-100]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]",
+      "test_numpy_integer"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 116,
+    "before": [
+     "return max(1, min(count, maximum))"
+    ],
+    "after": [
+     "return max(2, min(count, maximum))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_cap_of_one_always_gives_one",
+      "test_range_endpoints_are_inclusive[1-1]",
+      "test_value_below_one_is_raised_to_one[-1]",
+      "test_value_below_one_is_raised_to_one[-500]",
+      "test_value_below_one_is_raised_to_one[0]"
+     ],
+     "old/2": [
+      "test_cap_of_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_numpy_integers_are_bounded[value2-1]",
+      "test_value_below_one_is_raised_to_one[-1-1]",
+      "test_value_below_one_is_raised_to_one[-500-1]"
+     ],
+     "types/1": [
+      "test_cap_of_one_always_gives_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_numpy_integers_are_bounded[value2-1]",
+      "test_value_below_one_is_raised_to_one[-1]",
+      "test_value_below_one_is_raised_to_one[-500]"
+     ],
+     "types/2": [
+      "test_cap_of_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_value_below_one_is_raised_to_one[-1-1]",
+      "test_value_below_one_is_raised_to_one[-500-1]",
+      "test_value_below_one_is_raised_to_one[0-1]"
+     ]
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 116,
+    "before": [
+     "return max(1, min(count, maximum))"
+    ],
+    "after": [
+     "return max(1, max(count, maximum))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_cap_of_one_always_gives_one",
+      "test_in_range_value_is_returned_unchanged[2-2]",
+      "test_in_range_value_is_returned_unchanged[37-37]",
+      "test_in_range_value_is_returned_unchanged[99-99]",
+      "test_numpy_integer_is_treated_as_numeric"
+     ],
+     "old/2": [
+      "test_cap_of_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]"
+     ],
+     "types/1": [
+      "test_cap_of_one_always_gives_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]"
+     ],
+     "types/2": [
+      "test_cap_of_one",
+      "test_in_range_value_is_returned[1-1]",
+      "test_in_range_value_is_returned[2-2]",
+      "test_in_range_value_is_returned[37-37]",
+      "test_in_range_value_is_returned[99-99]"
+     ]
+    }
+   }
+  ],
+  "pass": 27
+ },
+ {
+  "function": "src.trading.connectors.robinhood.mcp.funding_ceiling",
+  "sets": {
+   "old/1": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 3,
+    "of": 3,
+    "error": ""
+   },
+   "types/1": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   },
+   "types/2": {
+    "pass": 2,
+    "of": 2,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 548,
+    "before": [
+     "if any((not math.isfinite(limit) or limit <= 0 for limit in limits)):"
+    ],
+    "after": [
+     "if any((not math.isfinite(limit) and limit <= 0 for limit in limits)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 548,
+    "before": [
+     "if any((not math.isfinite(limit) or limit <= 0 for limit in limits)):"
+    ],
+    "after": [
+     "if any((not math.isfinite(limit) or limit < 0 for limit in limits)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 548,
+    "before": [
+     "if any((not math.isfinite(limit) or limit <= 0 for limit in limits)):"
+    ],
+    "after": [
+     "if any((not math.isfinite(limit) or limit <= 1 for limit in limits)):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   },
+   {
+    "kind": "min and max",
+    "line": 550,
+    "before": [
+     "return min(limits)"
+    ],
+    "after": [
+     "return max(limits)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "types/1": [],
+     "types/2": []
+    }
+   }
+  ],
+  "pass": 3
+ }
+]

@@ -1,0 +1,6 @@
+5 agree, 0 disagree (tests saved in T/onw/old/backend.cli.background.stop/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/background.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not stated; which value is returned when the server is stopped, when none is running, and when it does not stop within the wait?
+  - "except as a boot service" does not say what happens then; should stop() leave the service running and return nonzero, or return 0 and only report it?

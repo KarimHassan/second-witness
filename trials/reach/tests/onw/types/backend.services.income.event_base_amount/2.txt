@@ -1,0 +1,22 @@
+4 agree, 5 disagree (tests saved in T/onw/types/backend.services.income.event_base_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/income.py
+
+  test_changed_base_recomputes_net_at_current_rate
+    assert 0.0 == 85.0 ± 8.5e-05
+
+  test_changed_base_to_native_currency_returns_native_net
+    assert 0.0 == 85.0 ± 8.5e-05
+
+  test_unstamped_row_recomputes_instead_of_using_stored_amount
+    assert 0.0 == 85.0 ± 8.5e-05
+
+  test_legacy_row_without_stamp_or_stored_amount_recomputes
+    assert 0.0 == 210.0 ± 2.1e-04
+
+  test_recomputed_amount_is_net_of_zero_tax
+    assert np.False_
+    np.False_ = <function isclose at 0x105812330>(0.0, 80.0) + where <function isclose at 0x105812330> = np.isclose
+
+The author said this is not settled by what it was given:
+  - the format and quoting direction of `rates` are not stated; is each value base units per foreign unit or foreign units per base unit, and how are the keys formed?
+  - the meaning of an omitted `base` is not stated; which currency is the "current base" when `base` is None?

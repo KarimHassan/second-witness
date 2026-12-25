@@ -1,0 +1,9 @@
+23 agree, 1 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.preferred_return_amount/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_empty_series_without_as_of_raises
+    Failed: DID NOT RAISE ValueError
+
+The author said this is not settled by what it was given:
+  - effect of distributions on the hurdle. Do earlier distributions reduce the accruing capital or the preferred return still owed, and in what order?
+  - the values of DEFAULT_PREFERRED_COMPOUNDING and DEFAULT_DAYS_PER_YEAR are not given. Which convention and day basis apply when they are omitted?

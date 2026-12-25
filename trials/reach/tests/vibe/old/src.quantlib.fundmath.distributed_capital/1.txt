@@ -1,0 +1,32 @@
+3 agree, 9 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.distributed_capital/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_sums_distributions_and_ignores_other_kinds
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_every_default_kind_is_counted
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_returns_positive_float
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_no_distributions_returns_zero
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_reversal_is_netted_against_distributions
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_net_outflow_raises_value_error
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_custom_kinds_replace_default
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_custom_kinds_accepts_one_shot_iterable
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+  test_many_small_distributions
+    RuntimeError: test setup could not build CashFlowSeries: ['TypeError("CashFlow.__init__() missing 1 required positional argument: \'currency\'")', 'TypeError("CashFlowSeries.__init__() got an unexpected keyword argument \'dates\'")']
+
+The author said this is not settled by what it was given:
+  - the sign of an outflow is not stated (these tests take negative as money paid by the investor); which sign does CashFlowSeries use for distributions?

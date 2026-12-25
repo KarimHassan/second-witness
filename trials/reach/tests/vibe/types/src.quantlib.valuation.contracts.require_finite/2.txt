@@ -1,0 +1,5 @@
+24 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.valuation.contracts.require_finite/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/valuation/contracts.py
+
+The author said this is not settled by what it was given:
+  - numeric strings and booleans (e.g. "1.5", True) could be converted or refused; should they count as finite numbers?

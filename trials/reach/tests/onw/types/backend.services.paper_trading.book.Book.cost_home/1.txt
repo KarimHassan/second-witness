@@ -1,0 +1,8 @@
+5 agree, 0 disagree (tests saved in T/onw/types/backend.services.paper_trading.book.Book.cost_home/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/book.py
+
+4 were skipped, so they say nothing: test_each_lot_uses_its_own_stamped_rate, test_unstamped_lot_uses_current_rate, test_unstamped_lot_without_current_rate_returns_none, test_home_cost_includes_fees
+
+The author said this is not settled by what it was given:
+  - the keys of a lot dict (quantity, price or cost, fees, stamped rate) are not given; which keys and units does a lot use?
+  - the direction of the exchange rate is not stated; is it home units per cost-currency unit (multiply) or the inverse (divide)?

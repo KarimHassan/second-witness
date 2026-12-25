@@ -1,0 +1,7 @@
+4 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.distributed_capital/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+10 could not make the CashFlow to call the function with, so they most likely say nothing: TypeError: CashFlow.__init__() missing 1 required positional argument: 'currency' (test_single_distribution, test_multiple_distributions_are_summed, test_every_default_kind_is_counted)
+
+The author said this is not settled by what it was given:
+  - the documentation does not say which sign of a cash flow amount is an outflow (these tests assume negative), so is a positive amount money paid to the investor?

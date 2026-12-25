@@ -1,0 +1,5 @@
+11 agree, 1 disagree (tests saved in T/onw/types/backend.services.equity_previews.vest_gross_gain/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/equity_previews.py
+
+  test_fractional_units_and_prices
+    assert 315.62 == 315.625 ± 3.2e-04

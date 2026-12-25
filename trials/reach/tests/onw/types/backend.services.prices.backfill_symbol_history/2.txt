@@ -1,0 +1,5 @@
+33 agree, 0 disagree (tests saved in T/onw/types/backend.services.prices.backfill_symbol_history/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/prices.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the successful return value is unstated; does it count all closes fetched or only newly stored ones (so that an identical second run returns 0)?

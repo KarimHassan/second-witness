@@ -1,0 +1,20 @@
+9 agree, 5 disagree (tests saved in T/onw/old/backend.services.actual_sync.compat.migration_number/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/actual_sync/compat.py
+
+  test_returns_leading_number_of_actual_migration_name[1548957970627_remove-db-version.sql-1548957970627]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_returns_leading_number_of_actual_migration_name[1632571489012_remove_cache.js-1632571489012]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_returns_leading_number_of_actual_migration_name[1722804019000_create_dashboard_table.sql-1722804019000]
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_large_timestamp_is_exact
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+  test_distinct_files_keep_their_order
+    backend.core.errors.ExternalServiceError: This budget needs a change this app doesn't recognise. Open it in Actual and use Settings, Reset sync, then try again.
+
+The author said this is not settled by what it was given:
+  - "the shape Actual uses" is not defined, so which digit counts, name characters and extensions are accepted?

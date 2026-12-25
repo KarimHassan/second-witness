@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.var_backtest.violation_indicator/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/var_backtest.py
+
+The author said this is not settled by what it was given:
+  - When returns and VaR are Series with different or reordered indexes, should they be matched by label, matched by position, or rejected?
+  - When a return or VaR forecast is NaN (a missing day), should that day be dropped, reported as no breach, or raise an error?

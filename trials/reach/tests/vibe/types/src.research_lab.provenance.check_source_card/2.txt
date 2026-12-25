@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/types/src.research_lab.provenance.check_source_card/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/research_lab/provenance.py
+
+The author said this is not settled by what it was given:
+  - the card's file name, format and way of declaring files are not given; what exact layout must a valid source directory have?
+  - the digest algorithm and the bytes it covers are not given; how is `expected` computed from the original card?

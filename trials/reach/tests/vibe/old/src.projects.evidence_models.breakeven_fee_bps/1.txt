@@ -1,0 +1,5 @@
+27 agree, 0 disagree (tests saved in T/vibe/old/src.projects.evidence_models.breakeven_fee_bps/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/evidence_models.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the formula is called an "identity" for the breakeven fee, I would expect "first-order approximation" (or a stated exponential fee model), because a proportional fee f per side breaks even at (1+gross_return)*(1-position_size*f)^(2*trades) = 1, which differs from ln(1+gross_return)/(2*trades*position_size).

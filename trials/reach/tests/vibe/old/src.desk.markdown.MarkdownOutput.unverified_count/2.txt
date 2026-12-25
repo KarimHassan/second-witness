@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.desk.markdown.MarkdownOutput.unverified_count/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/desk/markdown.py
+
+The author said this is not settled by what it was given:
+  - MarkdownParagraph's construction and how it marks unsupported figures and unavailable citations are not given; which fields should tests populate?
+  - a citation that is unavailable in several places could be counted once or per occurrence; does the count refer to distinct citations or to every appearance?

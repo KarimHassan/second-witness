@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.var_backtest.violation_indicator/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/var_backtest.py
+
+The author said this is not settled by what it was given:
+  - pandas inputs with different or reordered indexes: should they be matched by label, matched by position, or rejected?
+  - missing values (NaN) in returns or VaR: should the day be dropped, flagged False, or raise an error?

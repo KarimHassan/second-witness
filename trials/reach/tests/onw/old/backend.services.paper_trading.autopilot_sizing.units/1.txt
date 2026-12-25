@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in T/onw/old/backend.services.paper_trading.autopilot_sizing.units/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/autopilot_sizing.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives six decimals for fractional units but no rounding direction; should the seventh decimal be truncated (never costing more than `amount`) or rounded to nearest?

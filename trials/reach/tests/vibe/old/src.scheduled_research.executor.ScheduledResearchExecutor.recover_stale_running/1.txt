@@ -1,0 +1,41 @@
+0 agree, 12 disagree (tests saved in T/vibe/old/src.scheduled_research.executor.ScheduledResearchExecutor.recover_stale_running/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduled_research/executor.py
+
+  test_single_running_job_is_reset
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_every_running_job_is_reset
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_non_running_job_is_left_alone[pending]
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_non_running_job_is_left_alone[completed]
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_non_running_job_is_left_alone[failed]
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_non_running_job_is_left_alone[cancelled]
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_non_running_job_is_left_alone[expired]
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_mixed_store_resets_only_running_jobs
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_job_running_after_recovery_is_treated_as_live
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_first_call_with_nothing_stale_still_counts_as_the_one_run
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_new_executor_instance_recovers_again
+    AttributeError: 'list' object has no attribute 'values'
+
+  test_tick_does_not_rerun_recovery_after_explicit_call
+    AttributeError: 'list' object has no attribute 'values'
+
+The author said this is not settled by what it was given:
+  - the documentation says stale jobs are "reset" but names no target status or says what happens to their retry count and next run time; which values should a recovered job have?

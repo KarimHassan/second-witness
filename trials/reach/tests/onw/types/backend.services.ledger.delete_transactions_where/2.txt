@@ -1,0 +1,27 @@
+3 agree, 5 disagree (tests saved in T/onw/types/backend.services.ledger.delete_transactions_where/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/ledger.py
+
+  test_unresolvable_category_raises_validation_error
+    AssertionError: assert 'OperationalError' == 'ValidationError'
+
+  test_unmatched_batch_id_returns_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_unmatched_account_id_returns_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_combined_filters_with_unmatched_batch_return_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_no_match_reports_no_released_links
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+The author thinks this is stated wrongly. Check it first:
+  - "called with none, this would match (and wipe) every non-deleted transaction", I would expect "every non-deleted transaction except Starting Balance rows", because the guards say those rows are always spared.
+
+The author said this is not settled by what it was given:
+  - The return type is int but the quantity is not defined. Is it the number of transactions newly soft-deleted, excluding spared Starting Balance rows and released links?

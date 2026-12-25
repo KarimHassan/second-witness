@@ -1,0 +1,17 @@
+1 agree, 3 disagree (tests saved in T/onw/old/backend.services.tool_permissions.revoke_allowed_tools/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/tool_permissions.py
+
+  test_connector_without_rows_drops_nothing
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_return_value_is_an_integer_count
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_repeated_revocation_drops_nothing
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+The author said this is not settled by what it was given:
+  - no API for seeding or reading permission rows is given, so which functions should tests use to create each level and confirm that only `always_allow` rows are removed for the chosen connector?

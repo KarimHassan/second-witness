@@ -1,0 +1,46 @@
+0 agree, 13 disagree (tests saved in T/onw/types/backend.services.actual_sync.available.to_budget/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/actual_sync/available.py
+
+  test_income_less_assigned
+    AssertionError: assert -30000 == 70000
+
+  test_assigning_more_than_income_is_negative
+    AssertionError: assert -25000 == -15000
+
+  test_assigned_is_summed_over_envelopes
+    AssertionError: assert -55000 == 45000
+
+  test_leftover_rolls_into_next_month
+    AssertionError: assert -40000 == 110000
+
+  test_later_months_do_not_affect_earlier_month
+    AssertionError: assert 0 == 100000
+
+  test_overspending_without_carryover_is_deducted_next_month
+    AssertionError: assert -25000 == 75000
+
+  test_overspending_is_not_deducted_in_its_own_month
+    AssertionError: assert -20000 == 80000
+
+  test_overspending_with_carryover_is_not_deducted
+    AssertionError: assert -20000 == 80000
+
+  test_positive_envelope_balance_is_not_returned_to_budget
+    AssertionError: assert -20000 == 80000
+
+  test_current_hold_is_deducted
+    AssertionError: assert 0 == 70000
+
+  test_earlier_hold_comes_back
+    AssertionError: assert 0 == 100000
+
+  test_only_this_months_hold_counts
+    AssertionError: assert 0 == 140000
+
+  test_tracking_budget_returns_none
+    AssertionError: assert 0 is None
+    0 = to_budget({'budget_type': 'tracking', 'months': [{'month ... , 'budgeted': 0, 'activity': 0, ...}]}, '2026-01')
+
+The author said this is not settled by what it was given:
+  - the keys and layout of `plan` (months, income, assigned, envelope balance, carryover, hold, budget type) are not documented; what exact structure does the function accept?
+  - the result for a month absent from the plan is not stated; should it be computed from earlier months, be None, or be an error?

@@ -1,0 +1,50 @@
+0 agree, 11 disagree (tests saved in T/onw/types/backend.db.email_snapshot_store.EmailSnapshotStore.prune_unreferenced/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/email_snapshot_store.py
+
+  test_keeps_only_the_newest_unreferenced_rows[0]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_keeps_only_the_newest_unreferenced_rows[1]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_keeps_only_the_newest_unreferenced_rows[3]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_keeps_only_the_newest_unreferenced_rows[4]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_removes_nothing_when_keep_covers_all_rows[3]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_removes_nothing_when_keep_covers_all_rows[10]
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_referenced_rows_survive_keep_zero
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_old_referenced_rows_are_never_touched
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_second_prune_removes_nothing
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_restash_does_not_make_a_row_newer
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+  test_bulk_delete_commits_once
+    sqlite3.OperationalError: no such table: email_snapshots
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: email_snapshots
+
+The author said this is not settled by what it was given:
+  - whether referenced rows newer than unreferenced ones use up places in `keep`; is "the most recent keep" counted over unreferenced rows only or over all rows?
+  - who sets `stashed_at` (these tests supply only message_id and assume stash records the time); does stash assign it, or must the caller provide it, and in what type?

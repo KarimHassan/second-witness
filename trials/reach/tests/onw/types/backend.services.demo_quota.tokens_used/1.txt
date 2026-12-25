@@ -1,0 +1,5 @@
+4 agree, 0 disagree (tests saved in T/onw/types/backend.services.demo_quota.tokens_used/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/demo_quota.py
+
+The author said this is not settled by what it was given:
+  - "Tokens consumed" does not define what is counted; should it include input tokens, output tokens or both, and do tokens reserved for unfinished or failed requests count?

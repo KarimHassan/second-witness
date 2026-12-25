@@ -1,0 +1,6 @@
+23 agree, 0 disagree (tests saved in T/onw/types/backend.services.positions.coerce_cost/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/positions.py
+
+The author said this is not settled by what it was given:
+  - negative cost is not covered by "0/blank"; should a negative value be returned as is, treated as unknown (None), or rejected?
+  - NaN is a common marker for an empty cell; does it count as "blank" and return None?

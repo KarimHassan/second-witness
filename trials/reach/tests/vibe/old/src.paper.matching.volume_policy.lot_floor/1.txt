@@ -1,0 +1,8 @@
+29 agree, 1 disagree (tests saved in T/vibe/old/src.paper.matching.volume_policy.lot_floor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/paper/matching/volume_policy.py
+
+  test_fraction_quantity_is_floored
+    ValueError: qty must be a number, got Fraction(599, 2)
+
+The author said this is not settled by what it was given:
+  - negative quantities: should -150 with lot 100 give -200 (mathematical floor), -100 (floor the size, keep the sign), 0, or be rejected?

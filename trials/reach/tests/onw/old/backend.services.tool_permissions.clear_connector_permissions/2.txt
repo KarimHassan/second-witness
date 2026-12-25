@@ -1,0 +1,30 @@
+0 agree, 7 disagree (tests saved in T/onw/old/backend.services.tool_permissions.clear_connector_permissions/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/tool_permissions.py
+
+  test_unknown_connector_drops_no_rows
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_return_value_is_an_integer_count
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_repeated_clear_of_unknown_connector_stays_zero
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_unknown_ids_of_various_spellings_drop_no_rows[plain]
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_unknown_ids_of_various_spellings_drop_no_rows[with space]
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_unknown_ids_of_various_spellings_drop_no_rows[with-dash_and.dot]
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_unknown_ids_of_various_spellings_drop_no_rows[\xfcn\xefcode]
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions

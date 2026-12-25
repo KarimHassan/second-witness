@@ -1,0 +1,20 @@
+4 agree, 4 disagree (tests saved in T/onw/old/backend.services.ledger.delete_transactions_where/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/ledger.py
+
+  test_unresolvable_category_is_refused
+    AssertionError: assert 'OperationalError' == 'ValidationError'
+
+  test_unresolvable_category_is_refused_with_other_filters
+    AssertionError: assert 'OperationalError' == 'ValidationError'
+
+  test_no_matching_rows_returns_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_no_matching_rows_with_meta_out_returns_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+The author said this is not settled by what it was given:
+  - When batch_id is combined with other filters, only part of an import may be deleted; should that still count as a rollback that keeps identities unremembered and links unreleased?
+  - The form of meta_out["released_links"] is not stated; is it a count or a collection of links, and is the key present when nothing was released?

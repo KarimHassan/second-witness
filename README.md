@@ -133,7 +133,8 @@ both kinds in one list.
 version 0.9.0 that code, and the function it calls, runs protected: it cannot open a
 connection, start another program, or write, move or delete anything outside a temporary
 folder. A test that tries is stopped, and is listed apart from the disagreements. If a function needs
-one of these, `--unprotected` lifts all of them.
+one of these, `--unprotected` lifts all of them. The home folder is an empty one, so a function that reads
+a file of yours there will not find it.
 
 The protection watches what Python does, so a library written in C can get around it. On
 macOS the system's own sandbox is added, which holds for that too, unless the tool already
@@ -143,7 +144,7 @@ results with it and without.
 
 ### Check: the functions you have just changed
 
-From version 0.6.0; this describes 0.10.1. In a git repository, before you commit:
+From version 0.6.0; this describes 0.11.0. In a git repository, before you commit:
 
 ```bash
 secondwitness check --model claude-sonnet-5-6
@@ -164,7 +165,11 @@ secondwitness check mypackage/metrics.py::sharpe_ratio
 
 `FILE.py::Class` and `FILE.py::Class.method` work too, and `witness` takes `Class.method`. For a
 method the author sees the class from outside: its documentation, its `__init__` or its fields, and
-the first line on each other public method. No code is shown.
+the first line on each other public method. If a function takes or returns objects of the package's own
+classes, it sees in the same way how those are made. No code is shown.
+
+A test that cannot make such an object is shown in a line of its own, "could not make the X to call the
+function with", because it most likely says nothing about the function. It can be settled like any other point.
 
 Disagreements come first, then what looks wrong in the documentation. What the documentation
 leaves open is only counted, and `--questions` shows it. It stops before the first call if more than 10 are needed (`--most`).
@@ -229,8 +234,10 @@ documentation does not rule out. Clear documentation is what the tool lives on.
 
 On a second application, [an energy planner](trials/properties/README.md), it did much worse: 31 % of all
 planted mistakes, against 60 % on the first. Many functions there take large objects
-that cannot be built from the signature and the documentation. Two changes meant to help gave too little or too many false alarms, and were
-dropped. Expect most from functions that take numbers, arrays and tables.
+that cannot be built from the signature and the documentation. Showing the author how the package's own objects are made is meant to help
+with that. In [a trial on two more applications](trials/reach/README.md) it passed its rule by the narrowest margin.
+The same trial shows what to expect: 44 to 47 % of the planted mistakes were caught, and about one set of tests in five
+had a false alarm. Expect most from functions that take numbers, arrays and tables.
 
 It does not see async functions, functions without documentation, methods of a class whose
 `__init__` is in another file, or a change in another file. A method that needs a database or a

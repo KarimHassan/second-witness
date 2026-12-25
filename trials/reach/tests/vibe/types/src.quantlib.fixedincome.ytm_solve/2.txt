@@ -1,0 +1,5 @@
+36 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fixedincome.ytm_solve/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives neither the value of DEFAULT_COMPOUNDING nor a discounting formula for each convention, so no nonzero yield is checked numerically; what are they?

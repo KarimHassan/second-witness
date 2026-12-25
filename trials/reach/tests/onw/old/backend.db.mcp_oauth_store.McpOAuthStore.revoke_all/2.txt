@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in T/onw/old/backend.db.mcp_oauth_store.McpOAuthStore.revoke_all/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/mcp_oauth_store.py
+
+5 could not run, so they say nothing: test_revoke_all_with_nothing_returns_zero, test_revoke_all_returns_an_int, test_revoke_all_repeated_calls_are_safe, test_revoke_all_accepts_caller_connection, test_revoke_all_leaves_no_live_or_connected_grants
+
+The author said this is not settled by what it was given:
+  - the returned int could count revoked grants or deleted tokens (or both); which does revoke_all return?

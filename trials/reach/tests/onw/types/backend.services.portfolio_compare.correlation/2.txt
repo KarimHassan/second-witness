@@ -1,0 +1,20 @@
+3 agree, 5 disagree (tests saved in T/onw/types/backend.services.portfolio_compare.correlation/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/portfolio_compare.py
+
+  test_identical_lines_have_correlation_one
+    assert None == 1.0 ± 1.0e-06
+
+  test_scaled_line_has_correlation_one
+    assert None == 1.0 ± 1.0e-06
+
+  test_opposite_alternating_lines_have_correlation_minus_one
+    assert None == -1.0 ± 1.0e-06
+
+  test_weeks_only_one_line_has_are_ignored
+    assert None == -1.0 ± 1.0e-06
+
+  test_result_is_within_pearson_bounds
+    TypeError: '<=' not supported between instances of 'float' and 'NoneType'
+
+The author said this is not settled by what it was given:
+  - whether each float is already a weekly return or a line level (price or value), Are returns to be computed by the function, and if so are they simple or log returns?

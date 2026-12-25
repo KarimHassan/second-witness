@@ -1,0 +1,39 @@
+0 agree, 9 disagree (tests saved in T/onw/old/backend.db.mcp_oauth_store.McpOAuthStore.revoke_all/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/mcp_oauth_store.py
+
+  test_empty_database_returns_zero
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+  test_empty_database_with_caller_connection_returns_zero
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+  test_revokes_every_live_grant
+    RuntimeError: blocked SQL against a non-test database
+
+  test_revokes_live_grant_without_tokens
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+  test_deletes_every_token_including_several_per_grant
+    RuntimeError: blocked SQL against a non-test database
+
+  test_deletes_token_of_already_revoked_grant
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+  test_already_revoked_grant_is_left_as_it_was
+    RuntimeError: blocked SQL against a non-test database
+
+  test_caller_connection_applies_changes
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+  test_second_call_finds_nothing
+    sqlite3.OperationalError: no such table: mcp_oauth_pending
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mcp_oauth_pending
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not stated; does it count grants revoked, tokens deleted, or both together?
+  - "live" is not defined for expired grants; should an unrevoked but expired grant be revoked and counted?

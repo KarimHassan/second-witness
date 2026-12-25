@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/old/src.run_store.runtime.cancel_runs_for_session/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/run_store/runtime.py
+
+The author said this is not settled by what it was given:
+  - a run already signalled but still running may or may not be counted again; should a repeat call include it in the returned number?
+  - "runs a session started" may or may not include runs started by its child sessions or by other runs; should those descendants be signalled and counted?

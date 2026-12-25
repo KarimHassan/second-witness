@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in T/vibe/types/src.entities.cashflow.CashFlowSeries.total/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/entities/cashflow.py
+
+The author thinks this is stated wrongly. Check it first:
+  - include_valuations=True sums every valuation record, but I would expect only the terminal mark to count, because successive NAVs restate the same holding and adding them double counts it.
+  - including valuations is said to be "required when computing a fund's IRR", but I would expect IRR to use the individual dated flows, because a scalar total discards the dates IRR depends on.
+
+The author said this is not settled by what it was given:
+  - VALUATION_KINDS is named but only NAV is given as an example; which other kind labels are treated as valuation marks and excluded by default?

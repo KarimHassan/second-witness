@@ -1,0 +1,8 @@
+0 agree, 0 disagree (tests saved in T/onw/types/backend.db.notification_log_store.NotificationLogStore.count_signals/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/notification_log_store.py
+
+15 could not run, so they say nothing: test_empty_store_counts_zero, test_counts_all_without_filters, test_counts_matching_filters[filters0-3], test_counts_matching_filters[filters1-4], test_counts_matching_filters[filters2-3]
+
+The author said this is not settled by what it was given:
+  - the notification dict schema is not stated (these tests assume keys "id", "type", "ticker", "read"); which keys do the filters and mark_read use?
+  - ticker matching could be case-sensitive or case-insensitive; should ticker="aapl" match a stored "AAPL"?

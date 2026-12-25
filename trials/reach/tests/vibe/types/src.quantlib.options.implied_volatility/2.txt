@@ -1,0 +1,11 @@
+45 agree, 1 disagree (tests saved in T/vibe/types/src.quantlib.options.implied_volatility/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/options.py
+
+  test_bisection_fallback_after_newton_budget
+    assert nan == 0.7 ± 1.0e-05
+
+The author thinks this is stated wrongly. Check it first:
+  - the 20-day half-spot call is said to price identically to 16 decimals for sigma 0.05 to 0.60, but at sigma 0.60 (T=20/365, r=0) its time value is of order 1e-6, so the prices should differ around the sixth or seventh decimal.
+
+The author said this is not settled by what it was given:
+  - how flat is too flat: what vega threshold (absolute, or relative to tol or price) makes a quote unidentified and returns nan?

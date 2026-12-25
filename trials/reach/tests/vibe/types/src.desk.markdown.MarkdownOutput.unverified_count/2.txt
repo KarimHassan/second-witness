@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/vibe/types/src.desk.markdown.MarkdownOutput.unverified_count/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/desk/markdown.py
+
+The author said this is not settled by what it was given:
+  - The role strings for supported and proposed figures are not listed, so exclusion of supported figures is untested here; which roles count as "unsupported", including proposed figures and removed backtest figures?
+  - An unavailable citation ID may repeat within or across paragraphs; should the count include each occurrence or each distinct ID once?

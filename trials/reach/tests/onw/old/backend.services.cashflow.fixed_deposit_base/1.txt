@@ -1,0 +1,18 @@
+0 agree, 3 disagree (tests saved in T/onw/old/backend.services.cashflow.fixed_deposit_base/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/cashflow.py
+
+  test_returns_finite_float
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_repeated_calls_give_same_total
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_does_not_add_to_callers_transaction_list
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+The author said this is not settled by what it was given:
+  - the transaction fields, signs, opening balances and way of marking an account `fixed_deposit` are not given, so what exact records and arithmetic make up the sum, and where are accounts read from when `txns` is None?
+  - `base` is not defined, so is it the reporting currency code (and if so, how and at what date are other-currency deposits converted) or something else, such as a data location?

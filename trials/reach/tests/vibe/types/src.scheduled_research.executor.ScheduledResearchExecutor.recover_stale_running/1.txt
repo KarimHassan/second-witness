@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/types/src.scheduled_research.executor.ScheduledResearchExecutor.recover_stale_running/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduled_research/executor.py
+
+The author said this is not settled by what it was given:
+  - the return type is int but its meaning is not stated; does it count the jobs reset by this call, or something else?
+  - "reset" names no target state; which status, retry time and failure count should a recovered job have?

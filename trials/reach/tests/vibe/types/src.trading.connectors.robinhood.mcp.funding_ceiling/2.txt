@@ -1,0 +1,10 @@
+2 agree, 0 disagree (tests saved in T/vibe/types/src.trading.connectors.robinhood.mcp.funding_ceiling/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/trading/connectors/robinhood/mcp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary bounds by "both equity and unleveraged buying power" but Returns says "all three constraints", so I would expect the third to be named or the count to be two.
+  - Returns says "smallest positive balance", which suggests nonpositive balances are skipped, but Raises says a nonpositive input is an error, so "smallest balance, all required positive" would be consistent.
+
+The author said this is not settled by what it was given:
+  - the envelope layout is not given, so no return value could be tested; what are the exact field paths and value types of each input?
+  - the third constraint is unnamed; is it total buying power, a mandate amount, or something else?

@@ -1,0 +1,8 @@
+10 agree, 1 disagree (tests saved in T/vibe/types/src.session.context_budget.parse_context_limit/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/session/context_budget.py
+
+  test_reads_limit_when_request_size_comes_first
+    AssertionError: assert None == 200000
+
+The author said this is not settled by what it was given:
+  - the recognised error wordings and number formats are not listed; which provider phrasings must be parsed, and should forms such as "128,000" or "128k" be read?

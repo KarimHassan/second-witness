@@ -1,0 +1,56 @@
+0 agree, 16 disagree (tests saved in T/vibe/old/src.projects.store.ProjectStore.record_bench/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/projects/store.py
+
+  test_record_returns_row_id_and_result_is_listed
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_without_once_identical_results_are_both_appended
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_a_first_measurement
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_skips_identical_measurement
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_skips_same_launch_definition
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_ignores_run_directory
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_ignores_category
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_ignores_bench_type
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_different_window[train]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_stores_different_window[test]
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_once_is_scoped_to_the_idea
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_strategy_idea_is_accepted
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_missing_idea_raises_key_error
+    ValueError: not a valid idea id: 'no-such-idea'
+
+  test_hypothesis_idea_raises_value_error
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_unknown_bench_type_raises_value_error
+    AttributeError: 'Project' object has no attribute 'id'
+
+  test_recorded_result_survives_reopen_and_index_rebuild
+    AttributeError: 'Project' object has no attribute 'id'
+
+1 were skipped, so they say nothing: test_once_stores_different_metrics
+
+The author said this is not settled by what it was given:
+  - "same metrics" does not say how floats are compared; must they be exactly equal, or equal within a tolerance or rounding?
+  - it is unclear when a result is "unversioned"; if launch_sha256 is omitted, is it stored without a definition or stamped with the idea's current one?

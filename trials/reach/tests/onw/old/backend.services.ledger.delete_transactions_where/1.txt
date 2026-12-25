@@ -1,0 +1,24 @@
+3 agree, 5 disagree (tests saved in T/onw/old/backend.services.ledger.delete_transactions_where/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/ledger.py
+
+  test_unresolvable_category_raises_validation_error
+    AssertionError: assert 'ValidationError' in ['OperationalError', 'DatabaseError', 'DBAPIError', 'StatementError', 'SQLAlchemyError', 'HasDescriptionCode', ...]
+
+  test_unresolvable_category_is_refused_even_with_other_filters
+    AssertionError: assert 'ValidationError' in ['OperationalError', 'DatabaseError', 'DBAPIError', 'StatementError', 'SQLAlchemyError', 'HasDescriptionCode', ...]
+
+  test_unknown_batch_id_deletes_nothing
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_combined_filters_matching_no_row_return_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+  test_repeating_a_no_match_delete_still_returns_zero
+    sqlite3.OperationalError: no such table: accounts
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: accounts
+
+The author said this is not settled by what it was given:
+  - batch_id combined with other filters, such as a date range or category, could be a partial rollback or an ordinary rejection; should identities be remembered and links released then?
+  - the content of meta_out["released_links"] is undefined; is it a count or a list, and is the key set when nothing is released?

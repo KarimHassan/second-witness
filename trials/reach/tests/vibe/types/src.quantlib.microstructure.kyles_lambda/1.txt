@@ -1,0 +1,8 @@
+28 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.microstructure.kyles_lambda/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the through-origin slope bias is stated as alpha * mean(flow) / var(flow), I would expect alpha * mean(flow) / (var(flow) + mean(flow)^2), because that slope is sum(x*y) / sum(x^2).
+
+The author said this is not settled by what it was given:
+  - pandas Series with differing or reordered indexes could be paired by label or by position; which should the function use?

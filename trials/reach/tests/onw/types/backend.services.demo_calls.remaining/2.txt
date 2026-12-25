@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/onw/types/backend.services.demo_calls.remaining/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/demo_calls.py
+
+The author said this is not settled by what it was given:
+  - "off a demo" does not say what makes something a demo or how that is configured, so the live countdown, the finished-call case and the None case cannot be set up separately; is it a deployment-wide setting or a property of the room, and how is a call started?
+  - an unknown room off a demo matches both "None off a demo" and "0 once unknown"; which takes precedence?

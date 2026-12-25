@@ -1,0 +1,47 @@
+2 agree, 14 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.npv/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_zero_rate_is_sum_of_amounts
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_one_year_break_even
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_multiple_periods
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_fractional_year
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_negative_rate_above_minus_one
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_days_per_year_changes_year_fraction
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_present_value_is_at_earliest_date_regardless_of_input_order
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_flows_sharing_a_later_date_are_both_counted
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_omitted_keywords_match_documented_defaults
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_rate_at_or_below_minus_one_raises[-1.0]
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_rate_at_or_below_minus_one_raises[-1.5]
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_unknown_policy_raises
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_fewer_than_two_flows_raises
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+  test_all_flows_on_one_date_raises
+    RuntimeError: test setup: could not construct a CashFlowSeries
+
+The author said this is not settled by what it was given:
+  - VALUATION_POLICIES is referred to but not shown, so NAV handling is untested; which policies exist, and which NAV marks does each one include?

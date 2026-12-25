@@ -1,0 +1,5 @@
+17 agree, 1 disagree (tests saved in T/onw/old/backend.services.budget_engines.draft_signals.suggest_amount/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/budget_engines/draft_signals.py
+
+  test_zero_spend_months_are_history
+    assert 60.0 == 0.0 ± 1.0e-12

@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/onw/types/backend.services.untracked_holdings.total_now/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/untracked_holdings.py
+
+The author said this is not settled by what it was given:
+  - the band's total "read from net worth's own fold" has no stated source field or shape, so which part of ledger.net_worth(...)'s result should it equal for a given base?
+  - "None while the flag is off" does not identify the flag, so what is it called, how is it set, and what should be returned when it is on but the band holds nothing (0.0 or None)?

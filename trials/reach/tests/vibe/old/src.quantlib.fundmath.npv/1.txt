@@ -1,0 +1,14 @@
+3 agree, 2 disagree (tests saved in T/vibe/old/src.quantlib.fundmath.npv/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+  test_single_flow_raises
+    TypeError: CashFlow.__init__() missing 2 required positional arguments: 'kind' and 'currency'
+
+  test_all_flows_on_one_date_raises
+    TypeError: CashFlow.__init__() missing 2 required positional arguments: 'kind' and 'currency'
+
+15 could not make the CashFlow to call the function with, so they most likely say nothing: TypeError: CashFlow.__init__() missing 2 required positional arguments: 'kind' and 'currency' (test_zero_rate_is_sum_of_amounts, test_one_year_at_break_even_rate, test_two_years_compounds_annually)
+
+The author said this is not settled by what it was given:
+  - VALUATION_POLICIES and its NAV rules were not given; which NAV marks does each policy, including the default, count in the present value?
+  - DEFAULT_DAYS_PER_YEAR has no stated value; is the default day basis 365, 365.25 or something else?

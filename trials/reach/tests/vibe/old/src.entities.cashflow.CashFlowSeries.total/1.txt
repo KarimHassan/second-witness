@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in T/vibe/old/src.entities.cashflow.CashFlowSeries.total/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/entities/cashflow.py
+
+The author said this is not settled by what it was given:
+  - with NAV marks on several dates, `include_valuations=True` literally adds them all, but IRR "against terminal NAV" needs only the last; should earlier marks be included in the total?

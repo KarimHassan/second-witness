@@ -1,0 +1,6 @@
+1 agree, 0 disagree (tests saved in T/onw/old/backend.core.fx.allocated_leg_amount/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/core/fx.py
+
+The author said this is not settled by what it was given:
+  - the input schema is not given; which keys hold the transaction type, the from-leg amount and the to-leg amount, and which type values mean expense and income?
+  - only expense and income are assigned a leg; what should a transfer or any other transaction type return?

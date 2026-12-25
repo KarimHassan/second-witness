@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.attribution.BrinsonResult.total_effect/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/attribution.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the effects sum to `active_return` "exactly", I would expect equality only within rounding tolerance, because separately computed floating-point sums need not be bit-identical to R_p - R_b.

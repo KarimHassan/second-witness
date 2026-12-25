@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/vibe/types/src.research_lab.provenance.check_source_card/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/research_lab/provenance.py
+
+The author said this is not settled by what it was given:
+  - the card's filename, format and way of declaring files are not given, so the returned count and the changed or malformed cases are untested; what is the card's schema?
+  - the card digest's algorithm and input (raw bytes or canonical content) are not given, so no matching digest can be built; how is `expected` computed?

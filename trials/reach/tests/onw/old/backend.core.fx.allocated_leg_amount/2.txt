@@ -1,0 +1,6 @@
+1 agree, 0 disagree (tests saved in T/onw/old/backend.core.fx.allocated_leg_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/core/fx.py
+
+The author said this is not settled by what it was given:
+  - the input schema is not given; which keys and values identify expense vs income, and which keys hold the from-leg and to-leg native amounts?
+  - "native magnitude" does not say how legs are stored; can a leg amount be negative, and if so must the result be its absolute value?

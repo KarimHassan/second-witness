@@ -1,0 +1,10 @@
+2 agree, 1 disagree (tests saved in T/onw/types/backend.services.untracked_holdings.total_now/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/untracked_holdings.py
+
+  test_returns_none_or_a_finite_amount
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+The author said this is not settled by what it was given:
+  - "None while the flag is off" does not name the flag or say how it is set, so neither the off nor the on state can be set up; which flag is it?
+  - "The band's total" read from ledger.net_worth does not say what the band contains or which part of that result holds it; which holdings and which field make up the total in `base`?

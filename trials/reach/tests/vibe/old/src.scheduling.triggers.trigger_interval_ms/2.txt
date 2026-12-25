@@ -1,0 +1,8 @@
+21 agree, 0 disagree (tests saved in T/vibe/old/src.scheduling.triggers.trigger_interval_ms/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/scheduling/triggers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "any other bare/empty/unknown non-empty spec" is stated, I would expect "any other spec, whether bare, empty or unknown", because a spec cannot be both empty and non-empty.
+
+The author said this is not settled by what it was given:
+  - the signature accepts None but no rule names it; should None return None (no recurrence) or DEFAULT_TRIGGER_INTERVAL_MS (treated like an empty spec)?

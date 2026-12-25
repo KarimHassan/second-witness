@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in T/vibe/types/src.desk.markdown.MarkdownOutput.unverified_count/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/desk/markdown.py
+
+The author said this is not settled by what it was given:
+  - an unsupported backtest figure that was removed may or may not count, since it is unsupported but no longer displayed; should `unverified_count` include figures with `removed=True`?
+  - the same unavailable ID can appear in several paragraphs; should it be counted once per report or once for each paragraph that lists it?

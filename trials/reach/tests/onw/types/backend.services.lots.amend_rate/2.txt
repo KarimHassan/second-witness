@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/onw/types/backend.services.lots.amend_rate/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/lots.py
+
+The author said this is not settled by what it was given:
+  - the keys of `lot` and `change` (stored stamp, corrected cost, currency, any stated rate) are not given, so keeping the stamp is untested; what are they, and is `cost_ccy` the lot's old or corrected currency?
+  - "the same authority as an acquire" is not defined; which sources supply the rate, in what order of precedence, in which direction (base per cost currency or the reverse), and when is the result None?

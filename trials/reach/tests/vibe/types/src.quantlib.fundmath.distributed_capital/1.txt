@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fundmath.distributed_capital/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fundmath.py
+
+The author said this is not settled by what it was given:
+  - Flow kinds are normalized, but should labels passed in distribution_kinds (e.g. "Coupon") be normalized the same way before matching, or matched exactly?

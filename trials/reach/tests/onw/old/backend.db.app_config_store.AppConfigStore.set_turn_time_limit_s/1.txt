@@ -1,0 +1,50 @@
+0 agree, 12 disagree (tests saved in T/onw/old/backend.db.app_config_store.AppConfigStore.set_turn_time_limit_s/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/app_config_store.py
+
+  test_set_returns_and_persists_value[1800]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_set_returns_and_persists_value[3600]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_set_returns_and_persists_value[7200]
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_zero_is_stored_as_no_limit_not_unset
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_none_clears_a_stored_value
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_none_clears_a_stored_zero
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_none_when_already_unset
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_later_value_replaces_earlier_one
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_can_set_again_after_clearing
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_value_persists_across_store_instances
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_clear_persists_across_store_instances
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state
+
+  test_setting_and_clearing_leaves_other_settings_alone
+    sqlite3.OperationalError: no such table: runtime_state
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: runtime_state

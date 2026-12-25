@@ -1,0 +1,21 @@
+3 agree, 5 disagree (tests saved in T/onw/types/backend.services.portfolio_compare.correlation/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/portfolio_compare.py
+
+  test_identical_lines_correlate_perfectly
+    assert None == 1.0 ± 1.0e-06
+
+  test_positively_scaled_line_correlates_perfectly
+    assert None == 1.0 ± 1.0e-06
+
+  test_opposite_alternating_lines_correlate_negatively
+    assert None == -1.0 ± 1.0e-06
+
+  test_value_is_pearson_correlation
+    assert False
+    False = any(<generator object test_value_is_pearson_correlation.<locals>.<genexpr> at 0x120e5fae0>)
+
+  test_result_is_within_pearson_range
+    TypeError: '<=' not supported between instances of 'float' and 'NoneType'
+
+The author said this is not settled by what it was given:
+  - whether each float in `a` and `b` is already a weekly return or a line's level (and then whether returns are simple or log, and how a missing week is bridged), so what do the inputs hold and how are returns derived from them?

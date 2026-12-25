@@ -1,0 +1,5 @@
+6 agree, 0 disagree (tests saved in T/vibe/types/src.run_store.runtime.cancel_runs_for_session/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/run_store/runtime.py
+
+The author said this is not settled by what it was given:
+  - a run already signalled but not yet stopped may or may not "accept" a second signal; should a repeat call count it again?

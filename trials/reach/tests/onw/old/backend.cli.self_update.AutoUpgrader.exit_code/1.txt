@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/onw/old/backend.cli.self_update.AutoUpgrader.exit_code/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/self_update.py
+
+The author said this is not settled by what it was given:
+  - the exit status for a service is not given. Which integer should exit_code return after an installed upgrade, and which when nothing was installed?
+  - "Re-executes in a terminal" states no precondition. Should a terminal run re-execute on every server stop or only after an installed upgrade, and what should be returned otherwise?

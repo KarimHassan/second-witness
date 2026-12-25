@@ -1,0 +1,61 @@
+1 agree, 18 disagree (tests saved in T/vibe/types/src.data_gateway.config.number/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/data_gateway/config.py
+
+  test_returns_value_from_environment[42-42.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1060a2530>(7.0, 42.0, rto ... ere <function isclose at 0x1060a2530> = np.isclose
+
+  test_returns_value_from_environment[2.5-2.5]
+    assert np.False_
+    np.False_ = <function isclose at 0x1060a2530>(7.0, 2.5, rtol ... ere <function isclose at 0x1060a2530> = np.isclose
+
+  test_returns_value_from_environment[0.125-0.125]
+    assert np.False_
+    np.False_ = <function isclose at 0x1060a2530>(7.0, 0.125, rt ... ere <function isclose at 0x1060a2530> = np.isclose
+
+  test_returns_value_from_environment[1e1-10.0]
+    assert np.False_
+    np.False_ = <function isclose at 0x1060a2530>(7.0, 10.0, rto ... ere <function isclose at 0x1060a2530> = np.isclose
+
+  test_returns_value_from_environment[99.5-99.5]
+    assert np.False_
+    np.False_ = <function isclose at 0x1060a2530>(7.0, 99.5, rto ... ere <function isclose at 0x1060a2530> = np.isclose
+
+  test_returns_negative_value_within_negative_bounds
+    AssertionError: assert -5.0 == -3.5
+
+  test_reads_the_current_environment_on_each_call
+    AssertionError: assert 7.0 == 3.0
+
+  test_refuses_value_outside_bounds[-0.5]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_value_outside_bounds[-1000]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_value_outside_bounds[100.5]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_value_outside_bounds[1e6]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_numeric_text[abc]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_numeric_text[12abc]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_numeric_text[1.2.3]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_numeric_text[ten]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_finite_value_with_finite_bounds[nan]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_finite_value_with_finite_bounds[inf]
+    Failed: DID NOT RAISE Exception
+
+  test_refuses_non_finite_value_with_finite_bounds[-inf]
+    Failed: DID NOT RAISE Exception

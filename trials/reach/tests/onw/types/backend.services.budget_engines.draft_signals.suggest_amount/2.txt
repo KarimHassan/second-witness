@@ -1,0 +1,44 @@
+10 agree, 13 disagree (tests saved in T/onw/types/backend.services.budget_engines.draft_signals.suggest_amount/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/budget_engines/draft_signals.py
+
+  test_matches_lower_median_for_many_lengths[1]
+    assert 512.31 == 512.3098030755565
+
+  test_matches_lower_median_for_many_lengths[2]
+    assert 262.35 == 262.35052211506706
+
+  test_matches_lower_median_for_many_lengths[3]
+    assert 237.57 == 237.5736960895036
+
+  test_matches_lower_median_for_many_lengths[4]
+    assert 511.82 == 511.81622526154723
+
+  test_matches_lower_median_for_many_lengths[5]
+    assert 515.81 == 515.8102354810999
+
+  test_matches_lower_median_for_many_lengths[6]
+    assert 375.12 == 375.1222688222945
+
+  test_matches_lower_median_for_many_lengths[7]
+    assert 625.47 == 625.4703711380623
+
+  test_matches_lower_median_for_many_lengths[8]
+    assert 391.69 == 391.6937217326548
+
+  test_matches_lower_median_for_many_lengths[9]
+    assert 777.76 == 777.7565488372586
+
+  test_matches_lower_median_for_many_lengths[10]
+    assert 513.29 == 513.2918118201283
+
+  test_matches_lower_median_for_many_lengths[11]
+    assert 369.62 == 369.6241306060612
+
+  test_matches_lower_median_for_many_lengths[12]
+    assert 251.57 == 251.57363365033765
+
+  test_matches_lower_median_for_many_lengths[13]
+    assert 811.21 == 811.2123753855578
+
+The author said this is not settled by what it was given:
+  - The sign of spend is unstated, and it changes which middle value is "lower" for even counts; are monthly_amounts positive spend figures or negative outflows, and how should net-refund months be treated?

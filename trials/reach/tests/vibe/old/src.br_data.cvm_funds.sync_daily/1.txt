@@ -1,0 +1,30 @@
+0 agree, 7 disagree (tests saved in T/vibe/old/src.br_data.cvm_funds.sync_daily/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/br_data/cvm_funds.py
+
+  test_first_sync_requests_every_month_from_start_year
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_no_hist_request_when_no_month_is_missing
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_second_sync_refreshes_only_last_two_months
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_last_two_months_span_year_boundary
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_recent_months_are_not_recorded_done_until_they_age
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_missing_month_falls_back_to_that_years_hist_archive_once
+    sqlite3.OperationalError: no such table: sync_log
+
+  test_missing_hist_archive_is_tried_only_once
+    sqlite3.OperationalError: no such table: sync_log
+
+The author thinks this is stated wrongly. Check it first:
+  - only the last two months are treated as revisable; I would expect a longer window, because as I recall CVM's dataset notes, M-2 through M-11 are also republished (weekly) with resubmissions, so months recorded as done may go stale.
+
+The author said this is not settled by what it was given:
+  - the returned int is not defined; does it count rows written, months fetched, or files downloaded, and are refreshed rows counted again?
+  - "falls back to the yearly HIST archive once" with several missing months in one year; is the archive requested once per missing month or once per year per run?

@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/onw/types/backend.ai.skill_runtime.catalog_budget_chars/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/ai/skill_runtime.py
+
+The author said this is not settled by what it was given:
+  - the context window behind the 2% is not given per model or base_url, including for unrecognised models. Which lookup and fallback should be used?
+  - the rounding order is not stated (floor tokens then multiply by 4, or floor 8% of the window). Which one is meant?

@@ -1,0 +1,6 @@
+23 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.fixedincome.dv01/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the value of DEFAULT_COMPOUNDING and its discount formula are not given; how is a nonzero ytm discounted by default?
+  - a negative par_amount could mean a short position; should its DV01 be negative, or is the result always positive?

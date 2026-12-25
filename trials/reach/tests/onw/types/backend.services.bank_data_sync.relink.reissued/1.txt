@@ -1,0 +1,6 @@
+4 agree, 0 disagree (tests saved in T/onw/types/backend.services.bank_data_sync.relink.reissued/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/bank_data_sync/relink.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives neither the keys of a row nor where existing bookings are held, so matching, window and skip behaviour with real rows is untested here; what are the row schema and booking store?
+  - when several rows or vanished bookings share an account, signed amount and day, which pairs with which, and can one booking be matched only once?

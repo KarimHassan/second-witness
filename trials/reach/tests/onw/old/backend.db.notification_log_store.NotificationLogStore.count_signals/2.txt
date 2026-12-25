@@ -1,0 +1,8 @@
+0 agree, 0 disagree (tests saved in T/onw/old/backend.db.notification_log_store.NotificationLogStore.count_signals/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/db/notification_log_store.py
+
+19 could not run, so they say nothing: test_count_empty_store_is_zero, test_count_all, test_count_by_type[signal-3], test_count_by_type[alert-4], test_count_by_type[absent-0]
+
+The author said this is not settled by what it was given:
+  - ticker matching rule, should a lowercase filter such as "aapl" count rows stored as "AAPL"?
+  - notification schema, are "id", "type", "ticker" and "read" (assumed by these tests) the keys that identify, filter and mark a notification?

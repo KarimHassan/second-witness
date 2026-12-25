@@ -1,0 +1,5 @@
+31 agree, 0 disagree (tests saved in T/vibe/types/src.quantlib.fixedincome.ytm_solve/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/fixedincome.py
+
+The author said this is not settled by what it was given:
+  - the default compounding and each convention's discount formula are not given, so no nonzero yield value is tested; what are they, and is the annual yield nominal or effective under each?

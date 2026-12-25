@@ -1,0 +1,6 @@
+2 agree, 0 disagree (tests saved in T/onw/old/backend.cli.self_update.AutoUpgrader.exit_code/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/self_update.py
+
+The author said this is not settled by what it was given:
+  - the returned code is not given for service or terminal mode, with or without an installed upgrade; which integer should each of these cases return?
+  - "Re-executes in a terminal" does not say whether this also happens when no upgrade was installed; should an ordinary server stop in a terminal re-execute or just exit?

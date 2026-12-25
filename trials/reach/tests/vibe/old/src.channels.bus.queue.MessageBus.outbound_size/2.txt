@@ -1,0 +1,2 @@
+11 agree, 0 disagree (tests saved in T/vibe/old/src.channels.bus.queue.MessageBus.outbound_size/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/channels/bus/queue.py

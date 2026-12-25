@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in T/onw/old/backend.services.matching.MatchPolicy.amount_tol/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/matching.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the field is named amount_tolerance_pct but is compared directly by min() with a "relative" tolerance, where I would expect a fraction-named field or a stated division by 100, since a 1 meaning 1% would otherwise be read as 100% and silently fail to tighten.
+
+The author said this is not settled by what it was given:
+  - the unit of amount_tolerance_pct and class_tol is not stated; does a one percent tolerance get written as 0.01 or as 1?

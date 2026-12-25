@@ -1,0 +1,7 @@
+1 agree, 0 disagree (tests saved in T/onw/types/backend.services.actual_sync.available.to_budget/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/actual_sync/available.py
+
+12 were skipped, so they say nothing: test_income_less_assigned, test_over_assigning_is_negative, test_left_to_budget_rolls_into_next_month, test_spending_within_envelope_does_not_change_to_budget, test_overspending_without_carryover_is_taken_next_month
+
+The author said this is not settled by what it was given:
+  - the layout of `plan` (keys for months, income, assigned, balances, carryover, hold and budget type, and their signs) is not given; what is the exact input schema?

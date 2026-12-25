@@ -1,0 +1,8 @@
+25 agree, 0 disagree (tests saved in T/vibe/old/src.quantlib.microstructure.vpin/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+The author thinks this is stated wrongly. Check it first:
+  - VPIN is called "Volume-Synchronized Probability of Toxicity", I would expect "Volume-Synchronized Probability of Informed Trading", because that is the name Easley et al. (2012) give it.
+
+The author said this is not settled by what it was given:
+  - values before N buckets have completed: should they be omitted, returned as NaN, or computed over the shorter window?

@@ -1,0 +1,8 @@
+40 agree, 1 disagree (tests saved in T/vibe/types/src.quantlib.attribution.carino_factor/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/attribution.py
+
+  test_near_coincident_returns_stay_accurate[2.0-1e-08]
+    assert 0.3333333185303596 == 0.33333333277777777 ± 3.3e-09
+
+The author thinks this is stated wrongly. Check it first:
+  - `2 / ((1 + Rp) + (1 + Rb))` is called an "equivalent symmetric form", but I would expect it to be described as a near-coincidence approximation, because it equals the log quotient or its limit only when Rp = Rb (at Rp = 1, Rb = 0 it gives 0.6667 against ln 2 = 0.6931).

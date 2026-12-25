@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in T/vibe/old/src.entities.cashflow.CashFlowSeries.total/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/entities/cashflow.py
+
+The author thinks this is stated wrongly. Check it first:
+  - include_valuations=True adds every VALUATION_KINDS record, I would expect only the terminal mark to count, because successive NAV marks restate the same holding and summing them double-counts it.
+  - the total is described as "required when computing a fund's IRR against terminal NAV", I would expect IRR to use the individual dated flows, because a single undated sum cannot determine a rate of return.

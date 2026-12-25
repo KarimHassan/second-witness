@@ -1,0 +1,18 @@
+24 agree, 4 disagree (tests saved in T/vibe/old/src.tools._result_paging.clamp_limit/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/tools/_result_paging.py
+
+  test_fallback_result_stays_within_cap[None]
+    assert 500 <= 100
+
+  test_fallback_result_stays_within_cap[abc]
+    assert 500 <= 100
+
+  test_fallback_result_is_at_least_one[None]
+    assert 1 <= 0
+
+  test_fallback_result_is_at_least_one[abc]
+    assert 1 <= 0
+
+The author said this is not settled by what it was given:
+  - numeric strings such as "50", Should they be parsed as the number 50 or treated as non-numeric and replaced by the default?
+  - fractional values such as 2.7, Should they be truncated, rounded, rounded up, or treated as invalid?

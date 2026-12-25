@@ -1,0 +1,6 @@
+7 agree, 0 disagree (tests saved in T/onw/types/backend.services.automations.transaction_events.rewrite_category_refs/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/automations/transaction_events.py
+
+The author said this is not settled by what it was given:
+  - the returned int has no stated meaning; does it count rows written, actions rewritten or something else, including when nothing matches?
+  - the effect of new_id=None is not stated; should a matching action be removed, have its category cleared, or be handled another way?

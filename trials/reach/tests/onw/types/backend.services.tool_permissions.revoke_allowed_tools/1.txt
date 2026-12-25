@@ -1,0 +1,14 @@
+1 agree, 3 disagree (tests saved in T/onw/types/backend.services.tool_permissions.revoke_allowed_tools/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/tool_permissions.py
+
+  test_connector_with_no_rows_drops_nothing
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_return_value_is_an_integer_count
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions
+
+  test_repeated_revoke_with_no_rows_stays_zero
+    sqlite3.OperationalError: no such table: tool_permissions
+    sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: tool_permissions

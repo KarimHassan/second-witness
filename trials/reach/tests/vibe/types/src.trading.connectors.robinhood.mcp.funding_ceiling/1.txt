@@ -1,0 +1,11 @@
+2 agree, 0 disagree (tests saved in T/vibe/types/src.trading.connectors.robinhood.mcp.funding_ceiling/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/trading/connectors/robinhood/mcp.py
+
+1 were skipped, so they say nothing: test_returned_minimum_is_not_verified
+
+The author thinks this is stated wrongly. Check it first:
+  - "both equity and unleveraged buying power" names two limits, but Returns says "all three constraints"; expected the third to be named (perhaps total buying power or the mandate itself).
+
+The author said this is not settled by what it was given:
+  - the envelope's layout is undocumented; which keys and nesting hold each balance, and are the values strings or numbers?
+  - the third constraint is unnamed; what is it, and where does its value come from?

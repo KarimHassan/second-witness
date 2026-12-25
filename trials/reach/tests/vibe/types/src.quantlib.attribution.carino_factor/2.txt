@@ -1,0 +1,17 @@
+47 agree, 4 disagree (tests saved in T/vibe/types/src.quantlib.attribution.carino_factor/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/attribution.py
+
+  test_nearly_equal_returns_stay_accurate[1e-08--0.5]
+    assert 1.9999999666933093 == 1.9999999800000003 ± 2.0e-09
+
+  test_nearly_equal_returns_stay_accurate[1e-08-0.0]
+    assert 0.9999999889225291 == 0.999999995 ± 1.0e-09
+
+  test_nearly_equal_returns_stay_accurate[1e-08-0.05]
+    assert 0.9523809413117645 == 0.952380947845805 ± 9.5e-10
+
+  test_nearly_equal_returns_stay_accurate[1e-08-1.0]
+    assert 0.5 == 0.49999999875 ± 5.0e-10
+
+The author thinks this is stated wrongly. Check it first:
+  - the symmetric form 2 / ((1 + Rp) + (1 + Rb)) is called "equivalent", but I would expect "approximation near coincidence", because it equals the log ratio only in the limit Rp = Rb and differs at second order otherwise.

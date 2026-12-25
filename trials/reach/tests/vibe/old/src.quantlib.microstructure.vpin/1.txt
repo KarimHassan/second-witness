@@ -1,0 +1,12 @@
+25 agree, 1 disagree (tests saved in T/vibe/old/src.quantlib.microstructure.vpin/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/quantlib/microstructure.py
+
+  test_straddling_bar_is_split_in_its_own_buy_sell_ratio
+    ACTUAL: array([0.625])
+    DESIRED: array([0.625, 0.375])
+
+The author thinks this is stated wrongly. Check it first:
+  - VPIN is expanded as "Volume-Synchronized Probability of Toxicity", I would expect "Volume-Synchronized Probability of Informed Trading", because that is what Easley et al. call it (it is used to measure flow toxicity).
+
+The author said this is not settled by what it was given:
+  - the output before N buckets have completed: should those positions be omitted, filled with NaN, or computed over the shorter window (and with which denominator)?

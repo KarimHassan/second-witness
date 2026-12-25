@@ -1,0 +1,5 @@
+32 agree, 0 disagree (tests saved in T/vibe/types/src.paper.matching.schema.parse_order_volume_ratio/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/paper/matching/schema.py
+
+The author said this is not settled by what it was given:
+  - The documentation excludes bools as JSON numbers but does not say whether numeric strings such as "0.5" are accepted; should they be parsed or rejected?

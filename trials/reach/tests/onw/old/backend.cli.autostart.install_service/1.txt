@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in T/onw/old/backend.cli.autostart.install_service/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/cli/autostart.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned int is not given; which value means success, and which values mean failure?
+  - "the service then matches" could cover only the installed definition or also a running process; must an already running service be restarted?

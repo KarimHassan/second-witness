@@ -1,0 +1,6 @@
+6 agree, 0 disagree (tests saved in T/onw/old/backend.services.paper_trading.book.Book.cost_home/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/paper_trading/book.py
+
+The author said this is not settled by what it was given:
+  - the keys of a lot dict are not documented; which keys hold the quantity, cost, fees, currency and stamped rate?
+  - an unstamped lot already in the home currency with current_rate=None could be valued at 1.0 or give None; which is intended?

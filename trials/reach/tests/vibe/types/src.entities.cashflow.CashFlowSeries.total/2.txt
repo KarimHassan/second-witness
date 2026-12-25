@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in T/vibe/types/src.entities.cashflow.CashFlowSeries.total/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/vibe/agent/src/entities/cashflow.py
+
+The author thinks this is stated wrongly. Check it first:
+  - include_valuations=True sums all VALUATION_KINDS records "as required" for IRR against terminal NAV, but I would expect only the terminal mark to count, since adding interim NAVs would count the same holding repeatedly.

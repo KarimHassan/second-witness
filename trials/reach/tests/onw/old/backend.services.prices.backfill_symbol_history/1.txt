@@ -1,0 +1,6 @@
+3 agree, 0 disagree (tests saved in T/onw/old/backend.services.prices.backfill_symbol_history/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/prices.py
+
+The author said this is not settled by what it was given:
+  - the meaning of the returned count is not stated; on success, is it the number of closes fetched or only newly stored rows (so that an identical second run returns 0)?
+  - the format and inclusivity of `before` are not stated; what date string is expected, and is a close on that date included?

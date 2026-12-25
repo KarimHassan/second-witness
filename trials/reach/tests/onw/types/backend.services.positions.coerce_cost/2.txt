@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in T/onw/types/backend.services.positions.coerce_cost/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/positions.py
+
+The author said this is not settled by what it was given:
+  - negative cost basis: should a value such as -5 be returned as -5.0, treated as unknown (None), or rejected?
+  - formatted text such as "$1,234.50": should it be parsed as 1234.5, treated as unknown, or rejected?

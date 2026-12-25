@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in T/onw/types/backend.services.matching.MatchPolicy.amount_tol/1.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/services/matching.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the field is named `amount_tolerance_pct` but is compared directly in min(policy_value, class_cap) with a "relative" tolerance, so I would expect either a fraction-style name or a stated division by 100, because an owner's "1" meaning 1% would otherwise be read as 100% and not tighten a typical class tolerance.

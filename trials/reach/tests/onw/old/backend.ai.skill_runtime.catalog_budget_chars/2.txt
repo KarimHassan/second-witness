@@ -1,0 +1,6 @@
+12 agree, 0 disagree (tests saved in T/onw/old/backend.ai.skill_runtime.catalog_budget_chars/2.py)
+checked: /private/tmp/claude-501/s/588181966757/scratchpad/r2/onw/backend/ai/skill_runtime.py
+
+The author said this is not settled by what it was given:
+  - the context window behind the 2% is not stated per model or base_url, nor for unknown models; which source and fallback value should be used?
+  - the rounding order is not stated; should tokens be truncated before multiplying by 4, or only the final character count?

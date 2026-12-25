@@ -1,0 +1,189 @@
+{
+ "backend.ai.skill_runtime.catalog_budget_chars": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.cli.background.stop": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "backend.cli.self_update.AutoUpgrader.exit_code": [
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "backend.core.disk_space.free_floor": [
+  "breaks",
+  "unsaid"
+ ],
+ "backend.core.fx.allocated_leg_amount": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.db.app_config_store.AppConfigStore.set_turn_time_limit_s": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.db.email_snapshot_store.EmailSnapshotStore.prune_unreferenced": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.db.price_history_store.PriceHistoryStore.record_backfill_series": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.db.transaction_audit_store.TransactionAuditStore.max_seq": [
+  "breaks"
+ ],
+ "backend.services.actual_sync.available.to_budget": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.actual_sync.compat.migration_number": [
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.automations.transaction_events.rewrite_category_refs": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.bank_data_sync.relink.reissued": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "backend.services.budget_engines.draft_signals.suggest_amount": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.client_diagnostics.record": [
+  "unsaid"
+ ],
+ "backend.services.demo_calls.remaining": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.equity_previews.vest_gross_gain": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.income.event_base_amount": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.intel_stories.mark_all_read": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "backend.services.ledger.delete_transactions_where": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.lots.amend_rate": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.matching.MatchPolicy.amount_tol": [
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.move_significance.notable_threshold": [
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "backend.services.options.csp_collateral_native": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "backend.services.paper_trading.autopilot_sizing.units": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.paper_trading.book.Book.cost_home": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.portfolio_compare.correlation": [
+  "breaks",
+  "nothing",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.positions.coerce_cost": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.prices.backfill_symbol_history": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "backend.services.rejected_identities.forget_matching": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "backend.services.tool_permissions.clear_connector_permissions": [
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "backend.services.tool_permissions.revoke_allowed_tools": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "backend.services.untracked_holdings.total_now": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "backend.services.watch_stats.bench_today": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ]
+}

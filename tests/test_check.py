@@ -8,7 +8,7 @@ import pytest
 from test_scan import CLAUDE, calls, toy  # noqa: F401
 
 from secondwitness import check
-from secondwitness.extract import outline
+from secondwitness.extract import outline, types
 from secondwitness.prompts import witness_prompt
 
 
@@ -349,3 +349,37 @@ class Size:
     capsys.readouterr()
     check.main(["toy/shapes.py::area"])
     assert "Size" not in capsys.readouterr().out
+
+
+def test_the_classes_a_function_takes_are_shown_without_code(tmp_path):
+    (tmp_path / "p" / "sub").mkdir(parents=True)
+    (tmp_path / "p" / "__init__.py").write_text("")
+    (tmp_path / "p" / "sub" / "__init__.py").write_text("from .cells import Cell\n")
+    (tmp_path / "p" / "sub" / "cells.py").write_text("""from enum import Enum
+class Kind(Enum):
+    SLOW = 1
+@dataclass
+class Cell:
+    'A cell.'
+    rate: float
+    kind: "Kind | None" = None
+    def grow(self): return SECRET
+class Out:
+    def __init__(self, n: int):
+        self.n = SECRET
+""")
+    (tmp_path / "p" / "m.py").write_text("""from .sub import Cell
+import numpy as np
+from p.sub.cells import Out as Result
+def f(c: Cell, x: np.ndarray, d: dict[str, Cell]) -> "Result":
+    'Doc.'
+def g(x: float) -> float:
+    'Doc.'
+""")
+    text = types(str(tmp_path), "p.m", "f")
+    assert "# from p.sub.cells import Cell\n@dataclass\nclass Cell:" in text and "    rate: float\n" in text
+    assert "    SLOW = 1" in text and "    def __init__(self, n: int):" in text
+    assert "SECRET" not in text and "grow" not in text and text.count("class Cell") == 1
+    assert types(str(tmp_path), "p.m", "g") == ""
+    prompt = witness_prompt("Doc.", types=text, package="p", module="p.m", signature="def f():", usage="")
+    assert "do not guess others" in prompt and "rate: float" in prompt
