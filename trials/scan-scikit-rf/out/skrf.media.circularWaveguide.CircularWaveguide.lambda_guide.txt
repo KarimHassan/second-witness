@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [2d759cc8] skrf.media.circularWaveguide.CircularWaveguide.lambda_guide: the `rho` property is documented as "conductivity of sidewalls in ohm*m", but I would expect "resistivity", since ohm*m is the unit of resistivity and the constructor calls it that.
+  [524e670c] skrf.media.circularWaveguide.CircularWaveguide.lambda_guide: the class table equates the longitudinal wave number k_z with `gamma`, but I would expect gamma = j*k_z (alpha + j*beta), since `lambda_guide` uses beta as the phase part of propagation.
+  [d73642fe] skrf.media.circularWaveguide.CircularWaveguide.lambda_guide: the class table lists transverse wave numbers k_x (a) and k_y (b), but I would expect only a radial cut-off wave number, since a circular guide has no a or b sides.
+
+The documentation leaves this open:
+  [e48addf9] skrf.media.circularWaveguide.CircularWaveguide.lambda_guide: below cutoff, beta is zero for lossless walls and may be small or ill-defined with lossy walls; should `lambda_guide` return infinity, NaN or a finite value there?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.tlineFunctions.load_impedance_2_reflection_coefficient_at_theta  (skrf/tlineFunctions.py:872)
+  tests: 24 agree, 1 disagree  (.secondwitness/tests/skrf.tlineFunctions.load_impedance_2_reflection_coefficient_at_theta/e1a8cfe0.py)
+  [5f892ce6] test_array_theta_matches_scalar_calls
+    ACTUAL: array([0.333333+0.j, 0.182937+0.j, 0.0551  +0.j])
+    DESIRED: array([[0.333333+0.j],
+
+The documentation leaves this open:
+  [72b76fc7] skrf.tlineFunctions.load_impedance_2_reflection_coefficient_at_theta: whether theta is the phase length beta*l (Gamma_L*exp(-2j*theta)) or the propagation length gamma*l = (alpha+j*beta)*l (Gamma_L*exp(-2*theta)); which is it, and for complex theta which sign of the imaginary or real part means loss?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

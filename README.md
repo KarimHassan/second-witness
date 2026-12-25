@@ -292,6 +292,8 @@ printed with a product where the cited paper has a sum.
 reported since October, each in three of three runs, and some that nobody had.
 [The third](trials/scan-scores/README.md), of scores, found six places where the code does
 not do what its documentation says.
+[The fourth](trials/scan-scikit-rf/README.md), of scikit-rf, found active impedances that break
+Kirchhoff's laws and two more silent mistakes, now reported.
 
 #### A wrong docstring, and what the two options did with it
 

@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [2aa75df7] skrf.media.coaxial.Coaxial.Rs: Rs is given in "Ohm/area", I would expect "Ohm per square" (ohm), because surface resistivity is not divided by an area.
+
+The documentation leaves this open:
+  [d34096fe] skrf.media.coaxial.Coaxial.Rs: No formula is given for Rs (skin-depth limit, finite thickness `tout`, or dependence on `model`); which expression should it return?
+  [fc94a213] skrf.media.coaxial.Coaxial.Rs: With `inner_conductor` or `outer_conductor` given (coatings, roughness, mu_r), should Rs describe one of those conductors or only the bulk `sigma`?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

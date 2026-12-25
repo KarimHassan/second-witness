@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [9132fd5e] skrf.media.rectangularWaveguide.RectangularWaveguide.f_cutoff: f_cutoff with a complex (lossy) ep_r or mu_r, where v = 1/sqrt(eps*mu) is complex: should it return the complex value, its real part, or a value computed from the real parts of the material constants?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [c9e609b8] skrf.media.circularWaveguide.CircularWaveguide.alpha_c: the `rho` property is documented as "conductivity of sidewalls in ohm*m", expected "resistivity", because ohm*m is the unit of resistivity and the class parameter calls it that.
+  [15e7b053] skrf.media.circularWaveguide.CircularWaveguide.alpha_c: the class table lists transverse wave numbers `kx` and `ky` for width and height, expected no such entries, because a circular cross-section has only the cut-off wave number `kc`.
+
+The documentation leaves this open:
+  [67b7a14d] skrf.media.circularWaveguide.CircularWaveguide.alpha_c: for complex `ep_r` or `mu_r` (lossy filling), should `alpha_c` use the complex value, its real part or its magnitude in the wave impedance and cutoff frequency?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

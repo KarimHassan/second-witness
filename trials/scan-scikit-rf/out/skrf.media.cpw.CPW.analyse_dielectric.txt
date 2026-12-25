@@ -1,0 +1,43 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.cpw.CPW.analyse_dielectric  (skrf/media/cpw.py:285)
+  tests: 3 agree, 7 disagree  (.secondwitness/tests/skrf.media.cpw.CPW.analyse_dielectric/76ddb5f8.py)
+  [f34dd35b] test_values_at_measurement_frequency_are_the_inputs[djordjevicsvensson]
+    [0]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    ACTUAL: array([4.5-0.09j])
+    DESIRED: array(4.5)
+  [26d35ed3] test_values_at_measurement_frequency_are_the_inputs[frequencyinvariant]
+    ACTUAL: array(4.5-0.09j)
+    DESIRED: array(4.5)
+  [928b1331] test_frequency_invariant_is_constant
+    [0]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    [1]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    [2]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+  [da3e109c] test_djordjevic_svensson_hand_computed_values
+    [0]: (4.896037543471261-0.09j) (ACTUAL), 4.8960375 (DESIRED)
+    [1]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    [2]: (4.2362601418824015-0.08434315448597383j) (ACTUAL), 4.2362601 (DESIRED)
+  [943c4a61] test_djordjevic_svensson_matches_published_model[2.2-0.001-1000.0-1000000000000.0-1000000000.0]
+    [0]: (2.2188761297201176-0.0011007014273863001j) (ACTUAL), 2.2188761297201176 (DESIRED)
+    [1]: (2.2176815644993813-0.0017721684169539158j) (ACTUAL), 2.2176815644993813 (DESIRED)
+    [2]: (2.216127892038839-0.0020617215541015826j) (ACTUAL), 2.216127892038839 (DESIRED)
+  [d81b96c2] test_djordjevic_svensson_matches_published_model[9.8-0.05-10000.0-100000000000.0-5000000000.0]
+    [0]: (14.025905212330972-0.0321123625651153j) (ACTUAL), 14.025905212330972 (DESIRED)
+    [1]: (14.01215411494713-0.09867987225426648j) (ACTUAL), 14.01215411494713 (DESIRED)
+    [2]: (13.915845195495319-0.2530483684674918j) (ACTUAL), 13.915845195495319 (DESIRED)
+  [c2d56a17] test_djordjevic_svensson_matches_published_model[4.3-0.015-100.0-10000000000000.0-1000000.0]
+    [0]: (4.583459850511805-0.06041125799337092j) (ACTUAL), 4.583459850511805 (DESIRED)
+    [1]: (4.5363662727066885-0.06320596672704842j) (ACTUAL), 4.5363662727066885 (DESIRED)
+    [2]: (4.489107382708887-0.06409347829012474j) (ACTUAL), 4.489107382708887 (DESIRED)
+
+The documentation may be wrong here:
+  [d7fb2f8d] skrf.media.cpw.CPW.analyse_dielectric: `rho` is given as resistivity in "ohm / m", expected ohm·m, because resistivity (copper 1.68e-8) has units of resistance times length.
+  [8800f94f] skrf.media.cpw.CPW.analyse_dielectric: the CPW class says the Djordjevic/Svensson model gives a more realistic "microstrip" response, expected "coplanar waveguide", because this class models CPW.
+  [328ee63d] skrf.media.cpw.CPW.analyse_dielectric: the class says a compatibility mode mimics QUCS or Keysight ADS, but `compatibility_mode` documents only 'qucs', so either the ADS option is missing or the statement is too broad.
+
+The documentation leaves this open:
+  [c561ac4c] skrf.media.cpw.CPW.analyse_dielectric: the return type is given as ndarray, but should 'frequencyinvariant' with scalar `ep_r` and `tand` return arrays shaped like `f`, or the scalars unchanged?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

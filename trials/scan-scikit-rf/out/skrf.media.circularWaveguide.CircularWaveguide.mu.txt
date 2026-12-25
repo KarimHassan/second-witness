@@ -1,0 +1,41 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.circularWaveguide.CircularWaveguide.mu  (skrf/media/circularWaveguide.py:188)
+  tests: 0 agree, 15 disagree  (.secondwitness/tests/skrf.media.circularWaveguide.CircularWaveguide.mu/59588452.py)
+  [587ac27b] test_mu_default_is_unity
+    ACTUAL: array(1.256637e-06)
+    DESIRED: array(1.)
+  [02ba1b5c] test_mu_returns_scalar_relative_permeability[1]
+    ACTUAL: array(1.256637e-06)
+    DESIRED: array(1)
+  [ff56f7ac] test_mu_returns_scalar_relative_permeability[2]
+    ACTUAL: array(2.513274e-06)
+    DESIRED: array(2)
+  [1f3fbb27] test_mu_returns_scalar_relative_permeability[2.5]
+    ACTUAL: array(3.141593e-06)
+    DESIRED: array(2.5)
+  [8992dc78] test_mu_returns_scalar_relative_permeability[100.0]
+    ACTUAL: array(0.000126)
+    DESIRED: array(100.)
+  [b34e5ded] test_mu_returns_complex_relative_permeability
+    ACTUAL: array(2.513274e-06-1.256637e-07j)
+    DESIRED: array(2.-0.1j)
+  [bce72043] test_mu_returns_frequency_dependent_array
+    [0]: 1.25663706127e-06 (ACTUAL), 1.0 (DESIRED)
+    [1]: 1.8849555919050002e-06 (ACTUAL), 1.5 (DESIRED)
+    [2]: 2.51327412254e-06 (ACTUAL), 2.0 (DESIRED)
+  [8be4fcc5] test_mu_is_independent_of_permittivity
+    ACTUAL: array(3.769911e-06)
+    DESIRED: array(3.)
+  [5c99954c] test_mu_is_independent_of_mode[te-1-1], test_mu_is_independent_of_mode[tm-0-1], test_mu_is_independent_of_mode[te-0-1] and 4 more
+    ACTUAL: array(5.026548e-06)
+    DESIRED: array(4.)
+
+The documentation may be wrong here:
+  [5796aeb1] skrf.media.circularWaveguide.CircularWaveguide.mu: `mu` is summarised as "The permeability of the filling material" but "Returns" says relative permeability, I would expect one definition (absolute mu_r*mu_0 in H/m, or relative mu_r), and these tests follow "Returns".
+  [1d429996] skrf.media.circularWaveguide.CircularWaveguide.mu: the `rho` property is described as "conductivity of sidewalls in ohm*m", I would expect "resistivity", because ohm*m is the unit of resistivity and the class parameter calls it that.
+  [e4cd1f84] skrf.media.circularWaveguide.CircularWaveguide.mu: the class table lists transverse wave numbers `kx` and `ky`, I would expect only the radial cut-off wave number `kc`, because kx and ky describe rectangular-waveguide modes and the outline shows no such members.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

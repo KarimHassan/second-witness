@@ -1,0 +1,24 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.coaxial.Coaxial.from_Z0_Dout  (skrf/media/coaxial.py:266)
+  tests: 15 agree, 3 disagree  (.secondwitness/tests/skrf.media.coaxial.Coaxial.from_Z0_Dout/af0c06be.py)
+  [166d025a] test_media_impedance_is_the_requested_one[30-1.0]
+    [0]: (30.00025281373712-0.0002528121291776699j) (ACTUAL), (30+0j) (DESIRED)
+    ACTUAL: array([30.000253-2.528121e-04j, 30.000108-1.077998e-04j,
+    DESIRED: array([30.+0.j, 30.+0.j, 30.+0.j])
+  [615a2eb5] test_distributed_l_c_g_of_lossless_line
+    [0]: 2.501759319635486e-07 (ACTUAL), 2.50173071398614e-07 (DESIRED)
+    ACTUAL: array([2.501759e-07, 2.501743e-07, 2.501740e-07])
+    DESIRED: array(2.501731e-07)
+  [34249506] test_without_z0_port_networks_use_media_impedance
+    [0]: 5.717151658796874e-06 (ACTUAL), 0 (DESIRED)
+    [1]: 2.4378065491524402e-06 (ACTUAL), 0 (DESIRED)
+    [2]: 1.8079264208526844e-06 (ACTUAL), 0 (DESIRED)
+
+The documentation leaves this open:
+  [c19a679f] skrf.media.coaxial.Coaxial.from_Z0_Dout: whether the "desired characteristic impedance" is the nominal lossless value or the actual z0 including finite-conductivity (and coating or roughness) effects. Should m.z0 equal it exactly for lossy conductors, and if so at which frequency?
+  [07f73b09] skrf.media.coaxial.Coaxial.from_Z0_Dout: a `dielectric` dict passed through **kw can carry its own ep_r and mu_r, which may conflict with `epsilon_r`. Should the inner diameter be computed from the dict or from `epsilon_r`?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

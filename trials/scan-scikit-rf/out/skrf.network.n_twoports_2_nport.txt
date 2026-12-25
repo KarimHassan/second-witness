@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [2ebf2196] skrf.network.n_twoports_2_nport: "maximum of 10 ports" can leave port_sep as "", I would expect at most 9 with the default offby=1, because port 10 needs two digits (10 ports only fit with offby=0).
+  [56abc207] skrf.network.n_twoports_2_nport: port_sep is required "to format the trace names like S{}", I would expect a complete pattern such as S{m}{port_sep}{n}, because "S{}" shows neither two indices nor the separator.
+
+The documentation leaves this open:
+  [a301fedb] skrf.network.n_twoports_2_nport: two-ports sharing a DUT port can report different reflection values there; should the result take the first, the last, or an average?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

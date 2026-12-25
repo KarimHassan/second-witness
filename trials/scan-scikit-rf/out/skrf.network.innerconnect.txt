@@ -1,0 +1,16 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.innerconnect  (skrf/network.py:6039)
+  tests: 12 agree, 1 disagree  (.secondwitness/tests/skrf.network.innerconnect/38cd646f.py)
+  [11e9a4d9] test_multiple_consecutive_ports[4-1]
+    IndexError: Port `k` out of range
+
+The documentation may be wrong here:
+  [e8e954bf] skrf.network.innerconnect: the summary says the result is an (n-2)-port network, I would expect (n-2*num), as the Returns section states, because num pairs are removed.
+
+The documentation leaves this open:
+  [b9476251] skrf.network.innerconnect: the port names of the result are unspecified; should a named network keep the names of its surviving ports?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

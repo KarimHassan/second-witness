@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [b56bedec] skrf.network.connect_fast: `k` and `l` are described as "starting" port indices, I would expect "port index", since there is no count parameter and rank nports_A + nports_B - 2 means exactly one connection.
+
+The documentation leaves this open:
+  [15ed2824] skrf.network.connect_fast: The order of the result's ports is not given; should it be A's remaining ports then B's, or should B's port take the place of port `k` in some cases (such as a 2-port joined to a multiport)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [2c8c2f18] skrf.media.circularWaveguide.CircularWaveguide.z0_characteristic: the `rho` property says "conductivity of sidewalls in ohm*m", I would expect "resistivity", because ohm*m is the unit of resistivity and the constructor calls it that.
+  [40069028] skrf.media.circularWaveguide.CircularWaveguide.z0_characteristic: the class table lists transverse wave numbers `kx` and `ky`, I would expect only the radial cut-off wave number `kc`, because kx and ky belong to rectangular geometry.
+  [606c33e5] skrf.media.circularWaveguide.CircularWaveguide.z0_characteristic: the class table gives `gamma` as the variable for k_z, I would expect gamma = j*k_z, because a propagation constant and a longitudinal wave number differ by a factor of j.
+
+The documentation leaves this open:
+  [ef5bc07f] skrf.media.circularWaveguide.CircularWaveguide.z0_characteristic: no formula or definition is given for the characteristic impedance; is it the TE/TM wave impedance, or a power-voltage, power-current or voltage-current impedance?
+  [297fcbd3] skrf.media.circularWaveguide.CircularWaveguide.z0_characteristic: when `z0_override` is set, should `z0_characteristic` still return the waveguide's own impedance or the override value?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,17 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.constants.to_meters  (skrf/constants.py:189)
+  tests: 18 agree, 1 disagree  (.secondwitness/tests/skrf.constants.to_meters/f5a4d4e9.py)
+  [84b9b584] test_list_input
+    TypeError: can't multiply sequence by non-int of type 'float'
+
+The documentation may be wrong here:
+  [b8493819] skrf.constants.to_meters: the summary says "units of distance", but I would expect "units of distance or time", because s, us, ns and ps are time units that need v_g to become distances.
+  [88f89b40] skrf.constants.to_meters: the unit parameter is described as "the unit to that x is in", but I would expect "the unit that d is in", because the signature has no x.
+
+The documentation leaves this open:
+  [e79c2c59] skrf.constants.to_meters: a time unit with v_g left as None could raise or assume a velocity such as c; which should it do?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

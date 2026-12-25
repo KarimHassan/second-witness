@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.average  (skrf/network.py:6510)
+  tests: 7 agree, 5 disagree  (.secondwitness/tests/skrf.network.average/60ab3f62.py)
+  [3b5ccb37] test_polar_averages_magnitude_and_phase, test_polar_two_port_three_networks, test_single_network_is_unchanged[True] and 2 more
+    NotImplementedError
+
+The documentation leaves this open:
+  [0945292f] skrf.network.average: with polar=True, phases straddling the ±180° branch cut (e.g. 179° and -179°) could average to 0° or 180°; should phase be wrapped, unwrapped along frequency, or averaged circularly?
+  [b0f6e546] skrf.network.average: for networks with different z0, should their S-parameters be renormalized to a common impedance before averaging, and which z0 should the result carry?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

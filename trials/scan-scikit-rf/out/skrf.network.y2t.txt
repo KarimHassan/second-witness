@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [c79d7076] skrf.network.y2t: the summary and Returns section describe a Y-to-T conversion, I would expect no promised result, because it also says "Not Implemented Yet" and is typed NoReturn.
+  [e6bcd277] skrf.network.y2t: the signature takes only y, I would expect a reference impedance z0 as well, because scattering-transfer parameters are defined relative to it.
+  [c7d7417e] skrf.network.y2t: y is described as "impedance parameters", I would expect "admittance parameters", because the summary and the function name say Y.
+  [346bd47d] skrf.network.y2t: t is described as "scattering parameters", I would expect "scattering-transfer parameters", because T and S parameters are different quantities.
+  [cc53d418] skrf.network.y2t: y is annotated as np.ndarray, I would expect an array-like or number type, because the Parameters section allows both.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

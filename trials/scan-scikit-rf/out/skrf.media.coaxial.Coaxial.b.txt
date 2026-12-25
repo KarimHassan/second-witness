@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.coaxial.Coaxial.b  (skrf/media/coaxial.py:345)
+  tests: 12 agree, 1 disagree  (.secondwitness/tests/skrf.media.coaxial.Coaxial.b/441ecb03.py)
+  [a4b63862] test_b_with_list_outer_diameter
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+The documentation may be wrong here:
+  [4e9e7981] skrf.media.coaxial.Coaxial.b: `b` is documented as returning "b : float", but I would expect "number or array-like", because the class states that Dout may be a vector.
+  [8f7eb7c2] skrf.media.coaxial.Coaxial.b: `Rs` is documented in "Ohm/area", but I would expect Ohm per square (dimensionally Ohm), because surface resistivity is not a resistance divided by an area.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

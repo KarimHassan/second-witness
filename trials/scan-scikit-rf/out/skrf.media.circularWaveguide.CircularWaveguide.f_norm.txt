@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [dcd30efa] skrf.media.circularWaveguide.CircularWaveguide.f_norm: the `rho` property says "conductivity of sidewalls in ohm*m", I would expect "resistivity", because ohm*m is a resistivity and the `rho` parameter is documented as one.
+  [f0e22872] skrf.media.circularWaveguide.CircularWaveguide.f_norm: the table gives transverse wave numbers k_x (a) and k_y (b) as `kx` and `ky`, I would expect only k_c for this class, because a circular guide has a radius and no a/b sides (these rows look copied from a rectangular waveguide).
+  [5ec7b20f] skrf.media.circularWaveguide.CircularWaveguide.f_norm: the table equates the longitudinal wave number k_z with `gamma`, I would expect gamma = j*k_z, because `gamma` is also documented as the propagation constant, which conventionally differs from k_z by a factor of j.
+
+The documentation leaves this open:
+  [526915b3] skrf.media.circularWaveguide.CircularWaveguide.f_norm: no formula is given for `kc` or `f_cutoff` (which Bessel-function zero for TE and TM, and how `ep_r` and `mu_r` enter), so which expression should the cutoff that normalizes `f_norm` follow?
+  [21b74f90] skrf.media.circularWaveguide.CircularWaveguide.f_norm: for complex (lossy) `ep_r` or `mu_r`, should the cutoff and hence `f_norm` be complex, or use only the real part or the magnitude?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

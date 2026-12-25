@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [f01af45b] skrf.media.distributedCircuit.DistributedCircuit.Z: "-Im{gamma} = forward propagation" is stated, but +Im{gamma} is expected, since gamma = sqrt(Z'Y') has a positive imaginary part (omega*sqrt(L'C') when lossless) for a forward wave exp(-gamma*z).
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

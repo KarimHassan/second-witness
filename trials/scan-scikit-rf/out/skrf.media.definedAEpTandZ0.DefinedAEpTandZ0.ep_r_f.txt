@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [130511ef] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.ep_r_f: eps_r = eps' + j*eps'*tand (both models), expected eps' - j*eps'*tand, because a passive dielectric under exp(+jwt), including the stated Djordjevic/Svensson logarithm with falling permittivity, has a negative imaginary part; the tests use the minus sign.
+  [5e3c3176] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.ep_r_f: the dispersion formula for eps_r(f) has j*f_epsilon inside the logarithm, expected j*f, because as written it does not depend on frequency.
+  [0b5ad6dc] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.ep_r_f: the examples pass tand= and f_Ep=, expected tanD= and f_ep=, because the signature uses those names and **kwargs may silently ignore the misspelled ones, leaving the loss at zero.
+  [1c00cd02] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.ep_r_f: A is given in dB/m/sqrt(Hz), expected dB/m (at f_A), because A(f) = A*sqrt(f/f_A) multiplies A by a dimensionless ratio.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

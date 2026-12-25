@@ -1,0 +1,22 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.qfactor.Qfactor.Q_circle  (skrf/qfactor.py:967)
+  tests: 11 agree, 3 disagree  (.secondwitness/tests/skrf.qfactor.Qfactor.Q_circle/82cd668d.py)
+  [c03832de] test_returns_list_of_three_items
+    assert False
+    False = isinstance((0.6, (1-2.8997096758614546e-15j), (0.4+2.876960024478509e-15j)), list)
+  [3a022a98] test_reflection_default_A_equals_magnitude_of_S_V
+    assert 0.7000000000000001 == 0.44800000000000006 ± 0.002
+  [9736763b] test_A_does_not_change_reflection_coefficients
+    assert np.float64(0.45) < 0.002
+
+The documentation may be wrong here:
+  [e8382c9f] skrf.qfactor.Qfactor.Q_circle: S_V and S_T are described as "Reflection Coefficient", but for 'transmission' and 'absorption' I would expect them to be called transmission coefficients, since the class applies to both kinds of measurement.
+
+The documentation leaves this open:
+  [1ae7af74] skrf.qfactor.Qfactor.Q_circle: The documentation calls A a "scaling factor" without giving the formula. Is d = |S_T - S_V| / A or |S_T - S_V| * A?
+  [85ac6283] skrf.qfactor.Qfactor.Q_circle: A=None is only explained for 'reflection'. What value of A is used for 'reflection_method2', 'transmission' and 'absorption'?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

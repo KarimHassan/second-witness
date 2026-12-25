@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.qfactor.Qfactor.fit  (skrf/qfactor.py:289)
+  tests: 29 agree, 4 disagree  (.secondwitness/tests/skrf.qfactor.Qfactor.fit/40ac3c1c.py)
+  [8b4cb69a] test_result_holds_finite_coefficients[NLQFIT6-6], test_result_holds_finite_coefficients[NLQFIT7-7], test_result_holds_finite_coefficients[NLQFIT8-8]
+    KeyError: 'm5'
+  [b2a6ba1c] test_loop_plans_recover_parameters[f]
+    assert np.float64(994.8119108953387) == 1000.0 ± 5
+
+The documentation leaves this open:
+  [49f5fc5c] skrf.qfactor.Qfactor.fit: number_iterations has no stated counting rule; does it count every 'f' step and each repeat within 'c', or only the convergence repeats?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

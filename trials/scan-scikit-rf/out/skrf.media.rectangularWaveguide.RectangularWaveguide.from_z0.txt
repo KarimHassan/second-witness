@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [54198bfe] skrf.media.rectangularWaveguide.RectangularWaveguide.from_z0: "characteristic impedance" has no formula, and waveguides admit wave, power-voltage and power-current definitions, so the expected width is not tested; which definition and formula does from_z0 invert, and does it include wall loss?
+  [0352c0dc] skrf.media.rectangularWaveguide.RectangularWaveguide.from_z0: z0 may be an array while f is a single number; should an array z0 give one width per element, and how do its elements relate to the frequency points?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,18 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.sqrt_phase_unwrap  (skrf/mathFunctions.py:676)
+  tests: 6 agree, 5 disagree  (.secondwitness/tests/skrf.mathFunctions.sqrt_phase_unwrap/5241cb31.py)
+  [b2a1f602] test_scalar_positive_real, test_scalar_positive_imaginary, test_scalar_second_quadrant and 1 more
+    ValueError: diff requires input that is at least one dimensional
+  [a19b4473] test_list_input
+    TypeError: bad operand type for abs(): 'list'
+
+The documentation may be wrong here:
+  [b86d427e] skrf.mathFunctions.sqrt_phase_unwrap: the formula is sqrt(|z|) exp(arg_unwrap(z)/2), but I would expect sqrt(|z|) exp(j arg_unwrap(z)/2), since without j the result is a non-negative real number and not a square root of z.
+
+The documentation leaves this open:
+  [7c7ba53c] skrf.mathFunctions.sqrt_phase_unwrap: the unwrapping axis for multidimensional array_like input is not stated; should the phase be unwrapped along the first axis, the last axis, or another one?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [4e07d2dd] skrf.media.cpw.CPW.analyse_dispersion: `rho` is documented in "ohm / m", I would expect "ohm * m", because resistivity (1.68e-8 for copper) is resistance times length.
+
+The documentation leaves this open:
+  [d94e9dc2] skrf.media.cpw.CPW.analyse_dispersion: No formula is given for z(f) and e(f) (nor how the Frankel and Gevorgian sources are combined), so which expressions, cutoff frequency and fitting constants should the method use away from zero frequency?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [f89cce2a] skrf.mathFunctions.complex_2_db10: "magnitude in dB" is defined as 10*log10(|z|), whereas for an amplitude such as an S-parameter I would expect 20*log10(|z|); 10*log10 is right only if z is a power-like quantity, which the documentation does not say.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

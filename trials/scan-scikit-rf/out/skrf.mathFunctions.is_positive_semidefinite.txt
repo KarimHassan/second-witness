@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [4d896835] skrf.mathFunctions.is_positive_semidefinite: the return is documented as "bool or array of bool", I would expect it to match the annotation "-> bool" or the parameter to describe stacked matrices, because `mat` is described only as a single matrix.
+
+The documentation leaves this open:
+  [f40ce281] skrf.mathFunctions.is_positive_semidefinite: non-Hermitian input (e.g. [[1, 5], [0, 1]] has nonnegative eigenvalues but an indefinite quadratic form): should the author return the eigenvalue result, return False, or raise?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

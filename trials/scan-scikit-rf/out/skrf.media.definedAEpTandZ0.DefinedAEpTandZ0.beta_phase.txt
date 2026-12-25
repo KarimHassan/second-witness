@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [dae7ac39] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.beta_phase: the examples pass `tand=0.02` and `f_Ep=1e9`, but the signature has `tanD` and `f_ep`; the example names would fall into **kwargs and leave the loss at zero.
+  [4fe43bf2] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.beta_phase: eps = eps' + j*eps'*tand is stated; expected eps' - j*eps'*tand, since a passive dielectric has a negative imaginary part, as the documented Djordjevic logarithm also gives for positive m.
+  [cab3ccbd] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.beta_phase: A is given in dB/m/sqrt(Hz), but A(f) = A*sqrt(f/f_A) has a dimensionless root, so A should be in dB/m (the attenuation at f_A).
+
+The documentation leaves this open:
+  [11fef452] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.beta_phase: with nonzero A or tanD, is beta_phase just 2*pi*f*sqrt(Re(eps))/c0, or does it include the effect of complex permittivity and conductor loss, as the imaginary part of the RLGC propagation constant would?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

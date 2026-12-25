@@ -1,0 +1,31 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.mline.MLine.analyse_dielectric  (skrf/media/mline.py:343)
+  tests: 6 agree, 6 disagree  (.secondwitness/tests/skrf.media.mline.MLine.analyse_dielectric/44a133d4.py)
+  [23cd48fa] test_frequency_invariant_returns_inputs_at_all_frequencies
+    [0]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    [1]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    [2]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+  [66ec7179] test_wideband_debye_reproduces_measurement_point[1000000.0], test_wideband_debye_reproduces_measurement_point[1000000000.0], test_wideband_debye_reproduces_measurement_point[10000000000.0]
+    [0]: (4.5-0.09j) (ACTUAL), 4.5 (DESIRED)
+    ACTUAL: array([4.5-0.09j])
+    DESIRED: array(4.5)
+  [cbadfc61] test_wideband_debye_permittivity_flattens_outside_band
+    ACTUAL: array(5.292075-5.733231e-06j)
+    DESIRED: array(5.292075-5.73323e-05j)
+  [5123edfc] test_wideband_debye_satisfies_causal_log_slope
+    ACTUAL: array(0.090051-0.001751j)
+    DESIRED: array(0.09)
+
+The documentation may be wrong here:
+  [c87af945] skrf.media.mline.MLine.analyse_dielectric: `rho` is stated as resistivity in "ohm / m", I would expect ohm·m, because that is the unit of resistivity and the default 1.68e-8 is copper in ohm·m.
+  [630633ca] skrf.media.mline.MLine.analyse_dielectric: the Note states "QUCS mode is the default", I would expect the default not to be QUCS mode, because `compatibility_mode` is documented as None by default and QUCS behaviour applies only when set to 'qucs'.
+  [e1c1a7f7] skrf.media.mline.MLine.analyse_dielectric: the defaults w=3 and h=1.6 are documented in metres, I would expect 3e-3 and 1.6e-3, because these values are typical of millimetre dimensions for a microstrip.
+  [0e415c80] skrf.media.mline.MLine.analyse_dielectric: the Kirschning and Jansen reference states Electronics Letters "vol. 8" (1982), I would expect vol. 18, because volume 8 dates from 1972.
+
+The documentation leaves this open:
+  [b4a8d952] skrf.media.mline.MLine.analyse_dielectric: no formula is given for 'djordjevicsvensson' between the measurement point and other frequencies; which exact expression, including how f_low and f_high enter, is intended?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

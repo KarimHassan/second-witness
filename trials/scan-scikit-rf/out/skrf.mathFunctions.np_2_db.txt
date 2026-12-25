@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.np_2_db  (skrf/mathFunctions.py:425)
+  tests: 15 agree, 2 disagree  (.secondwitness/tests/skrf.mathFunctions.np_2_db/9ebc3dfc.py)
+  [3bf6fe88] test_sequence_input[list], test_sequence_input[tuple]
+    TypeError: can't multiply sequence by non-int of type 'numpy.float64'
+
+The documentation may be wrong here:
+  [ce3f5d95] skrf.mathFunctions.np_2_db: the Parameters section names the argument `np`, but the signature names it `x`; the documentation should say `x`, otherwise a caller following it with `np=` would get a TypeError.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

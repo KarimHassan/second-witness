@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.tlineFunctions.surface_resistivity  (skrf/tlineFunctions.py:190)
+  tests: 9 agree, 1 disagree  (.secondwitness/tests/skrf.tlineFunctions.surface_resistivity/96f859c8.py)
+  [0890d031] test_list_frequency
+    TypeError: can't multiply sequence by non-int of type 'float'
+
+The documentation leaves this open:
+  [20ebe042] skrf.tlineFunctions.surface_resistivity: the skin depth formula, its mu_0 value and skin_depth's argument order are not given (these tests assume f, rho, mu_r and check no absolute value); is delta = sqrt(rho / (pi * f * mu_r * mu_0)) intended?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

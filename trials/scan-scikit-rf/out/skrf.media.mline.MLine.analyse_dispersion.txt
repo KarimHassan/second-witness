@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [58b530cd] skrf.media.mline.MLine.analyse_dispersion: "QUCS mode is the default", but the signature has compatibility_mode=None and 'qucs' is described as an opt-in setting; I would expect one stated default, and a named value for the ADS mode.
+  [cfec18f5] skrf.media.mline.MLine.analyse_dispersion: defaults w=3 and h=1.6 are documented as metres; I would expect 3e-3 and 1.6e-3, since these look like millimetre values.
+  [067ede05] skrf.media.mline.MLine.analyse_dispersion: rho is given in "ohm / m"; I would expect ohm·m, the unit of resistivity (1.68e-8 ohm·m for copper).
+  [290fe1f8] skrf.media.mline.MLine.analyse_dispersion: Kirschning and Jansen is cited as Electronics Letters "vol. 8", Mar. 1982; I would expect vol. 18, which is the 1982 volume.
+
+The documentation leaves this open:
+  [50d985db] skrf.media.mline.MLine.analyse_dispersion: analyse_dispersion does not define wr and w_eff (or say how they differ when t > 0); which width, with or without thickness correction, should each receive?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

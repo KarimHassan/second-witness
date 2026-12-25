@@ -1,0 +1,16 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.four_oneports_2_twoport  (skrf/network.py:6975)
+  tests: 11 agree, 1 disagree  (.secondwitness/tests/skrf.network.four_oneports_2_twoport/947402e6.py)
+  [f01fbcaf] test_positional_args_are_passed_to_network
+    AssertionError: assert None == 'positional'
+
+The documentation may be wrong here:
+  [79cff2cb] skrf.network.four_oneports_2_twoport: the summary says "from list of four 1-ports", I would expect "from four 1-ports", because the signature takes four separate Network arguments, not a list.
+
+The documentation leaves this open:
+  [4d9c0d36] skrf.network.four_oneports_2_twoport: reference impedance when the one-ports have different z0: which inputs set the z0 of port 1 and port 2, or should values be renormalized or rejected?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

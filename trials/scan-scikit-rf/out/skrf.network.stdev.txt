@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [02c1f777] skrf.network.stdev: the parameters are described as "the list of networks to average" and "name of attribute to average", I would expect "to take the standard deviation of", since the function is documented as computing a standard deviation and not a mean.
+  [a4e219cd] skrf.network.stdev: the return value is described as computed after "combining the s-parameter values", I would expect the values of the attribute named by `attr`, since `attr` can select something other than `s`.
+
+The documentation leaves this open:
+  [913b2aaa] skrf.network.stdev: population or sample standard deviation: should the sum of squared deviations be divided by N or by N - 1?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

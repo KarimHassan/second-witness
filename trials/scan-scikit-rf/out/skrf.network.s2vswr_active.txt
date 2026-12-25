@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [56283b4b] skrf.network.s2vswr_active: the return value is documented as a "complex array", I would expect a real array, because VSWR is computed only from magnitudes.
+  [e3739fda] skrf.network.s2vswr_active: the VSWR formula is given without restriction, I would expect a condition |active(s)_m| < 1, because an active reflection can exceed 1 through coupling and the formula then gives a negative VSWR.
+
+The documentation leaves this open:
+  [92e1f768] skrf.network.s2vswr_active: the documentation gives no formula for the active S-parameter; is it sum_n(S_mn * a_n) / a_m, or does it use another convention (for example conjugated excitations)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

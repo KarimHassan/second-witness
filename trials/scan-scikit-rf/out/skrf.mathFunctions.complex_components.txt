@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [aeebdbe9] skrf.mathFunctions.complex_components: c_angle is in degrees and c_arc is "angle*magnitude", I would expect angle in radians times magnitude, because degrees times magnitude is not an arclength (the tests use radians).
+
+The documentation leaves this open:
+  [57f7f22d] skrf.mathFunctions.complex_components: angle range below the real axis (and hence the sign and size of c_arc), should it be (-180, 180] or [0, 360)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

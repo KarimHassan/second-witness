@@ -1,0 +1,10 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.cpw.ellipa  (skrf/media/cpw.py:528)
+  tests: 26 agree, 3 disagree  (.secondwitness/tests/skrf.media.cpw.ellipa/177346d3.py)
+  [b62050c2] test_dense_sweep_within_documented_error, test_array_input_preserves_shape_and_values, test_strictly_increasing_in_k
+    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

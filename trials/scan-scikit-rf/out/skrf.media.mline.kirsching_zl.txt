@@ -1,0 +1,25 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.mline.kirsching_zl  (skrf/media/mline.py:688)
+  tests: 13 agree, 4 disagree  (.secondwitness/tests/skrf.media.mline.kirsching_zl/30513a80.py)
+  [93b2eaad] test_matches_published_equations[1.0-1.0-9.8-6.6-6.65-49.0]
+    assert np.float64(48.954290815021515) == 48.95429045385109 ± 4.9e-08
+  [12120922] test_matches_published_equations[1.0-10.0-9.8-6.6-7.4-49.0]
+    assert np.float64(51.06556161691872) == 51.06557828496791 ± 5.1e-08
+  [1041ad39] test_matches_published_equations[0.5-25.0-12.9-8.2-10.4-62.0]
+    assert np.float64(83.74225936191512) == 83.74226062883085 ± 8.4e-08
+  [b44204ad] test_array_frequency_is_evaluated_elementwise
+    [1]: 48.94828356719709 (ACTUAL), 48.94828315858557 (DESIRED)
+    [2]: 51.06556161691872 (ACTUAL), 51.06557828496791 (DESIRED)
+    [3]: 58.727023139183395 (ACTUAL), 58.727107204913956 (DESIRED)
+
+The documentation may be wrong here:
+  [58ba169e] skrf.media.mline.kirsching_zl: the function is named "kirsching_zl" but the documentation says "Kirschning"; I would expect "kirschning_zl", the spelling of the author's name.
+
+The documentation leaves this open:
+  [e2eb4da7] skrf.media.mline.kirsching_zl: the unit of fn is not stated (these tests assume GHz*mm, as in the source paper); is that the intended unit?
+  [958ef46b] skrf.media.mline.kirsching_zl: the return value is not described (these tests take Z alone or the first item of a tuple); what does the function return, and in what order?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

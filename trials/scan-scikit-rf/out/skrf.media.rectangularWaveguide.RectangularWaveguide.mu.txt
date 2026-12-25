@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.rectangularWaveguide.RectangularWaveguide.mu  (skrf/media/rectangularWaveguide.py:313)
+  tests: 21 agree, 1 disagree  (.secondwitness/tests/skrf.media.rectangularWaveguide.RectangularWaveguide.mu/017d366f.py)
+  [7990b60f] test_list_mu_r_is_accepted_as_array_like
+    TypeError: can't multiply sequence by non-int of type 'float'
+
+The documentation leaves this open:
+  [4151705b] skrf.media.rectangularWaveguide.RectangularWaveguide.mu: `dielectric` and a non-default `mu_r` can both be passed; should the dict override `mu_r` (including a dict with no 'mu_r' key), or is this an error?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

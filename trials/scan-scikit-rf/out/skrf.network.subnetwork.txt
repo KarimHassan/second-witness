@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [2f15fb9f] skrf.network.subnetwork: ports listed out of ascending order, such as [2, 0], could be reordered as listed or kept in original order; does the list order define the new port order and name?
+  [32662bd9] skrf.network.subnetwork: port numbers of two or more digits could be concatenated directly or separated in the name; what name should ports such as [0, 10] produce?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

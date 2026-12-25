@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [f4cbdf4b] skrf.media.mline.kirsching_er: the function is named "kirsching_er", I would expect "kirschning_er", because the documentation spells the author's name "Kirschning".
+  [3787b1e9] skrf.media.mline.kirsching_er: the documentation says "relative permittivity dispersion", I would expect "effective relative permittivity dispersion", because the model disperses ep_reff towards the substrate's ep_r.
+
+The documentation leaves this open:
+  [cf070c65] skrf.media.mline.kirsching_er: the unit of fn (frequency times substrate height) is not stated; is it in GHz·mm, GHz·cm or another unit?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

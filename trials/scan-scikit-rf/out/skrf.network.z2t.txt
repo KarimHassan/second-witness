@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [9f090c1c] skrf.network.z2t: "Returns s: scattering parameters", I would expect "t: scattering transfer parameters", because the name z2t and the summary describe a conversion to T.
+  [a9889f99] skrf.network.z2t: a return value is documented, but the text says "Not Implemented yet" and the annotation is NoReturn; I would expect the Returns section to be removed or the conversion to be implemented.
+  [3822ede8] skrf.network.z2t: "See Also" under z2t lists z2t itself, I would expect only other functions, because a self-reference gives the reader nothing.
+
+The documentation leaves this open:
+  [e3cd21d5] skrf.network.z2t: the signature has no reference impedance, although converting Z to scattering quantities depends on one; should a future implementation accept z0, and with what default?
+  [355f4dbe] skrf.network.z2t: no T-parameter port ordering or wave convention is given; which definition of the T matrix should a future implementation return?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

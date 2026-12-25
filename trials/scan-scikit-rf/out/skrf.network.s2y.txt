@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [3475e045] skrf.network.s2y: "Equations are the inverse of s2z", I would expect "the result is the matrix inverse of the s2z result (Y = Z^-1)", because the inverse conversion of s2z is z2s, which does not yield admittances.
+
+The documentation leaves this open:
+  [9702323c] skrf.network.s2y: "traveling" is described only as "the initial implementation"; what formula, including which square root of a complex z0, does it use for complex port impedances?
+  [d7610b9e] skrf.network.s2y: when the number of frequencies equals the number of ports, is a 1-D z0 read as one impedance per port or one per frequency?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

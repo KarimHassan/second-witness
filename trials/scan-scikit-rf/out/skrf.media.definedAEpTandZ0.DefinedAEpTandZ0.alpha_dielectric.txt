@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [5f8cb759] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: the examples pass `tand=` and `f_Ep=`, but the parameters are `tanD` and `f_ep`; the misspelled names would likely be absorbed by **kwargs, silently leaving the dielectric lossless.
+  [d2079909] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: the Djordjevic formula uses f_epsilon inside the logarithm for ep_r(f), so it does not depend on f; I would expect ln((f_high + j f)/(f_low + j f)).
+  [f2ca11da] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: the complex permittivity is given as ep' + j ep' tand; with the j omega convention used in the RLGC equations, a passive dielectric should be ep' - j ep' tand.
+  [83620e67] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: A is given in dB/m/sqrt(Hz), but A(f) = A sqrt(f/f_A) has a dimensionless ratio, so A should be in dB/m, specified at f_A.
+
+The documentation leaves this open:
+  [38a60f26] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: alpha_dielectric has no stated formula or unit (Np/m or dB/m); what exactly should it return in terms of frequency, ep_r and tanD?
+  [31617343] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_dielectric: in L and C, is sqrt(ep_r) taken of the complex ep_r(f), its real part at each frequency, or the nominal input ep_r?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

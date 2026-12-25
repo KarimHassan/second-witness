@@ -1,0 +1,21 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.one_port_2_two_port  (skrf/network.py:6584)
+  tests: 18 agree, 2 disagree  (.secondwitness/tests/skrf.network.one_port_2_two_port/cca63533.py)
+  [ed386af0] test_result_is_lossless
+    [0, 0, 1]: (0.96+0j) (ACTUAL), 0.0 (DESIRED)
+    [0, 1, 0]: (0.96+0j) (ACTUAL), 0.0 (DESIRED)
+    ACTUAL: array([[[ 1.000000e+00+0.000000e+00j,  9.600000e-01+0.000000e+00j],
+  [7deeeb1b] test_transmission_matches_lossless_reciprocal_solution[0.6-0.8--0.64]
+    ACTUAL: array(0.64+0.j)
+    DESIRED: array(-0.64)
+
+The documentation may be wrong here:
+  [637b0938] skrf.network.one_port_2_two_port: the input is described as a "lossless one-port", I would expect only the resulting two-port to be lossless, because a lossless one-port has |S11| = 1 and so forces S21 = 0.
+
+The documentation leaves this open:
+  [32a9081d] skrf.network.one_port_2_two_port: S21 may be +j or -j times (S11/|S11|)*sqrt(1-|S11|^2) and both satisfy every stated property, so which branch should be returned at each frequency (for example, should it keep the phase continuous)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

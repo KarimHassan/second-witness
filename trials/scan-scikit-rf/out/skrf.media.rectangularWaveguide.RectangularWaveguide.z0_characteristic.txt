@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [ef6099ac] skrf.media.rectangularWaveguide.RectangularWaveguide.z0_characteristic: no formula or impedance definition is given for z0_characteristic, so its values are untested; is it the wave impedance or a power-voltage or power-current impedance, and does wall loss enter it?
+  [bcee46aa] skrf.media.rectangularWaveguide.RectangularWaveguide.z0_characteristic: z0_override is said to override the media's characteristic impedance; should z0_characteristic return the override or still the impedance computed from the mode?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

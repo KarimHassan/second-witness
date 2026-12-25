@@ -1,0 +1,17 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.tlineFunctions.reflection_coefficient_2_input_impedance_at_theta  (skrf/tlineFunctions.py:899)
+  tests: 31 agree, 1 disagree  (.secondwitness/tests/skrf.tlineFunctions.reflection_coefficient_2_input_impedance_at_theta/f113dc73.py)
+  [60b73b67] test_array_theta_matches_scalar_calls
+    ACTUAL: array([ 82.075472 +37.735849j,  67.67768  +15.462352j,
+    DESIRED: array([[ 82.075472 +37.735849j],
+
+The documentation may be wrong here:
+  [3267a3eb] skrf.tlineFunctions.reflection_coefficient_2_input_impedance_at_theta: the Parameters section names the argument "Gamma", but the signature names it "Gamma0"; the documentation should say "Gamma0", since a caller passing Gamma= by keyword would not match the signature.
+
+The documentation leaves this open:
+  [c74ddfc3] skrf.tlineFunctions.reflection_coefficient_2_input_impedance_at_theta: the definition of complex "theta": is it beta*l (lossless is real, G = Gamma0*exp(-2j*theta)) or gamma*l = (alpha+j*beta)*l (lossless is imaginary, G = Gamma0*exp(-2*theta))? No test here fixes the value at nonzero theta, so these tests cannot detect a wrong choice or sign; its author should state the formula and whether theta is in radians.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

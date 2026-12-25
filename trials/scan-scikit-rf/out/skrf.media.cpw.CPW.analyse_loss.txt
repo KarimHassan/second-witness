@@ -1,0 +1,20 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.cpw.CPW.analyse_loss  (skrf/media/cpw.py:472)
+  tests: 14 agree, 1 disagree  (.secondwitness/tests/skrf.media.cpw.CPW.analyse_loss/0cc4399a.py)
+  [4abe4363] test_conductor_loss_scales_with_sqrt_permeability
+    [0]: 0.07813700718840395 (ACTUAL), 0.1562740143768079 (DESIRED)
+    [1]: 0.1562740143768079 (ACTUAL), 0.3125480287536158 (DESIRED)
+    [2]: 0.23441102156521182 (ACTUAL), 0.46882204313042364 (DESIRED)
+
+The documentation may be wrong here:
+  [fe255b7c] skrf.media.cpw.CPW.analyse_loss: `rho` is given in "ohm / m", I would expect ohm·m, because it is a resistivity and 1.68e-8 is copper's value in ohm·m.
+  [8c42c13f] skrf.media.cpw.CPW.analyse_loss: the dielectric model is said to improve the modelling of "broadband microstrip", I would expect coplanar waveguide, because this class models CPW.
+
+The documentation leaves this open:
+  [15a33d3c] skrf.media.cpw.CPW.analyse_loss: the units of a_conductor and a_dielectric are not stated; are they in Np/m or dB/m?
+  [bbdc65f9] skrf.media.cpw.CPW.analyse_loss: no closed-form loss expressions or thickness treatment are given, so absolute values are untested; which exact formulas (including for t=None) should analyse_loss follow?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

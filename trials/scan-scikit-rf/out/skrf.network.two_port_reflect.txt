@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [3c232acd] skrf.network.two_port_reflect: the Note says the name is inherited from `ntwk1`, but the `name` parameter says a None name is constructed from both input names (and a given name is used); the Note should exclude name from the inherited properties.
+
+The documentation leaves this open:
+  [a46a8e34] skrf.network.two_port_reflect: when the inputs have different z0, does port 2 take `ntwk2`'s z0 (it is the network seen from port 2) or `ntwk1`'s (the result is copied from `ntwk1`)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

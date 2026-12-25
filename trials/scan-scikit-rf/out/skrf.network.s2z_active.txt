@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [71aab9ce] skrf.network.s2z_active: z_m = z0_m(1+s_m)/(1-s_m) is stated for complex z0, but under the power-wave definition I would expect (conj(z0_m)+z0_m*s_m)/(1-s_m); the two agree only for real z0, and the wave definition is not named.
+
+The documentation leaves this open:
+  [91919b71] skrf.network.s2z_active: the documentation does not give the formula for active(s)_m; how is it calculated from s and a (for example sum_k s_mk*a_k/a_m)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

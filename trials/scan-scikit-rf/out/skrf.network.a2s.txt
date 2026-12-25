@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [ba00d192] skrf.network.a2s: the default `s_def` is shown only as `S_DEF_DEFAULT`; which of 'power', 'pseudo' or 'traveling' applies when it is omitted with complex `z0`?
+  [e57c5cd5] skrf.network.a2s: the accepted shapes of array `z0` are not stated; with two frequencies, does a length-2 1-D array give one impedance per port or one per frequency?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

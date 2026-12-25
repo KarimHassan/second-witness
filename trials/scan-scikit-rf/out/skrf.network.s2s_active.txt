@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [8597e76a] skrf.network.s2s_active: the docstring holding the equation is shown as a non-raw string, I would expect r""" because "\r" in "\right)" is read as a carriage return and corrupts the rendered formula.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

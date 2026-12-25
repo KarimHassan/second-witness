@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [673b4ee3] skrf.network.h2s: The documentation does not give the value of S_DEF_DEFAULT, so which wave definition applies when z0 is complex and s_def is omitted?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

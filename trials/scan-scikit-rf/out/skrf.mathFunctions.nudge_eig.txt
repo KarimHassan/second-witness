@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [43a8d270] skrf.mathFunctions.nudge_eig: the threshold is stated as cond * max(eigenvalue), I would expect cond * max(|eigenvalue|), because complex eigenvalues have no ordering and an all-negative spectrum would make the cond term negative.
+
+The documentation leaves this open:
+  [9373d254] skrf.mathFunctions.nudge_eig: whether max(eigenvalue) is taken separately for each matrix or over the whole (nfreqs, nports, nports) stack; which should set the threshold?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

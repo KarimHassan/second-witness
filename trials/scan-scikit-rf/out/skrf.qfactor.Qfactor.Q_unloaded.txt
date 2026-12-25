@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.qfactor.Qfactor.Q_unloaded  (skrf/qfactor.py:1029)
+  tests: 16 agree, 1 disagree  (.secondwitness/tests/skrf.qfactor.Qfactor.Q_unloaded/52268a11.py)
+  [e11e3e9c] test_reflection_explicit_a_equal_to_detuned_magnitude
+    assert np.float64(847.4576271186442) == 1000.0 ± 1
+
+The documentation leaves this open:
+  [be8107e1] skrf.qfactor.Qfactor.Q_unloaded: No formula is given for Q0 with 'reflection_method2' (so its value is not tested); which equations and coupling-loss model should it follow?
+  [63b81bb7] skrf.qfactor.Qfactor.Q_unloaded: For 'transmission' and 'absorption', what value does A=None take, and does a non-unit A multiply or divide the measured magnitude?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

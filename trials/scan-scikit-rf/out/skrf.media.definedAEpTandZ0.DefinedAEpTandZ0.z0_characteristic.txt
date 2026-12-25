@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [bdf44e66] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.z0_characteristic: eps_r(f) = eps_inf + m ln((f_high + j f_eps)/(f_low + j f_eps)), I would expect j f in place of j f_eps, because as written the right side does not depend on f.
+  [b79f2214] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.z0_characteristic: eps_r = eps' + j eps' tand, I would expect eps' - j eps' tand, because with the exp(+jwt) convention of R + jwL a passive dielectric has a negative imaginary part.
+  [1f24d7e3] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.z0_characteristic: the examples pass tand=0.02 and f_Ep=1e9, I would expect tanD and f_ep, because the signature uses those names and the other spellings can be silently absorbed by **kwargs.
+  [29091026] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.z0_characteristic: A is in dB/m/sqrt(Hz) with A(f) = A sqrt(f/f_A), I would expect A in dB/m (the value at f_A), because f/f_A is dimensionless.
+
+The documentation leaves this open:
+  [0461659b] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.z0_characteristic: with djordjevicsvensson and tanD > 0, should eps_r in L and C be the input ep_r, the real part of eps_r(f), or the complex eps_r(f)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

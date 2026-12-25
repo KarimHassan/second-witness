@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [5058c346] skrf.tlineFunctions.reflection_coefficient_2_propagation_constant: the summary says gamma is found from "the reflection coefficient and characteristic impedance of the medium", I would expect "input and load reflection coefficients and line length", because the signature and equation use no characteristic impedance.
+
+The documentation leaves this open:
+  [6121ba6c] skrf.tlineFunctions.reflection_coefficient_2_propagation_constant: phase wrapping when |2*beta*d| exceeds pi, where the principal logarithm can give a negative imaginary part; should the function return that principal value, or resolve the branch (and using what information) to keep forward propagation positive?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

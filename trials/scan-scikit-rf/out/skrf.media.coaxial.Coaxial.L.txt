@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [1857f929] skrf.media.coaxial.Coaxial.L: the 'tesche' equivalent circuit is cited but not written out (only its skin-effect limit is tested); which expressions give its internal inductance at low and intermediate frequencies, especially for the shield?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

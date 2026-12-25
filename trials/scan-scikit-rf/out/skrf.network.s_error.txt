@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [7c248436] skrf.network.s_error: "Average L2 Norm" is defined as the mean of |S^A - S^B|^2 with no square root, whereas an L2 norm would normally be a root (e.g. RMS), since the stated quantity is a mean squared error.
+  [9f237756] skrf.network.s_error: decibels are given as 20*log10(delta) for all metrics, but the L2 formula yields a squared (power-like) quantity, for which 10*log10(delta) would be expected.
+
+The documentation leaves this open:
+  [3c8e8262] skrf.network.s_error: the formulas sum only over ports, so for several frequencies should the function return one error per frequency, or reduce over frequency too (and if so, how)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [bfc149b6] skrf.network.t2s: "See Also" under t2s lists t2s itself, I would expect only other functions there, since a self-reference points the reader nowhere.
+
+The documentation leaves this open:
+  [7bf565f6] skrf.network.t2s: port numbering for 2N-ports with N > 1 is not stated; are ports 1..N the inputs and N+1..2N the outputs, or some other arrangement such as interleaved pairs?
+  [05f31c44] skrf.network.t2s: the wave ordering of T is not written out and other conventions exist; is it Wikipedia's [b1, a1] = T [a2, b2], as these tests assume, or for example [a1, b1] = T [b2, a2]?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [9fb6a75f] skrf.media.freespace.Freespace.rho: the rho docstring says "Conductivity in ohm*m", I would expect "Resistivity in ohm*m", because ohm*m is the unit of resistivity (conductivity is in S/m) and the parameter text calls it resistivity.
+  [55a70bf3] skrf.media.freespace.Freespace.rho: rho is described as the "resistivity (ohm-m) of the conductor walls", I would expect the resistivity of the medium, because a free-space plane wave has no walls and ep_with_rho absorbs rho into the permittivity.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

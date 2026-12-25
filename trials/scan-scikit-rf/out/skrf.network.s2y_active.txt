@@ -1,0 +1,47 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.s2y_active  (skrf/network.py:9273)
+  tests: 0 agree, 13 disagree  (.secondwitness/tests/skrf.network.s2y_active/8595aa42.py)
+  [b495bec1] test_one_port_real_reflection
+    [0, 0]: 0j (ACTUAL), (0.006666666666666667+0j) (DESIRED)
+    ACTUAL: array([[0.+0.j]])
+    DESIRED: array([[0.006667+0.j]])
+  [d16b68af] test_one_port_complex_reflection
+    [0, 0]: 0j (ACTUAL), (0.012-0.016j) (DESIRED)
+    ACTUAL: array([[0.+0.j]])
+    DESIRED: array([[0.012-0.016j]])
+  [cade345f] test_matched_uncoupled_ports_give_reference_admittance
+    [0, 0]: 0j (ACTUAL), (0.02+0j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.02+0j) (DESIRED)
+    [0, 2]: 0j (ACTUAL), (0.02+0j) (DESIRED)
+  [57dcae68] test_coupled_two_port_equal_excitation, test_common_scaling_of_excitation_has_no_effect[10.0], test_common_scaling_of_excitation_has_no_effect[-3.0] and 2 more
+    [0, 0]: 0j (ACTUAL), (0.010769230769230769+0j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.0035294117647058825+0j) (DESIRED)
+    ACTUAL: array([[0.+0.j, 0.+0.j]])
+  [df4c1f61] test_coupled_two_port_unequal_amplitudes
+    [0, 0]: 0j (ACTUAL), (0.013333333333333334+0j) (DESIRED)
+    ACTUAL: array([[0.+0.j, 0.+0.j]])
+    DESIRED: array([[0.013333+0.j, 0.      +0.j]])
+  [2beee28b] test_coupled_two_port_phased_excitation
+    [0, 0]: 0j (ACTUAL), (0.0152-0.0064j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.007317073170731708+0.005853658536585366j) (DESIRED)
+    ACTUAL: array([[0.+0.j, 0.+0.j]])
+  [29b7111e] test_per_port_reference_impedance
+    [0, 0]: 0j (ACTUAL), (0.010769230769230769+0j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.002352941176470588+0j) (DESIRED)
+    ACTUAL: array([[0.+0.j, 0.+0.j]])
+  [8f34c740] test_multiple_frequencies_are_independent
+    [0, 0]: 0j (ACTUAL), (0.010769230769230769+0j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.0035294117647058825+0j) (DESIRED)
+    [1, 0]: 0j (ACTUAL), (0.006666666666666667+0j) (DESIRED)
+  [cd007241] test_frequency_and_port_dependent_reference_impedance
+    [0, 0]: 0j (ACTUAL), (0.1+0j) (DESIRED)
+    [0, 1]: 0j (ACTUAL), (0.05+0j) (DESIRED)
+    [1, 0]: 0j (ACTUAL), (0.04+0j) (DESIRED)
+
+The documentation may be wrong here:
+  [ef2899e1] skrf.network.s2y_active: y = y0 (1 - s)/(1 + s) is stated for complex port impedances, but for power waves I would expect y = (1 - s)/(conj(z0) + s z0), which reduces to the stated form only when z0 is real.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [8b1d53bc] skrf.network.t2y: the summary says "Not Implemented Yet" with return type NoReturn, but the text also promises a conversion returning y; I would expect either a working conversion or no documented return value, since both cannot hold.
+  [a8155688] skrf.network.t2y: the signature takes only t, but I would expect a reference impedance z0 as well, because admittance in siemens cannot be determined from transfer parameters without it.
+  [511da9f1] skrf.network.t2y: t is described as "array-like or number", but I would expect a square matrix (or stack of them) with an even port count, because a single number does not define transfer parameters between input and output ports.
+  [d67d84be] skrf.network.t2y: "See Also" lists t2y itself, where I would expect only other functions, such as y2t's counterparts, because a self-reference gives the reader nothing.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

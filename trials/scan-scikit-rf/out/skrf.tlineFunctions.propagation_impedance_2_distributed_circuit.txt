@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.tlineFunctions.propagation_impedance_2_distributed_circuit  (skrf/tlineFunctions.py:614)
+  tests: 6 agree, 1 disagree  (.secondwitness/tests/skrf.tlineFunctions.propagation_impedance_2_distributed_circuit/0a0ad890.py)
+  [c8bb04da] test_list_inputs_are_array_like
+    TypeError: unsupported operand type(s) for /: 'list' and 'list'
+
+The documentation may be wrong here:
+  [679f568b] skrf.tlineFunctions.propagation_impedance_2_distributed_circuit: propagation_constant is documented as "distributed impedance", but it should be the complex propagation constant gamma, as in the description and formulas.
+  [cd50ee7b] skrf.tlineFunctions.propagation_impedance_2_distributed_circuit: characteristic_impedance is documented as "distributed impedance", but it should be the characteristic impedance Z0, which is not a per-unit-length quantity.
+  [16de3d14] skrf.tlineFunctions.propagation_impedance_2_distributed_circuit: Returns lists admittance then impedance, but the description says "distributed impedance and admittance" and gives Z' first, so callers could unpack in the wrong order (the tests follow Returns).
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

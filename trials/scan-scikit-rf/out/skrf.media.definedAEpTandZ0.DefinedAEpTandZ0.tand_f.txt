@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [791631d0] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.tand_f: eps_r = ep_r + j*ep_r*tanD, I would expect ep_r - j*ep_r*tanD, since a passive dielectric has a negative imaginary part under the j*omega convention and "+j" makes m negative in the Djordjevic formula (the off-f_ep tests assume "-j").
+  [da7fd587] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.tand_f: eps_r(f) = eps_inf + m*ln((f_high + j f_eps)/(f_low + j f_eps)), I would expect j*f in both places, since as written the right side does not depend on f.
+  [f4148e41] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.tand_f: the examples pass tand= and f_Ep=, I would expect tanD= and f_ep=, since those are the signature names and **kwargs may silently swallow the misspelled ones.
+  [99fb62db] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.tand_f: A is in dB/m/sqrt(Hz), I would expect dB/m at frequency f_A, since A(f) = A*sqrt(f/f_A) has a dimensionless square root.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

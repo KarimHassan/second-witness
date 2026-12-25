@@ -1,0 +1,10 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.rectangularWaveguide.RectangularWaveguide.ep  (skrf/media/rectangularWaveguide.py:297)
+  tests: 14 agree, 1 disagree  (.secondwitness/tests/skrf.media.rectangularWaveguide.RectangularWaveguide.ep/23cee923.py)
+  [f9c534e5] test_list_ep_r_is_accepted_as_array_like
+    TypeError: can't multiply sequence by non-int of type 'float'
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

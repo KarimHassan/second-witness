@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.dirac_delta  (skrf/mathFunctions.py:702)
+  tests: 20 agree, 1 disagree  (.secondwitness/tests/skrf.mathFunctions.dirac_delta/1d43afef.py)
+  [87acf823] test_list_input
+    [0]: 0.0 (ACTUAL), 1 (DESIRED)
+    [2]: 0.0 (ACTUAL), 1 (DESIRED)
+    ACTUAL: array(0.)
+
+The documentation may be wrong here:
+  [44db4a6f] skrf.mathFunctions.dirac_delta: the Dirac delta is stated to equal 1 at x=0 (citing Wikipedia's Dirac delta), but I would expect a distribution that is zero away from 0 with unit integral and no finite value at 0; the stated 1/0 definition is the Kronecker delta (or an indicator of zero), so the name or reference appears wrong.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,11 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [7550e5d0] skrf.network.renormalize_s: z_old and z_new are documented as shape `fxnxn` or scalar, but port impedances would be expected as shape `fxn`, one value per frequency and port (so per-port arrays are not tested here).
+
+The documentation leaves this open:
+  [2b0db238] skrf.network.renormalize_s: 'traveling' is described only as "the initial implementation", so which formula should it follow for complex port impedances?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

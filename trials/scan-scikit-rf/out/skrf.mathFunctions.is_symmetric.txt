@@ -1,0 +1,18 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.is_symmetric  (skrf/mathFunctions.py:1249)
+  tests: 21 agree, 2 disagree  (.secondwitness/tests/skrf.mathFunctions.is_symmetric/3c68b7b6.py)
+  [8e48a5d5] test_tolerance_is_absolute_for_large_values, test_default_tolerance_rejects_large_difference_between_large_values
+    assert True is False
+    True = bool(True)
+
+The documentation may be wrong here:
+  [a88f5786] skrf.mathFunctions.is_symmetric: the signature annotates `tol: int`, I would expect `float`, because the documentation says float and an absolute tolerance near zero is not an integer.
+  [3d58ab76] skrf.mathFunctions.is_symmetric: the signature returns `bool`, but the Returns section says "boolean or array of boolean"; I would expect the two to agree, or the array case to be explained.
+
+The documentation leaves this open:
+  [c43f0f69] skrf.mathFunctions.is_symmetric: for a stack of matrices such as shape (nfreq, n, n), should the result be one boolean per matrix or a single boolean for the whole stack, and which axes are transposed?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

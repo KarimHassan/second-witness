@@ -1,0 +1,23 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.flatten_c_mat  (skrf/mathFunctions.py:926)
+  tests: 7 agree, 4 disagree  (.secondwitness/tests/skrf.mathFunctions.flatten_c_mat/80e4fb4b.py)
+  [874a6da7] test_c_order, test_order_is_independent_of_input_memory_layout[C-expected1]
+    [2]: 5.0 (ACTUAL), 3 (DESIRED)
+    [3]: 6.0 (ACTUAL), 4 (DESIRED)
+    [4]: 3.0 (ACTUAL), 5 (DESIRED)
+  [0c1f0de6] test_non_square_c_order
+    [2]: 4.0 (ACTUAL), 2 (DESIRED)
+    [3]: -4.0 (ACTUAL), -2 (DESIRED)
+    [4]: 2.0 (ACTUAL), 3 (DESIRED)
+  [55a873f3] test_fractional_negative_and_pure_parts[C-expected1]
+    [2]: -2.5 (ACTUAL), 0.0 (DESIRED)
+    [3]: 0.0 (ACTUAL), 1.75 (DESIRED)
+    [4]: 0.0 (ACTUAL), -2.5 (DESIRED)
+
+The documentation may be wrong here:
+  [0bf8e45e] skrf.mathFunctions.flatten_c_mat: the example output is "[s11re,s11im,s21re,s12im, ...]", but the fourth entry should be s21im, because each element's real part is followed by its own imaginary part and order='F' places s21 second.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

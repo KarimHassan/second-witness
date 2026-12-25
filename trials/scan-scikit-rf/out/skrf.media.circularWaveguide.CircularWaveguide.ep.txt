@@ -1,0 +1,36 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.circularWaveguide.CircularWaveguide.ep  (skrf/media/circularWaveguide.py:176)
+  tests: 0 agree, 9 disagree  (.secondwitness/tests/skrf.media.circularWaveguide.CircularWaveguide.ep/59f89a93.py)
+  [d51e0ba2] test_ep_default_is_unity
+    ACTUAL: array(8.854188e-12)
+    DESIRED: array(1.)
+  [203765f9] test_ep_returns_real_relative_permittivity[1.0006]
+    ACTUAL: array(8.8595e-12)
+    DESIRED: array(1.0006)
+  [f9662301] test_ep_returns_real_relative_permittivity[2.1]
+    ACTUAL: array(1.859379e-11)
+    DESIRED: array(2.1)
+  [fa3ba659] test_ep_returns_real_relative_permittivity[9.8]
+    ACTUAL: array(8.677104e-11)
+    DESIRED: array(9.8)
+  [753c52e1] test_ep_preserves_complex_relative_permittivity
+    ACTUAL: array(1.947921e-11-8.854188e-14j)
+    DESIRED: array(2.2-0.01j)
+  [d4801535] test_ep_preserves_frequency_dependent_values
+    [0]: 1.77083756376e-11 (ACTUAL), 2.0 (DESIRED)
+    [1]: 2.2135469547e-11 (ACTUAL), 2.5 (DESIRED)
+    [2]: 2.65625634564e-11 (ACTUAL), 3.0 (DESIRED)
+  [8503bd20] test_ep_does_not_depend_on_mode[te-1-1], test_ep_does_not_depend_on_mode[tm-0-1]
+    ACTUAL: array(3.541675e-11)
+    DESIRED: array(4.)
+  [1cb3331b] test_ep_is_independent_of_permeability
+    ACTUAL: array(2.213547e-11)
+    DESIRED: array(2.5)
+
+The documentation may be wrong here:
+  [fb929f47] skrf.media.circularWaveguide.CircularWaveguide.ep: `ep` is documented to return the relative permittivity, I would expect the name and summary "permittivity of the filling material" might mean the absolute value ep_r*epsilon_0 (F/m), because `ep_r` is the name used for the relative one; the tests follow the explicit "Returns" section.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

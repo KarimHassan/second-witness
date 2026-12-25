@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [aa00af51] skrf.media.circularWaveguide.CircularWaveguide.gamma: gamma is called the longitudinal wave number k_z = sqrt(kc^2 - k0^2), I would expect gamma = j*k_z with k_z = sqrt(k0^2 - kc^2), because the stated expression is imaginary for propagating modes and so is the propagation constant, not the wave number.
+  [1b9c0bb7] skrf.media.circularWaveguide.CircularWaveguide.gamma: the rho property says "conductivity of sidewalls in ohm*m", I would expect "resistivity", because ohm*m is the unit of resistivity and the constructor calls it resistivity.
+  [c115c607] skrf.media.circularWaveguide.CircularWaveguide.gamma: the class table lists transverse wave numbers kx and ky, I would expect only the cut-off (radial) wave number kc, because kx and ky belong to rectangular geometry.
+
+The documentation leaves this open:
+  [3aa36d98] skrf.media.circularWaveguide.CircularWaveguide.gamma: the sign convention for complex ep_r and mu_r is not stated; should a lossy material have a negative imaginary part (e^{+jwt}), as these tests assume?
+  [95076572] skrf.media.circularWaveguide.CircularWaveguide.gamma: below cutoff with finite rho, should alpha_c still be added to gamma, and what value should it take for an evanescent mode?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [ac19ae1e] skrf.network.cascade: "to ports 0 through N of `ntwkB`" is stated, I would expect "ports 0 through N-1", because A ports N..2N-1 are N ports, 0..N is N+1 ports, and the diagram joins A's N..2N-1 to B's 0..N-1.
+  [b1482808] skrf.network.cascade: "Cascade two 2, 2N-ports Networks" is stated, I would expect "Cascade two 2N-port Networks", because the stray "2," suggests the inputs might be restricted to 2-ports, contradicting the general 2N-port diagram.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

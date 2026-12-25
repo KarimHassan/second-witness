@@ -1,0 +1,26 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.magnitude_2_db  (skrf/mathFunctions.py:288)
+  tests: 12 agree, 8 disagree  (.secondwitness/tests/skrf.mathFunctions.magnitude_2_db/755f8584.py)
+  [28dafd60] test_negative_and_complex_scalars_use_modulus[-10.0-20.0]
+    assert np.float64(-100.0) == 20.0 ± 1.0e-12
+  [74bfa9a4] test_negative_and_complex_scalars_use_modulus[10j-20.0]
+    assert np.complex128...763538418412j) == 20.0 ± 1.0e-12
+  [71f88ab3] test_negative_and_complex_scalars_use_modulus[(-0-0.1j)--20.0]
+    assert np.complex128...763538418412j) == -20.0 ± 1.0e-12
+  [6710f891] test_negative_and_complex_scalars_use_modulus[(3+4j)-13.979400086720377], test_zero_nan_false_does_not_change_ordinary_values
+    assert np.complex128...383925467462j) == 13.979400086720377 ± 1.0e-12
+  [4b47bebf] test_negative_and_complex_scalars_use_modulus[(1+1j)-3.010299956639812]
+    assert np.complex128...881769209206j) == 3.010299956639812 ± 1.0e-12
+  [30fffeb5] test_negative_and_complex_scalars_use_modulus[(-6-8j)-20.0]
+    assert np.complex128...314315136936j) == 20.0 ± 1.0e-12
+  [4ddb497b] test_array_is_converted_elementwise
+    assert False
+    False = <function isrealobj at 0x110942ff0>(array([ 0. +0.j  ... <function isrealobj at 0x110942ff0> = np.isrealobj
+
+The documentation leaves this open:
+  [6900d969] skrf.mathFunctions.magnitude_2_db: "Replace NaN with zero" does not say whether the zero replaces a NaN input (giving -inf or a very negative dB) or a NaN output (giving 0 dB); which is intended?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

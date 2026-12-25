@@ -1,0 +1,33 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.cpw.CPW.z0_characteristic  (skrf/media/cpw.py:255)
+  tests: 4 agree, 11 disagree  (.secondwitness/tests/skrf.media.cpw.CPW.z0_characteristic/4d192dba.py)
+  [844d9d0b] test_air_line_self_complementary_ratio, test_air_line_conformal_mapping[0.003-0.0003], test_air_line_conformal_mapping[0.001-0.001] and 4 more
+    ZeroDivisionError: float division by zero
+  [4a1b4e27] test_thick_substrate_effective_permittivity
+    [0]: (56.79435846553067+0j) (ACTUAL), 56.83354950596897 (DESIRED)
+    [1]: (56.79435846553067+0j) (ACTUAL), 56.83354950596897 (DESIRED)
+    [2]: (56.79435846553067+0j) (ACTUAL), 56.83354950596897 (DESIRED)
+  [747ab984] test_finite_substrate_without_backside
+    [0]: (44.59796472949448+0j) (ACTUAL), 44.62877762211565 (DESIRED)
+    [1]: (44.59796472949424+0j) (ACTUAL), 44.62877762211565 (DESIRED)
+    [2]: (44.59796472949392+0j) (ACTUAL), 44.62877762211565 (DESIRED)
+  [c32e93b4] test_metal_backside[4.5]
+    [0]: (41.92732504055614+0j) (ACTUAL), 41.956326592055646 (DESIRED)
+    [1]: (41.9273250405561+0j) (ACTUAL), 41.956326592055646 (DESIRED)
+    [2]: (41.92732504055604+0j) (ACTUAL), 41.956326592055646 (DESIRED)
+  [9fe526a7] test_dielectric_loss_gives_complex_impedance
+    [0]: (56.65247795887351+2.313735635988143j) (ACTUAL), (56.69157109041651+2.3153322657193187j) (DESIRED)
+    [1]: (56.65247795887351+2.313735635988143j) (ACTUAL), (56.69157109041651+2.3153322657193187j) (DESIRED)
+    [2]: (56.65247795887351+2.313735635988143j) (ACTUAL), (56.69157109041651+2.3153322657193187j) (DESIRED)
+
+The documentation may be wrong here:
+  [e0c33a20] skrf.media.cpw.CPW.z0_characteristic: rho is a resistivity in "ohm / m" (also "ohm /m"), I would expect ohm·m, since that is the unit of resistivity and 1.68e-8 is copper's value in ohm·m.
+  [6623661a] skrf.media.cpw.CPW.z0_characteristic: h = 1.55 m is "equivalent to infinite height", I would expect this to hold only quasi-statically, since a substrate-mode cutoff of order c/(4 h sqrt(ep_r - 1)) is about 26 MHz and can affect dispersion.
+
+The documentation leaves this open:
+  [c0af9a91] skrf.media.cpw.CPW.z0_characteristic: whether z0_characteristic ignores z0_override; should it return the computed line impedance or the override?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

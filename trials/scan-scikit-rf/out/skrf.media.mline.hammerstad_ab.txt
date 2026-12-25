@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [fdbc7586] skrf.media.mline.hammerstad_ab: the return type is stated as a single NumberLike, but I would expect a pair such as tuple[NumberLike, NumberLike], since the name "ab" and "parameters" indicate two values.
+
+The documentation leaves this open:
+  [a5b9f40f] skrf.media.mline.hammerstad_ab: no formulas, edition or validity range are given for a and b, so their values are untested; which Hammerstad equations should they follow?
+  [6d7fdab6] skrf.media.mline.hammerstad_ab: u and ep_r are not defined; is u the ratio w/h (with or without a strip thickness correction), and is ep_r the substrate's bulk relative permittivity?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

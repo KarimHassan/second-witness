@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [11f5e1eb] skrf.qfactor.Qfactor.fitted_s: t is given both as f/f_L - f_L/f and approximately as 2(f - f_L)/f_L; which one does fitted_s evaluate, given that they differ noticeably far from resonance or at low Q_L?
+  [a3b59aed] skrf.qfactor.Qfactor.fitted_s: the documented model has only m1 to m4, while fit accepts a method argument and results may carry further coefficients; how should fitted_s treat such extra terms (e.g. line delay or frequency slope)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

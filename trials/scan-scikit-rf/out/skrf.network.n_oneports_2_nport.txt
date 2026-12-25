@@ -1,0 +1,16 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.n_oneports_2_nport  (skrf/network.py:6866)
+  tests: 15 agree, 1 disagree  (.secondwitness/tests/skrf.network.n_oneports_2_nport/d3ff2b65.py)
+  [8b698c76] test_z0_kwarg_matching_inputs
+    TypeError: skrf.network.Network() got multiple values for keyword argument 'z0'
+
+The documentation may be wrong here:
+  [d734d58b] skrf.network.n_oneports_2_nport: "Build an N-port Network from list of N one-ports", but I would expect N**2 one-ports, since the stated order s11,s12,s21,s22 gives four entries for a 2-port.
+
+The documentation leaves this open:
+  [550b96e5] skrf.network.n_oneports_2_nport: the output port impedances when the one-ports have different or non-50-ohm z0 are unstated; which input's z0 (if any) should each port of the N-port take?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

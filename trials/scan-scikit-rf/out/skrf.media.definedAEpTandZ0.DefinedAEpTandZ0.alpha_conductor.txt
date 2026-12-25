@@ -1,0 +1,12 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [0f872b60] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_conductor: the examples pass `tand=` and `f_Ep=`, expected `tanD=` and `f_ep=` as in the signature, since the misspelled names may be absorbed by **kwargs and silently ignored.
+  [8f097d10] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_conductor: A is given in dB/m/sqrt(Hz) but A(f) = A*sqrt(f/f_A) has a dimensionless ratio, expected A in dB/m (the value at f_A), since the stated unit holds only without that normalization.
+  [0c07b41f] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_conductor: the Djordjevic-Svensson equation gives epsilon_r(f) using only f_epsilon on the right, expected ln((f_high + j*f)/(f_low + j*f)), since as written it does not vary with f.
+  [e713b62a] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_conductor: permittivity is stated as ep' + j*ep'*tanD, expected ep' - j*ep'*tanD, since a passive lossy dielectric has a negative imaginary part under the exp(+j*omega*t) convention used in R + j*omega*L.
+  [a4d6dc8b] skrf.media.definedAEpTandZ0.DefinedAEpTandZ0.alpha_conductor: R = 2*Z_n*alpha_conductor is stated while A is in dB and no conversion is given, expected an explicit alpha[Np/m] = alpha[dB/m]*ln(10)/20, since the RLGC relation holds only in nepers.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

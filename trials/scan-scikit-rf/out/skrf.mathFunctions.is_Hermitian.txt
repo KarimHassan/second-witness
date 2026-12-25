@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.is_Hermitian  (skrf/mathFunctions.py:1291)
+  tests: 22 agree, 1 disagree  (.secondwitness/tests/skrf.mathFunctions.is_Hermitian/a783dcbc.py)
+  [2c0de963] test_tolerance_is_absolute_not_relative_for_large_values
+    assert True is False
+    True = bool(True)
+
+The documentation leaves this open:
+  [3d6fcb1d] skrf.mathFunctions.is_Hermitian: "Absolute tolerance" does not say what it bounds; is it each element of mat - mat^H, or a norm of that difference?
+  [ef3935ef] skrf.mathFunctions.is_Hermitian: "mat" does not say whether stacks such as (nfreq, n, n) are accepted; should they give one boolean for the whole stack, or be rejected?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

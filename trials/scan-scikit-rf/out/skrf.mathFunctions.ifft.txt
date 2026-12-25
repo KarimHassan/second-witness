@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [1459a2b9] skrf.mathFunctions.ifft: the docs do not say where zero frequency or the band centre sits in the input, or zero time in the output; should the function apply ifftshift to the input, fftshift to the output, both or neither?
+  [9ab15253] skrf.mathFunctions.ifft: the docs do not name the frequency axis of a multidimensional input; for S-parameters shaped (nfreq, nports, nports), is the transform taken along axis 0?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

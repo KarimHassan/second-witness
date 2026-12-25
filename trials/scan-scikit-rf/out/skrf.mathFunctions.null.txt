@@ -1,0 +1,21 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.null  (skrf/mathFunctions.py:756)
+  tests: 9 agree, 3 disagree  (.secondwitness/tests/skrf.mathFunctions.null/6eb027af.py)
+  [8808ad5d] test_wide_single_row
+    assert (3, 0) == (3, 2)
+  [312e469c] test_wide_full_row_rank
+    assert (3, 0) == (3, 1)
+  [1163a604] test_complex_matrix
+    assert (2, 0) == (2, 1)
+
+The documentation may be wrong here:
+  [07d791bc] skrf.mathFunctions.null: the default eps=1e-15 is stated, I would expect a looser or scale-aware tolerance (the cited cookbook uses atol=1e-13), because round-off in an exactly rank-deficient matrix with large entries can exceed 1e-15 and hide null vectors.
+
+The documentation leaves this open:
+  [47856beb] skrf.mathFunctions.null: eps has no description; is it an absolute threshold on the singular values or one relative to the largest singular value?
+  [4e1e5c1b] skrf.mathFunctions.null: the form of the basis is not stated; must the returned columns be orthonormal, or is any basis of the null space acceptable?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

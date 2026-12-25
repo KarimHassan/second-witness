@@ -1,0 +1,9 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [853dc92c] skrf.network.s2t: The cited sources allow [b1,a1]=T[a2,b2] or [a1,b1]=T[b2,a2], which swaps the T entries; which ordering of the wave vectors does s2t return?
+  [81f2342e] skrf.network.s2t: For 2N-ports with N>1, the input and output ports are not identified; are inputs ports 1..N and outputs N+1..2N (with port i paired to N+i), or is another numbering meant?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

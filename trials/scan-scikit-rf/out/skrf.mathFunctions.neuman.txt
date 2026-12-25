@@ -1,0 +1,15 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.neuman  (skrf/mathFunctions.py:727)
+  tests: 18 agree, 1 disagree  (.secondwitness/tests/skrf.mathFunctions.neuman/144d00ca.py)
+  [e012ebd7] test_list_input
+    [0]: 2.0 (ACTUAL), 1 (DESIRED)
+    ACTUAL: array(2.)
+    DESIRED: array([1, 2, 2])
+
+The documentation may be wrong here:
+  [76ff28da] skrf.mathFunctions.neuman: delta is called the "Dirac function", I would expect the Kronecker delta (1 at x = 0, else 0), since the Dirac delta is unbounded at 0 and 2 - delta(0) would not be the Neumann number 1.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

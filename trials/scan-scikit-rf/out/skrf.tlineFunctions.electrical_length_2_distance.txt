@@ -1,0 +1,37 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.tlineFunctions.electrical_length_2_distance  (skrf/tlineFunctions.py:699)
+  tests: 1 agree, 8 disagree  (.secondwitness/tests/skrf.tlineFunctions.electrical_length_2_distance/5f480e84.py)
+  [b3fc75cc] test_default_is_degrees
+    assert 0.0 == 1.0 ± 1.0e-06
+  [245c774e] test_explicit_degrees
+    assert 0.0 == 0.25 ± 2.5e-07
+  [89d2f62d] test_radians
+    assert 0.0 == 2.0 ± 2.0e-06
+  [5cd38df5] test_negative_length_gives_negative_distance
+    assert 0.0 == -0.25 ± 2.5e-07
+  [066d63fa] test_callable_gamma_receives_frequency_in_hz
+    assert 0.0 == 0.2 ± 2.0e-07
+  [e4e5044e] test_array_theta
+    [1]: 0.0 (ACTUAL), 0.5 (DESIRED)
+    [2]: 0.0 (ACTUAL), 1.0 (DESIRED)
+    [3]: 0.0 (ACTUAL), 4.0 (DESIRED)
+  [a4a43b69] test_array_frequency_with_callable_gamma
+    [0]: 0.0 (ACTUAL), 0.3 (DESIRED)
+    [1]: 0.0 (ACTUAL), 0.15 (DESIRED)
+    [2]: 0.0 (ACTUAL), 0.1 (DESIRED)
+  [b445c77a] test_array_gamma
+    [0]: 0.0 (ACTUAL), 8.0 (DESIRED)
+    [1]: 0.0 (ACTUAL), 4.0 (DESIRED)
+    [2]: 0.0 (ACTUAL), 2.0 (DESIRED)
+
+The documentation may be wrong here:
+  [ac653844] skrf.tlineFunctions.electrical_length_2_distance: the formula d = theta / gamma(f0), I would expect d = theta / Im(gamma(f0)) or theta / (-j*gamma(f0)), because forward propagation is on +Im(gamma), so theta / (j*beta) is imaginary while d is documented as real.
+  [82c52d91] skrf.tlineFunctions.electrical_length_2_distance: `deg` is described as "return in degrees or not", I would expect "theta is given in degrees or not", because the return value is a distance in m and the `theta` entry says its units depend on `deg`.
+
+The documentation leaves this open:
+  [60c4d5b7] skrf.tlineFunctions.electrical_length_2_distance: distance for a lossy line (Re(gamma) != 0): should it be theta / Im(gamma), or the real part of theta / (-j*gamma)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

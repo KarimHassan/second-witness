@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [423479da] skrf.media.mline.MLine.analyse_loss: rho is stated as "resistivity of conductor, ohm / m", I would expect ohm * m (ohm meter), since that is the unit of resistivity and matches the default 1.68e-8 for copper.
+  [c17a19ea] skrf.media.mline.MLine.analyse_loss: the Note says "QUCS mode is the default", but compatibility_mode is documented as "str or None (default)" with 'qucs' as an opt-in value, so these contradict each other.
+  [4e68e9ef] skrf.media.mline.MLine.analyse_loss: the Kirschning and Jansen reference gives Electronics Letters "vol. 8" (1982), I would expect vol. 18, which is the 1982 volume.
+
+The documentation leaves this open:
+  [8e03a366] skrf.media.mline.MLine.analyse_loss: the units of a_conductor and a_dielectric are not stated (Np/m or dB/m); which one does analyse_loss return?
+  [4cb10ad1] skrf.media.mline.MLine.analyse_loss: analyse_loss does not define D, zl_eff_f1 or zl_eff_f2; is D the RMS roughness in m, and at which frequencies or permittivities are the two impedances evaluated?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

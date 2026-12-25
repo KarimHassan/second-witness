@@ -1,0 +1,45 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.cpw.CPW.analyse_quasi_static  (skrf/media/cpw.py:327)
+  tests: 6 agree, 14 disagree  (.secondwitness/tests/skrf.media.cpw.CPW.analyse_quasi_static/c6d91e64.py)
+  [cb902148] test_self_complementary_geometry_thick_substrate[False]
+    assert array(56.79435946) == 56.833 ± 0.0056833
+  [1c336540] test_self_complementary_geometry_thick_substrate[True]
+    assert array(56.79418452) == 56.833 ± 0.0056833
+  [50749dff] test_vacuum_substrate[False]
+    assert array(94.18278745) == 94.2478 ± 0.00942478
+  [595e4ab8] test_vacuum_substrate[True]
+    assert array(94.1825695) == 94.2478 ± 0.00942478
+  [59dd7529] test_air_backside_finite_height[0.001-0.0005-0.0005-9.8]
+    assert array(60.56277092) == 60.6046956940...6 ± 0.00606047
+  [e8de1ffa] test_air_backside_finite_height[0.003-0.0003-0.0016-4.5]
+    assert array(49.55862909) == 49.59296583381088 ± 0.0049593
+  [586b1f43] test_air_backside_finite_height[0.0002-0.0004-0.0003-2.2]
+    assert array(148.21981529) == 148.32242575110462 ± 0.0148322
+  [69e40ef1] test_metal_backside_finite_height[0.001-0.0005-0.0005-9.8]
+    assert array(32.47295565) == 32.4954360049...6 ± 0.00324954
+  [3a3c4561] test_metal_backside_finite_height[0.003-0.0003-0.0016-4.5]
+    assert array(38.19353901) == 38.219981396977396 ± 0.003822
+  [7bf7d273] test_metal_backside_finite_height[0.0002-0.0004-0.0003-2.2]
+    assert array(111.15626292) == 111.23321186733718 ± 0.0111233
+  [d1cc5b0a] test_complex_permittivity
+    assert array(56.78865767+0.46460336j) == (56.827843780...568297 ∠ ±180°
+  [0dc4609f] test_array_permittivity
+    [0]: 94.18278744764486 (ACTUAL), 94.24777960769379 (DESIRED)
+    [1]: 56.79435945666104 (ACTUAL), 56.83354950596897 (DESIRED)
+    [2]: 40.529820138490976 (ACTUAL), 40.55778675973611 (DESIRED)
+  [0e04dd03] test_vanishing_thickness_matches_no_thickness[False]
+    assert array(58.25917355) == approx(58.259...777 ± 5.8e-05)
+  [d654b66a] test_vanishing_thickness_matches_no_thickness[True]
+    assert array(51.14868634) == approx(51.148...381 ± 5.1e-05)
+
+The documentation may be wrong here:
+  [cc1ed95d] skrf.media.cpw.CPW.analyse_quasi_static: `rho` is given in "ohm / m", I would expect ohm·m, because resistivity (copper 1.68e-8) has units of resistance times length.
+  [4d321326] skrf.media.cpw.CPW.analyse_quasi_static: the method description says it computes the "effective width" due to thickness, but Returns lists only zl_eff and ep_reff, so I would expect the width to be listed or the sentence to say it is internal.
+
+The documentation leaves this open:
+  [695fbdab] skrf.media.cpw.CPW.analyse_quasi_static: the "first-order" thickness correction has no formula here (effective width, effective gap and permittivity correction), so which exact expressions should give the values for t > 0?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

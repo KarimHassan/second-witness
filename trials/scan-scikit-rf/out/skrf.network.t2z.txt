@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [c1f8eeea] skrf.network.t2z: parameter `t` is described as "impedance parameters", expected "scattering transfer parameters", because the summary says the function converts from T to Z.
+  [2fde9ab0] skrf.network.t2z: return value `z` is described as "scattering parameters", expected "impedance parameters", because the summary says the output is Z.
+  [f8fce17e] skrf.network.t2z: a "Returns" section promises `z`, expected a statement that the function raises, because it is "Not Implemented Yet" and annotated NoReturn.
+  [2d0ae290] skrf.network.t2z: "See Also" lists `t2z` itself, expected only other functions, because a self-reference gives the reader nothing.
+
+The documentation leaves this open:
+  [b179dfd4] skrf.network.t2z: T to Z conversion depends on a reference impedance, but the signature has no `z0`; what reference impedance (per port and frequency) should the implementation use?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

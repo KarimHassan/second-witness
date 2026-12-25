@@ -1,0 +1,13 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [cf2159bb] skrf.media.circularWaveguide.CircularWaveguide.from_z0: the class table lists transverse wave numbers kx (a) and ky (b), I would expect only the radial cut-off wave number kc, because a circular guide has no a and b sides.
+  [56bad58c] skrf.media.circularWaveguide.CircularWaveguide.from_z0: the `rho` property says "conductivity of sidewalls in ohm*m", I would expect "resistivity", because ohm*m is the unit of resistivity and the constructor calls it resistivity.
+
+The documentation leaves this open:
+  [1afb7f1f] skrf.media.circularWaveguide.CircularWaveguide.from_z0: no formula is given for the characteristic impedance, so the absolute radius is not tested; is it the TE wave impedance omega*mu/beta, or a power-voltage or power-current impedance?
+  [bbefcb3b] skrf.media.circularWaveguide.CircularWaveguide.from_z0: when `rho` is passed to from_z0, should the requested z0 be matched with wall loss included, or for the lossless guide?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

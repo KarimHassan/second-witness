@@ -1,0 +1,20 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.media.mline.MLine.z0_characteristic  (skrf/media/mline.py:313)
+  tests: 37 agree, 1 disagree  (.secondwitness/tests/skrf.media.mline.MLine.z0_characteristic/e4f0fd29.py)
+  [afa30ba1] test_air_substrate
+    ZeroDivisionError: float division by zero
+
+The documentation may be wrong here:
+  [f5b97884] skrf.media.mline.MLine.z0_characteristic: "QUCS mode is the default", but the signature has compatibility_mode=None and QUCS behaviour applies only when it is set to 'qucs'; the note should say which behaviour None gives.
+  [fadcb69d] skrf.media.mline.MLine.z0_characteristic: rho is given in "ohm / m", but resistivity is in ohm·m (the default 1.68e-8 is copper in ohm·m).
+  [55661dcb] skrf.media.mline.MLine.z0_characteristic: [Wheeler1942] is cited for the quasi-static 'wheeler' model, but its title is "Formulas for the Skin Effect", which concerns conductor loss rather than microstrip impedance.
+  [c64d6790] skrf.media.mline.MLine.z0_characteristic: [Kirschning] is given as Electronics Letters vol. 8, Mar. 1982, but I would expect vol. 18, since vol. 8 dates from 1972.
+
+The documentation leaves this open:
+  [c21049b3] skrf.media.mline.MLine.z0_characteristic: z0_override is said to override the media's z0, so should z0_characteristic return the override or still the computed microstrip impedance?
+  [8ab74a94] skrf.media.mline.MLine.z0_characteristic: the 'wheeler' model cites two papers and gives no formula, so which expression should its impedance values follow?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

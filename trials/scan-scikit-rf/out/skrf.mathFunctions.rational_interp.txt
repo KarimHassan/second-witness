@@ -1,0 +1,22 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.rational_interp  (skrf/mathFunctions.py:1056)
+  tests: 24 agree, 2 disagree  (.secondwitness/tests/skrf.mathFunctions.rational_interp/01eacfd5.py)
+  [ef954b6d] test_within_default_epsilon_returns_node_value[1e-12]
+    [0]: 2000000.0000011667 (ACTUAL), 2000000.0 (DESIRED)
+    ACTUAL: array([2000000.000001])
+    DESIRED: array([2000000.])
+  [4e778501] test_within_custom_epsilon_returns_node_value[0.05]
+    [0]: 2.0587500000000003 (ACTUAL), 2.0 (DESIRED)
+    ACTUAL: array([2.05875])
+    DESIRED: array([2.])
+
+The documentation may be wrong here:
+  [52d82731] skrf.mathFunctions.rational_interp: "rational polynomials of degree d" and "order of the polynomial", I would expect "degree of the local polynomials being blended", because in Floater-Hormann d is not the degree of the rational interpolant.
+
+The documentation leaves this open:
+  [fe231434] skrf.mathFunctions.rational_interp: the default d=4 with fewer than five points can mean reducing d or rejecting the input; which should happen?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,29 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.connect_s  (skrf/network.py:7048)
+  tests: 16 agree, 6 disagree  (.secondwitness/tests/skrf.network.connect_s/276292e9.py)
+  [ef9b5330] test_one_port_as_first_argument
+    [0, 0, 0]: (0.1860349127182045+0.27930174563591026j) (ACTUAL), (0.07227722772277229+0.27722772277227725j) (DESIRED)
+    ACTUAL: array([[[0.186035+0.279302j]]])
+    DESIRED: array([[[0.072277+0.277228j]]])
+  [f48668e4] test_two_connections_to_distinct_loads
+    assert (1, 4, 4) == (1, 2, 2)
+  [e937db52] test_double_thru_with_num_2_leaves_network_unchanged
+    assert (2, 6, 6) == (2, 4, 4)
+  [a9aef9bb] test_general_multiple_connections[3-0-3-1-2]
+    assert (3, 4, 4) == (3, 2, 2)
+  [e560504d] test_general_multiple_connections[4-1-3-0-2]
+    assert (3, 5, 5) == (3, 3, 3)
+  [87d4ca8d] test_general_multiple_connections[5-2-4-1-3]
+    assert (3, 7, 7) == (3, 3, 3)
+
+The documentation may be wrong here:
+  [07bda5ef] skrf.network.connect_s: "resultant network has nports = (A.rank + B.rank-2)", expected nportsA + nportsB - 2*num, because each of the num connections removes two ports.
+  [e17fa334] skrf.network.connect_s: "A.rank + B.rank" as the port count, expected A.shape[1] + B.shape[1], because an f x n x n ndarray has array rank 3 whatever n is.
+
+The documentation leaves this open:
+  [c9a9c422] skrf.network.connect_s: The order of the result's ports is not stated; are A's remaining ports followed by B's, or are B's ports inserted at position k?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

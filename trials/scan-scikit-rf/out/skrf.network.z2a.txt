@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation may be wrong here:
+  [0afb84a5] skrf.network.z2a: the Returns section says "scattering transfer parameters (aka wave cascading matrix)", I would expect the ABCD (chain/transmission) matrix, because the summary and return name say abcd and the wave cascading matrix is the T-parameters, a different quantity.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

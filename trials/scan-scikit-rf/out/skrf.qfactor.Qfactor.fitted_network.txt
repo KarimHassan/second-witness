@@ -1,0 +1,8 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+The documentation leaves this open:
+  [361aefac] skrf.qfactor.Qfactor.fitted_network: the reference impedance of the returned Network is not stated; should it copy the z0 of the input Network (e.g. 75 ohm) or use the default 50 ohm?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

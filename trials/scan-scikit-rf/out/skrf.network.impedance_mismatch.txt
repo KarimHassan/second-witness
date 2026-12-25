@@ -1,0 +1,18 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.network.impedance_mismatch  (skrf/network.py:9075)
+  tests: 22 agree, 3 disagree  (.secondwitness/tests/skrf.network.impedance_mismatch/73ce9c17.py)
+  [2a9de6c6] test_array_like_real_inputs[list-traveling]
+    TypeError: can't multiply sequence by non-int of type 'float'
+  [2b2f5553] test_array_like_real_inputs[list-power]
+    AttributeError: 'list' object has no attribute 'real'
+  [0fff5d05] test_array_like_real_inputs[list-pseudo]
+    TypeError: unsupported operand type(s) for /: 'list' and 'list'
+
+The documentation leaves this open:
+  [51504bba] skrf.network.impedance_mismatch: 'traveling' is described only as "the initial implementation"; what are its S11, S21, S12 and S22 formulas for complex z1 and z2?
+  [cf4ddd09] skrf.network.impedance_mismatch: the pseudo-wave reference voltage phase arg(v0) is not stated, which affects the phase of S21 and S12 for complex impedances; is it zero at both ports?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

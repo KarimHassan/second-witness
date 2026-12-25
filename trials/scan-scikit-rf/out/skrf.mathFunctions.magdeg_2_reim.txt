@@ -1,0 +1,14 @@
+1 function to check: 0 calls to the model, 1 with saved tests
+
+skrf.mathFunctions.magdeg_2_reim  (skrf/mathFunctions.py:370)
+  tests: 14 agree, 1 disagree  (.secondwitness/tests/skrf.mathFunctions.magdeg_2_reim/532e25ba.py)
+  [80f76b1c] test_list_inputs
+    TypeError: can't multiply sequence by non-int of type 'complex'
+
+The documentation may be wrong here:
+  [a000a646] skrf.mathFunctions.magdeg_2_reim: `mag` is documented as "A complex number or sequence of real numbers", I would expect "A real number or sequence of real numbers", because a linear magnitude is real.
+  [b62385f0] skrf.mathFunctions.magdeg_2_reim: `deg` is documented as "A complex number or sequence of real numbers", I would expect "A real number or sequence of real numbers", because a phase in degrees is real.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)
