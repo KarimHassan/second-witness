@@ -89,7 +89,9 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
         testfile = os.path.abspath(testfile)
         cmd = [*(guard.box(tmp) if protect else []), python, "-m", "pytest",
                *([os.path.join(os.path.dirname(testfile), t) for t in only] or [testfile]), "-c", settings,
-               "--rootdir", os.path.dirname(testfile), "-p", "no:cacheprovider",
+               # without the last, a conftest.py in a folder above would be read too
+               "--rootdir", os.path.dirname(testfile), "--confcutdir", os.path.dirname(testfile),
+               "-p", "no:cacheprovider",
                "-p", "_secondwitness_guard", "-p", "_secondwitness_reach",
                "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",
                "--no-header", "--tb=no"]

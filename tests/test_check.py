@@ -398,3 +398,10 @@ def g(x: float) -> float:
     assert types(str(tmp_path), "p.m", "g") == ""
     prompt = witness_prompt("Doc.", types=text, package="p", module="p.m", signature="def f():", usage="")
     assert "do not guess others" in prompt and "rate: float" in prompt
+
+
+def test_the_conftest_of_the_project_is_not_read(repo, capsys):
+    (repo / "conftest.py").write_text("import no_such_module\n")
+    edit(repo, "return w + h", "return w - h")
+    check.main(["--model", "any"])
+    assert "0 agree, 1 disagree" in capsys.readouterr().out
