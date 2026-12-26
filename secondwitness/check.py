@@ -30,7 +30,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from .extract import makes, members, outline, types
+from .extract import makeable, makes, members, outline, types
 from .gen import BACKENDS
 from .scan import COUNT, LISTS, STOPPED, WRONG, failures, read
 from .witness import within
@@ -193,6 +193,8 @@ def changed(top, since, path, only=""):
         except (SyntaxError, UnicodeDecodeError):
             before = {}
         package, module = home(full, top)
+        root, base_name = os.path.split(package)
+        whole = ".".join(x for x in (base_name.removesuffix(".py"), module) if x)
         for name, (node, text) in now.items():
             owner, _, method = name.rpartition(".")
             if isinstance(node, ast.ClassDef) or re.fullmatch(r"__\w+__", method):
@@ -203,15 +205,14 @@ def changed(top, since, path, only=""):
                    or (method.startswith("_") or owner.startswith("_")) and "private, seen only through what uses them"
                    or not (ast.get_docstring(node) or "").strip() and "without documentation"
                    or os.path.basename(new) == "__init__.py" and "defined in __init__.py"
-                   or owner and makes(tree, now[owner][0])[2]
-                   and "methods of a class built on one from another file")
+                   or owner and makes(tree, now[owner][0])[2] and not makeable(root, whole, owner)
+                   and "methods of a class built on one from outside the package")
             shown = ".".join(x for x in (os.path.basename(package).removesuffix(".py"), module, name) if x)
             if why:
                 left.append((shown, why))
             else:
                 _, doc, depends = outline(source, name)
-                root, base = os.path.split(package)
-                depends += types(root, ".".join(x for x in (base.removesuffix(".py"), module) if x), name)
+                depends += types(root, whole, name)
                 found.append({"package": package, "module": module, "function": name,
                               "name": shown, "text": text,
                               "at": f"{os.path.relpath(full)}:{node.lineno}", "signature": depends, "doc": doc})

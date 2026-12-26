@@ -8,7 +8,7 @@ import pytest
 from test_scan import CLAUDE, calls, toy  # noqa: F401
 
 from secondwitness import check
-from secondwitness.extract import outline, types
+from secondwitness.extract import makeable, outline, types
 from secondwitness.prompts import witness_prompt
 
 
@@ -280,7 +280,7 @@ def test_methods_are_checked_when_they_or_what_they_use_change(repo, capsys):
     check.main(["toy/boxes.py::Box.edge", "--list"])
     assert "1 function to" in capsys.readouterr().out
     check.main(["toy/boxes.py", "--all", "--list"])
-    assert "one from another file: toy.boxes.Far.f" in capsys.readouterr().out
+    assert "one from outside the package: toy.boxes.Far.f" in capsys.readouterr().out
 
 
 def test_tests_that_cannot_be_read_are_explained(repo, capsys):
@@ -405,3 +405,42 @@ def test_the_conftest_of_the_project_is_not_read(repo, capsys):
     edit(repo, "return w + h", "return w - h")
     check.main(["--model", "any"])
     assert "0 agree, 1 disagree" in capsys.readouterr().out
+
+
+def test_a_class_is_followed_to_the_file_that_says_how_to_make_it(tmp_path):
+    (tmp_path / "p").mkdir()
+    (tmp_path / "p" / "__init__.py").write_text("")
+    (tmp_path / "p" / "base.py").write_text("""class Root:
+    'What all share.'
+    def __init__(self, size: float, **more):
+        self.size = SECRET
+    def grow(self): return SECRET
+class Middle(Root):
+    pass
+class Plain:
+    pass
+""")
+    (tmp_path / "p" / "m.py").write_text("""from p import base
+from .base import Middle, Plain
+import other
+class Good(Middle):
+    def f(self): 'Doc.'
+class Dotted(base.Root):
+    def f(self): 'Doc.'
+class Far(other.Thing):
+    def f(self): 'Doc.'
+class Mixed(Middle, other.Thing):
+    def f(self): 'Doc.'
+class Late(other.Thing, Middle):
+    def f(self): 'Doc.'
+class Bare(Plain, other.Thing):
+    def f(self): 'Doc.'
+""")
+    made = lambda name: makeable(str(tmp_path), "p.m", name)
+    # Python takes the first __init__ it meets, so what comes after it does not matter
+    assert made("Good") and made("Mixed")
+    assert not made("Far") and not made("Late") and not made("Bare") and not made("Dotted")
+    text = types(str(tmp_path), "p.m", "Good.f")
+    assert "# from p.base import Middle" in text and "class Root:" in text
+    assert "def __init__(self, size: float, **more):" in text and "SECRET" not in text and "grow" not in text
+    assert types(str(tmp_path), "p.m", "Far.f") == ""

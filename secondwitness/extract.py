@@ -128,10 +128,9 @@ def outline(source, name):
             ast.get_docstring(node, clean=False) or "", "\n".join([*top, own]))
 
 
-def types(root, module, name, most=8):
-    """How to make the objects of the package that a function takes and returns: the
-    outline of each class named in its annotations, and in the fields of those. "" if
-    there are none. `module` is the full name, `root` the folder that holds the package."""
+def package(root, module):
+    """(tree, find) for the code of the package that `module`, a full name, belongs to.
+    `root` is the folder that holds the package."""
     trees = {}
 
     def tree(where):
@@ -162,6 +161,37 @@ def types(root, module, name, most=8):
                             return find(source, one.name, steps - 1)
         return None
 
+    return tree, find
+
+
+def makeable(root, module, name):
+    """Whether the package says how to make a `name`: its __init__, or the first among the
+    classes it is built on, comes before any class from outside the package."""
+    tree, find = package(root, module)
+    left, seen = [(module, name)], set()
+    while left:
+        where, wanted = left.pop(0)
+        found = find(where, wanted)
+        if not found:
+            if wanted in KNOWN:
+                continue
+            return False
+        where, cls = found
+        if (where, cls.name) in seen:
+            continue
+        seen.add((where, cls.name))
+        if "__init__" in members(cls):
+            return True
+        left[:0] = [(where, ast.unparse(b).split("[")[0]) for b in cls.bases]
+    return True
+
+
+def types(root, module, name, most=8):
+    """How to make the objects of the package that a function takes and returns: the
+    outline of each class named in its annotations, and in the fields of those. "" if
+    there are none. `module` is the full name, `root` the folder that holds the package."""
+    tree, find = package(root, module)
+
     def named(note):
         """The names in an annotation, which may be text."""
         if note is None:
@@ -187,9 +217,11 @@ def types(root, module, name, most=8):
     if owner:
         cls = [n for n in code.body if isinstance(n, ast.ClassDef) and n.name == owner][-1]
         fn = members(cls)[method]
-        init, fields, _ = makes(code, cls)
+        init, fields, unknown = makes(code, cls)
         left += asked(init) if init else []
         left += [w for f in fields for w in named(ast.parse(f).body[0].annotation)]
+        # where this file does not say how to make one, the classes it is built on do
+        left += [] if not unknown else [w for one in line(code, cls)[0] for b in one.bases for w in named(b)]
         seen.add((module, owner))
     else:
         fn = [n for n in code.body if isinstance(n, ast.FunctionDef) and n.name == name][-1]

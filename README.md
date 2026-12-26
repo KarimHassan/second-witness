@@ -243,7 +243,7 @@ The same trial shows what to expect: 44 to 47 % of the planted mistakes were cau
 had a false alarm. Expect most from functions that take numbers, arrays and tables.
 
 It does not see async functions, functions without documentation, methods of a class whose
-`__init__` is in another file, or a change in another file. A method that needs a database or a
+`__init__` is outside the package, or a change in another file. A method that needs a database or a
 service will only raise errors.
 `scan` covers plain functions only. It asks once per function, and `scan` asks three times: one run misses
 things that another names.
