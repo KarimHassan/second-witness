@@ -1,0 +1,18 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLStable.default_opt_arg_bounds  (src/gstools/covmodel/tpl_models.py:459)
+  tests: 7 agree, 6 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLStable.default_opt_arg_bounds/40435511.py)
+  [a4838762] test_bound_matches_documentation[hurst]
+    AssertionError: assert [0.1, 1, 'oo'] == [0.0, 1.0, 'oo']
+  [7fe85e1c] test_bound_matches_documentation[len_low]
+    AssertionError: assert [0, inf, 'co'] == [0.0, inf, 'cc']
+  [abda07a5] test_bounds_do_not_depend_on_model_parameters[kwargs0], test_bounds_do_not_depend_on_model_parameters[kwargs1], test_bounds_do_not_depend_on_model_parameters[kwargs2] and 1 more
+    AssertionError: assert {'hurst': [0....0, inf, 'co']} == {'hurst': [0....0, inf, 'cc']}
+
+The documentation may be wrong here:
+  [6ae1f382] gstools.covmodel.tpl_models.TPLStable.default_opt_arg_bounds: hurst is given the range (0, 1) in "Other Parameters" and in the bounds, but the Notes state 0 < H < alpha/2; I would expect an upper limit that depends on alpha, since the two disagree for every alpha < 2.
+  [359f753b] gstools.covmodel.tpl_models.TPLStable.default_opt_arg_bounds: len_low has bounds [0, inf, "cc"], which admits len_low = inf; I would expect [0, inf) because len_up = len_low + len_scale and the variance formula becomes inf - inf there.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

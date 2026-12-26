@@ -1,0 +1,17 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.field.apply  (src/gstools/transform/field.py:104)
+  tests: 14 agree, 4 disagree  (.secondwitness/tests/gstools.transform.field.apply/53c97d64.py)
+  [b27280e9] test_process_true_handles_mean
+    [0]: 3.0 (ACTUAL), 9.0 (DESIRED)
+    [1]: 3.0 (ACTUAL), 9.0 (DESIRED)
+    [2]: 3.0 (ACTUAL), 9.0 (DESIRED)
+  [c21f0352] test_apply_matches_selected_method[zinnharvey-zinnharvey-kwargs3], test_apply_matches_selected_method[normal_to_uniform-normal_to_uniform-kwargs5], test_apply_matches_selected_method[normal_force_moments-normal_force_moments-kwargs6]
+    ValueError: transform: need a normal field but mean is not constant
+
+The documentation leaves this open:
+  [7c64d153] gstools.transform.field.apply: the accepted `method` strings are not listed (these tests assume the names in gstools.transform; e.g. "function" vs "apply_function" is left untested); which exact strings are valid?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

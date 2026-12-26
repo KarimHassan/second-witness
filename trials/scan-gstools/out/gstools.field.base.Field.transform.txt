@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [a573bdd1] gstools.field.base.Field.transform: with process=True and a nonzero mean, it is unclear whether the transformation sees values with the mean removed or kept; which is intended?
+  [12ebabf4] gstools.field.base.Field.transform: the accepted `method` strings are not listed (e.g. "lognormal" or "normal_to_lognormal"); which names are valid?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

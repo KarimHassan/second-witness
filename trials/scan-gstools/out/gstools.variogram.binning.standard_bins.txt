@@ -1,0 +1,20 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.variogram.binning.standard_bins  (src/gstools/variogram/binning.py:29)
+  tests: 10 agree, 7 disagree  (.secondwitness/tests/gstools.variogram.binning.standard_bins/6ed568ee.py)
+  [a390604e] test_default_bins_2d_unstructured, test_default_bins_3d, test_default_max_dist_with_shifted_coordinates and 2 more
+    assert (8,) == (5,)
+  [f1fbc9ad] test_default_bins_1d, test_structured_mesh_uses_grid_points_and_axes
+    assert (10,) == (6,)
+
+The documentation may be wrong here:
+  [0413cfe4] gstools.variogram.binning.standard_bins: "Bin edges need to be given in radians" for latlon, I would expect "in the unit set by geo_scale", since geo_scale allows km or degrees and this function returns the edges rather than receiving them.
+  [97422f10] gstools.variogram.binning.standard_bins: a ValueError "if a direction was specified" is described, I would expect no such statement here, since the signature has no direction argument.
+
+The documentation leaves this open:
+  [87d6b9af] gstools.variogram.binning.standard_bins: the placement of the edges is not stated; should the first edge be 0 and should all bins have equal width?
+  [6ac929a6] gstools.variogram.binning.standard_bins: the default max_dist for latlon has no stated distance measure; is the box diameter a great-circle arc or a chord, and between which corners?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

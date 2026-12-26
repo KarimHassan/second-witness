@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.field.discrete  (src/gstools/transform/field.py:283)
+  tests: 10 agree, 2 disagree  (.secondwitness/tests/gstools.transform.field.discrete/fdc9c624.py)
+  [dcb57bad] test_explicit_thresholds
+    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+  [f1d415da] test_equal_thresholds_give_only_given_values_in_order
+    ValueError: transform: need a normal field but mean is not constant
+
+The documentation leaves this open:
+  [c50b6ed7] gstools.transform.field.discrete: "equal" says "divide the field into equal parts" without a formula; does it mean equal value-range intervals, equal empirical quantiles of the data, or equal probability under an assumed distribution (and with which mean and variance)?
+  [aad04282] gstools.transform.field.discrete: with process=True and a nonzero mean, does keep_mean=True leave the mean in the values being discretized, or remove it first and add it back to the output (and does keep_mean=False drop it from the result)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

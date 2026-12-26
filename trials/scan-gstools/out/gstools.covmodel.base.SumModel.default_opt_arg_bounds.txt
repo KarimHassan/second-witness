@@ -1,0 +1,14 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [e75afd02] gstools.covmodel.base.SumModel.default_opt_arg_bounds: "`var_<i>` and `length_scale_<i>`" and "set by `vars` and `length_scales`", I would expect `len_scale_<i>` and `len_scales`, because the documented parameter is `len_scales` and no `length_scales` parameter is listed.
+  [4fe65516] gstools.covmodel.base.SumModel.default_opt_arg_bounds: "length scale of the sum model is the variance-weighted sum", I would expect the variance-weighted mean (weights var_i / total var), because an unnormalized sum of var_i * len_i does not have units of length.
+  [b48a31ee] gstools.covmodel.base.SumModel.default_opt_arg_bounds: `anis_bounds` is documented as "Bounds for the nugget", I would expect "Bounds for the anisotropy ratios", because `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [e0d542ec] gstools.covmodel.base.SumModel.default_opt_arg_bounds: Whether the index `<i>` in optional-argument names starts at 0 or 1; which is it?
+  [5c69061b] gstools.covmodel.base.SumModel.default_opt_arg_bounds: Whether `default_opt_arg_bounds` should reflect bounds changed by the user on a sub-model with `set_arg_bounds`, or only the class defaults; which is meant?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

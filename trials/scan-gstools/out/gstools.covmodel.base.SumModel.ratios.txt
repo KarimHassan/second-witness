@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [42f3aca2] gstools.covmodel.base.SumModel.ratios: "This value will be ignored, if multiple len_scales are given" (anis), I would expect it to refer to multiple values of len_scale, because len_scales holds one length per sub-model and not one per direction.
+  [2b6c72fe] gstools.covmodel.base.SumModel.ratios: opt_arg mentions "length_scale_<i>" and "length_scales", I would expect "len_scale_<i>" and "len_scales", because the documented parameter is len_scales.
+
+The documentation leaves this open:
+  [2044c15a] gstools.covmodel.base.SumModel.ratios: "Variance ratios" has no formula; is each entry the sub-model variance divided by the total variance (summing to 1), or by some other reference such as one sub-model's variance?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

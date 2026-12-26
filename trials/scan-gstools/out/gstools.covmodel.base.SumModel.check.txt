@@ -1,0 +1,14 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [146888eb] gstools.covmodel.base.SumModel.check: "var_<i> and length_scale_<i> ... should preferably be set by vars and length_scales", I would expect len_scale_<i> and len_scales, because the documented parameter is len_scales.
+  [5b26ac84] gstools.covmodel.base.SumModel.check: anis "will be ignored, if multiple len_scales are given", I would expect multiple values in len_scale, because len_scales holds one length per sub-model, not per direction.
+  [4e3149c5] gstools.covmodel.base.SumModel.check: the sum's length scale is a "variance-weighted sum" of length scales, I would expect a variance-weighted mean (weights var_i / var), because unnormalised weights would make it scale with the variance.
+  [339b864b] gstools.covmodel.base.SumModel.check: anis_bounds is described as "Bounds for the nugget", I would expect bounds for the anisotropy ratios, because nugget_bounds already covers the nugget.
+
+The documentation leaves this open:
+  [a1db5960] gstools.covmodel.base.SumModel.check: if a contained model is changed after construction (for example given a nonzero nugget), should check() raise an error or reset the value, and which changes count as inconsistent?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

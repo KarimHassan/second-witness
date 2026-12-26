@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.array.array_discrete  (src/gstools/transform/array.py:39)
+  tests: 9 agree, 1 disagree  (.secondwitness/tests/gstools.transform.array.array_discrete/2fc0fb6f.py)
+  [6bd6806b] test_explicit_thresholds_are_used
+    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+The documentation leaves this open:
+  [43634abc] gstools.transform.array.array_discrete: values given in non-ascending order could be sorted before classing or used in the given order; should "neighbouring" refer to sorted values or to array positions?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

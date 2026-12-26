@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [9b666997] gstools.covmodel.models.Gaussian.spectral_rad_ppf: "Not defined for 3D" for the ppf, I would expect "not implemented for 3D", because the 3D radial (Maxwell) CDF is strictly increasing and so has an inverse, though not an elementary one.
+
+The documentation leaves this open:
+  [e4056aac] gstools.covmodel.models.Gaussian.spectral_rad_ppf: the Fourier convention for k is not stated (these tests assume angular wave number, radians per unit length), so is that intended rather than cycles per unit length?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

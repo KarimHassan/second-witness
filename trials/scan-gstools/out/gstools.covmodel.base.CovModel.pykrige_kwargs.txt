@@ -1,0 +1,15 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.CovModel.pykrige_kwargs  (src/gstools/covmodel/base.py:417)
+  tests: 3 agree, 0 disagree  (.secondwitness/tests/gstools.covmodel.base.CovModel.pykrige_kwargs/4acfabba.py)
+  14 were skipped, so they say nothing: test_isotropic_2d_hand_computed_values, test_anisotropic_2d_hand_computed_values, test_2d_kriging_respects_model[1.0-0.0], test_2d_kriging_respects_model[0.3-0.0], test_2d_kriging_respects_model[0.3-0.5235987755982988]
+
+The documentation may be wrong here:
+  [a31532f7] gstools.covmodel.base.CovModel.pykrige_kwargs: `anis_bounds` is documented as "Bounds for the nugget.", I would expect "Bounds for the anisotropy ratios", because `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [3a345d2f] gstools.covmodel.base.CovModel.pykrige_kwargs: `pykrige_kwargs` names no keys, target routines or supported dimensions; which pykrige arguments should it return for 1D, 2D, 3D, higher-dimensional and latlon models?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,18 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.generator.Fourier.get_nugget  (src/gstools/field/generator.py:650)
+  tests: 17 agree, 2 disagree  (.secondwitness/tests/gstools.field.generator.Fourier.get_nugget/dc02bf2e.py)
+  [4b762239] test_zero_nugget_keeps_requested_shape[shape0]
+    assert () == (7,)
+  [6376875f] test_zero_nugget_keeps_requested_shape[shape1]
+    assert () == (3, 4)
+
+The documentation may be wrong here:
+  [37baa3ca] gstools.field.generator.Fourier.get_nugget: the class formula uses sqrt(2 S(k_i) dk), but if the Fourier grid covers both k and -k I would expect sqrt(S(k_i) dk), because with independent Z1 and Z2 the factor 2 gives twice the model variance.
+
+The documentation leaves this open:
+  [7b242a24] gstools.field.generator.Fourier.get_nugget: repeated get_nugget calls on one generator could return fresh draws or the same values; which is intended?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

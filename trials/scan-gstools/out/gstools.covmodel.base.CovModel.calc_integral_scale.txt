@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [40bbe969] gstools.covmodel.base.CovModel.calc_integral_scale: `anis_bounds` is documented as "Bounds for the nugget", I would expect "Bounds for the anisotropy ratios", since `nugget_bounds` already describes the nugget bounds.
+
+The documentation leaves this open:
+  [17f14a93] gstools.covmodel.base.CovModel.calc_integral_scale: No formula is given for the integral scale; is it the integral of the isotropic correlation from 0 to infinity, or something else (for example dimension-dependent)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

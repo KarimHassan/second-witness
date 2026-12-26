@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [02554185] gstools.covmodel.tools.set_len_anis: the formula for anis recalculated from a len_scale list is not given; is each factor l_i / l_1 or l_1 / l_i?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

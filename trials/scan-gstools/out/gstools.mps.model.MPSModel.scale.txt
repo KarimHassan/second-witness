@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [95f11094] gstools.mps.model.MPSModel.scale: the order of the scale vector components is not stated; does component i stretch array axis i (index lags), or follow x, y, z in some other axis order?
+  [c066ac36] gstools.mps.model.MPSModel.scale: the callable is f(x, [y, z, …]), but are these arguments node indices or physical grid coordinates?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

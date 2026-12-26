@@ -1,0 +1,17 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.generator.Fourier.update  (src/gstools/field/generator.py:672)
+  tests: 13 agree, 1 disagree  (.secondwitness/tests/gstools.field.generator.Fourier.update/9b7b7f9d.py)
+  [1b6aa486] test_update_without_arguments_changes_nothing
+    ValueError: gstools.field.generator.Fourier: neither 'model' nor 'seed' given!
+
+The documentation may be wrong here:
+  [2e87a7e7] gstools.field.generator.Fourier.update: "If model and seed are not different, nothing will be done", I would expect period and mode_no to be named too, since the same method updates them and a new value should take effect with model and seed unchanged.
+  [de4c9486] gstools.field.generator.Fourier.update: the amplitude sqrt(2 S(k_i) dk), I would expect sqrt(S(k_i) dk) if the grid holds both positive and negative k, since with cos and sin terms the factor 2 would then give about twice the model variance.
+
+The documentation leaves this open:
+  [25e9cca7] gstools.field.generator.Fourier.update: the grid is only called "equidistant Fourier grid", so which wavenumbers does it contain for a given mode_no (symmetric about zero or non-negative only, and is k = 0 included)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,15 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [1b6c61ce] gstools.tools.geometric.pos2latlon: "Returns ... the 3D position array", expected a lat-lon array with 2 rows (3 with time), since the function converts 3D positions to lat-lon.
+  [f06e1398] gstools.tools.geometric.pos2latlon: pos holds "points on a unit-sphere", expected points on a sphere of the given radius, since a radius parameter is offered.
+  [c507dbae] gstools.tools.geometric.pos2latlon: dtype "Default: None" with the type inferred from the input, expected np.double, which the signature gives.
+  [f3b855b7] gstools.tools.geometric.pos2latlon: the time axis is appended "if `time=True`", expected `temporal=True`, since there is no `time` parameter.
+
+The documentation leaves this open:
+  [c8dfa560] gstools.tools.geometric.pos2latlon: the angle unit of the returned lat-lon is not stated; are they in degrees or radians?
+  [344392f3] gstools.tools.geometric.pos2latlon: the direction of time_scale is not stated; is the returned time the input time divided by time_scale or multiplied by it?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

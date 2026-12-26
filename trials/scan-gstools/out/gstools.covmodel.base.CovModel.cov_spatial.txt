@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [7c3663a7] gstools.covmodel.base.CovModel.cov_spatial: `dim` "includes the temporal dimension if temporal is true", yet `temporal=True` "will increase `dim` and `field_dim` by 1"; I would expect only one of these, since together they leave open whether dim=3, temporal=True gives 3 or 4.
+  [39801829] gstools.covmodel.base.CovModel.cov_spatial: `anis_bounds` is documented as "Bounds for the nugget"; I would expect "Bounds for the anisotropy ratios", since `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [e309ad60] gstools.covmodel.base.CovModel.cov_spatial: the positive direction of the rotation angles (including pitch) is not stated; does a positive angle turn the main axes counter-clockwise by the right-hand rule, or the opposite way?
+  [226f9d6a] gstools.covmodel.base.CovModel.cov_spatial: for latlon=True the meaning of `pos` in cov_spatial is not stated; is it (lat, lon) or Cartesian, and from which reference point is the separation measured?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

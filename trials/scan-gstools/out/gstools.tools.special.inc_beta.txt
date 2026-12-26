@@ -1,0 +1,25 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.tools.special.inc_beta  (src/gstools/tools/special.py:129)
+  tests: 22 agree, 4 disagree  (.secondwitness/tests/gstools.tools.special.inc_beta/b5aad8f1.py)
+  [0d27f319] test_matches_numerical_integration[1.7-3.2]
+    [3]: 0.09367415071345873 (ACTUAL), 0.09367414924781975 (DESIRED)
+    ACTUAL: array([0.003368, 0.028484, 0.066999, 0.093674])
+    DESIRED: array([0.003368, 0.028484, 0.066999, 0.093674])
+  [0f6ead27] test_matches_numerical_integration[4.5-6.0]
+    [0]: 2.5218767013512066e-07 (ACTUAL), 2.5218765385975035e-07 (DESIRED)
+    [1]: 6.596101976396622e-05 (ACTUAL), 6.596098754923248e-05 (DESIRED)
+    [2]: 0.0005405691573885268 (ACTUAL), 0.0005405677652620946 (DESIRED)
+  [01e211fa] test_zero_second_exponent_below_one
+    ACTUAL: array([nan, nan, nan, nan, nan])
+    DESIRED: array([0.005361, 0.037682, 0.193147, 0.636294, 1.402585])
+  [f96c6b95] test_negative_second_exponent_below_one
+    ACTUAL: array([nan, nan, nan, nan, nan])
+    DESIRED: array([0.111111, 0.333333, 1.      , 3.      , 9.      ])
+
+The documentation leaves this open:
+  [af19b499] gstools.tools.special.inc_beta: The integral diverges at t = 0 for a <= 0 and x > 0, so should the function return inf or nan there, raise, or use an analytic continuation?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

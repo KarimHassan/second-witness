@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [2342f3a7] gstools.tools.special.inc_gamma: `s` is described as the "exponent in the integral", I would expect "shape parameter s, where the exponent of t is s-1", because the integrand is t^(s-1).
+  [f140912c] gstools.tools.special.inc_gamma: the docstring with LaTeX is not a raw string, I would expect r"""...""", because `\r` in `{\rm d}` becomes a carriage return and `\G` and `\i` are invalid escapes.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

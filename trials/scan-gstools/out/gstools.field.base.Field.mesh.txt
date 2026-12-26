@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.base.Field.mesh  (src/gstools/field/base.py:214)
+  tests: 13 agree, 0 disagree  (.secondwitness/tests/gstools.field.base.Field.mesh/95da4590.py)
+  2 were skipped, so they say nothing: test_pyvista_mesh[centroids], test_pyvista_mesh[points]
+
+The documentation leaves this open:
+  [465271fa] gstools.field.base.Field.mesh: The order of `direction` entries (e.g. "zx" or [2, 0]) could set the field's axis order or be ignored. Does the first entry always become the field's first coordinate?
+  [c0beae7e] gstools.field.base.Field.mesh: "Digits will be appended" does not give the numbering. For one name "a" and two fields, should the keys be "a", "a1" or "a0", "a1" or something else?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

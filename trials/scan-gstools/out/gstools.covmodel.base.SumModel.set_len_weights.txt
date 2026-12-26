@@ -1,0 +1,22 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.SumModel.set_len_weights  (src/gstools/covmodel/base.py:1506)
+  tests: 12 agree, 3 disagree  (.secondwitness/tests/gstools.covmodel.base.SumModel.set_len_weights/83c86168.py)
+  [ff06d67b] test_skip_middle_model_with_new_total
+    assert [np.float64(6...float64(10.0)] == approx([60.0 ....0 ± 2.0e-05])
+  [8d672f1d] test_single_free_model_takes_remainder
+    assert [np.float64(1...loat64(110.0)] == approx([10.0 ...64 ± 3.7e-05])
+  [d8a4e17c] test_two_skipped_models
+    assert [np.float64(1...loat64(130.0)] == approx([10.0 ....0 ± 6.5e-05])
+
+The documentation may be wrong here:
+  [45931e33] gstools.covmodel.base.SumModel.set_len_weights: the class says the sum length scale is the "variance-weighted sum" of sub length scales, I would expect "variance-ratio-weighted sum" (weighted mean), because weighting by raw variances gives units of variance times length.
+  [b91341ec] gstools.covmodel.base.SumModel.set_len_weights: the **opt_arg text names `length_scale_<i>` and `length_scales`, I would expect `len_scale_<i>` and `len_scales`, because the listed parameter is `len_scales`.
+  [8ab06fe7] gstools.covmodel.base.SumModel.set_len_weights: `anis` is said to be ignored if multiple `len_scales` are given, I would expect multiple values of `len_scale`, because `len_scales` holds one length per sub-model rather than one per direction.
+
+The documentation leaves this open:
+  [63f2d5c7] gstools.covmodel.base.SumModel.set_len_weights: with unequal variances, are the new sub length scales proportional to the weights, or are the variance-ratio-times-length contributions to the total proportional to them?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

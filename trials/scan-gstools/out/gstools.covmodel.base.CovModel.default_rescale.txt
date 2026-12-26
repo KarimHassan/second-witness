@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [43577327] gstools.covmodel.base.CovModel.default_rescale: "Provide default rescaling factor" gives no value for the base class, so it is not tested; what number should CovModel.default_rescale return (for example 1.0, meaning no rescaling)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [dcd4f1ae] gstools.random.rng.RNG.sample_sphere: "d-dimensional sphere" with dim coordinates per point, I would expect "sphere in d-dimensional space" (the (d-1)-sphere), because a d-dimensional sphere needs d+1 coordinates.
+
+The documentation leaves this open:
+  [0c0e6237] gstools.random.rng.RNG.sample_sphere: the return shape for size=None is not given; should it be (dim,) or (dim, 1)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

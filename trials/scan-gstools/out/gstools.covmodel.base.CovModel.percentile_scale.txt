@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [151f42dc] gstools.covmodel.base.CovModel.percentile_scale: the `anis_bounds` property is documented as "Bounds for the nugget", but I would expect "Bounds for the anisotropy ratios", since `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [a7b8990e] gstools.covmodel.base.CovModel.percentile_scale: with a nonzero nugget, "percentile of the variance is reached by the variogram" can mean variogram(r) = per * var or variogram(r) = nugget + per * var; which one is intended?
+  [965ca6f0] gstools.covmodel.base.CovModel.percentile_scale: with latlon=True, is the returned distance a great-circle distance or the chordal (Yadrenko) distance, and is it expressed in geo_scale units?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

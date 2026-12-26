@@ -1,0 +1,19 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.mps.direct_sampling.DirectSampling.transform  (src/gstools/mps/direct_sampling.py:841)
+  tests: 15 agree, 3 disagree  (.secondwitness/tests/gstools.mps.direct_sampling.DirectSampling.transform/21f991ec.py)
+  [4ef3f756] test_process_false_acts_on_stored_values_including_mean
+    assert np.float64(0.0) >= 10.0
+  [2ea184a4] test_process_true_removes_and_restores_mean
+    [0, 1]: -3.0 (ACTUAL), 7.0 (DESIRED)
+    [0, 4]: -3.0 (ACTUAL), 7.0 (DESIRED)
+    [0, 7]: -3.0 (ACTUAL), 7.0 (DESIRED)
+  [799f74bf] test_multivariate_process_true_uses_variable_mean
+    ValueError: DirectSampling.transform: process=True is not available with per-variable mean/normalizer/trend dicts; process the field yourself or use process=False.
+
+The documentation leaves this open:
+  [25bc3198] gstools.mps.direct_sampling.DirectSampling.transform: `binary` with `upper` and `lower` but no `divide` has no stated dividing value here; should it be the instance's (per-variable) mean, and what is it when `mean` is unset?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

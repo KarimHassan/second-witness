@@ -1,0 +1,10 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.upscaling.var_no_scaling  (src/gstools/field/upscaling.py:84)
+  tests: 21 agree, 1 disagree  (.secondwitness/tests/gstools.field.upscaling.var_no_scaling/3a912ede.py)
+  [0b66924d] test_nugget_is_not_added_to_variance
+    assert 2.75 == 2.0 ± 2.0e-06
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

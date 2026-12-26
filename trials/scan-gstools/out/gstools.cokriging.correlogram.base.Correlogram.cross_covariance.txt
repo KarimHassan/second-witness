@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [153e637b] gstools.cokriging.correlogram.base.Correlogram.cross_covariance: the base method gives no formula for C_YZ(h), so no value at any ordinary distance can be tested; which formula must each concrete model (e.g. MM1) satisfy?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

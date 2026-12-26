@@ -1,0 +1,19 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.SumModel.var  (src/gstools/covmodel/base.py:1570)
+  tests: 26 agree, 2 disagree  (.secondwitness/tests/gstools.covmodel.base.SumModel.var/6afa3971.py)
+  [458f17e5] test_sub_nuggets_are_zero_and_default_nugget_is_zero
+    assert 3.0 == 0.0 ± 1.0e-12
+  [addc308f] test_integral_scale_argument_is_matched_and_overrides_len_scale
+    assert np.float64(100.0) == 5.0 ± 5.0e-05
+
+The documentation may be wrong here:
+  [b9632c1c] gstools.covmodel.base.SumModel.var: `**opt_arg` names `length_scale_<i>` and `length_scales`, I would expect `len_scale_<i>` and `len_scales`, because the documented parameter and properties use `len_scale`.
+  [43cc8a7c] gstools.covmodel.base.SumModel.var: the sum length scale is called a "variance-weighted sum", I would expect "variance-ratio-weighted sum (weighted mean)", because weighting by raw variances would contradict the stated integral scale relation.
+
+The documentation leaves this open:
+  [fd130479] gstools.covmodel.base.SumModel.var: an explicit `anis`, `angles`, `latlon`, `temporal` or `geo_scale` that differs from the given model instances may override them or be rejected; which should happen?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

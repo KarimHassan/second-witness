@@ -1,0 +1,15 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.generator.RandMeth.get_nugget  (src/gstools/field/generator.py:229)
+  tests: 16 agree, 2 disagree  (.secondwitness/tests/gstools.field.generator.RandMeth.get_nugget/026dd094.py)
+  [455b0ccc] test_zero_nugget_gives_zeros_in_requested_shape[shape0]
+    assert () == (10,)
+  [be54b2d3] test_zero_nugget_gives_zeros_in_requested_shape[shape1]
+    assert () == (4, 6)
+
+The documentation leaves this open:
+  [aae32e9a] gstools.field.generator.RandMeth.get_nugget: nothing says how the random state advances between calls; should repeated get_nugget calls on one instance with a fixed seed return new draws or the same values?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

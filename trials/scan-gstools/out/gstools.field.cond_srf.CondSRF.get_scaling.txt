@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [43f6d91f] gstools.field.cond_srf.CondSRF.get_scaling: no formula is given for var_scale: is it a ratio of variances or of standard deviations, relative to the model variance or the sill, and how does the model nugget enter it?
+  [7537b285] gstools.field.cond_srf.CondSRF.get_scaling: no definition is given for the returned nugget: is it a random noise realization or a variance/amplitude, and how does it depend on krige_var and the model nugget?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

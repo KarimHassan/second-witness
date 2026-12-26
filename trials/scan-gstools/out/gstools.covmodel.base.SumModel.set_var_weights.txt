@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [3218554f] gstools.covmodel.base.SumModel.set_var_weights: the length scale is called the "variance-weighted sum" of the sub length scales, I would expect the variance-ratio-weighted sum (a weighted mean), because weighting by raw variances gives units of variance times length.
+  [8c5fa22b] gstools.covmodel.base.SumModel.set_var_weights: the class text names `var_<i>` and `length_scale_<i>` set by `length_scales`, I would expect `len_scale_<i>` and `len_scales`, because the constructor parameter is documented as `len_scales`.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

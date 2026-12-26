@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLExponential.cor  (src/gstools/covmodel/tpl_models.py:328)
+  tests: 25 agree, 6 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLExponential.cor/8f20d7ee.py)
+  [4ffc8eb0] test_cor_is_one_at_origin[0.1], test_cor_matches_superposition_of_exponential_modes[0.1-0.1], test_cor_matches_superposition_of_exponential_modes[0.7-0.1] and 3 more
+    ValueError: hurst needs to be > 0.1, got: 0.1
+
+The documentation may be wrong here:
+  [1a786638] gstools.covmodel.tpl_models.TPLExponential.cor: the Notes give the Hurst range as 0<H<1/2, but the parameter list gives the standard range (0, 1) with default 0.5; I would expect one consistent range that states whether the default 0.5 is allowed, since the default lies outside 0<H<1/2.
+
+The documentation leaves this open:
+  [8ba3af0b] gstools.covmodel.tpl_models.TPLExponential.cor: the documentation of cor(h) does not say which length h is normalized by or how len_low > 0 enters; should cor(h) then be the len_low = 0 form 2H*E_{1+2H}(h), or the two-scale truncated form (and with h = r/len_up, r/len_scale or another ratio)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

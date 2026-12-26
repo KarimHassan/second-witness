@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.normalizer.tools.remove_trend_norm_mean  (src/gstools/normalizer/tools.py:107)
+  tests: 10 agree, 5 disagree  (.secondwitness/tests/gstools.normalizer.tools.remove_trend_norm_mean/6209e8d2.py)
+  [b10da684] test_list_field_is_accepted, test_stacked_fields, test_stacked_fields_use_same_callables_and_normalizer
+    AttributeError: 'list' object has no attribute 'shape'
+  [a2219beb] test_vector_field_unstructured, test_vector_field_structured
+    ValueError: Formatting: position tuple doesn't match dimension.
+
+The documentation leaves this open:
+  [f878372b] gstools.normalizer.tools.remove_trend_norm_mean: fit_normalizer and the passed object: should the normalizer instance given by the caller be fitted in place, or should a fitted copy be returned and the original left unchanged?
+  [eb97bf43] gstools.normalizer.tools.remove_trend_norm_mean: callable mean or trend with value_type="vector": should the callable return one value per point shared by all components, or one value per component?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

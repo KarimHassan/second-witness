@@ -1,0 +1,31 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.pgs.PGS.compute_lithotype  (src/gstools/field/pgs.py:167)
+  tests: 4 agree, 6 disagree  (.secondwitness/tests/gstools.field.pgs.PGS.compute_lithotype/05f22813.py)
+  [514be961] test_two_dimensional_structured_labels
+    assert (2, 2) == (2, 3)
+  [ef9ca76b] test_second_field_is_addressed_separately_from_first
+    [0, 0]: 2 (ACTUAL), 5 (DESIRED)
+    [0, 1]: 5 (ACTUAL), 2 (DESIRED)
+    [1, 0]: 2 (ACTUAL), 5 (DESIRED)
+  [8bfd88d7] test_unstructured_points
+    KeyError: 'Z2'
+  [8fbde0e4] test_three_dimensional_domain
+    assert (2, 2, 2) == (2, 3, 4)
+  [fef192ca] test_stored_tree_is_reused
+    [1]: 2 (ACTUAL), 5 (DESIRED)
+    [2]: 5 (ACTUAL), 2 (DESIRED)
+    ACTUAL: array([2, 2, 5])
+  [f0011cbe] test_fewer_fields_than_dimensions_raises
+    IndexError: list index out of range
+
+The documentation may be wrong here:
+  [83c34605] gstools.field.pgs.PGS.compute_lithotype: the tree is said to be applied "to the coordinates of the plurigaussian fields", I would expect it to be applied to the field values at each point, because lithotype phases in plurigaussian simulation are determined by the Gaussian values, not by spatial position.
+
+The documentation leaves this open:
+  [079629c8] gstools.field.pgs.PGS.compute_lithotype: the tree dictionary layout and the names under which field values reach the decision functions are not documented; what schema and keys should callers use?
+  [2f14b292] gstools.field.pgs.PGS.compute_lithotype: "builds or reuses" does not say what happens when a new `tree` is passed while one is already stored; should the new one replace it?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

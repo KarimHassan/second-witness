@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [6c3f80ae] gstools.covmodel.models.Gaussian.cor: the argument of cor, since "normalized" allows h = r/len_scale (cor = exp(-(s*h)**2)) or h = s*r/len_scale (cor = exp(-h**2)); does h already include the rescale factor s?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

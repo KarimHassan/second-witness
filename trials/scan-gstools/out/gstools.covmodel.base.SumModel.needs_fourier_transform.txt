@@ -1,0 +1,40 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.SumModel.needs_fourier_transform  (src/gstools/covmodel/base.py:1695)
+  tests: 4 agree, 12 disagree  (.secondwitness/tests/gstools.covmodel.base.SumModel.needs_fourier_transform/1079223d.py)
+  [0de39ac5] test_single_numeric_model
+    assert False
+    False = SumModel(NumericExp, dim=3, vars=[2.0], len_scales=[3.0]).needs_fourier_transform
+  [a2ff95f6] test_all_numeric_models
+    assert False
+    False = SumModel(NumericExp, NumericGau, dim=2, vars=[1.0, 3.0], len_scales=[2.0, 5.0]).needs_fourier_transform
+  [0a4c5d51] test_one_numeric_component_in_any_position[classes0], test_result_independent_of_dimension[3]
+    assert False
+    False = SumModel(AnalyticGau, NumericExp, dim=3, vars=[1.0, 1.0], len_scales=[1.0, 1.0]).needs_fourier_transform
+  [dc184a7d] test_one_numeric_component_in_any_position[classes1]
+    assert False
+    False = SumModel(NumericExp, AnalyticGau, dim=3, vars=[1.0, 1.0], len_scales=[1.0, 1.0]).needs_fourier_transform
+  [c96dfaae] test_one_numeric_component_in_any_position[classes2], test_nested_sum_with_numeric_component
+    assert False
+    False = SumModel(AnalyticGau, NumericExp, AnalyticGau, dim=3 ... en_scales=[1.0, 1.0, 1.0]).needs_fourier_transform
+  [fe9d13ba] test_one_numeric_component_in_any_position[classes3]
+    assert False
+    False = SumModel(AnalyticGau, AnalyticGau, NumericExp, dim=3 ... en_scales=[1.0, 1.0, 1.0]).needs_fourier_transform
+  [19784349] test_models_given_as_classes_mixed, test_result_independent_of_dimension[2]
+    assert False
+    False = SumModel(AnalyticGau, NumericExp, dim=2, vars=[1.0, 1.0], len_scales=[1.0, 1.0]).needs_fourier_transform
+  [c4e986fe] test_result_independent_of_dimension[1]
+    assert False
+    False = SumModel(AnalyticGau, NumericExp, dim=1, vars=[1.0, 1.0], len_scales=[1.0, 1.0]).needs_fourier_transform
+  [c54f064a] test_result_unchanged_by_parameter_updates
+    assert False
+    False = SumModel(AnalyticGau, NumericExp, dim=3, vars=[2.5,  ... es=[7.0, 7.0], nugget=0.5).needs_fourier_transform
+
+The documentation may be wrong here:
+  [4bdbd54e] gstools.covmodel.base.SumModel.needs_fourier_transform: "length scale of the sum model is the variance-weighted sum" of sub length scales, I would expect the weights to be var_i / var (a weighted mean), because a sum weighted by raw variances would scale with the total variance and have the wrong units.
+  [40ba224a] gstools.covmodel.base.SumModel.needs_fourier_transform: **opt_arg is said to cover "length_scale_<i>" and "length_scales", I would expect "len_scale_<i>" and "len_scales", because the constructor parameters are named len_scales and len_scale.
+  [bfd6b2c1] gstools.covmodel.base.SumModel.needs_fourier_transform: anis_bounds is documented as "Bounds for the nugget", I would expect bounds for the anisotropy ratios, because nugget_bounds already covers the nugget.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

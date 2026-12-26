@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [9a05f8f9] gstools.transform.array.array_boxcox: "shift: the field will be shifted by that value before transformation", I would expect the inverse two-parameter Box-Cox to subtract shift after inverting, (lmbda*y+1)^(1/lmbda) - shift, because Box-Cox shifts the original data, not the normal values (the shift tests follow the stated wording).
+
+The documentation leaves this open:
+  [693c798a] gstools.transform.array.array_boxcox: normal values are unbounded but lmbda*(field+shift)+1 can be negative for lmbda != 0; should such points become NaN, be clipped to a limit, or raise an error?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [98d8de39] gstools.tools.geometric.matrix_rotate: the sense and unit of the angles are not stated; does a positive angle turn points counterclockwise (the matrix being R(+angle)) or give their coordinates in axes turned counterclockwise (R(-angle)), and is it in radians?
+  [82b6f44f] gstools.tools.geometric.matrix_rotate: the 3D convention is not stated; which axis does each of the three angles turn about, in what order are they applied, and are those axes fixed or moving with the body?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.array.array_to_uquad  (src/gstools/transform/array.py:290)
+  tests: 15 agree, 1 disagree  (.secondwitness/tests/gstools.transform.array.array_to_uquad/fa8594c5.py)
+  [1e1dd74c] test_known_quantiles[0.9995-5.9933288]
+    [0]: 5.999333110987572 (ACTUAL), 5.9933288 (DESIRED)
+    ACTUAL: array([5.999333])
+    DESIRED: array([5.993329])
+
+The documentation leaves this open:
+  [eac5fe50] gstools.transform.array.array_to_uquad: "the variance will be calculated" does not give the estimator, so should it divide by N (ddof=0) or N-1 (ddof=1)?
+  [25e69ca2] gstools.transform.array.array_to_uquad: when only one of a or b is given, should the other keep its mean-and-variance default independently, or be solved from the given bound to preserve the mean or the variance?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

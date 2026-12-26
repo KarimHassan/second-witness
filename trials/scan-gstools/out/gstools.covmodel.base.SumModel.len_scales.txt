@@ -1,0 +1,10 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [29b51426] gstools.covmodel.base.SumModel.len_scales: the `**opt_arg` text names `length_scale_<i>` and `length_scales`, but I would expect `len_scale_<i>` and `len_scales`, because the documented parameter and property are `len_scales`.
+  [28919e37] gstools.covmodel.base.SumModel.len_scales: the total length scale is called the "variance-weighted sum" of the length scales, but I would expect "variance-weighted mean" (sum(var_i * len_i) / var), because an unnormalized weighted sum would not match the stated integral-scale relation.
+  [3d5c7053] gstools.covmodel.base.SumModel.len_scales: `anis_bounds` is documented as "Bounds for the nugget", but I would expect "Bounds for the anisotropy ratios", because the property is named for `anis` and `nugget_bounds` already covers the nugget.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,18 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.fit.fit_variogram  (src/gstools/covmodel/fit.py:21)
+  tests: 31 agree, 1 disagree  (.secondwitness/tests/gstools.covmodel.fit.fit_variogram/f3c33c15.py)
+  [2e5224c5] test_methods_and_losses_recover_exact_data[linear-dogbox]
+    assert 0.0 == 2.0 ± 0.002
+
+The documentation may be wrong here:
+  [85550eae] gstools.covmodel.fit.fit_variogram: loss list calls 'linear' the default, I would expect 'soft_l1' to be marked, since the signature and the closing "Default: 'soft_l1'" both say so.
+  [8d559d5e] gstools.covmodel.fit.fit_variogram: "nugget will be recalculated" when variance or nugget is not selected, I would expect var to be recalculated when nugget is fixed, since a deselected nugget should not change.
+
+The documentation leaves this open:
+  [9c70d019] gstools.covmodel.fit.fit_variogram: the r2 score has no formula, so are residuals weighted, and are directional variograms pooled or scored separately?
+  [bbdb9c95] gstools.covmodel.fit.fit_variogram: does fit_para include deselected or fixed parameters, or only the fitted ones?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

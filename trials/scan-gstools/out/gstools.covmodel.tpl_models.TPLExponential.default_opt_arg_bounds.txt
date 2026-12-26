@@ -1,0 +1,15 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLExponential.default_opt_arg_bounds  (src/gstools/covmodel/tpl_models.py:316)
+  tests: 3 agree, 7 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLExponential.default_opt_arg_bounds/712efeba.py)
+  [893862bb] test_hurst_bounds, test_bounds_do_not_depend_on_model_parameters[kwargs0], test_bounds_do_not_depend_on_model_parameters[kwargs1] and 3 more
+    AssertionError: assert [0.1, 1, 'oo'] == [0, 1, 'oo']
+  [22668e57] test_len_low_bounds
+    AssertionError: assert 'co' == 'cc'
+
+The documentation may be wrong here:
+  [911968fd] gstools.covmodel.tpl_models.TPLExponential.default_opt_arg_bounds: hurst bounds are given as (0, 1) with default 0.5, but the parameter list says 0<H<1/2; I would expect upper bound 1/2 for Exponential modes (as in Di Federico and Neuman 1997) or a corrected statement, since the two contradict each other and the default sits on the excluded endpoint.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

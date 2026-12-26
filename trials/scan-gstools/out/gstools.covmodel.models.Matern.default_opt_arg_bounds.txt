@@ -1,0 +1,5 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+no result for gstools.covmodel.models.Matern.default_opt_arg_bounds:
+  /private/tmp/claude-501/s/588181966757/scratchpad/gs/src/.secondwitness/tests/gstools.covmodel.models.Matern.default_opt_arg_bounds/12f94f90.py never mentions Matern.default_opt_arg_bounds, so it cannot check it
+  If the saved tests are at fault, --again asks for new ones.

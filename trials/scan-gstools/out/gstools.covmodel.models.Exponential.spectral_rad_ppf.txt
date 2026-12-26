@@ -1,0 +1,33 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.models.Exponential.spectral_rad_ppf  (src/gstools/covmodel/models.py:249)
+  tests: 19 agree, 8 disagree  (.secondwitness/tests/gstools.covmodel.models.Exponential.spectral_rad_ppf/c2c7e294.py)
+  [85858389] test_ppf_2d_unit_length_scale[0.2-0.75]
+    assert np.float64(4.898979485566356) == 0.75 ± 7.5e-11
+  [07671648] test_ppf_2d_unit_length_scale[0.4-1.3333333333333333]
+    assert np.float64(2.29128784747792) == 1.3333333333333333 ± 1.3e-10
+  [1ab954ce] test_ppf_2d_unit_length_scale[0.8-4.898979485566356]
+    assert np.float64(0.7499999999999999) == 4.898979485566356 ± 4.9e-10
+  [1ae76e0e] test_ppf_2d_unit_length_scale[0.9-9.9498743710662]
+    assert np.float64(0....2210483785254) == 9.9498743710662 ± 9.9e-10
+  [25a81e8a] test_ppf_2d_array_input
+    ACTUAL: array([     inf, 2.44949 , 0.866025])
+    DESIRED: array([0.      , 0.375   , 0.866025])
+  [1da1a59d] test_ppf_is_strictly_increasing_and_non_negative[2]
+    AssertionError: assert np.False_
+    np.False_ = <function all at 0x1090336f0>(array([False, True ... 18e-02])) + where <ufunc 'isfinite'> = np.isfinite
+  [ff83a4f3] test_ppf_2d_inverts_analytic_cdf
+    [0]: 0.99 (ACTUAL), 0.01 (DESIRED)
+    [1]: 0.97 (ACTUAL), 0.03 (DESIRED)
+    [2]: 0.95 (ACTUAL), 0.05 (DESIRED)
+  [3d602e72] test_ppf_round_trip_with_model_cdf[2]
+    [0]: 0.99 (ACTUAL), 0.01 (DESIRED)
+    [1]: 0.9491666666666667 (ACTUAL), 0.050833333333333335 (DESIRED)
+    [2]: 0.9083333333333333 (ACTUAL), 0.09166666666666666 (DESIRED)
+
+The documentation may be wrong here:
+  [0115ee41] gstools.covmodel.models.Exponential.spectral_rad_ppf: "Not defined for 3D", I would expect "no closed form in 3D", because the 3D radial cdf 2/pi*(arctan(kL) - kL/(1+(kL)^2)) is strictly increasing and therefore has an inverse.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,19 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.array.array_zinnharvey  (src/gstools/transform/array.py:140)
+  tests: 12 agree, 2 disagree  (.secondwitness/tests/gstools.transform.array.array_zinnharvey/a213de44.py)
+  [f03c6e9a] test_marginal_distribution_is_preserved[low]
+    [0]: -6.6717756592385555 (ACTUAL), -7.166880943367204 (DESIRED)
+    [1]: -6.6717756592385555 (ACTUAL), -6.373208345910566 (DESIRED)
+    [2]: -5.845900020774073 (ACTUAL), -5.9867797926631034 (DESIRED)
+  [e07c7cee] test_marginal_distribution_is_preserved[high]
+    [0]: -6.671775659239364 (ACTUAL), -7.166880943367204 (DESIRED)
+    [1]: -6.6717756592377455 (ACTUAL), -6.373208345910566 (DESIRED)
+    [2]: -5.845900020774073 (ACTUAL), -5.9867797926631034 (DESIRED)
+
+The documentation leaves this open:
+  [c86dd4c6] gstools.transform.array.array_zinnharvey: how the variance is calculated when var is None, which matters for small fields; should it be the population (ddof=0) or the sample (ddof=1) variance?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

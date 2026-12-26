@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.SumModel.len_scale  (src/gstools/covmodel/base.py:1600)
+  tests: 16 agree, 1 disagree  (.secondwitness/tests/gstools.covmodel.base.SumModel.len_scale/c23d7c33.py)
+  [0aa50370] test_integral_scale_argument_recalculates_len_scale
+    assert np.float64(100.0) == 12.0 ± 1.2e-04
+
+The documentation may be wrong here:
+  [3f539fac] gstools.covmodel.base.SumModel.len_scale: the `**opt_arg` text names `length_scale_<i>` and `length_scales`, I would expect `len_scale_<i>` and `len_scales`, because the documented parameter and property are `len_scales`.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

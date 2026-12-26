@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [01990322] gstools.covmodel.models.Rational.cor: rho = (1 + (s r/l)^2 / alpha)^-alpha with s=1 is attributed to Rasmussen 2003, I would expect (1 + r^2 / (2 alpha l^2))^-alpha with limit exp(-r^2 / (2 l^2)), because that is the rational quadratic defined there (equivalent to s = 1/sqrt(2)).
+  [b7889190] gstools.covmodel.models.Rational.cor: alpha "should be > 0.5" but the standard range is [0.5, 50], I would expect an open lower bound, because the two disagree at 0.5 and the integral of the correlation diverges there.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

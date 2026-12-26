@@ -1,0 +1,26 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.tools.geometric.format_unstruct_pos_shape  (src/gstools/tools/geometric.py:518)
+  tests: 8 agree, 4 disagree  (.secondwitness/tests/gstools.tools.geometric.format_unstruct_pos_shape/cf943f2a.py)
+  [bde4c189] test_position_is_returned_as_tuple
+    assert False
+    False = isinstance(array([[ 0., 1., 2., 3.],\n [100., 101., 102., 103.]]), tuple)
+  [55f60296] test_shape_of_single_field[2]
+    assert False
+    False = isinstance(2, tuple)
+  [e536266d] test_shape_of_single_field[7]
+    assert False
+    False = isinstance(7, tuple)
+  [f64eff9e] test_single_field_with_stacked_check
+    assert (1, 6) == (6,)
+
+The documentation may be wrong here:
+  [8384a229] gstools.tools.geometric.format_unstruct_pos_shape: the return value `pos` is called "The formatted structured position tuple", I would expect "unstructured", since the function formats unstructured positions.
+  [a648a235] gstools.tools.geometric.format_unstruct_pos_shape: ValueError is raised when the position tuple doesn't match "the given dimension", but no dimension is an argument; I would expect it to refer to the given shape.
+
+The documentation leaves this open:
+  [93efc4f6] gstools.tools.geometric.format_unstruct_pos_shape: with stacked fields, e.g. shape (3, 4) on 4 points, is the returned shape the whole stacked shape (3, 4) or the shape of one field (4,)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

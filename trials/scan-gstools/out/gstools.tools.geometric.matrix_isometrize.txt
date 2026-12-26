@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [fa2e521f] gstools.tools.geometric.matrix_isometrize: `anis` does not say which length scale is divided by which; is it transversal/main (points divided by anis) or main/transversal (points multiplied by anis)?
+  [a592b073] gstools.tools.geometric.matrix_isometrize: `angles` has no unit, positive sense or 3D axis order; are they radians, counterclockwise, and applied in which sequence about which axes?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

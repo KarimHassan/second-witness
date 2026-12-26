@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLGaussian.correlation  (src/gstools/covmodel/tpl_models.py:194)
+  tests: 44 agree, 3 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLGaussian.correlation/82cc307d.py)
+  [512abae3] test_correlation_matches_superposition_of_modes[0.1-0.2], test_correlation_matches_superposition_of_modes[0.1-1.0], test_correlation_matches_superposition_of_modes[0.1-3.0]
+    ValueError: hurst needs to be > 0.1, got: 0.1
+
+The documentation may be wrong here:
+  [20107f00] gstools.covmodel.tpl_models.TPLGaussian.correlation: "len_scale" (len_up - len_low) is called equivalent to the integration range, but I would expect it to be only the truncation width, because integrating the stated correlation with len_low=0 gives len_scale*sqrt(pi)*H/(2H+1), about 0.443*len_scale for H=0.5.
+
+The documentation leaves this open:
+  [21502b43] gstools.covmodel.tpl_models.TPLGaussian.correlation: The effect of `rescale` on r, len_low and len_up is not defined in the documentation shown; does it divide both truncation scales before they enter the correlation formula?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

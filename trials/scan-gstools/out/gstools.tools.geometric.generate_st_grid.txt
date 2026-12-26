@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [45359619] gstools.tools.geometric.generate_st_grid: the order of the points in the output is not stated; should space or time vary fastest (all positions per time step, or all times per position)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [8b5b7041] gstools.mps.training_image.Variable.distance_power: distance_power is called a spatial-decay exponent but no node-weight formula is given (e.g. weight proportional to r**-δ, and how it is normalized or combined with cond_weight): what exactly is the weight of a neighbour at distance r?
+  [bd16e20b] gstools.mps.training_image.Variable.distance_power: no allowed range for distance_power is stated: are negative exponents (more weight on farther nodes) valid or rejected?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

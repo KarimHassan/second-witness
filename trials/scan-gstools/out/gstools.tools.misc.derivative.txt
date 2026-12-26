@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [c39108fe] gstools.tools.misc.derivative: the summary says "Central difference formula", I would expect "Finite difference formula", because order=1 is documented as a forward difference.
+
+The documentation leaves this open:
+  [330193dd] gstools.tools.misc.derivative: for order=2, is the central difference (f(x+dx) - f(x-dx)) / (2 dx) or (f(x+dx/2) - f(x-dx/2)) / dx, that is, is dx the half-width or the full width of the stencil?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

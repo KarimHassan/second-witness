@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [8648a7ad] gstools.tools.geometric.format_struct_pos_shape: "Raises ValueError when position tuple doesn't match the given dimension", I would expect "the given shape", because the signature takes no dimension argument.
+
+The documentation leaves this open:
+  [a109cc7d] gstools.tools.geometric.format_struct_pos_shape: the layout of stacked fields. Is the number of fields the first or last axis of `shape`, and does the returned shape include it (also as 1 for a single field)?
+  [b8cedf38] gstools.tools.geometric.format_struct_pos_shape: a `shape` with the right number of axes but wrong lengths, such as (4, 3) for axes of length 3 and 4. Should it raise, or be returned as given or replaced by the grid shape?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

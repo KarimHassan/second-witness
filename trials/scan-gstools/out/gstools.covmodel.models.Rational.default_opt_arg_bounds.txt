@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [a5e4018a] gstools.covmodel.models.Rational.default_opt_arg_bounds: "alpha should be > 0.5" is stated, but the range and bounds are given as [0.5, 50], which reads as including 0.5; I would expect either ">= 0.5" or an interval open at the lower end, because the two statements disagree at 0.5.
+  [4a86bd09] gstools.covmodel.models.Rational.default_opt_arg_bounds: the correlation (1 + (s r/l)^2 / alpha)^(-alpha) with s=1 is attributed to Rasmussen, but I would expect (1 + r^2 / (2 alpha l^2))^(-alpha) from that source, so the length scales differ by a factor of sqrt(2).
+  [9c93753f] gstools.covmodel.models.Rational.default_opt_arg_bounds: the model is said to converge to "the Gaussian model" exp(-(s r/l)^2) with s=1, but as I recall the GSTools Gaussian model uses s=sqrt(pi)/2 by default, so the limit would not match it at the same len_scale.
+  [a1555e19] gstools.covmodel.models.Rational.default_opt_arg_bounds: alpha "should be > 0.5" is stated as a requirement, but I would expect alpha > 0, because the rational quadratic is a valid correlation function for every positive alpha.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

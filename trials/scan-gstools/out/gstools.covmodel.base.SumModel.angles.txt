@@ -1,0 +1,14 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [68bda788] gstools.covmodel.base.SumModel.angles: "length scale of the sum model is the variance-weighted sum of the length scales", I would expect a weighted mean with weights var_i / var, because a plain sum of var_i * len_i has units of variance times length.
+  [9b3626d3] gstools.covmodel.base.SumModel.angles: opt_arg text names "length_scale_<i>" and "length_scales", I would expect "len_scale_<i>" and "len_scales", because those match the documented len_scale and len_scales names.
+  [6f61763f] gstools.covmodel.base.SumModel.angles: anis_bounds is documented as "Bounds for the nugget", I would expect "Bounds for the anisotropy ratios", because nugget_bounds already covers the nugget.
+
+The documentation leaves this open:
+  [daa7b688] gstools.covmodel.base.SumModel.angles: a scalar or two-element angles input in 3D has no stated padding; which of yaw, pitch and roll are filled, and are the rest zero?
+  [423cc9d7] gstools.covmodel.base.SumModel.angles: with temporal=True the layout of angles is not stated; does its length follow dim or spatial_dim, and must entries involving time be zero?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

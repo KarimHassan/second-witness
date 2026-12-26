@@ -294,6 +294,8 @@ reported since October, each in three of three runs, and some that nobody had.
 not do what its documentation says.
 [The fourth](trials/scan-scikit-rf/README.md), of scikit-rf, found active impedances that break
 Kirchhoff's laws and two more silent mistakes, now reported.
+[The fifth](trials/scan-gstools/README.md), of GSTools, ended in three reports of silent mistakes. They were found by the
+agents who read the code around the disagreements, not by the tests.
 
 #### A wrong docstring, and what the two options did with it
 

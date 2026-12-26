@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [0b18b38e] gstools.transform.field.boxcox: `shift` is said to shift the field before this (inverse) transformation, I would expect it to be subtracted after it, x = (lmbda*y + 1)^(1/lmbda) - shift, because inverting the two-parameter Box-Cox ((x + shift)^lmbda - 1)/lmbda gives that.
+
+The documentation leaves this open:
+  [3d53b1ff] gstools.transform.field.boxcox: With process=True and a nonzero mean, does keep_mean=True transform the field with the mean still included, and does keep_mean=False add the mean back to the output or drop it?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,28 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLCovModel.cor  (src/gstools/covmodel/tpl_models.py:70)
+  tests: 0 agree, 9 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLCovModel.cor/754b65c8.py)
+  [3710727a] test_cor_at_zero_is_one
+    assert None == 1.0 ± 1.0e-06
+  [19a65946] test_cor_takes_distance_normalized_by_length_scale[1.0-1.0-0.5]
+    assert None == 0.5 ± 5.0e-07
+  [d5d5027c] test_cor_takes_distance_normalized_by_length_scale[4.0-0.5-0.3333333333333333]
+    assert None == 0.3333333333333333 ± 3.3e-07
+  [9defecf5] test_cor_takes_distance_normalized_by_length_scale[4.0-1.0-0.2]
+    assert None == 0.2 ± 2.0e-07
+  [c3fdbf97] test_cor_takes_distance_normalized_by_length_scale[0.5-6.0-0.25], test_cor_does_not_depend_on_variance_or_nugget
+    assert None == 0.25 ± 2.5e-07
+  [b68dc67a] test_cor_takes_distance_normalized_by_length_scale[10.0-2.0-0.047619047619047616]
+    assert None == 0.047619047619047616 ± 4.8e-08
+  [4984fbb6] test_cor_handles_arrays_elementwise
+    assert () == (4,)
+  [5398b38d] test_cor_follows_changed_length_scale
+    assert None == 0.1 ± 1.0e-07
+
+The documentation leaves this open:
+  [b1254880] gstools.covmodel.tpl_models.TPLCovModel.cor: "normalized" names no length when the lower truncation is non-zero; should h be r divided by the rescaled len_scale or by the rescaled upper truncation?
+  [126daee3] gstools.covmodel.tpl_models.TPLCovModel.cor: no formula is given for the truncated-power-law correlation that `cor` normalizes; which equation in terms of h, the Hurst coefficient and the truncation lengths should it return?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

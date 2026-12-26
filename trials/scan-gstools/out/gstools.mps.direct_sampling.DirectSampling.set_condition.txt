@@ -1,0 +1,5 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+no result for gstools.mps.direct_sampling.DirectSampling.set_condition:
+  /private/tmp/claude-501/s/588181966757/scratchpad/gs/src/.secondwitness/tests/gstools.mps.direct_sampling.DirectSampling.set_condition/766491af.py never mentions DirectSampling.set_condition, so it cannot check it
+  If the saved tests are at fault, --again asks for new ones.

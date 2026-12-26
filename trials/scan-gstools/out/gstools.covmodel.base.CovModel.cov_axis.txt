@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [efba9cc6] gstools.covmodel.base.CovModel.cov_axis: `anis_bounds` is documented as "Bounds for the nugget", I would expect "Bounds for the anisotropy ratios", because the property is named for anisotropy and `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [0a0844d0] gstools.covmodel.base.CovModel.cov_axis: With latlon=True, is `r` in `cov_axis` the chordal distance 2*sin(alpha/2) or the great-circle distance, and in which units with respect to geo_scale?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

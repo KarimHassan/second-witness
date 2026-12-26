@@ -1,0 +1,20 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.base.CovModel.cor_spatial  (src/gstools/covmodel/base.py:301)
+  tests: 18 agree, 1 disagree  (.secondwitness/tests/gstools.covmodel.base.CovModel.cor_spatial/c52ace54.py)
+  [4ba6696d] test_3d_rotation[angles3-expected3]
+    [0]: 0.36787944117144233 (ACTUAL), 0.6065306597126334 (DESIRED)
+    [1]: 0.7788007830714049 (ACTUAL), 0.36787944117144233 (DESIRED)
+    [2]: 0.6065306597126334 (ACTUAL), 0.7788007830714049 (DESIRED)
+
+The documentation may be wrong here:
+  [645992d5] gstools.covmodel.base.CovModel.cor_spatial: `temporal` is said to "increase `dim` and `field_dim` by 1", but `dim` is also said to already include the temporal dimension; I would expect only one of these to apply to a given `dim`, since together they leave the result of `dim=3, temporal=True` unclear.
+  [9cc833a6] gstools.covmodel.base.CovModel.cor_spatial: `anis_bounds` is documented as "Bounds for the nugget", but I would expect "Bounds for the anisotropy ratios", since the property is named for `anis` and `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [f9370739] gstools.covmodel.base.CovModel.cor_spatial: the sense of a positive rotation angle is not stated; does it turn the main axes counterclockwise (right-hand rule) or clockwise?
+  [b51021f4] gstools.covmodel.base.CovModel.cor_spatial: for `latlon=True` it is not stated what `cor_spatial` measures distance from; what reference point and input units should `pos` have?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

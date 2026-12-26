@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [1740daf6] gstools.covmodel.base.SumModel.anis: "anis will be ignored, if multiple len_scales are given", I would expect this to mean a per-axis list passed as len_scale, since in SumModel len_scales are the sub-model length scales and should not override anis.
+  [85628540] gstools.covmodel.base.SumModel.anis: anis_bounds is documented as "Bounds for the nugget", I would expect "Bounds for the anisotropy ratios", since the property is named for anis.
+  [dd14793a] gstools.covmodel.base.SumModel.anis: opt_arg text names "length_scale_<i>" and "length_scales", I would expect "len_scale_<i>" and "len_scales", since the parameter and property are called len_scales.
+
+The documentation leaves this open:
+  [2cc99714] gstools.covmodel.base.SumModel.anis: with latlon=True and temporal=True, is the space-time anisotropy ratio also disabled (set to 1), or only the spatial anisotropy?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

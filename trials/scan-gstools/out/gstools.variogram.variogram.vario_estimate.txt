@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [c078c679] gstools.variogram.variogram.vario_estimate: `return_counts` is said to give "the number of data points" per lag, I would expect "the number of point pairs" as in the Returns section, because N(r_k) counts pairs.
+  [d5e36efd] gstools.variogram.variogram.vario_estimate: `latlon` says bin edges "need to be given in radians", I would expect "in the unit set by geo_scale (radians by default)", because `geo_scale` allows km or degrees.
+
+The documentation leaves this open:
+  [2c9cb6cb] gstools.variogram.variogram.vario_estimate: the meaning of `bandwidth`; is it the maximum perpendicular distance from the direction axis (half-width) or the full width of the search band?
+  [10bcc10d] gstools.variogram.variogram.vario_estimate: the latlon input convention; are `pos` values given in degrees or radians, and in the order (latitude, longitude)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

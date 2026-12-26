@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [59bb5de0] gstools.covmodel.fit.logistic_weights: `p` and `mean` are described as a "percentage", but I would expect "fraction", since the defaults 0.1 and 0.7 act as 10% and 70% and a caller might otherwise pass 10 or 70.
+
+The documentation leaves this open:
+  [7aa7ff16] gstools.covmodel.fit.logistic_weights: direction of the sigmoid: should the weights fall from near 1 at short distances to near 0 at long ones, or rise?
+  [3a12fee5] gstools.covmodel.fit.logistic_weights: width of the transition: is the level p (or 1 - p) reached at a distance of p * range from the midpoint, or is p * range the full width between those levels?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

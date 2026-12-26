@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [9e69c904] gstools.covmodel.base.SumModel.default_arg_bounds: the sum model's len_scale is called the "variance-weighted sum" of sub length scales, I would expect the variance-weighted mean (weights var_i / var), since an unnormalized sum has units of variance times length.
+  [1b9a9ed4] gstools.covmodel.base.SumModel.default_arg_bounds: the opt_arg text names "length_scale_<i>" and "length_scales", I would expect "len_scale_<i>" and "len_scales", which is how the parameter is documented.
+  [e021e567] gstools.covmodel.base.SumModel.default_arg_bounds: anis is said to be ignored if multiple "len_scales" are given, I would expect multiple values of "len_scale", since "len_scales" holds one length per sub model rather than per direction.
+
+The documentation leaves this open:
+  [ef89e0d9] gstools.covmodel.base.SumModel.default_arg_bounds: the default bounds are not stated, so which keys must the dictionary contain, what are their limits, and are the endpoints included?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,15 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLCovModel.intensity  (src/gstools/covmodel/tpl_models.py:34)
+  tests: 0 agree, 17 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLCovModel.intensity/5ed0c113.py)
+  [07baa62b] test_intensity_times_scaling_gives_variance[0.25], test_intensity_times_scaling_gives_variance[1.0], test_intensity_times_scaling_gives_variance[2.5] and 14 more
+    AttributeError: 'TPLCovModel' object has no attribute 'len_low'
+  Every test stopped with an error: the code needs something the tests did not set up, or it
+  does not work as documented.
+
+The documentation leaves this open:
+  [9c840562] gstools.covmodel.tpl_models.TPLCovModel.intensity: "Intensity of variation" and "Scaling of Intensity" give no formula, so only their relation to var is tested; what is intensity_scaling as a function of the length scales, rescaling and any optional arguments?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

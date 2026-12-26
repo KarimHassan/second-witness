@@ -1,0 +1,20 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.krige.base.Krige.get_mean  (src/gstools/krige/base.py:422)
+  tests: 36 agree, 2 disagree  (.secondwitness/tests/gstools.krige.base.Krige.get_mean/12b39b25.py)
+  [098d92f1] test_callable_mean_gives_none[True-False]
+    assert np.float64(2.500000000000001) is None
+    np.float64(2.500000000000001) = get_mean(post_process=False) ... =Exponential, cond_no=2, mean=<function>).get_mean
+  [12e84a14] test_callable_mean_gives_none[False-False]
+    assert 0.0 is None
+    0.0 = get_mean(post_process=False) + where get_mean = Krige(model=Exponential, cond_no=2, mean=<function>).get_mean
+
+The documentation may be wrong here:
+  [b49ef02e] gstools.krige.base.Krige.get_mean: `cond_mean` is documented as "Trend at the conditions" (same text as `cond_trend`), I would expect "Mean at the conditions", since mean and trend are separate inputs.
+
+The documentation leaves this open:
+  [7b64274c] gstools.krige.base.Krige.get_mean: whether a numeric `cond_err` is a variance (like the nugget it can replace) or a standard deviation: which is it, given that it changes the estimated mean when errors differ between points?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,19 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.mps.simulate.ds_simulate  (src/gstools/mps/simulate.py:614)
+  tests: 0 agree, 27 disagree  (.secondwitness/tests/gstools.mps.simulate.ds_simulate/ed2d0d8e.py)
+  [d9bdfb1c] test_returns_one_field_per_variable_with_joint_ti_values[None-sequential-random], test_returns_one_field_per_variable_with_joint_ti_values[None-sequential-sequential], test_returns_one_field_per_variable_with_joint_ti_values[None-random-random] and 24 more
+    TypeError: Variable.__init__() missing 1 required positional argument: 'data'
+  Every test stopped with an error: the code needs something the tests did not set up, or it
+  does not work as documented.
+
+The documentation may be wrong here:
+  [c0be4a58] gstools.mps.simulate.ds_simulate: each node "finds the TI cell y minimising the weighted distance", I would expect this to be qualified for a set threshold, because early acceptance as in Direct Sampling takes the first cell at or below it, which need not be the minimiser.
+
+The documentation leaves this open:
+  [71cbb89c] gstools.mps.simulate.ds_simulate: the distance is given as Σ_k w_k d_k; are the weights w_k normalised to sum to 1 before the result is compared with threshold?
+  [fa5f2d9c] gstools.mps.simulate.ds_simulate: post_processing_factor divides n_neighbors and may give a non-integer; is it rounded down, up or to nearest, and is there a minimum of 1?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

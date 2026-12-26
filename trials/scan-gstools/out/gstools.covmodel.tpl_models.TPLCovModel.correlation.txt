@@ -1,0 +1,20 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLCovModel.correlation  (src/gstools/covmodel/tpl_models.py:73)
+  tests: 0 agree, 5 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLCovModel.correlation/8365a705.py)
+  [f05bdbd7] test_correlation_is_one_at_zero_lag
+    TypeError: unsupported operand type(s) for -: 'NoneType' and 'float'
+  [aaedc358] test_correlation_array_matches_scalar_evaluation
+    assert () == (6,)
+  [b59636dc] test_correlation_does_not_depend_on_variance_or_nugget
+    TypeError: unsupported operand type(s) for -: 'NoneType' and 'NoneType'
+  [c28e572d] test_correlation_lies_between_zero_and_one_and_decreases, test_correlation_scales_with_length_scale
+    AttributeError: 'ExpTPL' object has no attribute 'len_low'
+
+The documentation leaves this open:
+  [c986167e] gstools.covmodel.tpl_models.TPLCovModel.correlation: "TPL - correlation function" gives no formula combining cor, len_low_rescaled and len_up_rescaled, so no exact values are tested; what is correlation(r), including its power-law weights?
+  [8bc809ba] gstools.covmodel.tpl_models.TPLCovModel.correlation: the default lower truncation is not stated; is it zero, and does correlation(r) then equal cor(r / len_up_rescaled)?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

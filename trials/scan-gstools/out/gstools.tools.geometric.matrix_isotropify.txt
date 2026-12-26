@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [05a831e6] gstools.tools.geometric.matrix_isotropify: whether `anis` is transversal/main length scale (stretch by 1/anis) or main/transversal (stretch by anis); which definition is meant?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

@@ -1,0 +1,24 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLExponential.correlation  (src/gstools/covmodel/tpl_models.py:332)
+  tests: 20 agree, 7 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLExponential.correlation/8c78c41b.py)
+  [efb9f8d1] test_correlation_default_parameters[0.25-0.51773012446047]
+    assert array(0.35385486) == 0.51773012446047 ± 5.2e-08
+  [e0133924] test_correlation_default_parameters[0.5-0.32664386232455]
+    assert array(0.20884091) == 0.32664386232455 ± 3.3e-08
+  [f3109118] test_correlation_default_parameters[1.0-0.14849550677592]
+    assert array(0.08907386) == 0.14849550677592 ± 1.5e-08
+  [1eae18e7] test_correlation_default_parameters[2.0-0.03753426182049]
+    assert array(0.02128304) == 0.03753426182049 ± 3.8e-09
+  [b6fe09ad] test_correlation_matches_superposition_integral[0.1-0.5-2.0], test_correlation_is_one_at_origin[0.1-0.0], test_correlation_is_one_at_origin[0.1-0.5]
+    ValueError: hurst needs to be > 0.1, got: 0.1
+
+The documentation may be wrong here:
+  [110de2d1] gstools.covmodel.tpl_models.TPLExponential.correlation: the Notes state 0 < H < 1/2 but "Other Parameters" gives hurst the standard range (0, 1) with default 0.5; I would expect one consistent range, since for exponential modes Di Federico and Neuman restrict H to below 1/2.
+
+The documentation leaves this open:
+  [d3e7b47c] gstools.covmodel.tpl_models.TPLExponential.correlation: how `rescale` enters the correlation is not given by any formula; does it divide both len_low and len_up, so that the arguments become r * rescale / len_low and r * rescale / len_up?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

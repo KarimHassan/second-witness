@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [dfd99d7d] gstools.tools.geometric.rotation_planes: the order of the planes and of the two axes inside each tuple (which sets the rotation sense) is unstated; which ordering and orientation should callers rely on when matching rotation angles to planes?
+  [87218f38] gstools.tools.geometric.rotation_planes: the axis numbering base is unstated; are the returned integers 0-based array axes or 1-based dimension numbers?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

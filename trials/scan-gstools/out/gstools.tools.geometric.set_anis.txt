@@ -1,0 +1,18 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.tools.geometric.set_anis  (src/gstools/tools/geometric.py:94)
+  tests: 17 agree, 3 disagree  (.secondwitness/tests/gstools.tools.geometric.set_anis/5054526a.py)
+  [7eb1a264] test_return_type_is_list[anis0]
+    assert False
+    False = isinstance(array([1. , 0.5]), list)
+  [ee556e16] test_return_type_is_list[anis1], test_return_type_is_list[anis2]
+    assert False
+    False = isinstance(array([0.5 , 0.25]), list)
+
+The documentation leaves this open:
+  [6a520cbd] gstools.tools.geometric.set_anis: placement of the filled 1s, should they go after the given ratios (first transversal directions keep them) or before them?
+  [483442cd] gstools.tools.geometric.set_anis: excess ratios, when more than dim - 1 are given, should the first ones, the last ones, or neither (an error) be used?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

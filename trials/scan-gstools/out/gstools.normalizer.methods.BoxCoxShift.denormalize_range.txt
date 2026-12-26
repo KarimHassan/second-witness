@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [bb9456d0] gstools.normalizer.methods.BoxCoxShift.denormalize_range: `denormalize_range` is documented as `(-1/lmbda, inf)` or `(-inf, -1/lmbda)` only, but I would expect `(-inf, inf)` to be listed for lmbda = 0, because the class's log transform covers all real numbers and -1/lmbda is undefined there.
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

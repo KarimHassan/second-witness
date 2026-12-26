@@ -1,0 +1,14 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [49c8ebb2] gstools.tools.geometric.latlon2pos: dtype is documented as "Default: None" with inferred type, I would expect "Default: np.double", because the signature says dtype=np.double.
+  [cfad2e22] gstools.tools.geometric.latlon2pos: the latlon entry refers to `time=True`, I would expect `temporal=True`, because the signature has no `time` parameter.
+  [e10f0942] gstools.tools.geometric.latlon2pos: the result is described as a "3D position", I would expect "3D, or 4D with temporal=True", because an appended time axis adds a dimension beyond the three spatial ones.
+
+The documentation leaves this open:
+  [5cea5126] gstools.tools.geometric.latlon2pos: the Cartesian axis convention is not given; which axes point to the north pole and to (lat 0, lon 0), and what is the handedness?
+  [69331f30] gstools.tools.geometric.latlon2pos: time_scale is only called a "scaling factor"; is the output time t * time_scale or t / time_scale?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

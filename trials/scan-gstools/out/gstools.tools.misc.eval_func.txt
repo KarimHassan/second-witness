@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [2ddbfd66] gstools.tools.misc.eval_func: the return type is stated as numpy.ndarray, but broadcast=True promises "a single value"; I would expect the docs to say whether that is a scalar or an array, because the two statements may not agree.
+
+The documentation leaves this open:
+  [364d1903] gstools.tools.misc.eval_func: structured output layout; is the result shaped (nx, ny, ...) with x on the first axis, or ordered or flattened some other way?
+  [7b68db79] gstools.tools.misc.eval_func: vector fields; is the result laid out as (dim, points) or (points, dim), and what must a vector-valued callable return?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

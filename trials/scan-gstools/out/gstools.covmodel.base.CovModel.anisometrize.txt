@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [1d8165dd] gstools.covmodel.base.CovModel.anisometrize: The method's text does not give the order of the yaw, pitch and roll rotations or the sign of pitch and roll; which rotation matrix should `anisometrize` apply for combined 3D angles?
+  [e77a939e] gstools.covmodel.base.CovModel.anisometrize: With `latlon=True` the units of the returned latitude and longitude are not stated; are they degrees or radians, and does `geo_scale` affect them?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

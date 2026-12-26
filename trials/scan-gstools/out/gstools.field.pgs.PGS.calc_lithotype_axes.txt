@@ -1,0 +1,24 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.pgs.PGS.calc_lithotype_axes  (src/gstools/field/pgs.py:224)
+  tests: 1 agree, 6 disagree  (.secondwitness/tests/gstools.field.pgs.PGS.calc_lithotype_axes/ae801851.py)
+  [87e4e3f7] test_2d_each_axis_uses_its_own_field
+    assert np.float64(11.0) <= (10.0 + 1e-08)
+  [c27a1b12] test_2d_all_negative_values
+    assert np.float64(-13.0) >= (-12.0 - 1e-08)
+  [695e9ab9] test_3d_axes
+    assert np.float64(6.0) >= (8.0 - 1e-08)
+  [c18385d1] test_unstructured_fields
+    assert np.float64(13.0) >= (15.0 - 1e-08)
+  [878d2ff7] test_random_skewed_fields_are_covered
+    assert np.float64(6.49820871759954) >= (np.float64(8.762553968536297) - 1e-08)
+  [f172ea43] test_returns_numpy_array
+    AssertionError: assert False
+    False = isinstance([array([-1. , 0.25, 1.5 , 2.75, 4. ]), ar ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+The documentation leaves this open:
+  [158c6ad4] gstools.field.pgs.PGS.calc_lithotype_axes: the axes must hold all values around the centroid, but no extent or spacing is given; how is the half-width chosen (per axis or shared, with or without padding), and are the points evenly spaced, ascending, and endpoints or cell centres?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

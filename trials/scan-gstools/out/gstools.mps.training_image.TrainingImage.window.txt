@@ -1,0 +1,13 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.mps.training_image.TrainingImage.window  (src/gstools/mps/training_image.py:788)
+  tests: 21 agree, 1 disagree  (.secondwitness/tests/gstools.mps.training_image.TrainingImage.window/6fbe90b3.py)
+  [d3500826] test_window_multivariate
+    AttributeError: 'Variable' object has no attribute 'distance_type'. Did you mean: 'distance_power'?
+
+The documentation leaves this open:
+  [ce90a353] gstools.mps.training_image.TrainingImage.window: whether negative slice bounds such as slice(-4, None) count as "in-bounds"; should window accept them with NumPy meaning or reject them?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

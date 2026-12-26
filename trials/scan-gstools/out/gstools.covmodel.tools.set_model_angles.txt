@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [88a73a29] gstools.covmodel.tools.set_model_angles: the return value is documented as a float, I would expect an array of floats, because `angles` may be a list and dimensions of 3 or more need several angles.
+
+The documentation leaves this open:
+  [fbd4a8a6] gstools.covmodel.tools.set_model_angles: with temporal=True, does `dim` (called the spatial dimension) include the time axis, and are the space-time rotation angles forced to zero or settable by the user?
+  [2794f2d5] gstools.covmodel.tools.set_model_angles: with latlon=True, how many angles are returned (especially with temporal=True), and are supplied angles ignored and set to zero?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

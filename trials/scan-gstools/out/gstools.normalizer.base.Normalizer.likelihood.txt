@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [f496d5c6] gstools.normalizer.base.Normalizer.likelihood: `data` of likelihood is described as "Input data to fit the transformation to", I would expect "data to evaluate the likelihood for", because the method uses the current parameters and fitting is done by `fit`.
+
+The documentation leaves this open:
+  [faf7e0ea] gstools.normalizer.base.Normalizer.likelihood: No likelihood formula is given, so no absolute value is tested; are the mean and variance of the normalized data estimated from the data or fixed (e.g. 0 and 1), and are constant terms and the derivative (Jacobian) factor included?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

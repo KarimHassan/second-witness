@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [0283d74d] gstools.covmodel.tpl_models.TPLStable.correlation: hurst has "Standard range: (0, 1)", I would expect (0, alpha/2), because the Notes require 0 < H < alpha/2, which is narrower for alpha < 2.
+
+The documentation leaves this open:
+  [a5ac2b14] gstools.covmodel.tpl_models.TPLStable.correlation: the documentation shown does not say how `rescale` enters the TPL formula; does it divide len_low and len_up, or act on r in another way?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

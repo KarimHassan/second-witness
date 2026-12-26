@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [d6bc8a1a] gstools.covmodel.base.CovModel.is_isotropic: `anis_bounds` is documented as "Bounds for the nugget.", I would expect "Bounds for the anisotropy ratios", because `nugget_bounds` already covers the nugget.
+
+The documentation leaves this open:
+  [5b508ab6] gstools.covmodel.base.CovModel.is_isotropic: With latlon=True and temporal=True, "anisotropy will be disabled" may or may not cover the time axis; should a time ratio other than 1 make `is_isotropic` False?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

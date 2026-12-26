@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [5c94aef0] gstools.transform.field.normal_to_uquad: the input normal distribution's mean and variance are not defined; should they come from the Field (fld.mean and model variance, with or without nugget) or from the sample values?
+  [4e7d1172] gstools.transform.field.normal_to_uquad: with process=True and keep_mean=False, is the mean left out of the returned field, or only removed during the transformation and added back afterwards?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

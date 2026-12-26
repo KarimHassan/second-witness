@@ -1,0 +1,17 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.covmodel.tpl_models.TPLGaussian.default_opt_arg_bounds  (src/gstools/covmodel/tpl_models.py:178)
+  tests: 8 agree, 6 disagree  (.secondwitness/tests/gstools.covmodel.tpl_models.TPLGaussian.default_opt_arg_bounds/c23ee5bf.py)
+  [167a1def] test_hurst_bounds, test_bounds_do_not_depend_on_model_parameters[kwargs0], test_bounds_do_not_depend_on_model_parameters[kwargs1] and 1 more
+    AssertionError: assert [0.1, 1, 'oo'] == [0, 1, 'oo']
+  [e487d6a3] test_len_low_bounds
+    AssertionError: assert 'co' == 'cc'
+  [12e59b61] test_hurst_inside_bounds_is_accepted[0.01]
+    ValueError: hurst needs to be > 0.1, got: 0.01
+
+The documentation may be wrong here:
+  [4312594f] gstools.covmodel.tpl_models.TPLGaussian.default_opt_arg_bounds: len_low bounds are stated as [0, inf, "cc"], I would expect [0, inf, "co"], because an infinite len_low gives len_up = inf and leaves the truncated power law (len_up^2H - len_low^2H) undefined.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

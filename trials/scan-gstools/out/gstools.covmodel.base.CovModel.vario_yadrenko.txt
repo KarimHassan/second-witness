@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [05180004] gstools.covmodel.base.CovModel.vario_yadrenko: the `latlon` text replaces r by 2*sin(alpha/2) while allowing any `geo_scale`; I would expect 2*geo_scale*sin(alpha/(2*geo_scale)) for alpha in geo_scale units, since the stated form holds only on a unit sphere.
+
+The documentation leaves this open:
+  [6bf600d5] gstools.covmodel.base.CovModel.vario_yadrenko: the unit of `zeta` when `geo_scale` is not 1 is not stated; is it given in radians or in the same units as `len_scale` (e.g. km or degrees)?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

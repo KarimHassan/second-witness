@@ -1,0 +1,18 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.field.generator.RandMeth.update  (src/gstools/field/generator.py:251)
+  tests: 13 agree, 2 disagree  (.secondwitness/tests/gstools.field.generator.RandMeth.update/dc4d2528.py)
+  [416e54dc] test_update_seed_none_twice_gives_new_randomness
+    assert not True
+    True = <function allclose at 0x1089393f0>(array([-1.09802613 ... , var=1.0, len_scale=2.0), mode_no=64, seed=None))
+  [f979eec3] test_update_new_model_with_nan_keeps_random_seed
+    [0]: -2.2081597881381687 (ACTUAL), 0.7496788778131173 (DESIRED)
+    [1]: -0.6571166871577852 (ACTUAL), 0.0005686626161790359 (DESIRED)
+    [2]: -1.570135881697307 (ACTUAL), -1.2593158946987195 (DESIRED)
+
+The documentation leaves this open:
+  [323bdf7f] gstools.field.generator.RandMeth.update: a model changed in place and passed to update again may or may not count as "different"; should the generator compare against a snapshot of the model or against the object itself?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

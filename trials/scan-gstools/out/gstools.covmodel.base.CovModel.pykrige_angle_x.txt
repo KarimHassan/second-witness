@@ -1,0 +1,9 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [cac34c4d] gstools.covmodel.base.CovModel.pykrige_angle_x: the docstring of pykrige_angle_x gives no unit, so is the angle returned in radians (like `angles`) or in degrees?
+  [38be61bc] gstools.covmodel.base.CovModel.pykrige_angle_x: the sign and rotation convention relative to the GSTools roll angle is not stated, so should a positive roll give a positive or a negative PyKrige x angle?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

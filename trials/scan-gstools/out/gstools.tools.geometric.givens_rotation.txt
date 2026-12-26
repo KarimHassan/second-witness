@@ -1,0 +1,12 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [5933227a] gstools.tools.geometric.givens_rotation: `angle` is typed as "float or list", I would expect a single float, because one plane and "the rotation angle" leave no stated meaning for a list.
+
+The documentation leaves this open:
+  [2f1f3910] gstools.tools.geometric.givens_rotation: The unit of `angle` is not stated; is it in radians or degrees?
+  [6f6e50d3] gstools.tools.geometric.givens_rotation: The direction of positive rotation is not stated; does a positive angle turn axis plane[0] towards plane[1], or the reverse, and does swapping the two indices reverse it?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

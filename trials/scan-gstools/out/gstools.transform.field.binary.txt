@@ -1,0 +1,16 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.transform.field.binary  (src/gstools/transform/field.py:217)
+  tests: 17 agree, 1 disagree  (.secondwitness/tests/gstools.transform.field.binary/347c17a1.py)
+  [5209d162] test_process_false_ignores_trend_and_normalizer
+    ValueError: transform: need a normal field but there is a normalizer defined
+
+The documentation may be wrong here:
+  [41953c78] gstools.transform.field.binary: "the field only has two values" is stated without condition, but I would expect it only without back-processing, since process=True with a spatially varying trend adds different amounts at different points.
+
+The documentation leaves this open:
+  [76acaeb1] gstools.transform.field.binary: With process=True and keep_mean=False, should the default divide, upper and lower still include fld.mean (although the mean was removed from the input and is restored afterwards), or be centred on zero?
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

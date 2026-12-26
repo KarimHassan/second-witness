@@ -1,0 +1,8 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation leaves this open:
+  [69bae786] gstools.tools.special.inc_gamma_low: the integral diverges for s <= 0 and no range for s is given; should negative non-integer s return the analytic continuation, inf/nan, or raise?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

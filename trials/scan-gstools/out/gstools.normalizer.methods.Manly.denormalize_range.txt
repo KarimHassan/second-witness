@@ -1,0 +1,28 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.normalizer.methods.Manly.denormalize_range  (src/gstools/normalizer/methods.py:340)
+  tests: 10 agree, 8 disagree  (.secondwitness/tests/gstools.normalizer.methods.Manly.denormalize_range/a1e58e2b.py)
+  [a8ba7e6c] test_negative_lmbda_range[-1.0-1.0]
+    assert np.float64(-1.0) == 1.0 ± 1.0e-06
+  [8c827ae5] test_negative_lmbda_range[-2.0-0.5], test_finite_bound_is_limit_of_transform[-2.0-20.0-0.5]
+    assert np.float64(-0.5) == 0.5 ± 5.0e-07
+  [385dcc85] test_negative_lmbda_range[-0.5-2.0]
+    assert np.float64(-2.0) == 2.0 ± 2.0e-06
+  [ddfa286a] test_negative_lmbda_range[-4.0-0.25]
+    assert np.float64(-0.25) == 0.25 ± 2.5e-07
+  [bf3800c2] test_negative_lmbda_range[-0.1-10.0]
+    assert np.float64(-10.0) == 10.0 ± 1.0e-05
+  [cd072962] test_transformed_values_lie_inside_range[-2.0]
+    assert np.False_
+    np.False_ = <function all at 0x10b19dbb0>(array([-201.214396 ... 5)) + where <function all at 0x10b19dbb0> = np.all
+  [0c0ab7a1] test_transformed_values_lie_inside_range[-0.5]
+    assert np.False_
+    np.False_ = <function all at 0x10b19dbb0>(array([-6.96337814 ... 0)) + where <function all at 0x10b19dbb0> = np.all
+
+The documentation may be wrong here:
+  [c98e13d2] gstools.normalizer.methods.Manly.denormalize_range: the class summary says "Manly (1971)", I would expect "Manly (1976)", because the cited reference "Exponential data transformations" is dated 1976.
+  [f6ffbee1] gstools.normalizer.methods.Manly.denormalize_range: denormalize_range lists only "(-1/lmbda, inf) or (-inf, -1/lmbda)", I would expect a third case (-inf, inf) for lmbda = 0, because the transform is then y = x and -1/lmbda is undefined.
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

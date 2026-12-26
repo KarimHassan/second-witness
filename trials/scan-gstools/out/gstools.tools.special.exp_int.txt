@@ -1,0 +1,14 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+gstools.tools.special.exp_int  (src/gstools/tools/special.py:93)
+  tests: 46 agree, 2 disagree  (.secondwitness/tests/gstools.tools.special.exp_int/58094203.py)
+  [9ff0f61f] test_large_argument_bounds[0.5]
+    AssertionError: assert np.False_
+    np.False_ = <function all at 0x10740e070>(array([3.06962564e ...  50., 100., 500.])) + where <ufunc 'exp'> = np.exp
+  [5c108314] test_large_argument_bounds[2.5]
+    AssertionError: assert np.False_
+    np.False_ = <function all at 0x10740e070>(array([2.88573913e ...  50., 100., 500.])) + where <ufunc 'exp'> = np.exp
+
+0 of 1 function agree with their tests, 1 not
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)

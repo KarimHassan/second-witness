@@ -1,0 +1,11 @@
+1 function to check: 1 call to the model, 0 with saved tests
+
+The documentation may be wrong here:
+  [6c962fed] gstools.covmodel.tools.spectral_rad_pdf: the summary says "Spectral radians PDF", I would expect "Spectral radial PDF", because the input is described as radii and radians are a unit of angle.
+
+The documentation leaves this open:
+  [347700eb] gstools.covmodel.tools.spectral_rad_pdf: no formula or Fourier convention is given for the PDF, so how should it be calculated from the model, and are the radii angular or ordinary wavenumbers?
+
+1 of 1 function agree with their tests
+Each point is a question: the code, the test or the documentation may be wrong. If it is
+not a mistake:  secondwitness settle ID --why "..."  (or a function's name)
