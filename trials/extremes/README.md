@@ -48,3 +48,13 @@ Otherwise it is dropped. Intervals are drawn again by function.
 **Also counted, and not in the rule.** The hidden mistakes are of the kind that the request asks for, so the first condition
 only shows that it does what it says. Whether that is worth having shows in real mistakes: those in the two libraries that
 a test brought up, that both readers side with, and that I reproduced. They are listed for each request, also if there are none.
+
+## Added after GSTools, before any test of the two libraries was written
+
+The wording was changed once: how far to go, and to leave out where decimal numbers themselves fail, since a few tests had failed
+from rounding alone. It is in [request.txt](request.txt) and is not changed any more. On the 20 functions of GSTools, whose numbers do
+not count, the hidden mistakes caught went from 28 to 80 of 100. It also brought up a real mistake that the
+scan had missed: the ratios of a `SumModel` are wrong when its variance is below about 1e-8.
+
+The 80 functions were drawn after that. One module, `filterpy.examples.RadarUKF`, does not load, so its function
+has no tests with either request.

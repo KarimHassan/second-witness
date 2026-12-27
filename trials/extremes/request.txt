@@ -1,0 +1,16 @@
+
+Besides ordinary inputs, test two things that tests often leave out, where they apply to this
+function and the documentation settles the answer:
+
+- Very small and very large numbers. The same quantity may be given in other units, so an
+  input can be many powers of ten smaller or larger than usual. Choose such inputs, both ways, so that the
+  result is very small in one test and very large in another, and work out the expected value as for
+  any other input. Compare with a relative tolerance and no absolute one, such as
+  np.testing.assert_allclose(got, expected, rtol=1e-6): an absolute tolerance hides a small wrong
+  result. Ten to twelve powers of ten away from the usual is far enough. Leave this out where the
+  input has a stated range, where the result is not a decimal number, and where decimal numbers
+  themselves fail: a formula that subtracts two nearly equal numbers there, such as 1 - exp(-x)
+  for a tiny x, or a power or exponential that overflows on the way.
+- A second call. Call the function again on the same object, or with some of the same inputs,
+  after changing one input or one setting that the result depends on. The second result must be
+  what a new object gives for the new input. Use only settings the documentation says may be changed.

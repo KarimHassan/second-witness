@@ -1,0 +1,1488 @@
+[
+ {
+  "function": "gstools.covmodel.base.CovModel.len_scale_vec",
+  "sets": {
+   "old/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_len_scale",
+      "test_very_small_len_scale_list"
+     ],
+     "new/2": [
+      "test_very_small_lengths"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_len_scale"
+     ],
+     "new/2": [
+      "test_very_large_lengths"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_anis_change",
+      "test_second_call_after_len_scale_change"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_anis",
+      "test_second_call_after_changing_len_scale"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.base.CovModel.pykrige_anis_z",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_anisotropy_keeps_its_magnitude[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_extreme_ratio[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_anisotropy_keeps_its_magnitude[1e-12]"
+     ],
+     "new/2": [
+      "test_extreme_ratio[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.base.SumModel.len_scale",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 14,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 14,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 16,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 19,
+    "error": "",
+    "real": 18
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_len_scale_very_small",
+      "test_reset_total_len_scale"
+     ],
+     "new/2": [
+      "test_set_very_small_total_len_scale",
+      "test_very_small_length_scales"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_len_scale_very_large"
+     ],
+     "new/2": [
+      "test_very_large_length_scales"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_len_scale_list_sets_main_length_and_anisotropy",
+      "test_resetting_len_scale_scales_sub_models_evenly",
+      "test_total_len_scale_applies_to_reset_len_scales",
+      "test_total_len_scale_argument_scales_sub_models_evenly"
+     ],
+     "old/2": [
+      "test_len_scale_argument_scales_evenly",
+      "test_len_scale_list_argument",
+      "test_len_scale_setter_scales_evenly"
+     ],
+     "new/1": [
+      "test_len_scale_after_changing_len_scales",
+      "test_len_scale_after_changing_vars",
+      "test_len_scale_from_integral_scale",
+      "test_len_scale_from_vars_and_len_scales_arguments",
+      "test_len_scale_list_gives_main_length_and_anisotropy"
+     ],
+     "new/2": [
+      "test_classes_with_vars_and_len_scales",
+      "test_integral_scale_in_constructor",
+      "test_len_scale_list_gives_main_length_scale",
+      "test_second_call_after_setting_len_scale",
+      "test_second_call_after_setting_len_scales"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.base.SumModel.ratios",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 11,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 11,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_ratios_with_very_large_result",
+      "test_ratios_with_very_small_result"
+     ],
+     "new/2": [
+      "test_very_large_ratio_between_sub_models",
+      "test_very_small_ratio_between_sub_models"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_ratios_after_changing_vars_match_a_new_model"
+     ],
+     "new/2": [
+      "test_ratios_updated_after_resetting_sub_variances"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.models.Gaussian.spectral_rad_cdf",
+  "sets": {
+   "old/1": {
+    "pass": 51,
+    "of": 53,
+    "error": "",
+    "real": 51
+   },
+   "old/2": {
+    "pass": 32,
+    "of": 35,
+    "error": "",
+    "real": 32
+   },
+   "new/1": {
+    "pass": 34,
+    "of": 34,
+    "error": "",
+    "real": 34
+   },
+   "new/2": {
+    "pass": 26,
+    "of": 26,
+    "error": "",
+    "real": 26
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_result_1d"
+     ],
+     "new/2": [
+      "test_very_small_len_scale_dim1",
+      "test_very_small_wave_number_dim1"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_cdf_equals_integral_of_spectral_density[1]",
+      "test_cdf_equals_integral_of_spectral_density[2]",
+      "test_cdf_equals_integral_of_spectral_density[3]",
+      "test_cdf_scalar_matches_array[1]",
+      "test_cdf_scalar_matches_array[2]"
+     ],
+     "new/1": [
+      "test_second_call_with_new_radius[1]",
+      "test_second_call_with_new_radius[2]",
+      "test_second_call_with_new_radius[3]"
+     ],
+     "new/2": [
+      "test_second_call_with_new_input[1]",
+      "test_second_call_with_new_input[2]",
+      "test_second_call_with_new_input[3]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.models.HyperSpherical.cor",
+  "sets": {
+   "old/1": {
+    "pass": 33,
+    "of": 33,
+    "error": "",
+    "real": 33
+   },
+   "old/2": {
+    "pass": 41,
+    "of": 41,
+    "error": "",
+    "real": 41
+   },
+   "new/1": {
+    "pass": 26,
+    "of": 26,
+    "error": "",
+    "real": 26
+   },
+   "new/2": {
+    "pass": 25,
+    "of": 25,
+    "error": "",
+    "real": 25
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_cor_matches_integral_representation[10]",
+      "test_cor_matches_integral_representation[8]"
+     ],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_input"
+     ],
+     "new/2": [
+      "test_second_call_with_new_distance"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.plot.plot_cov_yadrenko",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_curve_spans_requested_range",
+      "test_plot_without_given_figure_or_axes",
+      "test_value_at_zero_distance_is_variance[model0]",
+      "test_value_at_zero_distance_is_variance[model1]",
+      "test_value_at_zero_distance_is_variance[model2]"
+     ],
+     "old/2": [
+      "test_creates_plot_without_figure_or_axes",
+      "test_curve_spans_requested_range",
+      "test_curve_starts_at_variance_for_zero_distance",
+      "test_draws_on_given_figure",
+      "test_second_call_adds_curve_to_same_axes"
+     ],
+     "new/1": [
+      "test_default_x_min_is_zero",
+      "test_exponential_values_on_unit_sphere",
+      "test_second_call_reflects_changed_model",
+      "test_second_call_reflects_changed_range"
+     ],
+     "new/2": [
+      "test_custom_x_range",
+      "test_default_x_min_is_zero_and_curve_starts_at_variance",
+      "test_second_call_after_changing_len_scale",
+      "test_second_call_after_changing_variance",
+      "test_very_small_and_very_large_variance[1000000000000.0]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "gstools.covmodel.tools.default_arg_from_bounds",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 22,
+    "of": 22,
+    "error": "",
+    "real": 22
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [
+      "test_default_lies_within_finite_bounds[1e-09-2e-09]"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_bounds[-3e-12--1e-12]",
+      "test_very_small_bounds[1e-12-3e-12]"
+     ],
+     "new/2": [
+      "test_very_small_bounds",
+      "test_very_small_negative_bounds"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [
+      "test_default_lies_within_finite_bounds[100000000.0-1000000000.0]"
+     ],
+     "old/2": [
+      "test_default_lies_within_finite_bounds[100000000.0-200000000.0]"
+     ],
+     "new/1": [
+      "test_very_large_bounds[-3000000000000.0--1000000000000.0]",
+      "test_very_large_bounds[-inf--1000000000000.0]",
+      "test_very_large_bounds[1000000000000.0-3000000000000.0]",
+      "test_very_large_bounds[1000000000000.0-inf]"
+     ],
+     "new/2": [
+      "test_very_large_bounds",
+      "test_very_large_negative_bounds"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.tools.rad_fac",
+  "sets": {
+   "old/1": {
+    "pass": 29,
+    "of": 30,
+    "error": "",
+    "real": 29
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 18,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/2": {
+    "pass": 21,
+    "of": 21,
+    "error": "",
+    "real": 21
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_radius[2-6.283185307179586e-12]",
+      "test_very_small_radius[3-1.2566370614359172e-23]",
+      "test_very_small_radius[4-1.9739208802178714e-35]"
+     ],
+     "new/2": [
+      "test_very_small_radius[2-6.283185307179586e-12]",
+      "test_very_small_radius[3-1.2566370614359172e-23]",
+      "test_very_small_radius[4-1.9739208802178714e-35]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_higher_dims_match_hypersphere_surface[10]"
+     ],
+     "new/1": [
+      "test_very_large_radius[2-6283185307179.586]",
+      "test_very_large_radius[3-1.2566370614359171e+25]",
+      "test_very_large_radius[4-1.9739208802178717e+37]"
+     ],
+     "new/2": [
+      "test_very_large_radius[2-6283185307179.586]",
+      "test_very_large_radius[3-1.2566370614359171e+25]",
+      "test_very_large_radius[4-1.9739208802178717e+37]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_gaussian_integral[2]",
+      "test_gaussian_integral[3]",
+      "test_gaussian_integral[4]",
+      "test_gaussian_integral[5]",
+      "test_gaussian_integral[6]"
+     ],
+     "old/2": [
+      "test_integrates_gaussian_over_space[2]",
+      "test_integrates_gaussian_over_space[3]",
+      "test_integrates_gaussian_over_space[4]",
+      "test_integrates_gaussian_over_space[5]",
+      "test_output_shape_matches_radii[2]"
+     ],
+     "new/1": [
+      "test_second_call_after_changing_radius_in_place",
+      "test_second_call_with_new_dim",
+      "test_two_dimensional_radius_array",
+      "test_very_large_radius[2-6283185307179.586]",
+      "test_very_large_radius[3-1.2566370614359171e+25]"
+     ],
+     "new/2": [
+      "test_integrates_gaussian_over_full_space[2-2.0]",
+      "test_integrates_gaussian_over_full_space[3-2.0]",
+      "test_integrates_gaussian_over_full_space[4-2.0]",
+      "test_second_call_with_changed_dim",
+      "test_second_call_with_changed_radii"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.tpl_models.TPLCovModel.len_low_rescaled",
+  "sets": {
+   "old/1": {
+    "pass": 60,
+    "of": 60,
+    "error": "",
+    "real": 60
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_len_low_rescaled_very_small",
+      "test_len_low_rescaled_very_small_from_large_rescale"
+     ],
+     "new/2": [
+      "test_len_low_rescaled_very_large_rescale",
+      "test_len_low_rescaled_very_small_length"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_len_low_rescaled_very_large",
+      "test_len_low_rescaled_very_large_from_small_rescale"
+     ],
+     "new/2": [
+      "test_len_low_rescaled_very_large_length",
+      "test_len_low_rescaled_very_small_rescale"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_len_low_rescaled_follows_changed_len_low[TPLExponential]",
+      "test_len_low_rescaled_follows_changed_len_low[TPLGaussian]",
+      "test_len_low_rescaled_follows_changed_len_low[TPLStable]"
+     ],
+     "old/2": [
+      "test_len_low_rescaled_follows_changed_len_low"
+     ],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.tpl_models.TPLSimple.cor",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_result_large_power",
+      "test_very_small_result_moderate_power"
+     ],
+     "new/2": [
+      "test_very_small_result_large_nu",
+      "test_very_small_result_near_support_edge"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_distance"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_nu",
+      "test_second_call_with_new_h"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.covmodel.tpl_models.TPLSimple.default_opt_arg_bounds",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "gstools.field.tools.fmt_mean_norm_trend",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 14,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 24,
+    "of": 24,
+    "error": "",
+    "real": 24
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [],
+  "decimal": false
+ },
+ {
+  "function": "gstools.krige.tools.get_drift_functions",
+  "sets": {
+   "old/1": {
+    "pass": 36,
+    "of": 36,
+    "error": "",
+    "real": 36
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 27,
+    "error": "",
+    "real": 27
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_terms_are_all_monomials_up_to_order[1-2-expected3]",
+      "test_terms_are_all_monomials_up_to_order[1-3-expected4]",
+      "test_terms_are_all_monomials_up_to_order[1-quadratic-expected2]",
+      "test_terms_are_all_monomials_up_to_order[2-2-expected8]",
+      "test_terms_are_all_monomials_up_to_order[2-3-expected9]"
+     ],
+     "old/2": [
+      "test_drift_functions_are_the_polynomial_terms[1-2-table3]",
+      "test_drift_functions_are_the_polynomial_terms[1-quadratic-table2]",
+      "test_drift_functions_are_the_polynomial_terms[2-2-table7]",
+      "test_drift_functions_are_the_polynomial_terms[2-3-table12]",
+      "test_drift_functions_are_the_polynomial_terms[2-quadratic-table6]"
+     ],
+     "new/1": [
+      "test_cubic_2d_from_integer",
+      "test_quadratic_1d",
+      "test_quadratic_2d",
+      "test_quadratic_3d",
+      "test_second_call_with_other_order_and_dim"
+     ],
+     "new/2": [
+      "test_cubic_2d",
+      "test_fourth_order_1d",
+      "test_number_of_non_constant_terms[1-3-3]",
+      "test_number_of_non_constant_terms[2-3-9]",
+      "test_number_of_non_constant_terms[3-3-19]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "gstools.random.rng.RNG.sample_sphere",
+  "sets": {
+   "old/1": {
+    "pass": 40,
+    "of": 40,
+    "error": "",
+    "real": 40
+   },
+   "old/2": {
+    "pass": 41,
+    "of": 41,
+    "error": "",
+    "real": 41
+   },
+   "new/1": {
+    "pass": 38,
+    "of": 38,
+    "error": "",
+    "real": 38
+   },
+   "new/2": {
+    "pass": 39,
+    "of": 39,
+    "error": "",
+    "real": 39
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_follows_new_dim_and_size[1-3]",
+      "test_second_call_follows_new_dim_and_size[2-3]",
+      "test_second_call_follows_new_dim_and_size[3-1]",
+      "test_second_call_follows_new_dim_and_size[3-2]"
+     ],
+     "new/2": [
+      "test_second_call_follows_new_dim_and_size"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.tools.geometric.great_circle_to_chordal",
+  "sets": {
+   "old/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_distance",
+      "test_very_small_radius_and_distance"
+     ],
+     "new/2": [
+      "test_very_small_distance_on_unit_sphere",
+      "test_very_small_radius"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_radius_and_distance"
+     ],
+     "new/2": [
+      "test_very_large_radius"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_custom_radius_known_values[3.141592653589793-2.0-2.8284271247461903]",
+      "test_custom_radius_known_values[3.141592653589793-3.0-3.0]",
+      "test_radius_can_be_passed_positionally"
+     ],
+     "old/2": [
+      "test_known_angles_with_custom_radius[3.141592653589793-3.0-3.0]",
+      "test_radius_can_be_passed_positionally"
+     ],
+     "new/1": [
+      "test_second_call_with_changed_radius",
+      "test_small_distance_on_very_large_sphere"
+     ],
+     "new/2": [
+      "test_custom_radius[3.141592653589793-2.0-2.8284271247461903]",
+      "test_radius_passed_positionally",
+      "test_second_call_with_changed_radius",
+      "test_small_distance_on_very_large_sphere"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.tools.special.inc_gamma_low",
+  "sets": {
+   "old/1": {
+    "pass": 26,
+    "of": 26,
+    "error": "",
+    "real": 26
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 28,
+    "error": "",
+    "real": 28
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 15,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 23,
+    "of": 24,
+    "error": "",
+    "real": 23
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [
+      "test_matches_series_expansion_of_integral[10.0]",
+      "test_matches_series_expansion_of_integral[5.5]",
+      "test_small_x_keeps_relative_accuracy"
+     ],
+     "old/2": [
+      "test_general_exponent_matches_series[4.2]",
+      "test_general_exponent_matches_series[7.0]",
+      "test_small_x_leading_behaviour[1.0]",
+      "test_small_x_leading_behaviour[2.0]",
+      "test_small_x_leading_behaviour[3.5]"
+     ],
+     "new/1": [
+      "test_tiny_x_s_one_gives_tiny_result",
+      "test_tiny_x_s_three_gives_very_tiny_result"
+     ],
+     "new/2": [
+      "test_tiny_x_gives_tiny_result[1.0-1e-12-1e-12]",
+      "test_tiny_x_gives_tiny_result[2.0-1e-12-5e-25]",
+      "test_tiny_x_gives_tiny_result[2.5-1e-12-4e-31]",
+      "test_tiny_x_gives_tiny_result[3.0-1e-10-3.3333333333333338e-31]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_large_s_gives_large_result"
+     ],
+     "new/2": [
+      "test_huge_x_gives_complete_gamma[15.0-87178291200.0]",
+      "test_huge_x_gives_complete_gamma[20.0-1.21645100408832e+17]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_large_x_approaches_complete_gamma[0.5]",
+      "test_large_x_approaches_complete_gamma[1.0]",
+      "test_large_x_approaches_complete_gamma[2.5]",
+      "test_large_x_approaches_complete_gamma[6.0]",
+      "test_matches_series_expansion_of_integral[1.0]"
+     ],
+     "old/2": [
+      "test_large_x_approaches_complete_gamma[0.5]",
+      "test_large_x_approaches_complete_gamma[1.0]",
+      "test_large_x_approaches_complete_gamma[2.5]",
+      "test_large_x_approaches_complete_gamma[5.0]",
+      "test_recurrence_relation[1.0]"
+     ],
+     "new/1": [
+      "test_huge_x_reaches_complete_gamma",
+      "test_second_call_with_array_changed_in_place",
+      "test_second_call_with_changed_s",
+      "test_shape_of_two_dimensional_input_is_kept",
+      "test_tiny_x_s_half"
+     ],
+     "new/2": [
+      "test_huge_x_gives_complete_gamma[0.5-1.772453850905516]",
+      "test_huge_x_gives_complete_gamma[1.0-1.0]",
+      "test_keeps_array_shape",
+      "test_s_five_halves_matches_recurrence[1.0]",
+      "test_s_five_halves_matches_recurrence[4.0]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.tools.special.tpl_gau_spec_dens",
+  "sets": {
+   "old/1": {
+    "pass": 43,
+    "of": 52,
+    "error": "",
+    "real": 43
+   },
+   "old/2": {
+    "pass": 72,
+    "of": 72,
+    "error": "",
+    "real": 72
+   },
+   "new/1": {
+    "pass": 25,
+    "of": 26,
+    "error": "",
+    "real": 25
+   },
+   "new/2": {
+    "pass": 29,
+    "of": 33,
+    "error": "",
+    "real": 29
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [
+      "test_density_with_lower_truncation_integrates_to_one[3]",
+      "test_lower_truncation_removes_power_law_tail[1]",
+      "test_lower_truncation_removes_power_law_tail[2]",
+      "test_lower_truncation_removes_power_law_tail[3]"
+     ],
+     "old/2": [
+      "test_power_law_tail_without_lower_truncation[3-0.2]",
+      "test_power_law_tail_without_lower_truncation[3-0.5]",
+      "test_power_law_tail_without_lower_truncation[3-0.8]"
+     ],
+     "new/1": [
+      "test_large_wave_number_power_law_tail",
+      "test_tiny_length_scale_gives_tiny_density"
+     ],
+     "new/2": [
+      "test_very_large_wave_number",
+      "test_very_small_result_from_small_length"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_change_of_units_with_lower_truncation[1000000000000.0]",
+      "test_huge_length_scale_gives_huge_density"
+     ],
+     "new/2": [
+      "test_truncated_density_unit_change[100000000000.0]",
+      "test_very_large_result_from_large_length"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_density_integrates_to_one[0.25-3]",
+      "test_density_integrates_to_one[0.5-3]",
+      "test_density_with_lower_truncation_integrates_to_one[3]",
+      "test_high_wavenumber_power_law_follows_hurst[2-0.5-0.125]",
+      "test_high_wavenumber_power_law_follows_hurst[3-0.25-0.08838834764831845]"
+     ],
+     "old/2": [
+      "test_density_decreases_with_k[1-0.0]",
+      "test_density_decreases_with_k[1-0.5]",
+      "test_density_decreases_with_k[2-0.0]",
+      "test_density_decreases_with_k[2-0.5]",
+      "test_density_decreases_with_k[3-0.0]"
+     ],
+     "new/1": [
+      "test_change_of_units_with_lower_truncation[1000000000000.0]",
+      "test_dim2_half_hurst",
+      "test_dim3_half_hurst",
+      "test_general_hurst_against_integral[0.25-2]",
+      "test_general_hurst_against_integral[0.25-3]"
+     ],
+     "new/2": [
+      "test_dim3_hurst_half",
+      "test_general_hurst_against_quadrature[0.2-1]",
+      "test_general_hurst_against_quadrature[0.2-2]",
+      "test_general_hurst_against_quadrature[0.2-3]",
+      "test_general_hurst_against_quadrature[0.7-1]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.transform.array.array_to_arcsin",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_bounds",
+      "test_very_small_values_default_bounds"
+     ],
+     "new/2": [
+      "test_scaled_units_default_bounds[1e-12]",
+      "test_very_small_bounds"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_bounds",
+      "test_very_large_values_default_bounds"
+     ],
+     "new/2": [
+      "test_scaled_units_default_bounds[1000000000000.0]",
+      "test_very_large_bounds"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_explicit_bounds_are_reached_in_the_tails"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_changed_bounds",
+      "test_second_call_with_changed_mean_and_variance",
+      "test_very_large_bounds",
+      "test_very_small_bounds"
+     ],
+     "new/2": [
+      "test_second_call_after_field_modified_in_place",
+      "test_second_call_with_changed_bounds",
+      "test_second_call_with_changed_variance",
+      "test_very_large_bounds",
+      "test_very_small_bounds"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "gstools.transform.array.array_to_uniform",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_result"
+     ],
+     "new/2": [
+      "test_very_small_output_range"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_result"
+     ],
+     "new/2": [
+      "test_very_large_output_range"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_result_lies_within_bounds[-5.0--1.0]",
+      "test_result_lies_within_bounds[100.0-200.0]"
+     ],
+     "new/1": [
+      "test_second_call_with_changed_bounds",
+      "test_second_call_with_changed_variance"
+     ],
+     "new/2": [
+      "test_mean_and_variance_calculated_midpoint_and_symmetry",
+      "test_second_call_with_changed_bounds",
+      "test_second_call_with_changed_mean",
+      "test_second_call_with_changed_variance",
+      "test_very_large_output_range"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ }
+]
