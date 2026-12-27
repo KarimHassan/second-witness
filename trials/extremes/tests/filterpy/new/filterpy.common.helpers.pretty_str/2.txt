@@ -1,0 +1,10 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.common.helpers.pretty_str/2.py)
+checked: libs/filterpy/filterpy/common/helpers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the first example calls `pprint('cov', ...)`, I would expect `print(pretty_str('cov', ...))`, because the function documented is `pretty_str`, which generates a string.
+  - the text says it "Optionally transposes column vectors", I would expect either a parameter controlling this or "Transposes", because the signature has only `label` and `arr`.
+  - the text says "any time convertible by `str(arr)`", I would expect "any type", because it refers to the type of the input.
+
+The author said this is not settled by what it was given:
+  - a 1x1 array is both a column and a row vector; should it be printed with `.T` or without?

@@ -1,0 +1,31 @@
+7 agree, 7 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.update_steadystate/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_docstring_univariate_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_scalar_floats_return_float
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_with_measurement_function
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_negative_residual
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_zero_gain_keeps_state
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_unit_gain_takes_measurement
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_default_H_with_matching_dimensions
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as (dim_x, dim_x), I would expect (dim_z, dim_x), because H maps the state into measurement space.
+  - the example "update_steadystate(x, P, z, H)" passes P and omits K, I would expect "update_steadystate(x, z, K, H)", matching the signature.
+  - the text says floats are returned "for x, P", I would expect only x, because the function takes no P and documents only x as its return.
+
+The author said this is not settled by what it was given:
+  - H omitted when dim_x differs from dim_z (e.g. dim_x=2, dim_z=1): should the scalar 1 be broadcast across the state, or is H required?

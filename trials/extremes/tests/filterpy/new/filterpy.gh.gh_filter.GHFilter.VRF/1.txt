@@ -1,0 +1,8 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHFilter.VRF/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - VRF docstring describes x, dx and ddx and gives a ddx equation, expected only x and dx, because a g-h filter has no second derivative and Returns lists two values.
+  - VRF denominators are written as sigma^2_x, expected the measurement noise variance to be named explicitly, because sigma^2_x reads as the variance of the state itself.
+  - class docstring says x[1] and x[2] hold derivatives and refers to "order", expected derivatives in dx only, because dx is a separate parameter and the array example treats x elements as independent variables.
+  - class example `f.update(array([2,4])` is missing a closing parenthesis, expected `f.update(array([2,4]))`, because it is a syntax error as written.

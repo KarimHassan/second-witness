@@ -1,0 +1,8 @@
+33 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.timeresp.forced_response/1.py)
+checked: libs/control/control/timeresp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - with timepts None, "len(inputs)" time steps are simulated; expected the length of the time axis (inputs.shape[-1], or shape[0] if transposed), since len of a 2D (inputs, time) array is the number of inputs.
+
+The author said this is not settled by what it was given:
+  - for a discrete system with timepts coarser than dt and interpolate=False, is the input at the intermediate samples linearly interpolated or held?

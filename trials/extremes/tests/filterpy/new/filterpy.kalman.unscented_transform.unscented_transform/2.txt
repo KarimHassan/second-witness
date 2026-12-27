@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.unscented_transform.unscented_transform/2.py)
+checked: libs/filterpy/filterpy/kalman/unscented_transform.py
+
+The author thinks this is stated wrongly. Check it first:
+  - sigmas is "of size (n, 2n+1)", I would expect (2n+1, n), because the mean_fn example takes sigmas[i] as one state vector weighted by Wm[i].
+  - "359-1 degreees is 2, not 358", I would expect 359 - 1 to wrap to -2, because 359 degrees is -1 degree and -1 - 1 = -2.
+  - the residual_fn example returns only the scalar wrapped a[0]-b[0], I would expect a residual vector of the state's size, because x and y are stated to be state vectors and the covariance needs every component.

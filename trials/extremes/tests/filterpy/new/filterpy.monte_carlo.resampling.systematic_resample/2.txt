@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.monte_carlo.resampling.systematic_resample/2.py)
+checked: libs/filterpy/filterpy/monte_carlo/resampling.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary says "systemic resampling", I would expect "systematic resampling", because that is the name of the method and of the function.
+
+The author said this is not settled by what it was given:
+  - normalisation of weights; must they sum to 1, or should the function accept unnormalised weights and normalise them itself?

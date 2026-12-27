@@ -1,0 +1,10 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother/1.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the residual example sets "y = 2*np.pi" when y < -np.pi; expected "y += 2*np.pi", since assignment discards the difference.
+  - the class is described as "Cubuture Kalman filter (UKF)"; expected "Cubature Kalman filter (CKF)", since the UKF is a different filter.
+
+The author said this is not settled by what it was given:
+  - per-step indexing of Qs and dts; does element k or element k+1 govern the transition from step k to k+1?
+  - the gain returned for the final step, which has no successor; should K[n-1] be zero or something else?

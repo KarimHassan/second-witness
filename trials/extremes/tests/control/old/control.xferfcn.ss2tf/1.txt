@@ -1,0 +1,21 @@
+17 agree, 4 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.ss2tf/1.py)
+checked: libs/control/control/xferfcn.py
+
+  test_string_matrices
+    ValueError: could not convert string to float: '-1, -2; 3, -4'
+
+  test_discrete_time_system_keeps_timebase
+    ZeroDivisionError: float division by zero
+
+  test_names_accepted_with_matrix_form
+    AssertionError: assert ['u[0]'] == ['a']
+
+  test_generic_name_for_converted_system
+    AssertionError: assert None
+    None = <function fullmatch at 0x10144f6a0>('sys\\[\\d+\\]',  ... me='original$converted', outputs=1, inputs=1).name
+
+The author thinks this is stated wrongly. Check it first:
+  - the four-matrix form says "For details see: `tf`", I would expect a reference to `ss`, because A, B, C, D are state-space matrices whose format `tf` does not describe.
+
+The author said this is not settled by what it was given:
+  - uncontrollable or unobservable modes can be cancelled or kept as common factors; should the returned transfer function be a minimal realization?

@@ -1,0 +1,22 @@
+27 agree, 4 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.bode_plot/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_frequency_response_data_input[1e-12]
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+  test_frequency_response_data_input[1.0]
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+  test_frequency_response_data_input[1000000000000.0]
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+  test_omega_limits_in_hz
+    [0]: 0.15915494309189535 (ACTUAL), 1.0 (DESIRED)
+    [1]: 15.915494309189533 (ACTUAL), 100.0 (DESIRED)
+    ACTUAL: array([ 0.159155, 15.915494])
+
+The author thinks this is stated wrongly. Check it first:
+  - `initial_phase` defaults to -180 when wrap_phase is False; a reference of 0 would be expected, since a system with a small positive low-frequency phase (e.g. s+1) would be drawn near -360 degrees.
+
+The author said this is not settled by what it was given:
+  - legacy return values (`plot` given): is the phase in radians or degrees, and do `dB` and `deg` change the returned magnitude and phase?

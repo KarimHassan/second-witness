@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statefbk.lqr/2.py)
+checked: libs/control/control/statefbk.py
+
+1 were skipped, so they say nothing: test_method_slycot
+
+The author said this is not settled by what it was given:
+  - with integral_action=C, is the integrator error C x or -C x (this flips the sign of the integral gains and of the cross terms in S)?

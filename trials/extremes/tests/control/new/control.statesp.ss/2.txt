@@ -1,0 +1,8 @@
+30 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.ss/2.py)
+checked: libs/control/control/statesp.py
+
+  test_string_matrices
+    ValueError: could not convert string to float: '-1 -2; 3 -4'
+
+The author said this is not settled by what it was given:
+  - "states that have no effect on the input/output dynamics" has no precise criterion; should remove_useless_states also remove uncontrollable or unobservable states with nonzero A entries (e.g. A=diag(-1,-2), B=[1,0]), or only structurally disconnected ones?

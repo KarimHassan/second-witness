@@ -1,0 +1,13 @@
+9 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.batch_filter/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_control_input_and_none_control_entry
+    TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+The author thinks this is stated wrongly. Check it first:
+  - a None entry in Bs makes the filter use `self.B`, I would expect a stated default such as no control, because this is a function with no `self`.
+  - the example calls `kf.batch_filter` without x or P and with Qs=None, I would expect `batch_filter(x, P, zs, Fs, Qs, Hs, Rs)` with a list for Qs, because the signature requires these arguments.
+  - the prediction outputs are explained with `means[k,:]` and `covariance[k,:,:]`, I would expect `means_predictions[k,:]` and `covariance_predictions[k,:,:]`, because the former are the post-update outputs.
+
+The author said this is not settled by what it was given:
+  - the control matrix when Bs, or one of its entries, is None but a control input is given: should it be zero, identity or an error?

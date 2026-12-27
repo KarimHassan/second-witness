@@ -1,0 +1,17 @@
+23 agree, 3 disagree (tests saved in trials/extremes/tests/control/old/control.ctrlplot.pole_zero_subplots/1.py)
+checked: libs/control/control/ctrlplot.py
+
+  test_given_figure_used_even_when_not_current
+    assert 1 == 0
+
+  test_equal_scaling_sets_equal_aspect[empty]
+    assert False
+    False = all(<generator object test_equal_scaling_sets_equal_aspect.<locals>.<genexpr> at 0x10bf4c450>)
+
+  test_rcparams_override_is_applied_to_axes
+    assert False
+    False = all(<generator object test_rcparams_override_is_applied_to_axes.<locals>.<genexpr> at 0x10bdc3760>)
+
+The author said this is not settled by what it was given:
+  - the order of list-valued `grid` and `dt` ("columns then rows") could be read as row-major or column-major; does entry 1 go to subplot [0, 1] or [1, 0]?
+  - the effect of `scaling=None` is not described; does it take a configured default, depend on the grid style, or leave Matplotlib's aspect unchanged?

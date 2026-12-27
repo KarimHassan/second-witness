@@ -1,0 +1,10 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.CubatureKalmanFilter.ckf_transform/2.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return is described as the "covariance matrix of the cubature points", I would expect "covariance of the points plus Q", because the cubature Kalman filter adds the noise covariance and Q is otherwise unused.
+  - the second return value is named "variance", I would expect "covariance", because it is described as a covariance matrix.
+
+The author said this is not settled by what it was given:
+  - array layout, is Xs (number of points, dimension) with one point per row, as these tests assume?
+  - mean shape, should the mean be returned as (n,) or as a column (n, 1)?

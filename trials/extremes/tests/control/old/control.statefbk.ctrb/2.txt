@@ -1,0 +1,8 @@
+12 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.statefbk.ctrb/2.py)
+checked: libs/control/control/statefbk.py
+
+  test_string_inputs
+    ValueError: could not convert string to float: '1 2; 3 4'
+
+The author said this is not settled by what it was given:
+  - the docs do not say how a 1-D `B` of length n is read, so should it be treated as a single input column or rejected?

@@ -1,0 +1,13 @@
+14 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.singular_values_response/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_in_hz
+    [0]: 0.1 (ACTUAL), 0.6283185307179586 (DESIRED)
+    [1]: 100.0 (ACTUAL), 628.3185307179587 (DESIRED)
+    ACTUAL: array([  0.1, 100. ])
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns response : FrequencyResponseData" is stated although sysdata may be a list, where I would expect a list of responses, one per system, because one object with a single set of singular values cannot describe several systems.
+
+The author said this is not settled by what it was given:
+  - the order of the singular values among the outputs (these tests sort them); should output 0 always be the largest at each frequency?

@@ -1,0 +1,19 @@
+21 agree, 3 disagree (tests saved in trials/extremes/tests/control/old/control.nichols.nichols_plot/2.py)
+checked: libs/control/control/nichols.py
+
+  test_lines_array_matches_subplot_shape
+    assert (1,) == (1, 1)
+
+  test_rcparams_override_is_used
+    assert 1.5 == 4.5
+
+  test_legend_for_multiple_responses
+    AssertionError: assert False
+    False = isinstance(<matplotlib.legend.Legend object at 0x115 ... .legend + and <class 'numpy.ndarray'> = np.ndarray
+
+The author thinks this is stated wrongly. Check it first:
+  - `label` says "If sysdata is a list", I would expect "If data is a list", because the signature has no `sysdata` parameter.
+
+The author said this is not settled by what it was given:
+  - phase branch: should the plotted phase be wrapped to a particular 360 degree interval or unwrapped, and from which starting value?
+  - `omega` as "list or bounds": how is a two-element input told apart, as two frequencies or as the limits of a range?

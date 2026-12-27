@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.KalmanFilter.alpha/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "f.R = 5" is said to work, then "this must be a 2 dimensional array"; I would expect one rule, since the two statements contradict each other.
+  - compute_log_likelihood is documented as a constructor parameter (default True); I would expect it in __init__(self, dim_x, dim_z), or not documented, since the signature does not accept it.
+
+The author said this is not settled by what it was given:
+  - No formula says how alpha enters the predicted covariance; is it alpha**2 * F P F' + Q, alpha * F P F' + Q, or a form that also scales Q?

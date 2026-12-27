@@ -1,0 +1,8 @@
+11 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.unscented_transform.unscented_transform/1.py)
+checked: libs/filterpy/filterpy/kalman/unscented_transform.py
+
+The author thinks this is stated wrongly. Check it first:
+  - sigmas has size (n, 2n+1), I would expect (2n+1, n), because the state_mean example treats each row sigmas[i] as one state vector weighted by Wm[i].
+  - the residual example returns the scalar wrapped a[0] - b[0], I would expect a vector with one residual per state component, because x and y are said to be state vectors and P needs every component.
+  - "359-1 degrees is 2, not 358", I would expect 359-1 to wrap to -2 (or 1-359 to 2), because 359 degrees lies 2 degrees below 1 degree.
+  - Wm and Wc have size "[# sigmas per dimension]", I would expect one weight per sigma point (2n+1), because each point is weighted once across all dimensions.

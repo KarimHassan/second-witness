@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.critical_damping_parameters/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "k : optimal value for g in the g-h-k filter", I would expect "optimal value for k", because g is already listed as its own return value.
+  - "the last error is scaled by theta, the next to last by theta squared", I would expect scaling by 1, then theta, because the stated weight theta^(t-i) equals 1 at i = t.

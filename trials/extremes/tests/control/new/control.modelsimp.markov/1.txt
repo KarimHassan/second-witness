@@ -1,0 +1,15 @@
+20 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.modelsimp.markov/1.py)
+checked: libs/control/control/modelsimp.py
+
+  test_warns_when_data_shorter_than_m
+    ValueError: could not broadcast input array from shape (1,2) into shape (1,0)
+
+The author thinks this is stated wrongly. Check it first:
+  - "m defaults to len(U)", but I would expect the number of time samples; for a 2D U with time in columns, len(U) is the number of inputs.
+  - the example fits m=3 to tf([1], [1, 0.5], True), but I would expect an FIR system; its C A^k B = (-0.5)^k never vanishes, contrary to the stated assumption.
+  - "If the array is 1D, the system is assumed to be single input" is said of Y, but I would expect "single output", since Y holds outputs.
+  - the text says `YY` is a "1D or 3D array", but I would expect "1D or 2D", as stated for TimeResponseData and for the transpose layout.
+  - reference [1] is dated 2012, but I would expect 1993 for Journal of Guidance, Control, and Dynamics volume 16, issue 2.
+
+The author said this is not settled by what it was given:
+  - the layout of H for several inputs or outputs; is it (outputs, inputs, m), or the blocks [D CB ...] joined side by side?

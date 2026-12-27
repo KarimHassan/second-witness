@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.lti.LTI.damp/2.py)
+checked: libs/control/control/lti.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives no formula for discrete-time systems; are wn and zeta computed from s = ln(z)/dt, and what dt applies when dt=True?

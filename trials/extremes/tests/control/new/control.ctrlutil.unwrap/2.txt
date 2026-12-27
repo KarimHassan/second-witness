@@ -1,0 +1,21 @@
+13 agree, 3 disagree (tests saved in trials/extremes/tests/control/new/control.ctrlutil.unwrap/2.py)
+checked: libs/control/control/ctrlutil.py
+
+  test_integer_array_with_default_period
+    numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+  test_tiny_angles_with_default_period
+    [1]: 3.000177801164682e-12 (ACTUAL), 3e-12 (DESIRED)
+    [2]: 2.0000889005823408e-12 (ACTUAL), 2e-12 (DESIRED)
+    ACTUAL: array([1.000000e-12, 3.000178e-12, 2.000089e-12])
+
+  test_second_call_with_different_period_on_same_array
+    [1]: -10.0 (ACTUAL), 350.0 (DESIRED)
+    ACTUAL: array([ 10., -10.,  20.])
+    DESIRED: array([ 10., 350.,  20.])
+
+The author thinks this is stated wrongly. Check it first:
+  - "jumps of period/2 eliminated", I would expect "jumps larger than period/2 removed by adding multiples of period", since a jump of exactly period/2 is ambiguous and larger jumps are the ones to correct.
+
+The author said this is not settled by what it was given:
+  - The axis for multidimensional input is not stated; should a 2-D array be unwrapped along the last axis, the first axis, or as a flattened sequence?

@@ -1,0 +1,8 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - num_sigmas is described as "Number of sigma points for each variable in the state x", I would expect the total number of sigma points, because the class states 2n+1 for the whole n-dimensional state.
+
+The author said this is not settled by what it was given:
+  - The method does not document the accepted forms of x and P; is a scalar P allowed when n > 1, and if so does it mean a variance on every diagonal element (P*I) or something else?

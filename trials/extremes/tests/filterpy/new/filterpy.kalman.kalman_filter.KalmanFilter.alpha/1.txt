@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.KalmanFilter.alpha/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `compute_log_likelihood : bool (default = True)` is listed as a parameter, but I would expect it to be absent or in the signature, because `__init__(self, dim_x, dim_z)` does not accept it.
+  - the example says `f.R = 5` may be used and then "Note that this must be a 2 dimensional array"; I would expect one rule, because a scalar is not a 2 dimensional array.
+
+The author said this is not settled by what it was given:
+  - the alpha documentation gives no formula; does alpha or alpha squared multiply F P F' in the prior covariance, as the cited Dan Simon formulation should be stated here?

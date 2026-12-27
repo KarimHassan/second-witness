@@ -1,0 +1,5 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.stats.stats.covariance_ellipse/2.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author said this is not settled by what it was given:
+  - which axis is "width", and should width_radius always be the major axis (angle pointing along it), or may it be the smaller one?

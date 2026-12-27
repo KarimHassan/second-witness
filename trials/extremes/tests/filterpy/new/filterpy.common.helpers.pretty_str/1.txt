@@ -1,0 +1,13 @@
+17 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.common.helpers.pretty_str/1.py)
+checked: libs/filterpy/filterpy/common/helpers.py
+
+  test_list_uses_str
+    AssertionError: assert 'x[0] = 1\nx[1] = 2\nx[2] = 3' == 'x = [1, 2, 3]'
+
+The author thinks this is stated wrongly. Check it first:
+  - the first example under pretty_str calls pprint, I would expect print(pretty_str(...)), since the documented function returns a string.
+  - "Optionally transposes column vectors", but the signature has no option for it, so I would expect the text to say column vectors are always transposed or to name the option.
+  - "arr can be any time convertible by str(arr)", I would expect "any type", since it refers to the kind of object.
+
+The author said this is not settled by what it was given:
+  - a column vector too long for NumPy's line width may wrap; should it still be forced onto one line, and if not, how should the wrapped lines and ".T" be laid out?

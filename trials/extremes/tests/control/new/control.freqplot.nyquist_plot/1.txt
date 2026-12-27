@@ -1,0 +1,49 @@
+5 agree, 9 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.nyquist_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_primary_and_mirror_curves_follow_frequency_response[1.0-20]
+    ACTUAL: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j, 0.8-0.4j])
+    DESIRED: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j])
+
+  test_primary_and_mirror_curves_follow_frequency_response[1e-12-20]
+    ACTUAL: array([2.e-13-4.e-13j, 5.e-13-5.e-13j, 8.e-13-4.e-13j, 8.e-13-4.e-13j])
+    DESIRED: array([2.e-13-4.e-13j, 5.e-13-5.e-13j, 8.e-13-4.e-13j])
+
+  test_primary_and_mirror_curves_follow_frequency_response[1000000000000.0-10000000000000.0]
+    ACTUAL: array([2.e+11-4.e+11j, 5.e+11-5.e+11j, 8.e+11-4.e+11j, 8.e+11-4.e+11j])
+    DESIRED: array([2.e+11-4.e+11j, 5.e+11-5.e+11j, 8.e+11-4.e+11j])
+
+  test_time_units_do_not_change_curve[1e-12]
+    ACTUAL: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j, 0.8-0.4j])
+    DESIRED: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j])
+
+  test_time_units_do_not_change_curve[1000000000000.0]
+    ACTUAL: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j, 0.8-0.4j])
+    DESIRED: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j])
+
+  test_discrete_time_uses_unit_circle_mapping
+    ACTUAL: array([0.056788-1.185675j, 1.013869-1.287334j, 1.941225-0.39151j ,
+    DESIRED: array([0.056788-1.185675j, 1.013869-1.287334j, 1.941225-0.39151j ])
+
+  test_second_call_with_new_frequencies
+    ACTUAL: array([0.02    -0.14j    , 0.058824-0.235294j, 0.1     -0.3j     ,
+    DESIRED: array([0.02    -0.14j    , 0.058824-0.235294j, 0.1     -0.3j     ])
+
+  test_response_data_input_gives_same_curve
+    ACTUAL: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j, 0.8-0.4j])
+    DESIRED: array([0.2-0.4j, 0.5-0.5j, 0.8-0.4j])
+
+  test_large_curve_is_restricted_and_second_call_raises_limit
+    [0]: 35.057632975351865 (ACTUAL), 50 (DESIRED)
+    [1]: 35.057683441535744 (ACTUAL), 50 (DESIRED)
+    [2]: 35.057736290533455 (ACTUAL), 50 (DESIRED)
+
+The author thinks this is stated wrongly. Check it first:
+  - `mt_circles` is described as sensitivity and `ms_circles` as complementary sensitivity, I would expect the reverse, since M_s is the sensitivity peak and M_t the complementary sensitivity peak.
+  - `plot` is said to make the function return (counts, contours), I would expect contours only when `return_contour` is True, since `return_contour` is documented as the switch for returning the contour.
+  - `blend_fraction` is said to start rescaling at that fraction of `max_curve_magnitude` (0.15*20 = 3), I would expect it to start at (1 - 0.15)*20 = 17, since only large portions need rescaling.
+  - `primary_style` default is said to come from `config.defaults['nyquist.mirror_style']`, I would expect `nyquist.primary_style`, since the mirror setting holds different styles.
+  - `max_curve_offset` is said to be set by `config.defaults['nyquist.max_curve_magnitude']`, I would expect `nyquist.max_curve_offset`, since the former is the magnitude limit itself.
+
+The author said this is not settled by what it was given:
+  - the sign of the encirclement count, is a clockwise encirclement of -1 counted as positive or negative?

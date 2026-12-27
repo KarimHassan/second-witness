@@ -1,0 +1,252 @@
+{
+ "1": {
+  "test_x_has_documented_shape": "unstated"
+ },
+ "2": {
+  "test_list_uses_str": "unstated"
+ },
+ "3": {
+  "test_none_control_input_means_zero": "documentation"
+ },
+ "4": {
+  "test_vrf_prediction_matches_impulse_response_for_other_time_steps": "documentation",
+  "test_vrf_prediction_matches_impulse_response_of_filter": "documentation",
+  "test_vrf_prediction_matches_variance_of_simulated_noise": "documentation"
+ },
+ "5": {
+  "test_documented_univariate_example": "documentation",
+  "test_second_call_with_changed_H": "documentation",
+  "test_univariate_default_H": "documentation",
+  "test_univariate_extreme_units": "documentation",
+  "test_univariate_return_all": "documentation"
+ },
+ "6": {
+  "test_general_gains_with_extreme_time_step": "documentation",
+  "test_matches_steady_state_variance": "documentation",
+  "test_second_call_after_changing_dt": "documentation",
+  "test_second_call_after_changing_one_gain": "documentation",
+  "test_second_call_after_update": "documentation",
+  "test_second_call_returns_same_result": "documentation",
+  "test_three_point_filter_non_unit_time_step": "documentation",
+  "test_three_point_filter_unit_time_step": "documentation",
+  "test_three_point_filter_very_large_time_step_gives_very_small_vrf": "documentation",
+  "test_three_point_filter_very_small_time_step_gives_very_large_vrf": "documentation",
+  "test_vrf_does_not_depend_on_units_of_state": "documentation"
+ },
+ "7": {
+  "test_complex_diagonal": "documentation"
+ },
+ "8": {
+  "test_control_input_and_none_control_entry": "documentation"
+ },
+ "9": {
+  "test_extra_kwargs_reach_plot_surface": "documentation"
+ },
+ "10": {
+  "test_measurement_is_stored": "unstated"
+ },
+ "11": {
+  "test_default_H_with_matching_dimensions": "documentation",
+  "test_default_return_is_only_x_and_P": "documentation",
+  "test_documented_univariate_example": "documentation",
+  "test_univariate_default_H_is_one": "documentation",
+  "test_univariate_posterior": "documentation",
+  "test_univariate_return_all": "documentation",
+  "test_univariate_returns_floats": "documentation"
+ },
+ "12": {
+  "test_multivariate_default_H": "unstated",
+  "test_return_all_false_returns_only_x_and_P": "documentation",
+  "test_univariate_default_H_is_one": "documentation",
+  "test_univariate_documented_example": "documentation",
+  "test_univariate_floats_return_floats": "documentation",
+  "test_univariate_return_all": "documentation"
+ },
+ "13": {
+  "test_omitted_control_with_control_matrix_set": "documentation"
+ },
+ "14": {
+  "test_extra_kwargs_reach_plot_surface": "documentation"
+ },
+ "15": {
+  "test_moving_object_first_measurement": "unstated",
+  "test_moving_object_very_small_units": "unstated",
+  "test_negative_position_gives_positive_range": "unstated",
+  "test_negative_velocity_moves_position_backwards": "unstated",
+  "test_object_overhead_range_equals_altitude": "unstated",
+  "test_second_call_on_stationary_object_is_unchanged": "unstated",
+  "test_stationary_object_gives_slant_range": "unstated",
+  "test_successive_calls_advance_by_vel_times_dt": "unstated",
+  "test_very_small_distances": "unstated"
+ },
+ "16": {
+  "test_default_H_with_matching_dimensions": "documentation",
+  "test_docstring_univariate_example": "documentation",
+  "test_scalar_floats_return_float": "documentation",
+  "test_scalar_negative_residual": "documentation",
+  "test_scalar_unit_gain_takes_measurement": "documentation",
+  "test_scalar_with_measurement_function": "documentation",
+  "test_scalar_zero_gain_keeps_state": "documentation"
+ },
+ "17": {
+  "test_vrf_scales_with_time_step_according_to_units": "documentation",
+  "test_vrf_values_are_finite_and_nonnegative": "documentation",
+  "test_vrf_x_approaches_exponential_smoother_as_h_vanishes": "documentation"
+ },
+ "18": {
+  "test_all_missing_accumulates_process_noise": "documentation",
+  "test_custom_UT_with_documented_signature": "documentation",
+  "test_default_dt_is_filter_dt": "documentation",
+  "test_list_of_dts": "documentation",
+  "test_nonlinear_process_moments": "documentation",
+  "test_scalar_dts": "documentation"
+ },
+ "19": {
+  "test_multivariate_default_H": "documentation",
+  "test_second_call_without_H_after_call_with_H": "documentation",
+  "test_univariate_docstring_example": "documentation",
+  "test_univariate_extreme_scale": "documentation",
+  "test_univariate_floats_return_float": "documentation",
+  "test_univariate_negative_innovation": "documentation",
+  "test_univariate_with_scalar_H": "documentation"
+ },
+ "20": {
+  "test_vrf_prediction_matches_definition_for_ghk_gains": "documentation",
+  "test_vrf_prediction_matches_definition_for_non_unit_dt": "documentation"
+ },
+ "21": {
+  "test_deadbeat_gains_match_three_point_quadratic": "documentation",
+  "test_dx_vrf_matches_definition_critically_damped": "documentation",
+  "test_vrf_does_not_depend_on_initial_state": "documentation",
+  "test_vrf_matches_definition_general_gains": "documentation",
+  "test_vrf_with_array_state": "documentation",
+  "test_x_vrf_matches_definition_critically_damped": "documentation"
+ },
+ "22": {
+  "test_omitted_control_with_two_control_inputs": "documentation"
+ },
+ "23": {
+  "test_extra_kwargs_reach_plot_surface": "documentation"
+ },
+ "24": {
+  "test_approaching_object_range_falls_then_rises": "unstated",
+  "test_negative_position_gives_positive_range": "unstated",
+  "test_object_directly_overhead_range_equals_altitude": "unstated",
+  "test_receding_object_advances_by_vel_times_dt": "unstated",
+  "test_stationary_object_slant_range_is_hypotenuse": "unstated",
+  "test_step_length_scales_with_dt": "unstated"
+ },
+ "25": {
+  "test_predictions_and_measurement_are_stored": "unstated",
+  "test_second_call_with_new_measurement": "unstated"
+ },
+ "26": {
+  "test_changing_process_error_on_second_call_adds_noise": "unstated",
+  "test_default_position_velocity_and_altitude": "unstated",
+  "test_each_call_advances_position_by_velocity_times_dt": "unstated",
+  "test_moving_object_at_extreme_scales": "unstated",
+  "test_negative_velocity_moves_object_back": "unstated",
+  "test_slant_range_of_stationary_object": "unstated",
+  "test_stationary_object_without_noise_keeps_same_range": "unstated",
+  "test_very_small_distances": "unstated"
+ },
+ "27": {
+  "test_x_has_documented_shape": "documentation"
+ },
+ "28": {
+  "test_x_has_documented_shape": "documentation"
+ },
+ "29": {
+  "test_docstring_univariate_example": "documentation",
+  "test_multivariate_default_H": "documentation",
+  "test_scalar_default_H": "documentation",
+  "test_scalar_extreme_scale": "documentation",
+  "test_scalar_negative_innovation": "documentation",
+  "test_scalar_with_H": "documentation",
+  "test_state_and_measurement_in_different_units": "documentation"
+ },
+ "30": null,
+ "31": {
+  "test_control_input_and_none_u_is_zero": "documentation"
+ },
+ "32": {
+  "test_array_documented_example": "documentation"
+ },
+ "33": {
+  "test_predictions_residual_and_measurement_are_recorded": "unstated"
+ },
+ "34": {
+  "test_docstring_univariate_example": "documentation",
+  "test_float_inputs_return_floats": "documentation",
+  "test_scalar_with_non_unit_H_return_all": "documentation",
+  "test_scalar_extreme_units": "documentation"
+ },
+ "35": {
+  "test_returns_state_vector_with_shape_of_x": "documentation"
+ },
+ "36": {
+  "test_non_unit_time_step_predictions_and_measurement": "unstated",
+  "test_second_call_with_new_measurement_matches_new_object": "unstated"
+ },
+ "37": {
+  "test_estimate_has_documented_shape": "unstated"
+ },
+ "38": {
+  "test_general_gains_match_steady_state_variance": "documentation",
+  "test_second_call_after_changing_dt": "documentation",
+  "test_second_call_after_changing_gains": "documentation",
+  "test_three_point_gains_non_unit_dt": "documentation",
+  "test_three_point_gains_unit_dt": "documentation",
+  "test_very_large_dt_gives_very_small_derivative_vrfs": "documentation",
+  "test_very_small_dt_gives_very_large_derivative_vrfs": "documentation",
+  "test_vrf_does_not_depend_on_filter_state": "documentation",
+  "test_vrf_matches_impulse_response_of_update": "documentation"
+ },
+ "39": {
+  "test_all_floats_return_float": "documentation",
+  "test_docstring_univariate_example": "documentation",
+  "test_multidimensional_default_H": "documentation",
+  "test_scalar_default_H": "documentation",
+  "test_scalar_explicit_H": "documentation",
+  "test_zero_residual_leaves_state_unchanged": "documentation"
+ },
+ "40": {
+  "test_custom_UT_with_documented_signature": "documentation",
+  "test_missing_first_measurement": "documentation",
+  "test_scalar_dts": "documentation"
+ },
+ "41": {
+  "test_control_input_and_none_control_means_zero": "documentation"
+ },
+ "42": {
+  "test_prediction_does_not_alter_filter_state": "documentation"
+ },
+ "43": {
+  "test_all_missing_measurements_only_predict_and_add_q": "documentation",
+  "test_dts_list_is_passed_to_predict": "documentation",
+  "test_missing_first_measurement_keeps_prior": "documentation",
+  "test_scalar_dts_applies_to_every_epoch": "documentation"
+ },
+ "44": {
+  "test_omitted_control_with_control_matrix_adds_nothing": "documentation"
+ },
+ "45": {
+  "test_default_control_with_square_control_matrix_keeps_1d_shape": "documentation",
+  "test_default_control_with_square_control_matrix_keeps_column_shape": "documentation"
+ },
+ "46": {},
+ "47": {
+  "test_approaching_object_range_decreases": "unstated",
+  "test_default_position_velocity_altitude_track": "unstated",
+  "test_object_directly_overhead_range_equals_altitude": "unstated",
+  "test_stationary_object_gives_hypotenuse": "unstated",
+  "test_stationary_object_range_stays_constant_without_noise": "unstated",
+  "test_time_step_scales_distance_travelled": "unstated"
+ },
+ "48": {
+  "test_omitted_control_with_two_control_inputs": "documentation"
+ },
+ "49": {
+  "test_scalar_dts": "documentation"
+ }
+}

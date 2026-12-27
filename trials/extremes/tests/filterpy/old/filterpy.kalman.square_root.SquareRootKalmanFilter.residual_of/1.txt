@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of/1.py)
+checked: libs/filterpy/filterpy/kalman/square_root.py
+
+The author said this is not settled by what it was given:
+  - residual_of does not say which state estimate it uses, and x and x_prior differ after update() or direct assignment to x; should the residual be taken against the current x or the prior?
+  - the shape of z is not stated, and a 1-D z with a column state could give a (dim_z,) residual or broadcast to a matrix; should 1-D z be accepted, and what shape should be returned?

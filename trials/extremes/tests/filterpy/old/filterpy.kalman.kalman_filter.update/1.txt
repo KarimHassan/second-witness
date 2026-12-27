@@ -1,0 +1,31 @@
+8 agree, 7 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.update/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_univariate_posterior
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_returns_floats
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_documented_univariate_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_univariate_default_H_is_one
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_return_all
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_default_return_is_only_x_and_P
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_default_H_with_matching_dimensions
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as numpy.array(dim_x, dim_x), I would expect (dim_z, dim_x), because H maps the state into measurement space and R and z are sized by dim_z.
+  - Returns lists x and P as numpy.array, but the description says all-float inputs return floats for x and P, so the type should read "numpy.array or float".
+  - The example "update(x, P, 1" is cut off, I would expect a complete multivariate call with R (and optionally H) and a closing parenthesis.
+
+The author said this is not settled by what it was given:
+  - A float R with dim_z > 1 could mean R times the identity or R added to every element of S; which is intended?

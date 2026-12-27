@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.KalmanFilter.get_prediction/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class Parameters section lists compute_log_likelihood (default True), but I would expect it to be absent or in the constructor, because the signature shown is __init__(self, dim_x, dim_z).
+  - get_prediction documents u as "default 0", but the signature says u=None; I would expect the text to say that None means zero control.
+
+The author said this is not settled by what it was given:
+  - how alpha enters the predicted covariance in get_prediction; should it be alpha**2 * F P F' + Q, some other scaling, or ignored? Values with alpha != 1 are not tested.
+  - what a scalar Q means; is it q times the identity, or q added to every element of the covariance?

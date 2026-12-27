@@ -1,0 +1,11 @@
+13 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.update/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_predictions_residual_and_measurement_are_recorded
+    assert 0.0 == 3.0 ± 3.0e-06
+
+The author thinks this is stated wrongly. Check it first:
+  - update() lists the residual as a modified member named `residual`, but the class Attributes list calls it `y`; one name should be documented.
+  - `x` is described as holding value, first and second derivative in x[0], x[1], x[2], but I would expect independent tracked variables, since a g-h filter keeps the derivative in `dx` and the array example treats the elements as independent.
+  - the `x` parameter text mentions `x0` and "order > 0", but the constructor has neither an `x0` nor an order argument, and `dx` is passed explicitly.
+  - the example `f.update(array([2,4])` is missing a closing parenthesis and would raise a SyntaxError.

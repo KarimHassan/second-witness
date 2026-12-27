@@ -1,0 +1,15 @@
+9 agree, 2 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHFilter.update/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_non_unit_time_step_predictions_and_measurement
+    ACTUAL: array(0.)
+    DESIRED: array(15.)
+
+  test_second_call_with_new_measurement_matches_new_object
+    ACTUAL: array(0.)
+    DESIRED: array(6.)
+
+The author thinks this is stated wrongly. Check it first:
+  - update() lists the modified member `residual`, but the class attributes call the residual `y`; I would expect one name, so neither is tested.
+  - the class text says x[1] and x[2] hold derivatives and refers to "order" and x0, but a g-h filter keeps the derivative in `dx` and has no order or second derivative; this text seems to belong to another filter.
+  - the example `f.update(array([2,4])` is missing a closing parenthesis; I would expect `f.update(array([2,4]))`.

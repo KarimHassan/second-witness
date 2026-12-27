@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.descfcn.relay_hysteresis_nonlinearity.describing_function/2.py)
+checked: libs/control/control/descfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return type is stated as float, I would expect complex, because a hysteretic relay has a phase lag and FBS2e gives a nonzero imaginary part -4bc/(pi A^2).
+  - c is called the "width of hysteresis region", I would expect "half-width" or "switching threshold", because the region described is -c <= x <= c, whose width is 2c.
+
+The author said this is not settled by what it was given:
+  - for an amplitude 0 < A < c the relay never switches and the FBS2e formula does not apply; should describing_function return nan, zero or something else, or raise an error?

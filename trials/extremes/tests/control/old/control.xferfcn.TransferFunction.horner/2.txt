@@ -1,0 +1,9 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.TransferFunction.horner/2.py)
+checked: libs/control/control/xferfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `horner` is documented to return `complex`, I would expect an array of values ordered (noutputs, ninputs), because a MIMO system has more than one value at each point.
+  - the class docs call `z` the "delay operator", I would expect the forward-shift (advance) operator, because the delay operator is z**-1.
+
+The author said this is not settled by what it was given:
+  - the return shape and accepted form of `x` are not defined; may `x` be a 1D array, and what exact shape is returned for scalar and array inputs, including SISO systems?

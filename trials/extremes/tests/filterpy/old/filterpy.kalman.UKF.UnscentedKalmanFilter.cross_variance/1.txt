@@ -1,0 +1,7 @@
+6 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.UKF.UnscentedKalmanFilter.cross_variance/1.py)
+checked: libs/filterpy/filterpy/kalman/UKF.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "state_add ... Function that subtracts two state vectors", expected "adds", since the same entry says default np.add and it computes x + K@y.
+  - "359-1 degreees is 2, not 358", expected -2, since 359 - 1 = 358 wraps to -2 under the x - y convention.
+  - the residual example returns the scalar a[0] - b[0], expected a vector residual, since the text says x and y are state vectors, not scalars.

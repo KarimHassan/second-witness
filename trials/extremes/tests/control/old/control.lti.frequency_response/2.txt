@@ -1,0 +1,11 @@
+25 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.lti.frequency_response/2.py)
+checked: libs/control/control/lti.py
+
+The author thinks this is stated wrongly. Check it first:
+  - a two-element `omega` list is treated as `omega_limits`, but `omega` is also "a list ... of frequencies"; I would expect two listed frequencies to be evaluated as given, since otherwise a user asking for two points silently gets a whole range.
+  - "SISO and squeeze is not True" gives 1D, but "not SISO or squeeze is False" gives 3D; a SISO system with squeeze=False satisfies both, so the first condition should read "squeeze is not False".
+  - the array is called "3D" while the frequency index exists only "if omega is array_like"; for scalar omega I would expect it to be described as 2D (output, input).
+
+The author said this is not settled by what it was given:
+  - the equivalence with `omega_limits` is stated only for a two-element list; should a two-element tuple or numpy array be read as limits or as two frequencies?
+  - for a SISO system with scalar `omega` and default `squeeze`, should magnitude and phase be a scalar or a length-1 1D array?

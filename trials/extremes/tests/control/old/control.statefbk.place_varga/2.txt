@@ -1,0 +1,38 @@
+0 agree, 10 disagree (tests saved in trials/extremes/tests/control/old/control.statefbk.place_varga/2.py)
+checked: libs/control/control/statefbk.py
+
+  test_documented_example
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_complex_conjugate_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_repeated_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_multi_input_gain_shape_and_eigenvalues
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_fast_continuous_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_time_placement
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_small_discrete_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_alpha_keeps_poles_left_of_alpha
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_alpha_keeps_poles_inside_radius
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_alpha_uses_modulus_not_real_part
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns: Gain such that A - B K has eigenvalues given in p", I would expect an exception for alpha, because eigenvalues that alpha leaves untouched stay in A - B K whether or not they are in p.
+
+The author said this is not settled by what it was given:
+  - the length of p when alpha protects some eigenvalues; should p list only the movable ones or all n, and if it has extra entries, which are used?

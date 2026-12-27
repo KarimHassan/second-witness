@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.stats.stats.covariance_ellipse/1.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author said this is not settled by what it was given:
+  - which axis is "width": should width_radius always be the major semi-axis (with angle pointing along it), or can it be the minor one, for example the x-axis spread when y varies more?

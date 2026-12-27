@@ -1,0 +1,11 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.stats.stats.gaussian/2.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the array example (default normed=True) shows raw densities summing to about 3.6e-05, but `normed` says array output is normalized, so I would expect rescaled values or a default of False.
+  - "All must be scalars" contradicts "x : scalar or array-like" and the array example; I would expect only mean and var to be required to be scalars.
+  - "0.101 denotes 10.1%" treats the result as a probability, but a pdf value is a density that can exceed 1 (about 3.99 at the mean when var=0.01).
+  - the return type is given as "float", but the array example returns an array, so I would expect "float or ndarray".
+
+The author said this is not settled by what it was given:
+  - "normalize" has no definition; should normed=True array output sum to 1, integrate to 1 over x (which needs a spacing), or be left as raw densities?

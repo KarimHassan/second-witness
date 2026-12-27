@@ -1,0 +1,6 @@
+29 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.monte_carlo.resampling.residual_resample/2.py)
+checked: libs/filterpy/filterpy/monte_carlo/resampling.py
+
+The author said this is not settled by what it was given:
+  - the "standard resampling algorithm" for the remainder is not named; should it be multinomial, systematic, stratified or another, since each gives a different joint distribution of counts?
+  - the documentation does not say whether weights must sum to 1; should unnormalised weights be normalised by the function, or is normalising them the caller's job?

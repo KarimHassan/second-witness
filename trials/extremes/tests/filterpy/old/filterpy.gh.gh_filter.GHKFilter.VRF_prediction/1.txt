@@ -1,0 +1,30 @@
+6 agree, 7 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHKFilter.VRF_prediction/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_vrf_prediction_matches_impulse_response_of_filter[0.5-0.2-0.02]
+    assert 0.49425287356321845 == 0.877551020408163 ± 8.8e-07
+
+  test_vrf_prediction_matches_impulse_response_of_filter[0.8-0.5-0.1]
+    assert 1.0683453237410074 == 2.2330827067669174 ± 2.2e-06
+
+  test_vrf_prediction_matches_impulse_response_of_filter[0.5-0.4-0.1]
+    assert 0.5529411764705883 == 3.615384615384617 ± 3.6e-06
+
+  test_vrf_prediction_matches_impulse_response_of_filter[0.2-0.02-0.001]
+    assert 0.10354543320028177 == 0.22397155916708975 ± 2.2e-07
+
+  test_vrf_prediction_matches_impulse_response_for_other_time_steps[0.1]
+    assert 0.49425287356321845 == 0.8775510204081631 ± 8.8e-07
+
+  test_vrf_prediction_matches_impulse_response_for_other_time_steps[2.5]
+    assert 0.49425287356321845 == 0.8775510204081628 ± 8.8e-07
+
+  test_vrf_prediction_matches_variance_of_simulated_noise
+    assert 1.0683453237410074 == 2.225762290387606 ± 0.111288
+
+The author thinks this is stated wrongly. Check it first:
+  - the class says x[1] and x[2] hold the derivatives and refers to "order > 0", I would expect x to hold only the tracked value, because dx and ddx are separate parameters and there is no order parameter.
+  - batch_filter and update say they perform a "g-h filter", I would expect "g-h-k filter", because this class implements the g-h-k filter.
+
+The author said this is not settled by what it was given:
+  - VRF_prediction gives no closed form and the class does not state how k enters the update (the tests take the recursion from update()); is it ddx += 2k*y/dt^2 as in Brookner, or another scaling?

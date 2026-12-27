@@ -1,0 +1,8 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.unscented_transform.unscented_transform/1.py)
+checked: libs/filterpy/filterpy/kalman/unscented_transform.py
+
+The author thinks this is stated wrongly. Check it first:
+  - sigmas is documented as size (n, 2n+1), I would expect (2n+1, n), because the mean_fn example treats each row sigmas[i] as one point weighted by Wm[i].
+  - the residual_fn example returns the scalar a[0] - b[0], I would expect a vector of every state component, because x and y are stated to be state vectors.
+  - "359-1 degrees is 2, not 358" is stated, I would expect 359 - 1 to wrap to -2 (or 1 - 359 to 2), because the sign is reversed and the example code gives -2.
+  - Wm and Wc are sized "# sigmas per dimension", I would expect one weight per sigma point (length 2n+1), because the mean_fn example indexes Wm once per point.

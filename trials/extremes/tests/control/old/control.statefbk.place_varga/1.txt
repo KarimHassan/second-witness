@@ -1,0 +1,56 @@
+0 agree, 16 disagree (tests saved in trials/extremes/tests/control/old/control.statefbk.place_varga/1.py)
+checked: libs/control/control/statefbk.py
+
+  test_documentation_example_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_returns_two_dimensional_gain_for_single_input
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_double_integrator[poles0-expected0]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_double_integrator[poles1-expected1]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_double_integrator[poles2-expected2]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_double_integrator[poles3-expected3]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_time_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_fast_stable_continuous_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_small_modulus_discrete_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_multi_input_places_requested_poles[poles0]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_multi_input_places_requested_poles[poles1]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_multi_input_places_requested_poles[poles2]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_alpha_leaves_eigenvalue_below_alpha
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_continuous_alpha_with_all_eigenvalues_below_gives_zero_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_alpha_leaves_eigenvalue_inside_radius
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_alpha_uses_modulus_not_real_part
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+The author thinks this is stated wrongly. Check it first:
+  - "Returns" says A - B K has the eigenvalues given in p, but I would expect an exception for alpha, because eigenvalues left untouched need not appear in p.
+
+The author said this is not settled by what it was given:
+  - when alpha leaves some eigenvalues untouched, how many values should p contain, and which of them are assigned to the eigenvalues that move?

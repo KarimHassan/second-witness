@@ -1,0 +1,57 @@
+1 agree, 17 disagree (tests saved in trials/extremes/tests/control/old/control.nichols.nichols_grid/2.py)
+checked: libs/control/control/nichols.py
+
+  test_returns_four_lists_of_artists
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_labels_match_lines_in_number
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_custom_magnitude_contours_have_requested_gain
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_custom_phase_contours_have_requested_phase
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_zero_db_contour_is_vertical_line_in_nyquist_plane
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_six_db_contour_lies_on_m_circle
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_minus_90_degree_contour_lies_on_n_circle
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_magnitude_labels_correspond_to_their_lines
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_phase_labels_correspond_to_their_lines
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_uses_current_axes_when_ax_is_none
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_draws_on_given_axes_only
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_line_style_is_applied[dotted-:]
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_line_style_is_applied[dashed---]
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_line_style_is_applied[solid--]
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_default_line_style_is_dotted
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_phase_labels_can_be_disabled
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_grid_over_existing_multi_turn_plot_keeps_contour_values
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+The author said this is not settled by what it was given:
+  - phase labels when label_cl_phases=False, should cl_phase_labels be an empty list or one placeholder per line?
+  - axes spanning several 360-degree turns, should the returned lists hold one line per requested value or one per value per turn?

@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - num_sigmas is described as "Number of sigma points for each variable in the state x", but I would expect the total number of sigma points, 2n+1, because the class generates 2n+1 points for the whole state.
+
+The author said this is not settled by what it was given:
+  - the order of the non-centre sigma points (and rows versus columns for a non-triangular, non-symmetric square root) is not stated; in what order should they be returned?
+  - with a custom subtract for angles, should the returned sigma points be wrapped into the same range as the input, given that no addition function can be supplied?

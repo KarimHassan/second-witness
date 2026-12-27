@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.common.helpers.inv_diagonal/1.py)
+checked: libs/filterpy/filterpy/common/helpers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the Examples text ends "It just makes the filter run faster, there is", I would expect a complete sentence, because the statement breaks off and whatever caveat or condition it meant to give is missing.

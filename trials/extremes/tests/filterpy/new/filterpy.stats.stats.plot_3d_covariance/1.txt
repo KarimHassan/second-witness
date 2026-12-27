@@ -1,0 +1,9 @@
+24 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.stats.stats.plot_3d_covariance/1.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+  test_extra_kwargs_reach_plot_surface
+    TypeError: 1.surfaces.<locals>.spy() got multiple values for keyword argument 'linewidth'
+
+The author said this is not settled by what it was given:
+  - no return value is documented. Should the function return nothing, or the surface or axis it drew on?
+  - "fit the ellipse" does not define the limits. Should each axis be fitted separately, or should all share one range, and with how much margin?

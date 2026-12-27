@@ -1,0 +1,11 @@
+8 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.fading_memory.FadingKalmanFilter.batch_filter/1.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - K is documented as numpy.array(dim_x, dim_x), expected (dim_x, dim_z), because a Kalman gain maps a measurement residual to a state correction.
+  - S is listed twice, the second time as "Inverse system uncertainty", expected that entry to be named SI, because one attribute cannot hold both S and its inverse.
+  - batch_filter says zs are measurements at each time step `self.dt`, expected no reference to it, because the class documents no dt attribute.
+  - means_predictions and covariance_predictions are explained with `means[k,:]` and `covariance[k,:,:]`, expected their own names, because those two arrays hold the post-update values.
+
+The author said this is not settled by what it was given:
+  - how alpha enters the predicted covariance: should it be alpha*F P F' + Q or alpha**2*F P F' + Q (or another form)?

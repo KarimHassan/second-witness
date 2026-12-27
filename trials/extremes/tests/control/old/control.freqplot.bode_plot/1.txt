@@ -1,0 +1,22 @@
+34 agree, 3 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.bode_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_hz_converts_frequency_axis_only
+    [0]: 0.015915494309189534 (ACTUAL), 0.01591549 (DESIRED)
+    ACTUAL: array([0.015915, 0.159155, 1.591549])
+    DESIRED: array([0.015915, 0.159155, 1.591549])
+
+  test_omega_limits_are_in_hz_when_hz
+    assert np.float64(0....0988618379075) == 0.2 ± 2.0e-07
+
+  test_frequency_response_data_input
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+The author thinks this is stated wrongly. Check it first:
+  - `omega` and `omega_limits` are "Ignored if `data` is not a list of systems", I would expect them to apply to a single LTI system too, since `data` may be one and only FRD data has fixed frequencies.
+  - unwrapped phase is "continuously increasing or decreasing", I would expect only "continuous", since systems with both poles and zeros can have non-monotonic phase.
+  - Bode defaults are reset with "module name 'bode'", I would expect 'freqplot', since every default cited in the same docstring is `config.defaults['freqplot.<name>']`.
+
+The author said this is not settled by what it was given:
+  - a float `wrap_phase` has no stated unit; is it in degrees or radians when `deg=False`?
+  - the legacy (mag, phase, omega) return has no stated units; is phase in radians or degrees, and do `deg`, `dB` and `Hz` change the returned values?

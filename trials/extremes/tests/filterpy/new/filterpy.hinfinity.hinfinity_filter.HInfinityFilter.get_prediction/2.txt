@@ -1,0 +1,11 @@
+12 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction/2.py)
+checked: libs/filterpy/filterpy/hinfinity/hinfinity_filter.py
+
+  test_omitted_control_with_two_control_inputs
+    assert (2, 2) == (2, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - the class warning says "predict does not update the covariance matrix", I would expect an H-infinity filter to propagate P (using F and Q) as part of its recursion, and these tests of the predicted state are no evidence that the filter as a whole is correct.
+
+The author said this is not settled by what it was given:
+  - the documentation gives no prediction formula or attribute names, so these tests assume x_next = F x + B u using `x`, `F` and `B`; can the author state this in the get_prediction docstring?

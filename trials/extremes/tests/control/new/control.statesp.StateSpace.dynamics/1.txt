@@ -1,0 +1,5 @@
+19 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.StateSpace.dynamics/1.py)
+checked: libs/control/control/statesp.py
+
+The author said this is not settled by what it was given:
+  - the shape of the returned ndarray is not stated (especially for column-vector x or u), so should it always be one-dimensional with length nstates?

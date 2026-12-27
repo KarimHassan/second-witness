@@ -1,0 +1,9 @@
+14 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.gangof4_response/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_two_element_omega_matches_omega_limits
+    TypeError: 'NoneType' object cannot be interpreted as an integer
+
+The author thinks this is stated wrongly. Check it first:
+  - omega_limits and omega_num are "Ignored if data is not a list of systems", but I would expect them to apply to P and C, since there is no `data` argument and omega is said to be equivalent to omega_limits.
+  - the d-to-u entry is S with output named 'u', but for u as controller output and d a load disturbance it would be -T; S holds only if 'u' is the plant input including d, which should be stated.

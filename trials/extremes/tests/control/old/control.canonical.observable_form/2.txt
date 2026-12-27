@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.canonical.observable_form/2.py)
+checked: libs/control/control/canonical.py
+
+The author said this is not settled by what it was given:
+  - "observable canonical form" does not fix the layout of A and B (coefficients in the first column of A, or in the last row with C*A^k as rows of the identity), so which one is returned?

@@ -1,0 +1,19 @@
+19 agree, 3 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.leastsq.least_squares.LeastSquaresFilter.update/2.py)
+checked: libs/filterpy/filterpy/leastsq/least_squares.py
+
+  test_estimate_has_documented_shape[0]
+    assert (1,) == (1, 1)
+
+  test_estimate_has_documented_shape[1]
+    assert (2,) == (2, 1)
+
+  test_estimate_has_documented_shape[2]
+    assert (3,) == (3, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - "K[1] for orders 0 and 1" is stated, I would expect "K[1] for orders 1 and 2", because an order 0 filter has one gain and an order 2 filter has three.
+  - the example reads lsq.error and lsq.derror, I would expect a call to lsq.errors(), because neither attribute is documented.
+
+The author said this is not settled by what it was given:
+  - the estimate before order+1 measurements have arrived is not unique in a least squares fit; what should x' and x'' be then?
+  - the sign of the residual y is not stated; is it measurement minus projection, or the reverse?

@@ -1,0 +1,28 @@
+35 agree, 4 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.nyquist_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_lines_elements_are_line2d
+    assert False
+    False = isinstance([<matplotlib.lines.Line2D object at 0x10e ... tlib.lines.Line2D object at 0x10e620dd0>], Line2D)
+
+  test_default_line_styles
+    assert False
+    False = all(<generator object test_default_line_styles.<locals>.<genexpr> at 0x10eb1b1d0>)
+
+  test_custom_line_styles
+    assert False
+    False = all(<generator object test_custom_line_styles.<locals>.<genexpr> at 0x10eb1b1d0>)
+
+  test_line_keywords_are_passed
+    assert False
+    False = all(<generator object test_line_keywords_are_passed.<locals>.<genexpr> at 0x10eb18930>)
+
+The author thinks this is stated wrongly. Check it first:
+  - mt_circles are for sensitivity and ms_circles for complementary sensitivity, expected the reverse, since Ms conventionally denotes sensitivity and Mt complementary sensitivity.
+  - `plot` says giving it returns (counts, contours), expected contours only when return_contour=True, since `return_contour` says that flag is what requests them.
+  - max_curve_offset is set by config.defaults['nyquist.max_curve_magnitude'], expected 'nyquist.max_curve_offset', since the former is the magnitude limit.
+  - the primary_style default is set by config.defaults['nyquist.mirror_style'], expected 'nyquist.primary_style', since mirror_style has a different default.
+  - omega_limits are in Hz if Hz=True, expected Hz to be documented or the clause removed, since the signature and parameter list have no Hz.
+
+The author said this is not settled by what it was given:
+  - the sign of the encirclement count is not stated; is a clockwise encirclement of -1 counted as positive or negative?

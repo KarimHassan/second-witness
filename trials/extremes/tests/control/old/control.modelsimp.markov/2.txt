@@ -1,0 +1,14 @@
+20 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.modelsimp.markov/2.py)
+checked: libs/control/control/modelsimp.py
+
+  test_warns_when_data_shorter_than_m
+    ValueError: could not broadcast input array from shape (1,2) into shape (1,0)
+
+The author thinks this is stated wrongly. Check it first:
+  - "m ... Defaults to len(U)", I would expect the number of time samples, because for 2D U with transpose=False len(U) is the number of inputs.
+  - the example estimates 3 parameters of 1/(z+0.5), I would expect an FIR system or a caveat, because its CA^kB never vanishes as the stated assumption requires.
+  - reference [1] is dated 2012, I would expect 1993, because J. Guidance, Control, and Dynamics 16(2), 320-329 is a 1993 issue.
+  - "`YY` is a 1D or 3D array, and r is an integer", I would expect Y and U as 1D or 2D arrays and m as the integer, because the parameter list says so and has no YY or r.
+
+The author said this is not settled by what it was given:
+  - the shape of H is not given for single or multiple channels; what is the axis order for MIMO data, and are singleton input and output axes dropped?

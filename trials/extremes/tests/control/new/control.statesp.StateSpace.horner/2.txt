@@ -1,0 +1,14 @@
+11 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.StateSpace.horner/2.py)
+checked: libs/control/control/statesp.py
+
+  test_pole_warns_by_default
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+  test_pole_warning_can_be_disabled_then_enabled
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+The author thinks this is stated wrongly. Check it first:
+  - `horner` is documented to return `complex`, I would expect an array of transfer values indexed by output and input, because a state space system may have several of each.
+
+The author said this is not settled by what it was given:
+  - the result's shape (including for SISO and a scalar `x`) and its value at a pole are not given; what exact array shape and what infinite or NaN value should `horner` return?

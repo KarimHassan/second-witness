@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.KalmanFilter.alpha/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author said this is not settled by what it was given:
+  - the documentation gives no formula for how alpha enters the prediction; is the prior covariance alpha**2 * F P F' + Q, alpha * F P F' + Q, or something else?

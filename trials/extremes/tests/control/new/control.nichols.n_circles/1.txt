@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.n_circles/1.py)
+checked: libs/control/control/nichols.py
+
+The author said this is not settled by what it was given:
+  - whether mag_min and mag_max bound |Gcl| or the magnitude of the returned open-loop points; which quantity do they limit?
+  - the layout of the returned array is not stated; is it one row per phase, one column per phase, or a flat sequence?

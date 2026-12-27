@@ -1,0 +1,24 @@
+7 agree, 5 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.update/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_docstring_univariate_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_float_inputs_return_floats
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_with_non_unit_H_return_all
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_extreme_units[1e-12]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_extreme_units[1000000000000.0]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as (dim_x, dim_x), I would expect (dim_z, dim_x), because H maps the state into measurement space and z has length dim_z.
+
+The author said this is not settled by what it was given:
+  - with H omitted and dim_x > 1, "a value of 1" could mean the identity or a scalar or array of ones; which is intended, and what must dim_z be?
+  - with z=None and return_all=True, what should be returned for y, K, S and log_likelihood?

@@ -1,0 +1,15 @@
+28 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.tf/2.py)
+checked: libs/control/control/xferfcn.py
+
+  test_discrete_state_space_conversion_keeps_timebase
+    ACTUAL: array(inf+nanj)
+    DESIRED: array(inf)
+
+  test_combine_discrete_systems_with_dt
+    TypeError: The numerator and denominator inputs must be scalars or vectors (for
+
+The author thinks this is stated wrongly. Check it first:
+  - tf('z') is described as the "delay operator" (and used for "unit delays"), but I would expect z to be the forward shift (advance) operator, since the unit delay is z^-1 = 1/z.
+
+The author said this is not settled by what it was given:
+  - the timebase of tf('z') when no dt is given is not stated (the general default of 0 would be continuous), so should it be dt=True?

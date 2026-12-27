@@ -1,0 +1,9 @@
+20 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.monte_carlo.resampling.systematic_resample/1.py)
+checked: libs/filterpy/filterpy/monte_carlo/resampling.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "every sample is exactly 1/N apart", I would expect this to say the sampling positions are 1/N apart, because the returned indexes can repeat or skip values.
+  - "systemic resampling", I would expect "systematic resampling", because that is the method's name and matches the function name.
+
+The author said this is not settled by what it was given:
+  - whether weights must already sum to 1; should the function normalize unnormalized weights, or is that the caller's responsibility?

@@ -1,0 +1,5 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.n_circles/2.py)
+checked: libs/control/control/nichols.py
+
+The author said this is not settled by what it was given:
+  - whether mag_min and mag_max limit the closed-loop |Gcl| or the open-loop |Gol| is not stated; which magnitude do they bound?

@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.nichols.n_circles/2.py)
+checked: libs/control/control/nichols.py
+
+The author said this is not settled by what it was given:
+  - "magnitude of the N-circles" could mean closed-loop |Gcl| or open-loop |Gol| of the returned points; which do mag_min and mag_max bound?
+  - the layout of the returned array is unstated; is it one row per phase, one column per phase, or something else?

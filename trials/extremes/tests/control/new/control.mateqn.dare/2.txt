@@ -1,0 +1,11 @@
+27 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.mateqn.dare/2.py)
+checked: libs/control/control/mateqn.py
+
+11 were skipped, so they say nothing: test_scalar_golden_ratio[slycot], test_unstable_plant_picks_stabilizing_root[slycot], test_decoupled_matrix_system[slycot], test_coupled_system_satisfies_equation[slycot], test_cross_term_scalar[slycot]
+
+The author thinks this is stated wrongly. Check it first:
+  - `R` is documented as optional (and may be None), but the signature gives it no default; I would expect `R=None`, since dare(A, B, Q) otherwise cannot be called.
+  - `stabilizing` says unstabilized eigenvalues come first in `L` whenever `method` is 'slycot'; I would expect this only for stabilizing=False, since the default True should give a stabilizing solution.
+
+The author said this is not settled by what it was given:
+  - the result for stabilizing=False is not defined; should it return the anti-stabilizing solution X and its gain, or something else?

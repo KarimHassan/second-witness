@@ -1,0 +1,8 @@
+24 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.timeresp.forced_response/1.py)
+checked: libs/control/control/timeresp.py
+
+  test_zero_input_free_response[None]
+    TypeError: Parameter `U`: Wrong element data type: 'object'. Array elements must be numbers.
+
+The author said this is not settled by what it was given:
+  - discrete system, `timepts` spacing coarser than `sys.dt`, nonzero input and interpolate=False: what input applies at the intermediate system steps (held, linearly interpolated, or something else)?

@@ -1,0 +1,7 @@
+24 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.lti.frequency_response/1.py)
+checked: libs/control/control/lti.py
+
+The author thinks this is stated wrongly. Check it first:
+  - magnitude is 1D if "the system is SISO and squeeze is not True", I would expect "squeeze is None", because squeeze=False is also "not True" yet is documented to keep all indices (3D).
+  - a two-element `omega` list is "equivalent to providing omega_limits", I would expect it to be two evaluation frequencies, because `omega` is documented as the frequencies at which the system is evaluated, so exactly two points cannot be requested as a list.
+  - non-SISO output is "3D, indexed by the output, input, and, if omega is array_like, frequency", I would expect 2D for scalar omega (or 3D always), because without a frequency index only two axes remain.

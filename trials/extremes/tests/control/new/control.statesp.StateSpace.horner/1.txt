@@ -1,0 +1,15 @@
+13 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.StateSpace.horner/1.py)
+checked: libs/control/control/statesp.py
+
+  test_pole_warns_by_default
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+  test_pole_warning_can_be_disabled_after_warning_call
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+The author thinks this is stated wrongly. Check it first:
+  - the return type is stated as "complex", I would expect a complex array with one entry per output-input pair, because a state space system may have several inputs and outputs.
+
+The author said this is not settled by what it was given:
+  - the shape of the returned value (including for SISO systems) is not stated; what exact array shape should `horner` return?
+  - the value returned when `x` is a pole is not stated; should it be inf, nan or complex infinity, including for MIMO entries?

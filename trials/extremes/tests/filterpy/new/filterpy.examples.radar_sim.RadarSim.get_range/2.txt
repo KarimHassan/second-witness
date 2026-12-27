@@ -1,0 +1,42 @@
+3 agree, 9 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.examples.radar_sim.RadarSim.get_range/2.py)
+checked: libs/filterpy/filterpy/examples/radar_sim.py
+
+  test_stationary_object_gives_slant_range
+    ACTUAL: array(494.658123)
+    DESIRED: array(500.)
+
+  test_object_overhead_range_equals_altitude
+    ACTUAL: array(992.341192)
+    DESIRED: array(1000.)
+
+  test_negative_position_gives_positive_range
+    ACTUAL: array(502.23519)
+    DESIRED: array(500.)
+
+  test_very_small_distances
+    ACTUAL: array(9.102913)
+    DESIRED: array(5.e-10)
+
+  test_moving_object_first_measurement
+    ACTUAL: array(1004.542803)
+    DESIRED: array(1001.24922)
+
+  test_successive_calls_advance_by_vel_times_dt
+    AssertionError: (array([ 557.78836567,  781.98063106, 1058.58092342, 1342.31333796]), array([ 412.31056256,  565.68542495,  806.22577483, 1077.03296143]), array([ 565.68542495,  806.22577483, 1077.03296143, 1360.14705087]))
+    False = <function allclose at 0x1065bafb0>(array([ 557.78836 ... e <function allclose at 0x1065bafb0> = np.allclose
+
+  test_negative_velocity_moves_position_backwards
+    AssertionError: (array([1042.78290246,  946.85567125,  855.82998543]), array([1118.03398875, 1029.5630141 ,  943.39811321]), array([1029.5630141 ,  943.39811321,  860.2325267 ]))
+    False = <function allclose at 0x1065bafb0>(array([1042.78290 ... e <function allclose at 0x1065bafb0> = np.allclose
+
+  test_moving_object_very_small_units
+    AssertionError: (array([10.51218671, 11.42617277]), array([5.00000000e-10, 5.65685425e-10]), array([5.65685425e-10, 6.40312424e-10]))
+    False = <function allclose at 0x1065bafb0>(array([10.5121867 ... e <function allclose at 0x1065bafb0> = np.allclose
+
+  test_second_call_on_stationary_object_is_unchanged
+    ACTUAL: array(491.185094)
+    DESIRED: array(500.)
+
+The author said this is not settled by what it was given:
+  - whether the first call measures at the initial pos or after one dt step is unstated; should get_range advance the object before measuring?
+  - process_err_pct=0.05 could mean 5% or 0.05%, and the noise distribution is unstated; what scale and distribution should the altitude and velocity noise have?

@@ -1,0 +1,12 @@
+6 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction/2.py)
+checked: libs/filterpy/filterpy/hinfinity/hinfinity_filter.py
+
+  test_prediction_does_not_alter_filter_state
+    AttributeError: 'HInfinityFilter' object has no attribute 'u'
+
+The author thinks this is stated wrongly. Check it first:
+  - the class warns "I do not believe this code is correct. DO NOT USE THIS", I would expect a validated implementation before it is used in research, and passing these get_prediction tests does not show that the filter is correct.
+  - `dim_x` is said to set the default size of `u`, I would expect the control input to have its own dimension, because the number of controls need not equal the number of states.
+
+The author said this is not settled by what it was given:
+  - how a nonzero `u` enters the prediction is not stated; is it added directly to the state or mapped through a control matrix, and if so which attribute and shape?

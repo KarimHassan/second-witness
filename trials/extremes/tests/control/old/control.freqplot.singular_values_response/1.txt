@@ -1,0 +1,13 @@
+16 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.singular_values_response/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_in_hz
+    ACTUAL: array(1.)
+    DESIRED: array(6.283185)
+
+The author thinks this is stated wrongly. Check it first:
+  - `sysdata` may be a list of systems but the return type is only `FrequencyResponseData`, I would expect a list of responses to be documented for list input, since one such object is described as holding one system's singular values.
+  - a two-element `omega` is said to equal `omega_limits` (in Hz if Hz=True) while `omega` is said to be in rad/sec, I would expect one stated unit for this case, since the two statements conflict when Hz=True.
+
+The author said this is not settled by what it was given:
+  - the order of the singular values along the outputs is not stated (these tests sort them), is output 0 always the largest singular value?

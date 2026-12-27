@@ -1,0 +1,16 @@
+25 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.nlsys.input_output_response/1.py)
+checked: libs/control/control/nlsys.py
+
+  test_transpose
+    ValueError: Parameter `U`: Wrong shape (rows, columns): (3, 2). Expected: (2, 3).
+
+  test_discrete_time_step_mismatch
+    TypeError: unsupported operand type(s) for -: 'list' and 'list'
+
+The author thinks this is stated wrongly. Check it first:
+  - response.outputs is said to be 1D if SISO and "squeeze is not True"; I would expect "squeeze is not False", since the next sentence and the squeeze parameter say False gives a 2D array.
+  - the Notes name a `solve_ivp_keywords` parameter; I would expect `solve_ivp_kwargs`, which is the name in the signature and parameter list.
+
+The author said this is not settled by what it was given:
+  - how is a continuous-time input defined between the points in timepts (linear interpolation, zero-order hold, or something else)?
+  - is a nonzero scalar initial_state for a multi-state system applied to every state, or only to the first with the rest padded with zeros?

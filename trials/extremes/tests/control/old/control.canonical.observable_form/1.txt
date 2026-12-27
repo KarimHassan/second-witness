@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.canonical.observable_form/1.py)
+checked: libs/control/control/canonical.py
+
+The author said this is not settled by what it was given:
+  - "observable canonical form" with C = [1, 0, ...] can put the characteristic coefficients in the first column of A (observer form) or in the last row (observability form); which layout is meant?

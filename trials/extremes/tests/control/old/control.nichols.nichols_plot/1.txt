@@ -1,0 +1,54 @@
+11 agree, 15 disagree (tests saved in trials/extremes/tests/control/old/control.nichols.nichols_plot/1.py)
+checked: libs/control/control/nichols.py
+
+  test_return_object_structure
+    assert (1,) == (1, 1)
+
+  test_first_order_lag_values
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_gain_shifts_magnitude_only
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_integrator_values
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_third_order_phase_beyond_180
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_frequency_response_data_input
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_discrete_time_system
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_default_omega_points_lie_on_curve
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_omega_end_points
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_list_of_systems_gives_one_line_each_with_legend
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_custom_labels
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_format_string
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_line_keywords
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_rcparams_override
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_explicit_axes
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+The author thinks this is stated wrongly. Check it first:
+  - the `label` entry says "If sysdata is a list", I would expect "If data is a list", because the signature has no `sysdata` parameter.
+
+The author said this is not settled by what it was given:
+  - the phase branch is not stated (the tests compare modulo 360 degrees); should phase be unwrapped, and in which 360-degree interval should the curve start?
+  - `omega` may be a "list or bounds"; is a two-element input such as [0.1, 10] a pair of limits or two frequencies to evaluate?

@@ -1,0 +1,8 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.CubatureKalmanFilter.ckf_transform/1.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return value is described as "covariance matrix of the cubature points", I would expect "covariance of the cubature points plus Q", because Q is the noise covariance that the additive-noise cubature transform adds.
+
+The author said this is not settled by what it was given:
+  - the layout of the arrays is not given (the tests take Xs as points by rows and accept any mean shape of size n); is Xs (number of points, n), and is the mean returned as (n,) or (n, 1)?

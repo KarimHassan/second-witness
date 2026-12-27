@@ -1,0 +1,29 @@
+9 agree, 7 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHKFilter.VRF_prediction/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_vrf_prediction_matches_definition_for_ghk_gains[0.5-0.2-0.02]
+    assert 0.49425287356321845 == 0.8775510204081631 ± 8.8e-09
+
+  test_vrf_prediction_matches_definition_for_ghk_gains[0.8-0.5-0.1]
+    assert 1.0683453237410074 == 2.233082706766918 ± 2.2e-08
+
+  test_vrf_prediction_matches_definition_for_ghk_gains[0.3-0.05-0.004]
+    assert 0.1723141159466838 == 0.39060793593010557 ± 3.9e-09
+
+  test_vrf_prediction_matches_definition_for_ghk_gains[0.5-0.4-0.1]
+    assert 0.5529411764705883 == 3.615384615384615 ± 3.6e-08
+
+  test_vrf_prediction_matches_definition_for_ghk_gains[0.9-0.6-0.15]
+    assert 1.3043478260869565 == 3.0 ± 3.0e-08
+
+  test_vrf_prediction_matches_definition_for_non_unit_dt[0.1]
+    assert 0.49425287356321845 == 0.8775510204081631 ± 8.8e-09
+
+  test_vrf_prediction_matches_definition_for_non_unit_dt[2.5]
+    assert 0.49425287356321845 == 0.8775510204081631 ± 8.8e-09
+
+The author thinks this is stated wrongly. Check it first:
+  - the class text describes x[0], x[1], x[2] as value and derivatives, but dx and ddx are separate parameters and attributes; I would expect x to hold only the tracked value, since the two descriptions conflict.
+
+The author said this is not settled by what it was given:
+  - neither a formula for VRF_prediction in g, h, k nor the update equations are given (for example, whether the acceleration gain is k/dt^2 or 2k/dt^2), so these tests check consistency with update(); which equations and formula are intended?

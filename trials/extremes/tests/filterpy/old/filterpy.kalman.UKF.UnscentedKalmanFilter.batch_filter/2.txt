@@ -1,0 +1,30 @@
+8 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.UKF.UnscentedKalmanFilter.batch_filter/2.py)
+checked: libs/filterpy/filterpy/kalman/UKF.py
+
+  test_all_missing_accumulates_process_noise
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_default_dt_is_filter_dt
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_list_of_dts
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_scalar_dts
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_nonlinear_process_moments
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_custom_UT_with_documented_signature
+    TypeError: test_custom_UT_with_documented_signature.<locals>.ut() takes 4 positional arguments but 6 were given
+
+The author thinks this is stated wrongly. Check it first:
+  - the batch_filter example unpacks `(mu, cov, _, _)`, I would expect `(mu, cov)`, because Returns lists only means and covariance.
+  - means has shape (n,dim_x,1), I would expect (n,dim_x), because x is documented as array(dim_x) and `means[k,:]` is called the state.
+  - state_add "subtracts two state vectors", I would expect "adds", because it defaults to np.add and computes x + K@y.
+  - "359-1 degreees is 2", I would expect -2, because the residual x - y wrapped to a half circle is 358 - 360 = -2.
+  - the residual example returns the scalar `a[0] - b[0]`, I would expect a vector of differences, because residuals are taken between state or measurement vectors.
+
+The author said this is not settled by what it was given:
+  - with nonzero Q, should the sigma points passed through hx be redrawn from the prior covariance (including Q) or reused from fx (excluding Q)? The two give different posteriors.

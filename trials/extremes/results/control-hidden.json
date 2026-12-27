@@ -1,0 +1,2335 @@
+[
+ {
+  "function": "control.canonical.observable_form",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_output_matrix[1e-12]"
+     ],
+     "new/2": [
+      "test_output_units_scaled[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_output_matrix[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_output_units_scaled[1000000000000.0]",
+      "test_time_units_scaled[1000000.0]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.ctrlplot.pole_zero_subplots",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 26,
+    "error": "",
+    "real": 23
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 30,
+    "error": "",
+    "real": 24
+   },
+   "new/1": {
+    "pass": 34,
+    "of": 37,
+    "error": "",
+    "real": 34
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 31,
+    "error": "",
+    "real": 27
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_accepts_list_of_grid_styles_and_timebases",
+      "test_auto_scaling_sets_auto_aspect[False]",
+      "test_auto_scaling_sets_auto_aspect[empty]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-1]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-3]"
+     ],
+     "old/2": [
+      "test_auto_scaling[False]",
+      "test_auto_scaling[True]",
+      "test_auto_scaling[empty]",
+      "test_dt_list_sets_timebase_of_each_subplot",
+      "test_grid_list_sets_style_of_each_subplot[0]"
+     ],
+     "new/1": [
+      "test_auto_scaling_gives_auto_aspect",
+      "test_default_arguments_return_2d_array",
+      "test_empty_grid_draws_nothing[0.1]",
+      "test_empty_grid_draws_nothing[0]",
+      "test_empty_grid_draws_nothing[True]"
+     ],
+     "new/2": [
+      "test_auto_scaling_leaves_aspect_free[False]",
+      "test_auto_scaling_leaves_aspect_free[True]",
+      "test_auto_scaling_leaves_aspect_free[empty]",
+      "test_continuous_and_discrete_grids_differ",
+      "test_dt_list_sets_each_subplot_timebase[timebases0]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.ctrlutil.unwrap",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 17,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 15,
+    "error": "",
+    "real": 6
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 13,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 16,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_units"
+     ],
+     "new/2": [
+      "test_very_small_units"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_units"
+     ],
+     "new/2": [
+      "test_very_large_units"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.descfcn.friction_backlash_nonlinearity.describing_function",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_amplitude"
+     ],
+     "new/2": [
+      "test_second_call_with_new_amplitude"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.descfcn.relay_hysteresis_nonlinearity.describing_function",
+  "sets": {
+   "old/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_amplitude"
+     ],
+     "new/2": [
+      "test_second_call_with_new_amplitude"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.flatsys.systraj.SystemTrajectory.eval",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_coefficients",
+      "test_very_small_times"
+     ],
+     "new/2": [
+      "test_very_long_time_scale_gives_small_derivatives",
+      "test_very_small_coefficients"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_coefficients",
+      "test_very_large_times"
+     ],
+     "new/2": [
+      "test_very_large_coefficients",
+      "test_very_short_time_scale_gives_large_derivatives"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_times"
+     ],
+     "new/2": [
+      "test_second_call_with_new_times"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.freqplot.bode_plot",
+  "sets": {
+   "old/1": {
+    "pass": 34,
+    "of": 37,
+    "error": "",
+    "real": 34
+   },
+   "old/2": {
+    "pass": 29,
+    "of": 31,
+    "error": "",
+    "real": 29
+   },
+   "new/1": {
+    "pass": 27,
+    "of": 29,
+    "error": "",
+    "real": 27
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 31,
+    "error": "",
+    "real": 27
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_display_margins_adds_lines"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_initial_phase_second_call",
+      "test_omega_change_on_second_call",
+      "test_setting_change_on_second_call"
+     ],
+     "new/2": [
+      "test_second_call_same_system_new_settings"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.freqplot.gangof4_response",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 12,
+    "error": "",
+    "real": 10
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 15,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 17,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_controller",
+      "test_second_call_with_new_frequencies"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_controller",
+      "test_second_call_with_changed_frequencies"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.freqplot.nyquist_plot",
+  "sets": {
+   "old/1": {
+    "pass": 35,
+    "of": 39,
+    "error": "",
+    "real": 35
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 23,
+    "error": "",
+    "real": 18
+   },
+   "new/1": {
+    "pass": 5,
+    "of": 14,
+    "error": "",
+    "real": 5
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 30,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_label_freq"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.freqplot.singular_values_plot",
+  "sets": {
+   "old/1": {
+    "pass": 27,
+    "of": 28,
+    "error": "",
+    "real": 27
+   },
+   "old/2": {
+    "pass": 26,
+    "of": 37,
+    "error": "",
+    "real": 26
+   },
+   "new/1": {
+    "pass": 38,
+    "of": 39,
+    "error": "",
+    "real": 38
+   },
+   "new/2": {
+    "pass": 25,
+    "of": 27,
+    "error": "",
+    "real": 25
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_plot_false_list_of_systems"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_plot_false_list_of_systems"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_plot_false_multiple_systems"
+     ],
+     "new/1": [
+      "test_second_call_after_changing_Hz_default",
+      "test_second_call_same_response_with_new_settings",
+      "test_second_call_same_system_with_new_omega"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_hz_default",
+      "test_second_call_with_new_db_on_same_data",
+      "test_second_call_with_new_omega"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.freqplot.singular_values_response",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 17,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 16,
+    "error": "",
+    "real": 15
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 15,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 20,
+    "of": 21,
+    "error": "",
+    "real": 20
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_default_sample_count",
+      "test_second_call_with_new_frequencies"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_default_number_of_samples",
+      "test_second_call_with_new_omega"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.lti.LTI.damp",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 15,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_damping_ratio",
+      "test_very_small_natural_frequency",
+      "test_widely_separated_real_poles"
+     ],
+     "new/2": [
+      "test_state_space_extreme_scales[1e-12]",
+      "test_widely_separated_poles"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_natural_frequency",
+      "test_widely_separated_real_poles"
+     ],
+     "new/2": [
+      "test_state_space_extreme_scales[1000000000000.0]",
+      "test_transfer_function_extreme_scales[100000000000.0]",
+      "test_widely_separated_poles"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.lti.frequency_response",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 24,
+    "error": "",
+    "real": 24
+   },
+   "old/2": {
+    "pass": 25,
+    "of": 25,
+    "error": "",
+    "real": 25
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 32,
+    "error": "",
+    "real": 32
+   },
+   "new/2": {
+    "pass": 29,
+    "of": 30,
+    "error": "",
+    "real": 29
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_sample_default",
+      "test_second_call_with_new_frequencies",
+      "test_second_call_with_new_squeeze"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_default_number_of_samples",
+      "test_second_call_with_new_frequencies",
+      "test_single_input_two_output_squeeze_behaviour"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.mateqn.dare",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 26,
+    "error": "",
+    "real": 24
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/1": {
+    "pass": 26,
+    "of": 28,
+    "error": "",
+    "real": 26
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 27,
+    "error": "",
+    "real": 27
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_cost_units_scale_solution[1e-11-None]",
+      "test_cost_units_scale_solution[1e-11-scipy]"
+     ],
+     "new/2": [
+      "test_scaled_cost_weights[1e-12-None]",
+      "test_scaled_cost_weights[1e-12-scipy]",
+      "test_scaled_input_units[1000000.0-None]",
+      "test_scaled_input_units[1000000.0-scipy]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_cost_units_scale_solution[100000000000.0-None]",
+      "test_cost_units_scale_solution[100000000000.0-scipy]",
+      "test_input_units_scale_gain[1e-10-None]",
+      "test_input_units_scale_gain[1e-10-scipy]"
+     ],
+     "new/2": [
+      "test_scaled_cost_weights[1000000000000.0-None]",
+      "test_scaled_cost_weights[1000000000000.0-scipy]",
+      "test_scaled_input_units[1e-06-None]",
+      "test_scaled_input_units[1e-06-scipy]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_matrix_equation_gain_and_eigenvalues[None-False-True]",
+      "test_matrix_equation_gain_and_eigenvalues[None-True-False]",
+      "test_matrix_equation_gain_and_eigenvalues[scipy-False-True]",
+      "test_matrix_equation_gain_and_eigenvalues[scipy-True-False]",
+      "test_r_none_is_identity[None]"
+     ],
+     "old/2": [
+      "test_r_none_is_identity[None]",
+      "test_r_none_is_identity[scipy]",
+      "test_scalar_cross_term[None]",
+      "test_scalar_cross_term[scipy]",
+      "test_scalar_descriptor[None]"
+     ],
+     "new/1": [
+      "test_S_and_E[None]",
+      "test_S_and_E[scipy]",
+      "test_cost_units_scale_solution[100000000000.0-None]",
+      "test_cost_units_scale_solution[100000000000.0-scipy]",
+      "test_cost_units_scale_solution[1e-11-None]"
+     ],
+     "new/2": [
+      "test_cross_term_scalar[None]",
+      "test_cross_term_scalar[scipy]",
+      "test_generalized_with_cross_term_and_e[None]",
+      "test_generalized_with_cross_term_and_e[scipy]",
+      "test_scaled_cost_weights[1000000000000.0-None]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.modelsimp.markov",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 17,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 21,
+    "error": "",
+    "real": 20
+   },
+   "new/1": {
+    "pass": 20,
+    "of": 21,
+    "error": "",
+    "real": 20
+   },
+   "new/2": {
+    "pass": 23,
+    "of": 24,
+    "error": "",
+    "real": 23
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_dt",
+      "test_very_large_input_gives_small_parameters",
+      "test_very_small_output"
+     ],
+     "new/2": [
+      "test_very_large_sampling_time",
+      "test_very_small_result_from_large_input",
+      "test_very_small_result_from_small_output"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_output",
+      "test_very_small_dt",
+      "test_very_small_input_gives_large_parameters"
+     ],
+     "new/2": [
+      "test_very_large_result_from_large_output",
+      "test_very_large_result_from_small_input",
+      "test_very_small_sampling_time"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_extra_parameters_are_zero",
+      "test_least_squares_solution_on_noisy_data[True]"
+     ],
+     "old/2": [
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_extra_parameters_are_zero",
+      "test_truncate_uses_only_later_equations"
+     ],
+     "new/1": [
+      "test_dt_scales_to_unit_area_impulse_response",
+      "test_second_call_with_dt_changed",
+      "test_second_call_with_truncate_changed",
+      "test_time_response_data_second_call_with_dt_true",
+      "test_very_large_dt"
+     ],
+     "new/2": [
+      "test_dt_float_scales_to_unit_area_impulse",
+      "test_second_call_with_new_dt",
+      "test_second_call_with_new_m",
+      "test_truncate_drops_first_m_equations",
+      "test_very_large_result_from_small_input"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.nichols.n_circles",
+  "sets": {
+   "old/1": {
+    "pass": 32,
+    "of": 32,
+    "error": "",
+    "real": 32
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_phases_in_place"
+     ],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.nichols.nichols_grid",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 13,
+    "error": "",
+    "real": 1
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 18,
+    "error": "",
+    "real": 1
+   },
+   "new/1": {
+    "pass": 1,
+    "of": 14,
+    "error": "",
+    "real": 1
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 16,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_draws_on_current_axes_by_default"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.nichols.nichols_plot",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 26,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 24,
+    "error": "",
+    "real": 21
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 19,
+    "error": "",
+    "real": 17
+   },
+   "new/2": {
+    "pass": 19,
+    "of": 22,
+    "error": "",
+    "real": 19
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_grid_keyword",
+      "test_second_call_with_changed_grid_config",
+      "test_second_call_with_new_omega_on_same_system"
+     ],
+     "new/2": [
+      "test_second_call_with_new_omega"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.nlsys.InterconnectedSystem.unused_signals",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 8,
+    "error": "",
+    "real": 0
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 9,
+    "error": "",
+    "real": 0
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 12,
+    "error": "",
+    "real": 0
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_set_connect_map",
+      "test_second_call_after_set_input_map",
+      "test_second_call_after_set_output_map"
+     ],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.nlsys.NonlinearIOSystem.feedback",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 15,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_feedback_call_on_same_system"
+     ],
+     "new/2": [
+      "test_second_feedback_on_same_plant"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.nlsys.input_output_response",
+  "sets": {
+   "old/1": {
+    "pass": 32,
+    "of": 34,
+    "error": "",
+    "real": 32
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 24,
+    "error": "",
+    "real": 22
+   },
+   "new/1": {
+    "pass": 25,
+    "of": 27,
+    "error": "",
+    "real": 25
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 31,
+    "error": "",
+    "real": 30
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_params_override_then_default_on_second_call",
+      "test_second_call_with_new_initial_state_and_input",
+      "test_squeeze_settings_siso"
+     ],
+     "new/2": [
+      "test_second_call_with_new_input_and_initial_state",
+      "test_second_call_with_new_params_then_defaults"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.optimal.OptimalControlProblem.create_mpc_iosystem",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 18,
+    "error": "",
+    "real": 1
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 15,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 8,
+    "of": 19,
+    "error": "",
+    "real": 8
+   },
+   "new/2": {
+    "pass": 4,
+    "of": 11,
+    "error": "",
+    "real": 4
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.optimal.disturbance_range_constraint",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 5,
+    "error": "",
+    "real": 1
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 11,
+    "error": "",
+    "real": 0
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 11,
+    "error": "",
+    "real": 0
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 5,
+    "error": "",
+    "real": 0
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.optimal.quadratic_cost",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_cost_function_on_same_system"
+     ],
+     "new/2": [
+      "test_second_cost_function_with_changed_arguments"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.passivity.solve_passivity_LMI",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 13,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 9,
+    "error": "",
+    "real": 8
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 18,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 17,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_other_index_on_same_system"
+     ],
+     "new/2": [
+      "test_second_call_solving_other_index_on_same_system"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.robust.augw",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 13,
+    "error": "",
+    "real": 2
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 14,
+    "error": "",
+    "real": 5
+   },
+   "new/1": {
+    "pass": 4,
+    "of": 14,
+    "error": "",
+    "real": 4
+   },
+   "new/2": {
+    "pass": 4,
+    "of": 15,
+    "error": "",
+    "real": 4
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.statefbk.ctrb",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 13,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 13,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 16,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 17,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_values"
+     ],
+     "new/2": [
+      "test_very_large_values"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_time_horizon_truncates_blocks[1]",
+      "test_time_horizon_truncates_blocks[2]"
+     ],
+     "old/2": [
+      "test_t_one_returns_B",
+      "test_t_two_multiple_inputs",
+      "test_t_two_truncates"
+     ],
+     "new/1": [
+      "test_second_call_after_changing_B_in_place",
+      "test_second_call_after_changing_horizon",
+      "test_time_horizon[1]",
+      "test_time_horizon[2]"
+     ],
+     "new/2": [
+      "test_multiple_inputs_block_ordering",
+      "test_second_call_after_changing_horizon",
+      "test_second_call_after_changing_inputs",
+      "test_time_horizon[1-1]",
+      "test_time_horizon[2-2]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.statefbk.lqr",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/2": {
+    "pass": 17,
+    "of": 18,
+    "error": "",
+    "real": 17
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_cost_in_other_units[1e-12]",
+      "test_very_small_result"
+     ],
+     "new/2": [
+      "test_cost_in_other_units[1e-12]",
+      "test_state_in_other_units[1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_very_large_result"
+     ],
+     "new/2": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_input_in_other_units[1e-10]",
+      "test_state_in_other_units[1e-06]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_integral_action",
+      "test_scalar_non_unit_B_and_R"
+     ],
+     "old/2": [
+      "test_integral_action",
+      "test_scalar_cross_weight"
+     ],
+     "new/1": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_matrix_cross_weight",
+      "test_scalar_cross_weight",
+      "test_second_call_after_changing_q_in_place"
+     ],
+     "new/2": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_input_in_other_units[1e-10]",
+      "test_scalar_cross_weight",
+      "test_second_call_after_changing_Q_in_place"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.statefbk.place_varga",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 16,
+    "error": "",
+    "real": 0
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 10,
+    "error": "",
+    "real": 0
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 16,
+    "error": "",
+    "real": 0
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "pytest exit 5: \n1 skipped in 3.16s\n\n",
+    "real": 0
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.statesp.StateSpace.dynamics",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": "",
+    "real": 22
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "new/2": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_system_matrices[1e-12]",
+      "test_very_small_state_and_input"
+     ],
+     "new/2": [
+      "test_dynamics_small_input_alone",
+      "test_dynamics_very_small_matrices",
+      "test_dynamics_very_small_state_and_input"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_system_matrices[1000000000000.0]",
+      "test_very_large_state_and_input"
+     ],
+     "new/2": [
+      "test_dynamics_very_large_matrices",
+      "test_dynamics_very_large_state_and_input"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_state_array_in_place",
+      "test_second_call_with_new_input",
+      "test_second_call_with_new_state",
+      "test_second_call_without_input_does_not_reuse_previous_input"
+     ],
+     "new/2": [
+      "test_dynamics_omitted_input_after_given_input",
+      "test_dynamics_second_call_with_new_input",
+      "test_dynamics_second_call_with_new_state"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.statesp.StateSpace.horner",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 11,
+    "error": "",
+    "real": 10
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 22,
+    "error": "",
+    "real": 21
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 15,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 13,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_regular_point_after_pole_is_unaffected",
+      "test_second_call_with_new_point"
+     ],
+     "new/2": [
+      "test_second_call_with_new_frequency"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.statesp.StateSpace.output",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_output_matrices",
+      "test_very_small_state_and_input"
+     ],
+     "new/2": [
+      "test_output_scaled_c_and_d[1e-12]",
+      "test_output_scaled_state_and_input[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_output_matrices",
+      "test_very_large_state_and_input"
+     ],
+     "new/2": [
+      "test_output_scaled_c_and_d[1000000000000.0]",
+      "test_output_scaled_state_and_input[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_input_not_remembered_when_omitted",
+      "test_second_call_with_new_input",
+      "test_second_call_with_new_state"
+     ],
+     "new/2": [
+      "test_output_omitted_input_after_given_input_is_zero",
+      "test_output_second_call_with_new_input",
+      "test_output_second_call_with_new_state"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.statesp.ss",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 25,
+    "error": "",
+    "real": 23
+   },
+   "old/2": {
+    "pass": 26,
+    "of": 26,
+    "error": "",
+    "real": 26
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 33,
+    "error": "",
+    "real": 32
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 31,
+    "error": "",
+    "real": 30
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_dt_none_is_unspecified_timebase",
+      "test_dt_true_is_unspecified_sampling_time",
+      "test_explicit_signal_and_system_names",
+      "test_fifth_argument_sets_numeric_timebase[0.1]",
+      "test_fifth_argument_sets_numeric_timebase[2.5]"
+     ],
+     "old/2": [
+      "test_convert_state_space_returns_new_equal_system",
+      "test_default_signal_names",
+      "test_dt_keyword_sets_sampling_time",
+      "test_fifth_positional_argument_sets_timebase[0.5]",
+      "test_fifth_positional_argument_sets_timebase[None]"
+     ],
+     "new/1": [
+      "test_convert_state_space_creates_new_system",
+      "test_dt_keyword_none_is_unspecified",
+      "test_fifth_argument_sets_timebase[0.5]",
+      "test_fifth_argument_sets_timebase[1000000000000.0]",
+      "test_fifth_argument_sets_timebase[1e-12]"
+     ],
+     "new/2": [
+      "test_converting_state_space_creates_new_equal_system",
+      "test_dt_keyword_sets_timebase",
+      "test_explicit_signal_and_system_names",
+      "test_fifth_positional_argument_sets_timebase[0.5]",
+      "test_fifth_positional_argument_sets_timebase[1000000000000.0]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.statesp.summing_junction",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 19,
+    "error": "",
+    "real": 19
+   },
+   "new/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_dimension_creates_elementwise_sum[1]",
+      "test_dimension_creates_elementwise_sum[2]",
+      "test_dimension_creates_elementwise_sum[3]",
+      "test_integer_inputs_with_prefix",
+      "test_system_name"
+     ],
+     "old/2": [
+      "test_dimension_with_default_output_name",
+      "test_integer_inputs_with_prefix",
+      "test_name_keyword"
+     ],
+     "new/1": [
+      "test_explicit_name",
+      "test_generic_names_are_unique",
+      "test_second_call_after_changing_dimension",
+      "test_second_call_after_changing_prefix",
+      "test_small_and_large_vector_elements"
+     ],
+     "new/2": [
+      "test_dimension_one_uses_indexed_names",
+      "test_documented_interconnect_example",
+      "test_explicit_name",
+      "test_extreme_signal_magnitudes[3e-12-1e-12-2e-12]",
+      "test_extreme_signal_magnitudes[5000000000000.0--2000000000000.0-7000000000000.0]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.stochsys.dlqe",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 14,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 12,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_noise_covariances_in_other_units[1e-12]"
+     ],
+     "new/2": [
+      "test_noise_covariances_in_other_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_noise_covariances_in_other_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_noise_covariances_in_other_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_second_call_after_changing_rn_in_place"
+     ],
+     "new/2": [
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_second_call_after_changing_qn_in_place"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "control.timeplot.combine_time_responses",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_explicit_trace_labels_override_input_labels"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_second_call_with_changed_labels_and_title"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.timeresp.forced_response",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 25,
+    "error": "",
+    "real": 24
+   },
+   "old/2": {
+    "pass": 31,
+    "of": 31,
+    "error": "",
+    "real": 31
+   },
+   "new/1": {
+    "pass": 33,
+    "of": 33,
+    "error": "",
+    "real": 33
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 30,
+    "error": "",
+    "real": 30
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_squeeze_true_removes_singleton_output"
+     ],
+     "new/1": [
+      "test_nonlinear_system_and_changed_params",
+      "test_second_call_with_new_input_and_initial_state",
+      "test_second_call_with_new_time_step"
+     ],
+     "new/2": [
+      "test_nonlinear_params_and_second_call",
+      "test_second_call_changed_arguments"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.xferfcn.TransferFunction.horner",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 16,
+    "error": "",
+    "real": 15
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "new/2": {
+    "pass": 21,
+    "of": 21,
+    "error": "",
+    "real": 21
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_x",
+      "test_warning_setting_applies_to_each_call"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_input_array_in_place",
+      "test_second_call_with_new_point"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.xferfcn.ss2tf",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 21,
+    "error": "",
+    "real": 17
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 24,
+    "error": "",
+    "real": 21
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 16,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 22,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_inconsistent_matrix_sizes[matrices1]",
+      "test_inconsistent_matrix_sizes[matrices2]",
+      "test_inconsistent_matrix_sizes[matrices3]",
+      "test_invalid_number_of_arguments[args0]",
+      "test_invalid_number_of_arguments[args1]"
+     ],
+     "old/2": [
+      "test_inconsistent_matrix_sizes_raise_value_error[args1]",
+      "test_inconsistent_matrix_sizes_raise_value_error[args2]",
+      "test_inconsistent_matrix_sizes_raise_value_error[args3]",
+      "test_invalid_number_of_arguments_raises_value_error[args0]",
+      "test_invalid_number_of_arguments_raises_value_error[args1]"
+     ],
+     "new/1": [
+      "test_inconsistent_sizes_raise_value_error",
+      "test_second_call_with_changed_matrix",
+      "test_second_call_with_new_names",
+      "test_wrong_number_of_arguments_raises_value_error"
+     ],
+     "new/2": [
+      "test_always_creates_new_system",
+      "test_inconsistent_sizes",
+      "test_second_call_with_changed_matrix",
+      "test_signal_names_inherited_then_overridden",
+      "test_wrong_number_of_arguments[args0]"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "control.xferfcn.tf",
+  "sets": {
+   "old/1": {
+    "pass": 26,
+    "of": 28,
+    "error": "",
+    "real": 26
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 30,
+    "error": "",
+    "real": 28
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 22,
+    "error": "",
+    "real": 19
+   },
+   "new/2": {
+    "pass": 24,
+    "of": 25,
+    "error": "",
+    "real": 24
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_combine_siso_transfer_functions",
+      "test_display_format_changes_printing_not_values",
+      "test_explicit_timebase[0.1]",
+      "test_explicit_timebase[2.5]",
+      "test_explicit_timebase[None]"
+     ],
+     "old/2": [
+      "test_converting_transfer_function_creates_new_object",
+      "test_custom_signal_prefixes",
+      "test_display_format_poly_and_zpk",
+      "test_dt_keyword_sets_timebase",
+      "test_names_for_system_and_signals"
+     ],
+     "new/1": [
+      "test_convert_transfer_function_creates_new_object",
+      "test_mimo_from_siso_blocks",
+      "test_second_call_with_different_timebase",
+      "test_second_call_with_modified_input",
+      "test_signal_and_system_names"
+     ],
+     "new/2": [
+      "test_convert_transfer_function_creates_new_object",
+      "test_display_format_changes_printout_not_value",
+      "test_mimo_from_siso_transfer_functions",
+      "test_second_call_after_changing_numerator",
+      "test_signal_and_system_names"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ }
+]

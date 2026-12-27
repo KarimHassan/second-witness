@@ -1,0 +1,11 @@
+23 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.KalmanFilter.get_prediction/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the example pairs F=[[1,1],[0,1]] with Q_discrete_white_noise(dt=0.1), I would expect the same time step in both, and that F implies dt=1.
+  - `f.R = 5` is shown as valid but the next note says R "must be a 2 dimensional array", I would expect one rule, since these contradict each other.
+  - compute_log_likelihood is listed as a constructor parameter, I would expect it to be absent or in the signature, since __init__(self, dim_x, dim_z) does not take it.
+
+The author said this is not settled by what it was given:
+  - the docs attribute fading memory to Dan Simon but give no formula, so is the predicted covariance alpha**2 * F P F' + Q or something else?
+  - for dim_x > 1, does a scalar Q mean Q times the identity or Q added to every element?

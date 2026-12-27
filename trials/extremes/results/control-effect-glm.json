@@ -1,0 +1,234 @@
+{
+ "control.canonical.observable_form": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.ctrlplot.pole_zero_subplots": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.ctrlutil.unwrap": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.descfcn.friction_backlash_nonlinearity.describing_function": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "control.descfcn.relay_hysteresis_nonlinearity.describing_function": [
+  "unsaid",
+  "unsaid",
+  "unsaid",
+  "unsaid"
+ ],
+ "control.flatsys.systraj.SystemTrajectory.eval": [
+  "unsaid",
+  "breaks"
+ ],
+ "control.freqplot.bode_plot": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "control.freqplot.gangof4_response": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.freqplot.nyquist_plot": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.freqplot.singular_values_plot": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.freqplot.singular_values_response": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "control.lti.LTI.damp": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "control.lti.frequency_response": [
+  "breaks",
+  "unsaid",
+  "unsaid",
+  "breaks"
+ ],
+ "control.mateqn.dare": [
+  "breaks",
+  "breaks",
+  "nothing",
+  "unsaid"
+ ],
+ "control.modelsimp.markov": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "control.nichols.n_circles": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.nichols.nichols_grid": [
+  "nothing",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "control.nichols.nichols_plot": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.nlsys.InterconnectedSystem.unused_signals": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.nlsys.NonlinearIOSystem.feedback": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.nlsys.input_output_response": [
+  "breaks",
+  "breaks",
+  "nothing",
+  "breaks"
+ ],
+ "control.optimal.OptimalControlProblem.create_mpc_iosystem": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ],
+ "control.optimal.disturbance_range_constraint": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.optimal.quadratic_cost": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.passivity.solve_passivity_LMI": [
+  "breaks",
+  "unsaid",
+  "breaks",
+  "breaks"
+ ],
+ "control.robust.augw": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.statefbk.ctrb": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.statefbk.lqr": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.statesp.StateSpace.dynamics": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "control.statesp.StateSpace.horner": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "control.statesp.StateSpace.output": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "nothing"
+ ],
+ "control.statesp.ss": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "unsaid"
+ ],
+ "control.statesp.summing_junction": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.stochsys.dlqe": [
+  "unsaid",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.timeplot.combine_time_responses": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "unsaid"
+ ],
+ "control.timeresp.forced_response": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.xferfcn.TransferFunction.horner": [
+  "nothing",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.xferfcn.ss2tf": [
+  "breaks",
+  "breaks",
+  "breaks",
+  "breaks"
+ ],
+ "control.xferfcn.tf": [
+  "breaks",
+  "breaks",
+  "unsaid",
+  "breaks"
+ ]
+}

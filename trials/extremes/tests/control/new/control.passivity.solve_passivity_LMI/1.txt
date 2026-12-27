@@ -1,0 +1,26 @@
+14 agree, 4 disagree (tests saved in trials/extremes/tests/control/new/control.passivity.solve_passivity_LMI/1.py)
+checked: libs/control/control/passivity.py
+
+  test_solution_is_ndarray
+    AssertionError: assert False
+    False = isinstance(<2x1 matrix, tc='d'>, <class 'numpy.ndarray'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_input_index_extreme_gain[1e-10-1e-10]
+    ACTUAL: array(-4.930964e-10)
+    DESIRED: array(1.e-10)
+
+  test_input_index_extreme_gain[10000000000.0-10000000000.0]
+    ACTUAL: array(1.)
+    DESIRED: array(1.e+10)
+
+  test_output_index_extreme_gain[1e-10-5000000000.0]
+    ACTUAL: array(1.)
+    DESIRED: array(5.e+09)
+
+The author thinks this is stated wrongly. Check it first:
+  - "if the last element of the solution is positive, the system is passive", I would expect this to also require the supplied index to be nonnegative, because a positive solved index alongside a negative supplied one does not by itself establish passivity.
+  - rho and nu are called "mutually exclusive" while only "both None" is forbidden and the summary says "and/or solves feasibility", I would expect a clear statement of whether both may be numeric, because the two readings conflict.
+
+The author said this is not settled by what it was given:
+  - the supply rate for a nonzero supplied index is not written out, so is the cross term (1 + rho*nu)/2 or 1/2?
+  - what is returned when the LMI is infeasible or when both rho and nu are given (None, an exception, or a vector, and what its last element means)?

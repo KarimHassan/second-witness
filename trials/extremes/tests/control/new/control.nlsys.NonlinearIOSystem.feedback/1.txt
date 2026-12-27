@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.nlsys.NonlinearIOSystem.feedback/1.py)
+checked: libs/control/control/nlsys.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `other` is typed as `InputOutputSystem` but its default is 1, I would expect the type to also allow a scalar (or array) static gain, since the default is not an I/O system.
+
+The author said this is not settled by what it was given:
+  - the order of the closed-loop state vector is not stated; are the states of `self` always first, followed by those of `other`?

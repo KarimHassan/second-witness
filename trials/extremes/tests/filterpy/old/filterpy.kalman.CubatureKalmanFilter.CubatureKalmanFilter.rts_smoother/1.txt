@@ -1,0 +1,10 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother/1.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the residual example does `y = 2*np.pi` when y < -np.pi; expected `y += 2*np.pi`, because assignment discards the difference.
+  - the class is described as "Cubuture Kalman filter (UKF)"; expected "Cubature Kalman filter (CKF)", since UKF is the unscented filter.
+  - the residual example returns only the scalar difference of element 0; expected a full residual vector, since x and y are stated to be state vectors.
+
+The author said this is not settled by what it was given:
+  - whether the step from k to k+1 uses Qs[k] and dts[k] or Qs[k+1] and dts[k+1]; which index should apply when they vary over time?

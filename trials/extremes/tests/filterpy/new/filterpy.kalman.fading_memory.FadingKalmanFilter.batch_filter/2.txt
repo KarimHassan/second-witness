@@ -1,0 +1,10 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.batch_filter/2.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute list names "S" twice, the second as "Inverse system uncertainty"; I would expect "SI" there, since one name cannot hold both S and its inverse.
+  - the means_predictions entry says "`means[k,:]` is the state at step `k`"; I would expect `means_predictions[k,:]`, the state after the prediction.
+  - zs is described as measurements at each time step `self.dt`; no dt attribute is documented for this class, so the reference should be removed or dt defined.
+
+The author said this is not settled by what it was given:
+  - how alpha enters the predicted covariance; should it be P = alpha^2 F P F' + Q, alpha F P F' + Q, or something else?

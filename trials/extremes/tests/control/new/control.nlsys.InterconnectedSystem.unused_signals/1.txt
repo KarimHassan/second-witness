@@ -1,0 +1,5 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.nlsys.InterconnectedSystem.unused_signals/1.py)
+checked: libs/control/control/nlsys.py
+
+The author said this is not settled by what it was given:
+  - inputs listed only in outlist, should a subsystem input that drives nothing but is copied to a system output, and has no source, count as unused?

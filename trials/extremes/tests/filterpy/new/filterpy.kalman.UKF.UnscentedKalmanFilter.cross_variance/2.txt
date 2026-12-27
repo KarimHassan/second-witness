@@ -1,0 +1,7 @@
+11 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.UKF.UnscentedKalmanFilter.cross_variance/2.py)
+checked: libs/filterpy/filterpy/kalman/UKF.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "359-1 degreees is 2, not 358", I would expect the wrapped difference 359-1 to be -2, because 359 degrees lies 2 degrees behind 1 degree.
+  - state_add is a "Function that subtracts two state vectors", I would expect "adds", because its default is np.add and it computes x + K@y.
+  - the residual example returns the scalar a[0] - b[0], I would expect a vector of state or measurement differences, because the text says x and y are vectors, not scalars.

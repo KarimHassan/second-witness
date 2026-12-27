@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.StateSpace.output/1.py)
+checked: libs/control/control/statesp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the `output` docstring says "where A and B are the state-space matrices of the system", I would expect "C and D", because its equation is y = C x + D u.

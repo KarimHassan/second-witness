@@ -1,0 +1,28 @@
+10 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.update/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_documented_univariate_example
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_default_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_return_all
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_extreme_units[1e-12]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_extreme_units[1000000000000.0]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_second_call_with_changed_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as shape (dim_x, dim_x), I would expect (dim_z, dim_x), because H maps the state into measurement space and z, R have dimension dim_z.
+  - the example "update(x, P, 1" is cut off, I would expect a complete call with z, R and H, because as written it is not valid usage.
+
+The author said this is not settled by what it was given:
+  - when H is omitted and dim_x > 1, does "a value of 1" mean the identity, a row of ones, or something else, and what should happen if dim_z differs from dim_x?
+  - when z is None and return_all=True, what should be returned for y, K, S and log_likelihood?

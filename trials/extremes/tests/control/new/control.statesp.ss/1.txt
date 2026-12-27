@@ -1,0 +1,11 @@
+32 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.ss/1.py)
+checked: libs/control/control/statesp.py
+
+  test_string_matrices
+    ValueError: could not convert string to float: '-1 -2; 3 -4'
+
+The author thinks this is stated wrongly. Check it first:
+  - "Convert a linear system into space system form", expected "into state space form", since a word appears to be missing or misplaced.
+
+The author said this is not settled by what it was given:
+  - what counts as a state with "no effect on the input/output dynamics" - should remove_useless_states also remove uncontrollable or unobservable states whose rows or columns are not all zero?

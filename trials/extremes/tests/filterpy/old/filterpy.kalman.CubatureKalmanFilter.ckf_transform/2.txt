@@ -1,0 +1,9 @@
+7 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.CubatureKalmanFilter.ckf_transform/2.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return value is described as the "covariance matrix of the cubature points", but I expect that covariance plus Q, because the cubature Kalman filter adds the noise covariance to the spread of the propagated points.
+
+The author said this is not settled by what it was given:
+  - the layout of Xs is not stated (these tests use one point per row), so should it be (num_points, dim) or (dim, num_points)?
+  - the shape of the returned mean is not stated (these tests accept either), so should it be (dim,) or (dim, 1)?

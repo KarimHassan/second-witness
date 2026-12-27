@@ -1,0 +1,14 @@
+21 agree, 3 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.ss2tf/2.py)
+checked: libs/control/control/xferfcn.py
+
+  test_string_inputs
+    ValueError: could not convert string to float: '-1, -2; 3, -4'
+
+  test_keyword_names_with_matrices
+    AssertionError: assert ['u[0]'] == ['u_in']
+
+  test_generic_name_when_unspecified_from_system
+    AssertionError: assert None
+    None = <function fullmatch at 0x1018ab6a0>('sys\\[\\d+\\]',  ... me='original$converted', outputs=1, inputs=1).name
+
+The author named nothing that looks wrong or is left open.

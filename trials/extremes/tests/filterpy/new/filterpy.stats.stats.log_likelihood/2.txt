@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.stats.stats.log_likelihood/2.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author thinks this is stated wrongly. Check it first:
+  - (x, P) is called the "posterior", I would expect the prior (predicted) state, because a posterior already conditioned on z would count that measurement twice in its likelihood.

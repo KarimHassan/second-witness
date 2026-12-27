@@ -1,0 +1,41 @@
+4 agree, 10 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHKFilter.VRF/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_vrf_values_are_finite_and_nonnegative[0.2-0.02-0.001]
+    assert -0.22154034980055234 >= 0.0
+
+  test_vrf_values_are_finite_and_nonnegative[0.5-0.2-0.01]
+    assert -0.7737226277372263 >= 0.0
+
+  test_vrf_values_are_finite_and_nonnegative[0.8-0.5-0.05]
+    assert -1.2608695652173911 >= 0.0
+
+  test_vrf_x_approaches_exponential_smoother_as_h_vanishes[0.2-0.1111111111111111]
+    assert -0.2222261728406036 == 0.1111111111111111 ± 1.1e-05
+
+  test_vrf_x_approaches_exponential_smoother_as_h_vanishes[0.5-0.3333333333333333]
+    assert -0.6666675555558518 == 0.3333333333333333 ± 3.3e-05
+
+  test_vrf_x_approaches_exponential_smoother_as_h_vanishes[0.8-0.6666666666666666]
+    assert -1.3333334722222805 == 0.6666666666666666 ± 6.7e-05
+
+  test_vrf_x_approaches_exponential_smoother_as_h_vanishes[1.0-1.0]
+    assert -1.9999999999999996 == 1.0 ± 1.0e-04
+
+  test_vrf_scales_with_time_step_according_to_units[0.1]
+    assert 0.03151260504201681 == 3.1512605042016806 ± 3.2e-06
+
+  test_vrf_scales_with_time_step_according_to_units[2.0]
+    assert 0.03151260504201681 == 0.007878151260504203 ± 7.9e-09
+
+  test_vrf_scales_with_time_step_according_to_units[5.0]
+    assert 0.03151260504201681 == 0.00126050420...6726 ± 1.3e-09
+
+The author thinks this is stated wrongly. Check it first:
+  - VRF returns are documented as type(x), I would expect scalar factors set by the gains and dt, because an array-valued x does not by itself make the normalized variance array-valued.
+  - VRF says the values are "as given in the equations below", I would expect closed forms in g, h, k and dt, because the equations shown only define VRF as a variance ratio.
+  - the class says "If order > 0, then 0.0 is assumed for the higher order terms", I would expect no mention of order, because the constructor has no order argument and requires dx and ddx.
+  - the class says x[1] and x[2] hold the derivatives, I would expect x to hold only the tracked value, because dx and ddx are separate arguments and attributes.
+
+The author said this is not settled by what it was given:
+  - VRF values for nonzero h and k depend on formulas and a k scaling (for example k/dt^2 or 2k/dt^2) that are not given. Which update equations and closed-form VRF expressions should the method follow?

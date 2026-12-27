@@ -1,0 +1,7 @@
+22 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.critical_damping_parameters/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - Returns says k is the "optimal value for g in the g-h-k filter", expected "optimal value for k", since g is already listed separately.
+  - the text says the last error is scaled by theta, but the formula theta^(t-i) gives the newest error (i = t) weight 1; the gains are unaffected because a common factor cancels.
+  - the text calls the g-h filter a fading-memory polynomial filter "of order 1" while the parameter uses order=2 for it; one is polynomial degree and the other state count, which should be stated.

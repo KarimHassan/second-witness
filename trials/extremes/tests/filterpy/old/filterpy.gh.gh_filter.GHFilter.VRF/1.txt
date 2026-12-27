@@ -1,0 +1,7 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.VRF/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - VRF docs mention ddx and give VRF(ddx), I would expect only x and dx, because a g-h filter has no second derivative and only vrf_x and vrf_dx are listed as returns.
+  - class docs describe x[1], x[2] and "order > 0" for order 1 and 2 filters, I would expect x and dx only, because GHFilter takes no order argument and holds dx separately.
+  - the example "f.update(array([2,4])" is stated as runnable, I would expect "f.update(array([2,4]))", because a closing parenthesis is missing.

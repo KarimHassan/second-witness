@@ -1,0 +1,12 @@
+15 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.TransferFunction.horner/1.py)
+checked: libs/control/control/xferfcn.py
+
+  test_siso_scalar_input_returns_complex_scalar
+    assert 3 == 0
+
+The author thinks this is stated wrongly. Check it first:
+  - horner "Returns complex", I would expect an array indexed by output and input (at least for MIMO), since the class supports MIMO systems and one complex number cannot hold every channel.
+  - the class says `z` represents the "delay operator", I would expect the forward shift (advance) operator, since the delay operator is z^-1.
+
+The author said this is not settled by what it was given:
+  - x is typed as a single "complex", while "inputs ... formatted correctly" is undefined; may x also be an array of frequencies, and if so what shape is returned?

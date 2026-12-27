@@ -1,0 +1,9 @@
+11 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.common.helpers.inv_diagonal/1.py)
+checked: libs/filterpy/filterpy/common/helpers.py
+
+  test_complex_diagonal
+    [0, 0]: 0.0 (ACTUAL), (-0-0.5j) (DESIRED)
+    [1, 1]: 0.5 (ACTUAL), (0.5-0.5j) (DESIRED)
+    ACTUAL: array([[0. , 0. ],
+
+The author named nothing that looks wrong or is left open.

@@ -1,0 +1,24 @@
+2 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.examples.radar_sim.RadarSim.get_range/1.py)
+checked: libs/filterpy/filterpy/examples/radar_sim.py
+
+  test_stationary_object_gives_hypotenuse
+    assert 485.0385560116447 == 500.0 ± 5.0e-04
+
+  test_stationary_object_range_stays_constant_without_noise
+    AssertionError: assert [502.09916852...99077849, ...] == approx([500.0....0 ± 5.0e-04])
+
+  test_object_directly_overhead_range_equals_altitude
+    assert 1004.7274891604334 == 1000.0 ± 0.001
+
+  test_default_position_velocity_altitude_track
+    AssertionError: got [1014.0125554547624, 1031.7433002365256, 1021.767663198539, 1078.8292210425066], expected a window of [1000.0, 1004.987562112089, 1019.8039027185569, 1044.030650891055, 1077.0329614269008]
+
+  test_time_step_scales_distance_travelled
+    AssertionError: got [494.98851817421377, 716.0962008976014, 988.9321528382796], expected a window of [400.0, 500.0, 721.110255092798, 984.8857801796105]
+
+  test_approaching_object_range_decreases
+    AssertionError: got [717.0929059192221, 503.1741433020742, 400.7483168454212], expected a window of [984.8857801796105, 721.110255092798, 500.0, 400.0]
+
+The author said this is not settled by what it was given:
+  - process_err_pct is undocumented, so is 0.05 a fraction (5%) or a percentage (0.05%), and which quantities does it scale?
+  - does the first call report the range at the initial position (t=0) or after one step (t=dt)?

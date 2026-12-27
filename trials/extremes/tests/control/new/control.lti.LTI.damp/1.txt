@@ -1,0 +1,5 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.lti.LTI.damp/1.py)
+checked: libs/control/control/lti.py
+
+The author said this is not settled by what it was given:
+  - how wn and zeta are defined for discrete-time systems (including dt=True), since only z-plane "pole locations" are named; should they come from s = ln(z)/dt, and if so what dt applies when it is unspecified?

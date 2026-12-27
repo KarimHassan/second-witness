@@ -1,0 +1,10 @@
+26 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.xferfcn.tf/1.py)
+checked: libs/control/control/xferfcn.py
+
+  test_default_timebase_constant_gain
+    assert None == 0
+
+  test_combine_discrete_transfer_functions_with_dt
+    TypeError: The numerator and denominator inputs must be scalars or vectors (for
+
+The author named nothing that looks wrong or is left open.

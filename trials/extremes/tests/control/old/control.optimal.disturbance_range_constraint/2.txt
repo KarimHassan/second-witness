@@ -1,0 +1,40 @@
+0 agree, 11 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.disturbance_range_constraint/2.py)
+checked: libs/control/control/optimal.py
+
+  test_returns_four_element_linear_constraint_tuple
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x111fb18e0>, tuple)
+
+  test_bounds_are_the_ones_given
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_matrix_picks_one_distinct_variable_per_disturbance[1]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_matrix_picks_one_distinct_variable_per_disturbance[2]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_matrix_picks_one_distinct_variable_per_disturbance[3]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_constraint_accepts_only_disturbances_within_range[w0-True]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_constraint_accepts_only_disturbances_within_range[w1-True]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_constraint_accepts_only_disturbances_within_range[w2-False]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_constraint_accepts_only_disturbances_within_range[w3-False]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_constraint_accepts_only_disturbances_within_range[w4-False]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+  test_constraint_accepts_only_disturbances_within_range[w5-False]
+    TypeError: cannot unpack non-iterable LinearConstraint object
+
+The author said this is not settled by what it was given:
+  - the documentation does not define the vector the constraint matrix multiplies; in what order are states, inputs and disturbances stacked, and how wide is the matrix?
+  - the documentation does not say which inputs of sys are disturbances; are they the last len(lb) inputs, or identified some other way?

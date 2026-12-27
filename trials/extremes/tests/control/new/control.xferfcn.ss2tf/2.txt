@@ -1,0 +1,30 @@
+16 agree, 6 disagree (tests saved in trials/extremes/tests/control/new/control.xferfcn.ss2tf/2.py)
+checked: libs/control/control/xferfcn.py
+
+  test_string_matrices
+    ValueError: could not convert string to float: '-1 -2; 3 -4'
+
+  test_scaled_gain_with_feedthrough[1e-12]
+    [0]: (3.140012694302641e-11+0j) (ACTUAL), (3.14e-11+0j) (DESIRED)
+    [1]: (2.9823657704650715e-11+0j) (ACTUAL), (2.982352941176471e-11+0j) (DESIRED)
+    [2]: (3.193410211318659e-11-3.518865492492189e-12j) (ACTUAL), (3.193396226415094e-11-3.5188679245283022e-12j) (DESIRED)
+
+  test_scaled_gain_with_feedthrough[1000000000000.0]
+    [0]: (31435937499999.625+0j) (ACTUAL), (31400000000000.004+0j) (DESIRED)
+    [1]: (29851715686274.215+0j) (ACTUAL), (29823529411764.707+0j) (DESIRED)
+    [2]: (31964475235848.74-3535819575471.522j) (ACTUAL), (31933962264150.938-3518867924528.3022j) (DESIRED)
+
+  test_scaled_gain_strictly_proper[1e-12]
+    [0]: (2.24000373805211e-11+0j) (ACTUAL), (2.24e-11+0j) (DESIRED)
+    [1]: (2.0823569448290143e-11+0j) (ACTUAL), (2.0823529411764706e-11+0j) (DESIRED)
+    [2]: (2.2934006894828135e-11-3.518862350351553e-12j) (ACTUAL), (2.2933962264150944e-11-3.5188679245283026e-12j) (DESIRED)
+
+  test_scaled_gain_strictly_proper[1000000000000.0]
+    [0]: (22435937499999.625+0j) (ACTUAL), (22400000000000+0j) (DESIRED)
+    [1]: (20851715686274.215+0j) (ACTUAL), (20823529411764.707+0j) (DESIRED)
+    [2]: (22964475235848.734-3535819575471.52j) (ACTUAL), (22933962264150.94-3518867924528.3022j) (DESIRED)
+
+  test_keywords_with_four_matrices
+    AssertionError: assert ['u[0]'] == ['a']
+
+The author named nothing that looks wrong or is left open.

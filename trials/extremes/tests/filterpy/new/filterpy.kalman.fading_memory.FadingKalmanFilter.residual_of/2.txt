@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of/2.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "S : Inverse system uncertainty" repeats the name S used for "System uncertainty", I would expect the second entry to be SI, because one attribute cannot be both the matrix and its inverse.
+
+The author said this is not settled by what it was given:
+  - after update(), should residual_of(z) measure against the posterior x or the prior x_prior? These tests only call it where the two are equal.

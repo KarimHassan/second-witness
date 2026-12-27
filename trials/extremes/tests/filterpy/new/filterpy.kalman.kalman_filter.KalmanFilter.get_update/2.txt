@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.KalmanFilter.get_update/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the example says `f.R = 5` is allowed and then "this must be a 2 dimensional array"; I would expect one rule, since a scalar is not a 2-D array.
+  - `compute_log_likelihood : bool (default = True)` is listed as a constructor parameter; I would expect it to be absent or in the signature, since `__init__(self, dim_x, dim_z)` does not accept it.
+
+The author said this is not settled by what it was given:
+  - the shape of the returned state when `x` is 1-D or `z` is a scalar or column: should it always match the shape of `self.x`?

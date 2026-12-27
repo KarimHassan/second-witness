@@ -1,0 +1,25 @@
+8 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.update_steadystate/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_docstring_univariate_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_scalar_default_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_explicit_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_all_floats_return_float
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_zero_residual_leaves_state_unchanged
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_multidimensional_default_H
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+The author thinks this is stated wrongly. Check it first:
+  - the example is `update_steadystate(x, P, z, H)`, but I would expect `update_steadystate(x, z, K, H)`, because the signature has no P and requires K in third position.
+  - H is documented as numpy.array(dim_x, dim_x), but I would expect (dim_z, dim_x), because H maps the state into measurement space so that z - Hx is defined.
+  - the text says floats are returned "for x, P", but I would expect only x, because the Returns section lists only x and a steady-state update takes no P.

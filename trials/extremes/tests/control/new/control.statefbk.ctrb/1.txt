@@ -1,0 +1,7 @@
+15 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.statefbk.ctrb/1.py)
+checked: libs/control/control/statefbk.py
+
+  test_string_inputs
+    ValueError: could not convert string to float: '1 2; 3 4'
+
+The author named nothing that looks wrong or is left open.

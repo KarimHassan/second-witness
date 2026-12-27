@@ -1,0 +1,5 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of/2.py)
+checked: libs/filterpy/filterpy/kalman/square_root.py
+
+The author said this is not settled by what it was given:
+  - which state the residual is measured against after an update (or a manual change to x), when x and x_prior differ; should residual_of use the current x or x_prior?

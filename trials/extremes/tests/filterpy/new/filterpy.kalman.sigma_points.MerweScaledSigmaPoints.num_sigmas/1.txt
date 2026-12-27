@@ -1,0 +1,10 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas/1.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "359-1 degrees is 2, not 358", I would expect -2, because 359 - 1 = 358, which is equivalent to -2 degrees.
+  - num_sigmas is the "Number of sigma points for each variable in the state x", I would expect the total number of sigma points, because the class generates 2n+1 for the whole state.
+  - kappa is documented as "default=0.0", I would expect kappa=0.0 in the constructor, because the signature shown gives it no default.
+
+The author said this is not settled by what it was given:
+  - the order of the 2n non-central sigma points is not stated (the tests accept any order); which rows hold the positive and negative offsets?

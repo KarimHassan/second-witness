@@ -1,0 +1,5 @@
+22 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.StateSpace.dynamics/2.py)
+checked: libs/control/control/statesp.py
+
+The author said this is not settled by what it was given:
+  - the return shape for column-vector inputs is not stated; should `x` of shape (n, 1) give a result of shape (n,) or (n, 1)?

@@ -1,0 +1,12 @@
+6 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction/1.py)
+checked: libs/filterpy/filterpy/hinfinity/hinfinity_filter.py
+
+  test_returns_state_vector_with_shape_of_x
+    assert (2, 2) == (2, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - the class warning says the code is believed incorrect and that predict does not update the covariance, where I would expect a validated filter whose covariance is propagated in predict or explicitly documented as handled in update, and passing these prediction tests does not remove that warning.
+
+The author said this is not settled by what it was given:
+  - the prediction formula is not given, so no predicted value is checked against one; is it x = F x + B u, or something else, and which attributes hold the transition and control matrices?
+  - the shape of a nonzero u is not stated; should it be a column of length dim_x, or of a separate control dimension mapped through a control matrix?

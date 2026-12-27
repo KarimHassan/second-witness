@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHFilter.VRF/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the VRF docstring describes a VRF for ddx, I would expect only x and dx, because a g-h filter has no second derivative state and Returns lists two values.
+  - the class example `f.update(array([2,4])` is missing a closing parenthesis, I would expect `f.update(array([2,4]))`, because it is a syntax error as written.

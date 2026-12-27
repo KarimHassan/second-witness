@@ -1,0 +1,9 @@
+9 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.predict_steadystate/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_omitted_control_with_control_matrix_adds_nothing
+    assert (2, 2) == (2, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring says B defaults to 0, but the signature says B=1; I would expect one value, since with 0 a supplied u is ignored when B is omitted, while with 1 it is added directly to the state.
+  - P is documented as a parameter, but the signature has no P; I would expect it to be removed, since the steady-state form does not use or update the covariance.

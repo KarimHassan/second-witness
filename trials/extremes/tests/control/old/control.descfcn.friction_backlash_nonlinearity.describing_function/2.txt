@@ -1,0 +1,5 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.descfcn.friction_backlash_nonlinearity.describing_function/2.py)
+checked: libs/control/control/descfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - describing_function is documented to return a float, I would expect a complex value, because backlash has hysteresis and its first harmonic lags the input (e.g. 0.5 - 0.318j at A = b).

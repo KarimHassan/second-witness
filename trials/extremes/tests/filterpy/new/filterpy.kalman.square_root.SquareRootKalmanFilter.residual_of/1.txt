@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of/1.py)
+checked: libs/filterpy/filterpy/kalman/square_root.py
+
+The author said this is not settled by what it was given:
+  - which state the residual is measured against when x differs from x_prior (after update() or after assigning x without predict()); should it be z - H x or z - H x_prior?

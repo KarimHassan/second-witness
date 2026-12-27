@@ -1,0 +1,17 @@
+24 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.mateqn.dare/1.py)
+checked: libs/control/control/mateqn.py
+
+  test_matrix_equation_gain_and_eigenvalues[None-True-True]
+    numpy.linalg.LinAlgError: The associated symplectic pencil has eigenvalues too close to the unit circle
+
+  test_matrix_equation_gain_and_eigenvalues[scipy-True-True]
+    numpy.linalg.LinAlgError: The associated symplectic pencil has eigenvalues too close to the unit circle
+
+13 were skipped, so they say nothing: test_scalar_unstable_plant[slycot], test_scalar_integrator[slycot], test_zero_state_weight_selects_stabilizing_solution[slycot], test_scalar_cross_term[slycot], test_scalar_descriptor_matrix[slycot]
+
+The author thinks this is stated wrongly. Check it first:
+  - "R, S, E : 2D arrays, optional", I would expect R to be described as required but allowed to be None, because the signature gives R no default.
+  - "If `method` is 'slycot', unstabilized eigenvalues will be returned in the initial elements of `L`", I would expect this to be conditioned on stabilizing=False, because the default stabilizing=True should give a stabilized closed loop.
+
+The author said this is not settled by what it was given:
+  - the result for stabilizing=False is not defined; which solution X and gain G are returned, and how many initial elements of L are unstabilized?

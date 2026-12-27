@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.sigma_points.JulierSigmaPoints.sigma_points/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the examples `sigma_points(5, 9, 2)` and `sigma_points([5, 2], 9*eye(2), 2)` pass kappa as a third argument, but I would expect two, since the signature is `sigma_points(x, P)` and kappa is set in the constructor.
+  - `kappa : float` is listed under the parameters of `sigma_points`, but it should be documented only on the constructor, since the method does not accept it.
+
+The author said this is not settled by what it was given:
+  - with a custom `subtract`, should the plus points also go through it (as `subtract(x, -row)`, and so be wrapped) or use ordinary addition?

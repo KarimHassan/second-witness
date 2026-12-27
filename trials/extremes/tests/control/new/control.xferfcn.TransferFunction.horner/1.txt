@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.xferfcn.TransferFunction.horner/1.py)
+checked: libs/control/control/xferfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - horner is documented to return "complex", but I would expect an array with one value per output-input pair for MIMO systems, since a single complex number cannot hold them.
+  - the class attribute z is called the "discrete-time delay operator", but I would expect the forward shift (advance) operator, since the delay is z**-1.

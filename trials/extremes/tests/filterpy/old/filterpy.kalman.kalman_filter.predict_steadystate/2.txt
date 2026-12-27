@@ -1,0 +1,12 @@
+7 agree, 2 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.predict_steadystate/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_default_control_with_square_control_matrix_keeps_column_shape
+    assert (2, 2) == (2, 1)
+
+  test_default_control_with_square_control_matrix_keeps_1d_shape
+    assert (2, 2) == (2,)
+
+The author thinks this is stated wrongly. Check it first:
+  - B is documented as "default 0.", but the signature has B=1; I would expect them to agree, because the choice decides whether a supplied u affects the state when B is omitted.
+  - P is listed as a parameter, but the signature has no P; I would expect it to be removed, since this steady state form only computes x.

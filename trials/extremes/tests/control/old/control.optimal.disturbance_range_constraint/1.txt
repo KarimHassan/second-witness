@@ -1,0 +1,15 @@
+1 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.disturbance_range_constraint/1.py)
+checked: libs/control/control/optimal.py
+
+  test_returns_tuple_with_constraint_type_and_bounds[lb0-ub0]
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x10ef79700>, tuple)
+
+  test_returns_tuple_with_constraint_type_and_bounds[lb1-ub1]
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x10ed27dd0>, tuple)
+
+2 are written wrongly, so they say nothing: TypeError: assert_allclose() got an unexpected keyword argument 'abs'
+
+The author said this is not settled by what it was given:
+  - for a system with both control and disturbance inputs, the documentation does not say which inputs lb and ub refer to; should their length set the number of disturbances, and must it match the estimator's disturbance_indices?

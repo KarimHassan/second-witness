@@ -1,0 +1,1 @@
+trials/extremes/tests/filterpy/old/filterpy.kalman.UKF.UnscentedKalmanFilter.cross_variance/2.py never mentions UnscentedKalmanFilter.cross_variance, so it cannot check it

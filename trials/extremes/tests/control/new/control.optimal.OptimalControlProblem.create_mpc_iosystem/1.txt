@@ -1,0 +1,44 @@
+8 agree, 11 disagree (tests saved in trials/extremes/tests/control/new/control.optimal.OptimalControlProblem.create_mpc_iosystem/1.py)
+checked: libs/control/control/optimal.py
+
+  test_basis_states_are_coefficients
+    AttributeError: module 'control' has no attribute 'flatsys'
+
+  test_output_is_first_optimal_input[2-2.0--1.0]
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_output_is_first_optimal_input[3-3.0--1.0]
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_output_is_first_optimal_input[4--8.0-2.0]
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_input_gain_and_weights
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_closed_loop_receding_horizon
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_very_small_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_very_large_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_second_call_with_new_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_internal_state_does_not_change_convex_optimum
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_second_controller_from_same_problem
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes name a default `solve_ivp_options`, I would expect `solve_ivp_kwargs`, because that is the parameter listed for the class.
+  - `solve_ivp_kwargs`, `minimize_options` and `minimize_kwargs` are typed as str, I would expect dict, because they hold keywords and options passed to SciPy.
+  - the attributes are listed as `constraint` and `constrain_ub`, I would expect a consistent spelling such as `constraint_ub` next to `constraint_lb`, because the names otherwise disagree.
+
+The author said this is not settled by what it was given:
+  - in discrete time, is the integral cost also evaluated at the final time point, in addition to the terminal cost?
+  - after an update, do the controller states hold the optimal inputs as computed or shifted by one step, and in what order for several inputs?

@@ -1,0 +1,11 @@
+10 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.StateSpace.horner/1.py)
+checked: libs/control/control/statesp.py
+
+  test_pole_warns_by_default
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+The author thinks this is stated wrongly. Check it first:
+  - the return type is stated as "complex", I would expect a complex array indexed by (output, input) for MIMO systems, because the transfer function of such a system is a matrix.
+
+The author said this is not settled by what it was given:
+  - the result's shape and accepted forms of x are not given; may x be a 1-D array, and are singleton output, input or frequency axes kept in the result?

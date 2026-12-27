@@ -1,0 +1,62 @@
+1 agree, 17 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.OptimalControlProblem.create_mpc_iosystem/1.py)
+checked: libs/control/control/optimal.py
+
+  test_returns_discrete_time_nonlinear_iosystem
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_dimensions_single_input
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_dimensions_multiple_inputs
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_default_labels
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_default_name
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_custom_name_and_labels
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_is_first_optimal_input[3.0--1.0]
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_is_first_optimal_input[-6.0-2.0]
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_is_first_optimal_input[0.0-0.0]
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_shorter_horizon
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_independent_of_initial_guess_state
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_multiple_inputs
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_with_basis
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_output_respects_input_constraint
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_closed_loop_receding_horizon
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_input_output_response
+    AttributeError: 'list' object has no attribute 'size'
+
+  test_continuous_time_system_rejected
+    AttributeError: 'list' object has no attribute 'size'
+
+The author thinks this is stated wrongly. Check it first:
+  - the Attributes section names `constrain_ub`, I would expect `constraint_ub`, to match `constraint_lb`.
+  - the Notes name a `solve_ivp_options` default, I would expect `solve_ivp_kwargs`, which is the documented parameter.
+  - `solve_ivp_kwargs`, `minimize_options` and `minimize_kwargs` are typed as str, I would expect dict, since they hold keyword options.
+
+The author said this is not settled by what it was given:
+  - in discrete time, "each point along the trajectory" may or may not include the final point; is integral_cost summed there in addition to terminal_cost?
+  - after a controller step, is the stored input sequence the optimizer's solution as computed, or shifted one step ahead for the next solve?

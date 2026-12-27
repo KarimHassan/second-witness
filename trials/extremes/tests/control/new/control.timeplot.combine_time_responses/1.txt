@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.timeplot.combine_time_responses/1.py)
+checked: libs/control/control/timeplot.py
+
+The author said this is not settled by what it was given:
+  - trace labels for unlabeled inputs when trace_labels is omitted: should they be None, or derived from each response's title or system name?
+  - the default title is only described as "plot type and system name(s)": what exact string and format should it have?

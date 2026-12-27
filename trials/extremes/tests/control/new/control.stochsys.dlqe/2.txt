@@ -1,0 +1,16 @@
+10 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.stochsys.dlqe/2.py)
+checked: libs/control/control/stochsys.py
+
+  test_output_in_other_units[1e-12]
+    [0, 0]: 264705882352.94116 (ACTUAL), 250000000000.0 (DESIRED)
+    ACTUAL: array([[2.647059e+11]])
+    DESIRED: array([[2.5e+11]])
+
+  test_output_in_other_units[1000000000000.0]
+    [0, 0]: 2.6923076923076924e-13 (ACTUAL), 2.5e-13 (DESIRED)
+    ACTUAL: array([[2.692308e-13]])
+    DESIRED: array([[2.5e-13]])
+
+The author thinks this is stated wrongly. Check it first:
+  - P is said to solve A P + P A^T - (P C^T + G N) R^{-1} (C P + N^T G^T) + G Q G^T = 0, but I would expect P = A P A^T - A P C^T (C P C^T + R)^{-1} C P A^T + G Q G^T (for N = 0), because the stated equation is the continuous-time one and the function is discrete-time; these tests use the discrete one.
+  - NN is described as "not yet supported", but the signature (as N) and the example dlqe(A, G, C, QN, RN, NN) offer it; I would expect the example to be removed or the support to be documented.

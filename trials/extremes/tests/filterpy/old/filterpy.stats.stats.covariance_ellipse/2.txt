@@ -1,0 +1,5 @@
+17 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.stats.stats.covariance_ellipse/2.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author said this is not settled by what it was given:
+  - width/height versus major/minor axis: is width_radius always the larger radius, with angle_radians giving the major axis direction?

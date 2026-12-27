@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.predict_steadystate/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - B is documented as "default 0.", I would expect "default 1" as in the signature B=1, since the two give different results for a non-zero u with B omitted.
+  - P is listed as a parameter, I would expect it to be absent, since the signature does not take it and this steady state form computes only x.

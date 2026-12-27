@@ -1,0 +1,13 @@
+16 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.modelsimp.markov/1.py)
+checked: libs/control/control/modelsimp.py
+
+  test_warns_when_data_shorter_than_m
+    ValueError: could not broadcast input array from shape (1,2) into shape (1,0)
+
+The author thinks this is stated wrongly. Check it first:
+  - `m` "Defaults to len(U)", I would expect the number of time samples, because for 2D `U` with `transpose=False`, len(U) is the number of inputs.
+  - "`YY` is a 1D or 3D array, and r is an integer", I would expect `Y` and `U` as 1D or 2D arrays and `m` as the integer, because the parameter list says so and defines no `YY` or `r`.
+  - reference [1] is dated 2012, I would expect 1993, because Journal of Guidance, Control, and Dynamics volume 16, issue 2 was published in 1993.
+
+The author said this is not settled by what it was given:
+  - the shape of `H` for multiple inputs or outputs (and whether `transpose=True` changes it), so should it be (outputs, inputs, m), a block row (outputs, inputs*m), or something else?

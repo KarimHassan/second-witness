@@ -1,0 +1,8 @@
+20 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.StateSpace.dynamics/1.py)
+checked: libs/control/control/statesp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the signature accepts `params` but the Parameters section omits it, I would expect it to be documented (e.g. as ignored), since callers cannot tell whether it affects the result.
+
+The author said this is not settled by what it was given:
+  - the returned shape is only given as "ndarray"; if `x` or `u` is a column vector of shape (n, 1), should the result be (nstates,) or (nstates, 1)?

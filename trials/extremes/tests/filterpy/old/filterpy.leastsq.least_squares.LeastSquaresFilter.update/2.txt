@@ -1,0 +1,19 @@
+36 agree, 3 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.leastsq.least_squares.LeastSquaresFilter.update/2.py)
+checked: libs/filterpy/filterpy/leastsq/least_squares.py
+
+  test_x_has_documented_shape[0]
+    assert (1,) == (1, 1)
+
+  test_x_has_documented_shape[1]
+    assert (2,) == (2, 1)
+
+  test_x_has_documented_shape[2]
+    assert (3,) == (3, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - "K[1] for orders 0 and 1" should be "K[1] for orders 1 and 2", because order 0 has one gain and order 2 has three.
+  - the example reads lsq.error and lsq.derror, but the documented estimates are in lsq.x (x[0], x[1]) and no such attributes are listed.
+  - y is "difference between measurement projection of previous estimate", which should read "between the measurement and the projection of the previous estimate".
+
+The author said this is not settled by what it was given:
+  - with fewer than order+1 measurements the derivatives are not determined by the data; what should x[1] and x[2] be during those first updates?

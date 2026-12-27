@@ -1,0 +1,21 @@
+10 agree, 3 disagree (tests saved in trials/extremes/tests/control/new/control.ctrlutil.unwrap/1.py)
+checked: libs/control/control/ctrlutil.py
+
+  test_integer_input_with_default_period
+    numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+  test_very_small_continuous_angles_default_period
+    [1]: 2.0000889005823408e-12 (ACTUAL), 2e-12 (DESIRED)
+    [2]: 3.000177801164682e-12 (ACTUAL), 3e-12 (DESIRED)
+    ACTUAL: array([1.000000e-12, 2.000089e-12, 3.000178e-12])
+
+  test_second_call_with_changed_period
+    [1]: -0.28318530717958623 (ACTUAL), 6.0 (DESIRED)
+    [2]: 0.7168146928204138 (ACTUAL), 7.0 (DESIRED)
+    ACTUAL: array([ 1.      , -0.283185,  0.716815])
+
+The author thinks this is stated wrongly. Check it first:
+  - "jumps of period/2 eliminated", I would expect "jumps larger than period/2 removed by adding multiples of period", since the wording does not say that larger jumps are the ones corrected.
+
+The author said this is not settled by what it was given:
+  - For multidimensional angle arrays, which axis should be unwrapped, or should such input be rejected?

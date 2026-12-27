@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.flatsys.systraj.SystemTrajectory.eval/1.py)
+checked: libs/control/control/flatsys/systraj.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `flaglen` is described as "the number of derivatives of the flat output", but I would expect the flag length, counting the output itself (highest derivative order + 1), because the flag holds z as well as its derivatives; these tests assume the flag length.

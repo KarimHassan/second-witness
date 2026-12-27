@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.timeplot.combine_time_responses/2.py)
+checked: libs/control/control/timeplot.py
+
+The author said this is not settled by what it was given:
+  - "trace names are taken from the input data or set to None" does not say which attribute names a single-trace response, so which of its title, system name or nothing should become its trace label, and is None one value or one per trace?
+  - "Defaults to plot type and system name(s)" gives no format, so what exact string should the default title be, and should it be stored in the result or only generated when plotting?

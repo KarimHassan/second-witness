@@ -1,0 +1,11 @@
+12 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.UKF.UnscentedKalmanFilter.batch_filter/1.py)
+checked: libs/filterpy/filterpy/kalman/UKF.py
+
+  test_scalar_dts
+    TypeError: 'float' object is not iterable
+
+The author thinks this is stated wrongly. Check it first:
+  - the example unpacks `(mu, cov, _, _) = ukf.batch_filter(...)`, I would expect `(mu, cov) = ...`, because Returns lists only means and covariance.
+  - means is stated as shape (n,dim_x,1), I would expect (n,dim_x), because x is documented as array(dim_x) and the text indexes means[k,:] as the state.
+  - state_add is described as a function that "subtracts two state vectors", I would expect "adds", because it defaults to np.add and computes x + K@y.
+  - batch_filter's UT is described as for sigma points passed through hx, I would expect the text to say whether it also covers fx, because batch_filter runs predict as well as update and both accept UT.

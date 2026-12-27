@@ -1,0 +1,14 @@
+17 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.nichols_plot/1.py)
+checked: libs/control/control/nichols.py
+
+  test_lines_array_shape_matches_subplots
+    assert (1,) == (1, 1)
+
+  test_very_small_phase_at_tiny_frequency
+    [1]: -1.145939457247768e-10 (ACTUAL), -1.1459155902616464e-10 (DESIRED)
+    [2]: -2.2919027814816576e-10 (ACTUAL), -2.291831180523293e-10 (DESIRED)
+    ACTUAL: array([-5.729578e-11, -1.145939e-10, -2.291903e-10])
+
+The author said this is not settled by what it was given:
+  - phase branch of the plotted curve, so tests compare it modulo 360 degrees: should phase be unwrapped, and from which starting value?
+  - omega may be a "list or bounds": is a two-element input two frequencies to plot or the limits of a range, and which container types mean which?

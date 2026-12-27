@@ -1,0 +1,8 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.get_prediction/1.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute "S" is listed twice, the second time as "Inverse system uncertainty"; I would expect the second to be named "SI", since one name cannot hold both quantities.
+
+The author said this is not settled by what it was given:
+  - how alpha enters the predicted covariance when alpha > 1; is it alpha**2 * F P F' + Q, alpha * F P F' + Q, or another form?

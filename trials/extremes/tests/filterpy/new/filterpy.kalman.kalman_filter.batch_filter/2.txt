@@ -1,0 +1,14 @@
+10 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.batch_filter/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_control_input_and_none_control_means_zero
+    TypeError: unsupported operand type(s) for *: 'float' and 'NoneType'
+
+The author thinks this is stated wrongly. Check it first:
+  - a None entry in Bs is said to use `self.B`, I would expect a stated default for this standalone function, because it has no `self`.
+  - the example calls `kf.batch_filter(zs, ...)` without x or P, I would expect `batch_filter(x, P, zs, Fs, Qs, Hs, Rs)`, because that is the documented signature.
+  - the example passes `Qs=None`, I would expect a list of covariances, because Qs is documented as a required list and no meaning is given for None.
+  - `means_predictions` and `covariance_predictions` are explained using `means[k,:]` and `covariance[k,:,:]`, I would expect their own names, because those names refer to the post-update outputs.
+
+The author said this is not settled by what it was given:
+  - output shape for a one-dimensional x of shape (dim_x,), should the means be (n, dim_x) or (n, dim_x, 1)?

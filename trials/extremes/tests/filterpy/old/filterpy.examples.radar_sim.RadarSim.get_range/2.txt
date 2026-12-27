@@ -1,0 +1,24 @@
+2 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.examples.radar_sim.RadarSim.get_range/2.py)
+checked: libs/filterpy/filterpy/examples/radar_sim.py
+
+  test_stationary_object_slant_range_is_hypotenuse
+    assert [504.84972952...0207643532857] == approx([500.0....0 ± 5.0e-04])
+
+  test_object_directly_overhead_range_equals_altitude
+    assert 1006.1544616131334 == 1000.0 ± 0.001
+
+  test_negative_position_gives_positive_range
+    assert 489.9789585648853 == 500.0 ± 5.0e-04
+
+  test_receding_object_advances_by_vel_times_dt
+    AssertionError: got [506.8040493622816, 713.653720170321, 981.4270973840353, 1254.2876401457406], expected [400.0, 500.0, 721.110255092798, 984.8857801796105] or [500.0, 721.110255092798, 984.8857801796105, 1264.9110640673518]
+
+  test_step_length_scales_with_dt
+    AssertionError: got [493.4887676613675, 734.3492625367593, 991.4544183719267, 1264.6926516929643], expected [400.0, 500.0, 721.110255092798, 984.8857801796105] or [500.0, 721.110255092798, 984.8857801796105, 1264.9110640673518]
+
+  test_approaching_object_range_falls_then_rises
+    AssertionError: got [717.0384463713458, 505.9686540514317, 391.688475671796, 505.55911881342377, 744.1545435576726], expected [984.8857801796105, 721.110255092798, 500.0, 400.0, 500.0] or [721.110255092798, 500.0, 400.0, 500.0, 721.110255092798]
+
+The author said this is not settled by what it was given:
+  - timing of the first measurement, does the first call return the range at the initial pos or after advancing by dt?
+  - meaning of process_err_pct, is 0.05 a fraction (5%) or a percentage (0.05%), and which quantities does it scale and with what noise distribution?

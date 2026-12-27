@@ -1,0 +1,31 @@
+4 agree, 7 disagree (tests saved in trials/extremes/tests/control/new/control.optimal.OptimalControlProblem.create_mpc_iosystem/2.py)
+checked: libs/control/control/optimal.py
+
+  test_one_step_horizon_output
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_two_step_horizon_output_is_first_input
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_very_small_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_very_large_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_second_call_with_new_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_simulated_response_to_state_sequence
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_basis_coefficients_are_states
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+The author thinks this is stated wrongly. Check it first:
+  - defaults are said to be set via `optimal.solve_ivp_options`, expected `optimal.solve_ivp_kwargs`, because the listed parameter is `solve_ivp_kwargs`.
+  - `solve_ivp_kwargs`, `minimize_options` and `minimize_kwargs` are typed as str, expected dict, because they hold keyword options.
+
+The author said this is not settled by what it was given:
+  - whether the integral cost is also applied at the final time point in discrete time; should the sum include timepts[-1] or stop before it?
+  - the controller's next internal state; should it store the optimal inputs as computed for the current step or shifted forward by one step?

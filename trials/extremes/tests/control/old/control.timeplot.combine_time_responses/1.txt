@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.timeplot.combine_time_responses/1.py)
+checked: libs/control/control/timeplot.py
+
+The author said this is not settled by what it was given:
+  - trace labels for single-trace responses that carry none, "taken from the input data or set to None", so which attribute (title, system name, other) supplies the name, and when is it None?
+  - responses sampled on different time vectors, so should they be rejected, interpolated onto a common time base, or combined some other way?

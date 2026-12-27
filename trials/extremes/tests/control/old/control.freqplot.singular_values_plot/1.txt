@@ -1,0 +1,17 @@
+27 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.singular_values_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_are_in_Hz_when_Hz_true
+    [0]: 0.15915494309189535 (ACTUAL), 1 (DESIRED)
+    [1]: 15.915494309189533 (ACTUAL), 100 (DESIRED)
+    ACTUAL: array([ 0.159155, 15.915494])
+
+The author thinks this is stated wrongly. Check it first:
+  - the Notes say plot=False returns `phase` in radians, I would expect only singular values and frequencies, because singular values are non-negative gains with no phase.
+  - `plot` says legacy values are returned "If given", I would expect only when plot=False as the Notes say, because "If given" also covers plot=True.
+  - `legend_loc` says there is no legend for a single response, but `show_legend` shows one for more than one line on an axis, which a single MIMO response has.
+  - `grid` refers to "gain and phase plots", I would expect only the singular value plot, because this function draws no phase.
+
+The author said this is not settled by what it was given:
+  - must FrequencyResponseData input come from singular_values_response, or may it hold the raw response matrix whose singular values the function then computes?
+  - for a MIMO system with plot=False, is `mag` the singular values or the element-wise response magnitude, and with what array layout?

@@ -1,0 +1,11 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "359-1 degreees is 2, not 358", I would expect -2 for x - y with x=359 and y=1, because 359 is 2 degrees behind 1.
+  - "kappa : float, default=0.0", I would expect `kappa=0.0` in the constructor, because the signature shown gives kappa no default.
+  - num_sigmas is the "Number of sigma points for each variable in the state x", I would expect the total number of sigma points, because there are 2n+1 for the whole state.
+  - the text cites [3], [4], [5] and [6], I would expect those entries under References, because only [1] is listed.
+
+The author said this is not settled by what it was given:
+  - with a custom subtract for angles, should the returned sigma points be wrapped into a particular range, and how should addition be formed from subtract?

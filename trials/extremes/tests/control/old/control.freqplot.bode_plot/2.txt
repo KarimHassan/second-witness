@@ -1,0 +1,18 @@
+29 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.bode_plot/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_frequency_response_data_input
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+  test_omega_limits_are_in_Hz_when_Hz_true
+    [0]: 0.07957747154594767 (ACTUAL), 0.5 (DESIRED)
+    [1]: 7.957747154594766 (ACTUAL), 50.0 (DESIRED)
+    ACTUAL: array([0.079577, 7.957747])
+
+The author thinks this is stated wrongly. Check it first:
+  - initial_phase defaults to -180 when wrap_phase is False, I would expect 0 or the natural low-frequency phase, since "closest to -180" would put a differentiator at -270 instead of +90.
+  - unwrapped phase is "continuously increasing or decreasing", I would expect only "free of 360 degree jumps", since phase need not be monotonic (e.g. a lead-lag system).
+  - omega, omega_limits and omega_num are "ignored if data is not a list of systems", I would expect "ignored if data is frequency response data", since a single LTI system is also accepted.
+
+The author said this is not settled by what it was given:
+  - legacy return values (plot=True or False): is magnitude absolute or dB, phase in radians or degrees, frequency in rad/s or Hz, and do dB, deg and Hz affect them?

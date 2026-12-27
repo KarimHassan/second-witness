@@ -1,0 +1,34 @@
+14 agree, 9 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.update_steadystate/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_docstring_univariate_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_scalar_default_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_with_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_negative_innovation
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_multivariate_default_H
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+  test_scalar_extreme_scale[1e-12]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_scalar_extreme_scale[1000000000000.0]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_state_and_measurement_in_different_units[1e-12]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_state_and_measurement_in_different_units[1000000000000.0]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as (dim_x, dim_x), expected (dim_z, dim_x), because H maps the state into measurement space for z - Hx.
+  - the example `update_steadystate(x, P, z, H)` does not match the signature, expected `update_steadystate(x, z, K, H)`, since there is no P and K is required.
+  - the text says floats are returned "for x, P", expected only x, because the function takes no P and the Returns section lists only x.

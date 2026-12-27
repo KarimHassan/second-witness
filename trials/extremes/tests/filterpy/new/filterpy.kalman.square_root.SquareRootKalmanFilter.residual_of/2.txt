@@ -1,0 +1,5 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of/2.py)
+checked: libs/filterpy/filterpy/kalman/square_root.py
+
+The author said this is not settled by what it was given:
+  - after update() and before the next predict(), x (posterior) and x_prior differ; should residual_of subtract H x or H x_prior?

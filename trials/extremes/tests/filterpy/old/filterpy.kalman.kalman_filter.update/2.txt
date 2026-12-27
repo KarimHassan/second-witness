@@ -1,0 +1,29 @@
+9 agree, 6 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.update/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_univariate_documented_example
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_floats_return_floats
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_default_H_is_one
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_return_all
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_return_all_false_returns_only_x_and_P
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_multivariate_default_H
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as numpy.array(dim_x, dim_x), expected (dim_z, dim_x), because H maps the state into measurement space and z, R have size dim_z.
+  - The Returns section types x and P as numpy.array, expected "numpy.array or float", because the description says float inputs return floats.
+  - The example "update(x, P, 1" is cut off, expected a complete call including R, because it cannot be run as written.
+
+The author said this is not settled by what it was given:
+  - log_likelihood has no formula (tested only as finite); is it the log of the Gaussian density N(y; 0, S), including the normalising constant?
+  - A float R with dim_z > 1 could mean R times the identity or R added to every element of S; which is intended?

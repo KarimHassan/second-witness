@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.CubatureKalmanFilter.ckf_transform/1.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author said this is not settled by what it was given:
+  - the layout of Xs is not stated (these tests assume one point per row), so is it (number of points, state dimension) or the transpose?
+  - the shape of the returned mean is not stated (these tests accept either), so should it be (n,) or an (n, 1) column vector?

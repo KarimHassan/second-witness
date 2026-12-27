@@ -1,0 +1,11 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHFilter.VRF_prediction/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class docstring says x[1] and x[2] hold the first and second derivatives for "order 1 and 2 filters"; I would expect derivatives in dx only, because a g-h filter has no order 2 or order parameter, and the array example uses x for two independent variables.
+  - VRF_prediction divides by sigma^2_x without defining it; I would expect it to be named as the measurement noise variance, because the subscript x suggests the variance of the state.
+  - the array example reads `f.update(array([2,4])`; I would expect `f.update(array([2,4]))`, because a closing parenthesis is missing.
+  - the class docstring refers to "x0"; I would expect "x", because that is the constructor parameter's name.
+
+The author said this is not settled by what it was given:
+  - VRF_prediction gives no closed form in g and h and does not state its noise assumptions; does the author mean the steady-state value under independent, equal-variance measurement noise, as tested here?

@@ -1,0 +1,10 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother/2.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the residual_x/residual_z example sets `y = 2*np.pi` when y < -np.pi, expected `y += 2*np.pi`, because the stated version discards the difference.
+  - the class is described as "Cubuture Kalman filter (UKF)", expected "Cubature Kalman filter (CKF)", because the UKF is a different filter.
+  - x_prior is documented as numpy.array(dim_x, 1) while x is numpy.array(dim_x), expected one shape, because x_prior is a copy of the predicted x.
+
+The author said this is not settled by what it was given:
+  - indexing of Qs and dts; does the transition from step k to k+1 use element k or element k+1?

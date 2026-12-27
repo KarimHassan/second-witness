@@ -1,0 +1,16 @@
+38 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.singular_values_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_in_Hz
+    [0]: 0.015915494309189534 (ACTUAL), 0.1 (DESIRED)
+    [1]: 1.5915494309189535 (ACTUAL), 10.0 (DESIRED)
+    ACTUAL: array([0.015915, 1.591549])
+
+The author thinks this is stated wrongly. Check it first:
+  - plot=False is said to return mag, phase (radians) and omega, I would expect only singular values and omega, because singular values are real and non-negative and have no phase.
+  - legend_loc says there is no legend for a single response, while show_legend says one appears with more than one line on an axis, and these conflict for a single MIMO system with several singular values.
+  - grid is said to apply to "gain and phase plots", I would expect only the singular value plot, because this function has no phase plot.
+
+The author said this is not settled by what it was given:
+  - Does dB=True also convert the magnitudes returned when plot is given, or does it affect only the plotted lines?
+  - In what order are a system's singular values arranged in cplt.lines and in the returned magnitude array (largest first or otherwise, and along which axis)?

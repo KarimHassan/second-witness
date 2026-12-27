@@ -1,0 +1,9 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.descfcn.relay_hysteresis_nonlinearity.describing_function/2.py)
+checked: libs/control/control/descfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return value is documented as "float", I would expect "complex", because hysteresis causes a phase lag of asin(c/A) and so a nonzero imaginary part.
+  - c is documented as the "Width of hysteresis region", I would expect "half-width" (or switching threshold), because the stated region -c <= x <= c has width 2c.
+
+The author said this is not settled by what it was given:
+  - amplitudes A < c never switch the relay, so should the method return NaN, zero or something else?

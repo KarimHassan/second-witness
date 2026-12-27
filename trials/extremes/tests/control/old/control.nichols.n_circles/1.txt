@@ -1,0 +1,6 @@
+32 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.nichols.n_circles/1.py)
+checked: libs/control/control/nichols.py
+
+The author said this is not settled by what it was given:
+  - Do mag_min and mag_max bound the closed-loop magnitude |Gcl| or the open-loop magnitude |Gol| of the returned points?
+  - What is the layout of the returned array: is each phase's contour a row or a column?

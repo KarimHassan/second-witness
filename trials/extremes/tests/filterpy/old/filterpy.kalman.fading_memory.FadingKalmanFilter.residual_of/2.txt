@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of/2.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute list names `S` twice, the second time as "Inverse system uncertainty"; I would expect `SI` there, because one name cannot hold both S and its inverse.
+
+The author said this is not settled by what it was given:
+  - after update(), is the residual measured against the current (posterior) state `x` or the predicted state `x_prior`?
+  - for dim_z > 1, should a 1-D z of length dim_z be accepted, and if so is the residual returned as 1-D or as a (dim_z, 1) column?

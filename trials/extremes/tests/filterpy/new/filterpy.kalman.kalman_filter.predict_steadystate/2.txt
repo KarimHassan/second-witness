@@ -1,0 +1,6 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.predict_steadystate/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - B is documented as "default 0.", but the signature has B=1; I would expect them to agree, since with a nonzero u and no B the result is either Fx + u or Fx.
+  - P (covariance matrix) is listed under Parameters, but the signature has no P; I would expect it to be removed, since this steady state form only computes x.

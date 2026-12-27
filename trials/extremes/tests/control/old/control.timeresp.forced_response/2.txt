@@ -1,0 +1,8 @@
+31 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.timeresp.forced_response/2.py)
+checked: libs/control/control/timeresp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - with timepts None, "len(inputs)" time steps are simulated; I would expect the length of the time axis (inputs.shape[-1], or shape[0] if transpose), since len() of a 2D (input, time) array is the number of inputs.
+
+The author said this is not settled by what it was given:
+  - resp.inputs is described as indexed by input and time, but squeezing is described only for outputs; for a SISO system, should resp.inputs be 1D or 2D?

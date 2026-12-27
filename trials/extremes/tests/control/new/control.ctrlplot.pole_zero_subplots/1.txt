@@ -1,0 +1,16 @@
+34 agree, 3 disagree (tests saved in trials/extremes/tests/control/new/control.ctrlplot.pole_zero_subplots/1.py)
+checked: libs/control/control/ctrlplot.py
+
+  test_equal_scaling_gives_equal_units[0]
+    ACTUAL: array(64.049587)
+    DESIRED: array(140.)
+
+  test_equal_scaling_gives_equal_units[True]
+    ACTUAL: array(64.049587)
+    DESIRED: array(140.)
+
+  test_rcparams_override_is_applied_on_each_call
+    AssertionError: assert 8.33 == 23.0
+
+The author said this is not settled by what it was given:
+  - a grid or dt list is ordered "columns then rows"; for a layout with several rows and columns, does the column index or the row index vary fastest?

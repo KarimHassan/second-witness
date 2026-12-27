@@ -1,0 +1,5 @@
+7 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.flatsys.systraj.SystemTrajectory.eval/1.py)
+checked: libs/control/control/flatsys/systraj.py
+
+The author said this is not settled by what it was given:
+  - `flaglen` is described as "the number of derivatives of the flat output", so does it count the zeroth derivative (3 for [z, z', z'']) or not (2)?

@@ -1,0 +1,8 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of/1.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute list names "S" twice, the second as "Inverse system uncertainty"; I would expect "SI" there, because S and its inverse are different quantities.
+
+The author said this is not settled by what it was given:
+  - residual_of does not say which state it subtracts from z; after update(), or after assigning x without predict(), should it use the current x or x_prior?

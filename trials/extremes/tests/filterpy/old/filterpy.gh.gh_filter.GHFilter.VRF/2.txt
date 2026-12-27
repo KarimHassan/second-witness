@@ -1,0 +1,7 @@
+24 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.VRF/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the VRF docstring covers x, dx and ddx and gives a ddx formula, but I would expect only x and dx, because a g-h filter has no ddx state and Returns lists two values.
+  - the class docstring says x[1] and x[2] hold derivatives, but I would expect x to hold only tracked values, because dx is a separate argument and the array example treats elements as independent variables.
+  - the example `f.update(array([2,4])` is missing a closing parenthesis, so I would expect `f.update(array([2,4]))`, because as written it is a syntax error.

@@ -1,0 +1,10 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.common.helpers.pretty_str/2.py)
+checked: libs/filterpy/filterpy/common/helpers.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the first example calls `pprint('cov', ...)`, but I would expect `print(pretty_str('cov', ...))`, because this function is `pretty_str` and the second example uses it that way.
+  - the text says it "Optionally transposes column vectors", but I would expect either an option or "always", because the signature `(label, arr)` has no way to choose.
+  - "any time convertible by `str(arr)`" is stated, but I would expect "any type", because it appears to be a typo.
+
+The author said this is not settled by what it was given:
+  - a long column vector may exceed NumPy's line width; should its transposed form wrap (and how should later lines be indented) or stay on one line?

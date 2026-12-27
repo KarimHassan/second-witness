@@ -1,0 +1,12 @@
+21 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.stats.stats.plot_3d_covariance/1.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+  test_extra_kwargs_reach_plot_surface
+    TypeError: 1.calls.<locals>.spy() got multiple values for keyword argument 'linewidth'
+
+The author thinks this is stated wrongly. Check it first:
+  - `ax` is typed as matplotlib.axes._subplots.Axes3DSubplot, I would expect mpl_toolkits.mplot3d.axes3d.Axes3D, because current Matplotlib no longer provides the former class.
+
+The author said this is not settled by what it was given:
+  - no return value is documented. Should the function return nothing, or the axis or surface it drew?
+  - "fit the ellipse" may mean tight limits on each axis or equal ranges on all three. Which is intended, and with how much margin?

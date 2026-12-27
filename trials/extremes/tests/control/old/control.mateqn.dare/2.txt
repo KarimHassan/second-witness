@@ -1,0 +1,11 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.mateqn.dare/2.py)
+checked: libs/control/control/mateqn.py
+
+10 were skipped, so they say nothing: test_scalar_unit_system[slycot], test_scalar_unstable_plant[slycot], test_scalar_cross_term[slycot], test_scalar_descriptor[slycot], test_r_none_is_identity[slycot]
+
+The author thinks this is stated wrongly. Check it first:
+  - "If `method` is 'slycot', unstabilized eigenvalues will be returned in the initial elements of `L`", I would expect this to be conditional on `stabilizing=False`, since the default stabilizing=True should give stable eigenvalues with slycot.
+  - R is listed as optional and "If R is None, it is set to the identity matrix", but the signature gives R no default, so I would expect `R=None` in the signature or R documented as required but accepting None.
+
+The author said this is not settled by what it was given:
+  - "Not supported for 'scipy'" does not say what happens with stabilizing=False under scipy (or under method=None without slycot); should it raise, or be ignored and return the stabilizing solution?

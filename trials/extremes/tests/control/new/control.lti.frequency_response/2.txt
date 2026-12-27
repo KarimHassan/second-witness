@@ -1,0 +1,11 @@
+29 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.lti.frequency_response/2.py)
+checked: libs/control/control/lti.py
+
+  test_mimo_scalar_frequency_is_two_dimensional
+    assert (2, 2, 1) == (2, 2)
+
+The author thinks this is stated wrongly. Check it first:
+  - `omega` is "a list, tuple, array" of frequencies to evaluate, yet a two-element list is "equivalent to providing omega_limits"; I would expect two listed frequencies to be evaluated or the exception stated under the first description, because both cannot hold.
+
+The author said this is not settled by what it was given:
+  - a SISO system with scalar omega and default squeeze is "1D, indexed by frequency", but the frequency axis is described only for array_like omega; should the result have shape (1,) or ()?

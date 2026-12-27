@@ -1,0 +1,10 @@
+14 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.lti.LTI.damp/2.py)
+checked: libs/control/control/lti.py
+
+  test_transfer_function_extreme_scales[1e-11]
+    [0]: (-5.9999999999999995e-12-2.9871172848880176e-20j) (ACTUAL), (-5.9999999999999995e-12-8e-12j) (DESIRED)
+    [1]: (-5.9999999999999995e-12+2.9871172848880176e-20j) (ACTUAL), (-5.9999999999999995e-12+8e-12j) (DESIRED)
+    ACTUAL: array([-6.e-12-2.987117e-20j, -6.e-12+2.987117e-20j])
+
+The author said this is not settled by what it was given:
+  - for discrete-time systems (including dt=True), are wn and zeta computed from the z-plane poles or from s = ln(z)/dt, and are the returned poles z or s?

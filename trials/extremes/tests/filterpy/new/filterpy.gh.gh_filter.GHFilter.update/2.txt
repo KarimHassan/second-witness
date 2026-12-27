@@ -1,0 +1,15 @@
+13 agree, 2 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHFilter.update/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_predictions_and_measurement_are_stored
+    ACTUAL: array(0.)
+    DESIRED: array(15.)
+
+  test_second_call_with_new_measurement
+    ACTUAL: array(0.)
+    DESIRED: array(20.)
+
+The author thinks this is stated wrongly. Check it first:
+  - the class docstring says x[0] is the value, x[1] the first derivative and x[2] the second (by "order"), I would expect x to hold only tracked values with derivatives in dx, because the constructor takes no order and the array example treats x as two independent variables.
+  - update() lists the modified member "residual" while the class attributes call the residual "y", I would expect one name, because both describe the difference between measurement and prediction.
+  - the example "f.update(array([2,4])" is missing a closing parenthesis, I would expect "f.update(array([2,4]))", because as written it is a syntax error.

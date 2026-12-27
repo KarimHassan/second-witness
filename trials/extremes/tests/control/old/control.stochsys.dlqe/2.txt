@@ -1,0 +1,8 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.stochsys.dlqe/2.py)
+checked: libs/control/control/stochsys.py
+
+1 were skipped, so they say nothing: test_slycot_method
+
+The author thinks this is stated wrongly. Check it first:
+  - P is said to solve A P + P A^T - (P C^T + G N) R^-1 (C P + N^T G^T) + G Q G^T = 0; expected the discrete equation P = A P A^T - (A P C^T + G N)(C P C^T + R)^-1 (C P A^T + N^T G^T) + G Q G^T, since the stated one is continuous-time.
+  - the example calls dlqe(A, G, C, QN, RN, NN) while NN is documented as "not yet supported"; expected the example to be removed or NN to be supported, since the two statements contradict each other.

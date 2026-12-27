@@ -1,0 +1,21 @@
+27 agree, 4 disagree (tests saved in trials/extremes/tests/control/new/control.ctrlplot.pole_zero_subplots/2.py)
+checked: libs/control/control/ctrlplot.py
+
+  test_equal_scaling_gives_equal_units[0-empty]
+    ACTUAL: array(0.251623)
+    DESIRED: array(1.)
+
+  test_equal_scaling_gives_equal_units[True-empty]
+    ACTUAL: array(0.251623)
+    DESIRED: array(1.)
+
+  test_equal_scaling_gives_equal_units[0.1-empty]
+    ACTUAL: array(0.251623)
+    DESIRED: array(1.)
+
+  test_rcparams_override_applies_and_can_change
+    assert (1.0, 1.0, 1.0, 1.0) == (1.0, 0.0, 0.0, 1.0)
+
+The author said this is not settled by what it was given:
+  - "columns then rows" for a grid or dt list on a grid of 2x2 or larger: does the column index or the row index vary fastest?
+  - how should grid=False differ from grid='empty', and what do grid=None and scaling=None resolve to?

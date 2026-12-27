@@ -1,0 +1,88 @@
+12 agree, 27 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHKFilter.VRF/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_deadbeat_gains_match_three_point_quadratic[1.0-expected0]
+    ZeroDivisionError: float division by zero
+
+  test_deadbeat_gains_match_three_point_quadratic[2.0-expected1]
+    ZeroDivisionError: float division by zero
+
+  test_deadbeat_gains_match_three_point_quadratic[0.5-expected2]
+    ZeroDivisionError: float division by zero
+
+  test_x_vrf_matches_definition_critically_damped[0.1-0.2]
+    assert -2.16648587464038 == 0.9845679012345677 ± 9.8e-08
+
+  test_x_vrf_matches_definition_critically_damped[0.1-0.5]
+    assert -1.4320685434516525 == 0.8024691358024691 ± 8.0e-08
+
+  test_x_vrf_matches_definition_critically_damped[0.1-0.8]
+    assert -0.6870133735599916 == 0.3822079967484632 ± 3.8e-08
+
+  test_x_vrf_matches_definition_critically_damped[1.0-0.2]
+    assert -2.16648587464038 == 0.9845679012345677 ± 9.8e-08
+
+  test_x_vrf_matches_definition_critically_damped[1.0-0.5]
+    assert -1.4320685434516525 == 0.802469135802469 ± 8.0e-08
+
+  test_x_vrf_matches_definition_critically_damped[1.0-0.8]
+    assert -0.6870133735599916 == 0.3822079967484632 ± 3.8e-08
+
+  test_x_vrf_matches_definition_critically_damped[3.0-0.2]
+    assert -2.16648587464038 == 0.9845679012345677 ± 9.8e-08
+
+  test_x_vrf_matches_definition_critically_damped[3.0-0.5]
+    assert -1.4320685434516525 == 0.8024691358024693 ± 8.0e-08
+
+  test_x_vrf_matches_definition_critically_damped[3.0-0.8]
+    assert -0.6870133735599916 == 0.3822079967484632 ± 3.8e-08
+
+  test_dx_vrf_matches_definition_critically_damped[0.1-0.2]
+    assert 1.2839506172839503 == 256.79012345679007 ± 2.6e-05
+
+  test_dx_vrf_matches_definition_critically_damped[0.1-0.5]
+    assert 0.20679012345679013 == 41.35802469135802 ± 4.1e-06
+
+  test_dx_vrf_matches_definition_critically_damped[0.1-0.8]
+    assert 0.008929025046994861 == 1.7858050093989724 ± 1.8e-07
+
+  test_dx_vrf_matches_definition_critically_damped[1.0-0.2]
+    assert 1.2839506172839503 == 2.5679012345679015 ± 2.6e-07
+
+  test_dx_vrf_matches_definition_critically_damped[1.0-0.5]
+    assert 0.20679012345679013 == 0.41358024691358025 ± 4.1e-08
+
+  test_dx_vrf_matches_definition_critically_damped[1.0-0.8]
+    assert 0.008929025046994861 == 0.017858050093989712 ± 1.8e-09
+
+  test_dx_vrf_matches_definition_critically_damped[3.0-0.2]
+    assert 1.2839506172839503 == 0.28532235939643363 ± 2.9e-08
+
+  test_dx_vrf_matches_definition_critically_damped[3.0-0.5]
+    assert 0.20679012345679013 == 0.04595336076817559 ± 4.6e-09
+
+  test_dx_vrf_matches_definition_critically_damped[3.0-0.8]
+    assert 0.008929025046994861 == 0.00198422778822108 ± 2.0e-10
+
+  test_vrf_matches_definition_general_gains[0-0.5-0.2-0.02]
+    assert -0.6865671641791045 == 0.4693877551020406 ± 4.7e-08
+
+  test_vrf_matches_definition_general_gains[0-0.8-0.5-0.1]
+    assert -1.0898876404494382 == 0.7293233082706768 ± 7.3e-08
+
+  test_vrf_matches_definition_general_gains[1-0.5-0.2-0.02]
+    assert 0.03877551020408163 == 0.1582673885880884 ± 1.6e-08
+
+  test_vrf_matches_definition_general_gains[1-0.8-0.5-0.1]
+    assert 0.18609022556390978 == 0.7595519410771832 ± 7.6e-08
+
+  test_vrf_does_not_depend_on_initial_state
+    ZeroDivisionError: float division by zero
+
+  test_vrf_with_array_state
+    ZeroDivisionError: float division by zero
+
+The author thinks this is stated wrongly. Check it first:
+  - the class doc says x[1] and x[2] hold the derivatives and mentions an "order", but the constructor takes separate dx and ddx and no order; this text seems copied from another filter.
+  - VRF returns are typed "type(x)", but a variance ratio depends only on the gains and dt, so I would expect scalar floats even when x is an array.
+  - update and batch_filter are described as performing a "g-h filter", but this class is a g-h-k filter and should also update ddx using k.

@@ -1,0 +1,17 @@
+32 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.nlsys.input_output_response/1.py)
+checked: libs/control/control/nlsys.py
+
+  test_transpose
+    ValueError: Parameter `U`: Wrong shape (rows, columns): (5, 2). Expected: (2, 5).
+
+  test_initial_state_is_padded_with_zeros[5.0-expected2]
+    [1]: 5.0 (ACTUAL), 0 (DESIRED)
+    [2]: 5.0 (ACTUAL), 0 (DESIRED)
+    ACTUAL: NamedSignal([5., 5., 5.])
+
+The author thinks this is stated wrongly. Check it first:
+  - Returns says a SISO output is 1D when "squeeze is not True", I would expect "squeeze is not False", since the squeeze parameter says True gives 1D and False gives 2D.
+  - Notes names a `solve_ivp_keywords` parameter, I would expect `solve_ivp_kwargs`, which is the name in the signature and in the Notes' own examples.
+
+The author said this is not settled by what it was given:
+  - in continuous time the input between samples in `timepts` could be linearly interpolated or held constant; which one does the simulation use?

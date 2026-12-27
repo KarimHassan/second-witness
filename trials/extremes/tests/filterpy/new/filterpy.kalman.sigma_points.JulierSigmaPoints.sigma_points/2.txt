@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.sigma_points.JulierSigmaPoints.sigma_points/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the examples "sigma_points(5, 9, 2)" and "sigma_points([5, 2], 9*eye(2), 2)", and the listed "kappa" parameter, pass kappa to the method, but its signature is sigma_points(self, x, P), so kappa should be given only to the constructor.

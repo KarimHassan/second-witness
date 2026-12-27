@@ -1,0 +1,14 @@
+10 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.gangof4_response/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_default_number_of_samples
+    TypeError: 'NoneType' object cannot be interpreted as an integer
+
+  test_omega_limits_in_hz
+    assert np.float64(1.0) == 6.283185307179586 ± 6.3e-06
+
+The author thinks this is stated wrongly. Check it first:
+  - omega_limits and omega_num are "Ignored if data is not a list of systems", but there is no `data` argument (only P and C); I would expect them to apply here, so the sentence seems copied from a plotting function.
+
+The author said this is not settled by what it was given:
+  - only a two-element "list" is said to mean limits; should a two-element tuple or NumPy array passed as `omega` be treated as bounds or as two frequencies?

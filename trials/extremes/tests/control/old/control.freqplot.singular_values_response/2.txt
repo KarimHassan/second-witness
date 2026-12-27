@@ -1,0 +1,14 @@
+15 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.singular_values_response/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_and_num[True-6.283185307179586]
+    ACTUAL: array(0.2)
+    DESIRED: array(1.256637)
+
+The author thinks this is stated wrongly. Check it first:
+  - `omega` is stated to be in rad/sec, but a two-element `omega` is called equivalent to `omega_limits`, which is in Hz when Hz=True; I would expect the two-element exception to be stated under `omega`, since the two statements give different units.
+  - the return value is stated to be a single `FrequencyResponseData`, but `sysdata` may be a list of systems; I would expect a list of responses (one per system) to be documented for that case.
+  - `omega_limits` is described as limiting the "plotted frequency range", but this function returns data and does not plot; I would expect "computed frequency range".
+
+The author said this is not settled by what it was given:
+  - the order of the singular values across the outputs is not stated (these tests sort them); is output 0 guaranteed to be the largest at every frequency?

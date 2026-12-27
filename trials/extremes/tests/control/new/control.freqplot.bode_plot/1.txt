@@ -1,0 +1,17 @@
+27 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.bode_plot/1.py)
+checked: libs/control/control/freqplot.py
+
+  test_frequency_response_data
+    TypeError: sequence item 0: expected str instance, NoneType found
+
+  test_omega_limits_in_hz
+    [0]: 0.15915494309189535 (ACTUAL), 1.0 (DESIRED)
+    [1]: 1.5915494309189535 (ACTUAL), 10.0 (DESIRED)
+    ACTUAL: array([0.159155, 1.591549])
+
+The author thinks this is stated wrongly. Check it first:
+  - wrap_phase=False makes phase "continuously increasing or decreasing", I would expect only "continuous, without 360-degree jumps", since phase of many systems is not monotonic.
+  - default initial_phase of -180 with "closest value" puts a differentiator at -270 and small positive phase leads near -360, I would expect +90 and small positive values, the usual Bode convention.
+
+The author said this is not settled by what it was given:
+  - legacy return units with plot=True or False, should mag and phase follow dB and deg, or always be absolute magnitude and radians?

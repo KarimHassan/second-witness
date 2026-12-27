@@ -1,0 +1,19 @@
+19 agree, 3 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.nichols_plot/2.py)
+checked: libs/control/control/nichols.py
+
+  test_lines_array_shape_matches_subplot_shape
+    assert (2,) == (1, 1)
+
+  test_very_low_frequency_gives_very_small_phase
+    [1]: -1.145939457247768e-10 (ACTUAL), -1.1459155902616464e-10 (DESIRED)
+    [2]: -1.7189211193647128e-10 (ACTUAL), -1.7188733853924697e-10 (DESIRED)
+    ACTUAL: array([-5.729578e-11, -1.145939e-10, -1.718921e-10])
+
+  test_grid_default_follows_config_on_second_call
+    assert 2 == 1
+
+The author thinks this is stated wrongly. Check it first:
+  - the `label` description says "If sysdata is a list", I would expect "If data is a list", because the signature has no `sysdata` parameter.
+
+The author said this is not settled by what it was given:
+  - the phase branch is not stated (wrapped or unwrapped, and which 360-degree offset), so the tests ignore whole turns; which range or continuity rule should the plotted phase follow?

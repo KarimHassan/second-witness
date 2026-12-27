@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.stochsys.dlqe/1.py)
+checked: libs/control/control/stochsys.py
+
+1 were skipped, so they say nothing: test_slycot_method_matches_scipy_method
+
+The author thinks this is stated wrongly. Check it first:
+  - P is said to solve A P + P A^T - (P C^T + G N) R^{-1} (C P + N^T G^T) + G Q G^T = 0, but a discrete-time filter should use P = A P A^T - A P C^T (C P C^T + R)^{-1} C P A^T + G Q G^T (with N = 0), because the documented one is the continuous-time equation.
+  - the example `dlqe(A, G, C, QN, RN, NN)` passes NN, but the parameter list says NN is "not yet supported", so the example should be removed or marked as unsupported.
+  - the summary line reads `dlqe(A, G, C, QN, RN, [, N])`, but it should read `dlqe(A, G, C, QN, RN[, NN])`, because the argument is called NN elsewhere and there is a stray comma.

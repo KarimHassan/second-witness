@@ -1,0 +1,28 @@
+9 agree, 6 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.OptimalControlProblem.create_mpc_iosystem/2.py)
+checked: libs/control/control/optimal.py
+
+  test_states_are_basis_coefficients
+    AttributeError: module 'control' has no attribute 'flatsys'
+
+  test_output_one_step_horizon[2.0]
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_output_one_step_horizon[-3.0]
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_output_two_step_horizon
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_simulated_output_uses_current_state
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+  test_receding_horizon_closed_loop
+    IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+
+The author thinks this is stated wrongly. Check it first:
+  - defaults are listed as `solve_ivp_options`, I would expect `solve_ivp_kwargs`, because that is the parameter name documented above it.
+  - `minimize_options`, `minimize_kwargs` and `solve_ivp_kwargs` are typed as str, I would expect dict, because they hold options and keyword arguments.
+  - the attribute is listed as `constrain_ub`, I would expect `constraint_ub`, to match `constraint_lb`.
+
+The author said this is not settled by what it was given:
+  - does the discrete-time integral cost include the final time point, and is it scaled by the time step? Either choice can change the control the MPC system returns.

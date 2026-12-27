@@ -1,0 +1,24 @@
+10 agree, 4 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.UKF.UnscentedKalmanFilter.batch_filter/2.py)
+checked: libs/filterpy/filterpy/kalman/UKF.py
+
+  test_all_missing_measurements_only_predict_and_add_q
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_missing_first_measurement_keeps_prior
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_dts_list_is_passed_to_predict
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+  test_scalar_dts_applies_to_every_epoch
+    AttributeError: 'NoneType' object has no attribute 'ndim'
+
+The author thinks this is stated wrongly. Check it first:
+  - the batch_filter example unpacks `(mu, cov, _, _)` from batch_filter, but Returns lists only means and covariance, so that unpacking should be `(mu, cov)`.
+  - means is documented as shape (n,dim_x,1), but x is documented as a (dim_x,) vector and `means[k,:]` as the state, so I would expect (n,dim_x).
+  - state_add is described as a function that "subtracts two state vectors", but it should add them, since its default is np.add and it computes x + K@y.
+  - the residual documentation says "359-1 degrees is 2", but the wrapped difference 359 - 1 is -2 degrees under the a - b convention given.
+
+The author said this is not settled by what it was given:
+  - with nonzero Q, are sigma points redrawn from the prior (including Q) before hx, or are the propagated fx points reused, which leaves Q out of the innovation and cross covariances?
+  - does batch_filter's UT replace the unscented transform only for the hx points, as its description says, or also for the fx points in predict?

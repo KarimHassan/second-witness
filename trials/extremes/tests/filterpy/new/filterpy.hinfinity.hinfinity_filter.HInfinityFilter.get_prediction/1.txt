@@ -1,0 +1,11 @@
+11 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction/1.py)
+checked: libs/filterpy/filterpy/hinfinity/hinfinity_filter.py
+
+  test_omitted_control_with_control_matrix_set
+    assert (2, 2) == (2, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - the class warning says "I do not believe this code is correct. DO NOT USE THIS", but these tests are meant as evidence of correctness; passing tests for get_prediction would cover only the state prediction, not the H-infinity filter or its covariance.
+
+The author said this is not settled by what it was given:
+  - how u enters the prediction is not stated; is it F x + B u, and which attribute holds the control matrix (the tests assume identity B or G, giving F x + u)?

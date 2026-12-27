@@ -1,0 +1,14 @@
+13 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.nlsys.NonlinearIOSystem.feedback/2.py)
+checked: libs/control/control/nlsys.py
+
+  test_nonlinear_plant_with_nonlinear_static_feedback
+    ValueError: states specified but no update function given.
+
+  test_mimo_feedback
+    ValueError: states specified but no update function given.
+
+The author thinks this is stated wrongly. Check it first:
+  - `other` is documented as `InputOutputSystem`, but its default is the number 1; I would expect the type to include a scalar or array gain.
+
+The author said this is not settled by what it was given:
+  - the order of the closed-loop states is not stated; are the states of `self` always followed by those of `other`?

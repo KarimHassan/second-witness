@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.canonical.observable_form/1.py)
+checked: libs/control/control/canonical.py
+
+The author said this is not settled by what it was given:
+  - The docstring does not define the layout of A; these tests assume coefficients -a_i in the first column, ones on the superdiagonal and C = [1, 0, ...]. Is that the intended convention?
+  - The docstring does not say whether multi-input or multi-output systems are accepted; should they be, and if so, which canonical form is returned?

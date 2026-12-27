@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.stats.stats.covariance_ellipse/1.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+The author said this is not settled by what it was given:
+  - the documentation does not say which radius is "width", so these tests accept either order of size; is width always the major axis, or the axis nearest the first variable?
+  - the angle's reference axis, direction and range are not stated, and these tests assume counterclockwise from the first axis to the width axis; is that what is meant?

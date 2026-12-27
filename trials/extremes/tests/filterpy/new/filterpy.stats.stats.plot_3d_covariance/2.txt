@@ -1,0 +1,8 @@
+24 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.stats.stats.plot_3d_covariance/2.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+  test_extra_kwargs_reach_plot_surface
+    TypeError: 2.surfaces.<locals>.spy() got multiple values for keyword argument 'linewidth'
+
+The author said this is not settled by what it was given:
+  - limit_xyz "fit the ellipse" does not define the ranges; should each axis be fitted separately or should all three share one scale, and with how much padding?

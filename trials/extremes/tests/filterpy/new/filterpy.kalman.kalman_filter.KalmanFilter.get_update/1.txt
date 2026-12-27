@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.KalmanFilter.get_update/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the example says R can be the scalar 5 and then says "this must be a 2 dimensional array", I would expect one rule or an explicit note that scalars are allowed, because the two statements conflict.
+  - compute_log_likelihood (default True) is listed as a constructor parameter, I would expect it to be absent or in the signature, because __init__ takes only dim_x and dim_z.
+
+The author said this is not settled by what it was given:
+  - x is documented as (dim_x, 1) but a one-dimensional x is also recommended; should get_update then return x with shape (dim_x,) or (dim_x, 1)?

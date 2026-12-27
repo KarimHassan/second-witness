@@ -1,0 +1,40 @@
+2 agree, 11 disagree (tests saved in trials/extremes/tests/control/old/control.robust.augw/1.py)
+checked: libs/control/control/robust.py
+
+  test_returns_state_space
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_siso_all_weights_at_s_equals_1
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_siso_all_weights_at_imaginary_frequency
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_siso_closed_loop_gives_weighted_s_ks_t
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w1
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w2
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w3
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_w1_and_w3_without_w2
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_mimo_scalar_weights_become_identity_times_w
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_nonsquare_scalar_weights_use_ny_and_nu
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_nonsquare_matrix_weights
+    [0, 0]: 0j (ACTUAL), (1+0j) (DESIRED)
+    [0, 1]: (1+0j) (ACTUAL), (2+0j) (DESIRED)
+    [0, 2]: (-15+0j) (ACTUAL), (-9+0j) (DESIRED)
+
+The author said this is not settled by what it was given:
+  - whether a 1-by-1 LTI weighting counts as "scalar" when ny or nu exceeds 1. Should it be replicated as I*w, or rejected for not having ny (or nu) columns?

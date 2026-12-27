@@ -1,0 +1,7 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statefbk.lqr/1.py)
+checked: libs/control/control/statefbk.py
+
+1 were skipped, so they say nothing: test_method_slycot
+
+The author said this is not settled by what it was given:
+  - with integral_action and a cross weight, must N have rows for the integrator states as well as the plant states, or only for the plant states?

@@ -1,0 +1,8 @@
+9 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas/2.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "359-1 degreees is 2, not 358"; I would expect 359 - 1 = -2 (and 1 - 359 = 2), because the wrapped difference x - y is signed.
+  - num_sigmas is "Number of sigma points for each variable in the state x"; I would expect the total number of sigma points, 2n+1, for the whole state vector.
+  - kappa is documented as "default=0.0", but the signature __init__(n, alpha, beta, kappa, ...) gives it no default.
+  - the text cites [3], [4], [5] and [6] (the 2004 dissertation), but only [1] is listed, and [1] is itself the dissertation.

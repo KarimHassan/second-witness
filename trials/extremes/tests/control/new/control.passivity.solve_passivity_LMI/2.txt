@@ -1,0 +1,25 @@
+13 agree, 4 disagree (tests saved in trials/extremes/tests/control/new/control.passivity.solve_passivity_LMI/2.py)
+checked: libs/control/control/passivity.py
+
+  test_returns_ndarray
+    AssertionError: assert False
+    False = isinstance(<2x1 matrix, tc='d'>, <class 'numpy.ndarray'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_input_index_scales_with_gain[1e-12-1e-12]
+    ACTUAL: array(-6.125655e-10)
+    DESIRED: array(1.e-12)
+
+  test_input_index_scales_with_gain[1000000000000.0-1000000000000.0]
+    ACTUAL: array(1.)
+    DESIRED: array(1.e+12)
+
+  test_output_index_scales_inversely_with_gain[1e-12-500000000000.0]
+    ACTUAL: array(1.)
+    DESIRED: array(5.e+11)
+
+The author thinks this is stated wrongly. Check it first:
+  - "the last element of the solution is positive" is given as the passivity condition; I would expect nonnegative, since a passive system such as 1/(s+1) has input index exactly 0.
+
+The author said this is not settled by what it was given:
+  - the supply rate is not stated; is it u'y - nu u'u - rho y'y, or does u'y carry a factor such as (1 + rho*nu), which changes the result when the given index is nonzero?
+  - when both rho and nu are given, what should the returned array contain, and how is infeasibility reported?

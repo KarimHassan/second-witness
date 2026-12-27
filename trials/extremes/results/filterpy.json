@@ -1,0 +1,5849 @@
+[
+ {
+  "function": "filterpy.common.discretization.van_loan_discretization",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 278,
+    "before": [
+     "A[0:n, n:2 * n] = G.dot(G.T).dot(dt)"
+    ],
+    "after": [
+     "A[0:n, n:3 * n] = G.dot(G.T).dot(dt)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 279,
+    "before": [
+     "A[n:2 * n, n:2 * n] = F.T.dot(dt)"
+    ],
+    "after": [
+     "A[n:2 * n, n:3 * n] = F.T.dot(dt)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 283,
+    "before": [
+     "sigma = B[n:2 * n, n:2 * n].T"
+    ],
+    "after": [
+     "sigma = B[n:3 * n, n:2 * n].T"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 283,
+    "before": [
+     "sigma = B[n:2 * n, n:2 * n].T"
+    ],
+    "after": [
+     "sigma = B[n:2 * n, n:3 * n].T"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "filterpy.common.helpers.inv_diagonal",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 377,
+    "before": [
+     "if S.ndim != 2 or S.shape[0] != S.shape[1]:"
+    ],
+    "after": [
+     "if not (S.ndim != 2 or S.shape[0] != S.shape[1]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_1x1",
+      "test_3x3_known_values",
+      "test_identity_is_its_own_inverse",
+      "test_integer_input_gives_non_truncated_inverse",
+      "test_matches_numpy_inv[1]"
+     ],
+     "old/2": [
+      "test_1x1",
+      "test_3x3_distinct_values",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[20]"
+     ],
+     "new/1": [
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]",
+      "test_matches_numpy_inverse[6]",
+      "test_negative_and_fractional_entries"
+     ],
+     "new/2": [
+      "test_entries_below_one",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[10]",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 377,
+    "before": [
+     "if S.ndim != 2 or S.shape[0] != S.shape[1]:"
+    ],
+    "after": [
+     "if S.ndim == 2 or S.shape[0] != S.shape[1]:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_1x1",
+      "test_3x3_known_values",
+      "test_identity_is_its_own_inverse",
+      "test_integer_input_gives_non_truncated_inverse",
+      "test_matches_numpy_inv[1]"
+     ],
+     "old/2": [
+      "test_1x1",
+      "test_3x3_distinct_values",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[20]"
+     ],
+     "new/1": [
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]",
+      "test_matches_numpy_inverse[6]",
+      "test_negative_and_fractional_entries"
+     ],
+     "new/2": [
+      "test_entries_below_one",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[10]",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 377,
+    "before": [
+     "if S.ndim != 2 or S.shape[0] != S.shape[1]:"
+    ],
+    "after": [
+     "if S.ndim != 2 or S.shape[0] != S.shape[2]:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_1x1",
+      "test_3x3_known_values",
+      "test_identity_is_its_own_inverse",
+      "test_integer_input_gives_non_truncated_inverse",
+      "test_matches_numpy_inv[1]"
+     ],
+     "old/2": [
+      "test_1x1",
+      "test_3x3_distinct_values",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[20]"
+     ],
+     "new/1": [
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]",
+      "test_matches_numpy_inverse[6]",
+      "test_negative_and_fractional_entries"
+     ],
+     "new/2": [
+      "test_entries_below_one",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[10]",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 382,
+    "before": [
+     "si[i, i] = 1.0 / S[i, i]"
+    ],
+    "after": [
+     "si[i, i] = 1.0 * S[i, i]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_1x1",
+      "test_3x3_known_values",
+      "test_integer_input_gives_non_truncated_inverse",
+      "test_matches_numpy_inv[1]",
+      "test_matches_numpy_inv[20]"
+     ],
+     "old/2": [
+      "test_1x1",
+      "test_3x3_distinct_values",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[20]"
+     ],
+     "new/1": [
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[1]",
+      "test_matches_numpy_inverse[2]",
+      "test_matches_numpy_inverse[6]",
+      "test_negative_and_fractional_entries"
+     ],
+     "new/2": [
+      "test_entries_below_one",
+      "test_integer_input_gives_float_inverse",
+      "test_matches_numpy_inverse[10]",
+      "test_matches_numpy_inverse[2]",
+      "test_matches_numpy_inverse[50]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.common.helpers.pretty_str",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 18,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 269,
+    "before": [
+     "return a.shape[0] > 1 and a.shape[1] == 1"
+    ],
+    "after": [
+     "return a.shape[0] > 1 and a.shape[2] == 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_column_vector_example",
+      "test_float_column_vector_is_drawn_on_one_line"
+     ],
+     "old/2": [
+      "test_column_vector_documented_example",
+      "test_float_column_vector_is_transposed"
+     ],
+     "new/1": [
+      "test_documented_column_vector_example",
+      "test_float_column_vector",
+      "test_second_call_reflects_mutated_array",
+      "test_very_large_column_vector",
+      "test_very_small_column_vector"
+     ],
+     "new/2": [
+      "test_documented_column_vector_example",
+      "test_float_column_vector_is_transposed",
+      "test_second_call_reflects_changed_array",
+      "test_very_large_column_vector_keeps_values",
+      "test_very_small_column_vector_keeps_values"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 275,
+    "before": [
+     "if len(arr) == 0:"
+    ],
+    "after": [
+     "if len(arr) == 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 276,
+    "before": [
+     "return label + ' = ' + str(type(arr)())"
+    ],
+    "after": [
+     "return label + ' = ' - str(type(arr)())"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 289,
+    "before": [
+     "label += ' = '"
+    ],
+    "after": [
+     "label -= ' = '"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_column_vector_example",
+      "test_documented_matrix_example",
+      "test_float_column_vector_is_drawn_on_one_line",
+      "test_float_scalar",
+      "test_integer_scalar"
+     ],
+     "old/2": [
+      "test_column_vector_documented_example",
+      "test_continuation_lines_align_with_label[I]",
+      "test_continuation_lines_align_with_label[abcdef]",
+      "test_float_column_vector_is_transposed",
+      "test_matrix_documented_example"
+     ],
+     "new/1": [
+      "test_continuation_indent_follows_label_length",
+      "test_documented_column_vector_example",
+      "test_documented_matrix_example",
+      "test_float_column_vector",
+      "test_input_array_is_not_modified"
+     ],
+     "new/2": [
+      "test_continuation_lines_align_with_longer_label",
+      "test_documented_column_vector_example",
+      "test_documented_matrix_example",
+      "test_float_column_vector_is_transposed",
+      "test_float_scalar"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "filterpy.examples.GetRadar.get_radar",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 36,
+    "before": [
+     "alt = 1000 + 10 * randn()"
+    ],
+    "after": [
+     "alt = 1000 - 10 * randn()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 39,
+    "before": [
+     "v = 0 + pos * 0.05 * randn()"
+    ],
+    "after": [
+     "v = 0 - pos * 0.05 * randn()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 39,
+    "before": [
+     "v = 0 + pos * 0.05 * randn()"
+    ],
+    "after": [
+     "v = 0 + pos * 0.05 / randn()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_distance_travelled_scales_with_dt",
+      "test_motion_accumulates_over_successive_calls",
+      "test_noise_is_about_five_percent_at_long_range",
+      "test_object_moves_at_100_m_per_s"
+     ],
+     "old/2": [
+      "test_altitude_is_1000_m",
+      "test_noise_is_about_5_percent",
+      "test_object_moves_at_100_m_per_s",
+      "test_range_is_not_much_less_than_altitude"
+     ],
+     "new/1": [
+      "test_average_speed_over_many_calls",
+      "test_slant_range_is_not_below_altitude"
+     ],
+     "new/2": [
+      "test_long_run_range_follows_speed",
+      "test_measurements_are_noisy_at_about_five_percent",
+      "test_range_is_not_below_altitude_beyond_noise"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 39,
+    "before": [
+     "v = 0 + pos * 0.05 * randn()"
+    ],
+    "after": [
+     "v = 0 + pos / 0.05 * randn()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_distance_travelled_scales_with_dt",
+      "test_motion_accumulates_over_successive_calls",
+      "test_noise_is_about_five_percent_at_long_range",
+      "test_object_moves_at_100_m_per_s"
+     ],
+     "old/2": [
+      "test_distance_depends_on_elapsed_time_not_call_count",
+      "test_noise_is_about_5_percent",
+      "test_object_moves_at_100_m_per_s",
+      "test_range_is_not_much_less_than_altitude"
+     ],
+     "new/1": [
+      "test_average_speed_over_many_calls",
+      "test_long_interval_range_matches_speed",
+      "test_second_call_uses_new_dt_and_accumulates_time",
+      "test_slant_range_is_not_below_altitude",
+      "test_very_large_interval"
+     ],
+     "new/2": [
+      "test_long_run_range_follows_speed",
+      "test_measurements_are_noisy_at_about_five_percent",
+      "test_range_is_not_below_altitude_beyond_noise",
+      "test_second_call_advances_by_its_own_dt",
+      "test_smaller_second_dt_still_accumulates_position"
+     ]
+    }
+   }
+  ],
+  "pass": 8
+ },
+ {
+  "function": "filterpy.examples.RadarUKF.hx",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests"
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 49,
+    "before": [
+     "return (x[0] ** 2 + x[2] ** 2) ** 0.5"
+    ],
+    "after": [
+     "return (x[0] ** 2 - x[2] ** 2) ** 0.5"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 49,
+    "before": [
+     "return (x[0] ** 2 + x[2] ** 2) ** 0.5"
+    ],
+    "after": [
+     "return (x[1] ** 2 + x[2] ** 2) ** 0.5"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 49,
+    "before": [
+     "return (x[0] ** 2 + x[2] ** 2) ** 0.5"
+    ],
+    "after": [
+     "return (x[0] ** 3 + x[2] ** 2) ** 0.5"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 49,
+    "before": [
+     "return (x[0] ** 2 + x[2] ** 2) ** 0.5"
+    ],
+    "after": [
+     "return (x[0] ** 2 + x[2] ** 3) ** 0.5"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "filterpy.examples.radar_sim.RadarSim.get_range",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 8,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 3,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 3,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 45,
+    "before": [
+     "vel = self.vel + 5 * randn()"
+    ],
+    "after": [
+     "vel = self.vel + 5 / randn()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 48,
+    "before": [
+     "self.pos += vel * self.dt"
+    ],
+    "after": [
+     "self.pos -= vel * self.dt"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_moving_object_very_large_units"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 50,
+    "before": [
+     "err = self.pos * process_err_pct * randn()"
+    ],
+    "after": [
+     "err = self.pos * process_err_pct / randn()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_default_process_noise_is_small"
+     ],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 51,
+    "before": [
+     "slant_range = (self.pos ** 2 + alt ** 2) ** 0.5 + err"
+    ],
+    "after": [
+     "slant_range = (self.pos ** 2 - alt ** 2) ** 0.5 + err"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_call_returns_finite_positive_scalar",
+      "test_default_noise_varies_between_calls"
+     ],
+     "old/2": [
+      "test_default_process_noise_is_small",
+      "test_default_process_noise_makes_measurements_vary"
+     ],
+     "new/1": [
+      "test_moving_object_at_extreme_scales[1000000000000.0]",
+      "test_very_large_distances"
+     ],
+     "new/2": [
+      "test_default_process_noise_varies_between_calls",
+      "test_moving_object_very_large_units",
+      "test_very_large_distances"
+     ]
+    }
+   }
+  ],
+  "pass": 3
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.VRF",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 506,
+    "before": [
+     "vx = (2 * g ** 2 + 2 * h - 3 * g * h) / den"
+    ],
+    "after": [
+     "vx = (2 * g ** 2 + 2 * h + 3 * g * h) / den"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_g05_h01_unit_step",
+      "test_vrf_g08_h02_unit_step",
+      "test_vrf_g_one_passes_measurement_noise_to_x",
+      "test_vrf_independent_of_initial_state",
+      "test_vrf_matches_sum_of_squared_impulse_response[0.2-0.02-1.0]"
+     ],
+     "old/2": [
+      "test_vrf_agrees_with_impulse_response_of_update[0.3-0.05-3.0]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.5-0.1-0.5]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.8-0.2-1.0]",
+      "test_vrf_g_one_h_half",
+      "test_vrf_matches_normalized_steady_state_variance[0.1-0.05-0.001]"
+     ],
+     "new/1": [
+      "test_vrf_derivative_scales_with_time_step",
+      "test_vrf_does_not_depend_on_state[1000000000000.0--1000000000000.0]",
+      "test_vrf_does_not_depend_on_state[1e-12-1e-12]",
+      "test_vrf_does_not_depend_on_state[x2-dx2]",
+      "test_vrf_matches_sum_of_squared_impulse_response"
+     ],
+     "new/2": [
+      "test_vrf_independent_of_state_values",
+      "test_vrf_matches_impulse_response_of_filter[0.3-0.05-0.1]",
+      "test_vrf_matches_impulse_response_of_filter[0.5-0.1-2.0]",
+      "test_vrf_matches_impulse_response_of_filter[0.8-0.2-1.0]",
+      "test_vrf_non_unit_time_step"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 506,
+    "before": [
+     "vx = (2 * g ** 2 + 2 * h - 3 * g * h) / den"
+    ],
+    "after": [
+     "vx = (2 * g ** 2 + 2 * h - 3 * g / h) / den"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_g05_h01_unit_step",
+      "test_vrf_g08_h02_unit_step",
+      "test_vrf_g_one_passes_measurement_noise_to_x",
+      "test_vrf_independent_of_initial_state",
+      "test_vrf_matches_sum_of_squared_impulse_response[0.2-0.02-1.0]"
+     ],
+     "old/2": [
+      "test_vrf_agrees_with_impulse_response_of_update[0.3-0.05-3.0]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.5-0.1-0.5]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.8-0.2-1.0]",
+      "test_vrf_g_one_h_half",
+      "test_vrf_matches_normalized_steady_state_variance[0.1-0.05-0.001]"
+     ],
+     "new/1": [
+      "test_vrf_derivative_scales_with_time_step",
+      "test_vrf_does_not_depend_on_state[1000000000000.0--1000000000000.0]",
+      "test_vrf_does_not_depend_on_state[1e-12-1e-12]",
+      "test_vrf_does_not_depend_on_state[x2-dx2]",
+      "test_vrf_matches_sum_of_squared_impulse_response"
+     ],
+     "new/2": [
+      "test_vrf_independent_of_state_values",
+      "test_vrf_matches_impulse_response_of_filter[0.3-0.05-0.1]",
+      "test_vrf_matches_impulse_response_of_filter[0.5-0.1-2.0]",
+      "test_vrf_matches_impulse_response_of_filter[0.8-0.2-1.0]",
+      "test_vrf_non_unit_time_step"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 507,
+    "before": [
+     "vdx = 2 * h ** 2 / (self.dt ** 2 * den)"
+    ],
+    "after": [
+     "vdx = 2 * h ** 2 * (self.dt ** 2 * den)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_g05_h01_unit_step",
+      "test_vrf_g08_h02_unit_step",
+      "test_vrf_g_one_passes_measurement_noise_to_x",
+      "test_vrf_independent_of_initial_state",
+      "test_vrf_matches_sum_of_squared_impulse_response[0.2-0.02-1.0]"
+     ],
+     "old/2": [
+      "test_vrf_agrees_with_impulse_response_of_update[0.3-0.05-3.0]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.5-0.1-0.5]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.8-0.2-1.0]",
+      "test_vrf_g_one_h_half",
+      "test_vrf_matches_normalized_steady_state_variance[0.1-0.05-0.001]"
+     ],
+     "new/1": [
+      "test_vrf_derivative_scales_with_time_step",
+      "test_vrf_does_not_depend_on_state[1000000000000.0--1000000000000.0]",
+      "test_vrf_does_not_depend_on_state[1e-12-1e-12]",
+      "test_vrf_does_not_depend_on_state[x2-dx2]",
+      "test_vrf_matches_sum_of_squared_impulse_response"
+     ],
+     "new/2": [
+      "test_vrf_independent_of_state_values",
+      "test_vrf_matches_impulse_response_of_filter[0.3-0.05-0.1]",
+      "test_vrf_matches_impulse_response_of_filter[0.5-0.1-2.0]",
+      "test_vrf_matches_impulse_response_of_filter[0.8-0.2-1.0]",
+      "test_vrf_non_unit_time_step"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 507,
+    "before": [
+     "vdx = 2 * h ** 2 / (self.dt ** 2 * den)"
+    ],
+    "after": [
+     "vdx = 2 * h ** 2 / (self.dt ** 2 / den)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_g05_h01_unit_step",
+      "test_vrf_g08_h02_unit_step",
+      "test_vrf_g_one_passes_measurement_noise_to_x",
+      "test_vrf_independent_of_initial_state",
+      "test_vrf_matches_sum_of_squared_impulse_response[0.2-0.02-1.0]"
+     ],
+     "old/2": [
+      "test_vrf_agrees_with_impulse_response_of_update[0.3-0.05-3.0]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.5-0.1-0.5]",
+      "test_vrf_agrees_with_impulse_response_of_update[0.8-0.2-1.0]",
+      "test_vrf_g_one_h_half",
+      "test_vrf_matches_normalized_steady_state_variance[0.1-0.05-0.001]"
+     ],
+     "new/1": [
+      "test_vrf_derivative_scales_with_time_step",
+      "test_vrf_does_not_depend_on_state[1000000000000.0--1000000000000.0]",
+      "test_vrf_does_not_depend_on_state[1e-12-1e-12]",
+      "test_vrf_does_not_depend_on_state[x2-dx2]",
+      "test_vrf_matches_sum_of_squared_impulse_response"
+     ],
+     "new/2": [
+      "test_vrf_independent_of_state_values",
+      "test_vrf_matches_impulse_response_of_filter[0.3-0.05-0.1]",
+      "test_vrf_matches_impulse_response_of_filter[0.5-0.1-2.0]",
+      "test_vrf_matches_impulse_response_of_filter[0.8-0.2-1.0]",
+      "test_vrf_non_unit_time_step"
+     ]
+    }
+   }
+  ],
+  "pass": 24
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.VRF_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 478,
+    "before": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "after": [
+     "return (2 * g ** 2 + 2 * h - g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_does_not_depend_on_initial_state",
+      "test_vrf_prediction_does_not_depend_on_time_step[0.1]",
+      "test_vrf_prediction_does_not_depend_on_time_step[1.0]",
+      "test_vrf_prediction_does_not_depend_on_time_step[5.0]",
+      "test_vrf_prediction_known_values[0.2-0.02-0.17318435754189945]"
+     ],
+     "old/2": [
+      "test_array_state_gives_same_factor",
+      "test_g_one_h_half_gives_seven_thirds",
+      "test_g_one_h_one_gives_five",
+      "test_independent_of_initial_state",
+      "test_matches_definition_for_stable_gains[0.2-0.02]"
+     ],
+     "new/1": [
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[0.1]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1000000000000.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1e-12]",
+      "test_vrf_prediction_is_repeatable_and_leaves_filter_unchanged"
+     ],
+     "new/2": [
+      "test_vrf_prediction_independent_of_state_and_time_step[1000000000000.0--1000000000000.0-1e-12]",
+      "test_vrf_prediction_independent_of_state_and_time_step[1e-12-1e-12-1000000000000.0]",
+      "test_vrf_prediction_independent_of_state_and_time_step[x2-dx2-1.0]",
+      "test_vrf_prediction_matches_impulse_response_definition",
+      "test_vrf_prediction_ordinary_gains[0.2-0.02-0.17318435754189945]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 478,
+    "before": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "after": [
+     "return (2 * g ** 2 - 2 * h + g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_does_not_depend_on_initial_state",
+      "test_vrf_prediction_does_not_depend_on_time_step[0.1]",
+      "test_vrf_prediction_does_not_depend_on_time_step[1.0]",
+      "test_vrf_prediction_does_not_depend_on_time_step[5.0]",
+      "test_vrf_prediction_known_values[0.2-0.02-0.17318435754189945]"
+     ],
+     "old/2": [
+      "test_array_state_gives_same_factor",
+      "test_g_one_h_half_gives_seven_thirds",
+      "test_g_one_h_one_gives_five",
+      "test_independent_of_initial_state",
+      "test_matches_definition_for_stable_gains[0.2-0.02]"
+     ],
+     "new/1": [
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[0.1]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1000000000000.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1e-12]",
+      "test_vrf_prediction_is_repeatable_and_leaves_filter_unchanged"
+     ],
+     "new/2": [
+      "test_vrf_prediction_independent_of_state_and_time_step[1000000000000.0--1000000000000.0-1e-12]",
+      "test_vrf_prediction_independent_of_state_and_time_step[1e-12-1e-12-1000000000000.0]",
+      "test_vrf_prediction_independent_of_state_and_time_step[x2-dx2-1.0]",
+      "test_vrf_prediction_matches_impulse_response_definition",
+      "test_vrf_prediction_ordinary_gains[0.2-0.02-0.17318435754189945]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 478,
+    "before": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "after": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g / (4 - 2 * g - h))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_does_not_depend_on_initial_state",
+      "test_vrf_prediction_does_not_depend_on_time_step[0.1]",
+      "test_vrf_prediction_does_not_depend_on_time_step[1.0]",
+      "test_vrf_prediction_does_not_depend_on_time_step[5.0]",
+      "test_vrf_prediction_known_values[0.2-0.02-0.17318435754189945]"
+     ],
+     "old/2": [
+      "test_g_half_h_zero_is_exponential_smoother",
+      "test_g_one_h_half_gives_seven_thirds",
+      "test_g_one_h_zero_passes_noise_through",
+      "test_matches_definition_for_stable_gains[0.2-0.02]",
+      "test_matches_definition_for_stable_gains[0.5-0.1]"
+     ],
+     "new/1": [
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[0.1]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1000000000000.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1e-12]",
+      "test_vrf_prediction_is_repeatable_and_leaves_filter_unchanged"
+     ],
+     "new/2": [
+      "test_vrf_prediction_independent_of_state_and_time_step[1000000000000.0--1000000000000.0-1e-12]",
+      "test_vrf_prediction_independent_of_state_and_time_step[1e-12-1e-12-1000000000000.0]",
+      "test_vrf_prediction_independent_of_state_and_time_step[x2-dx2-1.0]",
+      "test_vrf_prediction_matches_impulse_response_definition",
+      "test_vrf_prediction_ordinary_gains[0.2-0.02-0.17318435754189945]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 478,
+    "before": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g * (4 - 2 * g - h))"
+    ],
+    "after": [
+     "return (2 * g ** 2 + 2 * h + g * h) / (g * (4 - 2 / g - h))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_does_not_depend_on_initial_state",
+      "test_vrf_prediction_does_not_depend_on_time_step[0.1]",
+      "test_vrf_prediction_does_not_depend_on_time_step[1.0]",
+      "test_vrf_prediction_does_not_depend_on_time_step[5.0]",
+      "test_vrf_prediction_known_values[0.2-0.02-0.17318435754189945]"
+     ],
+     "old/2": [
+      "test_g_half_h_zero_is_exponential_smoother",
+      "test_matches_definition_for_stable_gains[0.2-0.02]",
+      "test_matches_definition_for_stable_gains[0.5-0.1]",
+      "test_matches_definition_for_stable_gains[0.6-0.6]",
+      "test_matches_definition_for_stable_gains[0.8-0.2]"
+     ],
+     "new/1": [
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[0.1]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1000000000000.0]",
+      "test_vrf_prediction_does_not_depend_on_dt_or_state[1e-12]",
+      "test_vrf_prediction_is_repeatable_and_leaves_filter_unchanged"
+     ],
+     "new/2": [
+      "test_vrf_prediction_independent_of_state_and_time_step[1000000000000.0--1000000000000.0-1e-12]",
+      "test_vrf_prediction_independent_of_state_and_time_step[1e-12-1e-12-1000000000000.0]",
+      "test_vrf_prediction_independent_of_state_and_time_step[x2-dx2-1.0]",
+      "test_vrf_prediction_matches_impulse_response_definition",
+      "test_vrf_prediction_ordinary_gains[0.2-0.02-0.17318435754189945]"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.update",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 365,
+    "before": [
+     "if h is None:"
+    ],
+    "after": [
+     "if not h is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_use_previous_state",
+      "test_documented_array_example",
+      "test_first_documented_scalar_example",
+      "test_override_applies_to_one_update_only"
+     ],
+     "old/2": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_with_negative_residual",
+      "test_documented_two_variable_update",
+      "test_first_documented_scalar_update",
+      "test_non_unit_time_step_larger_than_one"
+     ],
+     "new/1": [
+      "test_array_documented_example",
+      "test_gain_override_applies_to_one_update_only",
+      "test_huge_time_step_gives_small_derivative",
+      "test_negative_residual",
+      "test_scalar_documented_example"
+     ],
+     "new/2": [
+      "test_array_with_non_unit_time_step_over_two_calls",
+      "test_documented_array_example",
+      "test_documented_scalar_example",
+      "test_negative_residual",
+      "test_non_unit_time_step_return_and_state"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 370,
+    "before": [
+     "self.x_prediction = self.x + self.dx * self.dt"
+    ],
+    "after": [
+     "self.x_prediction = self.x - self.dx * self.dt"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_use_previous_state",
+      "test_override_applies_to_one_update_only",
+      "test_override_g_only",
+      "test_override_h_only"
+     ],
+     "old/2": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_with_negative_residual",
+      "test_non_unit_time_step_larger_than_one",
+      "test_non_unit_time_step_smaller_than_one",
+      "test_overrides_apply_to_one_update_only"
+     ],
+     "new/1": [
+      "test_gain_override_applies_to_one_update_only",
+      "test_negative_residual",
+      "test_scalar_documented_example",
+      "test_very_large_values",
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_array_with_non_unit_time_step_over_two_calls",
+      "test_documented_scalar_example",
+      "test_negative_residual",
+      "test_non_unit_time_step_return_and_state",
+      "test_override_applies_to_one_update_only"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 370,
+    "before": [
+     "self.x_prediction = self.x + self.dx * self.dt"
+    ],
+    "after": [
+     "self.x_prediction = self.x + self.dx / self.dt"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_state_with_non_unit_time_step",
+      "test_time_step_larger_than_one",
+      "test_time_step_smaller_than_one",
+      "test_update_modifies_state_and_matches_return_value"
+     ],
+     "old/2": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_with_negative_residual",
+      "test_non_unit_time_step_larger_than_one",
+      "test_non_unit_time_step_smaller_than_one",
+      "test_prediction_members_hold_values_before_measurement"
+     ],
+     "new/1": [
+      "test_negative_residual",
+      "test_very_large_values",
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_array_with_non_unit_time_step_over_two_calls",
+      "test_negative_residual",
+      "test_non_unit_time_step_return_and_state",
+      "test_override_applies_to_one_update_only",
+      "test_override_g_only"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 374,
+    "before": [
+     "self.dx = self.dx_prediction + h * self.y / self.dt"
+    ],
+    "after": [
+     "self.dx = self.dx_prediction + h * self.y * self.dt"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_state_with_non_unit_time_step",
+      "test_time_step_larger_than_one",
+      "test_time_step_smaller_than_one",
+      "test_update_modifies_state_and_matches_return_value"
+     ],
+     "old/2": [
+      "test_array_state_with_non_unit_time_step",
+      "test_consecutive_updates_with_negative_residual",
+      "test_non_unit_time_step_larger_than_one",
+      "test_non_unit_time_step_smaller_than_one",
+      "test_state_members_match_return_value"
+     ],
+     "new/1": [
+      "test_huge_time_step_gives_small_derivative",
+      "test_negative_residual",
+      "test_tiny_time_step_gives_large_derivative",
+      "test_very_large_values",
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_array_with_non_unit_time_step_over_two_calls",
+      "test_negative_residual",
+      "test_non_unit_time_step_return_and_state",
+      "test_override_applies_to_one_update_only",
+      "test_override_g_only"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHKFilter.VRF",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 39,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 832,
+    "before": [
+     "vx = (2 * h * (2 * g ** 2 + 2 * h - 3 * g * h) - 2 * g * k * hg4) / (2 * k - g * (h + k) * hg4)"
+    ],
+    "after": [
+     "vx = (2 * h * (2 * g ** 2 + 2 * h + 3 * g * h) - 2 * g * k * hg4) / (2 * k - g * (h + k) * hg4)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 832,
+    "before": [
+     "vx = (2 * h * (2 * g ** 2 + 2 * h - 3 * g * h) - 2 * g * k * hg4) / (2 * k - g * (h + k) * hg4)"
+    ],
+    "after": [
+     "vx = (2 * h * (2 * g ** 2 + 2 * h - 3 / g * h) - 2 * g * k * hg4) / (2 * k - g * (h + k) * hg4)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 833,
+    "before": [
+     "vdx = (2 * h ** 3 - 4 * h ** 2 * k + 4 * k ** 2 * (2 - g)) / (2 * hg4 * ghk)"
+    ],
+    "after": [
+     "vdx = (2 * h ** 3 - 4 * h ** 2 / k + 4 * k ** 2 * (2 - g)) / (2 * hg4 * ghk)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_vrf_derivatives_vanish_when_their_gains_vanish"
+     ],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 833,
+    "before": [
+     "vdx = (2 * h ** 3 - 4 * h ** 2 * k + 4 * k ** 2 * (2 - g)) / (2 * hg4 * ghk)"
+    ],
+    "after": [
+     "vdx = (2 * h ** 3 - 4 * h ** 2 * k + 4 * k ** 2 * (3 - g)) / (2 * hg4 * ghk)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHKFilter.VRF_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 3,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 774,
+    "before": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 - 4))"
+    ],
+    "after": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k + g * (h + k) * (gh2 - 4))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_is_positive_for_stable_gains",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.2-0.02-0.17318435754189945]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.5-0.1-0.5172413793103449]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.8-0.5-1.7631578947368423]"
+     ],
+     "old/2": [
+      "test_vrf_prediction_deadbeat_gh_case[0.1]",
+      "test_vrf_prediction_deadbeat_gh_case[1.0]",
+      "test_vrf_prediction_deadbeat_gh_case[5.0]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.2-0.02]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.5-0.2]"
+     ],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_large_result",
+      "test_vrf_prediction_very_small_result",
+      "test_vrf_prediction_with_zero_k_matches_g_h_filter"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 774,
+    "before": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 - 4))"
+    ],
+    "after": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 / k - g * (h + k) * (gh2 - 4))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.2-0.02-0.17318435754189945]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.5-0.1-0.5172413793103449]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.8-0.5-1.7631578947368423]"
+     ],
+     "old/2": [
+      "test_vrf_prediction_deadbeat_gh_case[0.1]",
+      "test_vrf_prediction_deadbeat_gh_case[1.0]",
+      "test_vrf_prediction_deadbeat_gh_case[5.0]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.2-0.02]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.5-0.2]"
+     ],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_large_result",
+      "test_vrf_prediction_very_small_result",
+      "test_vrf_prediction_with_zero_k_matches_g_h_filter"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 774,
+    "before": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 - 4))"
+    ],
+    "after": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 + 4))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_is_positive_for_stable_gains",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.2-0.02-0.17318435754189945]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.5-0.1-0.5172413793103449]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.8-0.5-1.7631578947368423]"
+     ],
+     "old/2": [
+      "test_vrf_prediction_deadbeat_gh_case[0.1]",
+      "test_vrf_prediction_deadbeat_gh_case[1.0]",
+      "test_vrf_prediction_deadbeat_gh_case[5.0]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.2-0.02]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.5-0.2]"
+     ],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_large_result",
+      "test_vrf_prediction_very_small_result",
+      "test_vrf_prediction_with_zero_k_matches_g_h_filter"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 774,
+    "before": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 - 4))"
+    ],
+    "after": [
+     "return (g * k * (gh2 - 4) + h * (g * gh2 + 2 * h)) / (2 * k - g * (h + k) * (gh2 - 5))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.2-0.02-0.17318435754189945]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.5-0.1-0.5172413793103449]",
+      "test_vrf_prediction_with_zero_k_equals_gh_value[0.8-0.5-1.7631578947368423]"
+     ],
+     "old/2": [
+      "test_vrf_prediction_deadbeat_gh_case[0.1]",
+      "test_vrf_prediction_deadbeat_gh_case[1.0]",
+      "test_vrf_prediction_deadbeat_gh_case[5.0]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.2-0.02]",
+      "test_vrf_prediction_matches_definition_when_k_is_zero[0.5-0.2]"
+     ],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_large_result",
+      "test_vrf_prediction_very_small_result",
+      "test_vrf_prediction_with_zero_k_matches_g_h_filter"
+     ]
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "filterpy.gh.gh_filter.critical_damping_parameters",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1018,
+    "before": [
+     "if theta < 0 or theta > 1:"
+    ],
+    "after": [
+     "if not (theta < 0 or theta > 1):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_order_is_2",
+      "test_order_2_matches_discounted_least_squares[0.2]",
+      "test_order_2_matches_discounted_least_squares[0.5]",
+      "test_order_2_matches_discounted_least_squares[0.8]",
+      "test_order_2_values[0.0-1.0-1.0]"
+     ],
+     "old/2": [
+      "test_default_order_is_2",
+      "test_matches_discounted_least_squares_fit[0.1-2]",
+      "test_matches_discounted_least_squares_fit[0.1-3]",
+      "test_matches_discounted_least_squares_fit[0.35-2]",
+      "test_matches_discounted_least_squares_fit[0.35-3]"
+     ],
+     "new/1": [
+      "test_default_order_is_2",
+      "test_order_2_values[0.3-expected0]",
+      "test_order_2_values[0.5-expected1]",
+      "test_order_2_values[0.9-expected2]",
+      "test_order_3_values[0.3-expected0]"
+     ],
+     "new/2": [
+      "test_default_order_is_2",
+      "test_order_2_values[0.3-expected0]",
+      "test_order_2_values[0.5-expected1]",
+      "test_order_2_values[0.9-expected2]",
+      "test_order_3_values[0.3-expected0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1024,
+    "before": [
+     "if order == 3:"
+    ],
+    "after": [
+     "if not order == 3:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_order_3_matches_discounted_least_squares[0.2]",
+      "test_order_3_matches_discounted_least_squares[0.5]",
+      "test_order_3_matches_discounted_least_squares[0.8]",
+      "test_order_3_values[0.0-1.0-1.5-0.5]",
+      "test_order_3_values[0.3-0.973-0.9555-0.1715]"
+     ],
+     "old/2": [
+      "test_matches_discounted_least_squares_fit[0.1-3]",
+      "test_matches_discounted_least_squares_fit[0.35-3]",
+      "test_matches_discounted_least_squares_fit[0.6-3]",
+      "test_matches_discounted_least_squares_fit[0.8-3]",
+      "test_matches_discounted_least_squares_fit[0.9-3]"
+     ],
+     "new/1": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order",
+      "test_theta_one_order_3"
+     ],
+     "new/2": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order",
+      "test_theta_one_order_3"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1025,
+    "before": [
+     "return (1.0 - theta ** 3, 1.5 * (1.0 - theta ** 2) * (1.0 - theta), 0.5 * (1 - theta) ** 3)"
+    ],
+    "after": [
+     "return (1.0 - theta ** 3, 1.5 * (1.0 + theta ** 2) * (1.0 - theta), 0.5 * (1 - theta) ** 3)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_order_3_matches_discounted_least_squares[0.2]",
+      "test_order_3_matches_discounted_least_squares[0.5]",
+      "test_order_3_matches_discounted_least_squares[0.8]",
+      "test_order_3_values[0.3-0.973-0.9555-0.1715]",
+      "test_order_3_values[0.5-0.875-0.5625-0.0625]"
+     ],
+     "old/2": [
+      "test_matches_discounted_least_squares_fit[0.1-3]",
+      "test_matches_discounted_least_squares_fit[0.35-3]",
+      "test_matches_discounted_least_squares_fit[0.6-3]",
+      "test_matches_discounted_least_squares_fit[0.8-3]",
+      "test_matches_discounted_least_squares_fit[0.9-3]"
+     ],
+     "new/1": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order"
+     ],
+     "new/2": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1025,
+    "before": [
+     "return (1.0 - theta ** 3, 1.5 * (1.0 - theta ** 2) * (1.0 - theta), 0.5 * (1 - theta) ** 3)"
+    ],
+    "after": [
+     "return (1.0 - theta ** 3, 1.5 * (1.0 - theta ** 2) * (1.0 + theta), 0.5 * (1 - theta) ** 3)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_order_3_matches_discounted_least_squares[0.2]",
+      "test_order_3_matches_discounted_least_squares[0.5]",
+      "test_order_3_matches_discounted_least_squares[0.8]",
+      "test_order_3_values[0.3-0.973-0.9555-0.1715]",
+      "test_order_3_values[0.5-0.875-0.5625-0.0625]"
+     ],
+     "old/2": [
+      "test_matches_discounted_least_squares_fit[0.1-3]",
+      "test_matches_discounted_least_squares_fit[0.35-3]",
+      "test_matches_discounted_least_squares_fit[0.6-3]",
+      "test_matches_discounted_least_squares_fit[0.8-3]",
+      "test_matches_discounted_least_squares_fit[0.9-3]"
+     ],
+     "new/1": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order"
+     ],
+     "new/2": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order"
+     ]
+    }
+   }
+  ],
+  "pass": 22
+ },
+ {
+  "function": "filterpy.gh.gh_filter.least_squares_parameters",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 938,
+    "before": [
+     "den = (n + 2) * (n + 1)"
+    ],
+    "after": [
+     "den = (n + 2) / (n + 1)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[10-0.3181818181818182-0.045454545454545456]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]",
+      "test_documented_values[4-0.6-0.2]"
+     ],
+     "old/2": [
+      "test_documented_example_with_constant_measurement",
+      "test_gh_recursion_reproduces_least_squares_line[0.25]",
+      "test_gh_recursion_reproduces_least_squares_line[1.0]",
+      "test_gh_recursion_reproduces_least_squares_line[3.0]",
+      "test_values_match_documented_formulas[1-1.0-1.0]"
+     ],
+     "new/1": [
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[100-0.039021549213744906-0.0005824111822947001]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]",
+      "test_documented_values[9-0.34545454545454546-0.05454545454545454]"
+     ],
+     "new/2": [
+      "test_large_n_gives_small_parameters",
+      "test_second_call_with_different_n_is_independent",
+      "test_sequential_calls_follow_formulas",
+      "test_values_match_documented_formulas[1-1.0-1.0]",
+      "test_values_match_documented_formulas[2-0.8333333333333334-0.5]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 940,
+    "before": [
+     "g = 2 * (2 * n + 1) / den"
+    ],
+    "after": [
+     "g = 2 * (2 / n + 1) / den"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[10-0.3181818181818182-0.045454545454545456]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]",
+      "test_documented_values[4-0.6-0.2]"
+     ],
+     "old/2": [
+      "test_documented_example_with_constant_measurement",
+      "test_gh_recursion_reproduces_least_squares_line[0.25]",
+      "test_gh_recursion_reproduces_least_squares_line[1.0]",
+      "test_gh_recursion_reproduces_least_squares_line[3.0]",
+      "test_values_match_documented_formulas[0-1.0-3.0]"
+     ],
+     "new/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[100-0.039021549213744906-0.0005824111822947001]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]",
+      "test_documented_values[9-0.34545454545454546-0.05454545454545454]"
+     ],
+     "new/2": [
+      "test_large_n_gives_small_parameters",
+      "test_second_call_with_different_n_is_independent",
+      "test_sequential_calls_follow_formulas",
+      "test_values_match_documented_formulas[0-1.0-3.0]",
+      "test_values_match_documented_formulas[2-0.8333333333333334-0.5]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 940,
+    "before": [
+     "g = 2 * (2 * n + 1) / den"
+    ],
+    "after": [
+     "g = 2 * (2 * n + 2) / den"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[10-0.3181818181818182-0.045454545454545456]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]"
+     ],
+     "old/2": [
+      "test_documented_example_with_constant_measurement",
+      "test_gh_recursion_reproduces_least_squares_line[0.25]",
+      "test_gh_recursion_reproduces_least_squares_line[1.0]",
+      "test_gh_recursion_reproduces_least_squares_line[3.0]",
+      "test_values_match_documented_formulas[0-1.0-3.0]"
+     ],
+     "new/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[100-0.039021549213744906-0.0005824111822947001]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]"
+     ],
+     "new/2": [
+      "test_second_call_with_different_n_is_independent",
+      "test_sequential_calls_follow_formulas",
+      "test_values_match_documented_formulas[0-1.0-3.0]",
+      "test_values_match_documented_formulas[1-1.0-1.0]",
+      "test_values_match_documented_formulas[2-0.8333333333333334-0.5]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 941,
+    "before": [
+     "h = 6 / den"
+    ],
+    "after": [
+     "h = 6 * den"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[10-0.3181818181818182-0.045454545454545456]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]"
+     ],
+     "old/2": [
+      "test_documented_example_with_constant_measurement",
+      "test_gh_recursion_reproduces_least_squares_line[0.25]",
+      "test_gh_recursion_reproduces_least_squares_line[1.0]",
+      "test_gh_recursion_reproduces_least_squares_line[3.0]",
+      "test_returns_pair_of_floats"
+     ],
+     "new/1": [
+      "test_documented_values[0-1.0-3.0]",
+      "test_documented_values[1-1.0-1.0]",
+      "test_documented_values[100-0.039021549213744906-0.0005824111822947001]",
+      "test_documented_values[2-0.8333333333333334-0.5]",
+      "test_documented_values[3-0.7-0.3]"
+     ],
+     "new/2": [
+      "test_large_n_gives_small_parameters",
+      "test_returns_pair_of_floats",
+      "test_second_call_with_different_n_is_independent",
+      "test_sequential_calls_follow_formulas",
+      "test_values_match_documented_formulas[0-1.0-3.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 7,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 229,
+    "before": [
+     "return dot(self.F, self.x) + dot(self.B, u)"
+    ],
+    "after": [
+     "return dot(self.F, self.x) - dot(self.B, u)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_matches_state_produced_by_predict[u1]"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_prediction_with_control",
+      "test_second_call_after_changing_control",
+      "test_very_large_state_and_control",
+      "test_very_small_state_and_control"
+     ],
+     "new/2": [
+      "test_prediction_with_control",
+      "test_prediction_with_negative_control",
+      "test_second_call_after_changing_control_matrix",
+      "test_second_call_with_new_control",
+      "test_two_control_inputs"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 448,
+    "before": [
+     "if len(Xs) != len(Ps):"
+    ],
+    "after": [
+     "if len(Xs) == len(Ps):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_column_vector_means_keep_their_shape",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_are_passed_after_state_and_dt",
+      "test_nonlinear_fx_follows_cubature_rule",
+      "test_omitted_dts_uses_constructor_dt"
+     ],
+     "old/2": [
+      "test_angle_state_uses_custom_mean_and_residual",
+      "test_column_vector_means_keep_their_shape",
+      "test_constant_velocity_one_step",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_follow_state_and_dt"
+     ],
+     "new/1": [
+      "test_2d_linear_values",
+      "test_column_vector_means",
+      "test_default_dt_and_fx_args",
+      "test_dts_overrides_constructor_dt[2.0]",
+      "test_dts_overrides_constructor_dt[dts1]"
+     ],
+     "new/2": [
+      "test_angle_state_uses_mean_and_residual_functions",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_vector_states_keep_shape",
+      "test_dts_overrides_constructor_dt[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 460,
+    "before": [
+     "if Ps.ndim != 3 or Ps.shape[1] != Ps.shape[2]:"
+    ],
+    "after": [
+     "if not (Ps.ndim != 3 or Ps.shape[1] != Ps.shape[2]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_column_vector_means_keep_their_shape",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_are_passed_after_state_and_dt",
+      "test_nonlinear_fx_follows_cubature_rule",
+      "test_omitted_dts_uses_constructor_dt"
+     ],
+     "old/2": [
+      "test_angle_state_uses_custom_mean_and_residual",
+      "test_column_vector_means_keep_their_shape",
+      "test_constant_velocity_one_step",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_follow_state_and_dt"
+     ],
+     "new/1": [
+      "test_2d_linear_values",
+      "test_column_vector_means",
+      "test_default_dt_and_fx_args",
+      "test_dts_overrides_constructor_dt[2.0]",
+      "test_dts_overrides_constructor_dt[dts1]"
+     ],
+     "new/2": [
+      "test_angle_state_uses_mean_and_residual_functions",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_vector_states_keep_shape",
+      "test_dts_overrides_constructor_dt[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 460,
+    "before": [
+     "if Ps.ndim != 3 or Ps.shape[1] != Ps.shape[2]:"
+    ],
+    "after": [
+     "if Ps.ndim != 3 or Ps.shape[1] == Ps.shape[2]:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_column_vector_means_keep_their_shape",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_are_passed_after_state_and_dt",
+      "test_nonlinear_fx_follows_cubature_rule",
+      "test_omitted_dts_uses_constructor_dt"
+     ],
+     "old/2": [
+      "test_angle_state_uses_custom_mean_and_residual",
+      "test_column_vector_means_keep_their_shape",
+      "test_constant_velocity_one_step",
+      "test_flat_means_keep_their_shape",
+      "test_fx_args_follow_state_and_dt"
+     ],
+     "new/1": [
+      "test_2d_linear_values",
+      "test_column_vector_means",
+      "test_default_dt_and_fx_args",
+      "test_dts_overrides_constructor_dt[2.0]",
+      "test_dts_overrides_constructor_dt[dts1]"
+     ],
+     "new/2": [
+      "test_angle_state_uses_mean_and_residual_functions",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_vector_states_keep_shape",
+      "test_dts_overrides_constructor_dt[2.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 474,
+    "before": [
+     "if Qs.ndim == 2:"
+    ],
+    "after": [
+     "if not Qs.ndim == 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_supplied_Qs_replace_self_Q"
+     ],
+     "old/2": [
+      "test_supplied_Qs_override_filter_Q"
+     ],
+     "new/1": [
+      "test_qs_overrides_self_q"
+     ],
+     "new/2": [
+      "test_explicit_Qs_used_instead_of_self_Q"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.kalman.CubatureKalmanFilter.ckf_transform",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 89,
+    "before": [
+     "x = sum(Xs, 0)[:, None] / m"
+    ],
+    "after": [
+     "x = sum(Xs, 0)[:, None] * m"
+    ],
+    "caught": {
+     "old/1": [
+      "test_asymmetric_point_set",
+      "test_cubature_points_recover_the_generating_moments",
+      "test_one_dimensional_points",
+      "test_point_order_does_not_matter",
+      "test_shifting_points_moves_mean_but_not_covariance[shift0]"
+     ],
+     "old/2": [
+      "test_identical_points_leave_only_noise",
+      "test_one_dimension_adds_noise",
+      "test_one_dimension_without_noise",
+      "test_point_order_does_not_matter",
+      "test_recovers_moments_used_to_generate_cubature_points"
+     ],
+     "new/1": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimensional_state",
+      "test_recovers_moments_from_spherical_radial_points",
+      "test_second_call_after_changing_points_in_place",
+      "test_second_call_with_new_noise"
+     ],
+     "new/2": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimension",
+      "test_recovers_moments_of_spherical_radial_points",
+      "test_second_call_with_changed_noise",
+      "test_second_call_with_changed_points"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 93,
+    "before": [
+     "P += np.outer(Xs[k], Xs[k]) - np.outer(xf, xf)"
+    ],
+    "after": [
+     "P += np.outer(Xs[k], Xs[k]) + np.outer(xf, xf)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_asymmetric_point_set",
+      "test_cubature_points_recover_the_generating_moments",
+      "test_one_dimensional_points",
+      "test_point_order_does_not_matter",
+      "test_shifting_points_moves_mean_but_not_covariance[shift0]"
+     ],
+     "old/2": [
+      "test_identical_points_leave_only_noise",
+      "test_one_dimension_adds_noise",
+      "test_one_dimension_without_noise",
+      "test_point_order_does_not_matter",
+      "test_recovers_moments_used_to_generate_cubature_points"
+     ],
+     "new/1": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimensional_state",
+      "test_recovers_moments_from_spherical_radial_points",
+      "test_second_call_after_changing_points_in_place",
+      "test_second_call_with_new_noise"
+     ],
+     "new/2": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimension",
+      "test_recovers_moments_of_spherical_radial_points",
+      "test_second_call_with_changed_noise",
+      "test_second_call_with_changed_points"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 95,
+    "before": [
+     "P *= 1 / m"
+    ],
+    "after": [
+     "P *= 1 * m"
+    ],
+    "caught": {
+     "old/1": [
+      "test_asymmetric_point_set",
+      "test_correlated_points_without_noise",
+      "test_cubature_points_recover_the_generating_moments",
+      "test_one_dimensional_points",
+      "test_point_order_does_not_matter"
+     ],
+     "old/2": [
+      "test_one_dimension_adds_noise",
+      "test_one_dimension_without_noise",
+      "test_point_order_does_not_matter",
+      "test_recovers_moments_used_to_generate_cubature_points",
+      "test_two_dimensions_correlated_points_with_full_noise"
+     ],
+     "new/1": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimensional_state",
+      "test_recovers_moments_from_spherical_radial_points",
+      "test_second_call_after_changing_points_in_place",
+      "test_second_call_with_new_noise"
+     ],
+     "new/2": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimension",
+      "test_recovers_moments_of_spherical_radial_points",
+      "test_second_call_with_changed_noise",
+      "test_second_call_with_changed_points"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 96,
+    "before": [
+     "P += Q"
+    ],
+    "after": [
+     "P -= Q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_asymmetric_point_set",
+      "test_cubature_points_recover_the_generating_moments",
+      "test_one_dimensional_points",
+      "test_point_order_does_not_matter",
+      "test_shifting_points_moves_mean_but_not_covariance[shift0]"
+     ],
+     "old/2": [
+      "test_identical_points_leave_only_noise",
+      "test_one_dimension_adds_noise",
+      "test_recovers_moments_used_to_generate_cubature_points",
+      "test_two_dimensions_correlated_points_with_full_noise"
+     ],
+     "new/1": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimensional_state",
+      "test_recovers_moments_from_spherical_radial_points",
+      "test_second_call_after_changing_points_in_place",
+      "test_second_call_with_new_noise"
+     ],
+     "new/2": [
+      "test_mean_and_covariance_with_noise",
+      "test_one_dimension",
+      "test_second_call_with_changed_noise",
+      "test_second_call_with_changed_points",
+      "test_shifted_points_shift_mean_only"
+     ]
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "filterpy.kalman.UKF.UnscentedKalmanFilter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 606,
+    "before": [
+     "if not (isscalar(z) or (z.ndim == 1 and len(z) == 1)):"
+    ],
+    "after": [
+     "if not (isscalar(z) or (z.ndim == 2 and len(z) == 1)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_dt_is_filter_dt",
+      "test_filter_is_left_at_last_epoch",
+      "test_missing_measurement_in_middle",
+      "test_per_epoch_Rs[False]",
+      "test_per_epoch_Rs[True]"
+     ],
+     "old/2": [
+      "test_constant_state_posteriors_at_each_step",
+      "test_final_filter_state_matches_last_output",
+      "test_missing_measurement_only_predicts",
+      "test_per_epoch_Rs[False]",
+      "test_per_epoch_Rs[True]"
+     ],
+     "new/1": [
+      "test_constant_state_two_measurements",
+      "test_constant_velocity_two_states",
+      "test_default_dt_is_used_each_epoch",
+      "test_extreme_units[1000000000000.0]",
+      "test_extreme_units[1e-12]"
+     ],
+     "new/2": [
+      "test_constant_velocity_at_several_scales[1.0]",
+      "test_constant_velocity_at_several_scales[1000000000000.0]",
+      "test_constant_velocity_at_several_scales[1e-12]",
+      "test_nonlinear_matches_predict_update_loop",
+      "test_per_epoch_Rs_override_self_R[False]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 609,
+    "before": [
+     "elif len(z) != self._dim_z:"
+    ],
+    "after": [
+     "elif len(z) == self._dim_z:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 615,
+    "before": [
+     "if Rs is None:"
+    ],
+    "after": [
+     "if not Rs is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_dt_is_filter_dt",
+      "test_filter_is_left_at_last_epoch",
+      "test_missing_measurement_in_middle",
+      "test_per_epoch_Rs[False]",
+      "test_per_epoch_Rs[True]"
+     ],
+     "old/2": [
+      "test_constant_state_posteriors_at_each_step",
+      "test_final_filter_state_matches_last_output",
+      "test_missing_measurement_only_predicts",
+      "test_per_epoch_Rs[False]",
+      "test_per_epoch_Rs[True]"
+     ],
+     "new/1": [
+      "test_constant_state_two_measurements",
+      "test_constant_velocity_two_states",
+      "test_default_dt_is_used_each_epoch",
+      "test_extreme_units[1000000000000.0]",
+      "test_extreme_units[1e-12]"
+     ],
+     "new/2": [
+      "test_constant_velocity_at_several_scales[1.0]",
+      "test_constant_velocity_at_several_scales[1000000000000.0]",
+      "test_constant_velocity_at_several_scales[1e-12]",
+      "test_nonlinear_matches_predict_update_loop",
+      "test_per_epoch_Rs_override_self_R[False]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 622,
+    "before": [
+     "if self.x.ndim == 1:"
+    ],
+    "after": [
+     "if self.x.ndim == 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_two_state_linear_system_matches_kalman_equations"
+     ],
+     "old/2": [
+      "test_position_measurement_updates_velocity"
+     ],
+     "new/1": [
+      "test_constant_velocity_two_states"
+     ],
+     "new/2": [
+      "test_constant_velocity_at_several_scales[1.0]",
+      "test_constant_velocity_at_several_scales[1000000000000.0]",
+      "test_constant_velocity_at_several_scales[1e-12]",
+      "test_nonlinear_matches_predict_update_loop",
+      "test_saver_called_after_every_epoch"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "filterpy.kalman.UKF.UnscentedKalmanFilter.cross_variance",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 6,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 505,
+    "before": [
+     "Pxz = zeros((sigmas_f.shape[1], sigmas_h.shape[1]))"
+    ],
+    "after": [
+     "Pxz = zeros((sigmas_f.shape[2], sigmas_h.shape[1]))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_custom_residual_functions_are_used_for_angles",
+      "test_julier_points_weights",
+      "test_linear_measurement_gives_P_H_transpose",
+      "test_result_shape_is_dim_x_by_dim_z",
+      "test_sigma_points_equal_to_means_give_zero"
+     ],
+     "old/2": [
+      "test_R_argument_is_used_for_this_update",
+      "test_angle_residuals_and_state_add[-175.0-6.0--178.0]",
+      "test_angle_residuals_and_state_add[-179.0-2.0-180.0]",
+      "test_custom_inverse_is_used",
+      "test_hx_argument_and_hx_args_are_used"
+     ],
+     "new/1": [
+      "test_center_point_contributes_when_it_differs_from_x",
+      "test_custom_residuals_are_used_for_angles",
+      "test_residual_x_and_residual_z_are_not_interchanged",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1000000000000.0]",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1e-12]"
+     ],
+     "new/2": [
+      "test_cross_variance_scalar_measurement",
+      "test_cross_variance_scales_with_units[1.0-1000000000000.0]",
+      "test_cross_variance_scales_with_units[1000000.0-1000000.0]",
+      "test_cross_variance_scales_with_units[1e-06-1e-06]",
+      "test_cross_variance_scales_with_units[1e-12-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 505,
+    "before": [
+     "Pxz = zeros((sigmas_f.shape[1], sigmas_h.shape[1]))"
+    ],
+    "after": [
+     "Pxz = zeros((sigmas_f.shape[1], sigmas_h.shape[2]))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_custom_residual_functions_are_used_for_angles",
+      "test_julier_points_weights",
+      "test_linear_measurement_gives_P_H_transpose",
+      "test_result_shape_is_dim_x_by_dim_z",
+      "test_sigma_points_equal_to_means_give_zero"
+     ],
+     "old/2": [
+      "test_R_argument_is_used_for_this_update",
+      "test_angle_residuals_and_state_add[-175.0-6.0--178.0]",
+      "test_angle_residuals_and_state_add[-179.0-2.0-180.0]",
+      "test_custom_inverse_is_used",
+      "test_hx_argument_and_hx_args_are_used"
+     ],
+     "new/1": [
+      "test_center_point_contributes_when_it_differs_from_x",
+      "test_custom_residuals_are_used_for_angles",
+      "test_residual_x_and_residual_z_are_not_interchanged",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1000000000000.0]",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1e-12]"
+     ],
+     "new/2": [
+      "test_cross_variance_scalar_measurement",
+      "test_cross_variance_scales_with_units[1.0-1000000000000.0]",
+      "test_cross_variance_scales_with_units[1000000.0-1000000.0]",
+      "test_cross_variance_scales_with_units[1e-06-1e-06]",
+      "test_cross_variance_scales_with_units[1e-12-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 510,
+    "before": [
+     "Pxz += self.Wc[i] * outer(dx, dz)"
+    ],
+    "after": [
+     "Pxz -= self.Wc[i] * outer(dx, dz)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_custom_residual_functions_are_used_for_angles",
+      "test_julier_points_weights",
+      "test_linear_measurement_gives_P_H_transpose",
+      "test_weighted_sum_of_outer_products_uses_covariance_weights"
+     ],
+     "old/2": [
+      "test_R_argument_is_used_for_this_update",
+      "test_angle_residuals_and_state_add[-175.0-6.0--178.0]",
+      "test_angle_residuals_and_state_add[-179.0-2.0-180.0]",
+      "test_hx_argument_and_hx_args_are_used",
+      "test_linear_two_state_matches_kalman_filter[points0]"
+     ],
+     "new/1": [
+      "test_center_point_contributes_when_it_differs_from_x",
+      "test_custom_residuals_are_used_for_angles",
+      "test_residual_x_and_residual_z_are_not_interchanged",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1000000000000.0]",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1e-12]"
+     ],
+     "new/2": [
+      "test_cross_variance_scalar_measurement",
+      "test_cross_variance_scales_with_units[1.0-1000000000000.0]",
+      "test_cross_variance_scales_with_units[1000000.0-1000000.0]",
+      "test_cross_variance_scales_with_units[1e-06-1e-06]",
+      "test_cross_variance_scales_with_units[1e-12-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 510,
+    "before": [
+     "Pxz += self.Wc[i] * outer(dx, dz)"
+    ],
+    "after": [
+     "Pxz += self.Wc[i] / outer(dx, dz)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_custom_residual_functions_are_used_for_angles",
+      "test_julier_points_weights",
+      "test_linear_measurement_gives_P_H_transpose",
+      "test_sigma_points_equal_to_means_give_zero",
+      "test_weighted_sum_of_outer_products_uses_covariance_weights"
+     ],
+     "old/2": [
+      "test_R_argument_is_used_for_this_update",
+      "test_angle_residuals_and_state_add[-175.0-6.0--178.0]",
+      "test_angle_residuals_and_state_add[-179.0-2.0-180.0]",
+      "test_hx_argument_and_hx_args_are_used",
+      "test_linear_two_state_matches_kalman_filter[points0]"
+     ],
+     "new/1": [
+      "test_center_point_contributes_when_it_differs_from_x",
+      "test_custom_residuals_are_used_for_angles",
+      "test_residual_x_and_residual_z_are_not_interchanged",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1000000000000.0]",
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1e-12]"
+     ],
+     "new/2": [
+      "test_cross_variance_scalar_measurement",
+      "test_cross_variance_scales_with_units[1.0-1000000000000.0]",
+      "test_cross_variance_scales_with_units[1000000.0-1000000.0]",
+      "test_cross_variance_scales_with_units[1e-06-1e-06]",
+      "test_cross_variance_scales_with_units[1e-12-1.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 312,
+    "before": [
+     "if Rs is None:"
+    ],
+    "after": [
+     "if not Rs is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Rs_overrides_R_and_none_entry_uses_self_R",
+      "test_alpha_one_predict_then_update_matches_kalman",
+      "test_alpha_one_update_first",
+      "test_batch_matches_step_by_step_with_fading[False]",
+      "test_batch_matches_step_by_step_with_fading[True]"
+     ],
+     "old/2": [
+      "test_fading_memory_weights_new_measurement_more[1.01]",
+      "test_fading_memory_weights_new_measurement_more[2.0]",
+      "test_missing_measurement_skips_update",
+      "test_per_step_R_and_none_uses_self_R",
+      "test_predict_then_update_is_default_and_matches_kalman_filter"
+     ],
+     "new/1": [
+      "test_Rs_with_none_falls_back_to_self_R",
+      "test_alpha_above_one_weights_new_measurement_more",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement"
+     ],
+     "new/2": [
+      "test_Rs_overrides_R_and_None_entry_uses_self_R",
+      "test_alpha_above_one_forgets_past",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_predict_then_update_is_default"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 313,
+    "before": [
+     "Rs = [None] * n"
+    ],
+    "after": [
+     "Rs = [None] / n"
+    ],
+    "caught": {
+     "old/1": [
+      "test_alpha_one_predict_then_update_matches_kalman",
+      "test_alpha_one_update_first",
+      "test_batch_matches_step_by_step_with_fading[False]",
+      "test_batch_matches_step_by_step_with_fading[True]",
+      "test_fading_memory_weights_new_measurement_more"
+     ],
+     "old/2": [
+      "test_fading_memory_weights_new_measurement_more[1.01]",
+      "test_fading_memory_weights_new_measurement_more[2.0]",
+      "test_missing_measurement_skips_update",
+      "test_predict_then_update_is_default_and_matches_kalman_filter",
+      "test_two_state_position_velocity"
+     ],
+     "new/1": [
+      "test_alpha_above_one_weights_new_measurement_more",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement",
+      "test_predict_then_update_is_default"
+     ],
+     "new/2": [
+      "test_alpha_above_one_forgets_past",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_predict_then_update_is_default",
+      "test_second_call_with_changed_R"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 319,
+    "before": [
+     "means_p = zeros((n, self.dim_x, 1))"
+    ],
+    "after": [
+     "means_p = zeros((n, self.dim_x, 2))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Rs_overrides_R_and_none_entry_uses_self_R",
+      "test_alpha_one_predict_then_update_matches_kalman",
+      "test_alpha_one_update_first",
+      "test_batch_matches_step_by_step_with_fading[False]",
+      "test_batch_matches_step_by_step_with_fading[True]"
+     ],
+     "old/2": [
+      "test_missing_measurement_skips_update",
+      "test_per_step_R_and_none_uses_self_R",
+      "test_predict_then_update_is_default_and_matches_kalman_filter",
+      "test_two_state_position_velocity",
+      "test_update_first_order"
+     ],
+     "new/1": [
+      "test_Rs_with_none_falls_back_to_self_R",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement",
+      "test_predict_then_update_is_default"
+     ],
+     "new/2": [
+      "test_Rs_overrides_R_and_None_entry_uses_self_R",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_predict_then_update_is_default",
+      "test_second_call_with_changed_R"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 325,
+    "before": [
+     "if update_first:"
+    ],
+    "after": [
+     "if not update_first:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Rs_overrides_R_and_none_entry_uses_self_R",
+      "test_alpha_one_predict_then_update_matches_kalman",
+      "test_alpha_one_update_first",
+      "test_batch_matches_step_by_step_with_fading[False]",
+      "test_batch_matches_step_by_step_with_fading[True]"
+     ],
+     "old/2": [
+      "test_fading_memory_weights_new_measurement_more[1.01]",
+      "test_fading_memory_weights_new_measurement_more[2.0]",
+      "test_missing_measurement_skips_update",
+      "test_per_step_R_and_none_uses_self_R",
+      "test_predict_then_update_is_default_and_matches_kalman_filter"
+     ],
+     "new/1": [
+      "test_Rs_with_none_falls_back_to_self_R",
+      "test_alpha_above_one_weights_new_measurement_more",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement"
+     ],
+     "new/2": [
+      "test_Rs_overrides_R_and_None_entry_uses_self_R",
+      "test_alpha_above_one_forgets_past",
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_predict_then_update_is_default"
+     ]
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 364,
+    "before": [
+     "x = dot(self.F, self.x) + dot(self.B, u)"
+    ],
+    "after": [
+     "x = dot(self.F, self.x) - dot(self.B, u)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_state_prediction_with_single_control_input",
+      "test_state_prediction_with_vector_control_input"
+     ],
+     "old/2": [
+      "test_control_input_is_applied_through_B",
+      "test_matches_what_predict_produces[1.0]",
+      "test_matches_what_predict_produces[1.2]",
+      "test_vector_control_input"
+     ],
+     "new/1": [
+      "test_prediction_in_very_small_and_very_large_units[1000000000000.0]",
+      "test_prediction_in_very_small_and_very_large_units[1e-12]",
+      "test_prediction_with_scalar_control_input",
+      "test_prediction_with_vector_control_input",
+      "test_second_call_uses_new_control_input"
+     ],
+     "new/2": [
+      "test_agrees_with_predict",
+      "test_fading_memory_does_not_change_state_prediction",
+      "test_prediction_with_control_matches_kalman_when_alpha_is_one",
+      "test_second_call_uses_new_control",
+      "test_second_call_uses_new_state_and_covariance"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 365,
+    "before": [
+     "P = self.alpha_sq * dot(self.F, self.P).dot(self.F.T) + self.Q"
+    ],
+    "after": [
+     "P = self.alpha_sq * dot(self.F, self.P).dot(self.F.T) - self.Q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_control_input_does_not_change_covariance",
+      "test_covariance_with_alpha_one_matches_kalman_filter",
+      "test_one_dimensional_filter"
+     ],
+     "old/2": [
+      "test_control_input_is_applied_through_B",
+      "test_covariance_with_alpha_one_matches_kalman_filter",
+      "test_fading_memory_increases_predicted_uncertainty[1.01]",
+      "test_matches_what_predict_produces[1.0]",
+      "test_matches_what_predict_produces[1.2]"
+     ],
+     "new/1": [
+      "test_default_control_input_adds_nothing",
+      "test_prediction_in_very_small_and_very_large_units[1000000000000.0]",
+      "test_prediction_in_very_small_and_very_large_units[1e-12]",
+      "test_prediction_with_scalar_control_input",
+      "test_prediction_with_vector_control_input"
+     ],
+     "new/2": [
+      "test_agrees_with_predict",
+      "test_default_model_matrices",
+      "test_prediction_with_control_matches_kalman_when_alpha_is_one",
+      "test_prediction_without_control",
+      "test_second_call_uses_new_control"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 365,
+    "before": [
+     "P = self.alpha_sq * dot(self.F, self.P).dot(self.F.T) + self.Q"
+    ],
+    "after": [
+     "P = self.alpha_sq / dot(self.F, self.P).dot(self.F.T) + self.Q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_control_input_does_not_change_covariance",
+      "test_covariance_with_alpha_one_matches_kalman_filter",
+      "test_one_dimensional_filter"
+     ],
+     "old/2": [
+      "test_control_input_is_applied_through_B",
+      "test_covariance_with_alpha_one_matches_kalman_filter",
+      "test_fading_memory_increases_predicted_uncertainty[1.01]",
+      "test_fading_memory_increases_predicted_uncertainty[1.5]",
+      "test_fading_memory_increases_predicted_uncertainty[3.0]"
+     ],
+     "new/1": [
+      "test_default_control_input_adds_nothing",
+      "test_prediction_in_very_small_and_very_large_units[1000000000000.0]",
+      "test_prediction_in_very_small_and_very_large_units[1e-12]",
+      "test_prediction_with_scalar_control_input",
+      "test_prediction_with_vector_control_input"
+     ],
+     "new/2": [
+      "test_agrees_with_predict",
+      "test_default_model_matrices",
+      "test_fading_memory_increases_predicted_uncertainty",
+      "test_prediction_with_control_matches_kalman_when_alpha_is_one",
+      "test_prediction_without_control"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 373,
+    "before": [
+     "return z - dot(self.H, self.x)"
+    ],
+    "after": [
+     "return z + dot(self.H, self.x)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_general_measurement_matrix",
+      "test_residual_does_not_depend_on_alpha[1.01]",
+      "test_residual_does_not_depend_on_alpha[1.0]",
+      "test_residual_does_not_depend_on_alpha[2.0]",
+      "test_residual_is_measurement_minus_predicted_measurement"
+     ],
+     "old/2": [
+      "test_residual_of_dense_measurement_function",
+      "test_residual_of_does_not_depend_on_alpha[1.01]",
+      "test_residual_of_does_not_depend_on_alpha[1.0]",
+      "test_residual_of_does_not_depend_on_alpha[2.0]",
+      "test_residual_of_exact_measurement_is_zero"
+     ],
+     "new/1": [
+      "test_residual_is_negative_when_measurement_below_prediction",
+      "test_residual_more_states_than_measurements",
+      "test_residual_scalar_measurement",
+      "test_residual_second_call_after_changing_H",
+      "test_residual_second_call_after_new_state_and_predict"
+     ],
+     "new/2": [
+      "test_large_measurement_matrix",
+      "test_multidimensional_residual",
+      "test_negative_residual",
+      "test_residual_independent_of_alpha[1.01]",
+      "test_residual_independent_of_alpha[1.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 15
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.alpha",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1250,
+    "before": [
+     "return self._alpha_sq ** 0.5"
+    ],
+    "after": [
+     "return self._alpha_sq ** 1.5"
+    ],
+    "caught": {
+     "old/1": [
+      "test_alpha_reads_back_the_value_set[1.01]",
+      "test_alpha_reads_back_the_value_set[1.02]",
+      "test_alpha_reads_back_the_value_set[1.1]"
+     ],
+     "old/2": [
+      "test_alpha_is_per_instance",
+      "test_alpha_reads_back_the_setting[1.01]",
+      "test_alpha_reads_back_the_setting[1.02]",
+      "test_alpha_reads_back_the_setting[1.1]",
+      "test_alpha_unchanged_by_predict_and_update"
+     ],
+     "new/1": [
+      "test_alpha_reads_back_the_value_set[1.02]",
+      "test_alpha_reads_back_the_value_set[1.5]",
+      "test_alpha_reads_back_the_value_set[2.0]",
+      "test_alpha_second_assignment_replaces_first"
+     ],
+     "new/2": [
+      "test_alpha_can_be_changed_and_read_again",
+      "test_alpha_reads_back_what_was_set[1.01]",
+      "test_alpha_reads_back_what_was_set[1.02]",
+      "test_alpha_reads_back_what_was_set[1.1]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 23,
+    "of": 23,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1116,
+    "before": [
+     "if B is not None and u is not None:"
+    ],
+    "after": [
+     "if not (B is not None and u is not None):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_B_none_uses_self_B",
+      "test_control_with_explicit_B",
+      "test_explicit_B_overrides_self_B",
+      "test_explicit_F_overrides_self_F",
+      "test_explicit_Q_overrides_self_Q"
+     ],
+     "old/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_F_argument_overrides_stored_F",
+      "test_Q_argument_overrides_stored_Q",
+      "test_control_uses_stored_B_when_B_is_none",
+      "test_does_not_modify_object_or_arguments[False]"
+     ],
+     "new/1": [
+      "test_basic_prediction",
+      "test_control_input_uses_self_B",
+      "test_control_input_with_passed_B",
+      "test_fading_memory_alpha",
+      "test_omitted_u_means_zero_control"
+     ],
+     "new/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_F_argument_overrides_stored_F",
+      "test_Q_argument_overrides_stored_Q",
+      "test_alpha_above_one_inflates_prior_covariance_only",
+      "test_alpha_one_is_normal_kalman_filter"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1116,
+    "before": [
+     "if B is not None and u is not None:"
+    ],
+    "after": [
+     "if B is not None or u is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_omitted_u_means_zero_control"
+     ],
+     "old/2": [
+      "test_does_not_modify_object_or_arguments[False]"
+     ],
+     "new/1": [
+      "test_omitted_u_means_zero_control"
+     ],
+     "new/2": [
+      "test_omitted_u_means_no_control"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1117,
+    "before": [
+     "x = dot(F, self.x) + dot(B, u)"
+    ],
+    "after": [
+     "x = dot(F, self.x) - dot(B, u)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_B_none_uses_self_B",
+      "test_control_with_explicit_B",
+      "test_explicit_B_overrides_self_B",
+      "test_three_states_two_controls"
+     ],
+     "old/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_control_uses_stored_B_when_B_is_none"
+     ],
+     "new/1": [
+      "test_control_input_uses_self_B",
+      "test_control_input_with_passed_B",
+      "test_very_small_and_very_large_units[1000000000000.0]",
+      "test_very_small_and_very_large_units[1e-12]"
+     ],
+     "new/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_control_input_with_column_vectors",
+      "test_control_input_with_stored_B",
+      "test_control_matrix_very_small_or_large[1000000000000.0]",
+      "test_control_matrix_very_small_or_large[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1122,
+    "before": [
+     "P = self._alpha_sq * dot(dot(F, self.P), F.T) + Q"
+    ],
+    "after": [
+     "P = self._alpha_sq / dot(dot(F, self.P), F.T) + Q"
+    ],
+    "caught": {
+     "old/1": [
+      "test_B_none_uses_self_B",
+      "test_control_with_explicit_B",
+      "test_explicit_B_overrides_self_B",
+      "test_explicit_F_overrides_self_F",
+      "test_explicit_Q_overrides_self_Q"
+     ],
+     "old/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_F_argument_overrides_stored_F",
+      "test_Q_argument_overrides_stored_Q",
+      "test_control_uses_stored_B_when_B_is_none",
+      "test_one_dimensional_state_keeps_shape"
+     ],
+     "new/1": [
+      "test_basic_prediction",
+      "test_control_input_uses_self_B",
+      "test_control_input_with_passed_B",
+      "test_fading_memory_alpha",
+      "test_omitted_u_means_zero_control"
+     ],
+     "new/2": [
+      "test_B_argument_overrides_stored_B",
+      "test_F_argument_overrides_stored_F",
+      "test_Q_argument_overrides_stored_Q",
+      "test_alpha_above_one_inflates_prior_covariance_only",
+      "test_alpha_one_is_normal_kalman_filter"
+     ]
+    }
+   }
+  ],
+  "pass": 23
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.get_update",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 1155,
+    "before": [
+     "y = z - dot(H, x)"
+    ],
+    "after": [
+     "y = z + dot(H, x)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_agrees_with_update",
+      "test_measurement_equal_to_prediction_leaves_mean",
+      "test_measurement_mixes_states",
+      "test_one_dimensional_state",
+      "test_one_dimensional_state_with_column_measurement"
+     ],
+     "old/2": [
+      "test_one_dimensional_state_with_scalar_z",
+      "test_position_velocity_accepts_z_forms[7.0]",
+      "test_position_velocity_accepts_z_forms[z1]",
+      "test_position_velocity_accepts_z_forms[z2]",
+      "test_position_velocity_accepts_z_forms[z3]"
+     ],
+     "new/1": [
+      "test_matches_hand_calculation_after_predict",
+      "test_one_dimensional_state",
+      "test_position_velocity_update",
+      "test_scalar_filter_with_scalar_measurement",
+      "test_second_call_after_changing_H"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_measurement",
+      "test_non_unit_measurement_function",
+      "test_one_dimensional_state_vector"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1161,
+    "before": [
+     "S = dot(H, PHT) + R"
+    ],
+    "after": [
+     "S = dot(H, PHT) - R"
+    ],
+    "caught": {
+     "old/1": [
+      "test_agrees_with_update",
+      "test_correlated_covariance",
+      "test_does_not_modify_measurement",
+      "test_measurement_equal_to_prediction_leaves_mean",
+      "test_measurement_mixes_states"
+     ],
+     "old/2": [
+      "test_correlated_state_full_innovation_covariance",
+      "test_measurement_of_sum_of_states",
+      "test_one_dimensional_state_with_scalar_z",
+      "test_position_velocity_accepts_z_forms[7.0]",
+      "test_position_velocity_accepts_z_forms[z1]"
+     ],
+     "new/1": [
+      "test_matches_hand_calculation_after_predict",
+      "test_one_dimensional_state",
+      "test_position_velocity_update",
+      "test_scalar_filter_with_scalar_measurement",
+      "test_second_call_after_changing_H"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_measurement",
+      "test_non_unit_measurement_function",
+      "test_one_dimensional_state_vector"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1170,
+    "before": [
+     "I_KH = self._I - dot(K, H)"
+    ],
+    "after": [
+     "I_KH = self._I + dot(K, H)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_agrees_with_update",
+      "test_correlated_covariance",
+      "test_measurement_equal_to_prediction_leaves_mean",
+      "test_measurement_mixes_states",
+      "test_one_dimensional_state"
+     ],
+     "old/2": [
+      "test_correlated_state_full_innovation_covariance",
+      "test_measurement_of_sum_of_states",
+      "test_one_dimensional_state_with_scalar_z",
+      "test_position_velocity_accepts_z_forms[7.0]",
+      "test_position_velocity_accepts_z_forms[z1]"
+     ],
+     "new/1": [
+      "test_matches_hand_calculation_after_predict",
+      "test_one_dimensional_state",
+      "test_position_velocity_update",
+      "test_scalar_filter_with_scalar_measurement",
+      "test_second_call_after_changing_H"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_measurement",
+      "test_non_unit_measurement_function",
+      "test_one_dimensional_state_vector"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1171,
+    "before": [
+     "P = dot(dot(I_KH, P), I_KH.T) + dot(dot(K, R), K.T)"
+    ],
+    "after": [
+     "P = dot(dot(I_KH, P), I_KH.T) - dot(dot(K, R), K.T)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_agrees_with_update",
+      "test_correlated_covariance",
+      "test_measurement_equal_to_prediction_leaves_mean",
+      "test_measurement_mixes_states",
+      "test_one_dimensional_state"
+     ],
+     "old/2": [
+      "test_correlated_state_full_innovation_covariance",
+      "test_measurement_of_sum_of_states",
+      "test_one_dimensional_state_with_scalar_z",
+      "test_position_velocity_accepts_z_forms[7.0]",
+      "test_position_velocity_accepts_z_forms[z1]"
+     ],
+     "new/1": [
+      "test_matches_hand_calculation_after_predict",
+      "test_one_dimensional_state",
+      "test_position_velocity_update",
+      "test_scalar_filter_with_scalar_measurement",
+      "test_second_call_after_changing_H"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_column_measurement",
+      "test_non_unit_measurement_function",
+      "test_one_dimensional_state_vector"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1744,
+    "before": [
+     "dim_x = x.shape[0]"
+    ],
+    "after": [
+     "dim_x = x.shape[1]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_two_dimensional_state_update"
+     ],
+     "old/2": [
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_two_state_step"
+     ],
+     "new/1": [
+      "test_two_dimensional_state"
+     ],
+     "new/2": [
+      "test_two_dimensional_state"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1758,
+    "before": [
+     "if us is None:"
+    ],
+    "after": [
+     "if not us is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_predict_then_update_with_time_varying_matrices"
+     ],
+     "old/2": [
+      "test_control_input_enters_prediction",
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[False]",
+      "test_output_shapes[True]"
+     ],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement_skips_update",
+      "test_predict_then_update",
+      "test_saver_called_every_epoch"
+     ],
+     "new/2": [
+      "test_matrices_are_taken_per_time_step",
+      "test_missing_measurement",
+      "test_predict_then_update",
+      "test_saver_called_after_every_epoch",
+      "test_second_call_with_changed_R_and_same_initial_state"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1759,
+    "before": [
+     "us = [0.0] * n"
+    ],
+    "after": [
+     "us = [0.0] / n"
+    ],
+    "caught": {
+     "old/1": [
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_predict_then_update_with_time_varying_matrices"
+     ],
+     "old/2": [
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_predict_then_update_is_default"
+     ],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement_skips_update",
+      "test_predict_then_update",
+      "test_saver_called_every_epoch"
+     ],
+     "new/2": [
+      "test_matrices_are_taken_per_time_step",
+      "test_missing_measurement",
+      "test_predict_then_update",
+      "test_saver_called_after_every_epoch",
+      "test_second_call_with_changed_R_and_same_initial_state"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1772,
+    "before": [
+     "if saver is not None:"
+    ],
+    "after": [
+     "if not saver is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[True]",
+      "test_saver_called_after_every_epoch[True]",
+      "test_update_first_order"
+     ],
+     "old/2": [
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[True]",
+      "test_saver_called_after_every_epoch[True]",
+      "test_update_then_predict_when_update_first"
+     ],
+     "new/1": [
+      "test_second_call_with_changed_order",
+      "test_update_first"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_update_first",
+      "test_update_then_predict"
+     ]
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.predict_steadystate",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 9,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1655,
+    "before": [
+     "if np.isscalar(F):"
+    ],
+    "after": [
+     "if not np.isscalar(F):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1657,
+    "before": [
+     "x = dot(F, x) + dot(B, u)"
+    ],
+    "after": [
+     "x = dot(F, x) - dot(B, u)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_column_state_with_matrix_control",
+      "test_one_dimensional_state_with_matrix_control",
+      "test_rectangular_control_matrix",
+      "test_scalar_control_with_column_control_matrix",
+      "test_scalar_state_with_control"
+     ],
+     "old/2": [
+      "test_control_input_with_column_control_matrix",
+      "test_control_input_with_square_control_matrix",
+      "test_scalar_control_with_column_control_matrix",
+      "test_scalar_state_with_scalar_model"
+     ],
+     "new/1": [
+      "test_matrix_transition_with_control",
+      "test_non_square_control_matrix_with_two_controls",
+      "test_one_dimensional_state_vector",
+      "test_scalar_inputs",
+      "test_second_call_with_changed_control"
+     ],
+     "new/2": [
+      "test_matrix_transition_with_control_1d_state",
+      "test_matrix_transition_with_control_column_state",
+      "test_non_symmetric_transition_and_multidimensional_control",
+      "test_scalar_with_control",
+      "test_second_call_with_changed_control"
+     ]
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.update",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 15,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 7,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1461,
+    "before": [
+     "if z is None:"
+    ],
+    "after": [
+     "if not z is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_none_measurement_leaves_arrays_unchanged",
+      "test_none_measurement_leaves_scalars_unchanged",
+      "test_partial_measurement_of_two_dim_state",
+      "test_scalar_R_with_one_dim_measurement",
+      "test_two_dim_measurement"
+     ],
+     "old/2": [
+      "test_correlated_two_dimensional_measurement[z0]",
+      "test_correlated_two_dimensional_measurement[z1]",
+      "test_none_measurement_multivariate_changes_nothing",
+      "test_none_measurement_univariate_changes_nothing",
+      "test_partial_observation_accepts_z_forms[5.0]"
+     ],
+     "new/1": [
+      "test_coupled_two_dimensional_measurement",
+      "test_matrix_extreme_units[1000000000000.0]",
+      "test_matrix_extreme_units[1e-12]",
+      "test_none_measurement_changes_nothing",
+      "test_partial_observation_with_scalar_z"
+     ],
+     "new/2": [
+      "test_measurement_of_sum_of_states",
+      "test_multivariate_extreme_units[1000000000000.0]",
+      "test_multivariate_extreme_units[1e-12]",
+      "test_none_measurement_changes_nothing_array",
+      "test_none_measurement_changes_nothing_scalar"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1479,
+    "before": [
+     "S = dot(dot(H, P), H.T) + R"
+    ],
+    "after": [
+     "S = dot(dot(H, P), H.T) - R"
+    ],
+    "caught": {
+     "old/1": [
+      "test_partial_measurement_of_two_dim_state",
+      "test_scalar_R_with_one_dim_measurement",
+      "test_two_dim_measurement",
+      "test_z_convertible_to_column_vector[column]",
+      "test_z_convertible_to_column_vector[flat_array]"
+     ],
+     "old/2": [
+      "test_correlated_two_dimensional_measurement[z0]",
+      "test_correlated_two_dimensional_measurement[z1]",
+      "test_partial_observation_accepts_z_forms[5.0]",
+      "test_partial_observation_accepts_z_forms[z1]",
+      "test_partial_observation_accepts_z_forms[z2]"
+     ],
+     "new/1": [
+      "test_coupled_two_dimensional_measurement",
+      "test_matrix_extreme_units[1000000000000.0]",
+      "test_matrix_extreme_units[1e-12]",
+      "test_partial_observation_with_scalar_z",
+      "test_second_call_with_changed_H"
+     ],
+     "new/2": [
+      "test_measurement_of_sum_of_states",
+      "test_multivariate_extreme_units[1000000000000.0]",
+      "test_multivariate_extreme_units[1e-12]",
+      "test_second_call_with_changed_R",
+      "test_two_measurements_z_convertible_to_column[z0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1499,
+    "before": [
+     "I_KH = np.array([1 - KH])"
+    ],
+    "after": [
+     "I_KH = np.array([2 - KH])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1503,
+    "before": [
+     "if return_all:"
+    ],
+    "after": [
+     "if not return_all:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_partial_measurement_of_two_dim_state",
+      "test_scalar_R_with_one_dim_measurement",
+      "test_two_dim_measurement",
+      "test_z_convertible_to_column_vector[column]",
+      "test_z_convertible_to_column_vector[flat_array]"
+     ],
+     "old/2": [
+      "test_correlated_two_dimensional_measurement[z0]",
+      "test_correlated_two_dimensional_measurement[z1]",
+      "test_partial_observation_accepts_z_forms[5.0]",
+      "test_partial_observation_accepts_z_forms[z1]",
+      "test_partial_observation_accepts_z_forms[z2]"
+     ],
+     "new/1": [
+      "test_coupled_two_dimensional_measurement",
+      "test_matrix_extreme_units[1000000000000.0]",
+      "test_matrix_extreme_units[1e-12]",
+      "test_partial_observation_with_scalar_z",
+      "test_second_call_with_changed_H"
+     ],
+     "new/2": [
+      "test_measurement_of_sum_of_states",
+      "test_multivariate_extreme_units[1000000000000.0]",
+      "test_multivariate_extreme_units[1e-12]",
+      "test_second_call_with_changed_R",
+      "test_two_measurements_z_convertible_to_column[z0]"
+     ]
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.update_steadystate",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 23,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1554,
+    "before": [
+     "if H is None:"
+    ],
+    "after": [
+     "if not H is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_multidimensional_measurement[z0]",
+      "test_multidimensional_measurement[z1]",
+      "test_multidimensional_measurement[z2]",
+      "test_one_dimensional_measurement_forms[3.0]",
+      "test_one_dimensional_measurement_forms[z1]"
+     ],
+     "old/2": [
+      "test_array_like_measurement_converted_to_column[z0]",
+      "test_array_like_measurement_converted_to_column[z1]",
+      "test_array_like_measurement_converted_to_column[z2]",
+      "test_vector_measurement_non_square_H",
+      "test_vector_state_scalar_measurement"
+     ],
+     "new/1": [
+      "test_multivariate[z0]",
+      "test_multivariate[z1]",
+      "test_multivariate[z2]",
+      "test_rectangular_H",
+      "test_scalar_measurement_vector_state[3.0]"
+     ],
+     "new/2": [
+      "test_measurement_in_other_units[1000000000000.0]",
+      "test_measurement_in_other_units[1e-12]",
+      "test_multivariate_extreme_scale[1000000000000.0]",
+      "test_multivariate_extreme_scale[1e-12]",
+      "test_multivariate_scalar_z"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1555,
+    "before": [
+     "H = np.array([1])"
+    ],
+    "after": [
+     "H = np.array([2])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1561,
+    "before": [
+     "z = reshape_z(z, Hx.shape[0], x.ndim)"
+    ],
+    "after": [
+     "z = reshape_z(z, Hx.shape[1], x.ndim)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_multidimensional_measurement[z0]",
+      "test_multidimensional_measurement[z1]",
+      "test_multidimensional_measurement[z2]"
+     ],
+     "old/2": [
+      "test_array_like_measurement_converted_to_column[z0]",
+      "test_array_like_measurement_converted_to_column[z1]",
+      "test_array_like_measurement_converted_to_column[z2]",
+      "test_vector_measurement_non_square_H"
+     ],
+     "new/1": [
+      "test_multivariate[z0]",
+      "test_multivariate[z1]",
+      "test_multivariate[z2]",
+      "test_rectangular_H"
+     ],
+     "new/2": [
+      "test_multivariate_z_convertible_to_column[z0]",
+      "test_multivariate_z_convertible_to_column[z1]",
+      "test_multivariate_z_convertible_to_column[z2]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1567,
+    "before": [
+     "return x + dot(K, y)"
+    ],
+    "after": [
+     "return x - dot(K, y)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_multidimensional_measurement[z0]",
+      "test_multidimensional_measurement[z1]",
+      "test_multidimensional_measurement[z2]",
+      "test_one_dimensional_measurement_forms[3.0]",
+      "test_one_dimensional_measurement_forms[z1]"
+     ],
+     "old/2": [
+      "test_array_like_measurement_converted_to_column[z0]",
+      "test_array_like_measurement_converted_to_column[z1]",
+      "test_array_like_measurement_converted_to_column[z2]",
+      "test_vector_measurement_non_square_H",
+      "test_vector_state_scalar_measurement"
+     ],
+     "new/1": [
+      "test_multivariate[z0]",
+      "test_multivariate[z1]",
+      "test_multivariate[z2]",
+      "test_rectangular_H",
+      "test_scalar_measurement_vector_state[3.0]"
+     ],
+     "new/2": [
+      "test_measurement_in_other_units[1000000000000.0]",
+      "test_measurement_in_other_units[1e-12]",
+      "test_multivariate_extreme_scale[1000000000000.0]",
+      "test_multivariate_extreme_scale[1e-12]",
+      "test_multivariate_scalar_z"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 286,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 * self.n - 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_number_of_points_matches_num_sigmas"
+     ],
+     "new/2": [
+      "test_number_of_points_matches_weights"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 286,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 / self.n + 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_number_of_points_matches_num_sigmas"
+     ],
+     "new/2": [
+      "test_number_of_points_matches_weights"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 286,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 3 * self.n + 1"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_number_of_points_matches_num_sigmas"
+     ],
+     "new/2": [
+      "test_number_of_points_matches_weights"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 286,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 * self.n + 2"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_number_of_points_matches_num_sigmas"
+     ],
+     "new/2": [
+      "test_number_of_points_matches_weights"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.JulierSigmaPoints.sigma_points",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 330,
+    "before": [
+     "if self.n != np.size(x):"
+    ],
+    "after": [
+     "if self.n == np.size(x):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_correlated_covariance_default_cholesky",
+      "test_custom_subtract_wraps_angle",
+      "test_custom_symmetric_sqrt_method",
+      "test_default_kappa_is_zero",
+      "test_points_reproduce_mean_and_covariance[-1.0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_uses_upper_triangular_factor",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_for_angles",
+      "test_default_kappa_is_zero",
+      "test_negative_kappa"
+     ],
+     "new/1": [
+      "test_correlated_covariance_uses_rows_of_upper_cholesky",
+      "test_custom_sqrt_method",
+      "test_custom_subtract_for_angles",
+      "test_earlier_result_is_not_overwritten_by_second_call",
+      "test_negative_kappa"
+     ],
+     "new/2": [
+      "test_correlated_covariance_uses_upper_cholesky",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_wraps_angles",
+      "test_default_kappa_is_zero",
+      "test_earlier_result_not_changed_by_second_call"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 346,
+    "before": [
+     "sigmas = np.zeros((2 * n + 1, n))"
+    ],
+    "after": [
+     "sigmas = np.zeros((2 / n + 1, n))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_correlated_covariance_default_cholesky",
+      "test_custom_subtract_wraps_angle",
+      "test_custom_symmetric_sqrt_method",
+      "test_default_kappa_is_zero",
+      "test_points_reproduce_mean_and_covariance[-1.0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_uses_upper_triangular_factor",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_for_angles",
+      "test_default_kappa_is_zero",
+      "test_negative_kappa"
+     ],
+     "new/1": [
+      "test_correlated_covariance_uses_rows_of_upper_cholesky",
+      "test_custom_sqrt_method",
+      "test_custom_subtract_for_angles",
+      "test_earlier_result_is_not_overwritten_by_second_call",
+      "test_negative_kappa"
+     ],
+     "new/2": [
+      "test_correlated_covariance_uses_upper_cholesky",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_wraps_angles",
+      "test_default_kappa_is_zero",
+      "test_earlier_result_not_changed_by_second_call"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 355,
+    "before": [
+     "sigmas[k + 1] = self.subtract(x, -U[k])"
+    ],
+    "after": [
+     "sigmas[k - 1] = self.subtract(x, -U[k])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_correlated_covariance_default_cholesky",
+      "test_custom_subtract_wraps_angle",
+      "test_custom_symmetric_sqrt_method",
+      "test_default_kappa_is_zero",
+      "test_points_reproduce_mean_and_covariance[-1.0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_uses_upper_triangular_factor",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_for_angles",
+      "test_default_kappa_is_zero",
+      "test_negative_kappa"
+     ],
+     "new/1": [
+      "test_correlated_covariance_uses_rows_of_upper_cholesky",
+      "test_custom_sqrt_method",
+      "test_custom_subtract_for_angles",
+      "test_earlier_result_is_not_overwritten_by_second_call",
+      "test_negative_kappa"
+     ],
+     "new/2": [
+      "test_correlated_covariance_uses_upper_cholesky",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_wraps_angles",
+      "test_default_kappa_is_zero",
+      "test_earlier_result_not_changed_by_second_call"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 356,
+    "before": [
+     "sigmas[n + k + 1] = self.subtract(x, U[k])"
+    ],
+    "after": [
+     "sigmas[n + k - 1] = self.subtract(x, U[k])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_correlated_covariance_default_cholesky",
+      "test_custom_subtract_wraps_angle",
+      "test_custom_symmetric_sqrt_method",
+      "test_default_kappa_is_zero",
+      "test_points_reproduce_mean_and_covariance[-1.0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_uses_upper_triangular_factor",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_for_angles",
+      "test_default_kappa_is_zero",
+      "test_negative_kappa"
+     ],
+     "new/1": [
+      "test_correlated_covariance_uses_rows_of_upper_cholesky",
+      "test_custom_sqrt_method",
+      "test_custom_subtract_for_angles",
+      "test_earlier_result_is_not_overwritten_by_second_call",
+      "test_negative_kappa"
+     ],
+     "new/2": [
+      "test_correlated_covariance_uses_upper_cholesky",
+      "test_custom_sqrt_method_is_used",
+      "test_custom_subtract_wraps_angles",
+      "test_default_kappa_is_zero",
+      "test_earlier_result_not_changed_by_second_call"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas",
+  "sets": {
+   "old/1": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 121,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 * self.n - 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.001-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.1-2.0--1.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.3-1.0-5.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.5-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[1.0-0.0-0.0]"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 121,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 / self.n + 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.001-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.1-2.0--1.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.3-1.0-5.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.5-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[1.0-0.0-0.0]"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 121,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 3 * self.n + 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.001-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.1-2.0--1.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.3-1.0-5.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.5-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[1.0-0.0-0.0]"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 121,
+    "before": [
+     "return 2 * self.n + 1"
+    ],
+    "after": [
+     "return 2 * self.n + 2"
+    ],
+    "caught": {
+     "old/1": [
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.001-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.1-2.0--1.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.3-1.0-5.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[0.5-2.0-0.0]",
+      "test_num_sigmas_does_not_depend_on_scaling_parameters[1.0-0.0-0.0]"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 22
+ },
+ {
+  "function": "filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 247,
+    "before": [
+     "return z - dot(self.H, self.x)"
+    ],
+    "after": [
+     "return z + dot(self.H, self.x)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_more_measurements_than_states",
+      "test_perfect_measurement_gives_zero_residual",
+      "test_repeated_calls_give_same_result",
+      "test_residual_does_not_depend_on_covariances",
+      "test_residual_for_various_measurements[-3.0--8.0]"
+     ],
+     "old/2": [
+      "test_does_not_modify_input_and_is_repeatable",
+      "test_matches_measurement_of_state",
+      "test_matches_residual_of_update_step",
+      "test_multidimensional_residual",
+      "test_negative_residual"
+     ],
+     "new/1": [
+      "test_residual_negative",
+      "test_residual_scalar_measurement",
+      "test_residual_uses_predicted_state",
+      "test_residual_vector_measurement",
+      "test_residual_very_large_values"
+     ],
+     "new/2": [
+      "test_residual_is_measurement_minus_predicted_measurement",
+      "test_residual_uses_state_propagated_by_predict",
+      "test_residual_with_scaled_measurement_function[1000000000000.0]",
+      "test_residual_with_scaled_measurement_function[1e-12]",
+      "test_residual_with_state_and_measurement_in_other_units[1000000000000.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "filterpy.kalman.unscented_transform.unscented_transform",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 116,
+    "before": [
+     "if residual_fn is np.subtract or residual_fn is None:"
+    ],
+    "after": [
+     "if not (residual_fn is np.subtract or residual_fn is None):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_angle_state_across_wraparound",
+      "test_mean_fn_receives_sigmas_and_Wm_and_sets_the_mean",
+      "test_negative_centre_weight",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_one_dimension_uses_Wm_for_mean_and_Wc_for_covariance"
+     ],
+     "old/2": [
+      "test_angle_state_with_mean_fn_and_residual_fn",
+      "test_mean_fn_receives_sigmas_and_Wm_and_its_result_is_the_mean",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_noise_cov_is_not_passed_through_residual_fn_scaling"
+     ],
+     "new/1": [
+      "test_angles_wrapping_around_pi",
+      "test_custom_mean_fn_is_used_for_mean_and_covariance",
+      "test_custom_residual_fn_is_used_for_covariance",
+      "test_mean_and_covariance_without_noise",
+      "test_noise_cov_is_added"
+     ],
+     "new/2": [
+      "test_angles_with_mean_fn_and_residual_fn",
+      "test_mean_and_covariance",
+      "test_mean_fn_is_used_with_Wm",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_negative_center_weight"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 116,
+    "before": [
+     "if residual_fn is np.subtract or residual_fn is None:"
+    ],
+    "after": [
+     "if residual_fn is np.subtract and residual_fn is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_sets_the_mean",
+      "test_negative_centre_weight",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_one_dimension_uses_Wm_for_mean_and_Wc_for_covariance",
+      "test_returns_mean_and_covariance_with_state_dimension"
+     ],
+     "old/2": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_its_result_is_the_mean",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_one_dimensional_state_with_negative_center_weight",
+      "test_returns_mean_and_covariance_with_expected_shapes"
+     ],
+     "new/1": [
+      "test_custom_mean_fn_is_used_for_mean_and_covariance",
+      "test_mean_and_covariance_without_noise",
+      "test_noise_cov_is_added",
+      "test_one_dimensional_state",
+      "test_second_call_after_modifying_sigmas_in_place"
+     ],
+     "new/2": [
+      "test_mean_and_covariance",
+      "test_mean_fn_is_used_with_Wm",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_negative_center_weight",
+      "test_noise_cov_is_added"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 118,
+    "before": [
+     "P = y.T @ (y * Wc[:, None])"
+    ],
+    "after": [
+     "P = y.T @ (y / Wc[:, None])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_sets_the_mean",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_one_dimension_uses_Wm_for_mean_and_Wc_for_covariance",
+      "test_two_dimensions_correlated",
+      "test_two_dimensions_uncorrelated"
+     ],
+     "old/2": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_its_result_is_the_mean",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_one_dimensional_state_with_negative_center_weight"
+     ],
+     "new/1": [
+      "test_custom_mean_fn_is_used_for_mean_and_covariance",
+      "test_mean_and_covariance_without_noise",
+      "test_noise_cov_is_added",
+      "test_one_dimensional_state",
+      "test_second_call_after_modifying_sigmas_in_place"
+     ],
+     "new/2": [
+      "test_mean_and_covariance",
+      "test_mean_fn_is_used_with_Wm",
+      "test_mean_uses_Wm_and_covariance_uses_Wc",
+      "test_noise_cov_is_added",
+      "test_second_call_after_changing_noise_and_weights"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 123,
+    "before": [
+     "P += Wc[k] * np.outer(y, y)"
+    ],
+    "after": [
+     "P -= Wc[k] * np.outer(y, y)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_angle_state_across_wraparound",
+      "test_residual_fn_is_used_for_covariance"
+     ],
+     "old/2": [
+      "test_angle_state_with_mean_fn_and_residual_fn",
+      "test_noise_cov_is_not_passed_through_residual_fn_scaling",
+      "test_residual_fn_is_used_for_covariance"
+     ],
+     "new/1": [
+      "test_angles_wrapping_around_pi",
+      "test_custom_residual_fn_is_used_for_covariance"
+     ],
+     "new/2": [
+      "test_angles_with_mean_fn_and_residual_fn",
+      "test_residual_fn_is_used_for_covariance"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "filterpy.leastsq.least_squares.LeastSquaresFilter.update",
+  "sets": {
+   "old/1": {
+    "pass": 33,
+    "of": 36,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 36,
+    "of": 39,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 35,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 19,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 122,
+    "before": [
+     "self.n += 1"
+    ],
+    "after": [
+     "self.n -= 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_errors_returns_a_result[0]",
+      "test_errors_returns_a_result[1]",
+      "test_errors_returns_a_result[2]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-0]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-1]"
+     ],
+     "old/2": [
+      "test_first_estimate_equals_first_measurement[0]",
+      "test_first_estimate_equals_first_measurement[1]",
+      "test_first_estimate_equals_first_measurement[2]",
+      "test_gains_after_four_updates[0-gains0]",
+      "test_gains_after_four_updates[1-gains1]"
+     ],
+     "new/1": [
+      "test_matches_batch_least_squares[0-zs0-expected0]",
+      "test_matches_batch_least_squares[1-zs1-expected1]",
+      "test_matches_batch_least_squares[2-zs2-expected2]",
+      "test_n_counts_updates[0]",
+      "test_n_counts_updates[1]"
+     ],
+     "new/2": [
+      "test_gains_order1",
+      "test_noise_sigma_does_not_change_output",
+      "test_order0_is_running_mean",
+      "test_order0_scaled_measurements[1000000000000.0]",
+      "test_order0_scaled_measurements[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 131,
+    "before": [
+     "K[0] = 1.0 / n"
+    ],
+    "after": [
+     "K[1] = 1.0 / n"
+    ],
+    "caught": {
+     "old/1": [
+      "test_errors_returns_a_result[0]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-0]",
+      "test_matches_batch_least_squares_on_noisy_data[1.0-0]",
+      "test_matches_batch_least_squares_on_noisy_data[3.0-0]",
+      "test_n_is_zero_before_first_update_and_counts_updates[0]"
+     ],
+     "old/2": [
+      "test_first_estimate_equals_first_measurement[0]",
+      "test_gains_after_four_updates[0-gains0]",
+      "test_matches_batch_least_squares[0.1-0]",
+      "test_matches_batch_least_squares[1.0-0]",
+      "test_matches_batch_least_squares[2.5-0]"
+     ],
+     "new/1": [
+      "test_matches_batch_least_squares[0-zs0-expected0]",
+      "test_n_counts_updates[0]",
+      "test_noise_sigma_does_not_influence_output[0-zs0-expected0]",
+      "test_order0_gain_and_residual",
+      "test_order0_running_mean"
+     ],
+     "new/2": [
+      "test_order0_is_running_mean",
+      "test_order0_scaled_measurements[1000000000000.0]",
+      "test_order0_scaled_measurements[1e-12]",
+      "test_second_update_uses_new_measurement",
+      "test_update_after_reset_matches_new_object[0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 147,
+    "before": [
+     "K[1] = 18.0 * (2 * n - 1) / (den * dt)"
+    ],
+    "after": [
+     "K[1] = 18.0 / (2 * n - 1) / (den * dt)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_matches_batch_least_squares_on_noisy_data[0.1-2]",
+      "test_matches_batch_least_squares_on_noisy_data[1.0-2]",
+      "test_matches_batch_least_squares_on_noisy_data[3.0-2]",
+      "test_order2_estimates_match_least_squares_parabola",
+      "test_order2_residual_and_gains"
+     ],
+     "old/2": [
+      "test_gains_after_four_updates[2-gains2]",
+      "test_matches_batch_least_squares[0.1-2]",
+      "test_matches_batch_least_squares[1.0-2]",
+      "test_matches_batch_least_squares[2.5-2]",
+      "test_order2_hand_computed"
+     ],
+     "new/1": [
+      "test_matches_batch_least_squares[2-zs2-expected2]",
+      "test_noise_sigma_does_not_influence_output[2-zs2-expected2]",
+      "test_order2_exact_parabola",
+      "test_order2_gains",
+      "test_reset_then_reuse[2-zs2-expected2]"
+     ],
+     "new/2": [
+      "test_order2_noisy_data_matches_quadratic_fit",
+      "test_order2_recovers_exact_quadratic",
+      "test_order2_very_small_and_very_large[1000000000000.0-1e-12]",
+      "test_order2_very_small_and_very_large[1e-12-1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 150,
+    "before": [
+     "y = z - x[0] - dt * x[1] - 0.5 * dt ** 2 * x[2]"
+    ],
+    "after": [
+     "y = z - x[0] - dt * x[1] + 0.5 * dt ** 2 * x[2]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_matches_batch_least_squares_on_noisy_data[0.1-2]",
+      "test_matches_batch_least_squares_on_noisy_data[1.0-2]",
+      "test_matches_batch_least_squares_on_noisy_data[3.0-2]",
+      "test_order2_estimates_match_least_squares_parabola",
+      "test_order2_residual_and_gains"
+     ],
+     "old/2": [
+      "test_matches_batch_least_squares[0.1-2]",
+      "test_matches_batch_least_squares[1.0-2]",
+      "test_matches_batch_least_squares[2.5-2]",
+      "test_order2_hand_computed",
+      "test_residual[2-8.0]"
+     ],
+     "new/1": [
+      "test_matches_batch_least_squares[2-zs2-expected2]",
+      "test_noise_sigma_does_not_influence_output[2-zs2-expected2]",
+      "test_order2_exact_parabola",
+      "test_reset_then_reuse[2-zs2-expected2]",
+      "test_scaled_measurements[2-zs2-expected2-1000000000000.0]"
+     ],
+     "new/2": [
+      "test_order2_recovers_exact_quadratic"
+     ]
+    }
+   }
+  ],
+  "pass": 36
+ },
+ {
+  "function": "filterpy.monte_carlo.resampling.residual_resample",
+  "sets": {
+   "old/1": {
+    "pass": 156,
+    "of": 156,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 29,
+    "of": 29,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 110,
+    "of": 110,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 61,
+    "before": [
+     "num_copies = np.floor(N * np.asarray(weights)).astype(int)"
+    ],
+    "after": [
+     "num_copies = np.floor(N / np.asarray(weights)).astype(int)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle",
+      "test_fully_deterministic_case",
+      "test_integer_parts_kept_and_remainder_from_residuals[0]",
+      "test_integer_parts_kept_and_remainder_from_residuals[10]"
+     ],
+     "old/2": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle",
+      "test_each_particle_gets_at_least_floor_n_w[0]",
+      "test_each_particle_gets_at_least_floor_n_w[10]",
+      "test_each_particle_gets_at_least_floor_n_w[11]"
+     ],
+     "new/1": [
+      "test_accepts_tuple",
+      "test_each_particle_gets_at_least_integer_part[0]",
+      "test_each_particle_gets_at_least_integer_part[10]",
+      "test_each_particle_gets_at_least_integer_part[11]",
+      "test_each_particle_gets_at_least_integer_part[12]"
+     ],
+     "new/2": [
+      "test_all_weight_on_one_particle",
+      "test_guaranteed_copies_and_remainder",
+      "test_integer_expected_counts_are_deterministic",
+      "test_mean_counts_match_n_times_weight",
+      "test_particles_without_residual_get_no_extra_copies"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 62,
+    "before": [
+     "k = 0"
+    ],
+    "after": [
+     "k = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle",
+      "test_fully_deterministic_case",
+      "test_integer_parts_kept_and_remainder_from_residuals[0]",
+      "test_integer_parts_kept_and_remainder_from_residuals[10]"
+     ],
+     "old/2": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle",
+      "test_integer_expected_counts_are_reproduced_exactly",
+      "test_mean_counts_equal_n_w",
+      "test_single_particle"
+     ],
+     "new/1": [
+      "test_accepts_tuple",
+      "test_integer_expected_counts_are_deterministic",
+      "test_many_uniform_particles",
+      "test_mean_counts_match_n_times_weight",
+      "test_remainder_is_drawn_only_from_nonzero_residuals[0]"
+     ],
+     "new/2": [
+      "test_all_weight_on_one_particle",
+      "test_integer_expected_counts_are_deterministic",
+      "test_mean_counts_match_n_times_weight",
+      "test_particles_without_residual_get_no_extra_copies",
+      "test_second_call_after_changing_weights_in_place"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 71,
+    "before": [
+     "residual = N * np.asarray(weights) - num_copies"
+    ],
+    "after": [
+     "residual = N / np.asarray(weights) - num_copies"
+    ],
+    "caught": {
+     "old/1": [
+      "test_integer_parts_kept_and_remainder_from_residuals[11]",
+      "test_integer_parts_kept_and_remainder_from_residuals[12]",
+      "test_integer_parts_kept_and_remainder_from_residuals[16]",
+      "test_integer_parts_kept_and_remainder_from_residuals[19]",
+      "test_integer_parts_kept_and_remainder_from_residuals[21]"
+     ],
+     "old/2": [
+      "test_mean_counts_equal_n_w",
+      "test_remainder_is_drawn_only_from_particles_with_a_residual"
+     ],
+     "new/1": [
+      "test_mean_counts_match_n_times_weight",
+      "test_remainder_is_drawn_only_from_nonzero_residuals[11]",
+      "test_remainder_is_drawn_only_from_nonzero_residuals[12]",
+      "test_remainder_is_drawn_only_from_nonzero_residuals[16]",
+      "test_remainder_is_drawn_only_from_nonzero_residuals[19]"
+     ],
+     "new/2": [
+      "test_mean_counts_match_n_times_weight",
+      "test_particles_without_residual_get_no_extra_copies",
+      "test_tiny_weight_is_never_lost_from_dominant_particle"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 75,
+    "before": [
+     "indexes[k:N] = np.searchsorted(cumulative_sum, random(N - k))"
+    ],
+    "after": [
+     "indexes[k:N] = np.searchsorted(cumulative_sum, random(N + k))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_integer_parts_kept_and_remainder_from_residuals[0]",
+      "test_integer_parts_kept_and_remainder_from_residuals[10]",
+      "test_integer_parts_kept_and_remainder_from_residuals[11]",
+      "test_integer_parts_kept_and_remainder_from_residuals[12]",
+      "test_integer_parts_kept_and_remainder_from_residuals[13]"
+     ],
+     "old/2": [
+      "test_each_particle_gets_at_least_floor_n_w[0]",
+      "test_each_particle_gets_at_least_floor_n_w[10]",
+      "test_each_particle_gets_at_least_floor_n_w[11]",
+      "test_each_particle_gets_at_least_floor_n_w[12]",
+      "test_each_particle_gets_at_least_floor_n_w[13]"
+     ],
+     "new/1": [
+      "test_each_particle_gets_at_least_integer_part[0]",
+      "test_each_particle_gets_at_least_integer_part[10]",
+      "test_each_particle_gets_at_least_integer_part[11]",
+      "test_each_particle_gets_at_least_integer_part[12]",
+      "test_each_particle_gets_at_least_integer_part[13]"
+     ],
+     "new/2": [
+      "test_guaranteed_copies_and_remainder",
+      "test_mean_counts_match_n_times_weight",
+      "test_particles_without_residual_get_no_extra_copies",
+      "test_returns_integer_ndarray_of_length_n",
+      "test_tiny_weight_is_never_lost_from_dominant_particle"
+     ]
+    }
+   }
+  ],
+  "pass": 156
+ },
+ {
+  "function": "filterpy.monte_carlo.resampling.systematic_resample",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 242,
+    "of": 242,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 140,
+    "before": [
+     "positions = (random() + np.arange(N)) / N"
+    ],
+    "after": [
+     "positions = (random() + np.arange(N)) * N"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle[0]",
+      "test_all_weight_on_one_particle[2]",
+      "test_all_weight_on_one_particle[4]",
+      "test_counts_are_floor_or_ceil_of_n_times_weight"
+     ],
+     "old/2": [
+      "test_accepts_plain_list",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[0]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[10]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[11]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[12]"
+     ],
+     "new/1": [
+      "test_all_weight_on_one_index[0]",
+      "test_all_weight_on_one_index[1]",
+      "test_all_weight_on_one_index[2]",
+      "test_all_weight_on_one_index[3]",
+      "test_counts_and_spacing_for_random_weights"
+     ],
+     "new/2": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_index[0]",
+      "test_all_weight_on_one_index[2]",
+      "test_all_weight_on_one_index[4]",
+      "test_copy_counts_are_floor_or_ceil_of_n_times_weight"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 144,
+    "before": [
+     "i, j = (0, 0)"
+    ],
+    "after": [
+     "i, j = (0, 1)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle[0]",
+      "test_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_integer_multiples_of_one_over_n_give_exact_counts",
+      "test_offset_is_random_and_selection_is_proportional"
+     ],
+     "old/2": [
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[0]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[10]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[13]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[14]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[15]"
+     ],
+     "new/1": [
+      "test_all_weight_on_one_index[0]",
+      "test_counts_and_spacing_for_random_weights",
+      "test_offset_is_random_with_correct_frequency",
+      "test_second_call_after_changing_weights_in_place",
+      "test_second_call_with_different_length"
+     ],
+     "new/2": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_index[0]",
+      "test_copy_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_exact_multiples_of_one_over_n",
+      "test_mean_copy_count_matches_n_times_weight"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 145,
+    "before": [
+     "while i < N:"
+    ],
+    "after": [
+     "while not i < N:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_particle[2]",
+      "test_all_weight_on_one_particle[4]",
+      "test_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_integer_multiples_of_one_over_n_give_exact_counts"
+     ],
+     "old/2": [
+      "test_accepts_plain_list",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[0]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[10]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[11]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[12]"
+     ],
+     "new/1": [
+      "test_all_weight_on_one_index[1]",
+      "test_all_weight_on_one_index[2]",
+      "test_all_weight_on_one_index[3]",
+      "test_counts_and_spacing_for_random_weights",
+      "test_offset_is_random_with_correct_frequency"
+     ],
+     "new/2": [
+      "test_accepts_plain_list",
+      "test_all_weight_on_one_index[2]",
+      "test_all_weight_on_one_index[4]",
+      "test_copy_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_exact_multiples_of_one_over_n"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 150,
+    "before": [
+     "j += 1"
+    ],
+    "after": [
+     "j += 2"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_plain_list",
+      "test_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_does_not_modify_weights",
+      "test_integer_multiples_of_one_over_n_give_exact_counts",
+      "test_offset_is_random_and_selection_is_proportional"
+     ],
+     "old/2": [
+      "test_accepts_plain_list",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[0]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[10]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[11]",
+      "test_each_count_is_floor_or_ceil_of_n_times_weight[12]"
+     ],
+     "new/1": [
+      "test_all_weight_on_one_index[1]",
+      "test_all_weight_on_one_index[3]",
+      "test_counts_and_spacing_for_random_weights",
+      "test_offset_is_random_with_correct_frequency",
+      "test_returns_integer_ndarray_of_length_n"
+     ],
+     "new/2": [
+      "test_accepts_plain_list",
+      "test_copy_counts_are_floor_or_ceil_of_n_times_weight",
+      "test_does_not_modify_input",
+      "test_exact_multiples_of_one_over_n",
+      "test_mean_copy_count_matches_n_times_weight"
+     ]
+    }
+   }
+  ],
+  "pass": 242
+ },
+ {
+  "function": "filterpy.stats.stats.covariance_ellipse",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 690,
+    "before": [
+     "orientation = math.atan2(U[1, 0], U[0, 0])"
+    ],
+    "after": [
+     "orientation = math.atan2(U[1, 1], U[0, 0])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_deviations_scale_radii_but_not_angle[2]",
+      "test_deviations_scale_radii_but_not_angle[3]",
+      "test_deviations_scale_radii_but_not_angle[6]",
+      "test_diagonal_radii_are_standard_deviations[P0]",
+      "test_diagonal_radii_are_standard_deviations[P1]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_radii_and_orientation[1.0]",
+      "test_deviations_scales_radii_linearly[2]",
+      "test_deviations_scales_radii_linearly[3]",
+      "test_deviations_scales_radii_linearly[6]",
+      "test_larger_x_variance_is_axis_aligned"
+     ],
+     "new/1": [
+      "test_diagonal_default_is_one_standard_deviation",
+      "test_diagonal_with_larger_second_variance",
+      "test_radii_scale_with_deviations[1]",
+      "test_radii_scale_with_deviations[2]",
+      "test_radii_scale_with_deviations[3]"
+     ],
+     "new/2": [
+      "test_correlated_covariance[-1.0]",
+      "test_correlated_covariance[1.0]",
+      "test_diagonal_covariance[4.0-9.0]",
+      "test_diagonal_covariance[9.0-4.0]",
+      "test_extreme_scales[1e+24]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 691,
+    "before": [
+     "width = deviations * math.sqrt(s[0])"
+    ],
+    "after": [
+     "width = deviations / math.sqrt(s[0])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_one_standard_deviation",
+      "test_deviations_scale_radii_but_not_angle[2]",
+      "test_deviations_scale_radii_but_not_angle[3]",
+      "test_deviations_scale_radii_but_not_angle[6]",
+      "test_diagonal_radii_are_standard_deviations[P0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_radii_and_orientation[-1.0]",
+      "test_correlated_covariance_radii_and_orientation[1.0]",
+      "test_default_deviations_is_one",
+      "test_deviations_scales_radii_linearly[2]",
+      "test_deviations_scales_radii_linearly[3]"
+     ],
+     "new/1": [
+      "test_diagonal_default_is_one_standard_deviation",
+      "test_diagonal_with_larger_second_variance",
+      "test_isotropic_covariance_is_a_circle",
+      "test_radii_scale_with_deviations[1]",
+      "test_radii_scale_with_deviations[2]"
+     ],
+     "new/2": [
+      "test_correlated_covariance[-1.0]",
+      "test_correlated_covariance[1.0]",
+      "test_default_is_one_deviation",
+      "test_diagonal_covariance[4.0-9.0]",
+      "test_diagonal_covariance[9.0-4.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 692,
+    "before": [
+     "height = deviations * math.sqrt(s[1])"
+    ],
+    "after": [
+     "height = deviations / math.sqrt(s[1])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_diagonal_radii_are_standard_deviations[P0]",
+      "test_diagonal_radii_are_standard_deviations[P1]",
+      "test_ellipse_represents_the_covariance[P0]",
+      "test_ellipse_represents_the_covariance[P1]",
+      "test_ellipse_represents_the_covariance[P3]"
+     ],
+     "old/2": [
+      "test_deviations_scales_radii_linearly[2]",
+      "test_deviations_scales_radii_linearly[3]",
+      "test_deviations_scales_radii_linearly[6]",
+      "test_isotropic_radii_are_standard_deviations_not_variances",
+      "test_larger_x_variance_is_axis_aligned"
+     ],
+     "new/1": [
+      "test_diagonal_default_is_one_standard_deviation",
+      "test_diagonal_with_larger_second_variance",
+      "test_isotropic_covariance_is_a_circle",
+      "test_radii_scale_with_deviations[1]",
+      "test_radii_scale_with_deviations[2]"
+     ],
+     "new/2": [
+      "test_diagonal_covariance[4.0-9.0]",
+      "test_diagonal_covariance[9.0-4.0]",
+      "test_extreme_scales[1e+24]",
+      "test_extreme_scales[1e-24]",
+      "test_isotropic_covariance"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 692,
+    "before": [
+     "height = deviations * math.sqrt(s[1])"
+    ],
+    "after": [
+     "height = deviations * math.sqrt(s[2])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_one_standard_deviation",
+      "test_deviations_scale_radii_but_not_angle[2]",
+      "test_deviations_scale_radii_but_not_angle[3]",
+      "test_deviations_scale_radii_but_not_angle[6]",
+      "test_diagonal_radii_are_standard_deviations[P0]"
+     ],
+     "old/2": [
+      "test_correlated_covariance_radii_and_orientation[-1.0]",
+      "test_correlated_covariance_radii_and_orientation[1.0]",
+      "test_default_deviations_is_one",
+      "test_deviations_scales_radii_linearly[2]",
+      "test_deviations_scales_radii_linearly[3]"
+     ],
+     "new/1": [
+      "test_diagonal_default_is_one_standard_deviation",
+      "test_diagonal_with_larger_second_variance",
+      "test_isotropic_covariance_is_a_circle",
+      "test_radii_scale_with_deviations[1]",
+      "test_radii_scale_with_deviations[2]"
+     ],
+     "new/2": [
+      "test_correlated_covariance[-1.0]",
+      "test_correlated_covariance[1.0]",
+      "test_default_is_one_deviation",
+      "test_diagonal_covariance[4.0-9.0]",
+      "test_diagonal_covariance[9.0-4.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "filterpy.stats.stats.gaussian",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 197,
+    "before": [
+     "pdf = (2 * math.pi * var) ** (-0.5) * np.exp(-0.5 * (np.asarray(x) - mean) ** 2.0 / var)"
+    ],
+    "after": [
+     "pdf = (3 * math.pi * var) ** (-0.5) * np.exp(-0.5 * (np.asarray(x) - mean) ** 2.0 / var)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_like_unnormalized_is_elementwise_pdf[array]",
+      "test_array_like_unnormalized_is_elementwise_pdf[list]",
+      "test_array_like_unnormalized_is_elementwise_pdf[tuple]",
+      "test_density_can_exceed_one",
+      "test_normed_false_does_not_change_scalar"
+     ],
+     "old/2": [
+      "test_array_matches_scalar_evaluation",
+      "test_array_unnormalized_values[array]",
+      "test_array_unnormalized_values[list]",
+      "test_array_unnormalized_values[tuple]",
+      "test_documented_equivalence_to_scipy_norm"
+     ],
+     "new/1": [
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]",
+      "test_docstring_scalar_example",
+      "test_huge_scale_nonzero_mean",
+      "test_negative_x_and_mean"
+     ],
+     "new/2": [
+      "test_array_huge_scale_unnormalized",
+      "test_array_tiny_scale_unnormalized",
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]",
+      "test_huge_scale_gives_small_density[0.0-0.0-1e+24-3.989422804014327e-13]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 197,
+    "before": [
+     "pdf = (2 * math.pi * var) ** (-0.5) * np.exp(-0.5 * (np.asarray(x) - mean) ** 2.0 / var)"
+    ],
+    "after": [
+     "pdf = (2 * math.pi * var) ** (-0.5) * np.exp(-0.5 * (np.asarray(x) - mean) ** 2.0 * var)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_normed_false_does_not_change_scalar",
+      "test_scalar_documented_equivalence",
+      "test_scalar_documented_example",
+      "test_symmetry_about_mean",
+      "test_third_argument_is_variance_not_standard_deviation"
+     ],
+     "old/2": [
+      "test_array_matches_scalar_evaluation",
+      "test_array_unnormalized_values[array]",
+      "test_array_unnormalized_values[list]",
+      "test_array_unnormalized_values[tuple]",
+      "test_documented_equivalence_to_scipy_norm"
+     ],
+     "new/1": [
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]",
+      "test_docstring_scalar_example",
+      "test_huge_scale_nonzero_mean",
+      "test_negative_x_and_mean"
+     ],
+     "new/2": [
+      "test_array_default_preserves_relative_density",
+      "test_array_huge_scale_unnormalized",
+      "test_array_tiny_scale_unnormalized",
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 198,
+    "before": [
+     "if normed and len(np.shape(pdf)) > 0:"
+    ],
+    "after": [
+     "if normed or len(np.shape(pdf)) > 0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_like_unnormalized_is_elementwise_pdf[array]",
+      "test_array_like_unnormalized_is_elementwise_pdf[list]",
+      "test_array_like_unnormalized_is_elementwise_pdf[tuple]",
+      "test_density_can_exceed_one",
+      "test_scalar_documented_equivalence"
+     ],
+     "old/2": [
+      "test_array_matches_scalar_evaluation",
+      "test_array_unnormalized_values[array]",
+      "test_array_unnormalized_values[list]",
+      "test_array_unnormalized_values[tuple]",
+      "test_documented_equivalence_to_scipy_norm"
+     ],
+     "new/1": [
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]",
+      "test_docstring_scalar_example",
+      "test_huge_scale_nonzero_mean",
+      "test_negative_x_and_mean"
+     ],
+     "new/2": [
+      "test_array_huge_scale_unnormalized",
+      "test_array_tiny_scale_unnormalized",
+      "test_array_unnormalized[x0]",
+      "test_array_unnormalized[x1]",
+      "test_huge_scale_gives_small_density[0.0-0.0-1e+24-3.989422804014327e-13]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 198,
+    "before": [
+     "if normed and len(np.shape(pdf)) > 0:"
+    ],
+    "after": [
+     "if normed and len(np.shape(pdf)) > 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 18
+ },
+ {
+  "function": "filterpy.stats.stats.log_likelihood",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 118,
+    "before": [
+     "S = np.dot(H, np.dot(P, H.T)) + R"
+    ],
+    "after": [
+     "S = np.dot(H, np.dot(P, H.T)) - R"
+    ],
+    "caught": {
+     "old/1": [
+      "test_column_vector_inputs",
+      "test_distant_measurement_stays_finite_and_accurate",
+      "test_h_scales_both_mean_and_covariance",
+      "test_measurement_at_predicted_mean",
+      "test_partial_observation_of_state"
+     ],
+     "old/2": [
+      "test_far_measurement_remains_finite_in_log_domain",
+      "test_inputs_are_not_modified",
+      "test_measurement_matrix_scales_mean_and_covariance",
+      "test_non_square_measurement_matrix",
+      "test_scalar_measurement_at_predicted_mean"
+     ],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_correlated_two_dimensional_measurement",
+      "test_measurement_matrix_projects_and_scales_state",
+      "test_one_dimensional_measurement"
+     ],
+     "new/2": [
+      "test_extremely_unlikely_measurement",
+      "test_measurement_alone_in_other_units[-12]",
+      "test_measurement_alone_in_other_units[12]",
+      "test_measurement_equal_to_prediction",
+      "test_measurement_uses_state_cross_covariance"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "filterpy.stats.stats.plot_3d_covariance",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 22,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 24,
+    "of": 25,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 24,
+    "of": 25,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 793,
+    "before": [
+     "if mean.shape[1] == 1:"
+    ],
+    "after": [
+     "if mean.shape[2] == 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_axis_labels_by_default",
+      "test_axis_labels_disabled",
+      "test_color_and_alpha_applied",
+      "test_correlated_covariance_orientation_and_extent",
+      "test_correlated_covariance_points_lie_on_std_surface"
+     ],
+     "old/2": [
+      "test_color_and_alpha_applied_without_shading",
+      "test_correlated_cov_extents",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[0.5]",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[1.0]",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[3.0]"
+     ],
+     "new/1": [
+      "test_color_and_alpha",
+      "test_creates_3d_axis_on_current_figure",
+      "test_default_std_is_one",
+      "test_draws_on_given_axis",
+      "test_extent_and_center_of_correlated_ellipsoid"
+     ],
+     "new/2": [
+      "test_color_and_alpha_without_shading",
+      "test_correlated_covariance_uses_std_multiple[0.5]",
+      "test_correlated_covariance_uses_std_multiple[1.0]",
+      "test_correlated_covariance_uses_std_multiple[3.0]",
+      "test_diagonal_covariance_half_widths"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 834,
+    "before": [
+     "z = data[:, N * 2:] + mean[2]"
+    ],
+    "after": [
+     "z = data[:, N * 3:] + mean[2]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_axis_labels_by_default",
+      "test_axis_labels_disabled",
+      "test_color_and_alpha_applied",
+      "test_correlated_covariance_orientation_and_extent",
+      "test_correlated_covariance_points_lie_on_std_surface"
+     ],
+     "old/2": [
+      "test_color_and_alpha_applied_without_shading",
+      "test_correlated_cov_extents",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[0.5]",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[1.0]",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[3.0]"
+     ],
+     "new/1": [
+      "test_color_and_alpha",
+      "test_creates_3d_axis_on_current_figure",
+      "test_default_std_is_one",
+      "test_draws_on_given_axis",
+      "test_extent_and_center_of_correlated_ellipsoid"
+     ],
+     "new/2": [
+      "test_color_and_alpha_without_shading",
+      "test_correlated_covariance_uses_std_multiple[0.5]",
+      "test_correlated_covariance_uses_std_multiple[1.0]",
+      "test_correlated_covariance_uses_std_multiple[3.0]",
+      "test_diagonal_covariance_half_widths"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 853,
+    "before": [
+     "ax.set_xlim(-r + mean[0], r + mean[0])"
+    ],
+    "after": [
+     "ax.set_xlim(-r + mean[1], r + mean[0])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_limits_fit_ellipsoid"
+     ],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 855,
+    "before": [
+     "ax.set_zlim(-r + mean[2], r + mean[2])"
+    ],
+    "after": [
+     "ax.set_zlim(-r + mean[2], r - mean[2])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_limit_xyz_fits_ellipsoid_in_axis_range"
+     ],
+     "old/2": [
+      "test_limits_contain_ellipsoid"
+     ],
+     "new/1": [
+      "test_limits_fit_ellipsoid"
+     ],
+     "new/2": [
+      "test_limit_xyz_fits_offset_ellipsoid",
+      "test_very_small_and_very_large_units[1000000000000.0]",
+      "test_very_small_and_very_large_units[1e-12]"
+     ]
+    }
+   }
+  ],
+  "pass": 24
+ }
+]

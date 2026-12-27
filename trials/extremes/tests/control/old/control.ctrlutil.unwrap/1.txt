@@ -1,0 +1,38 @@
+9 agree, 8 disagree (tests saved in trials/extremes/tests/control/old/control.ctrlutil.unwrap/1.py)
+checked: libs/control/control/ctrlutil.py
+
+  test_list_input
+    AssertionError: assert False
+    False = isinstance([0.0, np.float64(-0.28318530717958623)],  ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_integer_input_default_period
+    numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+  test_step_just_below_half_period_is_kept
+    AssertionError: assert False
+    False = isinstance([0.0, np.float64(3.1101767270538954), np. ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_step_just_above_half_period_is_removed
+    AssertionError: assert False
+    False = isinstance([0.0, np.float64(-3.1101767270538954)], < ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_jump_of_several_periods
+    AssertionError: assert False
+    False = isinstance([0.0, np.float64(0.5)], <class 'numpy.ndarray'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_period_in_degrees
+    AssertionError: assert False
+    False = isinstance([170.0, np.float64(190.0), np.float64(210 ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_period_positional
+    AssertionError: assert False
+    False = isinstance([0.9, np.float64(1.1), np.float64(1.3)],  ... ay'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_integer_input_integer_period
+    numpy._core._exceptions._UFuncOutputCastingError: Cannot cast ufunc 'add' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+
+The author thinks this is stated wrongly. Check it first:
+  - the Returns section says "jumps of period/2 eliminated", I would expect "jumps greater than period/2 removed by adding multiples of period", since larger jumps must also go and a step of size period/2 has no unique correction.
+
+The author said this is not settled by what it was given:
+  - "array_like" does not limit the number of dimensions; for a 2-D input, which axis should be unwrapped?

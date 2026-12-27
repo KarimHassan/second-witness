@@ -1,0 +1,6 @@
+22 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas/1.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - num_sigmas is "Number of sigma points for each variable in the state x", I would expect the total number of sigma points for the whole state, because the class states 2n+1 for an n-dimensional state, not per variable.
+  - kappa is documented as "default=0.0", I would expect the signature to read kappa=0.0, but the given __init__ has no default for it.

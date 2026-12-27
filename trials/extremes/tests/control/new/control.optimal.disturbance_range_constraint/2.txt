@@ -1,0 +1,26 @@
+0 agree, 5 disagree (tests saved in trials/extremes/tests/control/new/control.optimal.disturbance_range_constraint/2.py)
+checked: libs/control/control/optimal.py
+
+  test_single_disturbance
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x1153755b0>, tuple)
+
+  test_several_asymmetric_disturbances
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x1153783e0>, tuple)
+
+  test_very_small_bounds
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x1153795b0>, tuple)
+
+  test_very_large_bounds
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x11537ed80>, tuple)
+
+  test_second_call_with_new_bounds
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x1153796d0>, tuple)
+
+The author said this is not settled by what it was given:
+  - which inputs of sys are disturbances when it also has control inputs, and should len(lb) equal sys.ninputs or only the number of disturbance inputs?
+  - which variable vector the constraint acts on is not stated, so what are the order and number of columns of the constraint matrix (states, noise, disturbances)?

@@ -1,0 +1,8 @@
+21 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.xferfcn.TransferFunction.horner/2.py)
+checked: libs/control/control/xferfcn.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the return type is stated as "complex", I would expect an array of complex values where needed, because a MIMO system has one value for each input/output pair.
+
+The author said this is not settled by what it was given:
+  - the shape of the returned value is not given; for scalar or array x, is it (noutputs, ninputs, len(x)), or are length-one dimensions dropped?

@@ -1,0 +1,47 @@
+0 agree, 11 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHKFilter.VRF/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_three_point_gains_unit_dt
+    ZeroDivisionError: float division by zero
+
+  test_three_point_gains_non_unit_dt
+    ZeroDivisionError: float division by zero
+
+  test_very_large_dt_gives_very_small_derivative_vrfs
+    ZeroDivisionError: float division by zero
+
+  test_very_small_dt_gives_very_large_derivative_vrfs
+    ZeroDivisionError: float division by zero
+
+  test_general_gains_match_steady_state_variance[0.5-0.4-0.1-1.0]
+    [0]: -0.6666666666666665 (ACTUAL), 1.1538461538461537 (DESIRED)
+    [1]: 0.4769230769230771 (ACTUAL), 0.9538461538461539 (DESIRED)
+    ACTUAL: array([-0.666667,  0.476923,  0.246154])
+
+  test_general_gains_match_steady_state_variance[0.5-0.4-0.1-0.1]
+    [0]: -0.6666666666666665 (ACTUAL), 1.1538461538461537 (DESIRED)
+    [1]: 0.4769230769230771 (ACTUAL), 95.38461538461537 (DESIRED)
+    ACTUAL: array([-6.666667e-01,  4.769231e-01,  2.461538e+03])
+
+  test_general_gains_match_steady_state_variance[0.8-0.5-0.1-3.0]
+    [0]: -1.0898876404494382 (ACTUAL), 0.7293233082706768 (DESIRED)
+    [1]: 0.18609022556390978 (ACTUAL), 0.04135338345864663 (DESIRED)
+    ACTUAL: array([-1.089888e+00,  1.860902e-01,  9.282465e-04])
+
+  test_vrf_matches_impulse_response_of_update
+    [0]: -0.6666666666666665 (ACTUAL), 1.1538461538461509 (DESIRED)
+    [1]: 0.4769230769230771 (ACTUAL), 3.8153846153846134 (DESIRED)
+    ACTUAL: array([-0.666667,  0.476923,  3.938462])
+
+  test_second_call_after_changing_dt
+    ZeroDivisionError: float division by zero
+
+  test_second_call_after_changing_gains
+    ZeroDivisionError: float division by zero
+
+  test_vrf_does_not_depend_on_filter_state
+    ZeroDivisionError: float division by zero
+
+The author thinks this is stated wrongly. Check it first:
+  - the return values are "type(x)", I would expect scalars set by g, h, k and dt, because a variance ratio does not depend on the type or value of the state x.
+  - VRF is "as given in the equations below", I would expect expressions in g, h, k and dt, because the equations shown only define VRF as a variance ratio and give no way to calculate it.

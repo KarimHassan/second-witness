@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.summing_junction/2.py)
+checked: libs/control/control/statesp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `prefix` is said to create "the names of the states", I would expect the names of the inputs, because the junction has no states and the next sentence describes input names.
+
+The author said this is not settled by what it was given:
+  - integer `inputs` combined with `dimension` has no stated naming scheme; should the names be like 'u[0][1]', flat 'u[i]', or something else?
+  - with several inputs and `dimension` > 1, the order of the input vector is unstated; is it grouped by signal (r[0], r[1], d[0], d[1]) or by channel (r[0], d[0], r[1], d[1])?

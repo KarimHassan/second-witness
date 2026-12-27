@@ -1,0 +1,11 @@
+13 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.get_prediction/2.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+  test_omitted_control_with_two_control_inputs
+    assert (2, 2) == (2, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute list names "S" twice, the second as "Inverse system uncertainty"; I would expect "SI" there, because one name cannot hold both S and its inverse.
+
+The author said this is not settled by what it was given:
+  - how alpha enters the predicted covariance when alpha > 1; should it be alpha^2 F P F' + Q, alpha F P F' + Q, or something else?

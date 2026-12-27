@@ -1,0 +1,58 @@
+26 agree, 11 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.singular_values_plot/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_matrix_singular_values[matrix0-expected0]
+    [0]: 3.0 (ACTUAL), 4.0 (DESIRED)
+    [1]: 3.0 (ACTUAL), 4.0 (DESIRED)
+    [2]: 3.0 (ACTUAL), 4.0 (DESIRED)
+
+  test_matrix_singular_values[matrix1-expected1]
+    [0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+    [1]: 0.0 (ACTUAL), 2.0 (DESIRED)
+    [2]: 0.0 (ACTUAL), 2.0 (DESIRED)
+
+  test_matrix_singular_values[matrix2-expected2]
+    [0]: 1.0 (ACTUAL), 1.6180339887 (DESIRED)
+    [1]: 1.0 (ACTUAL), 1.6180339887 (DESIRED)
+    [2]: 1.0 (ACTUAL), 1.6180339887 (DESIRED)
+
+  test_matrix_singular_values[matrix3-expected3]
+    [0]: 0.0 (ACTUAL), 2.0 (DESIRED)
+    [1]: 0.0 (ACTUAL), 2.0 (DESIRED)
+    [2]: 0.0 (ACTUAL), 2.0 (DESIRED)
+
+  test_matrix_singular_values[matrix4-expected4]
+    [0]: 3.0 (ACTUAL), 5.0 (DESIRED)
+    [1]: 3.0 (ACTUAL), 5.0 (DESIRED)
+    [2]: 3.0 (ACTUAL), 5.0 (DESIRED)
+
+  test_matrix_singular_values[matrix5-expected5]
+    assert (2, 3) == (1, 3)
+
+  test_frd_data_uses_its_own_frequencies
+    [1]: -2.0 (ACTUAL), 2 (DESIRED)
+    [2]: 0.0 (ACTUAL), 3 (DESIRED)
+    [3]: 3.0 (ACTUAL), 5 (DESIRED)
+
+  test_db_true
+    ACTUAL: array([-inf, -inf, -inf])
+    DESIRED: array(-20.)
+
+  test_omega_limits_in_hz
+    [0]: 0.15915494309189535 (ACTUAL), 1 (DESIRED)
+    [1]: 1.5915494309189535 (ACTUAL), 10 (DESIRED)
+    ACTUAL: array([0.159155, 1.591549])
+
+  test_multiple_systems_legend_center_right
+    TypeError: 'Legend' object is not subscriptable
+
+  test_plot_false_returns_three_values
+    assert 2 == 3
+
+The author thinks this is stated wrongly. Check it first:
+  - legacy return values are stated as `mag`, `phase`, `omega`, I would expect only the singular values and `omega`, because singular values have no phase.
+  - a two-element `omega` is called equivalent to `omega_limits` (in Hz if Hz=True), but `omega` is documented as rad/sec and so is `Hz`'s "omega must be provided in rad/sec"; the two disagree on the unit when Hz=True.
+  - `grid` is said to draw lines on "gain and phase plots", I would expect only the singular value plot, because there is no phase plot.
+
+The author said this is not settled by what it was given:
+  - with dB=True and `plot` given, should the returned `mag` be in dB or remain an absolute gain?

@@ -1,0 +1,8 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of/1.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the attribute `S` is listed twice, the second time as "Inverse system uncertainty"; I would expect that entry to be named `SI`, since one name cannot hold both S and its inverse.
+
+The author said this is not settled by what it was given:
+  - once `x` has changed without a new `predict()` (after `update()` or manual assignment), should `residual_of` use the current `x` or `x_prior`?

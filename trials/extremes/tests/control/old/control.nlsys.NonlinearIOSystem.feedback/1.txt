@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.nlsys.NonlinearIOSystem.feedback/1.py)
+checked: libs/control/control/nlsys.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `other` is documented as an `InputOutputSystem`, but its default is the number 1; I would expect the type to also allow a scalar or array gain, since the two statements conflict.
+
+The author said this is not settled by what it was given:
+  - the order of the closed-loop state vector is not stated; are the states of `self` first, followed by those of `other`?
+  - a scalar `other` with a multivariable system could mean an identity gain or a gain on every channel pair; which is intended, including for the default of 1?

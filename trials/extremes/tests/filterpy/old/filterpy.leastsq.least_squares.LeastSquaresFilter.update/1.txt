@@ -1,0 +1,20 @@
+33 agree, 3 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.leastsq.least_squares.LeastSquaresFilter.update/1.py)
+checked: libs/filterpy/filterpy/leastsq/least_squares.py
+
+  test_x_has_documented_shape[0]
+    assert (1,) == (1, 1)
+
+  test_x_has_documented_shape[1]
+    assert (2,) == (2, 1)
+
+  test_x_has_documented_shape[2]
+    assert (3,) == (3, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - "K[1] for orders 0 and 1", expected "orders 1 and 2", since an order 0 filter has one gain and an order 2 filter needs a second gain for x'
+  - the example reads lsq.error and lsq.derror, expected lsq.x or lsq.errors(), since no error or derror attribute is documented
+  - the errors() description stops at "standard deviation of the", expected a complete sentence saying what is returned
+
+The author said this is not settled by what it was given:
+  - errors() gives no formula or return layout; what exactly are the "error" and "standard deviation", in what order and shape, and by which equations?
+  - with fewer than order + 1 measurements the least squares fit is not unique; what should x contain during those first updates?

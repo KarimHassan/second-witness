@@ -1,0 +1,10 @@
+32 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.lti.frequency_response/1.py)
+checked: libs/control/control/lti.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `omega` is described as the frequencies to evaluate (list, tuple, array or scalar), but a two-element list is also said to mean `omega_limits`; I would expect limits to be given only by `omega_limits`, since otherwise exactly two frequencies cannot be requested as a list.
+  - a non-SISO magnitude is called "3D" and also indexed by frequency only "if omega is array_like"; I would expect 2D (output, input) for a scalar omega, because there is then no frequency index.
+
+The author said this is not settled by what it was given:
+  - does a two-element tuple or array for `omega` mean limits, as a two-element list does, or two evaluation frequencies?
+  - for a SISO system with scalar `omega` and default `squeeze`, should magnitude and phase be 0-d or length-1 1D arrays?

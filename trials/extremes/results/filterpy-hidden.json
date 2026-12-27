@@ -1,0 +1,2856 @@
+[
+ {
+  "function": "filterpy.common.discretization.van_loan_discretization",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_noise_gain_in_other_units[1e-06]",
+      "test_very_small_and_very_large_time_step[0.0001]"
+     ],
+     "new/2": [
+      "test_constant_velocity_scaled_noise_gain[1e-06]",
+      "test_scalar_change_of_time_units[1e-12]",
+      "test_scalar_scaled_noise_gain[1e-06]",
+      "test_very_small_time_step"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_noise_gain_in_other_units[1000000.0]",
+      "test_very_small_and_very_large_time_step[10000.0]"
+     ],
+     "new/2": [
+      "test_constant_velocity_scaled_noise_gain[1000000.0]",
+      "test_scalar_change_of_time_units[1000000000000.0]",
+      "test_scalar_scaled_noise_gain[1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_harmonic_oscillator_closed_form[0.01]",
+      "test_harmonic_oscillator_closed_form[0.7]",
+      "test_harmonic_oscillator_closed_form[2.0]",
+      "test_two_steps_compose_into_one_double_step"
+     ],
+     "old/2": [
+      "test_double_integrator[0.5]",
+      "test_double_integrator[2.0]",
+      "test_no_noise_gives_zero_covariance",
+      "test_two_half_steps_compose_to_one_full_step"
+     ],
+     "new/1": [
+      "test_longer_time_step_oscillator",
+      "test_noise_gain_in_other_units[1000000.0]",
+      "test_noise_gain_in_other_units[1e-06]",
+      "test_second_call_with_F_changed_in_place",
+      "test_second_call_with_G_changed_in_place"
+     ],
+     "new/2": [
+      "test_constant_velocity_scaled_noise_gain[1000000.0]",
+      "test_constant_velocity_scaled_noise_gain[1e-06]",
+      "test_oscillator_longer_step",
+      "test_scalar_scaled_noise_gain[1000000.0]",
+      "test_second_call_after_changing_F_in_place"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.common.helpers.inv_diagonal",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 12,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_input_gives_very_small_result",
+      "test_widely_different_scales_together"
+     ],
+     "new/2": [
+      "test_mixed_magnitudes",
+      "test_very_large_entries_give_very_small_inverse"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [
+      "test_widely_different_magnitudes"
+     ],
+     "old/2": [
+      "test_widely_different_magnitudes"
+     ],
+     "new/1": [
+      "test_very_small_input_gives_very_large_result",
+      "test_widely_different_scales_together"
+     ],
+     "new/2": [
+      "test_mixed_magnitudes",
+      "test_very_small_entries_give_very_large_inverse"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.common.helpers.pretty_str",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 18,
+    "error": "",
+    "real": 17
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_one_dimensional_array",
+      "test_row_vector_is_not_marked_as_transposed"
+     ],
+     "old/2": [
+      "test_one_dimensional_array_is_not_transposed",
+      "test_row_vector_is_not_transposed",
+      "test_scalar_is_assigned_using_str[-7-x = -7]",
+      "test_scalar_is_assigned_using_str[2.5-x = 2.5]",
+      "test_scalar_is_assigned_using_str[3-x = 3]"
+     ],
+     "new/1": [
+      "test_float_column_vector",
+      "test_one_dimensional_array",
+      "test_row_vector_is_not_transposed",
+      "test_scalar[1e-12-x = 1e-12]",
+      "test_scalar[2.5-x = 2.5]"
+     ],
+     "new/2": [
+      "test_row_vector_is_not_transposed",
+      "test_second_call_reflects_changed_array",
+      "test_very_large_column_vector_keeps_values",
+      "test_very_large_matrix_keeps_values",
+      "test_very_small_column_vector_keeps_values"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.examples.GetRadar.get_radar",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "new/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [
+      "test_distance_travelled_scales_with_dt",
+      "test_motion_accumulates_over_successive_calls",
+      "test_object_moves_at_100_m_per_s"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_average_speed_over_many_calls",
+      "test_measurements_contain_noise",
+      "test_second_call_uses_new_dt_and_accumulates_time",
+      "test_very_large_interval"
+     ],
+     "new/2": [
+      "test_long_run_range_follows_speed",
+      "test_second_call_advances_by_its_own_dt",
+      "test_smaller_second_dt_still_accumulates_position",
+      "test_very_large_dt_gives_very_large_range"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.examples.RadarUKF.hx",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests",
+    "real": 0
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests",
+    "real": 0
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests",
+    "real": 0
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "no tests",
+    "real": 0
+   }
+  },
+  "mistakes": [],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.examples.radar_sim.RadarSim.get_range",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 8,
+    "error": "",
+    "real": 2
+   },
+   "old/2": {
+    "pass": 2,
+    "of": 8,
+    "error": "",
+    "real": 2
+   },
+   "new/1": {
+    "pass": 3,
+    "of": 14,
+    "error": "",
+    "real": 3
+   },
+   "new/2": {
+    "pass": 3,
+    "of": 12,
+    "error": "",
+    "real": 3
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_moving_object_at_extreme_scales[1000000000000.0]",
+      "test_very_large_distances"
+     ],
+     "new/2": [
+      "test_moving_object_very_large_units",
+      "test_very_large_distances"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_default_noise_varies_between_calls"
+     ],
+     "old/2": [
+      "test_default_process_noise_makes_measurements_vary"
+     ],
+     "new/1": [
+      "test_default_process_noise_varies_between_calls",
+      "test_moving_object_at_extreme_scales[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_default_process_noise_varies_between_calls",
+      "test_moving_object_very_large_units"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.VRF",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 24,
+    "error": "",
+    "real": 24
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_very_large_time_step_gives_very_small_derivative_vrf",
+      "test_vrf_very_small_gains"
+     ],
+     "new/2": [
+      "test_vrf_very_large_time_step_gives_very_small_derivative_vrf",
+      "test_vrf_very_small_gains"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_very_small_time_step_gives_very_large_derivative_vrf"
+     ],
+     "new/2": [
+      "test_vrf_very_small_time_step_gives_very_large_derivative_vrf"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_second_call_uses_changed_setting[dt-10.0-expected2]",
+      "test_vrf_second_call_uses_changed_setting[g-0.5-expected0]",
+      "test_vrf_second_call_uses_changed_setting[h-0.1-expected1]"
+     ],
+     "new/2": [
+      "test_vrf_second_call_after_changing_gains",
+      "test_vrf_second_call_after_changing_time_step"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.VRF_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_prediction_very_small_result"
+     ],
+     "new/2": [
+      "test_vrf_prediction_very_small_result"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_prediction_very_large_result"
+     ],
+     "new/2": [
+      "test_vrf_prediction_very_large_result"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vrf_prediction_second_call_after_changing_gains"
+     ],
+     "new/2": [
+      "test_vrf_prediction_second_call_after_changing_g",
+      "test_vrf_prediction_second_call_after_changing_h"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHFilter.update",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 14,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 14,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 11,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 15,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_huge_time_step_gives_small_derivative",
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_very_large_time_step_gives_small_derivative",
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_tiny_time_step_gives_large_derivative",
+      "test_very_large_values"
+     ],
+     "new/2": [
+      "test_very_large_values",
+      "test_very_small_time_step_gives_large_derivative"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_consecutive_updates_use_previous_state",
+      "test_override_applies_to_one_update_only",
+      "test_second_documented_scalar_example_with_overrides"
+     ],
+     "old/2": [
+      "test_consecutive_updates_with_negative_residual",
+      "test_overrides_apply_to_one_update_only",
+      "test_second_documented_update_with_overrides"
+     ],
+     "new/1": [
+      "test_gain_override_applies_to_one_update_only",
+      "test_scalar_documented_example"
+     ],
+     "new/2": [
+      "test_array_with_non_unit_time_step_over_two_calls",
+      "test_documented_scalar_example",
+      "test_override_applies_to_one_update_only"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHKFilter.VRF",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 39,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 4,
+    "of": 14,
+    "error": "",
+    "real": 4
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 19,
+    "error": "",
+    "real": 0
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 11,
+    "error": "",
+    "real": 0
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.GHKFilter.VRF_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 13,
+    "error": "",
+    "real": 6
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 16,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 13,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 3,
+    "of": 16,
+    "error": "",
+    "real": 3
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_small_result"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": [
+      "test_vrf_prediction_very_large_result"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.critical_damping_parameters",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": "",
+    "real": 22
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_order_3_matches_discounted_least_squares[0.2]",
+      "test_order_3_matches_discounted_least_squares[0.5]",
+      "test_order_3_matches_discounted_least_squares[0.8]",
+      "test_order_3_values[0.0-1.0-1.5-0.5]",
+      "test_order_3_values[0.3-0.973-0.9555-0.1715]"
+     ],
+     "old/2": [
+      "test_matches_discounted_least_squares_fit[0.1-3]",
+      "test_matches_discounted_least_squares_fit[0.35-3]",
+      "test_matches_discounted_least_squares_fit[0.6-3]",
+      "test_matches_discounted_least_squares_fit[0.8-3]",
+      "test_matches_discounted_least_squares_fit[0.9-3]"
+     ],
+     "new/1": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order",
+      "test_theta_one_order_3"
+     ],
+     "new/2": [
+      "test_order_3_values[0.3-expected0]",
+      "test_order_3_values[0.5-expected1]",
+      "test_order_3_values[0.9-expected2]",
+      "test_second_call_with_new_order",
+      "test_theta_one_order_3"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.gh.gh_filter.least_squares_parameters",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [
+      "test_large_n"
+     ],
+     "old/2": [
+      "test_values_match_documented_formulas[1000000-3.999990000022e-06-5.999982000042e-12]"
+     ],
+     "new/1": [
+      "test_very_large_n_gives_very_small_gains"
+     ],
+     "new/2": [
+      "test_large_n_gives_small_parameters",
+      "test_very_large_n_gives_very_small_parameters"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.hinfinity.hinfinity_filter.HInfinityFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 7,
+    "error": "",
+    "real": 6
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 7,
+    "error": "",
+    "real": 6
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 12,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 13,
+    "error": "",
+    "real": 12
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_state_and_control"
+     ],
+     "new/2": [
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_state_and_control"
+     ],
+     "new/2": [
+      "test_very_large_values"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_control",
+      "test_second_call_after_changing_state",
+      "test_second_call_after_changing_transition_matrix"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_control_matrix",
+      "test_second_call_after_changing_state",
+      "test_second_call_after_changing_transition_matrix",
+      "test_second_call_with_new_control"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_scales[1e-12]"
+     ],
+     "new/2": [
+      "test_change_of_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_scales[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_q",
+      "test_second_call_with_new_data"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_Q",
+      "test_second_call_with_different_dts"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.CubatureKalmanFilter.ckf_transform",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_very_small_numbers"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_values"
+     ],
+     "new/2": [
+      "test_very_large_numbers"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_one_dimension_adds_noise"
+     ],
+     "new/1": [
+      "test_second_call_with_new_noise",
+      "test_zero_noise_gives_spread_of_points"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_noise",
+      "test_zero_noise_gives_spread_of_points"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.UKF.UnscentedKalmanFilter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 12,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 14,
+    "error": "",
+    "real": 8
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 13,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 14,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_units[1e-12]"
+     ],
+     "new/2": [
+      "test_constant_velocity_at_several_scales[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_extreme_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_constant_velocity_at_several_scales[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_R_and_Q",
+      "test_second_call_continues_from_current_state"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_R",
+      "test_second_call_continues_from_current_estimate"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.UKF.UnscentedKalmanFilter.cross_variance",
+  "sets": {
+   "old/1": {
+    "pass": 6,
+    "of": 6,
+    "error": "",
+    "real": 6
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scales_with_units_of_state_and_measurement[1e-12-1e-12]"
+     ],
+     "new/2": [
+      "test_cross_variance_scales_with_units[1e-06-1e-06]",
+      "test_cross_variance_scales_with_units[1e-12-1.0]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scales_with_units_of_state_and_measurement[1000000000000.0-1000000000000.0]"
+     ],
+     "new/2": [
+      "test_cross_variance_scales_with_units[1.0-1000000000000.0]",
+      "test_cross_variance_scales_with_units[1000000.0-1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_different_measurement_size",
+      "test_second_call_with_new_inputs"
+     ],
+     "new/2": [
+      "test_cross_variance_second_call_with_new_means",
+      "test_cross_variance_second_call_with_new_sigmas"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 7,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_change_of_units[1e-12]"
+     ],
+     "new/2": [
+      "test_change_of_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_R",
+      "test_second_call_with_new_measurements"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_R",
+      "test_second_call_with_changed_measurements"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 14,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_prediction_in_very_small_and_very_large_units[1e-12]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_values[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_prediction_in_very_small_and_very_large_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_values[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_uses_new_control_input",
+      "test_second_call_uses_new_covariance",
+      "test_second_call_uses_new_process_noise",
+      "test_second_call_uses_new_state",
+      "test_second_call_uses_new_transition_matrix"
+     ],
+     "new/2": [
+      "test_second_call_uses_new_control",
+      "test_second_call_uses_new_state_and_covariance"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.fading_memory.FadingKalmanFilter.residual_of",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_residual_very_small_values"
+     ],
+     "new/2": [
+      "test_small_measurement_matrix",
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_residual_very_large_values"
+     ],
+     "new/2": [
+      "test_large_measurement_matrix",
+      "test_very_large_values"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_residual_second_call_after_changing_H",
+      "test_residual_second_call_after_new_state_and_predict",
+      "test_residual_second_call_with_new_measurement"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_H",
+      "test_second_call_after_changing_state",
+      "test_second_call_with_new_measurement"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.alpha",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_alpha_second_assignment_replaces_first"
+     ],
+     "new/2": [
+      "test_alpha_can_be_changed_and_read_again"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.get_prediction",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 23,
+    "of": 23,
+    "error": "",
+    "real": 23
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_units[1e-12]"
+     ],
+     "new/2": [
+      "test_control_matrix_very_small_or_large[1e-12]",
+      "test_prediction_in_other_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_control_matrix_very_small_or_large[1000000000000.0]",
+      "test_prediction_in_other_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_override_is_not_remembered_on_next_call",
+      "test_second_call_after_changing_P",
+      "test_second_call_after_changing_alpha",
+      "test_second_call_after_changing_x"
+     ],
+     "new/2": [
+      "test_second_call_after_change_matches_new_object[B-value4]",
+      "test_second_call_after_change_matches_new_object[F-value2]",
+      "test_second_call_after_change_matches_new_object[P-value1]",
+      "test_second_call_after_change_matches_new_object[Q-value3]",
+      "test_second_call_after_change_matches_new_object[alpha-1.5]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.KalmanFilter.get_update",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 21,
+    "error": "",
+    "real": 21
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_units[1e-11]"
+     ],
+     "new/2": [
+      "test_change_of_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_units[100000000000.0]"
+     ],
+     "new/2": [
+      "test_change_of_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_H",
+      "test_second_call_after_changing_R",
+      "test_second_call_after_changing_x_and_P",
+      "test_second_call_with_new_measurement"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_H",
+      "test_second_call_after_changing_R",
+      "test_second_call_after_changing_x_and_P",
+      "test_second_call_with_new_measurement"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.batch_filter",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 10,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 12,
+    "error": "",
+    "real": 11
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 11,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 11,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_change_of_units[1e-12]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_output_shapes[False]",
+      "test_output_shapes[True]",
+      "test_saver_called_after_every_epoch[False]"
+     ],
+     "old/2": [
+      "test_control_input_enters_prediction",
+      "test_missing_measurement_skips_update",
+      "test_missing_measurement_with_update_first",
+      "test_saver_called_after_every_epoch[False]",
+      "test_saver_called_after_every_epoch[True]"
+     ],
+     "new/1": [
+      "test_change_of_units[1000000000000.0]",
+      "test_change_of_units[1e-12]",
+      "test_missing_measurement_skips_update",
+      "test_saver_called_every_epoch",
+      "test_second_call_with_changed_R"
+     ],
+     "new/2": [
+      "test_missing_measurement",
+      "test_saver_called_after_every_epoch",
+      "test_second_call_with_changed_R_and_same_initial_state",
+      "test_second_call_with_changed_update_first",
+      "test_update_then_predict"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.predict_steadystate",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 10,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 9,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_values"
+     ],
+     "new/2": [
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_values"
+     ],
+     "new/2": [
+      "test_very_large_values"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_column_state_with_matrix_control",
+      "test_one_dimensional_state_with_matrix_control",
+      "test_scalar_control_with_column_control_matrix"
+     ],
+     "old/2": [
+      "test_control_input_with_column_control_matrix",
+      "test_scalar_control_with_column_control_matrix"
+     ],
+     "new/1": [
+      "test_matrix_transition_with_control",
+      "test_second_call_with_changed_control",
+      "test_second_call_with_changed_transition_matrix"
+     ],
+     "new/2": [
+      "test_matrix_transition_with_control_1d_state",
+      "test_second_call_with_changed_control",
+      "test_second_call_with_changed_transition"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.update",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 15,
+    "error": "",
+    "real": 8
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 15,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 7,
+    "of": 12,
+    "error": "",
+    "real": 7
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 16,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_matrix_extreme_units[1e-12]"
+     ],
+     "new/2": [
+      "test_multivariate_extreme_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_matrix_extreme_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_multivariate_extreme_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_none_measurement_leaves_arrays_unchanged",
+      "test_scalar_R_with_one_dim_measurement",
+      "test_two_dim_measurement",
+      "test_z_convertible_to_column_vector[column]",
+      "test_z_convertible_to_column_vector[flat_array]"
+     ],
+     "old/2": [
+      "test_partial_observation_accepts_z_forms[5.0]",
+      "test_partial_observation_accepts_z_forms[z1]",
+      "test_partial_observation_accepts_z_forms[z2]",
+      "test_partial_observation_accepts_z_forms[z3]",
+      "test_partial_observation_return_all"
+     ],
+     "new/1": [
+      "test_none_measurement_changes_nothing",
+      "test_second_call_with_changed_H",
+      "test_second_call_with_changed_R"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_R",
+      "test_two_measurements_z_convertible_to_column[z0]",
+      "test_two_measurements_z_convertible_to_column[z1]",
+      "test_two_measurements_z_convertible_to_column[z2]",
+      "test_two_states_one_measurement_scalar_z"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.kalman_filter.update_steadystate",
+  "sets": {
+   "old/1": {
+    "pass": 8,
+    "of": 14,
+    "error": "",
+    "real": 8
+   },
+   "old/2": {
+    "pass": 7,
+    "of": 14,
+    "error": "",
+    "real": 7
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 23,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 20,
+    "error": "",
+    "real": 12
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vector_extreme_scale[1e-12]"
+     ],
+     "new/2": [
+      "test_multivariate_extreme_scale[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_vector_extreme_scale[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_multivariate_extreme_scale[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_one_dimensional_measurement_forms[3.0]",
+      "test_one_dimensional_measurement_forms[z1]",
+      "test_one_dimensional_measurement_forms[z2]"
+     ],
+     "old/2": [
+      "test_array_like_measurement_converted_to_column[z0]",
+      "test_array_like_measurement_converted_to_column[z1]",
+      "test_array_like_measurement_converted_to_column[z2]",
+      "test_vector_state_scalar_measurement"
+     ],
+     "new/1": [
+      "test_multivariate[z0]",
+      "test_multivariate[z1]",
+      "test_multivariate[z2]",
+      "test_scalar_measurement_vector_state[3.0]",
+      "test_scalar_measurement_vector_state[z1]"
+     ],
+     "new/2": [
+      "test_measurement_in_other_units[1000000000000.0]",
+      "test_measurement_in_other_units[1e-12]",
+      "test_multivariate_scalar_z",
+      "test_multivariate_z_convertible_to_column[z0]",
+      "test_multivariate_z_convertible_to_column[z1]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.JulierSigmaPoints.sigma_points",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_scalar_inputs[1e-12]",
+      "test_very_small_and_very_large_units[1e-12]"
+     ],
+     "new/2": [
+      "test_very_small_values"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_scalar_inputs[1000000000000.0]",
+      "test_very_small_and_very_large_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_very_large_values"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_new_covariance_and_mean"
+     ],
+     "new/2": [
+      "test_earlier_result_not_changed_by_second_call",
+      "test_second_call_with_new_P_and_x"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.sigma_points.MerweScaledSigmaPoints.num_sigmas",
+  "sets": {
+   "old/1": {
+    "pass": 22,
+    "of": 22,
+    "error": "",
+    "real": 22
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.kalman.square_root.SquareRootKalmanFilter.residual_of",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": "",
+    "real": 10
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_residual_very_small_values"
+     ],
+     "new/2": [
+      "test_residual_with_scaled_measurement_function[1e-12]",
+      "test_residual_with_state_and_measurement_in_other_units[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_residual_very_large_values"
+     ],
+     "new/2": [
+      "test_residual_with_scaled_measurement_function[1000000000000.0]",
+      "test_residual_with_state_and_measurement_in_other_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_H",
+      "test_second_call_after_changing_state_and_predicting",
+      "test_second_call_with_new_measurement"
+     ],
+     "new/2": [
+      "test_second_call_after_changing_H",
+      "test_second_call_after_changing_state",
+      "test_second_call_with_new_measurement"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.kalman.unscented_transform.unscented_transform",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": "",
+    "real": 8
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_values[1e-12]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_values[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_values[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_very_small_and_very_large_values[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_sets_the_mean",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_residual_fn_is_used_for_covariance"
+     ],
+     "old/2": [
+      "test_mean_fn_receives_sigmas_and_Wm_and_its_result_is_the_mean",
+      "test_noise_cov_is_added_to_covariance_only",
+      "test_noise_cov_is_not_passed_through_residual_fn_scaling",
+      "test_residual_fn_is_used_for_covariance"
+     ],
+     "new/1": [
+      "test_custom_mean_fn_is_used_for_mean_and_covariance",
+      "test_custom_residual_fn_is_used_for_covariance",
+      "test_noise_cov_is_added",
+      "test_second_call_with_changed_covariance_weights",
+      "test_second_call_with_changed_noise"
+     ],
+     "new/2": [
+      "test_mean_fn_is_used_with_Wm",
+      "test_noise_cov_is_added",
+      "test_residual_fn_is_used_for_covariance",
+      "test_second_call_after_changing_noise_and_weights"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.leastsq.least_squares.LeastSquaresFilter.update",
+  "sets": {
+   "old/1": {
+    "pass": 33,
+    "of": 36,
+    "error": "",
+    "real": 33
+   },
+   "old/2": {
+    "pass": 36,
+    "of": 39,
+    "error": "",
+    "real": 36
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 35,
+    "error": "",
+    "real": 32
+   },
+   "new/2": {
+    "pass": 19,
+    "of": 22,
+    "error": "",
+    "real": 19
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_measurements[0-zs0-expected0-1e-12]",
+      "test_scaled_measurements[1-zs1-expected1-1e-12]",
+      "test_scaled_measurements[2-zs2-expected2-1e-12]",
+      "test_scaled_time_step[1-zs1-expected1-1000000000000.0]",
+      "test_scaled_time_step[2-zs2-expected2-1000000000000.0]"
+     ],
+     "new/2": [
+      "test_order0_scaled_measurements[1e-12]",
+      "test_order1_very_small_and_very_large[1e-12-1000000000000.0]",
+      "test_order2_very_small_and_very_large[1e-12-1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_scaled_measurements[0-zs0-expected0-1000000000000.0]",
+      "test_scaled_measurements[1-zs1-expected1-1000000000000.0]",
+      "test_scaled_measurements[2-zs2-expected2-1000000000000.0]",
+      "test_scaled_time_step[1-zs1-expected1-1e-12]",
+      "test_scaled_time_step[2-zs2-expected2-1e-12]"
+     ],
+     "new/2": [
+      "test_order0_scaled_measurements[1000000000000.0]",
+      "test_order1_very_small_and_very_large[1000000000000.0-1e-12]",
+      "test_order2_very_small_and_very_large[1000000000000.0-1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_errors_returns_a_result[1]",
+      "test_errors_returns_a_result[2]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-0]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-1]",
+      "test_matches_batch_least_squares_on_noisy_data[0.1-2]"
+     ],
+     "old/2": [
+      "test_gains_after_four_updates[0-gains0]",
+      "test_gains_after_four_updates[1-gains1]",
+      "test_gains_after_four_updates[2-gains2]",
+      "test_matches_batch_least_squares[0.1-0]",
+      "test_matches_batch_least_squares[0.1-1]"
+     ],
+     "new/1": [
+      "test_matches_batch_least_squares[0-zs0-expected0]",
+      "test_matches_batch_least_squares[1-zs1-expected1]",
+      "test_matches_batch_least_squares[2-zs2-expected2]",
+      "test_n_counts_updates[0]",
+      "test_n_counts_updates[1]"
+     ],
+     "new/2": [
+      "test_gains_order1",
+      "test_noise_sigma_does_not_change_output",
+      "test_order0_is_running_mean",
+      "test_order0_scaled_measurements[1000000000000.0]",
+      "test_order0_scaled_measurements[1e-12]"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.monte_carlo.resampling.residual_resample",
+  "sets": {
+   "old/1": {
+    "pass": 156,
+    "of": 156,
+    "error": "",
+    "real": 156
+   },
+   "old/2": {
+    "pass": 29,
+    "of": 29,
+    "error": "",
+    "real": 29
+   },
+   "new/1": {
+    "pass": 110,
+    "of": 110,
+    "error": "",
+    "real": 110
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": "",
+    "real": 11
+   }
+  },
+  "mistakes": [],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.monte_carlo.resampling.systematic_resample",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "old/2": {
+    "pass": 242,
+    "of": 242,
+    "error": "",
+    "real": 242
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 13,
+    "error": "",
+    "real": 13
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 15,
+    "error": "",
+    "real": 15
+   }
+  },
+  "mistakes": [],
+  "decimal": false
+ },
+ {
+  "function": "filterpy.stats.stats.covariance_ellipse",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "old/2": {
+    "pass": 17,
+    "of": 17,
+    "error": "",
+    "real": 17
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 14,
+    "error": "",
+    "real": 14
+   },
+   "new/2": {
+    "pass": 12,
+    "of": 12,
+    "error": "",
+    "real": 12
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_covariance[1e-24]"
+     ],
+     "new/2": [
+      "test_extreme_scales[1e-24]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_small_and_very_large_covariance[1e+24]"
+     ],
+     "new/2": [
+      "test_extreme_scales[1e+24]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_deviations_scale_radii_but_not_angle[2]",
+      "test_deviations_scale_radii_but_not_angle[3]",
+      "test_deviations_scale_radii_but_not_angle[6]"
+     ],
+     "old/2": [
+      "test_deviations_scales_radii_linearly[2]",
+      "test_deviations_scales_radii_linearly[3]",
+      "test_deviations_scales_radii_linearly[6]"
+     ],
+     "new/1": [
+      "test_radii_scale_with_deviations[2]",
+      "test_radii_scale_with_deviations[3]",
+      "test_radii_scale_with_deviations[6]",
+      "test_second_call_with_changed_deviations"
+     ],
+     "new/2": [
+      "test_multiple_deviations",
+      "test_second_call_after_changing_deviations"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.stats.stats.gaussian",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 12,
+    "error": "",
+    "real": 11
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   },
+   "new/1": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": "",
+    "real": 18
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_huge_scale_nonzero_mean",
+      "test_very_small_density_from_huge_scale"
+     ],
+     "new/2": [
+      "test_array_huge_scale_unnormalized",
+      "test_huge_scale_gives_small_density[0.0-0.0-1e+24-3.989422804014327e-13]",
+      "test_huge_scale_gives_small_density[3000000000000.0-1000000000000.0-4e+24-1.2098536225957168e-13]"
+     ]
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_tiny_scale_nonzero_mean",
+      "test_very_large_density_from_tiny_scale"
+     ],
+     "new/2": [
+      "test_array_tiny_scale_unnormalized",
+      "test_tiny_scale_gives_large_density[0.0-0.0-1e-24-398942280401.43274]",
+      "test_tiny_scale_gives_large_density[3e-12-1e-12-4e-24-120985362259.57169]"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_standard_normal_one_sigma"
+     ],
+     "old/2": [
+      "test_documented_equivalence_to_scipy_norm",
+      "test_scalar_output_unaffected_by_normed[0.0]",
+      "test_symmetric_about_mean[3.0]"
+     ],
+     "new/1": [
+      "test_second_call_after_modifying_same_array",
+      "test_second_call_with_changed_mean",
+      "test_second_call_with_changed_variance"
+     ],
+     "new/2": [
+      "test_huge_scale_gives_small_density[0.0-0.0-1e+24-3.989422804014327e-13]",
+      "test_second_call_after_modifying_input_array",
+      "test_second_call_with_changed_mean",
+      "test_second_call_with_changed_var",
+      "test_symmetry_about_mean"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.stats.stats.log_likelihood",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": "",
+    "real": 9
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": "",
+    "real": 16
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "small",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "large",
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_very_large_magnitude_log_likelihood"
+     ],
+     "new/2": [
+      "test_extremely_unlikely_measurement"
+     ]
+    }
+   },
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_symmetric_about_predicted_measurement"
+     ],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_with_changed_measurement_noise"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_measurement",
+      "test_second_call_with_changed_measurement_noise",
+      "test_second_call_with_changed_state_and_measurement_matrix",
+      "test_second_call_with_changed_state_covariance"
+     ]
+    }
+   }
+  ],
+  "decimal": true
+ },
+ {
+  "function": "filterpy.stats.stats.plot_3d_covariance",
+  "sets": {
+   "old/1": {
+    "pass": 21,
+    "of": 22,
+    "error": "",
+    "real": 21
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 20,
+    "error": "",
+    "real": 20
+   },
+   "new/1": {
+    "pass": 24,
+    "of": 25,
+    "error": "",
+    "real": 24
+   },
+   "new/2": {
+    "pass": 24,
+    "of": 25,
+    "error": "",
+    "real": 24
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "remembered",
+    "caught": {
+     "old/1": [
+      "test_axis_labels_by_default",
+      "test_color_and_alpha_applied",
+      "test_correlated_covariance_orientation_and_extent",
+      "test_diagonal_covariance_semi_axes[2.0]",
+      "test_diagonal_covariance_semi_axes[3.0]"
+     ],
+     "old/2": [
+      "test_color_and_alpha_applied_without_shading",
+      "test_correlated_cov_extents",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[1.0]",
+      "test_correlated_cov_points_lie_on_std_ellipsoid[3.0]",
+      "test_kwargs_forwarded_to_plot_surface"
+     ],
+     "new/1": [
+      "test_color_and_alpha",
+      "test_creates_3d_axis_on_current_figure",
+      "test_default_std_is_one",
+      "test_draws_on_given_axis",
+      "test_extent_and_center_of_correlated_ellipsoid"
+     ],
+     "new/2": [
+      "test_color_and_alpha_without_shading",
+      "test_correlated_covariance_uses_std_multiple[0.5]",
+      "test_correlated_covariance_uses_std_multiple[1.0]",
+      "test_correlated_covariance_uses_std_multiple[3.0]",
+      "test_diagonal_covariance_half_widths"
+     ]
+    }
+   }
+  ],
+  "decimal": false
+ }
+]

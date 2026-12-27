@@ -1,0 +1,31 @@
+18 agree, 5 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.nyquist_plot/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_primary_curve_matches_frequency_response
+    ACTUAL: array([0.990099-0.09901j , 0.8     -0.4j     , 0.5     -0.5j     ,
+    DESIRED: array([0.990099-0.09901j , 0.8     -0.4j     , 0.5     -0.5j     ,
+
+  test_default_line_styles
+    assert False
+    False = all(<generator object test_default_line_styles.<locals>.<genexpr> at 0x112c31e50>)
+
+  test_response_data_input
+    ACTUAL: array([0.990099-0.09901j , 0.8     -0.4j     , 0.5     -0.5j     ,
+    DESIRED: array([0.990099-0.09901j , 0.8     -0.4j     , 0.5     -0.5j     ,
+
+  test_labels_appear_in_legend
+    TypeError: 'Legend' object is not subscriptable
+
+  test_keyword_line_properties_are_applied
+    assert False
+    False = all(<generator object test_keyword_line_properties_are_applied.<locals>.<genexpr> at 0x112c33c60>)
+
+The author thinks this is stated wrongly. Check it first:
+  - mt_circles is "magnitudes of sensitivity" and ms_circles "complementary sensitivity", I would expect the reverse, since M_s conventionally denotes sensitivity and M_t complementary sensitivity.
+  - max_curve_offset is set by config.defaults['nyquist.max_curve_magnitude'], I would expect 'nyquist.max_curve_offset', since the stated key belongs to another parameter.
+  - primary_style default is set by config.defaults['nyquist.mirror_style'], I would expect 'nyquist.primary_style', since mirror_style controls the mirror curve.
+  - omega_limits are in Hz "if Hz=True", I would expect no such condition or a documented Hz parameter, since none appears in the signature or parameter list.
+
+The author said this is not settled by what it was given:
+  - the sign of the encirclement count is not stated; is a positive count clockwise or counterclockwise encirclement of -1?
+  - plot says legacy values are (counts, contours) while return_contour gates the contour; does plot=False with return_contour unset return counts alone or both?

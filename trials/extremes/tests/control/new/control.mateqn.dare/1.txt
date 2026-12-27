@@ -1,0 +1,17 @@
+26 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.mateqn.dare/1.py)
+checked: libs/control/control/mateqn.py
+
+  test_input_units_scale_gain[10000000000.0-scipy]
+    [0, 0]: 1.6098228734867053 (ACTUAL), 1.618033988749895 (DESIRED)
+    ACTUAL: array([[1.609823]])
+    DESIRED: array([[1.618034]])
+
+  test_input_units_scale_gain[10000000000.0-None]
+    [0, 0]: 1.6098228734867053 (ACTUAL), 1.618033988749895 (DESIRED)
+    ACTUAL: array([[1.609823]])
+    DESIRED: array([[1.618034]])
+
+14 were skipped, so they say nothing: test_scalar_golden_ratio[slycot], test_scalar_unstable_plant[slycot], test_decoupled_two_state[slycot], test_cross_term_S[slycot], test_descriptor_E[slycot]
+
+The author thinks this is stated wrongly. Check it first:
+  - `stabilizing` is described only as "If `method` is 'slycot', unstabilized eigenvalues will be returned in the initial elements of `L`", I would expect it to say what True and False each do and that this applies to False, because as written it reads as if the default True returns unstabilized eigenvalues.

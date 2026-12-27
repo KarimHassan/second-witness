@@ -1,0 +1,13 @@
+8 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.passivity.solve_passivity_LMI/2.py)
+checked: libs/control/control/passivity.py
+
+  test_returns_ndarray
+    AssertionError: assert False
+    False = isinstance(<2x1 matrix, tc='d'>, <class 'numpy.ndarray'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+The author thinks this is stated wrongly. Check it first:
+  - "a solution exists and the last element is positive" means passive; I would expect nonnegative with the other index fixed at zero or above, since 1/(s+2) is passive with nu = 0 and a negative fixed index allows a positive solved index without showing passivity.
+
+The author said this is not settled by what it was given:
+  - How do rho and nu combine when both are nonzero: u'y >= rho y'y + nu u'u, or (u - rho y)'(y - nu u) >= 0?
+  - What is returned, and what does the last element mean, when both rho and nu are given or when the LMI is infeasible?

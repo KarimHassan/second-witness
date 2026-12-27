@@ -1,0 +1,6 @@
+8 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.examples.GetRadar.get_radar/1.py)
+checked: libs/filterpy/filterpy/examples/GetRadar.py
+
+The author said this is not settled by what it was given:
+  - the starting horizontal position and direction of travel are not stated; where is the object on the first call, and is it moving away from the radar or toward it?
+  - "about 5% measurement noise" has no definition; is 5% a standard deviation or a bound, and is it a fraction of slant range, horizontal distance or another quantity?

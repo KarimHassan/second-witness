@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.VRF_prediction/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class parameters describe x0, "order > 0" and x[2] for order 2 filters; I would expect only position x and derivative dx, because a g-h filter has no order argument or second derivative.
+  - the class example `f.update(array([2,4])` is missing a closing parenthesis; I would expect `f.update(array([2,4]))`, because as written it is a syntax error.

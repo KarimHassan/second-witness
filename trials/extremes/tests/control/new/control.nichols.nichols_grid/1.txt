@@ -1,0 +1,43 @@
+1 agree, 13 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.nichols_grid/1.py)
+checked: libs/control/control/nichols.py
+
+  test_return_types_and_label_correspondence
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_magnitude_contours_have_requested_closed_loop_gain
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_phase_contours_have_requested_closed_loop_phase
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_magnitude_labels_match_their_lines
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_phase_labels_match_their_lines
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_very_small_closed_loop_gain
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_very_large_closed_loop_gain
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_no_phase_labels_when_disabled
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_default_line_style_is_dotted
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_custom_line_style
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_uses_current_axes_when_ax_is_none
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_uses_given_axes_instead_of_current
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_second_call_on_same_axes_uses_new_values
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+The author named nothing that looks wrong or is left open.

@@ -1,0 +1,8 @@
+17 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.summing_junction/2.py)
+checked: libs/control/control/statesp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `prefix` is said to create "the names of the states", I would expect "the names of the inputs", because the junction has no states and the next sentence describes input names.
+
+The author said this is not settled by what it was given:
+  - with an integer `inputs` (names already 'u[i]') combined with `dimension`, what are the input signal names and their ordering?

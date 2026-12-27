@@ -1,0 +1,34 @@
+12 agree, 8 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.update_steadystate/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+  test_univariate_docstring_example
+    AttributeError: 'int' object has no attribute 'ndim'
+
+  test_univariate_floats_return_float
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_with_scalar_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_negative_innovation
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_multivariate_default_H
+    ValueError: shapes (1,) and (2,1) not aligned: 1 (dim 0) != 2 (dim 0)
+
+  test_univariate_extreme_scale[1e-12]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_univariate_extreme_scale[1000000000000.0]
+    AttributeError: 'float' object has no attribute 'ndim'
+
+  test_second_call_without_H_after_call_with_H
+    AttributeError: 'float' object has no attribute 'ndim'
+
+The author thinks this is stated wrongly. Check it first:
+  - H is documented as (dim_x, dim_x), expected (dim_z, dim_x), because a measurement function maps the state to measurement space.
+  - the example "update_steadystate(x, P, z, H)" does not match the signature, expected "update_steadystate(x, z, K, H)", because there is no P argument and K is required.
+  - the text says floats are returned "for x, P", expected only x, because the function neither takes nor returns a covariance.
+
+The author said this is not settled by what it was given:
+  - the default H "value of 1" when dim_z differs from dim_x, should it broadcast, act as a rectangular identity, or be rejected?

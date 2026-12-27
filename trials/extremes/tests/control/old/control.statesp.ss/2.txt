@@ -1,0 +1,6 @@
+26 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.ss/2.py)
+checked: libs/control/control/statesp.py
+
+The author said this is not settled by what it was given:
+  - "states that have no effect on the input/output dynamics" for remove_useless_states could mean only structurally disconnected states or every uncontrollable or unobservable state; which states should be removed?
+  - A, B, C, D may be a "string" but no format is given; what string syntax should be accepted?

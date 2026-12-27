@@ -1,0 +1,14 @@
+11 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.stats.stats.gaussian/1.py)
+checked: libs/filterpy/filterpy/stats/stats.py
+
+  test_array_documented_example
+    assert array([3.7294...77074316e-04]) == approx([1.349...08 ± 3.2e-16])
+
+The author thinks this is stated wrongly. Check it first:
+  - normed=True is the default and is said to normalize array output, but the array example shows raw densities (sum about 3.6e-5); I would expect a normalized result or a different description.
+  - "All must be scalars" contradicts "x : scalar or array-like" and the array example; I would expect only mean and var to be required scalars.
+  - "0.101 denotes 10.1%" treats a density as a probability; I would expect it to be described as density per unit of x, which can exceed 1.
+  - the return type is given as "float", but the array example returns an array; I would expect "float or ndarray".
+
+The author said this is not settled by what it was given:
+  - "Normalize the output" has no formula; should normed=True make array values sum to 1, integrate to 1 over the x spacing, or only apply the Gaussian constant?

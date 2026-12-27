@@ -1,0 +1,82 @@
+0 agree, 19 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHKFilter.VRF/1.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_three_point_filter_unit_time_step
+    ZeroDivisionError: float division by zero
+
+  test_three_point_filter_non_unit_time_step
+    ZeroDivisionError: float division by zero
+
+  test_three_point_filter_very_small_time_step_gives_very_large_vrf
+    ZeroDivisionError: float division by zero
+
+  test_three_point_filter_very_large_time_step_gives_very_small_vrf
+    ZeroDivisionError: float division by zero
+
+  test_matches_steady_state_variance[0.875-0.5625-0.0625-1.0]
+    [0]: -1.4320685434516525 (ACTUAL), 0.8024691358024689 (DESIRED)
+    [1]: 0.20679012345679013 (ACTUAL), 0.41358024691358025 (DESIRED)
+    ACTUAL: array([-1.432069,  0.20679 ,  0.024691])
+
+  test_matches_steady_state_variance[0.875-0.5625-0.0625-0.1]
+    [0]: -1.4320685434516525 (ACTUAL), 0.8024691358024689 (DESIRED)
+    [1]: 0.20679012345679013 (ACTUAL), 41.35802469135802 (DESIRED)
+    ACTUAL: array([-1.432069e+00,  2.067901e-01,  2.469136e+02])
+
+  test_matches_steady_state_variance[0.488-0.108-0.004-1.0]
+    [0]: -0.6870133735599915 (ACTUAL), 0.38220799674846306 (DESIRED)
+    [1]: 0.008929025046994868 (ACTUAL), 0.017858050093989726 (DESIRED)
+    ACTUAL: array([-6.870134e-01,  8.929025e-03,  1.016105e-04])
+
+  test_matches_steady_state_variance[0.488-0.108-0.004-5.0]
+    [0]: -0.6870133735599915 (ACTUAL), 0.38220799674846306 (DESIRED)
+    [1]: 0.008929025046994868 (ACTUAL), 0.0007143220037595891 (DESIRED)
+    ACTUAL: array([-6.870134e-01,  8.929025e-03,  1.625768e-07])
+
+  test_matches_steady_state_variance[0.5-0.2-0.02-0.5]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 0.3102040816326531 (DESIRED)
+    ACTUAL: array([-0.686567,  0.038776,  0.052245])
+
+  test_general_gains_with_extreme_time_step[1e-12]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 7.755102040816328e+22 (DESIRED)
+    ACTUAL: array([-6.865672e-01,  3.877551e-02,  3.265306e+45])
+
+  test_general_gains_with_extreme_time_step[1000000000000.0]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 7.755102040816328e-26 (DESIRED)
+    ACTUAL: array([-6.865672e-01,  3.877551e-02,  3.265306e-51])
+
+  test_vrf_does_not_depend_on_units_of_state[1e-12]
+    ZeroDivisionError: float division by zero
+
+  test_vrf_does_not_depend_on_units_of_state[1000000000000.0]
+    ZeroDivisionError: float division by zero
+
+  test_second_call_returns_same_result
+    ZeroDivisionError: float division by zero
+
+  test_second_call_after_changing_dt
+    ZeroDivisionError: float division by zero
+
+  test_second_call_after_changing_one_gain[g-0.6]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 0.3102040816326531 (DESIRED)
+    ACTUAL: array([-0.686567,  0.038776,  0.052245])
+
+  test_second_call_after_changing_one_gain[h-0.3]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 0.3102040816326531 (DESIRED)
+    ACTUAL: array([-0.686567,  0.038776,  0.052245])
+
+  test_second_call_after_changing_one_gain[k-0.01]
+    [0]: -0.6865671641791045 (ACTUAL), 0.4693877551020407 (DESIRED)
+    [1]: 0.03877551020408163 (ACTUAL), 0.3102040816326531 (DESIRED)
+    ACTUAL: array([-0.686567,  0.038776,  0.052245])
+
+  test_second_call_after_update
+    ZeroDivisionError: float division by zero
+
+The author thinks this is stated wrongly. Check it first:
+  - the class says x[1] and x[2] hold the derivatives and are assumed 0.0 for a scalar x, I would expect x to hold only the tracked value, because dx and ddx are separate required arguments and attributes.

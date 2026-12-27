@@ -1,0 +1,5 @@
+11 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.freqplot.gangof4_response/1.py)
+checked: libs/control/control/freqplot.py
+
+The author thinks this is stated wrongly. Check it first:
+  - omega_limits and omega_num are "Ignored if data is not a list of systems", I would expect them to apply to P and C, because there is no `data` argument and as written they could be ignored on every call.

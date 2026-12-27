@@ -1,0 +1,35 @@
+4 agree, 10 disagree (tests saved in trials/extremes/tests/control/new/control.robust.augw/1.py)
+checked: libs/control/control/robust.py
+
+  test_all_scalar_weights_siso
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w1
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w2
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w3
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_mimo_scalar_weights_expand_to_identity
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_mimo_nonsquare_weights
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'list'>.
+
+  test_very_small_plant_gain
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_very_large_plant_gain
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_very_small_weights
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'float'>.
+
+  test_second_call_with_changed_weight
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+The author said this is not settled by what it was given:
+  - the docstring does not give the block layout or feedback sign of p; these tests assume inputs [w; u], outputs [z1; z2; z3; y] and y = w - G u. Is that the intended layout?

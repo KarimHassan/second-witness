@@ -1,0 +1,4 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.statefbk.lqr/1.py)
+checked: libs/control/control/statefbk.py
+
+The author named nothing that looks wrong or is left open.

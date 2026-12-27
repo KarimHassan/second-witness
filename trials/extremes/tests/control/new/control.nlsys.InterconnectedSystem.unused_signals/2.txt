@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.nlsys.InterconnectedSystem.unused_signals/2.py)
+checked: libs/control/control/nlsys.py
+
+12 could not make the NonlinearIOSystem to call the function with, so they most likely say nothing: ValueError: states specified but no update function given. (test_fully_used_series_has_no_unused_signals, test_partially_connected_mimo_reports_indices_and_names, test_nothing_connected_reports_every_signal)
+
+The author said this is not settled by what it was given:
+  - a subsystem input that nothing drives but that is listed in outlist: should unused_signals report it as an unused input, or does appearing in a system output count as use?

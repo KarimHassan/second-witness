@@ -1,0 +1,24 @@
+24 agree, 6 disagree (tests saved in trials/extremes/tests/control/old/control.ctrlplot.pole_zero_subplots/2.py)
+checked: libs/control/control/ctrlplot.py
+
+  test_uses_given_figure[True]
+    AssertionError: assert <Figure size 640x480 with 4 Axes> is <Figure size 640x480 with 0 Axes>
+
+  test_uses_given_figure[False]
+    assert 1 == 0
+
+  test_equal_scaling[empty]
+    AssertionError: assert 'auto' == 1.0
+
+  test_rcparams_override_is_applied[True]
+    assert (1.0, 1.0, 1.0, 1.0) == (1.0, 0.0, 0.0, 1.0)
+
+  test_rcparams_override_is_applied[False]
+    assert (1.0, 1.0, 1.0, 1.0) == (1.0, 0.0, 0.0, 1.0)
+
+  test_rcparams_override_is_applied[empty]
+    assert (1.0, 1.0, 1.0, 1.0) == (1.0, 0.0, 0.0, 1.0)
+
+The author said this is not settled by what it was given:
+  - "columns then rows" for a list of grid styles (or timebases) in a multi-row, multi-column layout: does the list fill across the columns of each row first (row-major), or down each column first?
+  - the behaviour when grid, dt or scaling is left as None: which grid style, timebase and scaling should apply, and do configuration defaults control them?

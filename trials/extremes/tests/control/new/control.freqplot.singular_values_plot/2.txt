@@ -1,0 +1,20 @@
+25 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.singular_values_plot/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_complex_frequency_response_data
+    [0, 0]: 0.0 (ACTUAL), 1.0 (DESIRED)
+    [0, 1]: 0.0 (ACTUAL), 1.0 (DESIRED)
+    [0, 2]: -0.0 (ACTUAL), 2.0 (DESIRED)
+
+  test_omega_limits_in_hz
+    [0]: 0.15915494309189535 (ACTUAL), 1.0 (DESIRED)
+    [1]: 15.915494309189533 (ACTUAL), 100.0 (DESIRED)
+    ACTUAL: array([ 0.159155, 15.915494])
+
+The author thinks this is stated wrongly. Check it first:
+  - legacy return is stated as (mag, phase, omega), I would expect (singular values, omega), because singular values have no phase.
+  - `plot` says legacy values are returned whenever it is given, but Notes says only for plot=False, so the return type for plot=True is contradictory.
+  - `grid` is said to apply to "gain and phase plots", I would expect only the singular value plot, because this function has no phase plot.
+
+The author said this is not settled by what it was given:
+  - For MIMO systems, what are the axis order of the legacy `mag` array and the order of the lines: by frequency or singular value first, and largest first?

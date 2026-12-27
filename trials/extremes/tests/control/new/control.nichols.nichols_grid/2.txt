@@ -1,0 +1,21 @@
+11 agree, 5 disagree (tests saved in trials/extremes/tests/control/new/control.nichols.nichols_grid/2.py)
+checked: libs/control/control/nichols.py
+
+  test_custom_magnitudes
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_magnitude_labels_correspond_to_lines
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_very_small_magnitude
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_very_large_magnitude
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+  test_second_call_on_same_axes_uses_new_inputs
+    TypeError: unsupported operand type(s) for /: 'list' and 'float'
+
+The author said this is not settled by what it was given:
+  - order of the returned lines relative to the inputs, should cl_mag_lines and cl_phase_lines follow the order of cl_mags and cl_phases, or may they be reordered?
+  - contents of cl_phase_labels when label_cl_phases is False, should it be an empty list or one placeholder per phase line?

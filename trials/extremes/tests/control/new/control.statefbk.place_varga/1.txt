@@ -1,0 +1,53 @@
+0 agree, 16 disagree (tests saved in trials/extremes/tests/control/new/control.statefbk.place_varga/1.py)
+checked: libs/control/control/statefbk.py
+
+  test_documented_example_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_complex_conjugate_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_repeated_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_discrete_time_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_multi_input_eigenvalues_and_shape
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_very_stable_pole_continuous
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_default_alpha_moves_small_modulus_pole_discrete
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_alpha_continuous_keeps_pole_left_of_alpha
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_alpha_discrete_uses_modulus
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_time_unit_scaling_of_dynamics[1e-12]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_time_unit_scaling_of_dynamics[1000000000000.0]
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_very_large_input_matrix_gives_very_small_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_very_small_input_matrix_gives_very_large_gain
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_second_call_with_new_poles
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_second_call_after_changing_A_in_place
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+  test_second_call_with_alpha_added
+    control.exception.ControlSlycot: can't find slycot module sb01bd
+
+The author said this is not settled by what it was given:
+  - with `alpha` keeping some eigenvalues, p may hold more values than there are eigenvalues to move; which values of p are then used, and is such a p accepted?

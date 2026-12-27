@@ -1,0 +1,9 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.kalman_filter.KalmanFilter.get_prediction/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class docs list a compute_log_likelihood constructor parameter (default True), I would expect it in __init__ or not documented, because the signature shown is __init__(self, dim_x, dim_z).
+  - the example says f.R = 5 is allowed and then that "this must be a 2 dimensional array", I would expect one rule for scalars, because the two statements conflict.
+
+The author said this is not settled by what it was given:
+  - a scalar Q with dim_x > 1 could mean Q times the identity or Q added to every element; which is intended?

@@ -1,0 +1,6 @@
+156 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.monte_carlo.resampling.residual_resample/1.py)
+checked: libs/filterpy/filterpy/monte_carlo/resampling.py
+
+The author said this is not settled by what it was given:
+  - the documentation does not say whether weights must already sum to 1; should unnormalized weights be normalized, rejected or used as given?
+  - "a standard resampling algorithm" does not name the method for the remainder; should it be multinomial, stratified or systematic?

@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.VRF_prediction/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class docstring says x[2] is the second derivative "for order 2 filters" and higher terms default to 0.0 by "order", I would expect only x and dx, because a g-h filter is first order and the constructor takes no order.
+  - the example `f.update(array([2,4])` is missing a closing parenthesis, I would expect `f.update(array([2,4]))`, because as written it is a syntax error.

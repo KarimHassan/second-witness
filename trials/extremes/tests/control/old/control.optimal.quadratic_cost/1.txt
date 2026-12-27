@@ -1,0 +1,4 @@
+15 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.quadratic_cost/1.py)
+checked: libs/control/control/optimal.py
+
+The author named nothing that looks wrong or is left open.

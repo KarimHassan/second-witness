@@ -1,0 +1,27 @@
+{
+ "control": {
+  "7": true,
+  "12": true,
+  "23": true,
+  "25": false,
+  "37": true,
+  "40": false,
+  "44": true,
+  "54": true,
+  "56": false,
+  "58": false,
+  "63": false,
+  "79": false,
+  "81": true,
+  "83": true,
+  "89": true
+ },
+ "filterpy": {
+  "11": true,
+  "12": true,
+  "17": false,
+  "27": false,
+  "42": true,
+  "30": false
+ }
+}

@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.nlsys.NonlinearIOSystem.feedback/2.py)
+checked: libs/control/control/nlsys.py
+
+The author said this is not settled by what it was given:
+  - the order of the combined state vector is not stated; are the states of `self` always first, followed by those of `other`?
+  - when both systems have direct feedthrough, should the algebraic loop be solved or rejected?

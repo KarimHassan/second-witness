@@ -1,0 +1,9 @@
+24 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.xferfcn.tf/2.py)
+checked: libs/control/control/xferfcn.py
+
+  test_state_space_very_small_gain
+    ACTUAL: array(5.000445e-13+0.j)
+    DESIRED: array(5.e-13)
+
+The author thinks this is stated wrongly. Check it first:
+  - tf('z') is described as the "delay operator", I would expect "forward shift (advance) operator", because z advances by one step and z^-1 is the delay.

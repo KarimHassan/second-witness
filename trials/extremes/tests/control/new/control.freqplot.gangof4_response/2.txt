@@ -1,0 +1,14 @@
+14 agree, 3 disagree (tests saved in trials/extremes/tests/control/new/control.freqplot.gangof4_response/2.py)
+checked: libs/control/control/freqplot.py
+
+  test_omega_limits_in_rad_per_sec
+    TypeError: 'NoneType' object cannot be interpreted as an integer
+
+  test_omega_limits_in_hz_after_rad_per_sec
+    TypeError: 'NoneType' object cannot be interpreted as an integer
+
+  test_two_element_omega_list_equals_omega_limits
+    TypeError: 'NoneType' object cannot be interpreted as an integer
+
+The author thinks this is stated wrongly. Check it first:
+  - omega_limits and omega_num are "Ignored if data is not a list of systems", I would expect them to apply to P and C, because this function has no `data` argument and the clause appears copied from another function (omega_num is therefore not tested).

@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas/1.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "359-1 degreees is 2, not 358", I would expect the signed difference 359 - 1 to be -2, because 359 degrees is equivalent to -1 degrees and 2 is only the magnitude.
+
+The author said this is not settled by what it was given:
+  - the layout of the returned array is not stated (these tests accept either); is each sigma point a row, shape (2n+1, n), or a column?
+  - with a custom subtract for angles, should the returned sigma points be wrapped into a particular range, and how is addition defined from subtract alone?

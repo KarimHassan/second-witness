@@ -1,0 +1,23 @@
+11 agree, 5 disagree (tests saved in trials/extremes/tests/control/new/control.xferfcn.ss2tf/1.py)
+checked: libs/control/control/xferfcn.py
+
+  test_string_matrices
+    ValueError: could not convert string to float: '-1 -2; 3 -4'
+
+  test_very_small_gain
+    [0]: (2.0823569448290143e-11+0j) (ACTUAL), (2.0823529411764706e-11+0j) (DESIRED)
+    [1]: (1.625003835196518e-11+0j) (ACTUAL), (1.625e-11+0j) (DESIRED)
+    [2]: (2.2934006894828135e-11-3.518862350351553e-12j) (ACTUAL), (2.2933962264150944e-11-3.5188679245283026e-12j) (DESIRED)
+
+  test_very_large_gain
+    [0]: (20851715686274.215+0j) (ACTUAL), (20823529411764.707+0j) (DESIRED)
+    [1]: (16264973958333.176+0j) (ACTUAL), (16250000000000+0j) (DESIRED)
+    [2]: (22964475235848.734-3535819575471.52j) (ACTUAL), (22933962264150.94-3518867924528.3022j) (DESIRED)
+
+  test_names_with_matrices
+    AssertionError: assert ['u[0]'] == ['force']
+
+  test_discrete_time_system
+    ZeroDivisionError: float division by zero
+
+The author named nothing that looks wrong or is left open.

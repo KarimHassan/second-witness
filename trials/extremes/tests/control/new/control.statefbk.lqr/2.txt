@@ -1,0 +1,10 @@
+17 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.statefbk.lqr/2.py)
+checked: libs/control/control/statefbk.py
+
+  test_input_in_other_units[10000000000.0]
+    [0, 0]: 2.958792719966124e-10 (ACTUAL), 3e-10 (DESIRED)
+    ACTUAL: array([[2.958793e-10]])
+    DESIRED: array([[3.e-10]])
+
+The author said this is not settled by what it was given:
+  - integral_action with a discrete-time sys has no stated integrator update, so should it be z[k+1] = z[k] + C x[k] or z[k+1] = z[k] + dt C x[k]?

@@ -1,0 +1,5991 @@
+[
+ {
+  "function": "control.canonical.observable_form",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 176,
+    "before": [
+     "zsys.A[i, 0] = -Apoly[i + 1] / Apoly[0]"
+    ],
+    "after": [
+     "zsys.A[i, 0] = -Apoly[i + 2] / Apoly[0]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_canonical_structure[_dense_system]",
+      "test_canonical_structure[_third_order]",
+      "test_discrete_time_base_preserved",
+      "test_documented_example_output_matrix",
+      "test_first_order_exact_values"
+     ],
+     "old/2": [
+      "test_discrete_time_base_is_preserved",
+      "test_documented_example",
+      "test_first_order_system",
+      "test_matrices_are_related_by_returned_transform",
+      "test_output_matrix_is_first_unit_vector"
+     ],
+     "new/1": [
+      "test_docstring_example",
+      "test_first_order",
+      "test_input_system_is_not_modified",
+      "test_returns_statespace_and_real_square_transform",
+      "test_scaled_input_matrix[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_documented_example",
+      "test_first_order",
+      "test_input_system_not_modified",
+      "test_input_units_scaled[1000000000000.0]",
+      "test_input_units_scaled[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 177,
+    "before": [
+     "if i + 1 < xsys.nstates:"
+    ],
+    "after": [
+     "if i + 1 <= xsys.nstates:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_canonical_structure[_dense_system]",
+      "test_canonical_structure[_third_order]",
+      "test_discrete_time_base_preserved",
+      "test_documented_example_output_matrix",
+      "test_first_order_exact_values"
+     ],
+     "old/2": [
+      "test_discrete_time_base_is_preserved",
+      "test_documented_example",
+      "test_first_order_system",
+      "test_matrices_are_related_by_returned_transform",
+      "test_output_matrix_is_first_unit_vector"
+     ],
+     "new/1": [
+      "test_docstring_example",
+      "test_first_order",
+      "test_input_system_is_not_modified",
+      "test_returns_statespace_and_real_square_transform",
+      "test_scaled_input_matrix[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_documented_example",
+      "test_first_order",
+      "test_input_system_not_modified",
+      "test_input_units_scaled[1000000000000.0]",
+      "test_input_units_scaled[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 178,
+    "before": [
+     "zsys.A[i, i + 1] = 1"
+    ],
+    "after": [
+     "zsys.A[i, i - 1] = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_canonical_structure[_dense_system]",
+      "test_canonical_structure[_third_order]",
+      "test_input_system_not_modified",
+      "test_returns_state_space_and_real_square_transform",
+      "test_third_order_matches_a_canonical_realization"
+     ],
+     "old/2": [
+      "test_discrete_time_base_is_preserved",
+      "test_matrices_are_related_by_returned_transform",
+      "test_output_matrix_is_first_unit_vector",
+      "test_recovers_known_canonical_form_and_transform",
+      "test_returns_state_space_and_square_transform"
+     ],
+     "new/1": [
+      "test_third_order_matrices_and_transform"
+     ],
+     "new/2": [
+      "test_similarity_relations_dense_system",
+      "test_third_order_with_feedthrough"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 187,
+    "before": [
+     "if matrix_rank(Tzx) != xsys.nstates:"
+    ],
+    "after": [
+     "if not matrix_rank(Tzx) != xsys.nstates:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_canonical_structure[_dense_system]",
+      "test_canonical_structure[_third_order]",
+      "test_discrete_time_base_preserved",
+      "test_documented_example_output_matrix",
+      "test_first_order_exact_values"
+     ],
+     "old/2": [
+      "test_discrete_time_base_is_preserved",
+      "test_documented_example",
+      "test_first_order_system",
+      "test_matrices_are_related_by_returned_transform",
+      "test_output_matrix_is_first_unit_vector"
+     ],
+     "new/1": [
+      "test_docstring_example",
+      "test_first_order",
+      "test_input_system_is_not_modified",
+      "test_returns_statespace_and_real_square_transform",
+      "test_scaled_input_matrix[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_documented_example",
+      "test_first_order",
+      "test_input_system_not_modified",
+      "test_input_units_scaled[1000000000000.0]",
+      "test_input_units_scaled[1e-12]"
+     ]
+    }
+   }
+  ],
+  "pass": 15
+ },
+ {
+  "function": "control.ctrlplot.pole_zero_subplots",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 26,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 24,
+    "of": 30,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 34,
+    "of": 37,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 31,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 310,
+    "before": [
+     "index = 0"
+    ],
+    "after": [
+     "index = 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_list_of_grid_styles_and_timebases",
+      "test_array_indices_match_subplot_layout",
+      "test_auto_scaling_sets_auto_aspect[False]",
+      "test_auto_scaling_sets_auto_aspect[empty]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-1]"
+     ],
+     "old/2": [
+      "test_array_indices_match_layout_on_figure",
+      "test_auto_scaling[False]",
+      "test_auto_scaling[True]",
+      "test_auto_scaling[empty]",
+      "test_dt_list_sets_timebase_of_each_subplot"
+     ],
+     "new/1": [
+      "test_auto_scaling_gives_auto_aspect",
+      "test_default_arguments_return_2d_array",
+      "test_empty_grid_draws_nothing[0.1]",
+      "test_empty_grid_draws_nothing[0]",
+      "test_empty_grid_draws_nothing[True]"
+     ],
+     "new/2": [
+      "test_array_indices_match_subplot_positions",
+      "test_auto_scaling_leaves_aspect_free[False]",
+      "test_auto_scaling_leaves_aspect_free[True]",
+      "test_auto_scaling_leaves_aspect_free[empty]",
+      "test_continuous_and_discrete_grids_differ"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 322,
+    "before": [
+     "ax_array[row, col] = fig.add_subplot(nrows, ncols, index + 1)"
+    ],
+    "after": [
+     "ax_array[row, col] = fig.add_subplot(nrows, ncols, index - 1)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_every_grid_style_and_timebase_returns_axes[0.1-True]",
+      "test_every_grid_style_and_timebase_returns_axes[True-True]"
+     ],
+     "old/2": [
+      "test_dt_list_sets_timebase_of_each_subplot",
+      "test_grid_list_sets_style_of_each_subplot[True]"
+     ],
+     "new/1": [
+      "test_grid_list_gives_each_subplot_its_style[1-2]",
+      "test_grid_list_gives_each_subplot_its_style[2-1]",
+      "test_returns_2d_array_of_axes_in_given_figure[True-True-1-1]",
+      "test_returns_2d_array_of_axes_in_given_figure[True-True-1-3]",
+      "test_returns_2d_array_of_axes_in_given_figure[True-True-2-3]"
+     ],
+     "new/2": [
+      "test_continuous_and_discrete_grids_differ",
+      "test_dt_list_sets_each_subplot_timebase[timebases0]",
+      "test_dt_list_sets_each_subplot_timebase[timebases1]",
+      "test_equal_scaling_gives_equal_units[0.1-True]",
+      "test_equal_scaling_gives_equal_units[True-True]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 326,
+    "before": [
+     "ax_array[row, col] = fig.add_subplot(nrows, ncols, index + 1)"
+    ],
+    "after": [
+     "ax_array[row, col] = fig.add_subplot(nrows, ncols, index - 1)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_list_of_grid_styles_and_timebases",
+      "test_array_indices_match_subplot_layout",
+      "test_auto_scaling_sets_auto_aspect[False]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-1]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-3]"
+     ],
+     "old/2": [
+      "test_auto_scaling[False]",
+      "test_equal_scaling[False]",
+      "test_every_entry_is_a_distinct_axes",
+      "test_grid_list_sets_style_of_each_subplot[0]",
+      "test_grid_list_sets_style_of_each_subplot[True]"
+     ],
+     "new/1": [
+      "test_default_arguments_return_2d_array",
+      "test_returns_2d_array_of_axes_in_given_figure[False-0-1-1]",
+      "test_returns_2d_array_of_axes_in_given_figure[False-0-1-3]",
+      "test_returns_2d_array_of_axes_in_given_figure[False-0-2-3]",
+      "test_returns_2d_array_of_axes_in_given_figure[False-0-3-1]"
+     ],
+     "new/2": [
+      "test_array_indices_match_subplot_positions",
+      "test_auto_scaling_leaves_aspect_free[False]",
+      "test_equal_scaling_gives_equal_units[0-False]",
+      "test_equal_scaling_gives_equal_units[0.1-False]",
+      "test_equal_scaling_gives_equal_units[True-False]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 329,
+    "before": [
+     "index += 1"
+    ],
+    "after": [
+     "index -= 1"
+    ],
+    "caught": {
+     "old/1": [
+      "test_accepts_list_of_grid_styles_and_timebases",
+      "test_array_indices_match_subplot_layout",
+      "test_auto_scaling_sets_auto_aspect[False]",
+      "test_auto_scaling_sets_auto_aspect[empty]",
+      "test_axes_are_distinct_and_belong_to_given_figure[1-3]"
+     ],
+     "old/2": [
+      "test_array_indices_match_layout_on_figure",
+      "test_auto_scaling[False]",
+      "test_auto_scaling[True]",
+      "test_auto_scaling[empty]",
+      "test_dt_list_sets_timebase_of_each_subplot"
+     ],
+     "new/1": [
+      "test_auto_scaling_gives_auto_aspect",
+      "test_default_arguments_return_2d_array",
+      "test_empty_grid_draws_nothing[0.1]",
+      "test_empty_grid_draws_nothing[0]",
+      "test_empty_grid_draws_nothing[True]"
+     ],
+     "new/2": [
+      "test_array_indices_match_subplot_positions",
+      "test_dt_list_sets_each_subplot_timebase[timebases0]",
+      "test_dt_list_sets_each_subplot_timebase[timebases1]",
+      "test_figure_may_be_omitted",
+      "test_grid_list_styles_each_subplot[styles0-1-2]"
+     ]
+    }
+   }
+  ],
+  "pass": 34
+ },
+ {
+  "function": "control.ctrlutil.unwrap",
+  "sets": {
+   "old/1": {
+    "pass": 9,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 6,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 13,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 50,
+    "before": [
+     "dangle_desired = (dangle + period / 2.0) % period - period / 2.0"
+    ],
+    "after": [
+     "dangle_desired = (dangle + period / 2.0) % period + period / 2.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_already_continuous",
+      "test_docstring_wrapped",
+      "test_downward_jump_is_removed",
+      "test_repeated_wraps_accumulate",
+      "test_repeated_wraps_decreasing"
+     ],
+     "old/2": [
+      "test_example_already_continuous",
+      "test_example_wrapped",
+      "test_recovers_wrapped_ramp[360.0]",
+      "test_recovers_wrapped_ramp[5.0]",
+      "test_recovers_wrapped_ramp[6.283185307179586]"
+     ],
+     "new/1": [
+      "test_already_continuous_is_unchanged",
+      "test_degrees_period",
+      "test_documented_wrapped_example",
+      "test_downward_wrap",
+      "test_jump_of_several_periods"
+     ],
+     "new/2": [
+      "test_already_continuous_is_unchanged",
+      "test_corrections_accumulate_over_several_turns",
+      "test_degrees_downward_wrap",
+      "test_degrees_upward_wrap",
+      "test_documented_wrapped_example"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 50,
+    "before": [
+     "dangle_desired = (dangle + period / 2.0) % period - period / 2.0"
+    ],
+    "after": [
+     "dangle_desired = (dangle + period * 2.0) % period - period / 2.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_already_continuous",
+      "test_docstring_wrapped",
+      "test_downward_jump_is_removed",
+      "test_repeated_wraps_accumulate",
+      "test_repeated_wraps_decreasing"
+     ],
+     "old/2": [
+      "test_example_already_continuous",
+      "test_example_wrapped",
+      "test_recovers_wrapped_ramp[360.0]",
+      "test_recovers_wrapped_ramp[5.0]",
+      "test_recovers_wrapped_ramp[6.283185307179586]"
+     ],
+     "new/1": [
+      "test_already_continuous_is_unchanged",
+      "test_degrees_period",
+      "test_documented_wrapped_example",
+      "test_downward_wrap",
+      "test_jump_of_several_periods"
+     ],
+     "new/2": [
+      "test_already_continuous_is_unchanged",
+      "test_corrections_accumulate_over_several_turns",
+      "test_degrees_downward_wrap",
+      "test_degrees_upward_wrap",
+      "test_documented_wrapped_example"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 50,
+    "before": [
+     "dangle_desired = (dangle + period / 2.0) % period - period / 2.0"
+    ],
+    "after": [
+     "dangle_desired = (dangle + period / 3.0) % period - period / 2.0"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_already_continuous",
+      "test_docstring_wrapped",
+      "test_downward_jump_is_removed",
+      "test_repeated_wraps_accumulate",
+      "test_repeated_wraps_decreasing"
+     ],
+     "old/2": [
+      "test_example_already_continuous",
+      "test_example_wrapped",
+      "test_recovers_wrapped_ramp[360.0]",
+      "test_recovers_wrapped_ramp[5.0]",
+      "test_recovers_wrapped_ramp[6.283185307179586]"
+     ],
+     "new/1": [
+      "test_already_continuous_is_unchanged",
+      "test_degrees_period",
+      "test_documented_wrapped_example",
+      "test_downward_wrap",
+      "test_jump_of_several_periods"
+     ],
+     "new/2": [
+      "test_already_continuous_is_unchanged",
+      "test_corrections_accumulate_over_several_turns",
+      "test_degrees_downward_wrap",
+      "test_degrees_upward_wrap",
+      "test_documented_wrapped_example"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 51,
+    "before": [
+     "correction = np.cumsum(dangle_desired - dangle)"
+    ],
+    "after": [
+     "correction = np.cumsum(dangle_desired + dangle)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_already_continuous",
+      "test_docstring_wrapped",
+      "test_downward_jump_is_removed",
+      "test_repeated_wraps_accumulate",
+      "test_repeated_wraps_decreasing"
+     ],
+     "old/2": [
+      "test_example_already_continuous",
+      "test_example_wrapped",
+      "test_recovers_wrapped_ramp[360.0]",
+      "test_recovers_wrapped_ramp[5.0]",
+      "test_recovers_wrapped_ramp[6.283185307179586]"
+     ],
+     "new/1": [
+      "test_already_continuous_is_unchanged",
+      "test_degrees_period",
+      "test_documented_wrapped_example",
+      "test_downward_wrap",
+      "test_jump_of_several_periods"
+     ],
+     "new/2": [
+      "test_already_continuous_is_unchanged",
+      "test_corrections_accumulate_over_several_turns",
+      "test_degrees_downward_wrap",
+      "test_degrees_upward_wrap",
+      "test_documented_wrapped_example"
+     ]
+    }
+   }
+  ],
+  "pass": 13
+ },
+ {
+  "function": "control.descfcn.friction_backlash_nonlinearity.describing_function",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 814,
+    "before": [
+     "df_real = (1 + self._f(1 - self.b / A)) / 2"
+    ],
+    "after": [
+     "df_real = (1 + self._f(2 - self.b / A)) / 2"
+    ],
+    "caught": {
+     "old/1": [
+      "test_amplitude_below_backlash_but_above_half",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_matches_fundamental_of_documented_behaviour[0.5-2]",
+      "test_matches_fundamental_of_documented_behaviour[2-1.2]"
+     ],
+     "old/2": [
+      "test_amplitude_between_half_backlash_and_backlash",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[0.5-1.0]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[10.0-20.0]"
+     ],
+     "new/1": [
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_smaller_than_backlash_but_above_half",
+      "test_amplitude_twice_backlash",
+      "test_change_of_units_leaves_value_unchanged[1000000000000.0]",
+      "test_change_of_units_leaves_value_unchanged[1e-12]"
+     ],
+     "new/2": [
+      "test_ordinary_amplitudes[2.0-4.0-(0.8044988905221147-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-2.0-(0.1955011094778853-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-3.0-(0.5-0.3183098861837907j)]",
+      "test_result_does_not_depend_on_internal_center",
+      "test_second_call_with_new_amplitude"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 815,
+    "before": [
+     "df_imag = -(2 * self.b / A - (self.b / A) ** 2) / math.pi"
+    ],
+    "after": [
+     "df_imag = -(2 * self.b / A - (self.b / A) ** 2) * math.pi"
+    ],
+    "caught": {
+     "old/1": [
+      "test_amplitude_below_backlash_but_above_half",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_large_amplitude_approaches_unity_gain",
+      "test_matches_fundamental_of_documented_behaviour[0.5-2]"
+     ],
+     "old/2": [
+      "test_amplitude_between_half_backlash_and_backlash",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[0.5-1.0]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[10.0-20.0]"
+     ],
+     "new/1": [
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_smaller_than_backlash_but_above_half",
+      "test_amplitude_twice_backlash",
+      "test_change_of_units_leaves_value_unchanged[1000000000000.0]",
+      "test_change_of_units_leaves_value_unchanged[1e-12]"
+     ],
+     "new/2": [
+      "test_ordinary_amplitudes[2.0-4.0-(0.8044988905221147-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-2.0-(0.1955011094778853-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-3.0-(0.5-0.3183098861837907j)]",
+      "test_result_does_not_depend_on_internal_center",
+      "test_second_call_with_new_amplitude"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 815,
+    "before": [
+     "df_imag = -(2 * self.b / A - (self.b / A) ** 2) / math.pi"
+    ],
+    "after": [
+     "df_imag = -(2 / self.b / A - (self.b / A) ** 2) / math.pi"
+    ],
+    "caught": {
+     "old/1": [
+      "test_amplitude_below_backlash_but_above_half",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[0.01]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[250.0]"
+     ],
+     "old/2": [
+      "test_amplitude_between_half_backlash_and_backlash",
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_twice_backlash",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[0.5-1.0]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[10.0-20.0]"
+     ],
+     "new/1": [
+      "test_amplitude_equal_to_backlash",
+      "test_amplitude_smaller_than_backlash_but_above_half",
+      "test_amplitude_twice_backlash",
+      "test_change_of_units_leaves_value_unchanged[1000000000000.0]",
+      "test_change_of_units_leaves_value_unchanged[1e-12]"
+     ],
+     "new/2": [
+      "test_ordinary_amplitudes[2.0-4.0-(0.8044988905221147-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-2.0-(0.1955011094778853-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-3.0-(0.5-0.3183098861837907j)]",
+      "test_result_does_not_depend_on_internal_center",
+      "test_second_call_with_new_amplitude"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 815,
+    "before": [
+     "df_imag = -(2 * self.b / A - (self.b / A) ** 2) / math.pi"
+    ],
+    "after": [
+     "df_imag = -(2 * self.b / A - (self.b / A) ** 3) / math.pi"
+    ],
+    "caught": {
+     "old/1": [
+      "test_amplitude_below_backlash_but_above_half",
+      "test_amplitude_twice_backlash",
+      "test_matches_fundamental_of_documented_behaviour[0.5-2]",
+      "test_matches_fundamental_of_documented_behaviour[2-1.2]",
+      "test_matches_fundamental_of_documented_behaviour[2-3]"
+     ],
+     "old/2": [
+      "test_amplitude_between_half_backlash_and_backlash",
+      "test_amplitude_twice_backlash",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[0.5-1.0]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[10.0-20.0]",
+      "test_depends_only_on_ratio_of_amplitude_to_backlash[3.0-6.0]"
+     ],
+     "new/1": [
+      "test_amplitude_smaller_than_backlash_but_above_half",
+      "test_amplitude_twice_backlash",
+      "test_matches_first_harmonic_of_simulated_output[1.25]",
+      "test_matches_first_harmonic_of_simulated_output[10.0]",
+      "test_matches_first_harmonic_of_simulated_output[3.0]"
+     ],
+     "new/2": [
+      "test_ordinary_amplitudes[2.0-4.0-(0.8044988905221147-0.238732414637843j)]",
+      "test_ordinary_amplitudes[3.0-2.0-(0.1955011094778853-0.238732414637843j)]",
+      "test_second_call_with_new_amplitude",
+      "test_very_small_and_very_large_units[1000000000000.0]",
+      "test_very_small_and_very_large_units[1e-12]"
+     ]
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "control.descfcn.relay_hysteresis_nonlinearity.describing_function",
+  "sets": {
+   "old/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 731,
+    "before": [
+     "df_real = 4 * self.b * math.sqrt(1 - (self.c / A) ** 2) / (A * math.pi)"
+    ],
+    "after": [
+     "df_real = 4 * self.b * math.sqrt(1 - (self.c / A) ** 2) * (A * math.pi)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_parameters",
+      "test_joint_scaling_of_c_and_A",
+      "test_large_amplitude_approaches_ideal_relay",
+      "test_magnitude_is_4b_over_pi_A[1.01]",
+      "test_magnitude_is_4b_over_pi_A[1.5]"
+     ],
+     "old/2": [
+      "test_amplitude_just_above_switching_threshold",
+      "test_known_values[0.5-0.1-0.2-(2.7566444771089604-1.5915494309189535j)]",
+      "test_known_values[1-1-2-(0.5513288954217921-0.3183098861837907j)]",
+      "test_known_values[1-2-5-(0.23338866366239983-0.10185916357881303j)]",
+      "test_known_values[2-4-5-(0.30557749073643903-0.4074366543152521j)]"
+     ],
+     "new/1": [
+      "test_amplitude_just_above_threshold",
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_b_differs_from_c",
+      "test_describing_function_unaffected_by_hysteresis_state",
+      "test_half_ratio"
+     ],
+     "new/2": [
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_call_unaffected_by_relay_state",
+      "test_magnitude_and_phase[1.01]",
+      "test_magnitude_and_phase[1.5]",
+      "test_magnitude_and_phase[10.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 731,
+    "before": [
+     "df_real = 4 * self.b * math.sqrt(1 - (self.c / A) ** 2) / (A * math.pi)"
+    ],
+    "after": [
+     "df_real = 4 * self.b * math.sqrt(2 - (self.c / A) ** 2) / (A * math.pi)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_parameters",
+      "test_large_amplitude_approaches_ideal_relay",
+      "test_magnitude_is_4b_over_pi_A[1.01]",
+      "test_magnitude_is_4b_over_pi_A[1.5]",
+      "test_magnitude_is_4b_over_pi_A[10.0]"
+     ],
+     "old/2": [
+      "test_amplitude_just_above_switching_threshold",
+      "test_known_values[0.5-0.1-0.2-(2.7566444771089604-1.5915494309189535j)]",
+      "test_known_values[1-1-2-(0.5513288954217921-0.3183098861837907j)]",
+      "test_known_values[1-2-5-(0.23338866366239983-0.10185916357881303j)]",
+      "test_known_values[2-4-5-(0.30557749073643903-0.4074366543152521j)]"
+     ],
+     "new/1": [
+      "test_amplitude_just_above_threshold",
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_b_differs_from_c",
+      "test_describing_function_unaffected_by_hysteresis_state",
+      "test_half_ratio"
+     ],
+     "new/2": [
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_call_unaffected_by_relay_state",
+      "test_magnitude_and_phase[1.01]",
+      "test_magnitude_and_phase[1.5]",
+      "test_magnitude_and_phase[10.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 731,
+    "before": [
+     "df_real = 4 * self.b * math.sqrt(1 - (self.c / A) ** 2) / (A * math.pi)"
+    ],
+    "after": [
+     "df_real = 4 * self.b * math.sqrt(1 - (self.c / A) ** 3) / (A * math.pi)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_parameters",
+      "test_magnitude_is_4b_over_pi_A[1.01]",
+      "test_magnitude_is_4b_over_pi_A[1.5]",
+      "test_magnitude_is_4b_over_pi_A[10.0]",
+      "test_magnitude_is_4b_over_pi_A[100.0]"
+     ],
+     "old/2": [
+      "test_known_values[0.5-0.1-0.2-(2.7566444771089604-1.5915494309189535j)]",
+      "test_known_values[1-1-2-(0.5513288954217921-0.3183098861837907j)]",
+      "test_known_values[1-2-5-(0.23338866366239983-0.10185916357881303j)]",
+      "test_known_values[2-4-5-(0.30557749073643903-0.4074366543152521j)]",
+      "test_known_values[3-0.6-1-(3.0557749073643903-2.291831180523293j)]"
+     ],
+     "new/1": [
+      "test_amplitude_just_above_threshold",
+      "test_b_differs_from_c",
+      "test_describing_function_unaffected_by_hysteresis_state",
+      "test_half_ratio",
+      "test_second_call_with_new_amplitude"
+     ],
+     "new/2": [
+      "test_call_unaffected_by_relay_state",
+      "test_magnitude_and_phase[1.01]",
+      "test_magnitude_and_phase[1.5]",
+      "test_magnitude_and_phase[10.0]",
+      "test_magnitude_and_phase[3.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 732,
+    "before": [
+     "df_imag = -4 * self.b * self.c / (math.pi * A ** 2)"
+    ],
+    "after": [
+     "df_imag = -4 * self.b * self.c / (math.pi / A ** 2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_docstring_parameters",
+      "test_joint_scaling_of_c_and_A",
+      "test_large_amplitude_approaches_ideal_relay",
+      "test_magnitude_is_4b_over_pi_A[1.01]",
+      "test_magnitude_is_4b_over_pi_A[1.5]"
+     ],
+     "old/2": [
+      "test_amplitude_just_above_switching_threshold",
+      "test_known_values[0.5-0.1-0.2-(2.7566444771089604-1.5915494309189535j)]",
+      "test_known_values[1-1-2-(0.5513288954217921-0.3183098861837907j)]",
+      "test_known_values[1-2-5-(0.23338866366239983-0.10185916357881303j)]",
+      "test_known_values[2-4-5-(0.30557749073643903-0.4074366543152521j)]"
+     ],
+     "new/1": [
+      "test_amplitude_just_above_threshold",
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_b_differs_from_c",
+      "test_describing_function_unaffected_by_hysteresis_state",
+      "test_half_ratio"
+     ],
+     "new/2": [
+      "test_amplitude_much_larger_than_hysteresis",
+      "test_call_unaffected_by_relay_state",
+      "test_magnitude_and_phase[1.01]",
+      "test_magnitude_and_phase[1.5]",
+      "test_magnitude_and_phase[10.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 19
+ },
+ {
+  "function": "control.flatsys.systraj.SystemTrajectory.eval",
+  "sets": {
+   "old/1": {
+    "pass": 7,
+    "of": 7,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 8,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 88,
+    "before": [
+     "zflag[i][k] += self.coeffs[i][j] * self.basis.eval_deriv(j, k, t, var=i)"
+    ],
+    "after": [
+     "zflag[i][k] -= self.coeffs[i][j] * self.basis.eval_deriv(j, k, t, var=i)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_eval_cubic_values",
+      "test_eval_follows_order_of_time_list",
+      "test_eval_repeated_calls_give_same_result",
+      "test_eval_single_time_point",
+      "test_eval_two_flat_outputs_with_different_flag_lengths"
+     ],
+     "old/2": [
+      "test_cubic_states_and_input",
+      "test_integer_times_do_not_truncate",
+      "test_repeated_evaluation_is_consistent",
+      "test_single_time_gives_2d_arrays",
+      "test_trajectory_params_are_used"
+     ],
+     "new/1": [
+      "test_cubic_with_negative_coefficient",
+      "test_parameters_reach_the_flat_map",
+      "test_quadratic_state_and_input",
+      "test_second_call_with_new_times",
+      "test_single_time_point"
+     ],
+     "new/2": [
+      "test_basis_time_scale",
+      "test_params_are_used",
+      "test_quadratic_states_and_input",
+      "test_second_call_with_new_times",
+      "test_single_time_point_gives_2d_arrays"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 88,
+    "before": [
+     "zflag[i][k] += self.coeffs[i][j] * self.basis.eval_deriv(j, k, t, var=i)"
+    ],
+    "after": [
+     "zflag[i][k] += self.coeffs[i][j] / self.basis.eval_deriv(j, k, t, var=i)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_eval_cubic_values",
+      "test_eval_follows_order_of_time_list",
+      "test_eval_repeated_calls_give_same_result",
+      "test_eval_single_time_point",
+      "test_eval_two_flat_outputs_with_different_flag_lengths"
+     ],
+     "old/2": [
+      "test_cubic_states_and_input",
+      "test_integer_times_do_not_truncate",
+      "test_repeated_evaluation_is_consistent",
+      "test_single_time_gives_2d_arrays",
+      "test_trajectory_params_are_used"
+     ],
+     "new/1": [
+      "test_cubic_with_negative_coefficient",
+      "test_parameters_reach_the_flat_map",
+      "test_quadratic_state_and_input",
+      "test_second_call_with_new_times",
+      "test_single_time_point"
+     ],
+     "new/2": [
+      "test_basis_time_scale",
+      "test_params_are_used",
+      "test_quadratic_states_and_input",
+      "test_second_call_with_new_times",
+      "test_single_time_point_gives_2d_arrays"
+     ]
+    }
+   }
+  ],
+  "pass": 10
+ },
+ {
+  "function": "control.freqplot.bode_plot",
+  "sets": {
+   "old/1": {
+    "pass": 34,
+    "of": 37,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 29,
+    "of": 31,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 27,
+    "of": 29,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 31,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 563,
+    "before": [
+     "if overlay_outputs and overlay_inputs:"
+    ],
+    "after": [
+     "if not (overlay_outputs and overlay_inputs):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 637,
+    "before": [
+     "elif value in [False, 'none']:"
+    ],
+    "after": [
+     "elif value in [True, 'none']:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_plot_magnitude_false",
+      "test_plot_phase_false"
+     ],
+     "old/2": [
+      "test_plot_magnitude_false",
+      "test_plot_phase_false"
+     ],
+     "new/1": [
+      "test_magnitude_only",
+      "test_phase_only"
+     ],
+     "new/2": [
+      "test_magnitude_only",
+      "test_phase_only"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 712,
+    "before": [
+     "phase_plot = phase[i, j] * 180.0 / math.pi if deg else phase[i, j]"
+    ],
+    "after": [
+     "phase_plot = phase[i, j] * 180.0 * math.pi if deg else phase[i, j]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_initial_phase[num0-den0--90.0]",
+      "test_default_initial_phase[num1-den1--270.0]",
+      "test_default_initial_phase_negative_gain",
+      "test_default_phase_is_degrees",
+      "test_discrete_time_on_unit_circle[0.1-0.1]"
+     ],
+     "old/2": [
+      "test_default_data_is_absolute_magnitude_degrees_and_rad_per_sec",
+      "test_discrete_time_uses_unit_circle[0.1-0.1]",
+      "test_discrete_time_uses_unit_circle[True-1.0]",
+      "test_initial_phase_degrees",
+      "test_phase_is_unwrapped_by_default"
+     ],
+     "new/1": [
+      "test_default_initial_phase_of_differentiator",
+      "test_discrete_time",
+      "test_extreme_frequency_scale[1000000000000.0]",
+      "test_extreme_frequency_scale[1e-12]",
+      "test_extreme_gain[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_default_initial_phase_near_minus_180",
+      "test_extreme_frequency_scale[1000000000000.0]",
+      "test_extreme_frequency_scale[1e-12]",
+      "test_extreme_gain_linear_magnitude[1000000000000.0]",
+      "test_extreme_gain_linear_magnitude[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 777,
+    "before": [
+     "phase_limit = -180.0"
+    ],
+    "after": [
+     "phase_limit = -181.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 34
+ },
+ {
+  "function": "control.freqplot.gangof4_response",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 10,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 2224,
+    "before": [
+     "if not P.issiso() or not C.issiso():"
+    ],
+    "after": [
+     "if not P.issiso() and (not C.issiso()):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2245,
+    "before": [
+     "resp_PS = (P * S)(1j * omega)"
+    ],
+    "after": [
+     "resp_PS = (P / S)(1j * omega)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_frequencies_give_correct_values",
+      "test_dynamic_controller_values",
+      "test_first_order_plant_proportional_controller_values",
+      "test_gang_of_four_identities",
+      "test_hz_does_not_change_explicit_frequencies"
+     ],
+     "old/2": [
+      "test_dynamic_controller_values",
+      "test_first_order_values",
+      "test_sensitivity_identities",
+      "test_state_space_inputs"
+     ],
+     "new/1": [
+      "test_automatic_frequencies_values",
+      "test_extreme_frequencies_with_integrator[1e-12]",
+      "test_first_order_plant_proportional_controller",
+      "test_hz_automatic_limits_are_full_decades_in_hz",
+      "test_hz_does_not_change_units_of_explicit_omega"
+     ],
+     "new/2": [
+      "test_change_of_time_units[10000000000.0]",
+      "test_change_of_time_units[1e-10]",
+      "test_change_of_units_of_process_output[1000000000000.0]",
+      "test_change_of_units_of_process_output[1e-12]",
+      "test_dynamic_controller_values"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2246,
+    "before": [
+     "resp_CS = (C * S)(1j * omega)"
+    ],
+    "after": [
+     "resp_CS = (C / S)(1j * omega)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_frequencies_give_correct_values",
+      "test_dynamic_controller_values",
+      "test_first_order_plant_proportional_controller_values",
+      "test_gang_of_four_identities",
+      "test_hz_does_not_change_explicit_frequencies"
+     ],
+     "old/2": [
+      "test_dynamic_controller_values",
+      "test_first_order_values",
+      "test_sensitivity_identities",
+      "test_state_space_inputs"
+     ],
+     "new/1": [
+      "test_automatic_frequencies_values",
+      "test_extreme_frequencies_with_integrator[1e-12]",
+      "test_first_order_plant_proportional_controller",
+      "test_hz_automatic_limits_are_full_decades_in_hz",
+      "test_hz_does_not_change_units_of_explicit_omega"
+     ],
+     "new/2": [
+      "test_change_of_time_units[10000000000.0]",
+      "test_change_of_time_units[1e-10]",
+      "test_change_of_units_of_process_output[1000000000000.0]",
+      "test_change_of_units_of_process_output[1e-12]",
+      "test_dynamic_controller_values"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2252,
+    "before": [
+     "data[0, 1, :] = resp_PS"
+    ],
+    "after": [
+     "data[0, 2, :] = resp_PS"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_frequencies_give_correct_values",
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_dynamic_controller_values",
+      "test_explicit_frequencies_are_used"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades_in_hz",
+      "test_dynamic_controller_values",
+      "test_explicit_omega_is_used",
+      "test_first_order_values",
+      "test_omega_limits_and_num"
+     ],
+     "new/1": [
+      "test_automatic_frequencies_values",
+      "test_extreme_frequencies_with_integrator[1000000000000.0]",
+      "test_extreme_frequencies_with_integrator[1e-12]",
+      "test_first_order_plant_proportional_controller",
+      "test_hz_automatic_limits_are_full_decades_in_hz"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_change_of_time_units[10000000000.0]",
+      "test_change_of_time_units[1e-10]",
+      "test_change_of_units_of_process_output[1000000000000.0]"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "control.freqplot.nyquist_plot",
+  "sets": {
+   "old/1": {
+    "pass": 35,
+    "of": 39,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 23,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 5,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 15,
+    "of": 30,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1810,
+    "before": [
+     "max_curve_offset = config._get_param('nyquist', 'max_curve_offset', kwargs, _nyquist_defaults, pop=True)"
+    ],
+    "after": [
+     "max_curve_offset = config._get_param('nyquist', 'max_curve_offset', kwargs, _nyquist_defaults, pop=False)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_large_curve_is_restricted_and_split"
+     ],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 1830,
+    "before": [
+     "if allow_false and style is False or (isinstance(style, list) and len(style) == 2):"
+    ],
+    "after": [
+     "if allow_false and style is False or (isinstance(style, list) and len(style) != 2):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_axes_and_figure",
+      "test_contour_is_imaginary_axis",
+      "test_curve_magnitude_is_restricted[20]",
+      "test_curve_magnitude_is_restricted[5]",
+      "test_custom_labels_in_legend"
+     ],
+     "old/2": [
+      "test_counts_for_list_of_systems",
+      "test_discrete_time_contour_on_unit_circle",
+      "test_indent_direction_none",
+      "test_indentation_direction_and_radius[left--1]",
+      "test_indentation_direction_and_radius[right-1]"
+     ],
+     "new/1": [
+      "test_encirclement_count_changes_with_gain",
+      "test_lines_shape_list_of_systems",
+      "test_lines_shape_single_system",
+      "test_plot_uses_given_axes",
+      "test_return_contour_is_imaginary_axis_without_axis_poles"
+     ],
+     "new/2": [
+      "test_contour_without_axis_poles_is_imaginary_axis",
+      "test_encirclement_count[1-0]",
+      "test_encirclement_count[100-2]",
+      "test_encirclement_count_very_large_gain",
+      "test_given_axes_are_used"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1940,
+    "before": [
+     "resp[rescale_idx] = max_curve_magnitude * unit_vectors"
+    ],
+    "after": [
+     "resp[rescale_idx] = max_curve_magnitude / unit_vectors"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2037,
+    "before": [
+     "pos_y = 1 / ms * sin"
+    ],
+    "after": [
+     "pos_y = 2 / ms * sin"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 35
+ },
+ {
+  "function": "control.freqplot.singular_values_plot",
+  "sets": {
+   "old/1": {
+    "pass": 27,
+    "of": 28,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 26,
+    "of": 37,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 38,
+    "of": 39,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 25,
+    "of": 27,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 2547,
+    "before": [
+     "if omega_limits is not None and (len(omega_limits) != 2 or omega_limits[1] <= omega_limits[0]):"
+    ],
+    "after": [
+     "if omega_limits is not None and (len(omega_limits) != 2 or omega_limits[1] <= omega_limits[1]):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2562,
+    "before": [
+     "if any([not np.allclose(np.imag(response.frdata[:, 0, :]), 0) for response in responses]):"
+    ],
+    "after": [
+     "if any([not np.allclose(np.imag(response.frdata[:, 1, :]), 0) for response in responses]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Hz_converts_frequency_axis_only",
+      "test_color_keyword",
+      "test_dB_scales_amplitude",
+      "test_default_title_contains_system_name",
+      "test_draws_on_given_axes"
+     ],
+     "old/2": [
+      "test_current_single_axes_is_used",
+      "test_default_title_contains_system_names",
+      "test_explicit_ax",
+      "test_format_string",
+      "test_grid[False]"
+     ],
+     "new/1": [
+      "test_Hz",
+      "test_color_keyword",
+      "test_current_single_axes_is_used",
+      "test_custom_labels",
+      "test_dB"
+     ],
+     "new/2": [
+      "test_color_and_line_keywords",
+      "test_db",
+      "test_format_string",
+      "test_given_axes_used",
+      "test_hz_converts_frequency_axis_only"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 2571,
+    "before": [
+     "if plot is False:"
+    ],
+    "after": [
+     "if not plot is False:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Hz_converts_frequency_axis_only",
+      "test_color_keyword",
+      "test_dB_scales_amplitude",
+      "test_default_title_contains_system_name",
+      "test_draws_on_given_axes"
+     ],
+     "old/2": [
+      "test_color_keyword",
+      "test_current_single_axes_is_used",
+      "test_default_title_contains_system_names",
+      "test_explicit_ax",
+      "test_format_string"
+     ],
+     "new/1": [
+      "test_Hz",
+      "test_color_keyword",
+      "test_current_single_axes_is_used",
+      "test_custom_labels",
+      "test_dB"
+     ],
+     "new/2": [
+      "test_color_and_line_keywords",
+      "test_db",
+      "test_format_string",
+      "test_given_axes_used",
+      "test_hz_converts_frequency_axis_only"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2578,
+    "before": [
+     "fig, ax_sigma = _process_ax_keyword(ax, shape=(1, 1), squeeze=True, rcParams=rcParams)"
+    ],
+    "after": [
+     "fig, ax_sigma = _process_ax_keyword(ax, shape=(1, 2), squeeze=True, rcParams=rcParams)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_Hz_converts_frequency_axis_only",
+      "test_color_keyword",
+      "test_dB_scales_amplitude",
+      "test_default_title_contains_system_name",
+      "test_draws_on_given_axes"
+     ],
+     "old/2": [
+      "test_color_keyword",
+      "test_current_single_axes_is_used",
+      "test_default_title_contains_system_names",
+      "test_explicit_ax",
+      "test_format_string"
+     ],
+     "new/1": [
+      "test_Hz",
+      "test_color_keyword",
+      "test_current_single_axes_is_used",
+      "test_custom_labels",
+      "test_dB"
+     ],
+     "new/2": [
+      "test_color_and_line_keywords",
+      "test_db",
+      "test_format_string",
+      "test_given_axes_used",
+      "test_hz_converts_frequency_axis_only"
+     ]
+    }
+   }
+  ],
+  "pass": 38
+ },
+ {
+  "function": "control.freqplot.singular_values_response",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 20,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 2381,
+    "before": [
+     "syslist = sysdata if isinstance(sysdata, (list, tuple)) else [sysdata]"
+    ],
+    "after": [
+     "syslist = sysdata if not isinstance(sysdata, (list, tuple)) else [sysdata]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_number_of_samples",
+      "test_discrete_time_system",
+      "test_documentation_example"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_complex_frequency_response_matrix",
+      "test_default_number_of_samples",
+      "test_diagonal_static_gain"
+     ],
+     "new/1": [
+      "test_automatic_limits_in_hz_are_full_decades",
+      "test_documentation_example",
+      "test_list_of_systems",
+      "test_omega_limits_and_omega_num",
+      "test_second_call_after_changing_default_sample_count"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_diagonal_mimo_state_space",
+      "test_documentation_example",
+      "test_explicit_omega_is_used"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2397,
+    "before": [
+     "sigma_fresp = sigma.reshape(sigma.shape[0], 1, sigma.shape[1])"
+    ],
+    "after": [
+     "sigma_fresp = sigma.reshape(sigma.shape[0], 1, sigma.shape[2])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_number_of_samples",
+      "test_discrete_time_system",
+      "test_documentation_example"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_complex_frequency_response_matrix",
+      "test_default_number_of_samples",
+      "test_diagonal_static_gain"
+     ],
+     "new/1": [
+      "test_automatic_limits_in_hz_are_full_decades",
+      "test_documentation_example",
+      "test_list_of_systems",
+      "test_omega_limits_and_omega_num",
+      "test_second_call_after_changing_default_sample_count"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_diagonal_mimo_state_space",
+      "test_documentation_example",
+      "test_explicit_omega_is_used"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2404,
+    "before": [
+     "svd_responses.append(FrequencyResponseData(sigma_fresp, response.omega, _return_singvals=True, outputs=[f'$\\\\sigma_{{{k + 1}}}$' for k in range(sigma.shape[0])], inputs='inputs', dt=response.dt, plot_phase=False, sysname=response.sysname, plot_type='svplot', title=f'Singular values for {response.sysname}'))"
+    ],
+    "after": [
+     "svd_responses.append(FrequencyResponseData(sigma_fresp, response.omega, _return_singvals=True, outputs=[f'$\\\\sigma_{{{k + 1}}}$' for k in range(sigma.shape[0])], inputs='inputs', dt=response.dt, plot_phase=True, sysname=response.sysname, plot_type='svplot', title=f'Singular values for {response.sysname}'))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 2408,
+    "before": [
+     "if isinstance(sysdata, (list, tuple)):"
+    ],
+    "after": [
+     "if not isinstance(sysdata, (list, tuple)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_number_of_samples",
+      "test_discrete_time_system",
+      "test_documentation_example"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_complex_frequency_response_matrix",
+      "test_default_number_of_samples",
+      "test_diagonal_static_gain"
+     ],
+     "new/1": [
+      "test_automatic_limits_in_hz_are_full_decades",
+      "test_documentation_example",
+      "test_list_of_systems",
+      "test_omega_limits_and_omega_num",
+      "test_second_call_after_changing_default_sample_count"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_diagonal_mimo_state_space",
+      "test_documentation_example",
+      "test_explicit_omega_is_used"
+     ]
+    }
+   }
+  ],
+  "pass": 20
+ },
+ {
+  "function": "control.lti.LTI.damp",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 11,
+    "of": 11,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 99,
+    "before": [
+     "if self.isdtime(strict=True):"
+    ],
+    "after": [
+     "if not self.isdtime(strict=True):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_damp_real_and_complex_poles_stay_paired",
+      "test_damp_stable_real_pole",
+      "test_damp_state_space_companion",
+      "test_damp_state_space_diagonal",
+      "test_damp_undamped_pair"
+     ],
+     "old/2": [
+      "test_distinct_real_poles",
+      "test_first_order_system",
+      "test_mimo_state_space_reports_each_pole",
+      "test_recovers_canonical_parameters[0.01-0.1]",
+      "test_recovers_canonical_parameters[1000.0-0.9]"
+     ],
+     "new/1": [
+      "test_distinct_real_stable_poles",
+      "test_mixed_real_and_complex_poles",
+      "test_repeated_call_gives_same_result",
+      "test_undamped_poles",
+      "test_underdamped_transfer_function"
+     ],
+     "new/2": [
+      "test_first_order_stable_pole",
+      "test_first_order_unstable_pole_has_negative_damping",
+      "test_mimo_state_space",
+      "test_mixed_real_and_complex_state_space",
+      "test_overdamped_second_order_keeps_outputs_aligned"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 99,
+    "before": [
+     "if self.isdtime(strict=True):"
+    ],
+    "after": [
+     "if self.isdtime(strict=False):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 100,
+    "before": [
+     "splane_poles = np.log(poles.astype(complex)) / self.dt"
+    ],
+    "after": [
+     "splane_poles = np.log(poles.astype(complex)) * self.dt"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 104,
+    "before": [
+     "zeta = -real(splane_poles) / wn"
+    ],
+    "after": [
+     "zeta = -real(splane_poles) * wn"
+    ],
+    "caught": {
+     "old/1": [
+      "test_damp_real_and_complex_poles_stay_paired",
+      "test_damp_stable_real_pole",
+      "test_damp_state_space_companion",
+      "test_damp_state_space_diagonal",
+      "test_damp_underdamped_pair"
+     ],
+     "old/2": [
+      "test_distinct_real_poles",
+      "test_first_order_system",
+      "test_mimo_state_space_reports_each_pole",
+      "test_recovers_canonical_parameters[0.01-0.1]",
+      "test_recovers_canonical_parameters[1000.0-0.9]"
+     ],
+     "new/1": [
+      "test_distinct_real_stable_poles",
+      "test_mixed_real_and_complex_poles",
+      "test_repeated_call_gives_same_result",
+      "test_underdamped_transfer_function",
+      "test_unstable_complex_poles_have_negative_damping"
+     ],
+     "new/2": [
+      "test_first_order_stable_pole",
+      "test_first_order_unstable_pole_has_negative_damping",
+      "test_mimo_state_space",
+      "test_mixed_real_and_complex_state_space",
+      "test_overdamped_second_order_keeps_outputs_aligned"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "control.lti.frequency_response",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 24,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 25,
+    "of": 25,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 29,
+    "of": 30,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 621,
+    "before": [
+     "if isinstance(sys_, FrequencyResponseData) and sys_._ifunc is None and (not omega_range_given):"
+    ],
+    "after": [
+     "if not (isinstance(sys_, FrequencyResponseData) and sys_._ifunc is None and (not omega_range_given)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_omega_num_from_config",
+      "test_discrete_time_unit_circle",
+      "test_limits_and_num_ignored_when_omega_given"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_number_of_samples",
+      "test_discrete_time_evaluated_on_unit_circle",
+      "test_hz_does_not_change_units_of_given_omega"
+     ],
+     "new/1": [
+      "test_automatic_frequencies_match_formula",
+      "test_discrete_time_unit_circle",
+      "test_extreme_gain_state_space[1000000000000.0]",
+      "test_extreme_gain_state_space[1e-12]",
+      "test_extreme_gain_transfer_function[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_discrete_time_on_unit_circle",
+      "test_extreme_gain_state_space[1000000000000.0]",
+      "test_extreme_gain_state_space[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 629,
+    "before": [
+     "nyquistfrq = math.pi / sys_.dt"
+    ],
+    "after": [
+     "nyquistfrq = math.pi * sys_.dt"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 632,
+    "before": [
+     "omega_sys = omega_sys[omega_sys < nyquistfrq]"
+    ],
+    "after": [
+     "omega_sys = omega_sys[omega_sys <= nyquistfrq]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 637,
+    "before": [
+     "if isinstance(sysdata, (list, tuple)):"
+    ],
+    "after": [
+     "if not isinstance(sysdata, (list, tuple)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_omega_num_from_config",
+      "test_discrete_time_unit_circle",
+      "test_limits_and_num_ignored_when_omega_given"
+     ],
+     "old/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_default_number_of_samples",
+      "test_discrete_time_evaluated_on_unit_circle",
+      "test_hz_does_not_change_units_of_given_omega"
+     ],
+     "new/1": [
+      "test_automatic_frequencies_match_formula",
+      "test_discrete_time_unit_circle",
+      "test_extreme_gain_state_space[1000000000000.0]",
+      "test_extreme_gain_state_space[1e-12]",
+      "test_extreme_gain_transfer_function[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_automatic_limits_are_full_decades[False-1.0]",
+      "test_automatic_limits_are_full_decades[True-6.283185307179586]",
+      "test_discrete_time_on_unit_circle",
+      "test_extreme_gain_state_space[1000000000000.0]",
+      "test_extreme_gain_state_space[1e-12]"
+     ]
+    }
+   }
+  ],
+  "pass": 32
+ },
+ {
+  "function": "control.mateqn.dare",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 26,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 26,
+    "of": 28,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 27,
+    "of": 27,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 693,
+    "before": [
+     "if S is not None:"
+    ],
+    "after": [
+     "if not S is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decoupled_two_state_system[None]",
+      "test_decoupled_two_state_system[scipy]",
+      "test_matrix_equation_gain_and_eigenvalues[None-False-False]",
+      "test_matrix_equation_gain_and_eigenvalues[None-True-False]",
+      "test_matrix_equation_gain_and_eigenvalues[scipy-False-False]"
+     ],
+     "old/2": [
+      "test_complex_closed_loop_eigenvalues[None]",
+      "test_complex_closed_loop_eigenvalues[scipy]",
+      "test_decoupled_two_state[None]",
+      "test_decoupled_two_state[scipy]",
+      "test_matrix_standard_equation[None]"
+     ],
+     "new/1": [
+      "test_decoupled_two_state[None]",
+      "test_decoupled_two_state[scipy]"
+     ],
+     "new/2": [
+      "test_coupled_system_satisfies_equation[None]",
+      "test_coupled_system_satisfies_equation[scipy]",
+      "test_decoupled_matrix_system[None]",
+      "test_decoupled_matrix_system[scipy]",
+      "test_r_none_is_identity"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 698,
+    "before": [
+     "if not stabilizing:"
+    ],
+    "after": [
+     "if not not stabilizing:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decoupled_two_state_system[None]",
+      "test_decoupled_two_state_system[scipy]",
+      "test_matrix_equation_gain_and_eigenvalues[None-False-False]",
+      "test_matrix_equation_gain_and_eigenvalues[None-False-True]",
+      "test_matrix_equation_gain_and_eigenvalues[None-True-False]"
+     ],
+     "old/2": [
+      "test_complex_closed_loop_eigenvalues[None]",
+      "test_complex_closed_loop_eigenvalues[scipy]",
+      "test_decoupled_two_state[None]",
+      "test_decoupled_two_state[scipy]",
+      "test_matrix_generalized_equation[None]"
+     ],
+     "new/1": [
+      "test_R_none_is_identity[None]",
+      "test_R_none_is_identity[scipy]",
+      "test_S_and_E[None]",
+      "test_S_and_E[scipy]",
+      "test_cost_units_scale_solution[100000000000.0-None]"
+     ],
+     "new/2": [
+      "test_coupled_system_satisfies_equation[None]",
+      "test_coupled_system_satisfies_equation[scipy]",
+      "test_cross_term_scalar[None]",
+      "test_cross_term_scalar[scipy]",
+      "test_decoupled_matrix_system[None]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 722,
+    "before": [
+     "E = np.eye(A.shape[0]) if E is None else np.array(E, ndmin=2)"
+    ],
+    "after": [
+     "E = np.eye(A.shape[1]) if E is None else np.array(E, ndmin=2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 734,
+    "before": [
+     "L = np.array([(alfar[i] + alfai[i] * 1j) / beta[i] for i in range(n)])"
+    ],
+    "after": [
+     "L = np.array([(alfar[i] - alfai[i] * 1j) / beta[i] for i in range(n)])"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 27
+ },
+ {
+  "function": "control.modelsimp.markov",
+  "sets": {
+   "old/1": {
+    "pass": 16,
+    "of": 17,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 21,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 20,
+    "of": 21,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 23,
+    "of": 24,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 623,
+    "before": [
+     "if not np.allclose(np.diff(data.time), dt):"
+    ],
+    "after": [
+     "if not not np.allclose(np.diff(data.time), dt):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_time_response_data_default_dt_from_time_vector[0.5]",
+      "test_time_response_data_default_dt_from_time_vector[1.0]",
+      "test_time_response_data_ignores_transpose"
+     ],
+     "old/2": [
+      "test_time_response_data_ignores_transpose",
+      "test_time_response_data_m_keyword_and_unit_step",
+      "test_time_response_data_uses_data_time_step"
+     ],
+     "new/1": [
+      "test_time_response_data_second_call_with_dt_true",
+      "test_time_response_data_uses_its_time_step"
+     ],
+     "new/2": [
+      "test_time_response_data_default_dt",
+      "test_time_response_data_keyword_m"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 637,
+    "before": [
+     "Ymat = np.array(args[0], ndmin=2)"
+    ],
+    "after": [
+     "Ymat = np.array(args[1], ndmin=2)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_m_is_length_of_1d_input",
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_dt_true_does_not_scale",
+      "test_extra_parameters_are_zero"
+     ],
+     "old/2": [
+      "test_2d_single_channel_input",
+      "test_default_m_is_length_of_u",
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_dt_true_does_not_scale"
+     ],
+     "new/1": [
+      "test_2d_row_arrays",
+      "test_default_m_is_length_of_1d_input",
+      "test_dt_scales_to_unit_area_impulse_response",
+      "test_dt_true_does_not_scale",
+      "test_m_as_keyword"
+     ],
+     "new/2": [
+      "test_default_m_is_len_u",
+      "test_dt_float_scales_to_unit_area_impulse",
+      "test_dt_true_does_not_scale",
+      "test_least_squares_uses_all_equations",
+      "test_second_call_with_new_dt"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 642,
+    "before": [
+     "if len(args) == 3:"
+    ],
+    "after": [
+     "if len(args) == 4:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_dt_true_does_not_scale",
+      "test_extra_parameters_are_zero",
+      "test_hand_computed_data"
+     ],
+     "old/2": [
+      "test_2d_single_channel_input",
+      "test_documented_example_returns_three_parameters",
+      "test_dt_scales_to_unit_area_impulse_response[0.5]",
+      "test_dt_scales_to_unit_area_impulse_response[2.0]",
+      "test_dt_true_does_not_scale"
+     ],
+     "new/1": [
+      "test_2d_row_arrays",
+      "test_dt_scales_to_unit_area_impulse_response",
+      "test_dt_true_does_not_scale",
+      "test_overdetermined_data_is_solved_by_least_squares",
+      "test_recovers_fir_parameters"
+     ],
+     "new/2": [
+      "test_dt_float_scales_to_unit_area_impulse",
+      "test_dt_true_does_not_scale",
+      "test_least_squares_uses_all_equations",
+      "test_second_call_with_new_dt",
+      "test_second_call_with_new_m"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 721,
+    "before": [
+     "if q == 1 and p == 1:"
+    ],
+    "after": [
+     "if q == 1 or p == 1:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 23
+ },
+ {
+  "function": "control.nichols.n_circles",
+  "sets": {
+   "old/1": {
+    "pass": 32,
+    "of": 32,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 412,
+    "before": [
+     "mags = np.linspace(10 ** (mag_min / 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "after": [
+     "mags = np.linspace(11 ** (mag_min / 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_magnitude_range",
+      "test_very_small_magnitudes"
+     ],
+     "new/2": [
+      "test_second_call_with_changed_magnitude_range",
+      "test_very_small_magnitudes"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 412,
+    "before": [
+     "mags = np.linspace(10 ** (mag_min / 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "after": [
+     "mags = np.linspace(10 ** (mag_min * 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_custom_magnitude_range_keeps_constant_phase[3.0-30.0]",
+      "test_minus_180_degrees_lies_on_real_axis_between_minus_1_and_0",
+      "test_minus_90_degrees_is_lower_half_of_circle"
+     ],
+     "old/2": [
+      "test_minus_180_degrees_is_on_negative_real_axis",
+      "test_minus_90_degrees_is_lower_semicircle"
+     ],
+     "new/1": [
+      "test_multiple_phases_are_all_represented",
+      "test_points_have_requested_closed_loop_phase[-150.0]",
+      "test_points_have_requested_closed_loop_phase[-30.0]",
+      "test_points_have_requested_closed_loop_phase[-90.0]",
+      "test_points_have_requested_closed_loop_phase[10.0]"
+     ],
+     "new/2": [
+      "test_every_point_has_requested_closed_loop_phase[-10.0]",
+      "test_every_point_has_requested_closed_loop_phase[-150.0]",
+      "test_every_point_has_requested_closed_loop_phase[-179.0]",
+      "test_every_point_has_requested_closed_loop_phase[-45.0]",
+      "test_every_point_has_requested_closed_loop_phase[-90.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 412,
+    "before": [
+     "mags = np.linspace(10 ** (mag_min / 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "after": [
+     "mags = np.linspace(10 ** (mag_min / 21.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_magnitude_range",
+      "test_very_small_magnitudes"
+     ],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 412,
+    "before": [
+     "mags = np.linspace(10 ** (mag_min / 20.0), 10 ** (mag_max / 20.0), 2000)"
+    ],
+    "after": [
+     "mags = np.linspace(10 ** (mag_min / 20.0), 11 ** (mag_max / 20.0), 2000)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_changing_magnitude_range",
+      "test_very_small_magnitudes"
+     ],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 32
+ },
+ {
+  "function": "control.nichols.nichols_grid",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 1,
+    "of": 18,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 1,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 252,
+    "before": [
+     "spacing = np.clip(round(phase_span / 8 / 45) * 45, 45, 180)"
+    ],
+    "after": [
+     "spacing = np.clip(round(phase_span / 9 / 45) * 45, 45, 180)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 289,
+    "before": [
+     "cl_phase_lines.extend(ax.plot(n_phase + phase_offset, n_mag, color='lightgray', linestyle=line_style, zorder=0))"
+    ],
+    "after": [
+     "cl_phase_lines.extend(ax.plot(n_phase - phase_offset, n_mag, color='lightgray', linestyle=line_style, zorder=0))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 301,
+    "before": [
+     "if label_cl_phases:"
+    ],
+    "after": [
+     "if not label_cl_phases:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_grid_contours_are_constant"
+     ],
+     "old/2": [
+      "test_default_grid_contains_valid_contours"
+     ],
+     "new/1": [
+      "test_default_grid_returns_matching_lists"
+     ],
+     "new/2": [
+      "test_phase_labels_can_be_turned_off",
+      "test_phase_labels_correspond_to_lines",
+      "test_returns_four_lists_of_matching_artists"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 305,
+    "before": [
+     "if p > -175:"
+    ],
+    "after": [
+     "if p > -176:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 11
+ },
+ {
+  "function": "control.nichols.nichols_plot",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 26,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 24,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 19,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 93,
+    "before": [
+     "rcParams = config._get_param('ctrlplot', 'rcParams', kwargs, pop=True)"
+    ],
+    "after": [
+     "rcParams = config._get_param('ctrlplot', 'rcParams', kwargs, pop=False)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 105,
+    "before": [
+     "if any([resp.ninputs > 1 or resp.noutputs > 1 for resp in data]):"
+    ],
+    "after": [
+     "if not any([resp.ninputs > 1 or resp.noutputs > 1 for resp in data]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_current_single_axes_is_reused",
+      "test_custom_title",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_grid_config_default",
+      "test_grid_default_is_true_and_can_be_disabled"
+     ],
+     "old/2": [
+      "test_custom_title",
+      "test_default_frequency_range_points_lie_on_response",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_draws_on_given_axes",
+      "test_format_string_applies_to_all_lines"
+     ],
+     "new/1": [
+      "test_custom_title",
+      "test_default_title_contains_system_name",
+      "test_extreme_gain[1000000000000.0]",
+      "test_extreme_gain[1e-12]",
+      "test_format_string_and_line_keywords"
+     ],
+     "new/2": [
+      "test_custom_labels",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_explicit_ax_is_used",
+      "test_extreme_gain[1000000000000.0-240.0]",
+      "test_extreme_gain[1e-12--240.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 105,
+    "before": [
+     "if any([resp.ninputs > 1 or resp.noutputs > 1 for resp in data]):"
+    ],
+    "after": [
+     "if any([resp.ninputs >= 1 or resp.noutputs > 1 for resp in data]):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_current_single_axes_is_reused",
+      "test_custom_title",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_grid_config_default",
+      "test_grid_default_is_true_and_can_be_disabled"
+     ],
+     "old/2": [
+      "test_custom_title",
+      "test_default_frequency_range_points_lie_on_response",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_draws_on_given_axes",
+      "test_format_string_applies_to_all_lines"
+     ],
+     "new/1": [
+      "test_custom_title",
+      "test_default_title_contains_system_name",
+      "test_extreme_gain[1000000000000.0]",
+      "test_extreme_gain[1e-12]",
+      "test_format_string_and_line_keywords"
+     ],
+     "new/2": [
+      "test_custom_labels",
+      "test_default_title_has_plot_type_and_system_name",
+      "test_explicit_ax_is_used",
+      "test_extreme_gain[1000000000000.0-240.0]",
+      "test_extreme_gain[1e-12--240.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 149,
+    "before": [
+     "if show_legend == True or (show_legend != False and len(labels) > 1):"
+    ],
+    "after": [
+     "if show_legend == False or (show_legend != False and len(labels) > 1):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_legend_forced_for_single_response[kwargs0]",
+      "test_legend_forced_for_single_response[kwargs1]",
+      "test_legend_suppressed[kwargs0]",
+      "test_legend_suppressed[kwargs1]"
+     ],
+     "old/2": [
+      "test_legend_loc_false_suppresses_legend",
+      "test_legend_loc_shows_legend_for_single_response",
+      "test_show_legend_false_hides_legend",
+      "test_show_legend_true_forces_legend"
+     ],
+     "new/1": [
+      "test_show_legend_forces_legend_on_and_off"
+     ],
+     "new/2": [
+      "test_legend_loc_false_suppresses_legend",
+      "test_show_legend_forces_and_hides"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "control.nlsys.InterconnectedSystem.unused_signals",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 8,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 9,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1110,
+    "before": [
+     "used_sysinp_via_inp = np.nonzero(self.input_map)[0]"
+    ],
+    "after": [
+     "used_sysinp_via_inp = np.nonzero(self.input_map)[1]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_second_call_after_set_input_map"
+     ],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1120,
+    "before": [
+     "unused_sysinp = sorted(set(range(nsubsysinp)) - used_sysinp)"
+    ],
+    "after": [
+     "unused_sysinp = sorted(set(range(nsubsysinp)) + used_sysinp)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_everything_used",
+      "test_feedback_connection",
+      "test_nothing_connected",
+      "test_output_fanned_out_is_used_once",
+      "test_partially_connected_system"
+     ],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1131,
+    "before": [
+     "return ({inputs[i][:2]: inputs[i][2] for i in unused_sysinp}, {outputs[i][:2]: outputs[i][2] for i in unused_sysout})"
+    ],
+    "after": [
+     "return ({inputs[i][:3]: inputs[i][2] for i in unused_sysinp}, {outputs[i][:2]: outputs[i][2] for i in unused_sysout})"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_feedback_connection",
+      "test_nothing_connected",
+      "test_output_fanned_out_is_used_once",
+      "test_partially_connected_system",
+      "test_repeated_call_is_unchanged"
+     ],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1131,
+    "before": [
+     "return ({inputs[i][:2]: inputs[i][2] for i in unused_sysinp}, {outputs[i][:2]: outputs[i][2] for i in unused_sysout})"
+    ],
+    "after": [
+     "return ({inputs[i][:2]: inputs[i][3] for i in unused_sysinp}, {outputs[i][:2]: outputs[i][2] for i in unused_sysout})"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [
+      "test_feedback_connection",
+      "test_nothing_connected",
+      "test_output_fanned_out_is_used_once",
+      "test_partially_connected_system",
+      "test_repeated_call_is_unchanged"
+     ],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 9
+ },
+ {
+  "function": "control.nlsys.NonlinearIOSystem.feedback",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 495,
+    "before": [
+     "if self.noutputs != other.ninputs or other.noutputs != self.ninputs:"
+    ],
+    "after": [
+     "if not (self.noutputs != other.ninputs or other.noutputs != self.ninputs):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_negative_feedback_path",
+      "test_dynamic_system_in_positive_feedback_path",
+      "test_forward_system_with_direct_feedthrough"
+     ],
+     "old/2": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_feedback_system_poles_and_dc_gain",
+      "test_individual_system_params_used_by_default",
+      "test_nonlinear_forward_and_feedback_functions"
+     ],
+     "new/1": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_feedback_path[-1--6.25]",
+      "test_dynamic_system_in_feedback_path[1-10.25]",
+      "test_feedback_params_override_subsystem_defaults"
+     ],
+     "new/2": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_feedback_path",
+      "test_feedback_params_override_system_defaults",
+      "test_result_is_nonlinear_system_with_same_dimensions"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 495,
+    "before": [
+     "if self.noutputs != other.ninputs or other.noutputs != self.ninputs:"
+    ],
+    "after": [
+     "if self.noutputs != other.ninputs or other.noutputs == self.ninputs:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_negative_feedback_path",
+      "test_dynamic_system_in_positive_feedback_path",
+      "test_forward_system_with_direct_feedthrough"
+     ],
+     "old/2": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_feedback_system_poles_and_dc_gain",
+      "test_individual_system_params_used_by_default",
+      "test_nonlinear_forward_and_feedback_functions"
+     ],
+     "new/1": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_feedback_path[-1--6.25]",
+      "test_dynamic_system_in_feedback_path[1-10.25]",
+      "test_feedback_params_override_subsystem_defaults"
+     ],
+     "new/2": [
+      "test_default_is_unity_negative_feedback",
+      "test_discrete_time_feedback",
+      "test_dynamic_system_in_feedback_path",
+      "test_feedback_params_override_system_defaults",
+      "test_result_is_nonlinear_system_with_same_dimensions"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 503,
+    "before": [
+     "outlist = [(0, i) for i in range(self.noutputs)]"
+    ],
+    "after": [
+     "outlist = [(1, i) for i in range(self.noutputs)]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mimo_static_nonlinear_feedback",
+      "test_non_square_interconnection"
+     ],
+     "old/2": [
+      "test_dynamic_feedback_system_poles_and_dc_gain",
+      "test_nonlinear_forward_and_feedback_functions",
+      "test_nonsquare_mimo_feedback",
+      "test_sign_is_gain_in_feedback_path[-1--25.0]",
+      "test_sign_is_gain_in_feedback_path[0--1.0]"
+     ],
+     "new/1": [
+      "test_dynamic_system_in_feedback_path[-1--6.25]",
+      "test_dynamic_system_in_feedback_path[1-10.25]",
+      "test_mimo_cross_coupled_feedback",
+      "test_positive_feedback_with_scalar_gain",
+      "test_static_nonlinear_system_in_feedback_path"
+     ],
+     "new/2": [
+      "test_dynamic_system_in_feedback_path",
+      "test_scalar_gain_and_sign[-1--41.0]",
+      "test_scalar_gain_and_sign[-2.5--131.0]",
+      "test_scalar_gain_and_sign[0.5-49.0]",
+      "test_scalar_gain_and_sign[1-79.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 513,
+    "before": [
+     "newsys.set_connect_map(np.block([[np.zeros((self.ninputs, self.noutputs)), sign * np.eye(self.ninputs, other.noutputs)], [np.eye(other.ninputs, self.noutputs), np.zeros((other.ninputs, other.noutputs))]]))"
+    ],
+    "after": [
+     "newsys.set_connect_map(np.block([[np.zeros((self.ninputs, self.noutputs)), sign / np.eye(self.ninputs, other.noutputs)], [np.eye(other.ninputs, self.noutputs), np.zeros((other.ninputs, other.noutputs))]]))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mimo_static_nonlinear_feedback"
+     ],
+     "old/2": [
+      "test_nonsquare_mimo_feedback"
+     ],
+     "new/1": [
+      "test_mimo_cross_coupled_feedback"
+     ],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 17
+ },
+ {
+  "function": "control.nlsys.input_output_response",
+  "sets": {
+   "old/1": {
+    "pass": 32,
+    "of": 34,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 24,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 25,
+    "of": 27,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 31,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1668,
+    "before": [
+     "elif u.ndim == 1 and u.shape[0] == T.shape[0] or (u.ndim == 2 and u.shape[1] == T.shape[0]):"
+    ],
+    "after": [
+     "elif u.ndim == 1 and u.shape[0] == T.shape[0] or (u.ndim == 3 and u.shape[1] == T.shape[0]):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1710,
+    "before": [
+     "if sys.outfcn is None:"
+    ],
+    "after": [
+     "if not sys.outfcn is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1713,
+    "before": [
+     "noutputs = np.shape(sys._out(T[0], X0, U[:, 0]))[0]"
+    ],
+    "after": [
+     "noutputs = np.shape(sys._out(T[1], X0, U[:, 0]))[0]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1715,
+    "before": [
+     "if sys.noutputs is not None and sys.noutputs != noutputs:"
+    ],
+    "after": [
+     "if not (sys.noutputs is not None and sys.noutputs != noutputs):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_initial_state_is_zero",
+      "test_default_input_is_zero",
+      "test_discrete_time_response",
+      "test_discrete_time_step_mismatch_raises",
+      "test_evaluation_times[evaluation_times]"
+     ],
+     "old/2": [
+      "test_continuous_step_response_matches_analytic_solution",
+      "test_default_input_and_initial_state_are_zero",
+      "test_discrete_recursion",
+      "test_evaluation_times",
+      "test_ignore_errors_reports_failure"
+     ],
+     "new/1": [
+      "test_discrete_scaled_values[1000000000000.0]",
+      "test_discrete_scaled_values[1e-12]",
+      "test_discrete_time",
+      "test_evaluation_times[evaluation_times]",
+      "test_evaluation_times[t_eval]"
+     ],
+     "new/2": [
+      "test_argument_aliases",
+      "test_continuous_scaled_amplitude[1000000000000.0]",
+      "test_continuous_scaled_amplitude[1e-12]",
+      "test_continuous_scaled_time[1000000000000.0]",
+      "test_continuous_scaled_time[1e-12]"
+     ]
+    }
+   }
+  ],
+  "pass": 32
+ },
+ {
+  "function": "control.optimal.OptimalControlProblem.create_mpc_iosystem",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 18,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 9,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 8,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 4,
+    "of": 11,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 915,
+    "before": [
+     "if self.system.dt == 0:"
+    ],
+    "after": [
+     "if self.system.dt == 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_dimensions_with_basis"
+     ],
+     "old/2": [
+      "test_continuous_time_system_is_rejected",
+      "test_controller_is_discrete_time_with_system_timebase",
+      "test_custom_name_and_labels",
+      "test_default_labels",
+      "test_default_name_is_generic"
+     ],
+     "new/1": [
+      "test_continuous_time_not_supported",
+      "test_custom_labels_and_name",
+      "test_default_labels",
+      "test_dimensions[1-2]",
+      "test_dimensions[1-4]"
+     ],
+     "new/2": [
+      "test_custom_name_and_labels",
+      "test_default_signal_labels_and_dimensions",
+      "test_mimo_output",
+      "test_returns_discrete_time_nonlinear_iosystem"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 928,
+    "before": [
+     "self.initial_guess = np.hstack([coeffs[:, 1:], coeffs[:, -1:]]).reshape(-1)"
+    ],
+    "after": [
+     "self.initial_guess = np.hstack([coeffs[:, 1:], coeffs[:, -1:]]).reshape(-2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 937,
+    "before": [
+     "res = self.compute_trajectory(u, print_summary=False)"
+    ],
+    "after": [
+     "res = self.compute_trajectory(u, print_summary=True)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 943,
+    "before": [
+     "if kwargs.get('outputs') is None:"
+    ],
+    "after": [
+     "if not kwargs.get('outputs') is None:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_custom_name_and_labels",
+      "test_default_labels",
+      "test_dimensions",
+      "test_dimensions_when_states_and_inputs_differ"
+     ],
+     "new/1": [
+      "test_custom_labels_and_name",
+      "test_default_labels",
+      "test_dimensions[1-2]",
+      "test_dimensions[1-4]",
+      "test_dimensions[2-3]"
+     ],
+     "new/2": [
+      "test_custom_name_and_labels",
+      "test_default_signal_labels_and_dimensions"
+     ]
+    }
+   }
+  ],
+  "pass": 9
+ },
+ {
+  "function": "control.optimal.disturbance_range_constraint",
+  "sets": {
+   "old/1": {
+    "pass": 1,
+    "of": 5,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 11,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 5,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 2522,
+    "before": [
+     "lb = np.atleast_1d(lb).reshape(-1)"
+    ],
+    "after": [
+     "lb = np.atleast_1d(lb).reshape(-2)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 2524,
+    "before": [
+     "if lb.shape != ub.shape:"
+    ],
+    "after": [
+     "if lb.shape == ub.shape:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_estimated_disturbance_stays_within_bounds"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2529,
+    "before": [
+     "xvec_len = sys.nstates + sys.ninputs + sys.noutputs"
+    ],
+    "after": [
+     "xvec_len = sys.nstates + sys.ninputs - sys.noutputs"
+    ],
+    "caught": {
+     "old/1": [
+      "test_estimated_disturbance_stays_within_bounds"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2531,
+    "before": [
+     "A[:, sys.nstates + sys.ninputs - ndisturbances:-sys.noutputs] = np.eye(ndisturbances)"
+    ],
+    "after": [
+     "A[:, sys.nstates + sys.ninputs + ndisturbances:-sys.noutputs] = np.eye(ndisturbances)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_estimated_disturbance_stays_within_bounds"
+     ],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 1
+ },
+ {
+  "function": "control.optimal.quadratic_cost",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 2184,
+    "before": [
+     "if R.size == 1:"
+    ],
+    "after": [
+     "if R.size == 2:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 2189,
+    "before": [
+     "if Q is None:"
+    ],
+    "after": [
+     "if not Q is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_array_like_weights_as_lists",
+      "test_discrete_time_system",
+      "test_identity_weights_default_nominals",
+      "test_no_one_half_factor_scalar_system",
+      "test_nominal_values_are_subtracted"
+     ],
+     "old/2": [
+      "test_default_reference_is_origin",
+      "test_different_state_and_input_dimensions",
+      "test_discrete_time_system",
+      "test_nonlinear_io_system",
+      "test_nonsymmetric_Q_follows_formula"
+     ],
+     "new/1": [
+      "test_coupled_weights",
+      "test_diagonal_weights",
+      "test_discrete_time_system",
+      "test_extreme_scales_with_offsets[100000000000.0-7.4e+23]",
+      "test_extreme_scales_with_offsets[1e-11-7.4e-21]"
+     ],
+     "new/2": [
+      "test_diagonal_weights_default_nominal_values",
+      "test_discrete_time_system",
+      "test_extreme_magnitudes_with_nominal_values[1000000000000.0-6.4e+25]",
+      "test_extreme_magnitudes_with_nominal_values[1e-12-6.4e-23]",
+      "test_extreme_signal_magnitudes[1000000000000.0-5e+25]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2190,
+    "before": [
+     "return lambda x, u: ((u - u0) @ R @ (u - u0)).item()"
+    ],
+    "after": [
+     "return lambda x, u: ((u + u0) @ R @ (u - u0)).item()"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 2196,
+    "before": [
+     "return lambda x, u: ((x - x0) @ Q @ (x - x0) + (u - u0) @ R @ (u - u0)).item()"
+    ],
+    "after": [
+     "return lambda x, u: ((x + x0) @ Q @ (x - x0) + (u - u0) @ R @ (u - u0)).item()"
+    ],
+    "caught": {
+     "old/1": [
+      "test_nominal_values_are_subtracted",
+      "test_only_x0_given"
+     ],
+     "old/2": [
+      "test_only_x0_given",
+      "test_repeated_evaluation_does_not_change_inputs"
+     ],
+     "new/1": [
+      "test_extreme_scales_with_offsets[100000000000.0-7.4e+23]",
+      "test_extreme_scales_with_offsets[1e-11-7.4e-21]",
+      "test_nominal_offsets"
+     ],
+     "new/2": [
+      "test_extreme_magnitudes_with_nominal_values[1000000000000.0-6.4e+25]",
+      "test_extreme_magnitudes_with_nominal_values[1e-12-6.4e-23]",
+      "test_nominal_values_and_coupled_weights",
+      "test_second_evaluation_of_same_cost_function"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "control.passivity.solve_passivity_LMI",
+  "sets": {
+   "old/1": {
+    "pass": 11,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 8,
+    "of": 9,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 14,
+    "of": 18,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 13,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 59,
+    "before": [
+     "if cvx is None:"
+    ],
+    "after": [
+     "if not cvx is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_input_index_with_nonzero_output_index",
+      "test_input_index_with_zero_output_index",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ],
+     "old/2": [
+      "test_input_index_of_lead_system",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system",
+      "test_output_index_of_lead_system"
+     ],
+     "new/1": [
+      "test_discrete_time_input_index",
+      "test_discrete_time_output_index",
+      "test_input_index_dc_minimum",
+      "test_input_index_high_frequency_minimum",
+      "test_mimo_input_index"
+     ],
+     "new/2": [
+      "test_input_index_minimum_at_dc",
+      "test_input_index_minimum_at_high_frequency",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 84,
+    "before": [
+     "S = 1.0 / 2.0 * (one + rho * nu) * np.eye(q)"
+    ],
+    "after": [
+     "S = 2.0 / 2.0 * (one + rho * nu) * np.eye(q)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_input_index_with_nonzero_output_index",
+      "test_input_index_with_zero_output_index",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ],
+     "old/2": [
+      "test_input_index_of_lead_system",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system",
+      "test_output_index_of_lead_system"
+     ],
+     "new/1": [
+      "test_discrete_time_input_index",
+      "test_discrete_time_output_index",
+      "test_input_index_dc_minimum",
+      "test_input_index_high_frequency_minimum",
+      "test_mimo_input_index"
+     ],
+     "new/2": [
+      "test_input_index_minimum_at_dc",
+      "test_input_index_minimum_at_high_frequency",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 148,
+    "before": [
+     "if rho is not None and nu is not None:"
+    ],
+    "after": [
+     "if not (rho is not None and nu is not None):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_input_index_with_nonzero_output_index",
+      "test_input_index_with_zero_output_index",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ],
+     "old/2": [
+      "test_input_index_of_lead_system",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system",
+      "test_output_index_of_lead_system"
+     ],
+     "new/1": [
+      "test_discrete_time_input_index",
+      "test_discrete_time_output_index",
+      "test_input_index_dc_minimum",
+      "test_input_index_high_frequency_minimum",
+      "test_mimo_input_index"
+     ],
+     "new/2": [
+      "test_input_index_minimum_at_dc",
+      "test_input_index_minimum_at_high_frequency",
+      "test_mimo_input_index",
+      "test_mimo_output_index",
+      "test_negative_input_index_for_nonpassive_system"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 152,
+    "before": [
+     "elif nu is not None:"
+    ],
+    "after": [
+     "elif not nu is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mimo_output_index",
+      "test_negative_output_index_for_unstable_system",
+      "test_output_index_of_first_order_lag",
+      "test_output_index_with_nonzero_input_index",
+      "test_output_index_with_zero_input_index"
+     ],
+     "old/2": [
+      "test_mimo_output_index",
+      "test_output_index_of_lead_system",
+      "test_output_index_of_strictly_proper_lag"
+     ],
+     "new/1": [
+      "test_discrete_time_output_index",
+      "test_mimo_output_index",
+      "test_output_index_dc_minimum",
+      "test_output_index_extreme_gain[10000000000.0-5e-11]",
+      "test_output_index_high_frequency_minimum"
+     ],
+     "new/2": [
+      "test_mimo_output_index",
+      "test_output_index_minimum_at_dc",
+      "test_output_index_minimum_at_high_frequency",
+      "test_output_index_scales_inversely_with_gain[1000000000000.0-5e-13]",
+      "test_second_call_solving_other_index_on_same_system"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "control.robust.augw",
+  "sets": {
+   "old/1": {
+    "pass": 2,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 5,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 4,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 4,
+    "of": 15,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 308,
+    "before": [
+     "q[niw1 + niw2:niw1 + niw2 + niw3, 1] = np.arange(1 + now1 + now2 + now3 + ny, 1 + now1 + now2 + now3 + ny + niw3)"
+    ],
+    "after": [
+     "q[niw1 + niw2:niw1 + niw2 - niw3, 1] = np.arange(1 + now1 + now2 + now3 + ny, 1 + now1 + now2 + now3 + ny + niw3)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [
+      "test_siso_dynamic_weights[0.1j]",
+      "test_siso_dynamic_weights[1j]",
+      "test_siso_dynamic_weights[7j]"
+     ],
+     "new/1": [
+      "test_dynamic_plant_and_weights_at_complex_frequency",
+      "test_very_large_dynamic_weights"
+     ],
+     "new/2": [
+      "test_dynamic_weights"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 316,
+    "before": [
+     "q[niw1 + niw2 + niw3 + ny:niw1 + niw2 + niw3 + ny + nu, 1] = np.arange(1 + now1 + now2 + now3 + 2 * ny, 1 + now1 + now2 + now3 + 2 * ny + nu)"
+    ],
+    "after": [
+     "q[niw1 + niw2 + niw3 + ny:niw1 + niw2 + niw3 + ny + nu, 2] = np.arange(1 + now1 + now2 + now3 + 2 * ny, 1 + now1 + now2 + now3 + 2 * ny + nu)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_transfer_function_plant_and_weights"
+     ],
+     "old/2": [
+      "test_returns_statespace",
+      "test_siso_dynamic_weights[0.1j]",
+      "test_siso_dynamic_weights[1j]",
+      "test_siso_dynamic_weights[7j]"
+     ],
+     "new/1": [
+      "test_dynamic_plant_and_weights_at_complex_frequency",
+      "test_second_call_with_changed_plant",
+      "test_very_large_dynamic_weights"
+     ],
+     "new/2": [
+      "test_dynamic_weights",
+      "test_second_call_with_changed_plant",
+      "test_transfer_function_inputs"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 317,
+    "before": [
+     "q[niw1 + niw2 + niw3 + ny:niw1 + niw2 + niw3 + ny + nu, 1] = np.arange(1 + now1 + now2 + now3 + 2 * ny, 1 + now1 + now2 + now3 + 2 * ny + nu)"
+    ],
+    "after": [
+     "q[niw1 + niw2 + niw3 + ny:niw1 + niw2 + niw3 + ny + nu, 1] = np.arange(1 - now1 + now2 + now3 + 2 * ny, 1 + now1 + now2 + now3 + 2 * ny + nu)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_transfer_function_plant_and_weights"
+     ],
+     "old/2": [
+      "test_returns_statespace",
+      "test_siso_dynamic_weights[0.1j]",
+      "test_siso_dynamic_weights[1j]",
+      "test_siso_dynamic_weights[7j]"
+     ],
+     "new/1": [
+      "test_dynamic_plant_and_weights_at_complex_frequency",
+      "test_very_large_dynamic_weights"
+     ],
+     "new/2": [
+      "test_dynamic_weights",
+      "test_second_call_with_changed_plant",
+      "test_transfer_function_inputs"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 324,
+    "before": [
+     "ii = np.hstack((np.arange(1 + now1 + now2 + now3, 1 + now1 + now2 + now3 + ny), np.arange(1 + now1 + now2 + now3 + ny + nu, 1 + now1 + now2 + now3 + ny + nu + nu)))"
+    ],
+    "after": [
+     "ii = np.hstack((np.arange(1 + now1 + now2 + now3, 1 + now1 + now2 + now3 + ny), np.arange(1 + now1 + now2 + now3 + ny + nu, 1 - now1 + now2 + now3 + ny + nu + nu)))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_transfer_function_plant_and_weights"
+     ],
+     "old/2": [
+      "test_siso_dynamic_weights[0.1j]",
+      "test_siso_dynamic_weights[1j]",
+      "test_siso_dynamic_weights[7j]"
+     ],
+     "new/1": [
+      "test_dynamic_plant_and_weights_at_complex_frequency",
+      "test_very_large_dynamic_weights"
+     ],
+     "new/2": [
+      "test_dynamic_weights",
+      "test_second_call_with_changed_plant",
+      "test_transfer_function_inputs"
+     ]
+    }
+   }
+  ],
+  "pass": 5
+ },
+ {
+  "function": "control.statefbk.ctrb",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 13,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 15,
+    "of": 16,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1063,
+    "before": [
+     "m = B.shape[1]"
+    ],
+    "after": [
+     "m = B.shape[2]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_horizon_equals_number_of_states",
+      "test_documented_example",
+      "test_inputs_are_not_modified",
+      "test_multi_input_block_ordering",
+      "test_nested_list_inputs"
+     ],
+     "old/2": [
+      "test_documented_example",
+      "test_multiple_inputs",
+      "test_non_integer_entries",
+      "test_scalar_system",
+      "test_t_equal_to_number_of_states"
+     ],
+     "new/1": [
+      "test_documented_example",
+      "test_horizon_none_is_full",
+      "test_multiple_inputs_three_states",
+      "test_nested_list_inputs",
+      "test_one_state"
+     ],
+     "new/2": [
+      "test_docstring_example_rank",
+      "test_inputs_not_modified",
+      "test_multiple_inputs_block_ordering",
+      "test_none_horizon_equals_full_horizon",
+      "test_scalar_system"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1072,
+    "before": [
+     "ctrb[:, k * m:(k + 1) * m] = np.dot(A, ctrb[:, (k - 1) * m:k * m])"
+    ],
+    "after": [
+     "ctrb[:, k / m:(k + 1) * m] = np.dot(A, ctrb[:, (k - 1) * m:k * m])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_horizon_equals_number_of_states",
+      "test_documented_example",
+      "test_inputs_are_not_modified",
+      "test_multi_input_block_ordering",
+      "test_nested_list_inputs"
+     ],
+     "old/2": [
+      "test_documented_example",
+      "test_multiple_inputs",
+      "test_non_integer_entries",
+      "test_t_equal_to_number_of_states",
+      "test_t_none_explicit"
+     ],
+     "new/1": [
+      "test_documented_example",
+      "test_horizon_none_is_full",
+      "test_multiple_inputs_three_states",
+      "test_nested_list_inputs",
+      "test_second_call_after_changing_A_in_place"
+     ],
+     "new/2": [
+      "test_docstring_example_rank",
+      "test_inputs_not_modified",
+      "test_multiple_inputs_block_ordering",
+      "test_none_horizon_equals_full_horizon",
+      "test_second_call_after_changing_horizon"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1072,
+    "before": [
+     "ctrb[:, k * m:(k + 1) * m] = np.dot(A, ctrb[:, (k - 1) * m:k * m])"
+    ],
+    "after": [
+     "ctrb[:, k * m:(k - 1) * m] = np.dot(A, ctrb[:, (k - 1) * m:k * m])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_documented_example",
+      "test_multi_input_block_ordering",
+      "test_nested_list_inputs",
+      "test_three_state_companion_form",
+      "test_time_horizon_truncates_blocks[2]"
+     ],
+     "old/2": [
+      "test_documented_example",
+      "test_multiple_inputs",
+      "test_non_integer_entries",
+      "test_t_equal_to_number_of_states",
+      "test_t_none_explicit"
+     ],
+     "new/1": [
+      "test_documented_example",
+      "test_horizon_none_is_full",
+      "test_multiple_inputs_three_states",
+      "test_nested_list_inputs",
+      "test_second_call_after_changing_A_in_place"
+     ],
+     "new/2": [
+      "test_docstring_example_rank",
+      "test_multiple_inputs_block_ordering",
+      "test_none_horizon_equals_full_horizon",
+      "test_second_call_after_changing_horizon",
+      "test_second_call_after_changing_inputs"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1072,
+    "before": [
+     "ctrb[:, k * m:(k + 1) * m] = np.dot(A, ctrb[:, (k - 1) * m:k * m])"
+    ],
+    "after": [
+     "ctrb[:, k * m:(k + 1) * m] = np.dot(A, ctrb[:, (k - 2) * m:k * m])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_horizon_equals_number_of_states",
+      "test_documented_example",
+      "test_inputs_are_not_modified",
+      "test_multi_input_block_ordering",
+      "test_nested_list_inputs"
+     ],
+     "old/2": [
+      "test_documented_example",
+      "test_multiple_inputs",
+      "test_non_integer_entries",
+      "test_t_equal_to_number_of_states",
+      "test_t_none_explicit"
+     ],
+     "new/1": [
+      "test_documented_example",
+      "test_horizon_none_is_full",
+      "test_multiple_inputs_three_states",
+      "test_nested_list_inputs",
+      "test_second_call_after_changing_A_in_place"
+     ],
+     "new/2": [
+      "test_docstring_example_rank",
+      "test_inputs_not_modified",
+      "test_multiple_inputs_block_ordering",
+      "test_none_horizon_equals_full_horizon",
+      "test_second_call_after_changing_horizon"
+     ]
+    }
+   }
+  ],
+  "pass": 16
+ },
+ {
+  "function": "control.statefbk.lqr",
+  "sets": {
+   "old/1": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 17,
+    "of": 18,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 332,
+    "before": [
+     "if isinstance(args[0], LTI) and isdtime(args[0], strict=True):"
+    ],
+    "after": [
+     "if isinstance(args[0], LTI) or isdtime(args[0], strict=True):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_continuous_sys_argument",
+      "test_continuous_sys_argument_with_cross_weight",
+      "test_decoupled_two_inputs",
+      "test_double_integrator_identity_weights",
+      "test_general_mimo_satisfies_riccati_with_cross_weight"
+     ],
+     "old/2": [
+      "test_decoupled_two_inputs",
+      "test_double_integrator",
+      "test_integral_action",
+      "test_method_scipy",
+      "test_mimo_cross_weight_satisfies_optimality_conditions"
+     ],
+     "new/1": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_double_integrator",
+      "test_integral_action",
+      "test_matrix_cross_weight"
+     ],
+     "new/2": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_double_integrator_from_matrices",
+      "test_double_integrator_from_state_space",
+      "test_input_in_other_units[1e-10]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 332,
+    "before": [
+     "if isinstance(args[0], LTI) and isdtime(args[0], strict=True):"
+    ],
+    "after": [
+     "if isinstance(args[0], LTI) and isdtime(args[1], strict=True):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_continuous_sys_argument",
+      "test_continuous_sys_argument_with_cross_weight",
+      "test_discrete_sys_uses_discrete_design"
+     ],
+     "old/2": [
+      "test_discrete_system_cross_weight",
+      "test_discrete_system_uses_dlqr",
+      "test_state_space_system_cross_weight",
+      "test_state_space_system_three_arguments"
+     ],
+     "new/1": [
+      "test_discrete_system_uses_dlqr",
+      "test_second_call_on_same_system_with_new_r",
+      "test_state_space_object",
+      "test_state_space_object_with_cross_weight"
+     ],
+     "new/2": [
+      "test_discrete_system_uses_dlqr",
+      "test_double_integrator_from_state_space",
+      "test_second_call_same_system_new_R",
+      "test_state_space_cross_weight"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 353,
+    "before": [
+     "B = np.array(args[1], ndmin=2, dtype=float)"
+    ],
+    "after": [
+     "B = np.array(args[2], ndmin=2, dtype=float)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_decoupled_two_inputs",
+      "test_double_integrator_identity_weights",
+      "test_general_mimo_satisfies_riccati_with_cross_weight",
+      "test_integral_action",
+      "test_method_scipy"
+     ],
+     "old/2": [
+      "test_decoupled_two_inputs",
+      "test_double_integrator",
+      "test_integral_action",
+      "test_method_scipy",
+      "test_mimo_cross_weight_satisfies_optimality_conditions"
+     ],
+     "new/1": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_double_integrator",
+      "test_integral_action",
+      "test_matrix_cross_weight"
+     ],
+     "new/2": [
+      "test_cost_in_other_units[1000000000000.0]",
+      "test_cost_in_other_units[1e-12]",
+      "test_double_integrator_from_matrices",
+      "test_input_in_other_units[1e-10]",
+      "test_integral_action"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 360,
+    "before": [
+     "N = np.array(args[index + 2], ndmin=2, dtype=float)"
+    ],
+    "after": [
+     "N = np.array(args[index + 3], ndmin=2, dtype=float)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_continuous_sys_argument_with_cross_weight",
+      "test_general_mimo_satisfies_riccati_with_cross_weight",
+      "test_scalar_cross_weight"
+     ],
+     "old/2": [
+      "test_mimo_cross_weight_satisfies_optimality_conditions",
+      "test_scalar_cross_weight",
+      "test_state_space_system_cross_weight"
+     ],
+     "new/1": [
+      "test_matrix_cross_weight",
+      "test_scalar_cross_weight",
+      "test_state_space_object_with_cross_weight"
+     ],
+     "new/2": [
+      "test_scalar_cross_weight",
+      "test_state_space_cross_weight"
+     ]
+    }
+   }
+  ],
+  "pass": 18
+ },
+ {
+  "function": "control.statefbk.place_varga",
+  "sets": {
+   "old/1": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 0,
+    "of": 10,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 0,
+    "of": 16,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 0,
+    "of": 0,
+    "error": "pytest exit 5: \n1 skipped in 3.10s\n\n"
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 177,
+    "before": [
+     "if dtime:"
+    ],
+    "after": [
+     "if not dtime:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 189,
+    "before": [
+     "alpha = 0.0"
+    ],
+    "after": [
+     "alpha = 1.0"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 198,
+    "before": [
+     "elif dtime and alpha < 0.0:"
+    ],
+    "after": [
+     "elif dtime or alpha < 0.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 198,
+    "before": [
+     "elif dtime and alpha < 0.0:"
+    ],
+    "after": [
+     "elif dtime and alpha < 1.0:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 0
+ },
+ {
+  "function": "control.statesp.StateSpace.dynamics",
+  "sets": {
+   "old/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 22,
+    "of": 22,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1470,
+    "before": [
+     "x = np.reshape(x, (-1, 1))"
+    ],
+    "after": [
+     "x = np.reshape(x, (-1, 2))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_arguments_and_matrices_are_not_modified",
+      "test_continuous_state_and_input",
+      "test_integer_inputs_are_not_truncated",
+      "test_more_states_than_inputs_and_outputs",
+      "test_omitted_input_is_zero[0.5]"
+     ],
+     "old/2": [
+      "test_complex_free_float_matrices",
+      "test_explicit_none_input_is_zero",
+      "test_list_inputs",
+      "test_noninteger_values",
+      "test_omitted_input_is_zero[0.1]"
+     ],
+     "new/1": [
+      "test_continuous_state_and_input",
+      "test_input_omitted_is_zero",
+      "test_other_timebases_use_same_formula[0.1]",
+      "test_other_timebases_use_same_formula[5.0]",
+      "test_other_timebases_use_same_formula[None]"
+     ],
+     "new/2": [
+      "test_dynamics_accepts_tuples_and_integers",
+      "test_dynamics_does_not_modify_arguments_or_matrices",
+      "test_dynamics_ignores_time[-5.0]",
+      "test_dynamics_ignores_time[0.0]",
+      "test_dynamics_ignores_time[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1473,
+    "before": [
+     "if u is None:"
+    ],
+    "after": [
+     "if not u is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_continuous_state_and_input",
+      "test_integer_inputs_are_not_truncated",
+      "test_more_states_than_inputs_and_outputs",
+      "test_omitted_input_is_zero[0.5]",
+      "test_omitted_input_is_zero[0]"
+     ],
+     "old/2": [
+      "test_complex_free_float_matrices",
+      "test_explicit_none_input_is_zero",
+      "test_list_inputs",
+      "test_noninteger_values",
+      "test_omitted_input_is_zero[0.1]"
+     ],
+     "new/1": [
+      "test_continuous_state_and_input",
+      "test_input_omitted_is_zero",
+      "test_other_timebases_use_same_formula[0.1]",
+      "test_other_timebases_use_same_formula[5.0]",
+      "test_other_timebases_use_same_formula[None]"
+     ],
+     "new/2": [
+      "test_dynamics_accepts_tuples_and_integers",
+      "test_dynamics_ignores_time[-5.0]",
+      "test_dynamics_ignores_time[0.0]",
+      "test_dynamics_ignores_time[1000000000000.0]",
+      "test_dynamics_ignores_time[3.7]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1479,
+    "before": [
+     "return (self.A @ x).reshape((-1,)) + (self.B @ u).reshape((-1,))"
+    ],
+    "after": [
+     "return (self.A @ x).reshape((-1,)) - (self.B @ u).reshape((-1,))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_continuous_state_and_input",
+      "test_integer_inputs_are_not_truncated",
+      "test_more_states_than_inputs_and_outputs",
+      "test_other_timebases_return_ax_plus_bu[0.1]",
+      "test_other_timebases_return_ax_plus_bu[2.0]"
+     ],
+     "old/2": [
+      "test_complex_free_float_matrices",
+      "test_list_inputs",
+      "test_noninteger_values",
+      "test_output_matrices_do_not_affect_dynamics",
+      "test_repeated_calls_do_not_advance_state"
+     ],
+     "new/1": [
+      "test_continuous_state_and_input",
+      "test_other_timebases_use_same_formula[0.1]",
+      "test_other_timebases_use_same_formula[5.0]",
+      "test_other_timebases_use_same_formula[None]",
+      "test_other_timebases_use_same_formula[True]"
+     ],
+     "new/2": [
+      "test_dynamics_accepts_tuples_and_integers",
+      "test_dynamics_ignores_time[-5.0]",
+      "test_dynamics_ignores_time[0.0]",
+      "test_dynamics_ignores_time[1000000000000.0]",
+      "test_dynamics_ignores_time[3.7]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1479,
+    "before": [
+     "return (self.A @ x).reshape((-1,)) + (self.B @ u).reshape((-1,))"
+    ],
+    "after": [
+     "return (self.A @ x).reshape((-2,)) + (self.B @ u).reshape((-1,))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 22
+ },
+ {
+  "function": "control.statesp.StateSpace.horner",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 11,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 22,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 13,
+    "of": 15,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 11,
+    "of": 13,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 879,
+    "before": [
+     "if self.nstates == 0:"
+    ],
+    "after": [
+     "if not self.nstates == 0:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_discrete_time_evaluates_at_z",
+      "test_feedthrough_is_added",
+      "test_first_order_at_imaginary_frequency",
+      "test_general_complex_point",
+      "test_mimo_values_and_output_input_ordering"
+     ],
+     "old/2": [
+      "test_dense_system_matches_definition",
+      "test_discrete_time_uses_z_directly[-1.0--0.6666666666666666-0.1]",
+      "test_discrete_time_uses_z_directly[-1.0--0.6666666666666666-True]",
+      "test_discrete_time_uses_z_directly[1.0-2.0-0.1]",
+      "test_discrete_time_uses_z_directly[1.0-2.0-True]"
+     ],
+     "new/1": [
+      "test_discrete_time_evaluates_at_z",
+      "test_earlier_result_not_overwritten_by_second_call",
+      "test_mimo_two_by_two",
+      "test_non_square_output_input_ordering",
+      "test_regular_point_after_pole_is_unaffected"
+     ],
+     "new/2": [
+      "test_discrete_time_evaluated_at_z",
+      "test_mimo_transfer_matrix",
+      "test_second_call_with_new_frequency",
+      "test_siso_general_complex_point",
+      "test_siso_imaginary_frequency"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 898,
+    "before": [
+     "if len(x_arr.shape) > 1:"
+    ],
+    "after": [
+     "if not len(x_arr.shape) > 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mimo_values_and_output_input_ordering",
+      "test_second_order_coupled_states"
+     ],
+     "old/2": [
+      "test_dense_system_matches_definition",
+      "test_mimo_imaginary_point",
+      "test_mimo_real_point",
+      "test_second_order_continuous[(1+1j)-(0.1-0.1j)]",
+      "test_second_order_continuous[1.0-0.16666666666666666]"
+     ],
+     "new/1": [
+      "test_mimo_two_by_two"
+     ],
+     "new/2": [
+      "test_mimo_transfer_matrix",
+      "test_second_call_with_new_frequency",
+      "test_siso_general_complex_point",
+      "test_siso_imaginary_frequency",
+      "test_siso_with_feedthrough"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 908,
+    "before": [
+     "xr = solve(x_idx * eye(self.nstates) - self.A, self.B)"
+    ],
+    "after": [
+     "xr = solve(x_idx / eye(self.nstates) - self.A, self.B)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_mimo_values_and_output_input_ordering",
+      "test_second_order_coupled_states"
+     ],
+     "old/2": [
+      "test_dense_system_matches_definition",
+      "test_mimo_imaginary_point",
+      "test_mimo_real_point",
+      "test_second_order_continuous[(1+1j)-(0.1-0.1j)]",
+      "test_second_order_continuous[1.0-0.16666666666666666]"
+     ],
+     "new/1": [
+      "test_mimo_two_by_two"
+     ],
+     "new/2": [
+      "test_mimo_transfer_matrix",
+      "test_second_call_with_new_frequency",
+      "test_siso_general_complex_point",
+      "test_siso_imaginary_frequency",
+      "test_siso_with_feedthrough"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 918,
+    "before": [
+     "if x_idx in self.zeros():"
+    ],
+    "after": [
+     "if not x_idx in self.zeros():"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "control.statesp.StateSpace.output",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 15,
+    "of": 15,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 18,
+    "of": 18,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1517,
+    "before": [
+     "x = np.reshape(x, (-1, 1))"
+    ],
+    "after": [
+     "x = np.reshape(x, (-1, 2))"
+    ],
+    "caught": {
+     "old/1": [
+      "test_output_accepts_array_like_lists",
+      "test_output_does_not_truncate_fractional_values",
+      "test_output_ignores_time[-10.0]",
+      "test_output_ignores_time[0.0]",
+      "test_output_ignores_time[1000000.0]"
+     ],
+     "old/2": [
+      "test_list_inputs_are_accepted",
+      "test_mimo_omitted_input_is_zero",
+      "test_mimo_output",
+      "test_non_integer_values",
+      "test_output_does_not_depend_on_a_or_b"
+     ],
+     "new/1": [
+      "test_does_not_modify_arguments",
+      "test_input_not_remembered_when_omitted",
+      "test_list_and_integer_inputs",
+      "test_mimo_output_with_input",
+      "test_non_square_dimensions"
+     ],
+     "new/2": [
+      "test_output_discrete_time[0.1]",
+      "test_output_discrete_time[True]",
+      "test_output_does_not_depend_on_time[-10.0]",
+      "test_output_does_not_depend_on_time[0.0]",
+      "test_output_does_not_depend_on_time[1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1518,
+    "before": [
+     "if np.size(x) != self.nstates:"
+    ],
+    "after": [
+     "if not np.size(x) != self.nstates:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_output_accepts_array_like_lists",
+      "test_output_does_not_truncate_fractional_values",
+      "test_output_ignores_time[-10.0]",
+      "test_output_ignores_time[0.0]",
+      "test_output_ignores_time[1000000.0]"
+     ],
+     "old/2": [
+      "test_list_inputs_are_accepted",
+      "test_mimo_omitted_input_is_zero",
+      "test_mimo_output",
+      "test_non_integer_values",
+      "test_output_does_not_depend_on_a_or_b"
+     ],
+     "new/1": [
+      "test_does_not_modify_arguments",
+      "test_input_not_remembered_when_omitted",
+      "test_list_and_integer_inputs",
+      "test_mimo_output_with_input",
+      "test_non_square_dimensions"
+     ],
+     "new/2": [
+      "test_output_discrete_time[0.1]",
+      "test_output_discrete_time[True]",
+      "test_output_does_not_depend_on_time[-10.0]",
+      "test_output_does_not_depend_on_time[0.0]",
+      "test_output_does_not_depend_on_time[1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1521,
+    "before": [
+     "if u is None:"
+    ],
+    "after": [
+     "if not u is None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_output_accepts_array_like_lists",
+      "test_output_does_not_truncate_fractional_values",
+      "test_output_ignores_time[-10.0]",
+      "test_output_ignores_time[0.0]",
+      "test_output_ignores_time[1000000.0]"
+     ],
+     "old/2": [
+      "test_list_inputs_are_accepted",
+      "test_mimo_omitted_input_is_zero",
+      "test_mimo_output",
+      "test_output_does_not_depend_on_a_or_b",
+      "test_same_output_equation_for_other_timebases[0.1]"
+     ],
+     "new/1": [
+      "test_input_not_remembered_when_omitted",
+      "test_list_and_integer_inputs",
+      "test_mimo_output_with_input",
+      "test_non_square_dimensions",
+      "test_omitted_input_is_zero"
+     ],
+     "new/2": [
+      "test_output_discrete_time[0.1]",
+      "test_output_discrete_time[True]",
+      "test_output_does_not_depend_on_time[-10.0]",
+      "test_output_does_not_depend_on_time[0.0]",
+      "test_output_does_not_depend_on_time[1000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1524,
+    "before": [
+     "u = np.reshape(u, (-1, 1))"
+    ],
+    "after": [
+     "u = np.reshape(u, (-2, 1))"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 18
+ },
+ {
+  "function": "control.statesp.ss",
+  "sets": {
+   "old/1": {
+    "pass": 23,
+    "of": 25,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 26,
+    "of": 26,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 32,
+    "of": 33,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 31,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 1738,
+    "before": [
+     "if len(args) > 0 and (hasattr(args[0], '__call__') or args[0] is None) and (not isinstance(args[0], (InputOutputSystem, LTI))):"
+    ],
+    "after": [
+     "if len(args) > 1 and (hasattr(args[0], '__call__') or args[0] is None) and (not isinstance(args[0], (InputOutputSystem, LTI))):"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1745,
+    "before": [
+     "elif len(args) == 4 or len(args) == 5:"
+    ],
+    "after": [
+     "elif len(args) == 5 or len(args) == 5:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_default_signal_names",
+      "test_explicit_signal_and_system_names",
+      "test_four_matrices_are_stored_in_continuous_time",
+      "test_generic_system_names_are_unique",
+      "test_inconsistent_sizes_raise_value_error[a0-b0-c0-d0]"
+     ],
+     "old/2": [
+      "test_default_signal_names",
+      "test_documented_example_dc_gain",
+      "test_dt_keyword_sets_sampling_time",
+      "test_four_matrices_give_continuous_state_space",
+      "test_generic_system_names_are_unique"
+     ],
+     "new/1": [
+      "test_dc_gain_of_documented_example",
+      "test_default_signal_names",
+      "test_dt_keyword_none_is_unspecified",
+      "test_four_matrices_are_stored",
+      "test_inconsistent_sizes_raise[A0-B0-C0-D0]"
+     ],
+     "new/2": [
+      "test_default_signal_and_system_names",
+      "test_dt_keyword_sets_timebase",
+      "test_explicit_signal_and_system_names",
+      "test_four_matrices_are_stored_in_continuous_time",
+      "test_inconsistent_sizes_raise_value_error[matrices0]"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1749,
+    "before": [
+     "elif len(args) == 1:"
+    ],
+    "after": [
+     "elif len(args) == 2:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_discrete_transfer_function_keeps_timebase",
+      "test_state_space_argument_creates_new_equal_system",
+      "test_transfer_function_is_converted",
+      "test_transfer_function_with_feedthrough_using_scipy"
+     ],
+     "old/2": [
+      "test_convert_biproper_transfer_function",
+      "test_convert_discrete_transfer_function_keeps_timebase",
+      "test_convert_state_space_returns_new_equal_system",
+      "test_convert_strictly_proper_transfer_function",
+      "test_convert_transfer_function_with_scipy_method"
+     ],
+     "new/1": [
+      "test_convert_discrete_transfer_function_keeps_timebase",
+      "test_convert_second_order_transfer_function_scipy",
+      "test_convert_state_space_creates_new_system",
+      "test_convert_transfer_function",
+      "test_convert_transfer_function_extreme_gain[3000000000000.0-1500000000000.0]"
+     ],
+     "new/2": [
+      "test_convert_discrete_transfer_function",
+      "test_convert_transfer_function",
+      "test_convert_transfer_function_with_extreme_gain[1000000000000.0]",
+      "test_convert_transfer_function_with_extreme_gain[1e-12]",
+      "test_convert_transfer_function_with_extreme_pole[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1753,
+    "before": [
+     "if sys.nstates is None and 'states' in kwargs:"
+    ],
+    "after": [
+     "if sys.nstates is None or 'states' in kwargs:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 32
+ },
+ {
+  "function": "control.statesp.summing_junction",
+  "sets": {
+   "old/1": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 19,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 17,
+    "of": 17,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 2203,
+    "before": [
+     "names = [signals[1:] if signals[0] == '-' else signals]"
+    ],
+    "after": [
+     "names = [signals[1:] if signals[0] != '-' else signals]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 2204,
+    "before": [
+     "elif isinstance(signals, list) and all([isinstance(x, str) for x in signals]):"
+    ],
+    "after": [
+     "elif not (isinstance(signals, list) and all([isinstance(x, str) for x in signals])):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_all_inputs_negated",
+      "test_dimension_creates_elementwise_sum[1]",
+      "test_dimension_creates_elementwise_sum[2]",
+      "test_dimension_creates_elementwise_sum[3]",
+      "test_documented_feedback_example"
+     ],
+     "old/2": [
+      "test_dimension_creates_mimo_junction",
+      "test_dimension_with_default_output_name",
+      "test_documented_interconnect_example",
+      "test_integer_inputs_default_names_and_unit_gains[1]",
+      "test_integer_inputs_default_names_and_unit_gains[2]"
+     ],
+     "new/1": [
+      "test_all_inputs_negated",
+      "test_documented_interconnection",
+      "test_explicit_name",
+      "test_generic_names_are_unique",
+      "test_integer_inputs_default_names_and_gains"
+     ],
+     "new/2": [
+      "test_all_inputs_negated",
+      "test_dimension_creates_elementwise_mimo_junction",
+      "test_dimension_one_uses_indexed_names",
+      "test_dimension_with_default_output_name",
+      "test_documented_interconnect_example"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 2212,
+    "before": [
+     "names.append(signals[i][1:])"
+    ],
+    "after": [
+     "names.append(signals[i][2:])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_all_inputs_negated",
+      "test_dimension_creates_elementwise_sum[1]",
+      "test_dimension_creates_elementwise_sum[2]",
+      "test_dimension_creates_elementwise_sum[3]",
+      "test_documented_feedback_example"
+     ],
+     "old/2": [
+      "test_dimension_creates_mimo_junction",
+      "test_documented_interconnect_example",
+      "test_list_inputs_with_sign_change",
+      "test_mixed_signs_preserve_list_order"
+     ],
+     "new/1": [
+      "test_all_inputs_negated",
+      "test_documented_interconnection",
+      "test_negated_input",
+      "test_second_call_with_same_list",
+      "test_single_negated_string"
+     ],
+     "new/2": [
+      "test_all_inputs_negated",
+      "test_dimension_creates_elementwise_mimo_junction",
+      "test_dimension_one_uses_indexed_names",
+      "test_documented_interconnect_example",
+      "test_list_inputs_with_sign_change"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 2226,
+    "before": [
+     "if output is not None:"
+    ],
+    "after": [
+     "if not output is not None:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_dimension_creates_elementwise_sum[1]",
+      "test_dimension_creates_elementwise_sum[2]",
+      "test_dimension_creates_elementwise_sum[3]",
+      "test_documented_feedback_example",
+      "test_list_of_positive_inputs"
+     ],
+     "old/2": [
+      "test_dimension_creates_mimo_junction",
+      "test_documented_interconnect_example",
+      "test_list_inputs_with_sign_change"
+     ],
+     "new/1": [
+      "test_documented_interconnection",
+      "test_negated_input",
+      "test_single_string_input",
+      "test_vector_junction[2]",
+      "test_vector_junction[3]"
+     ],
+     "new/2": [
+      "test_dimension_creates_elementwise_mimo_junction",
+      "test_dimension_one_uses_indexed_names",
+      "test_documented_interconnect_example",
+      "test_list_inputs_with_sign_change",
+      "test_single_string_input"
+     ]
+    }
+   }
+  ],
+  "pass": 19
+ },
+ {
+  "function": "control.stochsys.dlqe",
+  "sets": {
+   "old/1": {
+    "pass": 10,
+    "of": 10,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 12,
+    "of": 12,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 12,
+    "of": 14,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 10,
+    "of": 12,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 274,
+    "before": [
+     "A = np.array(args[0].A, ndmin=2, dtype=float)"
+    ],
+    "after": [
+     "A = np.array(args[0].A, ndmin=3, dtype=float)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 285,
+    "before": [
+     "A = np.array(args[0], ndmin=2, dtype=float)"
+    ],
+    "after": [
+     "A = np.array(args[1], ndmin=2, dtype=float)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_minimizes_stationary_error_variance",
+      "test_mimo_P_solves_discrete_riccati_equation",
+      "test_mimo_gain_and_poles",
+      "test_output_shapes",
+      "test_scalar_stable_system"
+     ],
+     "old/2": [
+      "test_decoupled_two_state",
+      "test_gain_minimizes_mean_squared_error",
+      "test_mimo_covariance_matches_recursion",
+      "test_mimo_covariance_symmetric_positive_semidefinite",
+      "test_mimo_gain_is_predictor_gain"
+     ],
+     "new/1": [
+      "test_coupled_two_state_single_output",
+      "test_output_shapes",
+      "test_rectangular_g_with_zero_dynamics",
+      "test_scalar_non_unit_g_and_c",
+      "test_scalar_unstable_plant"
+     ],
+     "new/2": [
+      "test_coupled_nonsymmetric_dynamics",
+      "test_decoupled_two_states",
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_return_shapes"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 292,
+    "before": [
+     "RN = np.array(args[index + 1], ndmin=2, dtype=float)"
+    ],
+    "after": [
+     "RN = np.array(args[index + 1], ndmin=3, dtype=float)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_minimizes_stationary_error_variance",
+      "test_mimo_P_solves_discrete_riccati_equation",
+      "test_mimo_gain_and_poles",
+      "test_output_shapes",
+      "test_scalar_stable_system"
+     ],
+     "old/2": [
+      "test_decoupled_two_state",
+      "test_gain_minimizes_mean_squared_error",
+      "test_mimo_covariance_matches_recursion",
+      "test_mimo_covariance_symmetric_positive_semidefinite",
+      "test_mimo_gain_is_predictor_gain"
+     ],
+     "new/1": [
+      "test_coupled_two_state_single_output",
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_output_shapes",
+      "test_rectangular_g_with_zero_dynamics"
+     ],
+     "new/2": [
+      "test_coupled_nonsymmetric_dynamics",
+      "test_decoupled_two_states",
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_return_shapes"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 304,
+    "before": [
+     "_check_shape(QN, G.shape[1], G.shape[1], name='QN')"
+    ],
+    "after": [
+     "_check_shape(QN, G.shape[2], G.shape[1], name='QN')"
+    ],
+    "caught": {
+     "old/1": [
+      "test_gain_minimizes_stationary_error_variance",
+      "test_mimo_P_solves_discrete_riccati_equation",
+      "test_mimo_gain_and_poles",
+      "test_output_shapes",
+      "test_scalar_stable_system"
+     ],
+     "old/2": [
+      "test_decoupled_two_state",
+      "test_gain_minimizes_mean_squared_error",
+      "test_mimo_covariance_matches_recursion",
+      "test_mimo_covariance_symmetric_positive_semidefinite",
+      "test_mimo_gain_is_predictor_gain"
+     ],
+     "new/1": [
+      "test_coupled_two_state_single_output",
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_output_shapes",
+      "test_rectangular_g_with_zero_dynamics"
+     ],
+     "new/2": [
+      "test_coupled_nonsymmetric_dynamics",
+      "test_decoupled_two_states",
+      "test_noise_covariances_in_other_units[1000000000000.0]",
+      "test_noise_covariances_in_other_units[1e-12]",
+      "test_return_shapes"
+     ]
+    }
+   }
+  ],
+  "pass": 12
+ },
+ {
+  "function": "control.timeplot.combine_time_responses",
+  "sets": {
+   "old/1": {
+    "pass": 13,
+    "of": 13,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 9,
+    "of": 9,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 14,
+    "of": 14,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 700,
+    "before": [
+     "title = base.title if title is None else title"
+    ],
+    "after": [
+     "title = base.title if not title is None else title"
+    ],
+    "caught": {
+     "old/1": [
+      "test_explicit_title_is_set"
+     ],
+     "old/2": [
+      "test_explicit_title"
+     ],
+     "new/1": [
+      "test_second_call_with_changed_response_and_settings",
+      "test_title_is_set"
+     ],
+     "new/2": [
+      "test_explicit_title",
+      "test_second_call_with_changed_labels_and_title"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 722,
+    "before": [
+     "ntraces += max(1, response.ntraces)"
+    ],
+    "after": [
+     "ntraces -= max(1, response.ntraces)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_dimensions_of_combined_response",
+      "test_explicit_title_is_set",
+      "test_explicit_trace_labels_override_input_labels",
+      "test_explicit_trace_labels_used",
+      "test_inputs_placed_in_traces_in_list_order"
+     ],
+     "old/2": [
+      "test_explicit_title",
+      "test_explicit_trace_labels",
+      "test_inputs_placed_in_separate_traces_in_order",
+      "test_mixed_multi_and_single_trace",
+      "test_multi_trace_inputs_data_concatenated"
+     ],
+     "new/1": [
+      "test_explicit_trace_labels_are_used",
+      "test_extreme_magnitudes_are_preserved[1000000000000.0-1000000000000.0]",
+      "test_extreme_magnitudes_are_preserved[1e-12-1e-12]",
+      "test_multi_trace_and_single_trace_are_combined",
+      "test_returns_time_response_data"
+     ],
+     "new/2": [
+      "test_combine_multi_and_single_trace",
+      "test_combine_multi_trace_inputs_takes_their_labels",
+      "test_explicit_title",
+      "test_explicit_trace_labels",
+      "test_returns_time_response_data"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 784,
+    "before": [
+     "return TimeResponseData(base.t, outputs, states if nstates else None, inputs, output_labels=base.output_labels, input_labels=base.input_labels, state_labels=base.state_labels if nstates else None, title=title, transpose=base.transpose, return_x=base.return_x, issiso=base.issiso, squeeze=base.squeeze, sysname=base.sysname, trace_labels=trace_labels, trace_types=trace_types, plot_inputs=base.plot_inputs)"
+    ],
+    "after": [
+     "return TimeResponseData(base.t, outputs, states if not nstates else None, inputs, output_labels=base.output_labels, input_labels=base.input_labels, state_labels=base.state_labels if nstates else None, title=title, transpose=base.transpose, return_x=base.return_x, issiso=base.issiso, squeeze=base.squeeze, sysname=base.sysname, trace_labels=trace_labels, trace_types=trace_types, plot_inputs=base.plot_inputs)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_dimensions_of_combined_response",
+      "test_explicit_title_is_set",
+      "test_explicit_trace_labels_used",
+      "test_inputs_placed_in_traces_in_list_order",
+      "test_outputs_placed_in_traces_in_list_order"
+     ],
+     "old/2": [
+      "test_explicit_title",
+      "test_explicit_trace_labels",
+      "test_inputs_placed_in_separate_traces_in_order",
+      "test_mixed_multi_and_single_trace",
+      "test_multi_trace_inputs_data_concatenated"
+     ],
+     "new/1": [
+      "test_extreme_magnitudes_are_preserved[1000000000000.0-1000000000000.0]",
+      "test_extreme_magnitudes_are_preserved[1e-12-1e-12]",
+      "test_multi_trace_and_single_trace_are_combined",
+      "test_two_single_traces_are_stacked_in_order"
+     ],
+     "new/2": [
+      "test_combine_multi_and_single_trace",
+      "test_combine_multi_trace_inputs_takes_their_labels",
+      "test_explicit_title",
+      "test_explicit_trace_labels",
+      "test_returns_time_response_data"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 786,
+    "before": [
+     "return TimeResponseData(base.t, outputs, states if nstates else None, inputs, output_labels=base.output_labels, input_labels=base.input_labels, state_labels=base.state_labels if nstates else None, title=title, transpose=base.transpose, return_x=base.return_x, issiso=base.issiso, squeeze=base.squeeze, sysname=base.sysname, trace_labels=trace_labels, trace_types=trace_types, plot_inputs=base.plot_inputs)"
+    ],
+    "after": [
+     "return TimeResponseData(base.t, outputs, states if nstates else None, inputs, output_labels=base.output_labels, input_labels=base.input_labels, state_labels=base.state_labels if not nstates else None, title=title, transpose=base.transpose, return_x=base.return_x, issiso=base.issiso, squeeze=base.squeeze, sysname=base.sysname, trace_labels=trace_labels, trace_types=trace_types, plot_inputs=base.plot_inputs)"
+    ],
+    "caught": {
+     "old/1": [
+      "test_signal_labels_preserved"
+     ],
+     "old/2": [
+      "test_signal_labels_preserved"
+     ],
+     "new/1": [],
+     "new/2": [
+      "test_time_and_signal_labels_preserved"
+     ]
+    }
+   }
+  ],
+  "pass": 14
+ },
+ {
+  "function": "control.timeresp.forced_response",
+  "sets": {
+   "old/1": {
+    "pass": 24,
+    "of": 25,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 31,
+    "of": 31,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 33,
+    "of": 33,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 30,
+    "of": 30,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "compare",
+    "line": 1163,
+    "before": [
+     "if U is None or np.all(U == 0):"
+    ],
+    "after": [
+     "if U is None or np.all(U != 0):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_direct_feedthrough",
+      "test_integrator_constant_scalar_input",
+      "test_keyword_aliases_T_U_X0",
+      "test_lag_step_response",
+      "test_list_of_systems"
+     ],
+     "old/2": [
+      "test_continuous_step_input",
+      "test_double_integrator_states",
+      "test_feedthrough_term",
+      "test_forced_plus_initial_response",
+      "test_list_of_systems"
+     ],
+     "new/1": [
+      "test_continuous_constant_scalar_input",
+      "test_continuous_input_magnitude[1000000000000.0]",
+      "test_continuous_input_magnitude[1e-12]",
+      "test_continuous_time_units[1000000000000.0]",
+      "test_continuous_time_units[1e-12]"
+     ],
+     "new/2": [
+      "test_continuous_step",
+      "test_direct_feedthrough",
+      "test_double_integrator_vector_initial_state",
+      "test_list_of_systems",
+      "test_scalar_input_is_constant_array"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1189,
+    "before": [
+     "M = np.block([[A * dt, B * dt, np.zeros((n_states, n_inputs))], [np.zeros((n_inputs, n_states + n_inputs)), np.identity(n_inputs)], [np.zeros((n_inputs, n_states + 2 * n_inputs))]])"
+    ],
+    "after": [
+     "M = np.block([[A * dt, B * dt, np.zeros((n_states, n_inputs))], [np.zeros((n_inputs, n_states + n_inputs)), np.identity(n_inputs)], [np.zeros((n_inputs, n_states - 2 * n_inputs))]])"
+    ],
+    "caught": {
+     "old/1": [
+      "test_direct_feedthrough",
+      "test_integrator_constant_scalar_input",
+      "test_keyword_aliases_T_U_X0",
+      "test_lag_ramp_input_uses_linear_interpolation",
+      "test_lag_step_response"
+     ],
+     "old/2": [
+      "test_continuous_step_input",
+      "test_double_integrator_states",
+      "test_feedthrough_term",
+      "test_forced_plus_initial_response",
+      "test_interpolate_has_no_effect_on_continuous"
+     ],
+     "new/1": [
+      "test_continuous_constant_scalar_input",
+      "test_continuous_input_magnitude[1000000000000.0]",
+      "test_continuous_input_magnitude[1e-12]",
+      "test_continuous_ramp_is_linearly_interpolated_exactly",
+      "test_continuous_time_units[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_continuous_step",
+      "test_direct_feedthrough",
+      "test_double_integrator_vector_initial_state",
+      "test_list_of_systems",
+      "test_ramp_input_linear_interpolation"
+     ]
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1217,
+    "before": [
+     "if not (np.isclose(dt % sys.dt, 0) or np.isclose(dt % sys.dt, sys.dt)):"
+    ],
+    "after": [
+     "if not (np.isclose(dt % sys.dt, 1) or np.isclose(dt % sys.dt, sys.dt)):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_discrete_coarse_timepts_returns_only_given_times",
+      "test_discrete_interpolate",
+      "test_discrete_step",
+      "test_discrete_without_timepts[0.1-0.1]",
+      "test_discrete_zero_input"
+     ],
+     "old/2": [
+      "test_discrete_interpolate_false_returns_given_times",
+      "test_discrete_interpolate_true",
+      "test_discrete_with_timepts",
+      "test_discrete_without_timepts[0.5-0.5]",
+      "test_discrete_zero_input_initial_condition"
+     ],
+     "new/1": [
+      "test_discrete_input_magnitude[1000000000000.0]",
+      "test_discrete_input_magnitude[1e-12]",
+      "test_discrete_interpolate_false_returns_only_given_times",
+      "test_discrete_interpolate_true",
+      "test_discrete_step"
+     ],
+     "new/2": [
+      "test_discrete_free_response",
+      "test_discrete_interpolate_setting[False-times1-out1]",
+      "test_discrete_interpolate_setting[True-times0-out0]",
+      "test_discrete_scaled_input[1000000000000.0]",
+      "test_discrete_scaled_input[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "operator",
+    "line": 1241,
+    "before": [
+     "tout = tout + T[0]"
+    ],
+    "after": [
+     "tout = tout - T[0]"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   }
+  ],
+  "pass": 33
+ },
+ {
+  "function": "control.xferfcn.TransferFunction.horner",
+  "sets": {
+   "old/1": {
+    "pass": 15,
+    "of": 16,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 16,
+    "of": 16,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 20,
+    "of": 20,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 21,
+    "of": 21,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "constant",
+    "line": 378,
+    "before": [
+     "x_arr = np.atleast_1d(x).astype(complex, copy=False)"
+    ],
+    "after": [
+     "x_arr = np.atleast_1d(x).astype(complex, copy=True)"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 381,
+    "before": [
+     "if len(x_arr.shape) > 1:"
+    ],
+    "after": [
+     "if not len(x_arr.shape) > 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_conjugate_point_gives_conjugate_value",
+      "test_discrete_pole_warns_when_requested",
+      "test_discrete_time_x_is_z[0.1]",
+      "test_discrete_time_x_is_z[True]",
+      "test_general_complex_point"
+     ],
+     "old/2": [
+      "test_conjugate_point_gives_conjugate_value",
+      "test_discrete_unspecified_sample_time",
+      "test_discrete_with_sample_time",
+      "test_high_order_polynomials",
+      "test_improper_system"
+     ],
+     "new/1": [
+      "test_discrete_time_evaluates_at_z[0.1]",
+      "test_discrete_time_evaluates_at_z[True]",
+      "test_first_order_at_real_point",
+      "test_first_order_on_imaginary_axis",
+      "test_mimo_each_entry_is_output_by_input"
+     ],
+     "new/2": [
+      "test_array_of_points",
+      "test_complex_point",
+      "test_discrete_time",
+      "test_frequency_unit_scaling[1000000000000.0]",
+      "test_frequency_unit_scaling[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 381,
+    "before": [
+     "if len(x_arr.shape) > 1:"
+    ],
+    "after": [
+     "if len(x_arr.shape) >= 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_conjugate_point_gives_conjugate_value",
+      "test_discrete_pole_warns_when_requested",
+      "test_discrete_time_x_is_z[0.1]",
+      "test_discrete_time_x_is_z[True]",
+      "test_general_complex_point"
+     ],
+     "old/2": [
+      "test_conjugate_point_gives_conjugate_value",
+      "test_discrete_unspecified_sample_time",
+      "test_discrete_with_sample_time",
+      "test_high_order_polynomials",
+      "test_improper_system"
+     ],
+     "new/1": [
+      "test_discrete_time_evaluates_at_z[0.1]",
+      "test_discrete_time_evaluates_at_z[True]",
+      "test_first_order_at_real_point",
+      "test_first_order_on_imaginary_axis",
+      "test_mimo_each_entry_is_output_by_input"
+     ],
+     "new/2": [
+      "test_array_of_points",
+      "test_complex_point",
+      "test_discrete_time",
+      "test_frequency_unit_scaling[1000000000000.0]",
+      "test_frequency_unit_scaling[1e-12]"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 388,
+    "before": [
+     "with np.errstate(all='warn' if warn_infinite else 'ignore'):"
+    ],
+    "after": [
+     "with np.errstate(all='warn' if not warn_infinite else 'ignore'):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_discrete_pole_warns_when_requested",
+      "test_pole_does_not_warn_when_disabled",
+      "test_pole_warns_by_default"
+     ],
+     "old/2": [
+      "test_pole_warning_can_be_disabled",
+      "test_pole_warns_by_default"
+     ],
+     "new/1": [
+      "test_pole_silent_when_warning_disabled",
+      "test_pole_warns_by_default",
+      "test_pole_warns_when_requested",
+      "test_warning_setting_applies_to_each_call"
+     ],
+     "new/2": [
+      "test_pole_warning_can_be_turned_off_on_second_call",
+      "test_pole_warns_by_default"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "control.xferfcn.ss2tf",
+  "sets": {
+   "old/1": {
+    "pass": 17,
+    "of": 21,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 21,
+    "of": 24,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 11,
+    "of": 16,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 16,
+    "of": 22,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "operator",
+    "line": 1915,
+    "before": [
+     "if len(args) == 4 or len(args) == 5:"
+    ],
+    "after": [
+     "if len(args) == 4 and len(args) == 5:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_coefficients_of_documented_example",
+      "test_four_matrices_give_transfer_function",
+      "test_generic_name_for_matrix_form",
+      "test_mimo_channels_are_in_correct_positions"
+     ],
+     "old/2": [
+      "test_first_order_strictly_proper",
+      "test_four_matrices_example",
+      "test_generic_name_when_unspecified_from_matrices",
+      "test_integrator",
+      "test_numpy_array_inputs"
+     ],
+     "new/1": [
+      "test_first_order",
+      "test_four_matrices",
+      "test_mimo",
+      "test_second_call_with_changed_matrix",
+      "test_time_unit_scaling[1000000000000.0]"
+     ],
+     "new/2": [
+      "test_first_order_strictly_proper",
+      "test_four_matrices_coefficients",
+      "test_generic_name_when_unspecified",
+      "test_mimo_channels",
+      "test_scaled_time_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 1915,
+    "before": [
+     "if len(args) == 4 or len(args) == 5:"
+    ],
+    "after": [
+     "if len(args) != 4 or len(args) == 5:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_coefficients_of_documented_example",
+      "test_four_matrices_give_transfer_function",
+      "test_generic_name_for_matrix_form",
+      "test_invalid_number_of_arguments[args0]",
+      "test_invalid_number_of_arguments[args1]"
+     ],
+     "old/2": [
+      "test_first_order_strictly_proper",
+      "test_four_matrices_example",
+      "test_generic_name_when_unspecified_from_matrices",
+      "test_integrator",
+      "test_invalid_number_of_arguments_raises_value_error[args0]"
+     ],
+     "new/1": [
+      "test_first_order",
+      "test_four_matrices",
+      "test_mimo",
+      "test_second_call_with_changed_matrix",
+      "test_second_call_with_new_names"
+     ],
+     "new/2": [
+      "test_first_order_strictly_proper",
+      "test_four_matrices_coefficients",
+      "test_generic_name_when_unspecified",
+      "test_mimo_channels",
+      "test_scaled_time_units[1000000000000.0]"
+     ]
+    }
+   },
+   {
+    "kind": "compare",
+    "line": 1919,
+    "before": [
+     "if len(args) == 1:"
+    ],
+    "after": [
+     "if len(args) != 1:"
+    ],
+    "caught": {
+     "old/1": [
+      "test_invalid_number_of_arguments[args0]",
+      "test_invalid_number_of_arguments[args1]",
+      "test_non_square_system_dimensions_and_values",
+      "test_non_system_input_raises_type_error",
+      "test_signal_and_system_names_can_be_overridden"
+     ],
+     "old/2": [
+      "test_creates_new_object_and_leaves_original",
+      "test_discrete_time_system_stays_discrete",
+      "test_invalid_number_of_arguments_raises_value_error[args0]",
+      "test_invalid_number_of_arguments_raises_value_error[args1]",
+      "test_mimo_channel_ordering"
+     ],
+     "new/1": [
+      "test_non_state_space_raises_type_error",
+      "test_second_call_with_new_names",
+      "test_state_space_object",
+      "test_wrong_number_of_arguments_raises_value_error"
+     ],
+     "new/2": [
+      "test_always_creates_new_system",
+      "test_discrete_time_system_stays_discrete",
+      "test_non_state_space_raises_type_error",
+      "test_signal_names_inherited_then_overridden",
+      "test_state_space_object_coefficients"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1925,
+    "before": [
+     "if not kwargs.get('outputs'):"
+    ],
+    "after": [
+     "if not not kwargs.get('outputs'):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_signal_and_system_names_can_be_overridden",
+      "test_signal_names_are_inherited"
+     ],
+     "old/2": [
+      "test_signal_and_system_names_overridden",
+      "test_signal_names_kept_from_original"
+     ],
+     "new/1": [
+      "test_second_call_with_new_names"
+     ],
+     "new/2": [
+      "test_signal_names_inherited_then_overridden"
+     ]
+    }
+   }
+  ],
+  "pass": 21
+ },
+ {
+  "function": "control.xferfcn.tf",
+  "sets": {
+   "old/1": {
+    "pass": 26,
+    "of": 28,
+    "error": ""
+   },
+   "old/2": {
+    "pass": 28,
+    "of": 30,
+    "error": ""
+   },
+   "new/1": {
+    "pass": 19,
+    "of": 22,
+    "error": ""
+   },
+   "new/2": {
+    "pass": 24,
+    "of": 25,
+    "error": ""
+   }
+  },
+  "mistakes": [
+   {
+    "kind": "condition",
+    "line": 1728,
+    "before": [
+     "if args[0] == 's':"
+    ],
+    "after": [
+     "if not args[0] == 's':"
+    ],
+    "caught": {
+     "old/1": [
+      "test_s_algebra_example",
+      "test_s_operator",
+      "test_z_operator"
+     ],
+     "old/2": [
+      "test_s_operator",
+      "test_s_operator_algebra_from_example",
+      "test_z_operator_is_discrete_shift_variable"
+     ],
+     "new/1": [
+      "test_s_variable_algebra"
+     ],
+     "new/2": [
+      "test_s_operator",
+      "test_z_variable"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1740,
+    "before": [
+     "if isinstance((sys := args[0]), StateSpace):"
+    ],
+    "after": [
+     "if not isinstance((sys := args[0]), StateSpace):"
+    ],
+    "caught": {
+     "old/1": [
+      "test_conversion_keeps_signal_names",
+      "test_conversion_overrides_signal_names",
+      "test_convert_discrete_state_space_keeps_timebase",
+      "test_convert_state_space",
+      "test_convert_transfer_function_creates_new_object"
+     ],
+     "old/2": [
+      "test_conversion_can_rename_signals",
+      "test_conversion_keeps_signal_names",
+      "test_converting_transfer_function_creates_new_object",
+      "test_state_space_conversion_from_example"
+     ],
+     "new/1": [
+      "test_convert_discrete_state_space_keeps_timebase",
+      "test_convert_state_space_very_large_gain",
+      "test_convert_transfer_function_creates_new_object"
+     ],
+     "new/2": [
+      "test_conversion_keeps_signal_names",
+      "test_convert_transfer_function_creates_new_object",
+      "test_second_conversion_after_changing_timebase",
+      "test_state_space_conversion",
+      "test_state_space_very_large_gain"
+     ]
+    }
+   },
+   {
+    "kind": "condition",
+    "line": 1754,
+    "before": [
+     "if 'dt' in kwargs:"
+    ],
+    "after": [
+     "if not 'dt' in kwargs:"
+    ],
+    "caught": {
+     "old/1": [],
+     "old/2": [],
+     "new/1": [],
+     "new/2": []
+    }
+   },
+   {
+    "kind": "constant",
+    "line": 1758,
+    "before": [
+     "args = args[:2]"
+    ],
+    "after": [
+     "args = args[:3]"
+    ],
+    "caught": {
+     "old/1": [
+      "test_explicit_timebase[0.1]",
+      "test_explicit_timebase[0]",
+      "test_explicit_timebase[2.5]",
+      "test_explicit_timebase[None]",
+      "test_explicit_timebase[True]"
+     ],
+     "old/2": [
+      "test_mimo_discrete",
+      "test_third_argument_sets_timebase[0.1]",
+      "test_third_argument_sets_timebase[0]",
+      "test_third_argument_sets_timebase[2.0]",
+      "test_third_argument_sets_timebase[None]"
+     ],
+     "new/1": [
+      "test_second_call_with_different_timebase",
+      "test_timebase_argument[0.1]",
+      "test_timebase_argument[None]",
+      "test_timebase_argument[True]"
+     ],
+     "new/2": [
+      "test_timebase_argument[0.1]",
+      "test_timebase_argument[None]",
+      "test_timebase_argument[True]"
+     ]
+    }
+   }
+  ],
+  "pass": 28
+ }
+]

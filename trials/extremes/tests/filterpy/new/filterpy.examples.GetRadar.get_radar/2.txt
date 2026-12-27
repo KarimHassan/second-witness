@@ -1,0 +1,6 @@
+7 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.examples.GetRadar.get_radar/2.py)
+checked: libs/filterpy/filterpy/examples/GetRadar.py
+
+The author said this is not settled by what it was given:
+  - the starting horizontal position is not stated, so short-range values cannot be computed; where is the object at the first call?
+  - "about 5% measurement noise" has no definition; is it one standard deviation or a bound, and is it 5% of slant range, horizontal distance or another quantity?

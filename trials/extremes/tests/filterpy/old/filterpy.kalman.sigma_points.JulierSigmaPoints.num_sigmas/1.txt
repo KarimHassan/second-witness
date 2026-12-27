@@ -1,0 +1,8 @@
+16 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.sigma_points.JulierSigmaPoints.num_sigmas/1.py)
+checked: libs/filterpy/filterpy/kalman/sigma_points.py
+
+The author thinks this is stated wrongly. Check it first:
+  - num_sigmas is described as "Number of sigma points for each variable in the state x", I would expect the total number of sigma points (2n+1), because the class generates 2n+1 points for the whole n-dimensional state.
+
+The author said this is not settled by what it was given:
+  - for a custom sqrt_method returning a matrix S that is neither triangular nor symmetric, should the offsets be the rows of S (S.T @ S = (n+kappa)P) or its columns (S @ S.T = (n+kappa)P)?

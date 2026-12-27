@@ -1,0 +1,8 @@
+8 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.unscented_transform.unscented_transform/2.py)
+checked: libs/filterpy/filterpy/kalman/unscented_transform.py
+
+The author thinks this is stated wrongly. Check it first:
+  - sigmas is documented as size (n, 2n+1), expected (2n+1, n), because the mean_fn example treats sigmas[i] as one state vector weighted by Wm[i].
+  - the residual_fn example returns only the scalar a[0] - b[0], expected a full state-vector residual with the angle component wrapped, because x and y are state vectors and the covariance needs every dimension.
+  - "359-1 degrees is 2, not 358" is stated, expected -2 for 359 - 1 (or 2 for 1 - 359), because the wrapped difference has the opposite sign.
+  - Wm and Wc are sized "[# sigmas per dimension]", expected length 2n+1 (one weight per sigma point), because the example indexes Wm[i] over all sigma points.

@@ -1,0 +1,29 @@
+0 agree, 8 disagree (tests saved in trials/extremes/tests/control/old/control.nlsys.InterconnectedSystem.unused_signals/1.py)
+checked: libs/control/control/nlsys.py
+
+  test_returns_two_empty_dicts_when_everything_is_used
+    ValueError: states specified but no update function given.
+
+  test_reports_unused_inputs_and_outputs_with_indices_and_names
+    ValueError: states specified but no update function given.
+
+  test_subsystem_with_nothing_attached_is_fully_unused
+    ValueError: states specified but no update function given.
+
+  test_negative_gain_connection_counts_as_used
+    ValueError: states specified but no update function given.
+
+  test_one_output_feeding_two_inputs
+    ValueError: states specified but no update function given.
+
+  test_one_system_input_shared_by_two_subsystems
+    ValueError: states specified but no update function given.
+
+  test_indices_with_subsystems_of_different_sizes
+    ValueError: states specified but no update function given.
+
+  test_result_reflects_replaced_connect_map
+    ValueError: states specified but no update function given.
+
+The author said this is not settled by what it was given:
+  - A subsystem input that is listed in outlist but driven by neither a connection nor inplist could be called unused or used. Should unused_signals report it?

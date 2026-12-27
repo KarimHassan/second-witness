@@ -1,0 +1,13 @@
+23 agree, 1 disagree (tests saved in trials/extremes/tests/control/new/control.modelsimp.markov/2.py)
+checked: libs/control/control/modelsimp.py
+
+  test_warns_when_not_enough_data
+    ValueError: could not broadcast input array from shape (1,2) into shape (1,0)
+
+The author thinks this is stated wrongly. Check it first:
+  - "m ... Defaults to len(U)", expected the number of time points, because len(U) of a 2D (inputs, time) array is the number of inputs.
+  - "`YY` is a 1D or 3D array, and r is an integer", expected Y and U as 1D or 2D arrays and m as the integer, because no YY or r exists and the data must be 1D or 2D.
+  - reference [1] is dated 2012, expected 1993, because Journal of Guidance, Control, and Dynamics volume 16, issue 2 was published in 1993.
+
+The author said this is not settled by what it was given:
+  - with several inputs or outputs, is H shaped (outputs, inputs, m) or stacked as [D CB CAB ...], and how does transpose=True arrange it?

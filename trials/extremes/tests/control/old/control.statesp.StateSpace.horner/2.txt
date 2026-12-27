@@ -1,0 +1,13 @@
+21 agree, 1 disagree (tests saved in trials/extremes/tests/control/old/control.statesp.StateSpace.horner/2.py)
+checked: libs/control/control/statesp.py
+
+  test_pole_warns_by_default
+    Failed: DID NOT WARN. No warnings of type (<class 'Warning'>,) were emitted.
+
+The author thinks this is stated wrongly. Check it first:
+  - the return type is stated as "complex", I would expect a complex array of outputs by inputs values, because a system with several inputs or outputs has a matrix-valued transfer function.
+  - the summary says evaluation uses "Horner's method", I would expect it to say a state-space linear solve, because the Notes name Laub's method with a Python fallback and Horner's method is a polynomial scheme.
+
+The author said this is not settled by what it was given:
+  - the return shape for a scalar x is not given; should it be a scalar, (noutputs, ninputs), or (noutputs, ninputs, 1)?
+  - the value returned at a pole is not given; should it be inf, a complex infinity with a particular imaginary part, or nan?

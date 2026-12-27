@@ -1,0 +1,15 @@
+11 agree, 2 disagree (tests saved in trials/extremes/tests/control/old/control.passivity.solve_passivity_LMI/1.py)
+checked: libs/control/control/passivity.py
+
+  test_returns_ndarray
+    AssertionError: assert False
+    False = isinstance(<2x1 matrix, tc='d'>, <class 'numpy.ndarray'>) + where <class 'numpy.ndarray'> = np.ndarray
+
+  test_input_index_with_negative_output_index
+    assert -0.0833333340592104 == 0.25 ± 1.0e-04
+
+The author thinks this is stated wrongly. Check it first:
+  - "if the last element of the solution is positive, the system is passive", I would expect this only when the given index is >= 0 (and zero to count too), because (s-1)/(s+2) with rho=-3 gives nu=0.25 > 0 but is not passive.
+
+The author said this is not settled by what it was given:
+  - When both rho and nu are given, what should the returned array contain, and how does it show that the LMI is feasible or infeasible?

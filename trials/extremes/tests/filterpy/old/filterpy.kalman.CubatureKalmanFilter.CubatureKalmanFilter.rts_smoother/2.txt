@@ -1,0 +1,11 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.CubatureKalmanFilter.CubatureKalmanFilter.rts_smoother/2.py)
+checked: libs/filterpy/filterpy/kalman/CubatureKalmanFilter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the residual_z/residual_x example sets `y = 2*np.pi` when y < -pi, I would expect `y += 2*np.pi`, because assignment discards the difference instead of wrapping it.
+  - the class is described as "Cubature Kalman filter (UKF)", I would expect "(CKF)", because UKF names the unscented filter, a different method.
+  - x_prior is documented as shape (dim_x, 1) while x is shape (dim_x), I would expect the same shape for both, because the prior is a copy of the state estimate.
+
+The author said this is not settled by what it was given:
+  - per-step indexing of Qs and dts, does the transition from step k to k+1 use entry k or entry k+1?
+  - the smoother gain for the final step, which has no successor, should K[-1] be zero, omitted, or something else?

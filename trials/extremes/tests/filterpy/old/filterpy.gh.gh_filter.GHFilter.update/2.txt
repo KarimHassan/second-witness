@@ -1,0 +1,10 @@
+13 agree, 1 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.gh.gh_filter.GHFilter.update/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_measurement_is_stored
+    assert 0.0 == 3.5 ± 3.5e-12
+
+The author thinks this is stated wrongly. Check it first:
+  - update() lists the modified member as `residual`, but the class Attributes section calls it `y`; I would expect one name, so neither is tested.
+  - the class docs say x[1] and x[2] hold derivatives for order 1 and 2 filters, but GHFilter takes dx separately and its example treats x=array([0,1]) as two independent variables; that text seems to belong to a different class.
+  - the example `f.update(array([2,4])` is missing a closing parenthesis; I would expect `f.update(array([2,4]))`, because as written it is a syntax error.

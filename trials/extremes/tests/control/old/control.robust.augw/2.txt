@@ -1,0 +1,34 @@
+5 agree, 9 disagree (tests saved in trials/extremes/tests/control/old/control.robust.augw/2.py)
+checked: libs/control/control/robust.py
+
+  test_siso_all_weights_hand_values_at_s_equals_j
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w1
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w2
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_only_w3
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'int'>.
+
+  test_mimo_scalar_weights_become_scaled_identity[0.1j]
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'float'>.
+
+  test_mimo_scalar_weights_become_scaled_identity[1j]
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'float'>.
+
+  test_mimo_scalar_weights_become_scaled_identity[7j]
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'float'>.
+
+  test_mimo_rectangular_weights
+    [0, 0]: 0j (ACTUAL), (1+0j) (DESIRED)
+    [0, 1]: (1+0j) (ACTUAL), (2+0j) (DESIRED)
+    [0, 2]: (-0.07999999999999996+0.45999999999999996j) (ACTUAL), (-0.6+0.5j) (DESIRED)
+
+  test_closed_loop_gives_weighted_S_KS_T
+    TypeError: ss(sys): sys must be a StateSpace or TransferFunction object.  It is <class 'float'>.
+
+The author said this is not settled by what it was given:
+  - a 1-by-1 LTI weighting with a plant where ny or nu exceeds 1. Should it count as "scalar" and be replicated as I*w, or be rejected for not having ny (or nu) columns?

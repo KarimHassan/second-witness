@@ -1,0 +1,8 @@
+18 agree, 0 disagree (tests saved in trials/extremes/tests/control/new/control.statesp.StateSpace.output/1.py)
+checked: libs/control/control/statesp.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the `output` docstring says "where A and B are the state-space matrices of the system", I would expect "C and D", since the formula given is y = C x + D u.
+
+The author said this is not settled by what it was given:
+  - the return shape for a single-output system is only given as "ndarray"; should it be a length-1 1-D array or a squeezed 0-d array?

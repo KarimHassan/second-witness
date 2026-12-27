@@ -1,0 +1,542 @@
+{
+ "1": {
+  "test_frequency_response_data_input": "documentation",
+  "test_hz_converts_frequency_axis_only": "test",
+  "test_omega_limits_are_in_hz_when_hz": "documentation"
+ },
+ "2": {
+  "test_integer_array_with_default_period": "documentation",
+  "test_second_call_with_different_period_on_same_array": "unstated",
+  "test_tiny_angles_with_default_period": "test"
+ },
+ "3": {
+  "test_equal_scaling_gives_equal_units": "documentation",
+  "test_rcparams_override_is_applied_on_each_call": "documentation"
+ },
+ "4": {
+  "test_initial_state_is_padded_with_zeros": "documentation",
+  "test_transpose": "documentation"
+ },
+ "5": {
+  "test_returns_tuple_with_linear_constraint_type": "documentation",
+  "test_bounds_are_passed_through": "documentation",
+  "test_matrix_selects_each_disturbance_once": "documentation",
+  "test_parameters_build_a_scipy_constraint": "documentation",
+  "test_second_call_with_new_bounds": "documentation",
+  "test_very_small_bounds": "documentation",
+  "test_very_large_bounds": "documentation"
+ },
+ "6": {
+  "test_frequency_response_data_input": "documentation",
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "7": {
+  "test_input_units_scale_gain": "test"
+ },
+ "8": {
+  "test_lines_array_shape_matches_subplots": "documentation",
+  "test_very_small_phase_at_tiny_frequency": "test"
+ },
+ "9": {
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "10": {
+  "test_two_element_omega_matches_omega_limits": "documentation"
+ },
+ "11": {
+  "test_pole_warns_by_default": "documentation"
+ },
+ "12": {
+  "test_output_in_other_units": "test"
+ },
+ "13": {
+  "test_discrete_time_step_mismatch_raises_value_error": "documentation",
+  "test_transpose": "documentation"
+ },
+ "14": {
+  "test_matrix_equation_gain_and_eigenvalues": "documentation"
+ },
+ "15": {
+  "test_equal_scaling": "documentation",
+  "test_rcparams_override_is_applied": "documentation",
+  "test_uses_given_figure": "documentation"
+ },
+ "16": {
+  "test_discrete_time_system_keeps_timebase": "test",
+  "test_generic_name_for_converted_system": "documentation",
+  "test_names_accepted_with_matrix_form": "documentation",
+  "test_string_matrices": "documentation"
+ },
+ "17": {
+  "test_omega_limits_and_num": "documentation"
+ },
+ "18": {
+  "test_omega_limits_are_in_Hz_when_Hz_true": "documentation"
+ },
+ "19": {
+  "test_integer_input_with_default_period": "documentation",
+  "test_second_call_with_changed_period": "documentation",
+  "test_very_small_continuous_angles_default_period": "test"
+ },
+ "20": {},
+ "21": {
+  "test_frequency_response_data": "documentation",
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "22": {
+  "test_output_one_step_horizon": "documentation",
+  "test_output_two_step_horizon": "documentation",
+  "test_receding_horizon_closed_loop": "documentation",
+  "test_simulated_output_uses_current_state": "documentation",
+  "test_states_are_basis_coefficients": "test"
+ },
+ "23": {
+  "test_very_large_gain_from_small_output_units": "unstated",
+  "test_very_small_gain_from_large_output_units": "unstated"
+ },
+ "24": {
+  "test_complex_frequency_response_data": "documentation",
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "25": {
+  "test_string_matrices": "documentation"
+ },
+ "26": {
+  "test_pole_warning_can_be_disabled_then_enabled": "documentation",
+  "test_pole_warns_by_default": "documentation"
+ },
+ "27": {
+  "test_convert_state_space": "test",
+  "test_convert_state_space_very_small_gain": "unstated",
+  "test_z_variable": "unstated"
+ },
+ "28": {
+  "test_second_call_with_new_bounds": "documentation",
+  "test_several_asymmetric_disturbances": "documentation",
+  "test_single_disturbance": "documentation",
+  "test_very_large_bounds": "documentation",
+  "test_very_small_bounds": "documentation"
+ },
+ "29": {
+  "test_custom_line_style": "documentation",
+  "test_default_line_style_is_dotted": "documentation",
+  "test_magnitude_contours_have_requested_closed_loop_gain": "documentation",
+  "test_magnitude_labels_match_their_lines": "documentation",
+  "test_no_phase_labels_when_disabled": "documentation",
+  "test_phase_contours_have_requested_closed_loop_phase": "documentation",
+  "test_phase_labels_match_their_lines": "documentation",
+  "test_return_types_and_label_correspondence": "documentation",
+  "test_second_call_on_same_axes_uses_new_values": "documentation",
+  "test_uses_current_axes_when_ax_is_none": "documentation",
+  "test_uses_given_axes_instead_of_current": "documentation",
+  "test_very_large_closed_loop_gain": "documentation",
+  "test_very_small_closed_loop_gain": "documentation"
+ },
+ "30": {
+  "test_input_index_with_negative_output_index": "test",
+  "test_returns_ndarray": "documentation"
+ },
+ "31": {
+  "test_bounds_are_the_ones_given": "documentation",
+  "test_constraint_accepts_only_disturbances_within_range": "documentation",
+  "test_matrix_picks_one_distinct_variable_per_disturbance": "documentation",
+  "test_returns_four_element_linear_constraint_tuple": "documentation"
+ },
+ "32": {
+  "test_state_space_very_small_gain": "test"
+ },
+ "33": {
+  "test_string_inputs": "documentation"
+ },
+ "34": {
+  "test_basis_coefficients_are_states": "documentation",
+  "test_one_step_horizon_output": "documentation",
+  "test_second_call_with_new_state": "documentation",
+  "test_simulated_response_to_state_sequence": "documentation",
+  "test_two_step_horizon_output_is_first_input": "documentation",
+  "test_very_large_state": "documentation",
+  "test_very_small_state": "documentation"
+ },
+ "35": {
+  "test_discrete_time_system": "test",
+  "test_names_with_matrices": "documentation",
+  "test_string_matrices": "documentation",
+  "test_very_large_gain": "unstated",
+  "test_very_small_gain": "unstated"
+ },
+ "36": {
+  "test_warns_when_not_enough_data": "documentation"
+ },
+ "37": {
+  "test_input_in_other_units": "test"
+ },
+ "38": {
+  "test_indices_with_subsystems_of_different_sizes": "test",
+  "test_negative_gain_connection_counts_as_used": "test",
+  "test_one_output_feeding_two_inputs": "test",
+  "test_one_system_input_shared_by_two_subsystems": "test",
+  "test_reports_unused_inputs_and_outputs_with_indices_and_names": "test",
+  "test_result_reflects_replaced_connect_map": "test",
+  "test_returns_two_empty_dicts_when_everything_is_used": "test",
+  "test_subsystem_with_nothing_attached_is_fully_unused": "test"
+ },
+ "39": {
+  "test_omega_limits_in_hz_after_rad_per_sec": "documentation",
+  "test_omega_limits_in_rad_per_sec": "documentation",
+  "test_two_element_omega_list_equals_omega_limits": "documentation"
+ },
+ "40": {
+  "test_matrices_given_as_strings": "documentation",
+  "test_remove_useless_states_removes_decoupled_stable_state": "documentation"
+ },
+ "41": {
+  "test_pole_warns_by_default": "documentation"
+ },
+ "42": {
+  "test_integer_input_default_period": "documentation",
+  "test_integer_input_integer_period": "documentation",
+  "test_jump_of_several_periods": "documentation",
+  "test_list_input": "documentation",
+  "test_period_in_degrees": "documentation",
+  "test_period_positional": "documentation",
+  "test_step_just_above_half_period_is_removed": "documentation",
+  "test_step_just_below_half_period_is_kept": "documentation"
+ },
+ "43": {
+  "test_db_true": "documentation",
+  "test_frd_data_uses_its_own_frequencies": "documentation",
+  "test_matrix_singular_values": "documentation",
+  "test_multiple_systems_legend_center_right": "documentation",
+  "test_omega_limits_in_hz": "documentation",
+  "test_plot_false_returns_three_values": "documentation"
+ },
+ "44": {
+  "test_custom_line_styles": "documentation",
+  "test_default_line_styles": "documentation",
+  "test_line_keywords_are_passed": "documentation",
+  "test_lines_elements_are_line2d": "documentation"
+ },
+ "45": {
+  "test_omega_limits_in_Hz": "documentation"
+ },
+ "46": {
+  "test_warns_when_data_shorter_than_m": "documentation"
+ },
+ "47": {
+  "test_complex_conjugate_poles": "test",
+  "test_continuous_alpha_keeps_poles_left_of_alpha": "test",
+  "test_default_alpha_moves_fast_continuous_poles": "test",
+  "test_default_alpha_moves_small_discrete_poles": "test",
+  "test_discrete_alpha_keeps_poles_inside_radius": "test",
+  "test_discrete_alpha_uses_modulus_not_real_part": "test",
+  "test_discrete_time_placement": "test",
+  "test_documented_example": "test",
+  "test_multi_input_gain_shape_and_eigenvalues": "test",
+  "test_repeated_poles": "test"
+ },
+ "48": {
+  "test_mimo_scalar_weights_become_identity_times_w": "documentation",
+  "test_nonsquare_matrix_weights": "documentation",
+  "test_nonsquare_scalar_weights_use_ny_and_nu": "documentation",
+  "test_only_w1": "documentation",
+  "test_only_w2": "documentation",
+  "test_only_w3": "documentation",
+  "test_returns_state_space": "documentation",
+  "test_siso_all_weights_at_imaginary_frequency": "documentation",
+  "test_siso_all_weights_at_s_equals_1": "documentation",
+  "test_siso_closed_loop_gives_weighted_s_ks_t": "documentation",
+  "test_w1_and_w3_without_w2": "documentation"
+ },
+ "49": {
+  "test_keywords_with_four_matrices": "documentation",
+  "test_scaled_gain_strictly_proper": "unstated",
+  "test_scaled_gain_with_feedthrough": "unstated",
+  "test_string_matrices": "documentation"
+ },
+ "50": {
+  "test_string_inputs": "documentation"
+ },
+ "51": {
+  "test_transpose": "documentation"
+ },
+ "52": {
+  "test_string_inputs": "documentation"
+ },
+ "53": {
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "54": {
+  "test_mimo_feedback": "documentation",
+  "test_nonlinear_plant_with_nonlinear_static_feedback": "documentation"
+ },
+ "55": {
+  "test_combine_discrete_systems_with_dt": "documentation",
+  "test_discrete_state_space_conversion_keeps_timebase": "test"
+ },
+ "56": {
+  "test_equal_scaling_sets_equal_aspect": "documentation",
+  "test_given_figure_used_even_when_not_current": "documentation",
+  "test_rcparams_override_is_applied_to_axes": "documentation"
+ },
+ "57": {
+  "test_grid_is_added_to_the_given_axes_only": "documentation",
+  "test_grid_uses_current_axes_and_keeps_existing_data": "documentation",
+  "test_labels_match_lines_in_number": "documentation",
+  "test_line_style_is_applied": "documentation",
+  "test_magnitude_labels_correspond_to_their_lines": "documentation",
+  "test_magnitude_lines_have_requested_closed_loop_gain": "documentation",
+  "test_phase_labels_can_be_switched_off": "documentation",
+  "test_phase_labels_correspond_to_their_lines": "documentation",
+  "test_phase_lines_have_requested_closed_loop_phase": "documentation",
+  "test_returns_four_lists_of_the_documented_types": "documentation"
+ },
+ "58": {
+  "test_generic_name_when_unspecified_from_system": "documentation",
+  "test_keyword_names_with_matrices": "documentation",
+  "test_string_inputs": "documentation"
+ },
+ "59": {
+  "test_equal_scaling_gives_equal_units": "documentation",
+  "test_rcparams_override_applies_and_can_change": "documentation"
+ },
+ "60": {
+  "test_default_line_styles": "unstated",
+  "test_keyword_line_properties_are_applied": "unstated",
+  "test_labels_appear_in_legend": "documentation",
+  "test_primary_curve_matches_frequency_response": "unstated",
+  "test_response_data_input": "unstated"
+ },
+ "61": {
+  "test_combine_discrete_transfer_functions_with_dt": "documentation",
+  "test_default_timebase_constant_gain": "documentation"
+ },
+ "62": {
+  "test_all_scalar_weights_siso": "documentation",
+  "test_extreme_plant_gain": "documentation",
+  "test_extreme_weights": "documentation",
+  "test_mimo_rectangular_weights": "documentation",
+  "test_mimo_scalar_weights_expand_to_identity": "documentation",
+  "test_only_w1": "documentation",
+  "test_only_w2": "documentation",
+  "test_only_w3": "documentation",
+  "test_second_call_with_changed_weight": "documentation"
+ },
+ "63": {
+  "test_mimo_scalar_frequency_is_two_dimensional": "test"
+ },
+ "64": {
+  "test_siso_scalar_input_returns_complex_scalar": "documentation"
+ },
+ "65": {
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "66": {
+  "test_legend_for_multiple_responses": "documentation",
+  "test_lines_array_matches_subplot_shape": "documentation",
+  "test_rcparams_override_is_used": "documentation"
+ },
+ "67": {
+  "test_returns_tuple_with_constraint_type_and_bounds": "documentation"
+ },
+ "68": {
+  "test_zero_input_free_response": "documentation"
+ },
+ "69": {
+  "test_continuous_alpha_leaves_eigenvalue_below_alpha": "test",
+  "test_continuous_alpha_with_all_eigenvalues_below_gives_zero_gain": "test",
+  "test_continuous_double_integrator": "test",
+  "test_default_alpha_moves_fast_stable_continuous_poles": "test",
+  "test_default_alpha_moves_small_modulus_discrete_poles": "test",
+  "test_discrete_alpha_leaves_eigenvalue_inside_radius": "test",
+  "test_discrete_alpha_uses_modulus_not_real_part": "test",
+  "test_discrete_time_gain": "test",
+  "test_documentation_example_gain": "test",
+  "test_multi_input_places_requested_poles": "test",
+  "test_returns_two_dimensional_gain_for_single_input": "test"
+ },
+ "70": {
+  "test_returns_ndarray": "documentation"
+ },
+ "71": {
+  "test_grid_default_follows_config_on_second_call": "unstated",
+  "test_lines_array_shape_matches_subplot_shape": "documentation",
+  "test_very_low_frequency_gives_very_small_phase": "test"
+ },
+ "72": {
+  "test_frequency_response_data_input": "documentation",
+  "test_omega_limits_are_in_Hz_when_Hz_true": "documentation"
+ },
+ "73": {
+  "test_pole_warning_can_be_disabled_after_warning_call": "documentation",
+  "test_pole_warns_by_default": "documentation"
+ },
+ "74": {
+  "test_custom_labels": "documentation",
+  "test_default_omega_points_lie_on_curve": "documentation",
+  "test_discrete_time_system": "documentation",
+  "test_explicit_axes": "documentation",
+  "test_first_order_lag_values": "documentation",
+  "test_format_string": "documentation",
+  "test_frequency_response_data_input": "documentation",
+  "test_gain_shifts_magnitude_only": "documentation",
+  "test_integrator_values": "documentation",
+  "test_line_keywords": "documentation",
+  "test_list_of_systems_gives_one_line_each_with_legend": "documentation",
+  "test_omega_end_points": "documentation",
+  "test_rcparams_override": "documentation",
+  "test_return_object_structure": "documentation",
+  "test_third_order_phase_beyond_180": "documentation"
+ },
+ "75": {
+  "test_default_line_styles": "documentation",
+  "test_discrete_time_values": "documentation",
+  "test_line_keywords_are_passed_to_matplotlib": "documentation",
+  "test_mirror_style_false_omits_mirror": "test",
+  "test_multiple_systems_and_labels": "documentation",
+  "test_primary_and_mirror_values": "documentation",
+  "test_response_data_input": "documentation",
+  "test_second_call_with_new_max_curve_magnitude": "documentation",
+  "test_second_call_with_new_omega": "documentation",
+  "test_two_element_omega_equals_omega_limits": "documentation",
+  "test_very_high_frequency_units": "documentation",
+  "test_very_large_gain": "documentation",
+  "test_very_low_frequency_units": "documentation",
+  "test_very_small_gain": "documentation"
+ },
+ "76": {
+  "test_string_inputs": "documentation"
+ },
+ "77": {
+  "test_warns_when_data_shorter_than_m": "documentation"
+ },
+ "78": {
+  "test_default_number_of_samples": "documentation",
+  "test_omega_limits_in_hz": "documentation"
+ },
+ "79": {
+  "test_string_matrices": "documentation"
+ },
+ "80": {
+  "test_custom_magnitude_contours_have_requested_gain": "documentation",
+  "test_custom_phase_contours_have_requested_phase": "documentation",
+  "test_default_line_style_is_dotted": "documentation",
+  "test_draws_on_given_axes_only": "documentation",
+  "test_grid_over_existing_multi_turn_plot_keeps_contour_values": "documentation",
+  "test_labels_match_lines_in_number": "documentation",
+  "test_line_style_is_applied": "documentation",
+  "test_magnitude_labels_correspond_to_their_lines": "documentation",
+  "test_minus_90_degree_contour_lies_on_n_circle": "documentation",
+  "test_phase_labels_can_be_disabled": "documentation",
+  "test_phase_labels_correspond_to_their_lines": "documentation",
+  "test_returns_four_lists_of_artists": "documentation",
+  "test_six_db_contour_lies_on_m_circle": "documentation",
+  "test_uses_current_axes_when_ax_is_none": "documentation",
+  "test_zero_db_contour_is_vertical_line_in_nyquist_plane": "documentation"
+ },
+ "81": null,
+ "82": {
+  "test_closed_loop_gives_weighted_S_KS_T": "documentation",
+  "test_mimo_rectangular_weights": "documentation",
+  "test_mimo_scalar_weights_become_scaled_identity": "documentation",
+  "test_only_w1": "documentation",
+  "test_only_w2": "documentation",
+  "test_only_w3": "documentation",
+  "test_siso_all_weights_hand_values_at_s_equals_j": "documentation"
+ },
+ "83": {
+  "test_transfer_function_extreme_scales": "test"
+ },
+ "84": {
+  "test_alpha_continuous_keeps_pole_left_of_alpha": "test",
+  "test_alpha_discrete_uses_modulus": "test",
+  "test_complex_conjugate_poles": "test",
+  "test_default_alpha_moves_small_modulus_pole_discrete": "test",
+  "test_default_alpha_moves_very_stable_pole_continuous": "test",
+  "test_discrete_time_gain": "test",
+  "test_documented_example_gain": "test",
+  "test_multi_input_eigenvalues_and_shape": "test",
+  "test_repeated_poles": "test",
+  "test_second_call_after_changing_A_in_place": "test",
+  "test_second_call_with_alpha_added": "test",
+  "test_second_call_with_new_poles": "test",
+  "test_time_unit_scaling_of_dynamics": "test",
+  "test_very_large_input_matrix_gives_very_small_gain": "test",
+  "test_very_small_input_matrix_gives_very_large_gain": "test"
+ },
+ "85": {},
+ "86": {
+  "test_input_index_extreme_gain": "documentation",
+  "test_output_index_extreme_gain": "documentation",
+  "test_solution_is_ndarray": "documentation"
+ },
+ "87": {
+  "test_custom_magnitudes": "documentation",
+  "test_magnitude_labels_correspond_to_lines": "documentation",
+  "test_second_call_on_same_axes_uses_new_inputs": "documentation",
+  "test_very_large_magnitude": "documentation",
+  "test_very_small_magnitude": "documentation"
+ },
+ "88": {
+  "test_closed_loop_receding_horizon": "unstated",
+  "test_continuous_time_system_rejected": "unstated",
+  "test_custom_name_and_labels": "unstated",
+  "test_default_labels": "unstated",
+  "test_default_name": "unstated",
+  "test_dimensions_multiple_inputs": "unstated",
+  "test_dimensions_single_input": "unstated",
+  "test_input_output_response": "unstated",
+  "test_output_independent_of_initial_guess_state": "unstated",
+  "test_output_is_first_optimal_input": "unstated",
+  "test_output_multiple_inputs": "unstated",
+  "test_output_respects_input_constraint": "unstated",
+  "test_output_shorter_horizon": "unstated",
+  "test_output_with_basis": "unstated",
+  "test_returns_discrete_time_nonlinear_iosystem": "unstated"
+ },
+ "89": {
+  "test_input_index_scales_with_gain": "test",
+  "test_output_index_scales_inversely_with_gain": "test",
+  "test_returns_ndarray": "documentation"
+ },
+ "90": {
+  "test_all_scalar_weights_siso": "documentation",
+  "test_mimo_nonsquare_weights": "test",
+  "test_mimo_scalar_weights_expand_to_identity": "documentation",
+  "test_only_w1": "documentation",
+  "test_only_w2": "documentation",
+  "test_only_w3": "documentation",
+  "test_second_call_with_changed_weight": "documentation",
+  "test_very_large_plant_gain": "documentation",
+  "test_very_small_plant_gain": "documentation",
+  "test_very_small_weights": "documentation"
+ },
+ "91": {
+  "test_warns_when_data_shorter_than_m": "documentation"
+ },
+ "92": {
+  "test_first_value_outside_principal_range_is_kept": "documentation",
+  "test_integer_input_with_default_period": "documentation",
+  "test_integer_input_with_integer_period": "documentation",
+  "test_jump_just_above_half_period_is_removed": "documentation",
+  "test_jump_just_below_half_period_is_kept": "documentation",
+  "test_jump_spanning_several_periods": "documentation",
+  "test_period_in_degrees": "documentation",
+  "test_repeated_wraps_accumulate": "documentation",
+  "test_small_period": "documentation"
+ },
+ "93": {
+  "test_basis_states_are_coefficients": "test",
+  "test_closed_loop_receding_horizon": "documentation",
+  "test_input_gain_and_weights": "documentation",
+  "test_internal_state_does_not_change_convex_optimum": "documentation",
+  "test_output_is_first_optimal_input": "documentation",
+  "test_second_call_with_new_state": "documentation",
+  "test_second_controller_from_same_problem": "documentation",
+  "test_very_large_state": "documentation",
+  "test_very_small_state": "documentation"
+ },
+ "94": {
+  "test_discrete_time_step_mismatch": "documentation",
+  "test_transpose": "documentation"
+ }
+}

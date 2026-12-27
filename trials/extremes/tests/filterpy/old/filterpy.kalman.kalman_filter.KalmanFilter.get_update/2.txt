@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.KalmanFilter.get_update/2.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class example says `f.R = 5` is allowed and then that R "must be a 2 dimensional array", where one rule is expected, because these two statements conflict for dim_z=1.
+  - `compute_log_likelihood` is documented as a constructor parameter, but the outline shows `__init__(self, dim_x, dim_z)`, so either the signature or the parameter list appears to be out of date.
+
+The author said this is not settled by what it was given:
+  - `get_update` defaults to `z=None` without saying what it means; should it return the current (x, P) unchanged, or is it an error?

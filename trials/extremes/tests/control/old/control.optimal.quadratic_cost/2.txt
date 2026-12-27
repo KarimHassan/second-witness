@@ -1,0 +1,5 @@
+14 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.optimal.quadratic_cost/2.py)
+checked: libs/control/control/optimal.py
+
+The author said this is not settled by what it was given:
+  - x0 and u0 are documented as 1D arrays but default to the scalar 0; should a nonzero scalar be applied to every component or rejected?

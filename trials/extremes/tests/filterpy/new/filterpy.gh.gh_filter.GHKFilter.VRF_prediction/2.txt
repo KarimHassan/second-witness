@@ -1,0 +1,56 @@
+3 agree, 13 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.gh.gh_filter.GHKFilter.VRF_prediction/2.py)
+checked: libs/filterpy/filterpy/gh/gh_filter.py
+
+  test_vrf_prediction_typical_gains
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_second_typical_gains
+    ACTUAL: array(1.068345)
+    DESIRED: array(2.233083)
+
+  test_vrf_prediction_matches_variance_definition[0.2-0.02-0.001]
+    ACTUAL: array(0.103545)
+    DESIRED: array(0.223972)
+
+  test_vrf_prediction_matches_variance_definition[0.5-0.4-0.1]
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_matches_variance_definition[0.8-0.5-0.1]
+    ACTUAL: array(1.068345)
+    DESIRED: array(2.233083)
+
+  test_vrf_prediction_matches_variance_definition[0.9-0.7-0.2]
+    ACTUAL: array(1.414861)
+    DESIRED: array(3.715447)
+
+  test_vrf_prediction_matches_variance_definition[1.0-0.5-0.05]
+    ACTUAL: array(1.810811)
+    DESIRED: array(2.481481)
+
+  test_vrf_prediction_independent_of_units[1e-12-1e-12]
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_independent_of_units[1000000000000.0-1000000000000.0]
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_independent_of_units[1e-12-1000000000000.0]
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_independent_of_units[1000000000000.0-1e-12]
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_second_call_after_changing_gains
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+  test_vrf_prediction_second_call_after_changing_only_k
+    ACTUAL: array(0.552941)
+    DESIRED: array(3.615385)
+
+The author named nothing that looks wrong or is left open.

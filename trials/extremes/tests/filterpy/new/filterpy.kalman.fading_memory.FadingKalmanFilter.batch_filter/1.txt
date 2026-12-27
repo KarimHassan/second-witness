@@ -1,0 +1,9 @@
+10 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.kalman.fading_memory.FadingKalmanFilter.batch_filter/1.py)
+checked: libs/filterpy/filterpy/kalman/fading_memory.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `S` is documented twice, the second time as "Inverse system uncertainty"; I would expect that entry to be named `SI`, since one attribute cannot hold both S and its inverse.
+  - batch_filter says measurements are at each time step `self.dt`; I would expect no mention of it, since the class documents no `dt` attribute.
+
+The author said this is not settled by what it was given:
+  - how does alpha enter the predicted covariance when alpha > 1: alpha**2 * F P F' + Q, alpha * F P F' + Q, or another formula?

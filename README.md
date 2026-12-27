@@ -242,6 +242,10 @@ with that. In [a trial on two more applications](trials/reach/README.md) it pass
 The same trial shows what to expect: 44 to 47 % of the planted mistakes were caught, and about one set of tests in five
 had a false alarm. Expect most from functions that take numbers, arrays and tables.
 
+The tests use ordinary numbers. A result that goes wrong only when it is very small or very large is nearly always missed: 5 of 184 such
+planted mistakes were caught in [a trial](trials/extremes/README.md). Asking for such numbers caught 156 of them, but
+gave more false alarms than its rule allowed and found no further real mistake in two libraries, so it was not taken in.
+
 It does not see async functions, functions without documentation, methods of a class whose
 `__init__` is outside the package, or a change in another file. A method that needs a database or a
 service will only raise errors.

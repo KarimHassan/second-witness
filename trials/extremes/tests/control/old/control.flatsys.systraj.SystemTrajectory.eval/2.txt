@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in trials/extremes/tests/control/old/control.flatsys.systraj.SystemTrajectory.eval/2.py)
+checked: libs/control/control/flatsys/systraj.py
+
+The author said this is not settled by what it was given:
+  - `flaglen` is called "the number of derivatives", so does it count the zeroth derivative (3 for z, z', z'') or not (2)?

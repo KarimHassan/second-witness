@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.common.discretization.van_loan_discretization/1.py)
+checked: libs/filterpy/filterpy/common/discretization.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the description says it returns "the sigma and Q_k", I would expect "phi (the state transition matrix) and Q_k", because the example returns phi = exp(F*dt) and sigma usually denotes a standard deviation or covariance.

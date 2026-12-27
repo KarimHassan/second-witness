@@ -1,0 +1,18 @@
+32 agree, 3 disagree (tests saved in trials/extremes/tests/filterpy/new/filterpy.leastsq.least_squares.LeastSquaresFilter.update/1.py)
+checked: libs/filterpy/filterpy/leastsq/least_squares.py
+
+  test_x_has_documented_shape[0]
+    assert (1,) == (1, 1)
+
+  test_x_has_documented_shape[1]
+    assert (2,) == (2, 1)
+
+  test_x_has_documented_shape[2]
+    assert (3,) == (3, 1)
+
+The author thinks this is stated wrongly. Check it first:
+  - "K[1] for orders 0 and 1" is stated, I would expect "K[1] for orders 1 and 2", because an order 0 filter has only one gain and an order 2 filter has three.
+  - the example reads lsq.error and lsq.derror, I would expect lsq.x or lsq.errors(), because neither attribute is documented and the estimates are held in x.
+
+The author said this is not settled by what it was given:
+  - with fewer than order+1 measurements the derivatives are not determined by the data; what should x contain during those first updates?

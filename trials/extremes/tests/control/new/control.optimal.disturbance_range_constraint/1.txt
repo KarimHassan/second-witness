@@ -1,0 +1,39 @@
+0 agree, 11 disagree (tests saved in trials/extremes/tests/control/new/control.optimal.disturbance_range_constraint/1.py)
+checked: libs/control/control/optimal.py
+
+  test_returns_tuple_with_linear_constraint_type
+    assert False
+    False = isinstance(<scipy.optimize._constraints.LinearConstraint object at 0x114069160>, tuple)
+
+  test_bounds_are_passed_through[lb0-ub0]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_bounds_are_passed_through[lb1-ub1]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_bounds_are_passed_through[lb2-ub2]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_matrix_selects_each_disturbance_once[1]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_matrix_selects_each_disturbance_once[2]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_matrix_selects_each_disturbance_once[3]
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_parameters_build_a_scipy_constraint
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_very_small_bounds
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_very_large_bounds
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+  test_second_call_with_new_bounds
+    TypeError: 'LinearConstraint' object is not subscriptable
+
+The author said this is not settled by what it was given:
+  - which signals of `sys` count as disturbances and where they sit in the constrained variable vector (column count and order of the matrix), so should the documentation state this layout?

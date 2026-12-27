@@ -1,0 +1,10 @@
+21 agree, 0 disagree (tests saved in trials/extremes/tests/filterpy/old/filterpy.kalman.kalman_filter.KalmanFilter.get_update/1.py)
+checked: libs/filterpy/filterpy/kalman/kalman_filter.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the example sets f.R = 5 and then says "this must be a 2 dimensional array", I would expect one rule, since a scalar contradicts that note.
+  - the example uses F = [[1,1],[0,1]] (dt = 1) with Q_discrete_white_noise(dt=0.1), I would expect the same dt in both, since they model the same time step.
+  - compute_log_likelihood is documented as a constructor parameter, I would expect it in __init__ or not listed, since the signature is __init__(self, dim_x, dim_z).
+
+The author said this is not settled by what it was given:
+  - z defaults to None but get_update does not document it, so should None return the current (x, P) unchanged or be rejected?

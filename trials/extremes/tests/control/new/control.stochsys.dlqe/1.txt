@@ -1,0 +1,15 @@
+12 agree, 2 disagree (tests saved in trials/extremes/tests/control/new/control.stochsys.dlqe/1.py)
+checked: libs/control/control/stochsys.py
+
+  test_very_small_gain_from_large_output_units
+    numpy.linalg.LinAlgError: Failed to find a finite solution.
+
+  test_very_large_gain_from_small_output_units
+    [0, 0]: 600000000000.0 (ACTUAL), 500000000000.0 (DESIRED)
+    ACTUAL: array([[6.e+11]])
+    DESIRED: array([[5.e+11]])
+
+The author thinks this is stated wrongly. Check it first:
+  - P solves "A P + P A^T - (P C^T + G N) R^-1 (C P + N^T G^T) + G Q G^T = 0", expected P = A P A^T - A P C^T (C P C^T + R)^-1 C P A^T + G Q G^T, because the stated one is the continuous-time equation.
+  - NN is "not yet supported", yet an example calls dlqe(A, G, C, QN, RN, NN) and the noise model defines E{w v^T} = NN, expected the example to be removed or NN to be supported, because the statements contradict each other.
+  - the signature line reads "dlqe(A, G, C, QN, RN, [, N])", expected "dlqe(A, G, C, QN, RN[, NN])", because of the extra comma and the different name for the cross covariance.
