@@ -1,0 +1,32 @@
+{
+ "commits": 9728,
+ "all": {
+  "no code and test": 4918,
+  "several functions": 993,
+  "one function": 1386,
+  "signature changed": 103,
+  "no single function that check would check": 2328
+ },
+ "subject says fix": {
+  "one function": 706,
+  "signature changed": 26,
+  "no code and test": 752,
+  "several functions": 312,
+  "no single function that check would check": 1142
+ },
+ "since 10 December, own tests": {
+  "confirmed": 194,
+  "no test turned": 45,
+  "tests did not run": 38,
+  "no test file": 13,
+  "no package": 1,
+  "not installed": 37
+ },
+ "not installed": [
+  "HypothesisWorks/hypothesis",
+  "bokeh/bokeh",
+  "langchain-ai/langchain",
+  "pybamm-team/PyBaMM",
+  "quantumlib/Cirq"
+ ]
+}

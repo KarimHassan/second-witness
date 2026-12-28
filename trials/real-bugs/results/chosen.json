@@ -1,0 +1,2551 @@
+[
+ {
+  "repo": "pygments/pygments",
+  "commit": "451e68de808bd1460f0ef7e221f3ba79e48fcbde",
+  "when": "2026-12-27T20:52:15+01:00",
+  "subject": "Merge PR #3253: HtmlFormatter: size the line number column by the numbers that linenostep prints",
+  "says fix": false,
+  "why not": "",
+  "path": "pygments/formatters/html.py",
+  "function": "HtmlFormatter.format_unencoded",
+  "tests": [
+   "tests/test_html_formatter.py"
+  ],
+  "code": [
+   "pygments/formatters/html.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_html_formatter::test_linenostep_width_uses_visible_numbers"
+  ],
+  "passing": 70,
+  "where": "",
+  "package": "pygments",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With table or inline line numbers and linenostep greater than 1, the formatter padded the column to the width of the last line number even when that number was hidden. It should use the width of the largest number actually printed, or one character if none are printed."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With `linenos='table'` or `'inline'` and `linenostep` > 1, for a source whose last line number has more digits than the largest line number actually printed (e.g. 13 lines with linenostep=8, which prints only \"8\"), the line-number column was sized from the last line number (\"13\" -> width 2), so the visible numbers were padded with a leading space (\" 8\") and the gutter was wider than needed. The column should be sized from the largest line number that linenostep actually prints (\"8\" -> width 1), so no padding is added; when all numbers are shown (no linenostep) the padding to the last line number is unchanged."
+   }
+  }
+ },
+ {
+  "repo": "pygments/pygments",
+  "commit": "8c1fe89a3d674f3e87f0f0a5f2c312b3e045f531",
+  "when": "2026-12-27T12:45:08+01:00",
+  "subject": "Merge PR #3820: HtmlFormatter: scope the pre and line number styles to the selector",
+  "says fix": false,
+  "why not": "",
+  "path": "pygments/formatters/html.py",
+  "function": "HtmlFormatter.get_style_defs",
+  "tests": [
+   "tests/test_html_formatter.py"
+  ],
+  "code": [
+   "pygments/formatters/html.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_html_formatter::test_get_style_defs_scopes_pre_and_line_numbers"
+  ],
+  "passing": 66,
+  "where": "",
+  "package": "pygments",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When given one or more CSS selectors, or an explicitly configured cssclass, get_style_defs returned unscoped rules for pre elements and line numbers. These rules should be prefixed with each applicable selector so they do not affect unrelated elements."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When a cssclass was set or a selector (or list of selectors) was passed, get_style_defs still emitted the `pre` and line-number rules unscoped (`pre { line-height: 125%; }`, `td.linenos .normal`, `span.linenos`, `td.linenos .special`, `span.linenos.special`), so they applied to every <pre>/linenos element on the page instead of only the formatter's output; the right behaviour, as documented (selectors are prepended to the classes and cssclass is the default selector), is to prefix those rules with the selector(s) too, e.g. `.code pre { ... }` or `.one pre, .two pre { ... }`, as is already done for the background and token rules."
+   }
+  }
+ },
+ {
+  "repo": "stanfordnlp/dspy",
+  "commit": "a2b11f7e0ba3a27d6ee8b63539a3756daa97a3a1",
+  "when": "2026-12-27T21:36:09+02:00",
+  "subject": "fix(dspy): pair tool results in a History with their calls in any order (#11309)",
+  "says fix": true,
+  "why not": "",
+  "path": "dspy/adapters/types/history.py",
+  "function": "History.format",
+  "tests": [
+   "tests/adapters/test_chat_adapter.py"
+  ],
+  "code": [
+   "dspy/adapters/types/history.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[aba-finished1-ToolCalls-False]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[aba-finished1-ToolCalls-True]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[aba-finished1-annotation1-False]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[aba-finished1-annotation1-True]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[abc-finished0-ToolCalls-False]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[abc-finished0-ToolCalls-True]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[abc-finished0-annotation1-False]",
+   "tests.adapters.test_chat_adapter::test_tool_history_pairs_results_with_calls_in_any_order[abc-finished0-annotation1-True]"
+  ],
+  "passing": 94,
+  "where": "",
+  "package": "dspy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When tool results had matching call IDs but arrived in a different order, History.format discarded them in native mode or rendered them out of call order in non-native mode. It should pair results by ID in call order, preserving the recorded order among results with duplicate IDs."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a History message whose ToolCalls holds tool results recorded in a different order than the calls (e.g. parallel tools finishing out of order, with the same call IDs), History.format compared the ID lists, saw a mismatch and dropped the tool results (set tool_call_results to None) instead of rendering them; the right behaviour is to reorder the results to pair each call with the result bearing its ID and render them, dropping them only when an ID is missing."
+   }
+  }
+ },
+ {
+  "repo": "pyro-ppl/numpyro",
+  "commit": "38c8ddeafe4259cbf994fc9a6bdf74d52acdaca2",
+  "when": "2026-12-27T19:28:34+01:00",
+  "subject": "fix(infer): score the first step of scan in TraceEnum_ELBO (#2530)",
+  "says fix": true,
+  "why not": "",
+  "path": "numpyro/infer/elbo.py",
+  "function": "get_importance_trace_enum",
+  "tests": [
+   "test/contrib/test_enum_elbo.py"
+  ],
+  "code": [
+   "numpyro/contrib/control_flow/scan.py",
+   "numpyro/infer/elbo.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_factor_in_plate",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[1-1]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[1-2]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[2-1]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[2-2]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[2-3]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[2-4]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_lengths[2-5]",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_uses_the_minibatch_of_the_guide",
+   "test.contrib.test_enum_elbo::test_trace_enum_elbo_scan_with_unplated_global"
+  ],
+  "passing": 84,
+  "where": "",
+  "package": "numpyro",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For enumerated scans, the function could mishandle a singleton time dimension or confuse time with an enumerated variable, producing invalid site scores. It should squeeze unnamed singleton dimensions and reject unsupported dependencies, ambiguous time dimensions, and guides for scanned latent sites."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a model whose `scan` sites are run under TraceEnum_ELBO, the returned traces carried wrong log_prob/log_measure for the scan sites: with nothing enumerated a scan with one step left kept a spurious size-1 time dimension, the time dimension could be mislabelled as an enumerated or plate dimension (so the unrolled `_PREV_` steps and the remaining steps were not scored correctly), and the model's scan body did not replay the guide's subsample indices, giving a wrong loss; the right behaviour is correctly shaped and aligned log probabilities/measures for every step, with NotImplementedError raised for scan dependencies the ELBO cannot handle."
+   }
+  }
+ },
+ {
+  "repo": "sympy/sympy",
+  "commit": "0e98924aa6e5aee612cbe94dcce0f2af10583a86",
+  "when": "2026-12-26T23:07:20Z",
+  "subject": "Merge pull request #31901 from smichr/frac1",
+  "says fix": false,
+  "why not": "",
+  "path": "sympy/polys/domains/polynomialring.py",
+  "function": "PolynomialRing.from_FractionField",
+  "tests": [
+   "sympy/polys/domains/tests/test_domains.py"
+  ],
+  "code": [
+   "sympy/polys/domains/polynomialring.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "sympy.polys.domains.tests.test_domains::test_PolynomialRing_from_ground_FractionField"
+  ],
+  "passing": 55,
+  "where": "",
+  "package": "sympy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When the source fraction field was the coefficient domain of a multivariate polynomial ring, converting a rational function such as 1/z raised an error. It should return the constant polynomial with that rational function as its coefficient."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the source FractionField K0 is the ground domain of the target PolynomialRing (e.g. converting 1/z from QQ(z) into QQ(z)[x,y]), the old code called K1.ring.from_list([a]), which expects a nested coefficient list and so raised TypeError (a FracElement is not iterable) for rings in more than one variable; the right result, now given by K1(a), is the constant polynomial with a as its coefficient."
+   }
+  }
+ },
+ {
+  "repo": "sympy/sympy",
+  "commit": "870cf02760f6d0e307a5f5f13253b68cbdca6e43",
+  "when": "2026-12-26T18:39:16Z",
+  "subject": "Merge pull request #31989 from priyanshu643/fix-sdm-vstack",
+  "says fix": true,
+  "why not": "",
+  "path": "sympy/polys/matrices/sdm.py",
+  "function": "SDM.vstack",
+  "tests": [
+   "sympy/polys/matrices/tests/test_sdm.py"
+  ],
+  "code": [
+   "sympy/polys/matrices/sdm.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "sympy.polys.matrices.tests.test_sdm::test_SDM_vstack_does_not_change_inputs"
+  ],
+  "passing": 44,
+  "where": "",
+  "package": "sympy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When stacking matrices with nonempty rows, SDM.vstack shared the appended matrices' row dictionaries with the result, so modifying the result could also modify the inputs. It should copy those rows so the result can be modified independently."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For any call A.vstack(*B), the rows (inner dicts) of the returned matrix that came from the argument matrices B were the very same dict objects as in B, so a later in-place change to the result (e.g. C[1][0] = ZZ(99) or setitem) silently also modified the input matrix B (and changes to B showed up in the result); the stacked matrix must be independent of its inputs, with each of those rows copied."
+   }
+  }
+ },
+ {
+  "repo": "sympy/sympy",
+  "commit": "21556d58c2a67054f7224b36d5a4521a9c75c07f",
+  "when": "2026-12-26T09:41:48+01:00",
+  "subject": "Merge pull request #31986 from Ridima28/Fix-Incorrect-reference-frame-handling",
+  "says fix": true,
+  "why not": "",
+  "path": "sympy/physics/mechanics/body.py",
+  "function": "Body.kinetic_energy",
+  "tests": [
+   "sympy/physics/mechanics/tests/test_body.py"
+  ],
+  "code": [
+   "sympy/physics/mechanics/body.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "sympy.physics.mechanics.tests.test_body::test_kinetic_energy"
+  ],
+  "passing": 18,
+  "where": "",
+  "package": "sympy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When passed a Body as the frame argument, kinetic_energy used the class property Body.frame instead of the supplied body's reference frame, causing an error. It should compute kinetic energy relative to the supplied body's frame."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When a Body was passed as the frame argument, kinetic_energy replaced it with the class-level property object Body.frame instead of the passed body's own reference frame, so the kinetic energy computation failed (raised) rather than returning the energy measured in that body's frame; it should use frame.frame."
+   }
+  }
+ },
+ {
+  "repo": "psf/requests",
+  "commit": "411597aec6a58dd07c89e27edfd3c092fc5a9cb8",
+  "when": "2026-12-26T14:35:46-07:00",
+  "subject": "Fix mishandling of bytes file names in guess_filename (#7671)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/requests/utils.py",
+  "function": "guess_filename",
+  "tests": [
+   "tests/test_utils.py"
+  ],
+  "code": [
+   "src/requests/models.py",
+   "src/requests/utils.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_utils.TestGuessFilename::test_guess_filename_invalid[value3]"
+  ],
+  "passing": 218,
+  "where": "src",
+  "package": "requests",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For objects whose name was bytes starting with b'<' or ending with b'>', such as b'<stdin>', guess_filename returned the basename instead of None. It should reject these names just as it rejects equivalent string names."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For an object whose `name` is bytes and looks like a pseudo-file name such as `b\"<stdin>\"`, guess_filename returned `b\"<stdin>\"` as the filename (the `name[0] != \"<\"` check compared an int with a str, so the `<...>` filter never applied to bytes); the right result is `None`, as it already was for the str `\"<stdin>\"`. The commit also widens the annotation to `bytes | str | None` to match the bytes basenames the function already returns for ordinary bytes names."
+   }
+  }
+ },
+ {
+  "repo": "pygments/pygments",
+  "commit": "1ab1818555b126b4181744760992029e3a87669b",
+  "when": "2026-12-26T23:05:25+01:00",
+  "subject": "Merge branch 'batch-prs-22'",
+  "says fix": false,
+  "why not": "",
+  "path": "pygments/lexers/textfmts.py",
+  "function": "HttpLexer.get_tokens_unprocessed",
+  "tests": [
+   "tests/test_cmdline.py",
+   "tests/test_javascript.py",
+   "tests/test_mime.py"
+  ],
+  "code": [
+   "pygments/lexers/_firstchars/c_cpp.py",
+   "pygments/lexers/_firstchars/c_like.py",
+   "pygments/lexers/_firstchars/configs.py",
+   "pygments/lexers/_firstchars/css.py",
+   "pygments/lexers/_firstchars/dotnet.py",
+   "pygments/lexers/_firstchars/email.py",
+   "pygments/lexers/_firstchars/freefem.py",
+   "pygments/lexers/_firstchars/javascript.py",
+   "pygments/lexers/_firstchars/jsx.py",
+   "pygments/lexers/_firstchars/jvm.py",
+   "pygments/lexers/_firstchars/mime.py",
+   "pygments/lexers/_firstchars/objective.py",
+   "pygments/lexers/_firstchars/php.py",
+   "pygments/lexers/_firstchars/rdf.py",
+   "pygments/lexers/_firstchars/sql.py",
+   "pygments/lexers/_firstchars/textfmts.py",
+   "pygments/lexers/_mapping.py",
+   "pygments/lexers/c_cpp.py",
+   "pygments/lexers/configs.py",
+   "pygments/lexers/css.py",
+   "pygments/lexers/dotnet.py",
+   "pygments/lexers/email.py",
+   "pygments/lexers/graphql.py",
+   "pygments/lexers/javascript.py",
+   "pygments/lexers/jvm.py",
+   "pygments/lexers/mime.py",
+   "pygments/lexers/php.py",
+   "pygments/lexers/rdf.py",
+   "pygments/lexers/sql.py",
+   "pygments/lexers/textfmts.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_cmdline::test_node_console_escapeinside[1-\\u03c0]",
+   "tests.test_cmdline::test_node_console_escapeinside[1-a]",
+   "tests.test_cmdline::test_node_console_escapeinside[1-ab]",
+   "tests.test_cmdline::test_node_console_escapeinside[1-abc]",
+   "tests.test_cmdline::test_node_console_escapeinside[2-\\u03c0]",
+   "tests.test_cmdline::test_node_console_escapeinside[2-a]",
+   "tests.test_cmdline::test_node_console_escapeinside[2-ab]",
+   "tests.test_cmdline::test_node_console_escapeinside[2-abc]",
+   "tests.test_javascript::test_node_console_embedded_escapes[\"@keep@\"]",
+   "tests.test_javascript::test_node_console_embedded_escapes[/* @keep@ */]"
+  ],
+  "passing": 101,
+  "where": "",
+  "package": "pygments",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For HTTP messages with a multipart Content-Type and a boundary parameter, the lexer failed to use the boundary to tokenize the individual MIME parts correctly. It should recognize the delimiters and tokenize each part according to its content type, without carrying the boundary over to subsequent inputs."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the same HttpLexer instance lexed a second HTTP message without a multipart Content-Type after one whose Content-Type was multipart with a boundary parameter, get_tokens_unprocessed kept the previous content type and MIME lexer, so body lines such as `--part` were tokenized as MIME String.Delimiter instead of Text. Right: the content-type state is reset at the start of every call, so only the message's own Content-Type header decides whether the body is handed to the MIME lexer."
+   }
+  }
+ },
+ {
+  "repo": "stanfordnlp/dspy",
+  "commit": "fd3cfbc8ef9464fbc9216d143c2b4b0e8f5914e2",
+  "when": "2026-12-26T22:02:21+02:00",
+  "subject": "fix(dspy): count LM calls made in worker threads in dspy.track_usage (#11285)",
+  "says fix": true,
+  "why not": "",
+  "path": "dspy/utils/parallelizer.py",
+  "function": "ParallelExecutor.execute",
+  "tests": [
+   "tests/utils/test_usage_tracker.py"
+  ],
+  "code": [
+   "dspy/utils/parallelizer.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.utils.test_usage_tracker::test_parallel_executor_with_usage_tracker",
+   "tests.utils.test_usage_tracker::test_track_usage_counts_calls_made_in_workers[1]",
+   "tests.utils.test_usage_tracker::test_track_usage_counts_calls_made_in_workers[3]"
+  ],
+  "passing": 20,
+  "where": "",
+  "package": "dspy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When execute ran tasks that made LM calls under an active usage tracker, worker-thread usage was missing from the caller's totals. Each task should track its own usage independently and contribute it to the caller's totals, even if the task fails."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When execute was called inside an active dspy.track_usage() context, it deep-copied the usage tracker into each worker thread, so LM calls made by the tasks were never recorded in the caller's tracker (it stayed empty or undercounted). Now each item's usage is tracked separately and merged into the caller's tracker when the item finishes (including failed items), so track_usage() counts calls made in worker threads."
+   }
+  }
+ },
+ {
+  "repo": "PyPSA/PyPSA",
+  "commit": "bd5a96d75ba57dedee6270ef33415f815333e010",
+  "when": "2026-12-25T17:01:47+01:00",
+  "subject": "fix: secant losses no longer limit the flow below line capacity (#2258)",
+  "says fix": true,
+  "why not": "",
+  "path": "pypsa/optimization/constraints.py",
+  "function": "define_secant_loss_constraints",
+  "tests": [
+   "test/test_transmission_losses.py"
+  ],
+  "code": [
+   "pypsa/optimization/constraints.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.test_transmission_losses::test_secant_losses_do_not_limit_line_capacity[100]",
+   "test.test_transmission_losses::test_secant_losses_do_not_limit_line_capacity[1]"
+  ],
+  "passing": 10,
+  "where": "",
+  "package": "pypsa",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a lossy branch whose full-load flow falls between secant breakpoints, the function capped losses at the exact quadratic value, making the secant constraints restrict flow below capacity. It should cap losses at the secant approximation at full load so the branch can use its full capacity."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a lossy Line/Transformer dispatched at its capacity (flow = s_nom_max * s_max_pu, e.g. a short line whose first secant ends far beyond its rating), the loss variable was capped at the true quadratic value r * target**2, which is below the overestimating secant value at that flow, so the secant constraints effectively forced the flow below the line's capacity. The cap is now the secant approximation at full load (max over secants of slope*target + offset), so the flow is no longer limited below line capacity."
+   }
+  }
+ },
+ {
+  "repo": "pyro-ppl/numpyro",
+  "commit": "c8fd7373ef2b55aedf2559e529100c402622336e",
+  "when": "2026-12-25T20:05:17+01:00",
+  "subject": "fix(contrib): support vectorized chains in TFPKernel (#2522)",
+  "says fix": true,
+  "why not": "",
+  "path": "numpyro/contrib/tfp/mcmc.py",
+  "function": "TFPKernel.sample",
+  "tests": [
+   "test/contrib/test_tfp.py"
+  ],
+  "code": [
+   "numpyro/contrib/tfp/mcmc.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.contrib.test_tfp::test_vectorized_chains_multiple_runs[False]",
+   "test.contrib.test_tfp::test_vectorized_chains_multiple_runs[True]"
+  ],
+  "passing": 10,
+  "where": "",
+  "package": "numpyro",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With vectorized chains, the kernel could fail because it treated batched parameters as one chain and repeatedly vectorized the sampling function on successive initializations. It should reconstruct parameters for a single chain and vectorize sampling exactly once for each batched state, including when the kernel is reused."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With vectorized chains (e.g. MCMC with num_chains=2, chain_method='vectorized', so state carries params and rng_key with a leading chain axis), sample ran each chain through a log_prob_fn whose unravel_fn was built from the batched params (flat size num_chains*latent_size), so single-chain params raised a reshape error or were interpreted with a wrong shape; and since init re-wrapped self._sample_fn in vmap on every call, a second MCMC run on the same kernel double-vmapped and returned wrongly shaped samples. Now unravel_fn is built from one chain's params and sample applies vmap only when state.rng_key is batched, so each chain is run with single-chain params and results have the correct shape."
+   }
+  }
+ },
+ {
+  "repo": "pyscf/pyscf",
+  "commit": "2f552330b9cca148707fc1033e897dec2e7afceb",
+  "when": "2026-12-25T17:33:40+08:00",
+  "subject": "pbc: include lattice-sum images of atoms far outside the reference cell in eval_gto (#3750)",
+  "says fix": false,
+  "why not": "",
+  "path": "pyscf/pbc/gto/eval_gto.py",
+  "function": "get_lattice_Ls",
+  "tests": [
+   "pyscf/pbc/gto/test/test_cell.py"
+  ],
+  "code": [
+   "pyscf/pbc/gto/eval_gto.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "pyscf.pbc.gto.test.test_cell.KnownValues::test_eval_gto_atoms_outside_cell"
+  ],
+  "passing": 43,
+  "where": "",
+  "package": "pyscf",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For cells with atoms several lattice translations outside the reference cell, get_lattice_Ls omitted translation vectors needed to bring their periodic images within the cutoff. It should account for each atom's displacement and return all required lattice-sum vectors."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a cell whose atoms lie far outside the reference cell (e.g. displaced by several lattice vectors), get_lattice_Ls clamped the atom boundary to the cell and so returned lattice vectors that omitted the images of those atoms lying within rcut of the grid, making eval_gto drop their contributions. The right set is obtained by wrapping each atom into the cell, taking the images the wrapped atom needs, and shifting them by that atom's integer lattice offset (Ts - atom_Ts), unioned over all atoms."
+   }
+  }
+ },
+ {
+  "repo": "pyscf/pyscf",
+  "commit": "4f6d51b0947e89df2719f52ac6979e9b45dcc4bc",
+  "when": "2026-12-25T15:56:49+08:00",
+  "subject": "Fix core shells skipped in meta-Lowdin reference with ECP (#3749)",
+  "says fix": true,
+  "why not": "",
+  "path": "pyscf/lo/orth.py",
+  "function": "project_to_atomic_orbitals",
+  "tests": [
+   "pyscf/lo/test/test_orth.py"
+  ],
+  "code": [
+   "pyscf/lo/orth.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "pyscf.lo.test.test_orth.KnownValues::test_pre_orth_ao_with_coreless_ecp"
+  ],
+  "passing": 7,
+  "where": "",
+  "package": "pyscf",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For molecules with an ECP replacing p, d, or f core shells, the function skipped only one reference orbital per core shell, producing an incorrect projection. It should skip all orbitals in each replaced shell according to its Cartesian or spherical degeneracy."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a molecule whose atoms carry an ECP with core shells of l >= 1 (e.g. transition metals or heavier elements) and a reference basis such as 'ano', project_to_atomic_orbitals dropped only ecpcore[l] reference functions of angular momentum l instead of the ecpcore[l]*degen components of those core shells, so leftover core components were kept in the valence reference set and the projection matrix (and hence the meta-Lowdin pre-orthogonalization) was wrong; the commit skips all ecpcore[l]*degen core functions. The docstring only says projected AO = |bas><bas|ANO and never mentions ECP core-shell handling."
+   }
+  }
+ },
+ {
+  "repo": "PyPSA/PyPSA",
+  "commit": "91a16bd9d949bae8a2efc6013dd47b0df73507f3",
+  "when": "2026-12-24T10:06:01+01:00",
+  "subject": "fix: build Kirchhoff voltage law if one branch type has no active branch (#2269)",
+  "says fix": true,
+  "why not": "",
+  "path": "pypsa/optimization/constraints.py",
+  "function": "define_kirchhoff_voltage_constraints",
+  "tests": [
+   "test/test_lopf_activity_mask.py"
+  ],
+  "code": [
+   "pypsa/optimization/constraints.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.test_lopf_activity_mask::test_all_branches_of_one_type_inactive[Line]",
+   "test.test_lopf_activity_mask::test_all_branches_of_one_type_inactive[Transformer]"
+  ],
+  "passing": 11,
+  "where": "",
+  "package": "pypsa",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When all branches of one type were inactive but active branches of another type formed a cycle, the function tried to access flow variables for the inactive type and failed. It should skip that type and build Kirchhoff voltage constraints for the remaining active branches."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a network in which every branch of one type appearing in the cycle basis (e.g. all Lines or all Transformers) is inactive, the function selected that type with an empty set of active names and failed while building the cycle expressions instead of defining the Kirchhoff voltage constraints. Now a branch type with no active assets is skipped, so the constraints are built correctly from the remaining active branch types."
+   }
+  }
+ },
+ {
+  "repo": "pyjanitor-devs/pyjanitor",
+  "commit": "7d94e0360221be8c519977c924aadc66d8e12818",
+  "when": "2026-12-24T13:53:49+11:00",
+  "subject": "[BUG] Raise for off-grid timestamps in fill_missing_timestamps (#1909)",
+  "says fix": true,
+  "why not": "",
+  "path": "janitor/timeseries.py",
+  "function": "fill_missing_timestamps",
+  "tests": [
+   "tests/timeseries/test_fill_missing_timestamps.py"
+  ],
+  "code": [
+   "janitor/timeseries.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.timeseries.test_fill_missing_timestamps::test__get_missing_timestamps_off_grid_raises",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_counts_rows",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_inside_given_bounds",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_message_names_grid_start[index0-W-2024-01-07]",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_message_names_grid_start[index1-ME-2024-01-31]",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_message_names_grid_start[index2-MS-2024-02-01]",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_message_remedies",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_raises[index0-1h]",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_raises[index1-1h]",
+   "tests.timeseries.test_fill_missing_timestamps::test_fill_missing_timestamps_off_grid_raises[index2-W]"
+  ],
+  "passing": 15,
+  "where": "",
+  "package": "janitor",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When an index timestamp within the requested bounds fell off the frequency grid, fill_missing_timestamps silently dropped its row during reindexing. It should raise ValueError instead."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the index contained, between first_time_stamp and last_time_stamp, a timestamp not on the frequency grid (e.g. 00:30 with frequency '1h', or Monday dates with 'W' or 'MS'), the old df.reindex(expected_timestamps) silently dropped those rows (with 'W' and three Monday dates, all of them), so the function lost data instead of only filling gaps. The right behaviour is to raise a ValueError naming the off-grid timestamps and the grid start, as the commit now does."
+   }
+  }
+ },
+ {
+  "repo": "py-pdf/pypdf",
+  "commit": "4b6ca7cbc4ff90ddd5280053afe364cba9db25d9",
+  "when": "2026-12-24T10:38:53+01:00",
+  "subject": "ENH: Honour /EarlyChange when decoding LZW streams (#4684)",
+  "says fix": false,
+  "why not": "",
+  "path": "pypdf/filters.py",
+  "function": "LZWDecode.decode",
+  "tests": [
+   "tests/test_codecs.py",
+   "tests/test_filters.py"
+  ],
+  "code": [
+   "pypdf/_codecs/_codecs.py",
+   "pypdf/filters.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_codecs::test_encode_decode__early_change[0]",
+   "tests.test_codecs::test_encode_decode__early_change[1]",
+   "tests.test_filters::test_lzwdecode__early_change[0]",
+   "tests.test_filters::test_lzwdecode__early_change[1]",
+   "tests.test_filters::test_lzwdecode__invalid_early_change"
+  ],
+  "passing": 166,
+  "where": "",
+  "package": "pypdf",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For LZW streams encoded with /EarlyChange set to 0 that reached a code-width transition, decode ignored the parameter and increased the width one code too early, producing incorrect bytes. It should honor /EarlyChange and delay the width increase by one code when set to 0."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For an LZW stream encoded with /EarlyChange 0 (code width grows as late as possible) and passed with that entry in decode_parms, LZWDecode.decode ignored /EarlyChange and always decoded with the early-change rule, so it returned garbage after the first code-width change; it should honour /EarlyChange (0 or 1, default 1, invalid values fall back to 1 with a warning) so such streams decode to the original data."
+   }
+  }
+ },
+ {
+  "repo": "py-pdf/pypdf",
+  "commit": "5f5074a45f696463b6bf41bfe15984a37f7188d6",
+  "when": "2026-12-24T09:42:45+01:00",
+  "subject": "ROB: Raise PdfReadError when a content stream operand is an indirect reference (#4649)",
+  "says fix": false,
+  "why not": "",
+  "path": "pypdf/generic/_data_structures.py",
+  "function": "read_object",
+  "tests": [
+   "tests/test_generic.py"
+  ],
+  "code": [
+   "pypdf/generic/_data_structures.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_generic::test_content_stream__indirect_reference_operand"
+  ],
+  "passing": 221,
+  "where": "",
+  "package": "pypdf",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the next object was an indirect reference and pdf was None, read_object raised AssertionError. It should raise PdfReadError identifying the invalid reference and its position."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the next token in the stream is an indirect reference such as `12 0 R` and `pdf` is None, read_object hit the `assert pdf is not None, 'mypy'` guard and raised an AssertionError (and under python -O the stripped assert would let it return an IndirectObject with no document to resolve it); the right behaviour, which the commit implements, is to raise PdfReadError naming the reference and its offset."
+   }
+  }
+ },
+ {
+  "repo": "PlasmaPy/PlasmaPy",
+  "commit": "7cbb87abe4ff6bcb27dae3c5cf89c0172f97c32c",
+  "when": "2026-12-23T21:33:57-05:00",
+  "subject": "Fix ambiguous truth-value error when lorentzfactor is broadcast in gyroradius (#3230)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/plasmapy/formulary/lengths.py",
+  "function": "gyroradius",
+  "tests": [
+   "tests/formulary/test_lengths.py"
+  ],
+  "code": [
+   "src/plasmapy/formulary/lengths.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.formulary.test_lengths::test_gyroradius_lorentzfactor_relativistic_false_broadcast_regression[2.0]",
+   "tests.formulary.test_lengths::test_gyroradius_lorentzfactor_relativistic_false_broadcast_regression[inf]"
+  ],
+  "passing": 75,
+  "where": "src",
+  "package": "plasmapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "With relativistic=False and broadcasting to multiple elements, gyroradius raised NumPy's ambiguous truth-value ValueError even when lorentzfactor was omitted. It should compute non-relativistic gyroradii when the factor is omitted and raise its own validation error when any non-NaN factor is supplied."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When `relativistic=False` and `lorentzfactor` gets broadcast to a multi-element array (e.g. `particle=[\"e-\", \"e-\"]` with `lorentzfactor=2.0` or `np.inf`), the check `not np.isnan(lorentzfactor)` evaluated an array in a boolean context and raised NumPy's 'truth value of an array is ambiguous' ValueError. It should instead perform the intended validation\u2014raising PlasmaPy's ValueError 'Lorentz factor is provided but relativistic is set to false' (or, if no Lorentz factor was given, returning the non-relativistic gyroradius)\u2014which `np.any(~np.isnan(lorentzfactor_in))` now does."
+   }
+  }
+ },
+ {
+  "repo": "PlasmaPy/PlasmaPy",
+  "commit": "3e9bda9bb67a80c8aac3877f181d52a617fdcc25",
+  "when": "2026-12-23T18:20:18-05:00",
+  "subject": "Use `GH_TOKEN` automatically only in GitHub Actions (#3480)",
+  "says fix": false,
+  "why not": "",
+  "path": "src/plasmapy/utils/data/downloader.py",
+  "function": "Downloader.get_file",
+  "tests": [
+   "tests/utils/data/test_downloader.py"
+  ],
+  "code": [
+   "src/plasmapy/utils/data/downloader.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.utils.data.test_downloader::test_token_from_environment[true-None-Bearer from-environment]"
+  ],
+  "passing": 73,
+  "where": "src",
+  "package": "plasmapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "Outside GitHub Actions, when GH_TOKEN was set at module import and no api_token was supplied, get_file used the environment token for GitHub requests. It should make unauthenticated requests unless a token is explicitly supplied or it is running in GitHub Actions."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When no api_token was passed but the GH_TOKEN environment variable was set, get_file sent that token in the Authorization header to GitHub on any computer (e.g. a personal token meant for other uses), although the documentation promised that public API calls are used when no token is provided. Now GH_TOKEN is picked up only when GITHUB_ACTIONS is \"true\", an explicitly passed api_token always takes precedence, and otherwise no token is sent."
+   }
+  }
+ },
+ {
+  "repo": "PlasmaPy/PlasmaPy",
+  "commit": "18d1799b2014cc863aa1321a589eb83c28aeeb9f",
+  "when": "2026-12-23T17:38:26-05:00",
+  "subject": "Fix validation of arguments in `temp_ratio` (#3478)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/plasmapy/formulary/collisions/helio/collisional_analysis.py",
+  "function": "temp_ratio",
+  "tests": [
+   "tests/formulary/collisions/helio/test_collisional_analysis.py"
+  ],
+  "code": [
+   "src/plasmapy/formulary/collisions/helio/collisional_analysis.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_ion_without_mass_number",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_nonpositive_n_step[-5]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_nonpositive_n_step[0]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_scalars_match_arrays",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index1-r_0]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index2-T_1]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index2-T_2]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index2-n_1]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index2-n_2]",
+   "tests.formulary.collisions.helio.test_collisional_analysis.Testcollisional_thermalization::test_unequal_lengths[index2-r_n]"
+  ],
+  "passing": 47,
+  "where": "src",
+  "package": "plasmapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "temp_ratio failed to enforce positive n_step, could accept mixed scalar and array inputs or silently truncate unequal-length arrays, and misreported calculation errors as length mismatches. It should raise ValueError for nonpositive n_step or inputs that are neither all scalars nor all equal-length arrays, and propagate calculation errors unchanged."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For array arguments of unequal lengths, or a mix of scalars and arrays, temp_ratio took the scalar path or looped over len(r_0), silently returning too few results when r_0 was the shortest and re-raising any error during the calculation (even an invalid ion) as an 'unequal lengths' ValueError; an n_step of 0 or less was also accepted despite the docstring's 'Must be positive'. It should raise ValueError when n_step < 1 or when r_0, r_n, n_1, n_2, v_1, T_1 and T_2 are neither all scalars nor all arrays of equal length, and let other exceptions propagate unchanged."
+   }
+  }
+ },
+ {
+  "repo": "unit8co/darts",
+  "commit": "1988fe2b9ef05009c2d0dc54b81283cedaf28cce",
+  "when": "2026-12-23T11:36:59+01:00",
+  "subject": "fix inverse_transform for nested list of series with insample and series_idx (#3464)",
+  "says fix": true,
+  "why not": "",
+  "path": "darts/dataprocessing/transformers/invertible_data_transformer.py",
+  "function": "InvertibleDataTransformer.inverse_transform",
+  "tests": [
+   "darts/tests/dataprocessing/transformers/test_diff.py"
+  ],
+  "code": [
+   "darts/dataprocessing/transformers/invertible_data_transformer.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "darts.tests.dataprocessing.transformers.test_diff.TestDiff::test_diff_inverse_transform_nested_sequence_with_series_idx[False]",
+   "darts.tests.dataprocessing.transformers.test_diff.TestDiff::test_diff_inverse_transform_nested_sequence_with_series_idx[True]"
+  ],
+  "passing": 50,
+  "where": "",
+  "package": "darts",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For nested series with reordered series_idx and corresponding insample histories, inverse_transform selected histories by fitted-series index, producing incorrect results. It should select histories by outer list position and use series_idx only to select transformer parameters."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For a nested list of lists of series passed together with `series_idx` and `insample`, inverse_transform paired each inner list with `insample[series_idx[i]]` (the fitting index) instead of `insample[i]` (its position in the outer list), so the wrong historic series (or an IndexError) was used and the inverse transform came out wrong; the documentation says each insample is the historic part of the corresponding series, so it must be matched by position in `series`."
+   }
+  }
+ },
+ {
+  "repo": "unit8co/darts",
+  "commit": "17a382b675fd4fabe1629d3f4d39cc7b2c4f0cf6",
+  "when": "2026-12-23T10:53:04+01:00",
+  "subject": "Fix: gaussian_timeseries crashes when std is a (length, length) matrix (#3435)",
+  "says fix": true,
+  "why not": "",
+  "path": "darts/utils/timeseries_generation.py",
+  "function": "gaussian_timeseries",
+  "tests": [
+   "darts/tests/utils/test_timeseries_generation.py"
+  ],
+  "code": [
+   "darts/utils/timeseries_generation.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "darts.tests.utils.test_timeseries_generation.TestTimeSeriesGenerationInputValidation::test_gaussian_timeseries_covariance_matrix[index_kwargs0]",
+   "darts.tests.utils.test_timeseries_generation.TestTimeSeriesGenerationInputValidation::test_gaussian_timeseries_covariance_matrix[index_kwargs1]",
+   "darts.tests.utils.test_timeseries_generation.TestTimeSeriesGenerationInputValidation::test_gaussian_timeseries_covariance_matrix[index_kwargs2]"
+  ],
+  "passing": 58,
+  "where": "",
+  "package": "darts",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "With a valid (length, length) covariance matrix as std, gaussian_timeseries raised an error instead of sampling all time steps jointly from a multivariate Gaussian. It also rejected correctly shaped mean vectors and covariance matrices when the length was inferred from start and end instead of supplied explicitly."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When `std` was passed as a `(length, length)` array, which the docs say is used as covariance matrix for a multivariate gaussian, the function crashed in `np.random.normal` (a matrix scale cannot be broadcast to `size=(length,)`), and when the length was implied by `start`/`end` rather than `length` the shape check compared against `(None, None)` and raised a wrong ValueError; the right behaviour, which the commit implements via `np.random.multivariate_normal` after deriving `n = len(index)`, is to sample all steps jointly from that multivariate gaussian."
+   }
+  }
+ },
+ {
+  "repo": "py-pdf/pypdf",
+  "commit": "6aa7e18dc88b30c166669e5b77536198d7d5b982",
+  "when": "2026-12-23T13:04:59+01:00",
+  "subject": "BUG: Treat a TJ offset right after a move as part of the move (#4497)",
+  "says fix": true,
+  "why not": "",
+  "path": "pypdf/_text_extraction/_text_extractor.py",
+  "function": "TextExtraction.process_tj_offset",
+  "tests": [
+   "tests/test_text_extraction.py"
+  ],
+  "code": [
+   "pypdf/_text_extraction/_text_extractor.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_keeps_words_whole[form]",
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_keeps_words_whole[pdf-specification]",
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_moves_the_next_glyph[offset-then-td-to-the-end-of-the-text]",
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_moves_the_next_glyph[offset-then-tm-to-the-end-of-the-text]",
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_moves_the_next_glyph[tm-back-then-offset-to-the-end-of-the-text]",
+   "tests.test_text_extraction::test_tj_offset_right_after_a_move_moves_the_next_glyph[tm-back-then-split-offset]"
+  ],
+  "passing": 172,
+  "where": "",
+  "package": "pypdf",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When a TJ offset followed a Td, Tm or T* before any glyph was shown, the function could insert a spurious space, splitting \u201caddress\u201d into \u201cadd ress\u201d. It should treat the offset as part of the pending move and decide whether a word gap exists when the next glyph is shown."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a TJ offset that comes immediately after a Td, Tm or T* with no glyph shown since the move (e.g. `(add) Tj 1 0 0 1 40 700 Tm [-1668 (ress)] TJ`), the function treated the offset as a word gap and inserted a space, producing 'add ress' instead of 'address'. Such an offset only moves where the next glyph starts, so no space should be added and the word should stay whole, with any word gap decided when the glyph is shown."
+   }
+  }
+ },
+ {
+  "repo": "sbi-dev/sbi",
+  "commit": "f1948403f5e01fcca60bb380579396c274f1776a",
+  "when": "2026-12-23T17:07:06+01:00",
+  "subject": "fix: avoid overflow and underflow in the VI proportionality metric (#2342)",
+  "says fix": true,
+  "why not": "",
+  "path": "sbi/samplers/vi/vi_quality_control.py",
+  "function": "proportional_to_joint_diagnostics",
+  "tests": [
+   "tests/vi_test.py"
+  ],
+  "code": [
+   "sbi/samplers/vi/vi_quality_control.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.vi_test::test_proportionality_with_tiny_or_huge_densities[100-0.0]",
+   "tests.vi_test::test_proportionality_with_tiny_or_huge_densities[2--150.0]",
+   "tests.vi_test::test_proportionality_with_tiny_or_huge_densities[2-150.0]"
+  ],
+  "passing": 180,
+  "where": "",
+  "package": "sbi",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For perfectly proportional densities with very large or small log-potential offsets or a high-dimensional q, numerical overflow or underflow caused the function to return NaN or raise a singular regression error. It should return an R\u00b2 of approximately 1.0."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a potential whose log values have large magnitude (e.g. an unnormalized log posterior offset by about \u00b1150) or for a ~100-dimensional q whose log densities are around -140, exp() overflowed to inf or underflowed to 0 in float32, so the linear regression returned nan (or X.T @ X was singular). The right result is r2 \u2248 1.0 for q \u221d exp(potential), which the fix obtains by subtracting the max before exp(), valid because R2 is scale invariant."
+   }
+  }
+ },
+ {
+  "repo": "pallets/werkzeug",
+  "commit": "5c976d14bf65a1dd57a2e61a3a54ed3ea894bb9e",
+  "when": "2026-12-22T16:35:25-08:00",
+  "subject": "Prevent UnicodeDecodeError when null in request.args (#3357)",
+  "says fix": false,
+  "why not": "",
+  "path": "src/werkzeug/sansio/request.py",
+  "function": "Request.args",
+  "tests": [
+   "tests/test_wrappers.py"
+  ],
+  "code": [
+   "src/werkzeug/sansio/request.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_wrappers::test_args_invalid_utf8"
+  ],
+  "passing": 82,
+  "where": "src",
+  "package": "werkzeug",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "Accessing Request.args with raw invalid UTF-8 bytes in the query string raised UnicodeDecodeError. It should return those bytes percent encoded, such as %FF for a raw 0xFF byte."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When the query string contained a raw byte that is not valid UTF-8 (e.g. b\"ref=\\xff&name=%C3%A9\"), Request.args raised UnicodeDecodeError because query_string.decode() ran in strict mode. Such a byte should instead be percent-encoded (giving %FF) and left percent encoded in the parsed values, as the documentation already states and as was already done for invalid percent-encoded bytes."
+   }
+  }
+ },
+ {
+  "repo": "pyro-ppl/numpyro",
+  "commit": "46bc7a74642b55af28aa4b3b3116286d0de4cf43",
+  "when": "2026-12-22T11:56:50+01:00",
+  "subject": "fix(infer): support vectorized SA chains and kernel reuse across runs (#2521)",
+  "says fix": true,
+  "why not": "",
+  "path": "numpyro/infer/sa.py",
+  "function": "SA.sample",
+  "tests": [
+   "test/infer/test_mcmc.py"
+  ],
+  "code": [
+   "numpyro/infer/sa.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.infer.test_mcmc::test_SA_vectorized_chains[event_shape0]",
+   "test.infer.test_mcmc::test_SA_vectorized_chains[event_shape1]"
+  ],
+  "passing": 161,
+  "where": "",
+  "package": "numpyro",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When an SA kernel was reused after vectorized initialization, SA.sample could apply vectorization twice and raise an error or use stale warmup settings. It should advance each chain exactly once using the current run\u2019s settings."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "Given a state from init with vectorized chains (num_chains > 1), SA.sample silently returned states/samples whose latent event dimension had been swallowed as the chain dimension when the latent size equalled num_chains (two chains and a (2,)-shaped site gave (2, num_samples) instead of (2, num_samples, 2)), and when init ran again on the same kernel (e.g. a second MCMC.run) sample applied vmap a second time and failed. Now sample vmaps itself only when state.rng_key is a batched key, so each chain keeps its full latent shape and the kernel can be reused across runs."
+   }
+  }
+ },
+ {
+  "repo": "sbi-dev/sbi",
+  "commit": "b75165b5411dd76e21a2ca7b92b4b387217bffc8",
+  "when": "2026-12-22T06:36:10+01:00",
+  "subject": "fix(plot): sbc_rank_plot fixes and facelift (#2370)",
+  "says fix": true,
+  "why not": "",
+  "path": "sbi/analysis/plot.py",
+  "function": "sbc_rank_plot",
+  "tests": [
+   "tests/plot_test.py"
+  ],
+  "code": [
+   "sbi/analysis/plot.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.plot_test::test_sbc_rank_plot_bands_for_uniform_integer_ranks[cdf-diff]",
+   "tests.plot_test::test_sbc_rank_plot_bands_for_uniform_integer_ranks[cdf]",
+   "tests.plot_test::test_sbc_rank_plot_cdf_diff_axis_fits_small_deviations",
+   "tests.plot_test::test_sbc_rank_plot_cdf_diff_axis_ignores_hidden_band",
+   "tests.plot_test::test_sbc_rank_plot_cdf_hides_y_labels_on_request[False]",
+   "tests.plot_test::test_sbc_rank_plot_cdf_hides_y_labels_on_request[True]",
+   "tests.plot_test::test_sbc_rank_plot_hist_keeps_y_ticks_of_shared_axes",
+   "tests.plot_test::test_sbc_rank_plot_into_passed_axes",
+   "tests.plot_test::test_sbc_rank_plot_into_passed_fig[cdf]",
+   "tests.plot_test::test_sbc_rank_plot_into_passed_fig[hist]"
+  ],
+  "passing": 621,
+  "where": "",
+  "package": "sbi",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When given fig without ax, sbc_rank_plot ignored the supplied figure and created a new one instead of plotting in the supplied figure. It could also fail on axes created outside pyplot, incorrectly hide y-axis ticks, and plot cumulative probabilities across entire bins instead of at their right edges, omitting the initial zero."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When a caller passed `fig` without `ax`, the function ignored that figure, created a new one via plt.subplots and returned it, although the docs call `fig` the figure to plot in; the subplots should be created on the passed figure. Plotting also went through the pyplot current axes, so an Axes from a figure not made by pyplot was taken over by pyplot (an error on Matplotlib 3.10) and y tick labels were hidden or cleared on axes sharing the y-axis."
+   }
+  }
+ },
+ {
+  "repo": "python-attrs/attrs",
+  "commit": "35eb9d15f8ed9523426c4179016e82fb40b29ea0",
+  "when": "2026-12-21T07:42:07+01:00",
+  "subject": "Handle weakref.proxy in asdict() (#1678)",
+  "says fix": false,
+  "why not": "",
+  "path": "src/attr/_funcs.py",
+  "function": "asdict",
+  "tests": [
+   "tests/test_funcs.py"
+  ],
+  "code": [
+   "src/attr/_funcs.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_funcs.TestAsDict::test_weakref_proxy"
+  ],
+  "passing": 63,
+  "where": "src",
+  "package": "attr",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With recursion enabled, asdict left weakref.proxy objects pointing to attrs instances unchanged in fields, list items, and dictionary values. It should recursively convert them to dictionaries containing the target's attribute values."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When a field value, list item or dict value inside the instance given to asdict was a weakref.proxy to an attrs instance, asdict tested type(value) \u2014 the proxy type, not the attrs class \u2014 so it did not recognize it and left the raw proxy in the result instead of a dict. Such a proxied instance should be converted to a dict like any other attrs instance (now done by checking value.__class__)."
+   }
+  }
+ },
+ {
+  "repo": "cuthbertLab/music21",
+  "commit": "24b0c1ef92db01bfd59a35b177c55070d5d3809a",
+  "when": "2026-12-21T14:01:17-10:00",
+  "subject": "Merge pull request #2244 from cloph-dsp/fix/2235-transpose-inplace",
+  "says fix": true,
+  "why not": "",
+  "path": "music21/musicxml/xmlToM21.py",
+  "function": "PartParser.updateTransposition",
+  "tests": [
+   "music21/musicxml/test_xmlToM21.py"
+  ],
+  "code": [
+   "music21/_version.py",
+   "music21/base.py",
+   "music21/musicxml/xmlToM21.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "music21.musicxml.test_xmlToM21.Test::testInstrumentTranspositionD"
+  ],
+  "passing": 88,
+  "where": "",
+  "package": "music21",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the first measure specified a transposition different from the guessed instrument\u2019s non-None default, the function incorrectly created an additional instrument. It should update the existing instrument\u2019s transposition in place."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When a part's instrument was guessed from PartInfo (e.g. 'Clarinet' or 'Horn 1', whose music21 instrument already carries a default transposition) and the first measure has a <transpose> with a different value (e.g. chromatic 4 for 'Trumpet in E', or -8 for 'Horn 1'), updateTransposition took the mismatch as a change of transposition and inserted a second, new instrument in the first measure, leaving the guessed one with its wrong default. Since the guessed instrument is not yet used, no new instrument should be created; the first measure's transposition should simply overwrite the guessed default, leaving one instrument with the file's transposition."
+   }
+  }
+ },
+ {
+  "repo": "nedbat/coveragepy",
+  "commit": "c6335e1d5cf244fb1d31fb3ceff209b6f0c05bee",
+  "when": "2026-12-21T11:43:54Z",
+  "subject": "fix: mark excluded else lines with '-' in annotated source (#2453)",
+  "says fix": true,
+  "why not": "",
+  "path": "coverage/annotate.py",
+  "function": "AnnotateReporter.annotate_file",
+  "tests": [
+   "tests/test_annotate.py"
+  ],
+  "code": [
+   "coverage/annotate.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_annotate.AnnotationGoldTest::test_excluded_else"
+  ],
+  "passing": 8,
+  "where": "",
+  "package": "coverage",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For an else: line excluded directly by a no-cover pragma or indirectly by an enclosing exclusion, annotate_file wrote '>' or '!' instead of the required '-' marker."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For an excluded line consisting only of \"else:\" (e.g. `else:  # pragma: no cover`, or an else inside an excluded function), annotate_file applied the else special-case first and wrote \">\" or \"!\" instead of \"-\"; the fix checks for excluded lines before the else case so such lines are marked \"-\" as the documentation says."
+   }
+  }
+ },
+ {
+  "repo": "openai/openai-python",
+  "commit": "2e6187e21368ab838aa9d866517fe7908d441644",
+  "when": "2026-12-21T17:20:27Z",
+  "subject": "fix: stop Responses tool runner retries after cancellation (#4534)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/openai/lib/responses_tool_runner.py",
+  "function": "ResponsesToolRunner.iterate",
+  "tests": [
+   "tests/lib/test_responses_tool_runner.py"
+  ],
+  "code": [
+   "src/openai/_base_client.py",
+   "src/openai/_retry.py",
+   "src/openai/lib/responses_tool_runner.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.lib.test_responses_tool_runner::test_runner_checks_for_a_stop_after_request_preparation[False]",
+   "tests.lib.test_responses_tool_runner::test_runner_checks_for_a_stop_after_request_preparation[True]",
+   "tests.lib.test_responses_tool_runner::test_runner_stop_does_not_cancel_a_nested_request_on_the_same_client",
+   "tests.lib.test_responses_tool_runner::test_stop_during_retry_wait_prevents_another_post[True-False-async]",
+   "tests.lib.test_responses_tool_runner::test_stop_during_retry_wait_prevents_another_post[True-False-sync]",
+   "tests.lib.test_responses_tool_runner::test_stop_during_retry_wait_prevents_another_post[True-True-async]",
+   "tests.lib.test_responses_tool_runner::test_stop_during_retry_wait_prevents_another_post[True-True-sync]"
+  ],
+  "passing": 1596,
+  "where": "src",
+  "package": "openai",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the cancelled callback became true during request preparation or retry backoff, advancing iterate could still send a request or retry. It should raise ToolRunnerError for cancellation before sending another request."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the caller's `cancelled` predicate turned true (or raised) after a `responses.create` call failed with a retryable error and the client was in its retry back-off, `iterate` only checked the predicate before dispatching a step, so the client sent the retry POST anyway and the run could complete as if not cancelled. The commit re-checks the predicate at each retry attempt/back-off and after request preparation, so no further request is sent and the runner raises its cancellation error (\"stopped before completion\" if the predicate itself raises)."
+   }
+  }
+ },
+ {
+  "repo": "gammapy/gammapy",
+  "commit": "e5228d858191a4e7aa6ce0846bd59c11ba7b8815",
+  "when": "2026-12-21T10:41:31+01:00",
+  "subject": "Merge pull request #7149 from cdeil/review-gp1-mask-safe-edisp",
+  "says fix": false,
+  "why not": "",
+  "path": "gammapy/datasets/map.py",
+  "function": "MapDataset.mask_safe_edisp",
+  "tests": [
+   "gammapy/datasets/tests/test_map.py"
+  ],
+  "code": [
+   "gammapy/datasets/map.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "gammapy.datasets.tests.test_map::test_mask_safe_edisp_energy_thresholds"
+  ],
+  "passing": 30,
+  "where": "",
+  "package": "gammapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a regular WCS safe mask with an energy threshold, interpolation round-off could cause mask_safe_edisp to mark a masked energy bin adjacent to a safe bin as safe. It should preserve the original energy-bin mask when interpolating across spatial geometries."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a mask_safe with a non-spatial (energy) axis identical to the dataset's, e.g. made with geom.energy_mask, interpolating it onto the edisp geometry derived pixel coordinates of the energy bin centres with floating-point round-off, so a masked (0) bin next to a safe (1) bin came out slightly non-zero instead of exactly 0/1. The right result is the exact mask, which the commit obtains by using exact integer pixel indices along the non-spatial axes (for regular WcsGeom masks) and only interpolating spatially."
+   }
+  }
+ },
+ {
+  "repo": "astropy/photutils",
+  "commit": "48ed0647de45534735a64cc2fb88334c910a461f",
+  "when": "2026-12-21T11:06:26-05:00",
+  "subject": "Merge pull request #2640 from larrybradley/find-peaks-masked-constant",
+  "says fix": false,
+  "why not": "",
+  "path": "photutils/detection/peakfinder.py",
+  "function": "find_peaks",
+  "tests": [
+   "photutils/detection/tests/test_peakfinder.py"
+  ],
+  "code": [
+   "photutils/detection/peakfinder.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "photutils.detection.tests.test_peakfinder.TestFindPeaks::test_constant_unmasked_data[2]",
+   "photutils.detection.tests.test_peakfinder.TestFindPeaks::test_constant_unmasked_data[None]"
+  ],
+  "passing": 146,
+  "where": "",
+  "package": "photutils",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When all unmasked finite pixels had the same value above the threshold but masked or nonfinite pixels differed, find_peaks incorrectly reported peaks. It should treat the image as constant, emit a NoDetectionsWarning, and return None."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For data that are constant except at masked or nonfinite pixels (e.g. np.ones((5, 5)) with one pixel masked, set to NaN, or masked via a MaskedArray), the constant-data check ran before masked pixels were replaced by the minimum unmasked value, so the data was not recognised as constant and find_peaks went on to return spurious peaks (every pixel by default, or a single peak with min_separation) instead of warning 'Input data is constant' and returning None. The commit moves the check after the mask/nonfinite replacement so such data are treated as constant."
+   }
+  }
+ },
+ {
+  "repo": "pydata/xarray",
+  "commit": "0476ce15fea677570366fc03eabd1ee4017aa754",
+  "when": "2026-12-20T19:52:54Z",
+  "subject": "FIX: Preserve pandas StringDtype consistently across xarray coordinates (#11843)",
+  "says fix": true,
+  "why not": "",
+  "path": "xarray/core/utils.py",
+  "function": "get_valid_numpy_dtype",
+  "tests": [
+   "xarray/tests/test_concat.py",
+   "xarray/tests/test_dataarray.py",
+   "xarray/tests/test_dataset.py",
+   "xarray/tests/test_formatting.py",
+   "xarray/tests/test_indexes.py",
+   "xarray/tests/test_indexing.py"
+  ],
+  "code": [
+   "xarray/core/_aggregations.py",
+   "xarray/core/coordinates.py",
+   "xarray/core/dataarray.py",
+   "xarray/core/dataset.py",
+   "xarray/core/indexing.py",
+   "xarray/core/utils.py",
+   "xarray/structure/concat.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "xarray.tests.test_concat::test_concat_pandas_string_dim_dtype_preserved[variable-nan]",
+   "xarray.tests.test_concat::test_concat_pandas_string_dim_dtype_preserved[variable-pd.NA]",
+   "xarray.tests.test_dataset.TestDataset::test_to_dataframe_string_dtype_scalar[missing-nan]",
+   "xarray.tests.test_dataset.TestDataset::test_to_dataframe_string_dtype_scalar[missing-pd.NA]",
+   "xarray.tests.test_dataset.TestDataset::test_to_dataframe_string_dtype_scalar[text-pd.NA]"
+  ],
+  "passing": 1821,
+  "where": "",
+  "package": "xarray",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a pandas Index with StringDtype, the function returned NumPy object dtype. It should return NumPy StringDType with the original missing-value marker (pd.NA or np.nan) preserved."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a pandas Index whose dtype is pandas StringDtype (na_value pd.NA or NaN, the default for string indexes in pandas 3), get_valid_numpy_dtype returned numpy's object dtype, discarding the string dtype and its missing-value marker; the right result is np.dtypes.StringDType with the same na_object as the pandas dtype, as PandasIndexingAdapter already produced."
+   }
+  }
+ },
+ {
+  "repo": "pyparsing/pyparsing",
+  "commit": "7f38fbedb72408a3be7cd5407000765bc8c22b51",
+  "when": "2026-12-20T09:17:39-06:00",
+  "subject": "Include suppressed separators when splitting strings (#731)",
+  "says fix": false,
+  "why not": "",
+  "path": "pyparsing/core.py",
+  "function": "ParserElement.split",
+  "tests": [
+   "tests/test_unit.py"
+  ],
+  "code": [
+   "pyparsing/core.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_unit.Test02_WithoutPackrat::testExprSplitterWithoutPositionalTokens",
+   "tests.test_unit.Test04_WithPackrat::testExprSplitterWithoutPositionalTokens",
+   "tests.test_unit.Test06_WithBoundedPackrat::testExprSplitterWithoutPositionalTokens",
+   "tests.test_unit.Test08_WithUnboundedPackrat::testExprSplitterWithoutPositionalTokens",
+   "tests.test_unit.Test09_WithLeftRecursionParsing::testExprSplitterWithoutPositionalTokens",
+   "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo::testExprSplitterWithoutPositionalTokens"
+  ],
+  "passing": 2182,
+  "where": "",
+  "package": "pyparsing",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With include_separators=True, iterating split raised IndexError when a separator matched but produced no positional tokens, such as a suppressed separator. It should yield an empty string for each such separator and continue splitting."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With include_separators=True, when a separator match produced no positional tokens (e.g. a Suppress('->') separator, or a separator whose parse action returns a ParseResults with only named results), split raised IndexError at `t[0]` instead of splitting. The right behaviour is to yield the first positional token if there is one and otherwise an empty string, so e.g. the result is ['compile', '', 'test', '', 'package']."
+   }
+  }
+ },
+ {
+  "repo": "pyparsing/pyparsing",
+  "commit": "322dc793af3b271e7d5e62b4762dbd0b8408000d",
+  "when": "2026-12-20T02:02:07-06:00",
+  "subject": "Handle integer date fields in pyparsing_common.as_datetime (#758)",
+  "says fix": false,
+  "why not": "",
+  "path": "pyparsing/common.py",
+  "function": "pyparsing_common.as_datetime",
+  "tests": [
+   "tests/test_unit.py"
+  ],
+  "code": [
+   "pyparsing/common.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_unit.Test02_WithoutPackrat::testAsDatetimeWithIntegerFields",
+   "tests.test_unit.Test04_WithPackrat::testAsDatetimeWithIntegerFields",
+   "tests.test_unit.Test06_WithBoundedPackrat::testAsDatetimeWithIntegerFields",
+   "tests.test_unit.Test08_WithUnboundedPackrat::testAsDatetimeWithIntegerFields",
+   "tests.test_unit.Test09_WithLeftRecursionParsing::testAsDatetimeWithIntegerFields",
+   "tests.test_unit.Test10_WithLeftRecursionParsingBoundedMemo::testAsDatetimeWithIntegerFields"
+  ],
+  "passing": 2176,
+  "where": "",
+  "package": "pyparsing",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "An integer year caused an AttributeError because as_datetime called lstrip on it, and an integer zero for month or day was incorrectly treated as an omitted field. Valid integer dates should produce a datetime, and invalid dates, including zero months or days, should raise ParseException."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When the year/month/day results were already integers (e.g. an expression built from pyparsing_common.integer with those results names), as_datetime raised AttributeError on t.year.lstrip(\"0\") instead of returning a datetime, and an integer 0 month or day was silently turned into 1 rather than rejected. It should build the datetime directly from the integer fields and raise ParseException for invalid values such as month 0 or day 0."
+   }
+  }
+ },
+ {
+  "repo": "pymc-devs/pymc",
+  "commit": "f6fe0aae39874c25318457acb065ed9fd5bd0353",
+  "when": "2026-12-20T21:21:10+01:00",
+  "subject": "Do not mutate external nuts dict in sample",
+  "says fix": false,
+  "why not": "",
+  "path": "pymc/sampling/mcmc.py",
+  "function": "sample",
+  "tests": [
+   "tests/sampling/test_mcmc.py"
+  ],
+  "code": [
+   "pymc/sampling/mcmc.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.sampling.test_mcmc::test_step_args"
+  ],
+  "passing": 112,
+  "where": "",
+  "package": "pymc",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When given a `nuts` dictionary without `target_accept` and a separate `target_accept` argument, `sample` added that argument to the caller's dictionary. It should combine the options without modifying the original dictionary."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When `sample` was called with both `target_accept` and a `nuts` dict (e.g. `nuts={\"max_treedepth\": 10}`), the old code inserted `target_accept` into the caller's own `nuts` dict in place, so the caller's dict was mutated after the call; the right behaviour is to leave the caller's `nuts` dict unchanged and merge `target_accept` into a new copy."
+   }
+  }
+ },
+ {
+  "repo": "pymc-devs/pymc",
+  "commit": "7b5c062f03e9245922ab3bf9ea306dae5bf3b489",
+  "when": "2026-12-20T16:25:51+01:00",
+  "subject": "Stop model_to_graphviz from computing variables to read plate lengths (#8751)",
+  "says fix": false,
+  "why not": "",
+  "path": "pymc/model_graph.py",
+  "function": "ModelGraph.get_plates",
+  "tests": [
+   "tests/test_model_graph.py"
+  ],
+  "code": [
+   "pymc/model_graph.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_model_graph::test_plates_do_not_draw_variables"
+  ],
+  "passing": 32,
+  "where": "",
+  "package": "pymc",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a model containing a non-drawable variable such as pm.Flat, get_plates could raise while trying to draw the variable to determine plate lengths. It should determine the lengths without drawing the variable and return the correctly grouped plates."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a model containing a variable that cannot be drawn, e.g. `pm.Flat(\"flat\", dims=\"group\")` plus a Deterministic depending on it, `get_plates` compiled and evaluated every variable's `.shape` in a cheap mode without shape rewrites, which actually computed (drew) the variable and raised `NotImplementedError: Cannot sample from flat distribution`. It should instead resolve the plate lengths from coord dim lengths, static type shapes and the variables' inputs without drawing anything, returning the plates (\"group\", (3,)) -> {flat} and ((None, None), (5, 3)) -> {data, mu}."
+   }
+  }
+ },
+ {
+  "repo": "sktime/sktime",
+  "commit": "ea1bbd6c2e5ca788ba562581557e534a9532df2f",
+  "when": "2026-12-20T15:41:42+01:00",
+  "subject": "[BUG] fix `MeanSquaredLogError(square_root=True)` returning MSLE, and 1D vs single-column broadcasting in `mean_squared_log_error` (#11598)",
+  "says fix": true,
+  "why not": "",
+  "path": "sktime/performance_metrics/forecasting/_functions.py",
+  "function": "mean_squared_log_error",
+  "tests": [
+   "sktime/performance_metrics/forecasting/tests/test_metrics.py",
+   "sktime/performance_metrics/tests/test_performance_metrics_forecasting.py"
+  ],
+  "code": [
+   "sktime/performance_metrics/forecasting/_functions.py",
+   "sktime/performance_metrics/forecasting/_msle.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "sktime.performance_metrics.forecasting.tests.test_metrics::test_msle_square_root[raw_values]",
+   "sktime.performance_metrics.forecasting.tests.test_metrics::test_msle_square_root[uniform_average]",
+   "sktime.performance_metrics.forecasting.tests.test_metrics::test_msle_univariate_series_vs_single_column_frame",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_loss_against_expected_value[1-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_loss_against_expected_value[2-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_loss_against_expected_value[3-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_metric_function_class_equality[433015-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_metric_function_class_equality[438878-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_metric_function_class_equality[654571-root_mean_squared_log_error]",
+   "sktime.performance_metrics.tests.test_performance_metrics_forecasting::test_univariate_metric_function_class_equality[773956-root_mean_squared_log_error]"
+  ],
+  "passing": 660,
+  "where": "",
+  "package": "sktime",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When one input had shape (fh,) and the other (fh, 1), the function broadcast them to (fh, fh), producing an incorrect loss. It should compare corresponding time points and return the same loss as for two 1D inputs, with shape (1,) for raw_values."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When y_true was 1D (e.g. a pd.Series of shape (fh,)) and y_pred was a single-column 2D input (e.g. a pd.DataFrame of shape (fh, 1)), both documented as valid shapes, mean_squared_log_error broadcast them to a (fh, fh) array and silently returned the mean of all pairwise squared log errors. It should treat them as the same univariate data and return the elementwise MSLE, as it does for two 1D inputs."
+   }
+  }
+ },
+ {
+  "repo": "cuthbertLab/music21",
+  "commit": "e590aaf6549b377355e81d7e7f98559c907ca06a",
+  "when": "2026-12-20T01:07:27-10:00",
+  "subject": "Merge pull request #2213 from float3/pr/xml-forward-zero",
+  "says fix": false,
+  "why not": "",
+  "path": "music21/musicxml/xmlToM21.py",
+  "function": "MeasureParser.xmlForward",
+  "tests": [
+   "music21/musicxml/test_xmlToM21.py"
+  ],
+  "code": [
+   "music21/musicxml/xmlToM21.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "music21.musicxml.test_xmlToM21.Test::testFinaleZeroForward"
+  ],
+  "passing": 87,
+  "where": "",
+  "package": "music21",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With Finale workarounds enabled, a <forward> element with zero duration incorrectly created a hidden rest. It should leave the offset unchanged and create no rest."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a <forward> element whose <duration> is 0 in a score parsed with Finale workarounds active, xmlForward took the Finale hidden-rest path (it only checked the parent's applyFinaleWorkarounds, not whether the duration change was nonzero) and inserted a hidden Rest of quarterLength 0 into the measure, which also broke export. A zero-duration forward should have no effect (no hidden rest, no change to offsetMeasureNote); the commit adds the `change` check so the Finale hidden rest is only created for a nonzero duration."
+   }
+  }
+ },
+ {
+  "repo": "beetbox/beets",
+  "commit": "c7422d1933b294f9d39ebd19ed47cc201473be1d",
+  "when": "2026-12-20T20:13:21Z",
+  "subject": "fix(extension): prevent remux_mp3_in_wav from deleting .mp3 files (#7245)",
+  "says fix": true,
+  "why not": "",
+  "path": "beets/util/extension.py",
+  "function": "remux_mpeglayer3_wav",
+  "tests": [
+   "test/test_importer.py",
+   "test/util/test_extension.py"
+  ],
+  "code": [
+   "beets/util/extension.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "test.test_importer.TestMpeglayerWavImport::test_remux_mpeglayer3_wav_existing_mp3_extension",
+   "test.util.test_extension::test_remux_mpeglayer3_wav_existing_mp3_suffix['mpeglayer3.MP3']",
+   "test.util.test_extension::test_remux_mpeglayer3_wav_existing_mp3_suffix['mpeglayer3.mp3']"
+  ],
+  "passing": 172,
+  "where": "",
+  "package": "beets",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For a MPEGLAYER3 WAV file whose input and output paths referred to the same file, such as one already named .mp3, the function deleted the extracted MP3 and returned a nonexistent path. It should preserve the extracted MP3 and return its path."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For a MPEGLAYER3 WAV file whose name already ends in .mp3 (e.g. a misnamed mpeglayer3.mp3), the output path from with_suffix('.mp3') was the input itself, so after writing the extracted MP3 data the function deleted that same file, returning a path to a nonexistent file and losing the audio. It should keep the written .mp3 file and only remove the source when it is a different file."
+   }
+  }
+ },
+ {
+  "repo": "bambinos/bambi",
+  "commit": "9475408a79210930e243670d69b8147fcfb6e362",
+  "when": "2026-12-20T15:04:24-03:00",
+  "subject": "Keep built models unchanged when prior updates fail",
+  "says fix": false,
+  "why not": "",
+  "path": "bambi/models.py",
+  "function": "Model.set_priors",
+  "tests": [
+   "tests/integration/build/test_dependent_priors.py",
+   "tests/unit/test_nonlinear.py"
+  ],
+  "code": [
+   "bambi/models.py",
+   "bambi/nonlinear.py",
+   "bambi/parameters.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.integration.build.test_dependent_priors::test_failed_scaling_preserves_built_model",
+   "tests.integration.build.test_dependent_priors::test_family_default_can_reference_hyperparameter",
+   "tests.integration.build.test_dependent_priors::test_rejected_prior_update_preserves_built_model[priors2-must be instance of Prior]",
+   "tests.integration.build.test_dependent_priors::test_rejected_prior_update_preserves_built_model[priors3-not a valid prior]",
+   "tests.unit.test_nonlinear::test_graph_binds_prior_references_on_creation"
+  ],
+  "passing": 152,
+  "where": "",
+  "package": "bambi",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When a prior update failed during validation or automatic scaling, set_priors could partially change the priors and dependency graph while leaving the model marked as built. It should raise the error and leave the built model unchanged."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For an update that fails only while priors are built or scaled (e.g. an invalid prior value such as {'sigma': 'invalid'}, or a term whose auto-scaling raises), set_priors raised the error but only after it had already written the new terms/priors into the model's own nodes and replaced parameter_graph while built stayed True (and scaling could already have altered other terms, like the intercept scale), so a rejected update left a half-modified model with a stale built backend. Right: a failed update must leave the model's priors, parameter graph and built state completely unchanged, which the commit ensures by building and scaling priors on copies and transferring them only once everything succeeds."
+   }
+  }
+ },
+ {
+  "repo": "tox-dev/tox",
+  "commit": "467fb3adf68581278e5936853c40d72ac133f422",
+  "when": "2026-12-19T06:58:02-08:00",
+  "subject": "\ud83d\udc1b fix(config): expand install placeholders in INI environment references (#4791)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/tox/config/loader/replacer.py",
+  "function": "replace_command_lines",
+  "tests": [
+   "tests/config/test_sets.py",
+   "tests/tox_env/python/pip/test_pip_install.py"
+  ],
+  "code": [
+   "src/tox/config/loader/ini/replace.py",
+   "src/tox/config/loader/replacer.py",
+   "src/tox/config/loader/stringify.py",
+   "src/tox/config/sets.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.config.test_sets::test_constant_install_command_reference",
+   "tests.tox_env.python.pip.test_pip_install::test_pip_install_command_env_literals[ini-generative-reference]",
+   "tests.tox_env.python.pip.test_pip_install::test_pip_install_command_substituted_dash[nested]",
+   "tests.tox_env.python.pip.test_pip_install::test_pip_install_command_template[ini-generative-reference]"
+  ],
+  "passing": 391,
+  "where": "src",
+  "package": "tox",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When an INI install_command referenced another generated environment's install_command, replace_command_lines returned a command with the source environment's pip options already applied and lost the distinction between active placeholders and literal arguments. It should preserve the template so {opts} and {packages} expand for the receiving environment while literal arguments remain unchanged."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When an INI install_command referenced another env's install_command (e.g. install_command={[testenv:py3]install_command}, also when the source is a generative section like [testenv:py{3,310}]), replace_command_lines resolved the reference via the source env's normal load, so that env's post-processing had already substituted its pip options into {opts} and the result was stringified without marking the authored {opts}/{packages} placeholders, giving the referencing env a wrong (already substituted, mangled, or even empty/errored) install command. Right: the referenced install_command is loaded as the raw template with post-processing skipped and its authored placeholders encoded, so they stay intact and are filled by the referencing env's own pip options and packages."
+   }
+  }
+ },
+ {
+  "repo": "gammapy/gammapy",
+  "commit": "311ea29e0e6a83b7d4e614d259fc8ed464ff0b74",
+  "when": "2026-12-19T09:36:06+01:00",
+  "subject": "Merge pull request #7171 from QRemy/keep_label_order",
+  "says fix": false,
+  "why not": "",
+  "path": "gammapy/maps/axes.py",
+  "function": "LabelMapAxis.from_table",
+  "tests": [
+   "gammapy/maps/region/tests/test_ndmap.py"
+  ],
+  "code": [
+   "gammapy/maps/axes.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "gammapy.maps.region.tests.test_ndmap::test_label_axis_io"
+  ],
+  "passing": 23,
+  "where": "",
+  "package": "gammapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a table whose labels first appear in non-alphabetical order, from_table returned the unique labels in sorted order. It should preserve the order of first occurrence."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a table whose label column is not in alphabetical order (e.g. labels [\"dataset-2\", \"dataset-1\"]), from_table used np.unique, which sorts, so the returned LabelMapAxis had its labels reordered alphabetically and no longer matched the data ordering; the fix keeps the labels in the order in which they first appear in the table."
+   }
+  }
+ },
+ {
+  "repo": "gammapy/gammapy",
+  "commit": "227ba15102fcd3d468ef28ebeaaa6cf0e21e4a8e",
+  "when": "2026-12-19T09:34:48+01:00",
+  "subject": "Merge pull request #7204 from registerrier/sonar",
+  "says fix": false,
+  "why not": "",
+  "path": "gammapy/stats/fit_statistics.py",
+  "function": "WStatFitStatistic.stat_sum_dataset",
+  "tests": [
+   "gammapy/data/tests/test_ivoa.py",
+   "gammapy/datasets/tests/test_spectrum.py",
+   "gammapy/stats/tests/test_fit_statistics.py"
+  ],
+  "code": [
+   "gammapy/stats/fit_statistics.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "gammapy.datasets.tests.test_spectrum::test_stat_sum",
+   "gammapy.stats.tests.test_fit_statistics::test_wstat_no_counts_off"
+  ],
+  "passing": 67,
+  "where": "",
+  "package": "gammapy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When OFF counts were missing, the function checked only mask_safe and could raise AttributeError even when the effective mask excluded every bin. It should return 0 if all bins are masked and raise ValueError otherwise."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a dataset with counts_off=None, the decision to return 0 looked at mask_safe instead of the fit mask actually used for the sum, so a dataset excluded only through mask (e.g. mask_fit all False, or no mask_safe at all) fell through to stat_array_dataset and raised an AttributeError instead of returning 0; with included bins it also died with an uninformative AttributeError ('NoneType' has no attribute 'data'). Now it returns 0 when dataset.mask excludes every bin and otherwise raises a ValueError stating that the dataset has no OFF counts and is not masked."
+   }
+  }
+ },
+ {
+  "repo": "lmfit/lmfit-py",
+  "commit": "6d26a15fcfe9d27274c905a102ac248a93c38c24",
+  "when": "2026-12-18T17:37:28-06:00",
+  "subject": "Restore the TNC evaluation budget",
+  "says fix": false,
+  "why not": "",
+  "path": "lmfit/minimizer.py",
+  "function": "Minimizer.scalar_minimize",
+  "tests": [
+   "tests/test_minimizer.py"
+  ],
+  "code": [
+   "lmfit/minimizer.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_minimizer::test_scalar_minimize_tnc_evaluation_budget[TNC]",
+   "tests.test_minimizer::test_scalar_minimize_tnc_evaluation_budget[tnc]"
+  ],
+  "passing": 44,
+  "where": "",
+  "package": "lmfit",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For method='TNC' or 'tnc', scalar_minimize passed the evaluation budget as maxiter, which TNC ignored, potentially causing premature termination. It should pass the budget as maxfun so TNC respects the intended evaluation allowance."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For method='TNC' (or 'tnc'), scalar_minimize passed the max_nfev-derived budget to scipy.optimize.minimize as options['maxiter'], which TNC does not accept (SciPy emits an OptimizeWarning 'Unknown solver options: maxiter' and ignores it), so TNC ran with SciPy's default evaluation limit instead of the user's max_nfev. Right is to pass the budget as TNC's `maxfun` option (dropping `maxiter`), which the commit does case-insensitively."
+   }
+  }
+ },
+ {
+  "repo": "tobymao/sqlglot",
+  "commit": "a9982280891a1096d1cc5d44083c8ded9c763053",
+  "when": "2026-12-18T11:00:28-06:00",
+  "subject": "fix(duckdb): include time of day in MONTHS_BETWEEN fractional months (#9657)",
+  "says fix": true,
+  "why not": "",
+  "path": "sqlglot/dialects/dialect.py",
+  "function": "months_between_sql",
+  "tests": [
+   "tests/dialects/test_hive.py",
+   "tests/dialects/test_snowflake.py",
+   "tests/dialects/test_spark.py"
+  ],
+  "code": [
+   "sqlglot/dialects/dialect.py",
+   "sqlglot/expressions/temporal.py",
+   "sqlglot/generator.py",
+   "sqlglot/parsers/spark2.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.dialects.test_hive.TestHive::test_time",
+   "tests.dialects.test_snowflake.TestSnowflake::test_snowflake",
+   "tests.dialects.test_spark.TestSpark::test_spark"
+  ],
+  "passing": 174,
+  "where": "",
+  "package": "sqlglot",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "wrong",
+    "shows": "yes",
+    "what": "For timestamps with different times of day, months_between_sql generated SQL that ignored the time difference when calculating fractional months. It should include the difference in seconds since midnight divided by 2678400, except when both dates share the same day of the month or are both month-end dates."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "wrong",
+    "shows": "yes",
+    "what": "For timestamp inputs with a time of day, e.g. MONTHS_BETWEEN('2019-03-01 02:00:00', '2019-02-15 01:00:00') transpiled to DuckDB, the old code cast both arguments to DATE and produced a fractional part of only (DAY(date1) - DAY(date2)) / 31, discarding the time of day; Snowflake/Spark/Hive/Oracle compute (DAY(date1) - DAY(date2)) / 31 plus (seconds-since-midnight(date1) - seconds-since-midnight(date2)) / (31 * 86400), or 0 when both dates share the same day of month or are both the last day of their month (and Spark string arguments keep their time-zone offset via a TIMESTAMPTZ cast)."
+   }
+  }
+ },
+ {
+  "repo": "pyjanitor-devs/pyjanitor",
+  "commit": "74867436b79e0c563d1910e8ca2612ffcde5ef3a",
+  "when": "2026-12-18T08:22:18-05:00",
+  "subject": "[BUG] Return a Series from z_score for a constant Series",
+  "says fix": true,
+  "why not": "",
+  "path": "janitor/math.py",
+  "function": "z_score",
+  "tests": [
+   "tests/math/test_z_score.py"
+  ],
+  "code": [
+   "janitor/math.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.math.test_z_score::test_z_score_constant_series"
+  ],
+  "passing": 2,
+  "where": "",
+  "package": "janitor",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For a Series with zero standard deviation, z_score returned the scalar 0 and skipped saving the moments. It should return a Series of zeros preserving the index, name, and missing values, and save the mean and standard deviation when requested."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For a constant Series (std == 0), z_score returned the bare scalar 0 instead of a Series and skipped saving the mean and std into moments_dict. It should return a Series of zeros with the input's index and name (missing values kept as NaN) and still record the moments, as the `-> 'Series'` signature, 'Returns: Transformed Series', and the moments_dict description promise."
+   }
+  }
+ },
+ {
+  "repo": "encode/starlette",
+  "commit": "a021cf82f5ba18beba9218c120ee4101fdfffaef",
+  "when": "2026-12-18T22:12:26+01:00",
+  "subject": "Anchor compiled route regexes with \\Z instead of $ (#3830)",
+  "says fix": false,
+  "why not": "",
+  "path": "starlette/routing.py",
+  "function": "compile_path",
+  "tests": [
+   "tests/test_routing.py"
+  ],
+  "code": [
+   "starlette/routing.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.test_routing::test_route_rejects_trailing_newline[asyncio]",
+   "tests.test_routing::test_route_rejects_trailing_newline[trio]"
+  ],
+  "passing": 107,
+  "where": "",
+  "package": "starlette",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a path such as '/users', compile_path returned a regex that also matched '/users\\n' because $ allows a match before a final newline. The regex should require the actual end of the string using \\Z."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "compile_path ended its regex with `$`, which in Python also matches just before a trailing newline, so a path such as \"/users\\n\" (request \"/users%0A\") matched the \"/users\" route and returned 200. Right: the route regex must match only at the true end of the path, so such a request should not match (404), which anchoring with `\\Z` enforces."
+   }
+  }
+ },
+ {
+  "repo": "jupyter/nbconvert",
+  "commit": "6153a9b20c02dc992f3fcc048ea4c974580b1cb0",
+  "when": "2026-12-18T11:17:31Z",
+  "subject": "Reject path components in `language_info.file_extension` (#2381)",
+  "says fix": false,
+  "why not": "",
+  "path": "nbconvert/exporters/script.py",
+  "function": "ScriptExporter.from_notebook_node",
+  "tests": [
+   "tests/exporters/test_script.py"
+  ],
+  "code": [
+   "nbconvert/exporters/script.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.exporters.test_script.TestScriptExporter::test_file_extension_path_traversal"
+  ],
+  "passing": 9,
+  "where": "",
+  "package": "nbconvert",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For plain script export, a notebook with path components in language_info.file_extension caused the function to return that unsafe value in resources[\"output_extension\"], allowing a writer to escape the output directory. It should use \".txt\" instead while preserving plain extensions."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a notebook whose metadata.language_info.file_extension contains path components (e.g. \"./../../pwned.py\"), from_notebook_node copied it verbatim into self.file_extension and resources[\"output_extension\"], so the written file could be redirected outside the output directory. The right behaviour is to ignore such an extension (with a warning) and fall back to \".txt\"."
+   }
+  }
+ },
+ {
+  "repo": "networkx/networkx",
+  "commit": "d95fe96a2a3b2122622e8938631e79afc705577b",
+  "when": "2026-12-17T21:05:57-05:00",
+  "subject": "MAINT: fix steiner tree corner case. (#9136)",
+  "says fix": true,
+  "why not": "",
+  "path": "networkx/algorithms/approximation/steinertree.py",
+  "function": "steiner_tree",
+  "tests": [
+   "networkx/algorithms/approximation/tests/test_steinertree.py"
+  ],
+  "code": [
+   "networkx/algorithms/approximation/steinertree.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "networkx.algorithms.approximation.tests.test_steinertree::test_single_terminal_raises[term0-kou]",
+   "networkx.algorithms.approximation.tests.test_steinertree::test_single_terminal_raises[term0-mehlhorn]",
+   "networkx.algorithms.approximation.tests.test_steinertree::test_single_terminal_raises[term1-kou]",
+   "networkx.algorithms.approximation.tests.test_steinertree::test_single_terminal_raises[term1-mehlhorn]"
+  ],
+  "passing": 25,
+  "where": "",
+  "package": "networkx",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With zero or one terminal node, steiner_tree could return an empty graph or raise an incidental exception. It should consistently raise ValueError for both supported methods."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When terminal_nodes had fewer than 2 entries (e.g. a single node, or an empty list with method kou), steiner_tree silently returned an empty graph containing no nodes at all, not even the terminal node (with an empty list and method mehlhorn it instead raised an unrelated ValueError from min() on an empty sequence). The Steiner tree problem is not well-defined with fewer than 2 terminals, so it now raises a ValueError saying so."
+   }
+  }
+ },
+ {
+  "repo": "pydata/xarray",
+  "commit": "6e744ed3d3e2d9ac90a381b0dc9bd4f552e10030",
+  "when": "2026-12-17T18:43:23Z",
+  "subject": "BUG: Reject datetime64 data variables in curvefit (#12067)",
+  "says fix": true,
+  "why not": "",
+  "path": "xarray/computation/fit.py",
+  "function": "curvefit",
+  "tests": [
+   "xarray/tests/test_dataarray.py"
+  ],
+  "code": [
+   "xarray/computation/fit.py",
+   "xarray/core/dataarray.py",
+   "xarray/core/dataset.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "xarray.tests.test_dataarray.TestDataArray::test_curvefit_datetime_data"
+  ],
+  "passing": 686,
+  "where": "",
+  "package": "xarray",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When given datetime64 dependent data, curvefit previously attempted to fit the timestamps without requiring an explicit numeric conversion. It should raise TypeError and require conversion to numeric values in the desired units, while continuing to support datetime64 coordinates."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a DataArray/Dataset whose data variable has datetime64 dtype (e.g. values from pd.date_range), curvefit passed the datetime64 dependent values straight to scipy.optimize.curve_fit and failed with a confusing low-level error (or meaningless output) instead of a clear rejection; it now raises a TypeError telling the caller to convert the timestamps to numeric values in the desired units before fitting."
+   }
+  }
+ },
+ {
+  "repo": "mne-tools/mne-python",
+  "commit": "b3e8883c9d90b498770b51caec47c00a28ff270e",
+  "when": "2026-12-17T15:30:12Z",
+  "subject": "BUG: raise clear error when compute_psd(method='multitaper') finds no frequencies (#14655)",
+  "says fix": true,
+  "why not": "",
+  "path": "mne/time_frequency/multitaper.py",
+  "function": "psd_array_multitaper",
+  "tests": [
+   "mne/time_frequency/tests/test_psd.py"
+  ],
+  "code": [
+   "mne/time_frequency/multitaper.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "mne.time_frequency.tests.test_psd::test_psd_array_welch_nperseg_kwarg"
+  ],
+  "passing": 29,
+  "where": "",
+  "package": "mne",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When fmin exceeded fmax or the requested interval contained no frequency bins, psd_array_multitaper proceeded with an empty frequency selection. It should raise a ValueError identifying the relevant condition."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For fmin greater than fmax (e.g. fmin=10, fmax=1) or a [fmin, fmax] band so narrow that no FFT frequency bin falls inside it (e.g. fmin=10.01, fmax=10.02), psd_array_multitaper carried on with an all-False frequency mask, handing back an empty zero-frequency psds/freqs (surfacing as an obscure failure when reached via compute_psd) with no explanation. It should instead raise a ValueError saying that fmin must be less than or equal to fmax, or that no frequencies were found between fmin and fmax."
+   }
+  }
+ },
+ {
+  "repo": "mne-tools/mne-python",
+  "commit": "1463e9aa1a27e3bc8ac33142b431ec6134d8177c",
+  "when": "2026-12-17T12:47:00+10:00",
+  "subject": "linear_regression_raw crashes when a covariate is a list (documented as array-like) (#14552)",
+  "says fix": true,
+  "why not": "",
+  "path": "mne/stats/regression.py",
+  "function": "linear_regression_raw",
+  "tests": [
+   "mne/stats/tests/test_regression.py"
+  ],
+  "code": [
+   "mne/stats/regression.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "mne.stats.tests.test_regression::test_continuous_regression_list_covariates"
+  ],
+  "passing": 4,
+  "where": "",
+  "package": "mne",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When a covariate was supplied as a Python list with one value per event, linear_regression_raw could crash. It should accept the list and produce the same regression results as an equivalent NumPy array."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "When a value in `covariates` was passed as a Python list (permitted, since the docstring says values must be array-like), `covs != 0` evaluated to a plain bool and the indexing/`len()` that followed raised (crash) instead of estimating the regression. The fix converts the covariate with `np.asarray` first, so any array-like is accepted and yields the same result as an ndarray."
+   }
+  }
+ },
+ {
+  "repo": "sunpy/sunpy",
+  "commit": "4ed2d6ad16697eea546d6ec16e91db5afc20c62c",
+  "when": "2026-12-17T13:43:24Z",
+  "subject": "Fix Scraper handling of percent-encoded characters and spaces (#8897)",
+  "says fix": true,
+  "why not": "",
+  "path": "sunpy/net/scraper.py",
+  "function": "Scraper.range",
+  "tests": [
+   "sunpy/net/tests/test_scraper.py"
+  ],
+  "code": [
+   "sunpy/net/scraper.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "sunpy.net.tests.test_scraper::test_local_path_with_spaces_and_percent_encoding",
+   "sunpy.net.tests.test_scraper::test_scraper_url_with_percent_encoding"
+  ],
+  "passing": 29,
+  "where": "",
+  "package": "sunpy",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "settles",
+    "shows": "yes",
+    "what": "For date-dependent directory patterns containing percent-encoded characters such as `solar%20data`, `Scraper.range` could interpret the encoding as a datetime directive and return incorrect directories. It should preserve the percent encoding while expanding the date fields."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a Scraper whose pattern contains a percent-encoded sequence such as solar%20data, range() ran strftime on the directory pattern with the % left raw, so %20d was parsed as a day-of-month directive with field width 20 (or an invalid directive raising ValueError on some platforms) and the returned directories had the encoded characters replaced by garbled date text like 'solar                 1ata'. It should return the directories with %20 kept literally; the fix escapes % as %% in datetime_pattern and undoes that in the branch where no strftime is applied."
+   }
+  }
+ },
+ {
+  "repo": "pypa/virtualenv",
+  "commit": "12933bfb27e4e5434e9d7e5c7e5d8d31805dc9bf",
+  "when": "2026-12-17T15:59:11-08:00",
+  "subject": "\ud83d\udc1b fix(config): trim boolean environment values (#3841)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/virtualenv/config/convert.py",
+  "function": "BoolType.convert",
+  "tests": [
+   "tests/unit/config/test_env_var.py"
+  ],
+  "code": [
+   "src/virtualenv/config/convert.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.unit.config.test_env_var::test_bool_env_var_with_surrounding_whitespace",
+   "tests.unit.config.test_env_var::test_bool_value_with_surrounding_whitespace[leading_space]",
+   "tests.unit.config.test_env_var::test_bool_value_with_surrounding_whitespace[tab_and_newline]",
+   "tests.unit.config.test_env_var::test_bool_value_with_surrounding_whitespace[trailing_space]"
+  ],
+  "passing": 47,
+  "where": "src",
+  "package": "virtualenv",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "BoolType.convert raised ValueError for recognized boolean spellings with leading or trailing whitespace, such as \" true\" or \"\\tFalse\\n\". It should ignore surrounding whitespace and return the corresponding boolean."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For a value with surrounding whitespace such as \" true\" or \"\\tFalse\\n\" (as an environment variable may carry), convert raised ValueError because only the case was folded and the untrimmed text was not in BOOLEAN_STATES; the right behaviour is to strip the surrounding whitespace first and return the corresponding boolean (True, False)."
+   }
+  }
+ },
+ {
+  "repo": "pypa/virtualenv",
+  "commit": "f2142c312fadbffb3d5c5f161cc2b85212c1346a",
+  "when": "2026-12-17T15:58:45-08:00",
+  "subject": "\ud83d\udc1b fix(app-data): migrate read-only wheel images across filesystems (#3840)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/virtualenv/app_data/cache_migration.py",
+  "function": "cache_dir_with_migration",
+  "tests": [
+   "tests/unit/test_util.py"
+  ],
+  "code": [
+   "src/virtualenv/app_data/cache_migration.py"
+  ],
+  "direct": false,
+  "state": "confirmed",
+  "turned": [
+   "tests.unit.test_util::test_cross_device_partial_copy_keeps_source",
+   "tests.unit.test_util::test_cross_device_read_only_image",
+   "tests.unit.test_util::test_cross_device_read_only_image_publish_error",
+   "tests.unit.test_util::test_cross_device_read_only_image_with_config",
+   "tests.unit.test_util::test_failed_config_cache_migration_reset_keeps_config",
+   "tests.unit.test_util::test_resume_after_publishing_read_only_image",
+   "tests.unit.test_util::test_resume_published_image_with_link[same]"
+  ],
+  "passing": 213,
+  "where": "src",
+  "package": "virtualenv",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "With read_only=False and a legacy cache containing read-only wheel images on another filesystem, migration could fail to remove the source and remain incomplete even after copying successfully. It should preserve the images, remove the migrated source entries, retain any legacy configuration, and return the new cache directory."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When the legacy app-data directory contained a read-only wheel image (the normal content of virtualenv's app data) and the cache directory was on a different filesystem, the move fell back to a staging copy but shutil.rmtree / os.rmdir could not remove the read-only source, so the migration raised PermissionError internally, the marker stayed, and cache_dir_with_migration(read_only=False) kept returning None (or the legacy directory) instead of the cache directory, with the legacy data left in place. Right behaviour: publish the copy, delete the read-only source safely, recognise an already-copied image on retry, and return the cache directory."
+   }
+  }
+ },
+ {
+  "repo": "pypa/virtualenv",
+  "commit": "5110bff2126a143d23438f90aff702e6c34d23bd",
+  "when": "2026-12-17T15:58:19-08:00",
+  "subject": "\ud83d\udc1b fix(seed): include __pycache__ in copied packages\u2019 RECORD paths (#3839)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/virtualenv/seed/embed/via_app_data/via_app_data.py",
+  "function": "FromAppData.run",
+  "tests": [
+   "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+  ],
+  "code": [
+   "src/virtualenv/app_data/via_disk_folder.py",
+   "src/virtualenv/seed/embed/via_app_data/pip_install/copy.py",
+   "src/virtualenv/seed/embed/via_app_data/via_app_data.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_copied_seed_is_writable_from_read_only_image",
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_copy_seed_rebuilds_old_bytecode_records",
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_interrupt_waits_for_seed_before_temp_cleanup",
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_seed_image_build_failure_leaves_no_partial_image[copy-extract]",
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_seed_image_build_failure_leaves_no_partial_image[copy-finish]",
+   "tests.unit.seed.embed.test_bootstrap_link_via_app_data::test_seed_image_build_replaces_leftovers[killed-build]"
+  ],
+  "passing": 144,
+  "where": "src",
+  "package": "virtualenv",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When copying seed packages, FromAppData.run installed a RECORD that listed .pyc files beside their source files instead of under __pycache__. It should record the correct bytecode paths and avoid reusing cached images with incorrect entries."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "For any environment created with the copying installer (the default, without --symlink-app-data), FromAppData.run installed the seed packages from cached wheel images whose RECORD listed each compiled file beside its source (pip/__init__.<tag>.pyc) instead of where it actually lives (pip/__pycache__/__init__.<tag>.pyc), so the installed RECORD pointed at nonexistent files and omitted the real bytecode (which pip uninstall would then leave behind). The commit records the __pycache__ paths and stores copy images under a new CopyPipV2 folder so previously cached images with the wrong RECORD are rebuilt."
+   }
+  }
+ },
+ {
+  "repo": "tox-dev/tox",
+  "commit": "a1e28163e8b7a81ccea370ca6a09ff80d067858c",
+  "when": "2026-12-17T15:18:19-08:00",
+  "subject": "\ud83d\udc1b fix(man): check MANPATH entries and reuse the man page symlink (#4768)",
+  "says fix": true,
+  "why not": "",
+  "path": "src/tox/session/cmd/man.py",
+  "function": "setup_man",
+  "tests": [
+   "tests/session/cmd/test_man.py"
+  ],
+  "code": [
+   "src/tox/session/cmd/man.py"
+  ],
+  "direct": true,
+  "state": "confirmed",
+  "turned": [
+   "tests.session.cmd.test_man::test_man_conflicting_link[trailing-slash]",
+   "tests.session.cmd.test_man::test_man_existing_link_through_linked_prefix",
+   "tests.session.cmd.test_man::test_manpath[sibling]",
+   "tests.session.cmd.test_man::test_manpath_directory_link"
+  ],
+  "passing": 24,
+  "where": "src",
+  "package": "tox",
+  "read": {
+   "listed": true,
+   "astra": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "setup_man incorrectly treated a similarly named MANPATH directory as a match and missed symlink aliases of the correct directory. It also rejected valid existing man page symlinks through a linked installation prefix and could accept invalid links, whereas it should reuse only valid links resolving to the intended man page."
+   },
+   "glm": {
+    "kind": "bug",
+    "documentation": "silent",
+    "shows": "yes",
+    "what": "When MANPATH merely contained ~/.local/share/man as a substring (e.g. a sibling such as ~/.local/share/man-backup) setup_man wrongly printed that MANPATH already included the man dir, while an entry that reached that dir through a symlinked directory was wrongly reported as missing; and when sys.prefix ran through a symlinked directory, an already-correct symlink was rejected with 'File already exists' and exit code 1 because the resolved link was compared against the unresolved man page path. Now each MANPATH entry (split on os.pathsep) is compared by file identity with ~/.local/share/man, and an existing symlink is reused when it is the same file as the man page and both resolve to the same path."
+   }
+  }
+ }
+]

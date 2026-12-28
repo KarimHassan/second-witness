@@ -3,6 +3,7 @@
     look.py REPOS_FOLDER CHOSEN.json RESULTS tool|review
 """
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -83,5 +84,5 @@ if __name__ == "__main__":
     folder, chosen, results, way = sys.argv[1:]
     folder, results = str(pathlib.Path(folder).resolve()), str(pathlib.Path(results).resolve())
     rows = json.load(open(chosen))
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(int(os.environ.get("RB_JOBS", "6"))) as pool:
         list(pool.map(one, [(folder, r, results, way, n) for n in (1, 2) for r in rows]))

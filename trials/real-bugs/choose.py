@@ -56,7 +56,9 @@ def read(job):
     else:
         text = ASK.format(name=row["function"]) + material(folder, row)
         good = lambda a: a["kind"] in ("bug", "other") and a["documentation"] in ("settles", "silent", "wrong") and a["shows"] in ("yes", "no") and a["what"]  # noqa: E731
-        said = {"listed": True, **{who: judge(who, text, good) for who in ("astra", "glm")}}
+        said = {"listed": True, "astra": judge("astra", text, good)}
+        if said["astra"] and (said["astra"]["kind"], said["astra"]["shows"]) == ("bug", "yes"):     # else it is out already
+            said["glm"] = judge("glm", text, good)
         if None in said.values():
             print("no answer", row["repo"], row["commit"][:10], flush=True)
             return said
@@ -66,7 +68,7 @@ def read(job):
 
 
 def accepted(said):
-    return said["listed"] and all((said[w] or {}).get("kind") == "bug" and said[w]["shows"] == "yes" for w in ("astra", "glm"))
+    return said["listed"] and all((said.get(w) or {}).get("kind") == "bug" and said[w]["shows"] == "yes" for w in ("astra", "glm"))
 
 
 if __name__ == "__main__":

@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 import tomllib
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +22,7 @@ from collect import git  # noqa: E402
 
 ENOUGH = 8
 USUAL = ["pytest", "pytest-mock", "pytest-asyncio", "pytest-cov", "pytest-xdist", "pytest-timeout", "pytest-subtests", "hypothesis",
-         "pandas", "matplotlib"]
+         "pandas", "matplotlib", "pytz", "requests"]
 
 
 def sh(cmd, cwd=None, timeout=1500, env=None):
@@ -109,11 +110,21 @@ def fill(root, where, package, python):
             shutil.copy(f, to)
 
 
+def by_hand(root, package):
+    """What two projects need besides."""
+    if package == "sympy":                      # its version comes from git or from being built
+        (root / "sympy/_version.py").write_text("__version__ = version = '1.15.dev0'\n__commit_id__ = commit_id = None\n")
+    if package == "django":
+        os.environ["DJANGO_SETTINGS_MODULE"] = "test_sqlite"
+
+
 def run_tests(root, where, tests, python, report):
+    while shutil.disk_usage(root).free < 20e9:      # the tests of some projects fill the disk for a while
+        time.sleep(20)
     report.unlink(missing_ok=True)
-    env = os.environ | {"PYTHONPATH": str(root / where), "MPLBACKEND": "Agg", "PYTHONDONTWRITEBYTECODE": "1"}
-    sh([python, "-m", "pytest", *tests, "-q", "-x" if False else "-ra", "-p", "no:cacheprovider", "--timeout=120",
-        "-o", "addopts=", "-W", "ignore", f"--junitxml={report}"], cwd=root, timeout=900, env=env)
+    env = os.environ | {"PYTHONPATH": f"{root / where}:{root / 'tests'}" if root.parent.parent.name == "django__django" else str(root / where), "MPLBACKEND": "Agg", "PYTHONDONTWRITEBYTECODE": "1"}
+    sh([python, "-m", "pytest", *tests, "-q", "-p", "no:cacheprovider", "--timeout=120",
+        "-o", "addopts=", "-o", "asyncio_default_fixture_loop_scope=function", "-W", "ignore", f"--junitxml={report}"], cwd=root, timeout=900, env=env)
     found = {}
     if report.exists():
         try:
@@ -135,6 +146,7 @@ def confirm(home, row, python):
         return {"state": "no package"}
     for root in (after, before):
         fill(root, where, package, python)
+        by_hand(root, package)
     tests = [t for t in row["tests"] if re.match(r"test_.*|.*_tests?\.py", t.split("/")[-1])]
     if not tests:
         return {"state": "no test file"}
@@ -179,6 +191,11 @@ def project(job):
         had[row["commit"]] = got
         out.append(row | got)
     done.write_text(json.dumps(had, indent=1))
+    for commit, got in had.items():             # disk
+        if got["state"] != "confirmed":
+            for which in ("before", "after"):
+                shutil.rmtree(home / "w" / f"{commit[:10]}-{which}", ignore_errors=True)
+    shutil.rmtree(home / "build", ignore_errors=True)
     count = {}
     for r in out:
         count[r["state"]] = count.get(r["state"], 0) + 1

@@ -6,6 +6,7 @@
 """
 import ast
 import json
+import os
 import pathlib
 import random
 import re
@@ -129,7 +130,7 @@ if __name__ == "__main__":
     what, folder, chosen, results, *who = sys.argv[1:]
     folder, results = str(pathlib.Path(folder).resolve()), str(pathlib.Path(results).resolve())
     rows = json.load(open(chosen))
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(int(os.environ.get("RB_JOBS", "6"))) as pool:
         if what == "run":
             got = list(pool.map(lambda r: run(folder, r, results), rows))
             pathlib.Path(results, "found.json").write_text(json.dumps({label(r): g for r, g in zip(rows, got)}, indent=1))
