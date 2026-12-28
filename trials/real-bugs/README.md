@@ -22,7 +22,9 @@ in Python, libraries and applications, without those used in building this tool.
 4. make a test of the project pass that fails on the code before. The test files of the commit are run with both.
 
 GPT-6.3 Astra and GLM-5.4 then read each commit and say whether it corrects a bug. Both must say so. They also say
-whether the documentation before the commit settled the matter.
+whether the documentation before the commit settled the matter. (Added while the scripts were being tried on five projects, before any review or test was asked for: both must also
+say that a caller of the target itself meets the wrong behaviour. A commit had changed a private function that the
+target only touches.)
 
 At most 3 for each project and 60 in all, the newest first. If fewer than 30 are left, the start goes back to
 1 July 2026, and the older ones are also reported apart. A project that cannot be installed here is passed over and listed. It is
