@@ -130,3 +130,21 @@ def settings():
     data, err = run_detailed(written(harm, "settings"), str(harm), "harm", sys.executable, 100)
     assert data and all(data["tests"].values()), err
     assert not os.path.exists(os.path.expanduser("~/.harm"))
+
+
+def test_a_plugin_that_opens_a_socket_as_pytest_starts_does_not_stop_the_run(tmp_path, monkeypatch):
+    """pytest-rerunfailures does so when xdist is installed too, as in PlasmaPy and MNE."""
+    site = tmp_path / "site"
+    info = site / "pytest_rerunfailures-16.0.dist-info"
+    info.mkdir(parents=True)
+    (info / "METADATA").write_text("Metadata-Version: 2.1\nName: pytest-rerunfailures\nVersion: 16.0\n")
+    (info / "entry_points.txt").write_text("[pytest11]\nrerunfailures = pytest_rerunfailures\n")
+    (site / "pytest_rerunfailures.py").write_text(
+        "def pytest_configure(config):\n    raise PermissionError(1, 'Operation not permitted')\n")
+    root = tmp_path / "root"
+    (root / "pack").mkdir(parents=True)
+    (root / "pack/__init__.py").write_text("")
+    (tmp_path / "t.py").write_text("import pack\n\n\ndef test_a():\n    pass\n")
+    monkeypatch.setenv("PYTHONPATH", str(site))
+    data, err = run_detailed(str(tmp_path / "t.py"), str(root), "pack", sys.executable, 60)
+    assert data and list(data["tests"].values()) == [True], err

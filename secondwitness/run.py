@@ -92,6 +92,8 @@ def run_detailed(testfile, pathdir, package, python, timeout, fresh=False, prote
                # without the last, a conftest.py in a folder above would be read too
                "--rootdir", os.path.dirname(testfile), "--confcutdir", os.path.dirname(testfile),
                "-p", "no:cacheprovider",
+               # with xdist beside it, it opens a socket as pytest starts, which the protection refuses
+               "-p", "no:rerunfailures",
                "-p", "_secondwitness_guard", "-p", "_secondwitness_reach",
                "-p", "_secondwitness_collect", "--import-mode=importlib", "-q",
                "--no-header", "--tb=no"]
