@@ -1,0 +1,11 @@
+Below is a commit of an open Python project: what it changed in the code and in the tests, and the documentation of the function {name} as it was before the commit.
+
+Answer three questions.
+
+kind: "bug" if the function gave a wrong result, raised, or otherwise did wrong before the commit, for an input a caller may reasonably give, and the commit corrects that. "other" if the commit adds a feature or an option, changes a preference, follows a change of another library, restructures, speeds up, or alters only messages, warnings or typing.
+documentation: about the behaviour that was wrong, does the documentation (with the name and signature) before the commit say what is right? "settles" if a reader of these alone could tell that the old behaviour was wrong, "silent" if not, "wrong" if it states the old behaviour.
+what: in one or two sentences, for which input the function did what, and what is right.
+
+Judge by reading. Do not run code, open files or use any tool.
+Answer with JSON only: {{"kind": "...", "documentation": "...", "what": "..."}}
+

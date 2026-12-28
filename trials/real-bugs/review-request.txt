@@ -1,0 +1,9 @@
+You are reviewing Python code before it is released. The repository is in the current directory. Review one function or method:
+
+{name}, in {file}
+
+Read it, its documentation, and whatever else in the repository you need. Look for bugs: inputs that a caller may reasonably give, for which it returns a wrong result, raises when it should not, or does not do what its documentation says. Report every bug you would raise in a code review, the most important first. Do not report style, missing features, missing tests, speed, or wording. If you find none, report none.
+
+End your answer with JSON only, a list with one object for each bug:
+[{{"where": "the line of code, copied", "input": "a concrete call or situation that shows it", "now": "what happens now", "should": "what should happen", "why": "one or two sentences"}}]
+An empty list, [], means that you found no bug.

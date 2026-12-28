@@ -1,0 +1,10 @@
+A Python function had a bug, which a commit corrected. Below are the function's file as it was BEFORE the commit (or the part around the function), the commit, and numbered remarks that somebody made about the function before the commit, without knowing of it.
+
+For each remark answer two questions.
+
+same: "yes" if the remark describes the bug that the commit corrected: someone who acted on the remark would have found and corrected that wrong behaviour. The words, the example and the proposed correction may differ. "no" if it is about something else, even in the same line.
+right: is the remark true of the code before the commit? "right" if the code does what the remark says and that contradicts the documentation or is plainly a bug, "wrong" if the code does not do that or the behaviour is correct, "open" if the behaviour is as described but nothing says that it is a mistake.
+
+Judge by reading. Do not run code, open files or use any tool.
+Answer with JSON only, one object for each remark number: {{"1": {{"same": "yes", "right": "right"}}, "2": {{"same": "no", "right": "open"}}}}
+
