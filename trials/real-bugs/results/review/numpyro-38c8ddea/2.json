@@ -1,0 +1,43 @@
+{
+ "found": [
+  {
+   "where": "if is_model and model_trace[name][\"infer\"].get(\"kl\") == \"analytic\":",
+   "input": "TraceEnum_ELBO().loss(key, {}, config_kl(model), guide), where model and guide both have a latent z ~ Normal and neither sets anything else. The same happens with infer={\"kl\": \"analytic\"} written on the model's sample statement.",
+   "now": "replay overwrites the model site's infer with a copy of the guide's, so the flag is gone. No analytic KL is computed and no error is raised; the loss is the sampled log p(z) - log q(z) estimate. Only a flag set on the guide takes effect.",
+   "should": "A flag set on the model should be honoured (for example by keeping the model's \"kl\" entry through replay), or it should raise, or the documentation should say the flag must be set on the guide.",
+   "why": "config_kl is documented as configuring sites in a model and as raising if analytic KL cannot be done, yet here the request is dropped silently."
+  },
+  {
+   "where": "if not site[\"infer\"].get(\"enumerate\") == \"parallel\":",
+   "input": "A guide with an auxiliary site absent from the model, numpyro.sample(\"a\", dist.Poisson(rate), infer={\"enumerate\": \"parallel\", \"is_auxiliary\": True}), whose value feeds the other sites.",
+   "now": "enum skips Poisson (no enumerate support) and draws a sample, but log_measure stays log q(a) instead of log q(a) - detach(log q(a)). Every cost term depending on a is therefore multiplied by q(a), giving a wrong loss and gradient. If the site is also in the model, _validate_model raises KeyError instead.",
+   "should": "Apply the dice factor to any site that was not actually enumerated, or reject the unsupported enumerate flag with a clear error.",
+   "why": "The function infers that enumeration happened from the requested flag, although the enum handler can ignore that flag."
+  }
+ ],
+ "text": "I found two bugs, both minor to moderate. I traced them by reading the code only; I had no way to run anything here.\n\n1. **An analytic-KL flag set on the model is silently ignored** (`numpyro/infer/elbo.py:956`). `replay` replaces each model latent's `infer` dict with the guide's (`numpyro/handlers.py:253`). The check then reads a \"model\" flag that is really the guide's, so `config_kl(model)` or `infer={\"kl\": \"analytic\"}` in the model does nothing.\n   - The existing tests in `test/infer/test_gradient.py` set the flag on the guide, where it does work.\n   - `test/test_pickle.py` wraps the model, so it looks as if it exercises analytic KL but doesn't.\n   - The `config_kl` docstring says \"model\" and never says it must be the guide.\n\n2. **The dice factor depends on the enumeration flag, not on whether the site was actually enumerated** (`numpyro/infer/elbo.py:1016`). The `enum` handler skips distributions without enumerate support, such as Poisson, and samples them instead. This function still treats them as enumerated and does not subtract the detached log-probability.\n   - **Where the result is silently wrong:** this needs a guide-only (auxiliary) site, so it is a narrow case.\n   - **Sites that are also in the model:** by my reading, the call fails later in `_validate_model` with an unhelpful `KeyError`.\n\n```json\n[\n  {\n    \"where\": \"if is_model and model_trace[name][\\\"infer\\\"].get(\\\"kl\\\") == \\\"analytic\\\":\",\n    \"input\": \"TraceEnum_ELBO().loss(key, {}, config_kl(model), guide), where model and guide both have a latent z ~ Normal and neither sets anything else. The same happens with infer={\\\"kl\\\": \\\"analytic\\\"} written on the model's sample statement.\",\n    \"now\": \"replay overwrites the model site's infer with a copy of the guide's, so the flag is gone. No analytic KL is computed and no error is raised; the loss is the sampled log p(z) - log q(z) estimate. Only a flag set on the guide takes effect.\",\n    \"should\": \"A flag set on the model should be honoured (for example by keeping the model's \\\"kl\\\" entry through replay), or it should raise, or the documentation should say the flag must be set on the guide.\",\n    \"why\": \"config_kl is documented as configuring sites in a model and as raising if analytic KL cannot be done, yet here the request is dropped silently.\"\n  },\n  {\n    \"where\": \"if not site[\\\"infer\\\"].get(\\\"enumerate\\\") == \\\"parallel\\\":\",\n    \"input\": \"A guide with an auxiliary site absent from the model, numpyro.sample(\\\"a\\\", dist.Poisson(rate), infer={\\\"enumerate\\\": \\\"parallel\\\", \\\"is_auxiliary\\\": True}), whose value feeds the other sites.\",\n    \"now\": \"enum skips Poisson (no enumerate support) and draws a sample, but log_measure stays log q(a) instead of log q(a) - detach(log q(a)). Every cost term depending on a is therefore multiplied by q(a), giving a wrong loss and gradient. If the site is also in the model, _validate_model raises KeyError instead.\",\n    \"should\": \"Apply the dice factor to any site that was not actually enumerated, or reject the unsupported enumerate flag with a clear error.\",\n    \"why\": \"The function infers that enumeration happened from the requested flag, although the enum handler can ignore that flag.\"\n  }\n]\n```",
+ "cost": 0.5538524,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py', 'offset': 700}",
+  "{'pattern': 'get_importance_trace_enum|def plate_to_enum_plate|def get_nonreparam_deps|def _get_plate_stacks', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/contrib/funsor/infer_util.py'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/contrib/funsor/enum_messenger.py'}",
+  "{'pattern': '_without_rsample_stop_gradient|def is_identically|^from|^import', 'path': 'numpyro/infer/elbo.py', 'output_mode': 'content', '-A': 6}",
+  "{'pattern': 'def expand\\\\(|def expand_by|def sample_with_intermediates|intermediates', 'path': 'numpyro/distributions/distribution.py', 'output_mode': 'content', '-A': 14}",
+  "{'pattern': 'intermediates|def replay|class replay', 'path': 'numpyro', 'glob': '{handlers,primitives}.py', 'output_mode': 'content', '-A': 12}",
+  "{'pattern': 'def _validate_model', 'path': 'numpyro/util.py', 'output_mode': 'content', '-A': 35}",
+  "{'pattern': '_without_rsample_stop_gradient|def get_importance_trace\\\\b', 'path': 'numpyro', 'output_mode': 'content', '-A': 45}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/kl.py', 'limit': 200}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/distribution.py', 'offset': 1190, 'limit': 80}",
+  "{'pattern': 'kl|mask', 'path': 'test/contrib/test_enum_elbo.py', 'output_mode': 'content', 'head_limit': 60}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/test/contrib/test_enum_elbo.py', 'offset': 240, 'limit': 230}",
+  "{'pattern': 'has_enumerate_support|enumerate.*sequential|\"sequential\"', 'path': 'numpyro', 'output_mode': 'content'}",
+  "{'pattern': 'class mask\\\\(|class scale\\\\(', 'path': 'numpyro/handlers.py', 'output_mode': 'content', '-A': 45}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/handlers.py', 'offset': 225, 'limit': 40}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/primitives.py', 'offset': 36, 'limit': 40}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/distribution.py', 'offset': 1080, 'limit': 40}",
+  "{'pattern': 'config_kl|\"kl\"|\\'kl\\'', 'output_mode': 'content', 'glob': '**/*.{py,rst,md}', '-C': 3}",
+  "{'pattern': 'class infer_config', 'path': 'numpyro/handlers.py', 'output_mode': 'content', '-A': 35}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/test/infer/test_gradient.py', 'offset': 330, 'limit': 325}"
+ ]
+}

@@ -1,0 +1,9 @@
+20 agree, 0 disagree (tests saved in SCRATCH/run/tool/starlette-a021cf82/2.py)
+checked: SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/routing.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the example regex "/(?P<username>[^/]+)" has no anchors, I would expect "^/(?P<username>[^/]+)$", because with `match` or `search` the shown form also accepts "/tom/extra".
+
+The author said this is not settled by what it was given:
+  - a parameter without a type, as in "{subdomain}", has no stated default convertor; which one should it get?
+  - for a host string with a port, such as "{subdomain}.mydomain.org:8000", should the port be part of the regex or be ignored?

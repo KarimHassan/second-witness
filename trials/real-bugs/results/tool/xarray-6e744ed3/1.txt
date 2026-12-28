@@ -1,0 +1,19 @@
+22 agree, 3 disagree (tests saved in SCRATCH/run/tool/xarray-6e744ed3/1.py)
+checked: SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/computation/fit.py
+
+  test_dataarray_input
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_non_dimension_coordinate_by_name
+    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.
+
+  test_dataarray_as_coordinate
+    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.
+
+The author thinks this is stated wrongly. Check it first:
+  - `func` must return an array of length `len(x)`, expected the number of data points, because when `x` is a sequence such as (x0, x1), `len(x)` is the number of coordinates.
+  - errors are said to come from `scipy.optimize_curve_fit`, expected `scipy.optimize.curve_fit`, because the former is not the name of the wrapped function.
+
+The author said this is not settled by what it was given:
+  - outputs are named `[var]_curvefit_...`, so what are they called for a DataArray input, and does the DataArray's own name become the prefix?
+  - when one slice has fewer non-missing points than parameters, should `errors="ignore"` give NaN for it, or does it cover only optimizer convergence failures?

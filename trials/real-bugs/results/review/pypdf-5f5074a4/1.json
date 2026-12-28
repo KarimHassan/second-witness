@@ -1,0 +1,61 @@
+{
+ "found": [
+  {
+   "where": "match = IndirectPattern.match(peek)",
+   "input": "read_object(BytesIO(b\"1 0 R\"), pdf), e.g. a bare reference as the last object in an object stream with no trailing newline",
+   "now": "IndirectPattern needs a character after 'R', so it does not match and NumberObject(1) is returned.",
+   "should": "Return IndirectObject(1, 0, pdf).",
+   "why": "End of data is a valid terminator for 'R', and the current result is silently wrong."
+  },
+  {
+   "where": "peek = stream.read(20)",
+   "input": "read_object(BytesIO(b\"12          0          R \"), pdf), or the same reference inside an array",
+   "now": "The 'R' lies beyond the 20 bytes, so NumberObject(12) is returned. In an array, the following '0' and 'R' are then parsed separately and 'R' raises PdfReadError.",
+   "should": "Return IndirectObject(12, 0, pdf).",
+   "why": "PDF permits arbitrary whitespace between tokens, so a fixed look-ahead misreads valid references."
+  },
+  {
+   "where": "match = IndirectPattern.match(peek)",
+   "input": "read_object(BytesIO(b\"1\\x000\\x00R \"), pdf)",
+   "now": "The regex's \\s does not match NUL, so NumberObject(1) is returned.",
+   "should": "Return IndirectObject(1, 0, pdf).",
+   "why": "NUL is PDF whitespace and is in the library's WHITESPACES, which other parsing paths honor."
+  },
+  {
+   "where": "if tok in b\"0123456789+-.\":",
+   "input": "read_object(BytesIO(b\"\"), None), or a call with the stream already at EOF",
+   "now": "tok is b\"\", which counts as contained in any bytes object. An empty stream gives NumberObject(0) with only a warning. At the end of non-empty data, seek(-1, 1) has stepped back, so the last byte is parsed again (b\"7\" positioned at its end returns 7).",
+   "should": "Raise PdfStreamError for a truncated stream.",
+   "why": "A missing object is turned into a made-up value instead of an error."
+  },
+  {
+   "where": "stream.seek(-20, 1)",
+   "input": "An invalid token at offset below 20 in a real file object, e.g. an open(path, 'rb') handle for a PDF whose first object is corrupt",
+   "now": "The seek goes before the start of the file and raises OSError (BytesIO clamps to 0, but real files do not).",
+   "should": "Raise PdfReadError with the context extract, for example by seeking to max(0, pos - 20).",
+   "why": "Callers catching pypdf errors do not catch this OSError, and the real parse error is lost."
+  },
+  {
+   "where": "assert pdf is not None, \"mypy\"",
+   "input": "read_object(BytesIO(b\"1 0 R \"), None), or a content stream containing the array [1 0 R ]",
+   "now": "Raises AssertionError. With python -O, it instead creates an IndirectObject whose pdf is None.",
+   "should": "Raise PdfReadError, since a reference cannot be resolved without a PDF.",
+   "why": "pdf=None is an allowed argument and content stream data is untrusted input, so an assert is not a valid check."
+  }
+ ],
+ "text": "I found six bugs in `read_object` (`pypdf/generic/_data_structures.py:1823`). I traced these by reading the code and did not run any of them. The first three concern normal or near-normal PDF syntax, and the last three concern how truncated or malformed input fails.\n\n1. **A reference at the end of the data is read as a number.** `IndirectPattern` requires a non-letter after `R`, so `1 0 R` at EOF returns `NumberObject(1)`.\n2. **A reference longer than the 20-byte look-ahead is read as a number.** PDF allows any amount of whitespace between the parts.\n3. **NUL bytes are not accepted as separators in references.** The rest of the parser treats `\\x00` as whitespace, but the regex's `\\s` does not.\n4. **EOF is treated as the start of a number.** `b\"\" in b\"0123456789+-.\"` is true, so an empty stream yields `0`.\n5. **An invalid token near the start of a real file raises `OSError`.** The `seek(-20, 1)` used to build the error message goes before the start of the file.\n6. **A reference with `pdf=None` raises `AssertionError`.** The signature allows `None`, and content stream parsing passes it.\n\n[{\"where\": \"match = IndirectPattern.match(peek)\", \"input\": \"read_object(BytesIO(b\\\"1 0 R\\\"), pdf), e.g. a bare reference as the last object in an object stream with no trailing newline\", \"now\": \"IndirectPattern needs a character after 'R', so it does not match and NumberObject(1) is returned.\", \"should\": \"Return IndirectObject(1, 0, pdf).\", \"why\": \"End of data is a valid terminator for 'R', and the current result is silently wrong.\"}, {\"where\": \"peek = stream.read(20)\", \"input\": \"read_object(BytesIO(b\\\"12          0          R \\\"), pdf), or the same reference inside an array\", \"now\": \"The 'R' lies beyond the 20 bytes, so NumberObject(12) is returned. In an array, the following '0' and 'R' are then parsed separately and 'R' raises PdfReadError.\", \"should\": \"Return IndirectObject(12, 0, pdf).\", \"why\": \"PDF permits arbitrary whitespace between tokens, so a fixed look-ahead misreads valid references.\"}, {\"where\": \"match = IndirectPattern.match(peek)\", \"input\": \"read_object(BytesIO(b\\\"1\\\\x000\\\\x00R \\\"), pdf)\", \"now\": \"The regex's \\\\s does not match NUL, so NumberObject(1) is returned.\", \"should\": \"Return IndirectObject(1, 0, pdf).\", \"why\": \"NUL is PDF whitespace and is in the library's WHITESPACES, which other parsing paths honor.\"}, {\"where\": \"if tok in b\\\"0123456789+-.\\\":\", \"input\": \"read_object(BytesIO(b\\\"\\\"), None), or a call with the stream already at EOF\", \"now\": \"tok is b\\\"\\\", which counts as contained in any bytes object. An empty stream gives NumberObject(0) with only a warning. At the end of non-empty data, seek(-1, 1) has stepped back, so the last byte is parsed again (b\\\"7\\\" positioned at its end returns 7).\", \"should\": \"Raise PdfStreamError for a truncated stream.\", \"why\": \"A missing object is turned into a made-up value instead of an error.\"}, {\"where\": \"stream.seek(-20, 1)\", \"input\": \"An invalid token at offset below 20 in a real file object, e.g. an open(path, 'rb') handle for a PDF whose first object is corrupt\", \"now\": \"The seek goes before the start of the file and raises OSError (BytesIO clamps to 0, but real files do not).\", \"should\": \"Raise PdfReadError with the context extract, for example by seeking to max(0, pos - 20).\", \"why\": \"Callers catching pypdf errors do not catch this OSError, and the real parse error is lost.\"}, {\"where\": \"assert pdf is not None, \\\"mypy\\\"\", \"input\": \"read_object(BytesIO(b\\\"1 0 R \\\"), None), or a content stream containing the array [1 0 R ]\", \"now\": \"Raises AssertionError. With python -O, it instead creates an IndirectObject whose pdf is None.\", \"should\": \"Raise PdfReadError, since a reference cannot be resolved without a PDF.\", \"why\": \"pdf=None is an allowed argument and content stream data is untrusted input, so an assert is not a valid check.\"}]",
+ "cost": 0.27650569999999997,
+ "looked": [
+  "{'pattern': 'def read_object|def read_from_stream|def read_\\\\w+_from_stream|def read_string_from_stream|def read_hex_string', 'path': 'pypdf', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 1780, 'limit': 130}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 290, 'limit': 640}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_base.py', 'offset': 220, 'limit': 700}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_utils.py', 'limit': 190}",
+  "{'pattern': 'read_object\\\\(|def read_non_whitespace|def skip_over_comment|def read_until_regex|def skip_over_whitespace|^WHITESPACES|WHITESPACES_AS', 'path': 'pypdf', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/_utils.py', 'offset': 150, 'limit': 210}",
+  "{'pattern': 'IndirectPattern', 'path': 'pypdf', 'output_mode': 'content', '-A': 3}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 1660, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_image_inline.py', 'offset': 370, 'limit': 45}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/_reader.py', 'offset': 560, 'limit': 180}"
+ ]
+}

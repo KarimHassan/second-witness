@@ -1,0 +1,20 @@
+4 agree, 4 disagree (tests saved in SCRATCH/run/tool/music21-24b0c1ef/2.py)
+checked: SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/musicxml/xmlToM21.py
+
+  test_none_on_fresh_parser_does_nothing
+    AssertionError: assert {'mxPart': 45...41634880, ...} == {'mxPart': 45...41634880, ...}
+
+  test_new_transposition_reaches_part_instruments[M-2--2]
+    assert []
+
+  test_new_transposition_reaches_part_instruments[M-6--9]
+    assert []
+
+  test_new_transposition_reaches_part_instruments[P5-7]
+    assert []
+
+The author thinks this is stated wrongly. Check it first:
+  - "If `measureParser.transposition` is None, does nothing", I would expect "If `newTransposition` is None", because the signature takes newTransposition and no measureParser.
+
+The author said this is not settled by what it was given:
+  - the "effect on the Part's instrument list" is not defined: should the current instrument be changed in place or a copy added (and at what offset), depending on whether it already has a different or identical transposition?

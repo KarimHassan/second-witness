@@ -1,0 +1,50 @@
+{
+ "found": [
+  {
+   "where": "if adapter.use_native_function_calling and tool_calls is not None:",
+   "input": "ChatAdapter(use_native_function_calling=True), or the default XMLAdapter, with an LM where supports_function_calling is False, and a history event holding ToolCalls with IDs and matching results (for example ReAct's second turn).",
+   "now": "The request carries native ToolCallPart and tool-role messages with no tools declared, while the prompt asks for tool_calls as text.",
+   "should": "When the signature still has the ToolCalls output field (the text fallback), replay calls and results as text, as with native calling disabled.",
+   "why": "A model or endpoint without function calling can reject or misread native tool messages, and the history format contradicts the current turn's format."
+  },
+  {
+   "where": "if tool_call_ids != result_ids or not all(tool_call_ids):",
+   "input": "Calls with IDs ['a','b'] and attached ToolCallResults listed as ['b','a'] (for example, collected as parallel tools finish), with native function calling on.",
+   "now": "tool_call_results is set to None, so both the calls and their results silently disappear from the prompt. A turn with no other content vanishes entirely.",
+   "should": "Match results to calls by call_id, reordering if needed, and send all of them.",
+   "why": "Results are paired by ID, and the documentation says they are matched by tool_call_id, so list order should not decide whether they are kept."
+  },
+  {
+   "where": "if isinstance(value, ToolCalls) or (isinstance(value, dict) and \"tool_calls\" in value):",
+   "input": "History(messages=[{\"stats\": {\"tool_calls\": 3}, \"verdict\": \"ok\"}]) where stats is a dict input field. A second case is an input such as {\"tool_calls\": []} placed before the real tool_calls output that has results.",
+   "now": "The first case raises a validation error from ToolCalls.model_validate. In the second, the input is taken as the turn's tool calls and the real results are never replayed as results.",
+   "should": "Only values of ToolCalls fields (or actual ToolCalls instances) should be treated as tool calls, and application data should be rendered as ordinary input.",
+   "why": "A dict that happens to use this key is valid application data. The code already guards against this for REPL events but not for normal messages."
+  },
+  {
+   "where": "assistant_content = adapter.format_assistant_message_content(signature, assistant_values)",
+   "input": "History(messages=[{\"question\": \"Hi, my name is Sam\"}]) with signature question, history -> answer.",
+   "now": "An assistant message is added that says answer is None (\"[[ ## answer ## ]]\\nNone\" in ChatAdapter).",
+   "should": "Emit only the user message when the event contains none of the signature's output fields.",
+   "why": "The model is shown a reply it never gave. Output-only events already skip the empty user side, but input-only events do not skip the assistant side."
+  }
+ ],
+ "text": "I found four bugs in `History.format`. I traced them by reading the code and did not run any of the examples.\n\n1. **Native replay ignores whether tool calling is actually native for this call.** `history.py:143` checks only the adapter flag. When the LM lacks function calling, `_call_preprocess` drops `tools` and keeps the `ToolCalls` output field, so the model is asked for text tool calls. History is still replayed as native `tool_use` and `tool` messages. The default adapter has the flag on.\n\n2. **Results in a different order from their calls are discarded.** `history.py:158` compares the ID lists in order. A complete, correctly matched set of results listed in another order loses both the calls and the results, with no warning.\n\n3. **Any dict with a `\"tool_calls\"` key is treated as `ToolCalls`.** This includes ordinary input data. It can raise, or it can be picked ahead of the real `ToolCalls` value, so that value's results are never rendered as results.\n\n4. **A turn with no outputs gets a made-up assistant reply.** The reply renders each output field as `None`. This one matters least.\n\nThe code also drops calls that have no results or no IDs under native replay. An existing test expects that, so I have not counted it as a bug.\n\n[\n{\"where\": \"if adapter.use_native_function_calling and tool_calls is not None:\", \"input\": \"ChatAdapter(use_native_function_calling=True), or the default XMLAdapter, with an LM where supports_function_calling is False, and a history event holding ToolCalls with IDs and matching results (for example ReAct's second turn).\", \"now\": \"The request carries native ToolCallPart and tool-role messages with no tools declared, while the prompt asks for tool_calls as text.\", \"should\": \"When the signature still has the ToolCalls output field (the text fallback), replay calls and results as text, as with native calling disabled.\", \"why\": \"A model or endpoint without function calling can reject or misread native tool messages, and the history format contradicts the current turn's format.\"},\n{\"where\": \"if tool_call_ids != result_ids or not all(tool_call_ids):\", \"input\": \"Calls with IDs ['a','b'] and attached ToolCallResults listed as ['b','a'] (for example, collected as parallel tools finish), with native function calling on.\", \"now\": \"tool_call_results is set to None, so both the calls and their results silently disappear from the prompt. A turn with no other content vanishes entirely.\", \"should\": \"Match results to calls by call_id, reordering if needed, and send all of them.\", \"why\": \"Results are paired by ID, and the documentation says they are matched by tool_call_id, so list order should not decide whether they are kept.\"},\n{\"where\": \"if isinstance(value, ToolCalls) or (isinstance(value, dict) and \\\"tool_calls\\\" in value):\", \"input\": \"History(messages=[{\\\"stats\\\": {\\\"tool_calls\\\": 3}, \\\"verdict\\\": \\\"ok\\\"}]) where stats is a dict input field. A second case is an input such as {\\\"tool_calls\\\": []} placed before the real tool_calls output that has results.\", \"now\": \"The first case raises a validation error from ToolCalls.model_validate. In the second, the input is taken as the turn's tool calls and the real results are never replayed as results.\", \"should\": \"Only values of ToolCalls fields (or actual ToolCalls instances) should be treated as tool calls, and application data should be rendered as ordinary input.\", \"why\": \"A dict that happens to use this key is valid application data. The code already guards against this for REPL events but not for normal messages.\"},\n{\"where\": \"assistant_content = adapter.format_assistant_message_content(signature, assistant_values)\", \"input\": \"History(messages=[{\\\"question\\\": \\\"Hi, my name is Sam\\\"}]) with signature question, history -> answer.\", \"now\": \"An assistant message is added that says answer is None (\\\"[[ ## answer ## ]]\\\\nNone\\\" in ChatAdapter).\", \"should\": \"Emit only the user message when the event contains none of the signature's output fields.\", \"why\": \"The model is shown a reply it never gave. Output-only events already skip the empty user side, but input-only events do not skip the assistant side.\"}\n]",
+ "cost": 0.4152119,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/history.py'}",
+  "{'pattern': 'History\\\\b|\\\\.format\\\\(\\\\)|history\\\\.format|\\\\.messages\\\\b', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/base.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/tool.py', 'offset': 300}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/primitives/repl_types.py'}",
+  "{'pattern': 'def format_user_message_content|def format_assistant_message_content|def format_field_with_value|def format_demos|def format_conversation_history|History', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/chat_adapter.py', 'offset': 170, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/json_adapter.py', 'offset': 100}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/utils.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/xml_adapter.py', 'offset': 60}",
+  "{'pattern': 'tool_call_results', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before', 'glob': '*.{py,md}', 'output_mode': 'content', 'head_limit': 80}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/tests/adapters/test_chat_adapter.py', 'offset': 1270, 'limit': 240}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/docs/docs/diving-deeper/react.md'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/predict/react.py', 'offset': 150, 'limit': 150}"
+ ]
+}

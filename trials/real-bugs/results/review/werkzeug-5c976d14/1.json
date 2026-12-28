@@ -1,0 +1,18 @@
+{
+ "found": [
+  {
+   "where": "self.query_string.decode(),",
+   "input": "Request(\"GET\", \"http\", None, \"\", \"/\", b\"a=\\xff\", Headers(), None).args, or a WSGI request with environ[\"QUERY_STRING\"] = \"a=\\xff\"",
+   "now": "Raises UnicodeDecodeError, because the bytes are strictly decoded as UTF-8 before parse_qsl and its error handler run.",
+   "should": "Return MultiDict([(\"a\", \"%FF\")]), the same as for b\"a=%FF\".",
+   "why": "The docstring says invalid bytes remain percent encoded, and a client can send raw non-UTF-8 bytes (such as Latin-1 text) that currently make any access to args fail."
+  }
+ ],
+ "text": "I found one bug in `Request.args`. I confirmed it by reading the code; I had no way to run it here.\n\n**Raw non-UTF-8 bytes in the query string make `args` raise** (`src/werkzeug/sansio/request.py:166`)\n\n`self.query_string.decode()` is a strict UTF-8 decode, and it runs before `parse_qsl`. The `werkzeug.url_quote` error handler therefore only covers percent-encoded bytes such as `?a=%FF`. A literal `0xFF` byte raises `UnicodeDecodeError`, although the docstring says invalid bytes remain percent encoded.\n\nA client can trigger this: the WSGI wrapper re-encodes `QUERY_STRING` as latin-1 (`wrappers/request.py:142`), so the raw bytes reach this line. In an application that doesn't handle the error, this would typically produce a 500.\n\nPassing the same handler to the decode, `self.query_string.decode(errors=\"werkzeug.url_quote\")`, should fix it. `full_path` at line 217 uses the same strict decode, so check it too, although it was outside this review.\n\n[{\"where\": \"self.query_string.decode(),\", \"input\": \"Request(\\\"GET\\\", \\\"http\\\", None, \\\"\\\", \\\"/\\\", b\\\"a=\\\\xff\\\", Headers(), None).args, or a WSGI request with environ[\\\"QUERY_STRING\\\"] = \\\"a=\\\\xff\\\"\", \"now\": \"Raises UnicodeDecodeError, because the bytes are strictly decoded as UTF-8 before parse_qsl and its error handler run.\", \"should\": \"Return MultiDict([(\\\"a\\\", \\\"%FF\\\")]), the same as for b\\\"a=%FF\\\".\", \"why\": \"The docstring says invalid bytes remain percent encoded, and a client can send raw non-UTF-8 bytes (such as Latin-1 text) that currently make any access to args fail.\"}]",
+ "cost": 0.09412519999999999,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug/sansio/request.py'}",
+  "{'pattern': 'def _?url_decode|parse_qsl|query_string|max_form_parts|_plain_int', 'path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug', 'output_mode': 'content'}",
+  "{'pattern': 'url_quote|register_error', 'path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before', 'output_mode': 'content', '-A': 8}"
+ ]
+}

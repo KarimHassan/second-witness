@@ -1,0 +1,26 @@
+{
+ "found": [
+  {
+   "where": "return self.sql(result)",
+   "input": "sqlglot.transpile(\"SELECT MONTHS_BETWEEN('2019-03-15', '2019-02-15') * 2\", read=\"snowflake\", write=\"duckdb\")",
+   "now": "The output has the form `DATE_DIFF(...) + CASE ... END * 2`, so only the fractional term is multiplied and the result is 1 instead of 2. `/`, unary minus and a subtraction on the left (`x - MONTHS_BETWEEN(...)`) also bind wrongly.",
+   "should": "The whole expansion should be parenthesized, `(DATE_DIFF(...) + CASE ... END) * 2`, for example by returning `self.sql(exp.Paren(this=result))`.",
+   "why": "A single function call is replaced by a low-precedence addition without grouping, which silently changes the result of the surrounding arithmetic."
+  },
+  {
+   "where": "date1_cast = exp.cast(date1, exp.DType.DATE, copy=False)",
+   "input": "Transpile from spark to duckdb: SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30')",
+   "now": "Both values are truncated to DATE, giving 4 + (28 - 30)/31 = 3.93548387.",
+   "should": "3.94959677, as Spark returns: the time-of-day difference counts toward the 31-day fraction unless the days of month match or both dates are month ends.",
+   "why": "The Snowflake date-only rule is applied to every source dialect, so Spark and Hive timestamp inputs silently give different values."
+  }
+ ],
+ "text": "I found two bugs in `months_between_sql`. I traced them from the code and did not run either one.\n\n1. **Missing parentheses.** The function returns a bare `whole_months + CASE ... END`. When `MONTHS_BETWEEN` sits inside a tighter-binding operator, such as `*`, `/` or unary minus, only part of the result gets the operator. This silently gives wrong numbers.\n\n2. **Time of day is dropped for Spark and Hive input.** Both arguments are always cast to `DATE`. That matches the Snowflake behaviour in the docstring. Spark and Hive, however, include the time of day in the fraction, and their `MonthsBetween` nodes reach this same DuckDB transform. The expected Spark value below comes from my knowledge of Spark's documented example, not from anything in this repository.\n\n[\n  {\n    \"where\": \"return self.sql(result)\",\n    \"input\": \"sqlglot.transpile(\\\"SELECT MONTHS_BETWEEN('2019-03-15', '2019-02-15') * 2\\\", read=\\\"snowflake\\\", write=\\\"duckdb\\\")\",\n    \"now\": \"The output has the form `DATE_DIFF(...) + CASE ... END * 2`, so only the fractional term is multiplied and the result is 1 instead of 2. `/`, unary minus and a subtraction on the left (`x - MONTHS_BETWEEN(...)`) also bind wrongly.\",\n    \"should\": \"The whole expansion should be parenthesized, `(DATE_DIFF(...) + CASE ... END) * 2`, for example by returning `self.sql(exp.Paren(this=result))`.\",\n    \"why\": \"A single function call is replaced by a low-precedence addition without grouping, which silently changes the result of the surrounding arithmetic.\"\n  },\n  {\n    \"where\": \"date1_cast = exp.cast(date1, exp.DType.DATE, copy=False)\",\n    \"input\": \"Transpile from spark to duckdb: SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30')\",\n    \"now\": \"Both values are truncated to DATE, giving 4 + (28 - 30)/31 = 3.93548387.\",\n    \"should\": \"3.94959677, as Spark returns: the time-of-day difference counts toward the 31-day fraction unless the days of month match or both dates are month ends.\",\n    \"why\": \"The Snowflake date-only rule is applied to every source dialect, so Spark and Hive timestamp inputs silently give different values.\"\n  }\n]",
+ "cost": 0.0701698,
+ "looked": [
+  "{'pattern': 'months_between', '-i': True, 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/tobymao__sqlglot/w/a998228089-before/sqlglot/dialects/dialect.py', 'offset': 1860, 'limit': 100}",
+  "{'pattern': 'MonthsBetween|months_between', 'path': 'sqlglot', 'output_mode': 'content', '-A': 5}",
+  "{'pattern': 'MONTHS_BETWEEN', 'path': 'tests/dialects/test_snowflake.py', 'output_mode': 'content', '-B': 4, '-A': 10}"
+ ]
+}

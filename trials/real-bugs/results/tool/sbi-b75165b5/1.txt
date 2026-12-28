@@ -1,0 +1,10 @@
+36 agree, 0 disagree (tests saved in SCRATCH/run/tool/sbi-b75165b5/1.py)
+checked: SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/sbi/analysis/plot.py
+
+The author thinks this is stated wrongly. Check it first:
+  - default figsize is "(8, 5) or (len(ranks) * 4, 5)", I would expect a width based on the number of subplots, since len(ranks) of a single tensor is num_sbc_runs, and no condition says which default applies.
+  - default num_bins is num_sbc_runs / 10 or / 20, I would expect integer rounding with a minimum of at least 1, since 10 runs give 0.5 histogram bins.
+
+The author said this is not settled by what it was given:
+  - the sign and reference of "cdf-diff"; is it empirical minus uniform, and is uniformity evaluated at each bin's left or right edge?
+  - the default bin count when num_sbc_runs is not divisible by 10 or 20; should it be floored, rounded or ceiled?

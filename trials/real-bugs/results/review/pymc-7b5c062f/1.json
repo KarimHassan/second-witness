@@ -1,0 +1,43 @@
+{
+ "found": [
+  {
+   "where": "for var_name in self.vars_to_plot(var_names):",
+   "input": "ModelGraph(m).get_plates(var_names=(v for v in [\"b\"])), where b is a variable in m. The same applies to model_to_graphviz, model_to_networkx and model_to_mermaid.",
+   "now": "The first vars_to_plot call, in the var_shapes comprehension, consumes the generator. The second call gets nothing, so get_plates returns [].",
+   "should": "Return the same plates as var_names=[\"b\"], containing b and its ancestors.",
+   "why": "var_names is annotated Iterable[str], so generators and other one-shot iterators are valid. Call vars_to_plot once and reuse the result."
+  },
+  {
+   "where": "for var_name in self.vars_to_plot(var_names)",
+   "input": "with pm.Model() as m: x = pm.Data(\"x\", [1, 2, 3]); pm.Normal(\"y\", observed=x)  (integer data cast to float), or observed=pt.exp(x); then ModelGraph(m).get_plates(var_names=[\"y\"])",
+   "now": "vars_to_plot adds rvs_to_values[y], an unnamed cast or expression node, to the selection. get_var_name returns \"None\" and self.model[\"None\"] raises KeyError.",
+   "should": "Return plates for y and the named data it depends on (x).",
+   "why": "Observed values built from Data are supported, and get_plates() without var_names works on the same model. Only named model variables should be added to the selection."
+  },
+  {
+   "where": "lengths.append(dim_lengths.get(dname, shape[d]))",
+   "input": "with pm.Model(coords={\"city\": range(4)}) as m: x = pm.Normal(\"x\", dims=\"city\"); pm.Deterministic(\"xbar\", x.mean(keepdims=True), dims=\"city\"); ModelGraph(m).get_plates()",
+   "now": "xbar has shape (1,) but is put in the same \"city (4)\" plate as x.",
+   "should": "Use the variable's evaluated length shape[d], so xbar gets its own plate of length 1.",
+   "why": "The docstring says variables are grouped by the shape of the underlying distribution. The model only checks that the number of dims matches, so a dim's length can differ from the variable's actual size."
+  },
+  {
+   "where": "var_shapes: dict[str, tuple[int, ...]] = {",
+   "input": "data = pt.as_tensor_variable(np.ones((5, 3)), name=\"C\"); pm.Deterministic(\"C\", data); pm.Deterministic(\"D\", data); ModelGraph(m).get_plates(var_names=[\"D\"])",
+   "now": "The result includes the model variable C as well as D, because vars_to_plot keeps any ancestor whose name matches a model variable (rv.name in self._all_var_names), including the raw constant.",
+   "should": "Return only D, since D does not depend on the model variable C.",
+   "why": "get_parent_names already matches by identity for this same-name case. vars_to_plot, which get_plates relies on, still matches by name."
+  }
+ ],
+ "text": "I found four bugs in `ModelGraph.get_plates`. Two of them come from `vars_to_plot`, which it calls. I traced these by reading the code and did not run any of them.\n\n1. **A one-shot iterable of `var_names` gives an empty result.** `get_plates` calls `vars_to_plot(var_names)` twice (lines 350 and 353). The first call uses up a generator, so the loop runs over nothing.\n\n2. **Selecting an observed variable can raise `KeyError: 'None'`.** This happens when its observed value is an unnamed graph node, such as an expression on `pm.Data` or an automatic dtype cast. `vars_to_plot` adds that node to the selection, and `get_var_name` turns it into the string `\"None\"`.\n\n3. **Plate lengths come from the dimension, not from the variable.** A variable whose size along a dim differs from the dim's length is labelled with the wrong size. It can also be grouped with variables of a different shape.\n\n4. **A constant that shares a model variable's name pulls that variable into the selection.** `vars_to_plot` matches ancestors by name rather than by identity.\n\n[{\"where\": \"for var_name in self.vars_to_plot(var_names):\", \"input\": \"ModelGraph(m).get_plates(var_names=(v for v in [\\\"b\\\"])), where b is a variable in m. The same applies to model_to_graphviz, model_to_networkx and model_to_mermaid.\", \"now\": \"The first vars_to_plot call, in the var_shapes comprehension, consumes the generator. The second call gets nothing, so get_plates returns [].\", \"should\": \"Return the same plates as var_names=[\\\"b\\\"], containing b and its ancestors.\", \"why\": \"var_names is annotated Iterable[str], so generators and other one-shot iterators are valid. Call vars_to_plot once and reuse the result.\"}, {\"where\": \"for var_name in self.vars_to_plot(var_names)\", \"input\": \"with pm.Model() as m: x = pm.Data(\\\"x\\\", [1, 2, 3]); pm.Normal(\\\"y\\\", observed=x)  (integer data cast to float), or observed=pt.exp(x); then ModelGraph(m).get_plates(var_names=[\\\"y\\\"])\", \"now\": \"vars_to_plot adds rvs_to_values[y], an unnamed cast or expression node, to the selection. get_var_name returns \\\"None\\\" and self.model[\\\"None\\\"] raises KeyError.\", \"should\": \"Return plates for y and the named data it depends on (x).\", \"why\": \"Observed values built from Data are supported, and get_plates() without var_names works on the same model. Only named model variables should be added to the selection.\"}, {\"where\": \"lengths.append(dim_lengths.get(dname, shape[d]))\", \"input\": \"with pm.Model(coords={\\\"city\\\": range(4)}) as m: x = pm.Normal(\\\"x\\\", dims=\\\"city\\\"); pm.Deterministic(\\\"xbar\\\", x.mean(keepdims=True), dims=\\\"city\\\"); ModelGraph(m).get_plates()\", \"now\": \"xbar has shape (1,) but is put in the same \\\"city (4)\\\" plate as x.\", \"should\": \"Use the variable's evaluated length shape[d], so xbar gets its own plate of length 1.\", \"why\": \"The docstring says variables are grouped by the shape of the underlying distribution. The model only checks that the number of dims matches, so a dim's length can differ from the variable's actual size.\"}, {\"where\": \"var_shapes: dict[str, tuple[int, ...]] = {\", \"input\": \"data = pt.as_tensor_variable(np.ones((5, 3)), name=\\\"C\\\"); pm.Deterministic(\\\"C\\\", data); pm.Deterministic(\\\"D\\\", data); ModelGraph(m).get_plates(var_names=[\\\"D\\\"])\", \"now\": \"The result includes the model variable C as well as D, because vars_to_plot keeps any ancestor whose name matches a model variable (rv.name in self._all_var_names), including the raw constant.\", \"should\": \"Return only D, since D does not depend on the model variable C.\", \"why\": \"get_parent_names already matches by identity for this same-name case. vars_to_plot, which get_plates relies on, still matches by name.\"}]",
+ "cost": 0.20661589999999996,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model_graph.py'}",
+  "{'pattern': 'named_vars_to_dims|def add_named_variable|def add_coord|def set_dim|def dim_lengths|def set_data', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc', 'output_mode': 'content'}",
+  "{'pattern': 'get_plates|Plate\\\\(|DimInfo\\\\(', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 900, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 1880, 'limit': 400}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/tests/test_model_graph.py', 'offset': 370, 'limit': 300}",
+  "{'pattern': 'def get_var_name|def get_default_varnames', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/util.py', 'output_mode': 'content', '-A': 20}"
+ ]
+}

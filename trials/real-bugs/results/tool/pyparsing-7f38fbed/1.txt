@@ -1,0 +1,9 @@
+17 agree, 1 disagree (tests saved in SCRATCH/run/tool/pyparsing-7f38fbed/1.py)
+checked: SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py
+
+  test_multi_token_separator_includes_whole_matching_text
+    AssertionError: assert ['a', '<', 'b'] == ['a', '<>', 'b']
+
+The author said this is not settled by what it was given:
+  - tabs in the input, since parsing expands them to spaces by default; should the yielded pieces keep the original tabs or contain the expanded spaces?
+  - separators whose parse actions change the tokens; does include_separators yield the original matched input text or the transformed token?

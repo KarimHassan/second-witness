@@ -1,0 +1,47 @@
+{
+ "found": [
+  {
+   "where": "q, r = K0.numer(a).div(K0.denom(a))",
+   "input": "K0 = ZZ.frac_field(x); K1 = QQ[x]; K1.convert_from(K0(x)/2, K0)",
+   "now": "numer x is divided by denom 2 over ZZ, leaving a nonzero remainder. The method returns None and convert_from raises CoercionFailed.",
+   "should": "Return (1/2)*x in QQ[x].",
+   "why": "Whether the fraction is a polynomial in K1 depends on K1's coefficient domain, but the division is done in K0's. Any ZZ-based fraction with a constant denominator is wrongly rejected by a ring over a field."
+  },
+  {
+   "where": "return K1.ring.from_list([a])",
+   "input": "K0 = QQ.frac_field(t); K1 = K0[x, y]; K1.convert_from(K0(t), K0)",
+   "now": "Raises TypeError: from_list treats [a] as a dense polynomial in two variables and tries to slice the FracElement as a list.",
+   "should": "Return the constant polynomial with coefficient t, for example via K1.ring.ground_new(a).",
+   "why": "A one-element list is a valid dense representation only when there is one generator, so converting a ground-domain element crashes for multivariate rings."
+  },
+  {
+   "where": "if K1.domain == K0:",
+   "input": "K0 = ZZ.frac_field(t); K1 = QQ.frac_field(t)[x]; K1.convert_from(K0(1)/K0(t), K0) (also with K0(t))",
+   "now": "The shortcut is skipped. For 1/t the division leaves a remainder; for t, set_ring cannot place generator t into the ring in x. Both return None and raise CoercionFailed.",
+   "should": "Convert the element into K1.domain and return it as a constant polynomial.",
+   "why": "ZZ(t) elements belong to the coefficient field QQ(t), but the method only recognises the coefficient field when it is exactly K0."
+  }
+ ],
+ "text": "I found three bugs in `PolynomialRing.from_FractionField`. I traced them through the source but did not run any code, since I only had tools for reading and searching.\n\n1. **Division happens in the source's coefficient domain, not the target's.** Converting `x/2` from `ZZ(x)` to `QQ[x]` fails, although `x/2` is in `QQ[x]`. The division runs over `ZZ`, leaves a nonzero remainder, and returns `None`.\n2. **Crash when the fraction field is the ring's ground domain and the ring has two or more generators.** `from_list([a])` only works for a univariate ring. With more generators it tries to slice the `FracElement` as a nested list and raises `TypeError`.\n3. **Elements of a smaller fraction field are rejected.** The ground-domain shortcut requires exact equality with `K1.domain`. So `t` or `1/t` from `ZZ(t)` cannot be converted into `QQ(t)[x]`.\n\nA note on the existing tests: the `ZZ` assertion for `g` (`test_domains.py:968`) doesn't check what it appears to. Over `ZZ`, `X**2/4 + Y**2/4` evaluates to the zero polynomial, and `None` compares equal to it. The assertion therefore passes because the function returns `None`.\n\n```json\n[\n  {\n    \"where\": \"q, r = K0.numer(a).div(K0.denom(a))\",\n    \"input\": \"K0 = ZZ.frac_field(x); K1 = QQ[x]; K1.convert_from(K0(x)/2, K0)\",\n    \"now\": \"numer x is divided by denom 2 over ZZ, leaving a nonzero remainder. The method returns None and convert_from raises CoercionFailed.\",\n    \"should\": \"Return (1/2)*x in QQ[x].\",\n    \"why\": \"Whether the fraction is a polynomial in K1 depends on K1's coefficient domain, but the division is done in K0's. Any ZZ-based fraction with a constant denominator is wrongly rejected by a ring over a field.\"\n  },\n  {\n    \"where\": \"return K1.ring.from_list([a])\",\n    \"input\": \"K0 = QQ.frac_field(t); K1 = K0[x, y]; K1.convert_from(K0(t), K0)\",\n    \"now\": \"Raises TypeError: from_list treats [a] as a dense polynomial in two variables and tries to slice the FracElement as a list.\",\n    \"should\": \"Return the constant polynomial with coefficient t, for example via K1.ring.ground_new(a).\",\n    \"why\": \"A one-element list is a valid dense representation only when there is one generator, so converting a ground-domain element crashes for multivariate rings.\"\n  },\n  {\n    \"where\": \"if K1.domain == K0:\",\n    \"input\": \"K0 = ZZ.frac_field(t); K1 = QQ.frac_field(t)[x]; K1.convert_from(K0(1)/K0(t), K0) (also with K0(t))\",\n    \"now\": \"The shortcut is skipped. For 1/t the division leaves a remainder; for t, set_ring cannot place generator t into the ring in x. Both return None and raise CoercionFailed.\",\n    \"should\": \"Convert the element into K1.domain and return it as a constant polynomial.\",\n    \"why\": \"ZZ(t) elements belong to the coefficient field QQ(t), but the method only recognises the coefficient field when it is exactly K0.\"\n  }\n]\n```",
+ "cost": 0.33887170000000005,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/polynomialring.py'}",
+  "{'pattern': 'def from_FractionField|def from_PolynomialRing|def from_GlobalPolynomialRing|def convert_from|def convert\\\\(', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/domain.py', 'offset': 450, 'limit': 420}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/fractionfield.py'}",
+  "{'pattern': 'def set_ring|def div\\\\(|def _div|def from_list|def ground_new|def term_new|def __call__|def ring_new|def _ground|def domain_new|def set_domain', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'offset': 550, 'limit': 260}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'offset': 1370, 'limit': 260}",
+  "{'pattern': 'from_FractionField|convert_from\\\\(.*(frac|Frac|field|F\\\\))', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy', 'output_mode': 'content', '-C': 4}",
+  "{'pattern': 'def dmp_to_dict\\\\b', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys', 'output_mode': 'content', '-A': 45}",
+  "{'pattern': 'def _change_ring|def set_field|def _from_dict_ground', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys', 'output_mode': 'content', '-A': 30}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'offset': 2994, 'limit': 110}",
+  "{'pattern': 'def _term_div|def term_div|def _quo_ground|def __truediv__', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'output_mode': 'content', '-A': 36}",
+  "{'pattern': 'def smp_div_list|def _term_div|def smp_term_div|def term_div|def _smp_iquo_ground|def smp_iquo_ground', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys', 'output_mode': 'content', '-A': 70}",
+  "{'pattern': 'def dmp_zero_p|def dmp_degree\\\\b|def dup_to_dict|def _dup\\\\b', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/densebasic.py', 'output_mode': 'content', '-A': 35}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/sparsetools.py', 'offset': 630, 'limit': 68}",
+  "{'pattern': 'def _floordiv_ground|def _truediv\\\\b', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/rings.py', 'output_mode': 'content', '-A': 18}",
+  "{'pattern': 'def exquo|def quo|def div\\\\b|def div\\\\(', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/integerring.py', 'output_mode': 'content', '-A': 12}",
+  "{'pattern': 'def exquo\\\\(self, a, b\\\\)', 'path': 'SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/ring.py', 'output_mode': 'content', '-A': 10}"
+ ]
+}

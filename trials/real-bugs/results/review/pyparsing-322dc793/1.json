@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "return datetime(year, month, day, hour, minute, int(second)) + timedelta(",
+   "input": "pyparsing_common.iso8601_datetime_validated.parse_string(\"2021-06-15T12:00:00+05:00\")",
+   "now": "Returns naive datetime(2021, 6, 15, 12, 0); the +05:00 offset (or Z) is discarded, and invalid offsets like +99:99 are accepted.",
+   "should": "Return a timezone-aware datetime carrying the parsed offset, and raise ParseException for an invalid offset.",
+   "why": "The expression accepts and names the tz field, but the conversion ignores it, so different instants compare equal and the caller gets the wrong time."
+  },
+  {
+   "where": "year = int(t.year.lstrip(\"0\") or 0)",
+   "input": "(ppc.integer(\"year\") + \"/\" + ppc.integer(\"month\") + \"/\" + ppc.integer(\"day\")).add_parse_action(ppc.as_datetime).parse_string(\"2021/6/15\")",
+   "now": "Raises AttributeError: 'int' object has no attribute 'lstrip'.",
+   "should": "Return datetime(2021, 6, 15). An integer 0 for month or day should also be rejected, not replaced by 1 through `or 1`.",
+   "why": "The docstring says the action works with any expression providing these fields, and converting numeric fields to int is the usual pyparsing practice."
+  },
+  {
+   "where": "year = int(t.year.lstrip(\"0\") or 0)",
+   "input": "(Word(nums)(\"hour\") + \":\" + Word(nums)(\"minute\")).add_parse_action(ppc.as_datetime).parse_string(\"12:30\")",
+   "now": "Raises ParseException: Invalid date/time: year 0 is out of range.",
+   "should": "Use a valid default year (for example 1900, as strptime does) and return Jan 1 at 12:30.",
+   "why": "The docstring says one or more fields are enough and omitted fields are defaulted, but any input without a year always fails."
+  },
+  {
+   "where": "except ValueError as ve:",
+   "input": "pyparsing_common.iso8601_datetime_validated.parse_string(\"9999-12-31T23:59:59.9999999\")",
+   "now": "The rounded-up microseconds push the timedelta addition past datetime.max, and a raw OverflowError escapes.",
+   "should": "Raise ParseException, or clamp to datetime.max.",
+   "why": "This is a common maximum-timestamp sentinel with 7 fractional digits, and callers catching ParseException would crash on it."
+  }
+ ],
+ "text": "I found four bugs in `pyparsing_common.as_datetime`. I traced them by reading the code and haven't run any of them.\n\n1. **The timezone is silently dropped.** `iso8601_datetime` captures `tz`, but `as_datetime` never reads it. Timestamps with different offsets therefore become the same naive value. This also affects `iso8601_datetime_validated`, which accepts impossible offsets such as `+99:99`. Fixing this changes the return type from naive to aware for inputs that carry a zone, so it's worth a changelog note.\n2. **Integer year fields crash.** An expression such as `ppc.integer(\"year\")` raises `AttributeError`, although the docstring says any expression providing these fields works. Relatedly, an integer `0` for month or day is falsy, so `or 1` would silently turn it into 1 instead of rejecting it.\n3. **An omitted year always fails.** It defaults to year 0, which `datetime` rejects, despite the promise that omitted fields get defaults.\n4. **Rounding at the maximum date leaks `OverflowError`.** The fractional-second carry goes past `datetime.max`, and only `ValueError` is caught.\n\n[\n{\"where\": \"return datetime(year, month, day, hour, minute, int(second)) + timedelta(\", \"input\": \"pyparsing_common.iso8601_datetime_validated.parse_string(\\\"2021-06-15T12:00:00+05:00\\\")\", \"now\": \"Returns naive datetime(2021, 6, 15, 12, 0); the +05:00 offset (or Z) is discarded, and invalid offsets like +99:99 are accepted.\", \"should\": \"Return a timezone-aware datetime carrying the parsed offset, and raise ParseException for an invalid offset.\", \"why\": \"The expression accepts and names the tz field, but the conversion ignores it, so different instants compare equal and the caller gets the wrong time.\"},\n{\"where\": \"year = int(t.year.lstrip(\\\"0\\\") or 0)\", \"input\": \"(ppc.integer(\\\"year\\\") + \\\"/\\\" + ppc.integer(\\\"month\\\") + \\\"/\\\" + ppc.integer(\\\"day\\\")).add_parse_action(ppc.as_datetime).parse_string(\\\"2021/6/15\\\")\", \"now\": \"Raises AttributeError: 'int' object has no attribute 'lstrip'.\", \"should\": \"Return datetime(2021, 6, 15). An integer 0 for month or day should also be rejected, not replaced by 1 through `or 1`.\", \"why\": \"The docstring says the action works with any expression providing these fields, and converting numeric fields to int is the usual pyparsing practice.\"},\n{\"where\": \"year = int(t.year.lstrip(\\\"0\\\") or 0)\", \"input\": \"(Word(nums)(\\\"hour\\\") + \\\":\\\" + Word(nums)(\\\"minute\\\")).add_parse_action(ppc.as_datetime).parse_string(\\\"12:30\\\")\", \"now\": \"Raises ParseException: Invalid date/time: year 0 is out of range.\", \"should\": \"Use a valid default year (for example 1900, as strptime does) and return Jan 1 at 12:30.\", \"why\": \"The docstring says one or more fields are enough and omitted fields are defaulted, but any input without a year always fails.\"},\n{\"where\": \"except ValueError as ve:\", \"input\": \"pyparsing_common.iso8601_datetime_validated.parse_string(\\\"9999-12-31T23:59:59.9999999\\\")\", \"now\": \"The rounded-up microseconds push the timedelta addition past datetime.max, and a raw OverflowError escapes.\", \"should\": \"Raise ParseException, or clamp to datetime.max.\", \"why\": \"This is a common maximum-timestamp sentinel with 7 fractional digits, and callers catching ParseException would crash on it.\"}\n]",
+ "cost": 0.0837914,
+ "looked": [
+  "{'pattern': 'as_datetime|iso8601_datetime|iso8601_date\\\\b|def as_date\\\\b', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/pyparsing/common.py', 'offset': 280, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/examples/http_server_log_parser.py'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/CHANGES', 'limit': 120}"
+ ]
+}

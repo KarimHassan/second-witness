@@ -1,0 +1,90 @@
+{
+ "found": [
+  {
+   "where": "IndirectPattern = re.compile(rb\"[+-]?(\\d+)\\s+(\\d+)\\s+R[^a-zA-Z]\")",
+   "input": "read_object(BytesIO(b\"12 0 R\"), pdf), for example a bare reference as the last object in an object stream",
+   "now": "The pattern needs a byte after \"R\", so it does not match. NumberObject(12) is returned and \" 0 R\" is left unread.",
+   "should": "Return IndirectObject(12, 0, pdf).",
+   "why": "End of data is a valid terminator (numbers already accept it), and the result is silently wrong."
+  },
+  {
+   "where": "if length >= 0:",
+   "input": "read_object(BytesIO(b\"<< /Length null >>\\nstream\\nabc\\nendstream\"), pdf), or a /Length reference that resolves to a null object",
+   "now": "NullObject >= 0 raises TypeError. Only Python None is handled.",
+   "should": "Treat a null length like a missing one and search for endstream, or raise PdfReadError in strict mode.",
+   "why": "A null value is equivalent to an absent entry in PDF, and the code already tries to recover from a damaged length."
+  },
+  {
+   "where": "data[\"__streamdata__\"] = read_until_regex(",
+   "input": "read_object(BytesIO(b\"<< >>\\nstream\\nabc\\nendstream\"), pdf) with pdf.strict=False",
+   "now": "The stream data is b\"abc\\n\".",
+   "should": "The stream data is b\"abc\".",
+   "why": "The end-of-line before endstream is a delimiter. _read_unsized_from_stream strips it, but this fallback does not."
+  },
+  {
+   "where": "if tok in b\"0123456789+-.\":",
+   "input": "read_object(BytesIO(b\"\"), None), or a stream already positioned at its end, such as b\"12\" after both bytes were read",
+   "now": "tok is b\"\", which counts as contained in any bytes. The empty stream gives NumberObject(0) with a warning. The consumed b\"12\" gives NumberObject(2), because seek(-1, 1) stepped back onto the last byte. A real file at position 0 would raise OSError from that seek.",
+   "should": "Raise PdfStreamError because the stream ended prematurely.",
+   "why": "A truncated file or a bad offset produces an invented value instead of an error."
+  },
+  {
+   "where": "assert pdf is not None, \"mypy\"",
+   "input": "read_object(BytesIO(b\"1 0 R \"), None), or a content stream containing \"1 0 R\" (content stream parsing passes pdf=None)",
+   "now": "AssertionError is raised. With python -O, an IndirectObject with pdf=None is returned.",
+   "should": "Raise PdfReadError.",
+   "why": "pdf is typed as optional and content streams come from untrusted files, so callers catching pypdf errors miss this one."
+  },
+  {
+   "where": "IndirectPattern = re.compile(rb\"[+-]?(\\d+)\\s+(\\d+)\\s+R[^a-zA-Z]\")",
+   "input": "read_object(BytesIO(b\"12\\x000\\x00R \"), pdf)",
+   "now": "\\s does not match NUL, so NumberObject(12) is returned.",
+   "should": "Return IndirectObject(12, 0, pdf).",
+   "why": "NUL is PDF whitespace and is in the library's WHITESPACES, so the reference is silently misread."
+  },
+  {
+   "where": "peek = stream.read(20)",
+   "input": "read_object(BytesIO(b\"1234567890    00000    R \"), pdf), a reference with padded separators",
+   "now": "The \"R\" lies beyond the 20-byte window, so NumberObject(1234567890) is returned.",
+   "should": "Return IndirectObject(1234567890, 0, pdf).",
+   "why": "PDF allows any amount of whitespace between tokens."
+  },
+  {
+   "where": "if tok not in b\"\\n\\r\":",
+   "input": "read_object(BytesIO(b\"(a\\\\\\n\\nb)\"), None), a line continuation followed by a real newline",
+   "now": "Both newlines are dropped and the result is \"ab\". The same happens with backslash, CR, CR.",
+   "should": "Return \"a\\nb\". Only a single EOL marker (CR, LF or CRLF) belongs to the backslash.",
+   "why": "Any second CR or LF is consumed, even when it does not form a CRLF pair with the first."
+  },
+  {
+   "where": "if i > 255:",
+   "input": "read_object(BytesIO(b\"(\\\\400)\"), None)",
+   "now": "Returns the four characters \"\\400\".",
+   "should": "Return the single byte 0x00, ignoring the high-order overflow.",
+   "why": "The PDF specification, quoted in the comment just above this line, says high-order overflow is ignored."
+  },
+  {
+   "where": "txt.append(ord(tok))",
+   "input": "read_object(BytesIO(b\"(a\\r\\nb)\"), None)",
+   "now": "Returns \"a\\r\\nb\".",
+   "should": "Return \"a\\nb\".",
+   "why": "The PDF specification says an unescaped end-of-line inside a literal string is read as a single LF."
+  }
+ ],
+ "text": "I found 10 bugs in `read_object` and the parsers it dispatches to. I traced them by reading the code. I had no way to run code here, so none of them is confirmed by execution.\n\nIn order of importance:\n\n1. A reference at the very end of the data is read as a plain number.\n2. A null `/Length` raises `TypeError`.\n3. A stream without `/Length` keeps the end-of-line before `endstream` in its data.\n4. Reading at end of stream returns a number instead of raising.\n5. A reference with `pdf=None` raises `AssertionError`.\n6. A NUL byte used as whitespace breaks reference detection.\n7. A reference longer than the 20-byte look-ahead is missed.\n8. A line continuation in a literal string can swallow a real newline.\n9. Octal overflow in a literal string is not ignored.\n10. A raw CR or CRLF in a literal string is not normalised to LF.\n\n[{\"where\": \"IndirectPattern = re.compile(rb\\\"[+-]?(\\\\d+)\\\\s+(\\\\d+)\\\\s+R[^a-zA-Z]\\\")\", \"input\": \"read_object(BytesIO(b\\\"12 0 R\\\"), pdf), for example a bare reference as the last object in an object stream\", \"now\": \"The pattern needs a byte after \\\"R\\\", so it does not match. NumberObject(12) is returned and \\\" 0 R\\\" is left unread.\", \"should\": \"Return IndirectObject(12, 0, pdf).\", \"why\": \"End of data is a valid terminator (numbers already accept it), and the result is silently wrong.\"}, {\"where\": \"if length >= 0:\", \"input\": \"read_object(BytesIO(b\\\"<< /Length null >>\\\\nstream\\\\nabc\\\\nendstream\\\"), pdf), or a /Length reference that resolves to a null object\", \"now\": \"NullObject >= 0 raises TypeError. Only Python None is handled.\", \"should\": \"Treat a null length like a missing one and search for endstream, or raise PdfReadError in strict mode.\", \"why\": \"A null value is equivalent to an absent entry in PDF, and the code already tries to recover from a damaged length.\"}, {\"where\": \"data[\\\"__streamdata__\\\"] = read_until_regex(\", \"input\": \"read_object(BytesIO(b\\\"<< >>\\\\nstream\\\\nabc\\\\nendstream\\\"), pdf) with pdf.strict=False\", \"now\": \"The stream data is b\\\"abc\\\\n\\\".\", \"should\": \"The stream data is b\\\"abc\\\".\", \"why\": \"The end-of-line before endstream is a delimiter. _read_unsized_from_stream strips it, but this fallback does not.\"}, {\"where\": \"if tok in b\\\"0123456789+-.\\\":\", \"input\": \"read_object(BytesIO(b\\\"\\\"), None), or a stream already positioned at its end, such as b\\\"12\\\" after both bytes were read\", \"now\": \"tok is b\\\"\\\", which counts as contained in any bytes. The empty stream gives NumberObject(0) with a warning. The consumed b\\\"12\\\" gives NumberObject(2), because seek(-1, 1) stepped back onto the last byte. A real file at position 0 would raise OSError from that seek.\", \"should\": \"Raise PdfStreamError because the stream ended prematurely.\", \"why\": \"A truncated file or a bad offset produces an invented value instead of an error.\"}, {\"where\": \"assert pdf is not None, \\\"mypy\\\"\", \"input\": \"read_object(BytesIO(b\\\"1 0 R \\\"), None), or a content stream containing \\\"1 0 R\\\" (content stream parsing passes pdf=None)\", \"now\": \"AssertionError is raised. With python -O, an IndirectObject with pdf=None is returned.\", \"should\": \"Raise PdfReadError.\", \"why\": \"pdf is typed as optional and content streams come from untrusted files, so callers catching pypdf errors miss this one.\"}, {\"where\": \"IndirectPattern = re.compile(rb\\\"[+-]?(\\\\d+)\\\\s+(\\\\d+)\\\\s+R[^a-zA-Z]\\\")\", \"input\": \"read_object(BytesIO(b\\\"12\\\\x000\\\\x00R \\\"), pdf)\", \"now\": \"\\\\s does not match NUL, so NumberObject(12) is returned.\", \"should\": \"Return IndirectObject(12, 0, pdf).\", \"why\": \"NUL is PDF whitespace and is in the library's WHITESPACES, so the reference is silently misread.\"}, {\"where\": \"peek = stream.read(20)\", \"input\": \"read_object(BytesIO(b\\\"1234567890    00000    R \\\"), pdf), a reference with padded separators\", \"now\": \"The \\\"R\\\" lies beyond the 20-byte window, so NumberObject(1234567890) is returned.\", \"should\": \"Return IndirectObject(1234567890, 0, pdf).\", \"why\": \"PDF allows any amount of whitespace between tokens.\"}, {\"where\": \"if tok not in b\\\"\\\\n\\\\r\\\":\", \"input\": \"read_object(BytesIO(b\\\"(a\\\\\\\\\\\\n\\\\nb)\\\"), None), a line continuation followed by a real newline\", \"now\": \"Both newlines are dropped and the result is \\\"ab\\\". The same happens with backslash, CR, CR.\", \"should\": \"Return \\\"a\\\\nb\\\". Only a single EOL marker (CR, LF or CRLF) belongs to the backslash.\", \"why\": \"Any second CR or LF is consumed, even when it does not form a CRLF pair with the first.\"}, {\"where\": \"if i > 255:\", \"input\": \"read_object(BytesIO(b\\\"(\\\\\\\\400)\\\"), None)\", \"now\": \"Returns the four characters \\\"\\\\400\\\".\", \"should\": \"Return the single byte 0x00, ignoring the high-order overflow.\", \"why\": \"The PDF specification, quoted in the comment just above this line, says high-order overflow is ignored.\"}, {\"where\": \"txt.append(ord(tok))\", \"input\": \"read_object(BytesIO(b\\\"(a\\\\r\\\\nb)\\\"), None)\", \"now\": \"Returns \\\"a\\\\r\\\\nb\\\".\", \"should\": \"Return \\\"a\\\\nb\\\".\", \"why\": \"The PDF specification says an unescaped end-of-line inside a literal string is read as a single LF.\"}]",
+ "cost": 0.25963179999999997,
+ "looked": [
+  "{'pattern': 'def read_object|def read_from_stream|def read_string_from_stream|def read_hex_string|def read_until_regex|def skip_over|def read_non_whitespace', 'path': 'pypdf', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 1780, 'limit': 120}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 300, 'limit': 760}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_base.py', 'offset': 220, 'limit': 700}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_utils.py', 'offset': 1, 'limit': 190}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/_utils.py', 'offset': 180, 'limit': 180}",
+  "{'pattern': 'read_object\\\\(', 'path': '.', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/_utils.py', 'offset': 30, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/_utils.py', 'offset': 359, 'limit': 25}",
+  "{'pattern': 'IndirectPattern', 'path': 'pypdf', 'output_mode': 'content', '-A': 2}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py', 'offset': 1680, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/tests/test_generic.py', 'offset': 405, 'limit': 220}"
+ ]
+}

@@ -1,0 +1,6 @@
+13 agree, 0 disagree (tests saved in SCRATCH/run/tool/pyscf-2f552330/1.py)
+checked: SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/gto/eval_gto.py
+
+The author said this is not settled by what it was given:
+  - nimgs has no stated meaning; is it the number of images on each side per direction, and does it override or combine with rcut and discard?
+  - the default for dimension is not stated; for a cell with cell.dimension = 2, does None mean summing over two directions or all three?

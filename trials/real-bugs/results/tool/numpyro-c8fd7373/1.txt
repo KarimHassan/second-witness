@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in SCRATCH/run/tool/numpyro-c8fd7373/1.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/contrib/tfp/mcmc.py
+
+The author said this is not settled by what it was given:
+  - `sample` may receive model_args or model_kwargs that differ from those given to `init`; should the transition then target the new data, including any cached log density in the state?

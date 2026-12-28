@@ -1,0 +1,33 @@
+{
+ "found": [
+  {
+   "where": "return self._sample_fn(state, model_args, model_kwargs)",
+   "input": "k = TFPKernel[tfp.mcmc.HamiltonianMonteCarlo](model, step_size=0.1, num_leapfrog_steps=10); m = MCMC(k, num_warmup=500, num_samples=500); m.run(key, data_a); m.run(key, data_b)",
+   "now": "The second run samples the posterior conditioned on data_a, because the target log-prob was bound to the first call's model arguments and sample_fn ignores model_args and model_kwargs. If data_b changes the latent shape, it raises from the stale unravel_fn.",
+   "should": "sample should target the posterior for the model_args and model_kwargs it is given, or the kernel should be rebuilt when they change.",
+   "why": "_init_state builds the kernel only when _init_fn is None, using potential_fn(*model_args, **model_kwargs) once. This silently returns wrong results."
+  },
+  {
+   "where": "_, unravel_fn = ravel_pytree(init_params)",
+   "input": "MCMC(TFPKernel[tfp.mcmc.HamiltonianMonteCarlo](potential_fn=lambda z: 0.5 * jnp.sum(z**2), step_size=0.1, num_leapfrog_steps=5), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized').run(key, init_params=jnp.zeros((2, 3))); a model-based kernel fails the same way",
+   "now": "It raises a shape mismatch during init: unravel_fn expects all chains' parameters (size 6) but the vmapped init_fn passes one chain's (size 3). sample is never reached.",
+   "should": "unravel_fn should be built from a single chain's parameters so that vectorized chains initialize and sample. The vmap of _sample_fn should also be applied only once, not on every init call.",
+   "why": "The vectorized branches of init and sample assume per-chain functions, but the unravel function is built from the batched pytree (both at line 131 and line 145)."
+  }
+ ],
+ "text": "I found two bugs that affect `TFPKernel.sample`. I traced both by reading the code; I couldn't run anything here.\n\n**1. `sample` ignores `model_args` and `model_kwargs`, so a reused kernel samples the old posterior.**\n- The model's potential is bound to the arguments from the first `init` (`mcmc.py:130-142`). Later `init` calls skip rebuilding it because `_init_fn` is already set.\n- `sample_fn` accepts the new arguments and never uses them.\n- Running the same `MCMC` object on new data therefore returns samples for the old data, with no error.\n- If the new data changes the latent shape, the cached `unravel_fn` no longer matches and the run raises.\n\n**2. `chain_method=\"vectorized\"` with more than one chain fails.**\n- `unravel_fn` is built from the batched `init_params`, with shape `(num_chains, ...)`.\n- The vmapped `init` then passes it one chain's flat vector, so the sizes don't match. This fails before `sample` is reached, in both `model` and `potential_fn` modes.\n- Fixing only that will expose a second problem. `init` wraps `self._sample_fn` in `vmap` each time it is called (`mcmc.py:200-201`), so a second `run` would vmap it twice.\n\n**Outside this review's scope:** in `_init_state`, `init_params = init_params.z` (`mcmc.py:129`) overwrites any `init_params` the caller supplied when a `model` is used. That is a bug in `init`, so I left it out of the list.\n\n[{\"where\": \"return self._sample_fn(state, model_args, model_kwargs)\", \"input\": \"k = TFPKernel[tfp.mcmc.HamiltonianMonteCarlo](model, step_size=0.1, num_leapfrog_steps=10); m = MCMC(k, num_warmup=500, num_samples=500); m.run(key, data_a); m.run(key, data_b)\", \"now\": \"The second run samples the posterior conditioned on data_a, because the target log-prob was bound to the first call's model arguments and sample_fn ignores model_args and model_kwargs. If data_b changes the latent shape, it raises from the stale unravel_fn.\", \"should\": \"sample should target the posterior for the model_args and model_kwargs it is given, or the kernel should be rebuilt when they change.\", \"why\": \"_init_state builds the kernel only when _init_fn is None, using potential_fn(*model_args, **model_kwargs) once. This silently returns wrong results.\"}, {\"where\": \"_, unravel_fn = ravel_pytree(init_params)\", \"input\": \"MCMC(TFPKernel[tfp.mcmc.HamiltonianMonteCarlo](potential_fn=lambda z: 0.5 * jnp.sum(z**2), step_size=0.1, num_leapfrog_steps=5), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized').run(key, init_params=jnp.zeros((2, 3))); a model-based kernel fails the same way\", \"now\": \"It raises a shape mismatch during init: unravel_fn expects all chains' parameters (size 6) but the vmapped init_fn passes one chain's (size 3). sample is never reached.\", \"should\": \"unravel_fn should be built from a single chain's parameters so that vectorized chains initialize and sample. The vmap of _sample_fn should also be applied only once, not on every init call.\", \"why\": \"The vectorized branches of init and sample assume per-chain functions, but the unravel function is built from the batched pytree (both at line 131 and line 145).\"}]",
+ "cost": 0.24029510000000004,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/contrib/tfp/mcmc.py'}",
+  "{'pattern': 'class MCMCKernel|def sample\\\\(|def postprocess_fn|def init\\\\(|def get_diagnostics_str|def sample_field|def default_fields', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/infer', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/infer/mcmc.py'}",
+  "{'pattern': 'TFPKernel|contrib\\\\.tfp\\\\.mcmc', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before', 'output_mode': 'content', 'glob': '*.{py,rst,md}'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/infer/sa.py', 'offset': 300}",
+  "{'pattern': 'vectorized|mcmc\\\\.run.*\\\\n|tfp\\\\.mcmc', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/test/contrib', 'output_mode': 'content'}",
+  "{'pattern': 'def initialize_model', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/infer/util.py', 'output_mode': 'content', '-A': 200}",
+  "{'pattern': '**/site-packages/jax/flatten_util.py', 'path': 'SCRATCH'}",
+  "{'pattern': 'TFPKernel|tfp\\\\.mcmc|contrib\\\\.tfp', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/test', 'output_mode': 'content', '-A': 12}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/test/contrib/test_tfp.py', 'offset': 175, 'limit': 58}",
+  "{'pattern': 'def fori_collect', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/util.py', 'output_mode': 'content', '-A': 130}"
+ ]
+}

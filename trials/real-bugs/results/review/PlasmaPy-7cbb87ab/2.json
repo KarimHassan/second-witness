@@ -1,0 +1,54 @@
+{
+ "found": [
+  {
+   "where": "Vperp[~isfinite_Vperp] = RelativisticBody(\n            particle,\n            lorentz_factor=lorentzfactor_in,\n        ).velocity",
+   "input": "gyroradius(10 * u.uG, \"p+\", lorentzfactor=1e11)",
+   "now": "Returns nan. c*sqrt(1 - \u03b3**-2) rounds to c, the momentum becomes inf, and the velocity is evaluated as inf/inf.",
+   "should": "Return \u03b3 m c/(|q| B), about 3.13e20 m, with V_perp \u2248 c.",
+   "why": "The docstring says lorentzfactor should be preferred for very high Lorentz factors, such as those of ultra-high-energy cosmic rays. The velocity should not be round-tripped through momentum, where it becomes nan."
+  },
+  {
+   "where": "Vperp[isfinite_T] = speeds.thermal_speed(T[isfinite_T], particle=particle)",
+   "input": "gyroradius(1 * u.T, [\"p+\", \"e-\"], T=[[np.nan, 1e6], [np.nan, 1e6]] * u.K); also gyroradius(1 * u.T, [\"p+\", \"e-\"], T=[[1e5], [1e6], [1e7]] * u.K)",
+   "now": "In the first call, the two finite temperatures, both in the electron column, are paired with [proton, electron] masses, so one electron entry silently gets the proton thermal speed. In the second, 6 flattened temperatures cannot broadcast against 2 masses, so it raises.",
+   "should": "Each element should use the mass of the particle at its broadcast position. The first call should give nan in the proton column and the electron radius in both rows of the electron column. The second should give a (3, 2) result.",
+   "why": "Boolean-mask indexing flattens T, but the full ParticleList is still passed, so temperatures and masses no longer correspond."
+  },
+  {
+   "where": "if not relativistic and not np.isnan(lorentzfactor):",
+   "input": "gyroradius(1 * u.T, \"e-\", T=[1e6, 2e6] * u.K, relativistic=False); also gyroradius(1 * u.T, [\"p+\", \"e-\"], Vperp=1e5 * u.m / u.s, relativistic=False)",
+   "now": "Raises ValueError (truth value of an array is ambiguous), although no Lorentz factor was given.",
+   "should": "Return an array of non-relativistic gyroradii.",
+   "why": "lorentzfactor has already been broadcast to the target shape, so np.isnan returns an array. The check should test the original input, or use np.all."
+  },
+  {
+   "where": "Vperp[~isfinite_Vperp] = RelativisticBody(\n            particle,\n            lorentz_factor=lorentzfactor_in,\n        ).velocity",
+   "input": "gyroradius(1 * u.T, [\"p+\", \"e-\"], Vperp=[1e5, np.nan] * u.m / u.s); also gyroradius(1 * u.T, [\"p+\", \"e-\"], T=[1e6, np.nan] * u.K)",
+   "now": "Raises a shape-mismatch ValueError: a velocity array of length 2, one per particle, is assigned to the single missing slot.",
+   "should": "Return the radius for the first particle and nan for the second, as happens with a single particle.",
+   "why": "The velocity from RelativisticBody has the shape of the ParticleList, not of the boolean mask. It needs to be broadcast to the target shape and then masked. For the T example, the thermal speed line has the same mismatch and must be fixed too."
+  },
+  {
+   "where": "if np.any(~isfinite_Vperp & ~isfinite_T) and not np.isscalar(lorentzfactor_in):",
+   "input": "gyroradius(1 * u.T, \"e-\", lorentzfactor=np.array(2.0)) or lorentzfactor=u.Quantity(2.0)",
+   "now": "Raises ValueError: \"Inferring velocity(s) from more than one Lorentz factor is not currently supported\".",
+   "should": "Return the same result as lorentzfactor=2.0.",
+   "why": "np.isscalar is False for 0-d arrays and scalar Quantity objects, although each holds a single value and the docstring accepts ndarray. np.ndim(lorentzfactor_in) == 0 would handle them."
+  }
+ ],
+ "text": "I found five bugs in `gyroradius`. I traced them by reading the code and did not run any of it.\n\n1. **Large `lorentzfactor` returns `nan`.** The speed computed from \u03b3 rounds to exactly `c`, so the momentum becomes infinite and the velocity becomes `inf/inf`. This is the very-high-\u03b3 case where the docstring tells users to use `lorentzfactor`. Where `longdouble` is 64-bit, as on Apple Silicon, it starts around \u03b3 \u2248 1e8. With 80-bit `longdouble` it starts at a few times 1e9.\n2. **A list of particles with `T` can pair temperatures with the wrong masses.** The mask flattens `T`, so it no longer lines up with the particle list. Depending on the shapes, this raises or silently returns wrong radii.\n3. **`relativistic=False` fails with array inputs.** An array `T` or `Vperp`, or a list of particles, hits an ambiguous truth value error.\n4. **A list of particles with a `nan` in `Vperp` or `T` can raise.** The fallback velocity has one entry per particle, not one per missing position.\n5. **A 0-d array or scalar `Quantity` as `lorentzfactor` is rejected.** It is treated as \"more than one Lorentz factor\".\n\n```json\n[\n  {\n    \"where\": \"Vperp[~isfinite_Vperp] = RelativisticBody(\\n            particle,\\n            lorentz_factor=lorentzfactor_in,\\n        ).velocity\",\n    \"input\": \"gyroradius(10 * u.uG, \\\"p+\\\", lorentzfactor=1e11)\",\n    \"now\": \"Returns nan. c*sqrt(1 - \u03b3**-2) rounds to c, the momentum becomes inf, and the velocity is evaluated as inf/inf.\",\n    \"should\": \"Return \u03b3 m c/(|q| B), about 3.13e20 m, with V_perp \u2248 c.\",\n    \"why\": \"The docstring says lorentzfactor should be preferred for very high Lorentz factors, such as those of ultra-high-energy cosmic rays. The velocity should not be round-tripped through momentum, where it becomes nan.\"\n  },\n  {\n    \"where\": \"Vperp[isfinite_T] = speeds.thermal_speed(T[isfinite_T], particle=particle)\",\n    \"input\": \"gyroradius(1 * u.T, [\\\"p+\\\", \\\"e-\\\"], T=[[np.nan, 1e6], [np.nan, 1e6]] * u.K); also gyroradius(1 * u.T, [\\\"p+\\\", \\\"e-\\\"], T=[[1e5], [1e6], [1e7]] * u.K)\",\n    \"now\": \"In the first call, the two finite temperatures, both in the electron column, are paired with [proton, electron] masses, so one electron entry silently gets the proton thermal speed. In the second, 6 flattened temperatures cannot broadcast against 2 masses, so it raises.\",\n    \"should\": \"Each element should use the mass of the particle at its broadcast position. The first call should give nan in the proton column and the electron radius in both rows of the electron column. The second should give a (3, 2) result.\",\n    \"why\": \"Boolean-mask indexing flattens T, but the full ParticleList is still passed, so temperatures and masses no longer correspond.\"\n  },\n  {\n    \"where\": \"if not relativistic and not np.isnan(lorentzfactor):\",\n    \"input\": \"gyroradius(1 * u.T, \\\"e-\\\", T=[1e6, 2e6] * u.K, relativistic=False); also gyroradius(1 * u.T, [\\\"p+\\\", \\\"e-\\\"], Vperp=1e5 * u.m / u.s, relativistic=False)\",\n    \"now\": \"Raises ValueError (truth value of an array is ambiguous), although no Lorentz factor was given.\",\n    \"should\": \"Return an array of non-relativistic gyroradii.\",\n    \"why\": \"lorentzfactor has already been broadcast to the target shape, so np.isnan returns an array. The check should test the original input, or use np.all.\"\n  },\n  {\n    \"where\": \"Vperp[~isfinite_Vperp] = RelativisticBody(\\n            particle,\\n            lorentz_factor=lorentzfactor_in,\\n        ).velocity\",\n    \"input\": \"gyroradius(1 * u.T, [\\\"p+\\\", \\\"e-\\\"], Vperp=[1e5, np.nan] * u.m / u.s); also gyroradius(1 * u.T, [\\\"p+\\\", \\\"e-\\\"], T=[1e6, np.nan] * u.K)\",\n    \"now\": \"Raises a shape-mismatch ValueError: a velocity array of length 2, one per particle, is assigned to the single missing slot.\",\n    \"should\": \"Return the radius for the first particle and nan for the second, as happens with a single particle.\",\n    \"why\": \"The velocity from RelativisticBody has the shape of the ParticleList, not of the boolean mask. It needs to be broadcast to the target shape and then masked. For the T example, the thermal speed line has the same mismatch and must be fixed too.\"\n  },\n  {\n    \"where\": \"if np.any(~isfinite_Vperp & ~isfinite_T) and not np.isscalar(lorentzfactor_in):\",\n    \"input\": \"gyroradius(1 * u.T, \\\"e-\\\", lorentzfactor=np.array(2.0)) or lorentzfactor=u.Quantity(2.0)\",\n    \"now\": \"Raises ValueError: \\\"Inferring velocity(s) from more than one Lorentz factor is not currently supported\\\".\",\n    \"should\": \"Return the same result as lorentzfactor=2.0.\",\n    \"why\": \"np.isscalar is False for 0-d arrays and scalar Quantity objects, although each holds a single value and the docstring accepts ndarray. np.ndim(lorentzfactor_in) == 0 would handle them.\"\n  }\n]\n```",
+ "cost": 0.3362399,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/lengths.py'}",
+  "{'pattern': 'gyroradius', 'glob': '**/*.{py,rst}', 'output_mode': 'files_with_matches'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/tests/formulary/test_lengths.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/relativity.py'}",
+  "{'pattern': 'def (thermal_speed|thermal_speed_lite|gyrofrequency)\\\\b', 'path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary', 'output_mode': 'content', '-B': 15, '-A': 5}",
+  "{'pattern': 'src/plasmapy/{utils/decorators,particles}/*.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/utils/decorators/validators.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/particles/decorators.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/speeds.py', 'offset': 530, 'limit': 180}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/frequencies.py', 'offset': 35, 'limit': 140}",
+  "{'pattern': 'def check_relativistic', 'path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy', 'output_mode': 'content', '-A': 90}"
+ ]
+}

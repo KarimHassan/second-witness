@@ -1,0 +1,97 @@
+{
+ "found": [
+  {
+   "where": "if sampler == \"nutpie\":",
+   "input": "With nutpie installed, pm.sample() on a model that samples badly (divergences, high R-hat); compute_convergence_checks=True by default",
+   "now": "The nutpie branch never reads compute_convergence_checks, so run_convergence_checks is not called and PyMC emits no convergence or divergence warnings.",
+   "should": "Run and log the convergence checks on the returned idata, as the pymc and JAX paths do.",
+   "why": "This is the default sampler path when nutpie is installed, so bad posteriors can go unnoticed."
+  },
+  {
+   "where": "except KeyboardInterrupt:\n        pass",
+   "input": "pm.sample(chains=4, cores=1, callback=cb), where cb raises KeyboardInterrupt (or the user presses Ctrl-C) during chain 0",
+   "now": "_sample swallows the interrupt and _sample_many goes on to sample chains 1 to 3.",
+   "should": "Stop all sampling and return what has been drawn, as parallel sampling does.",
+   "why": "The docstring says sampling can be interrupted by raising KeyboardInterrupt in the callback."
+  },
+  {
+   "where": "_sample_population(\n                        initial_points=initial_points, parallelize=cores > 1, **sample_args\n                    )",
+   "input": "pm.sample(step=pm.DEMetropolis(), chains=4, callback=cb)",
+   "now": "callback goes into _sample_population's **kwargs and is never called.",
+   "should": "Call the callback for every draw, or raise that it is unsupported.",
+   "why": "The documented callback is silently ignored for population samplers."
+  },
+  {
+   "where": "can_use_nutpie = (\n            exclusive_nuts\n            and not provided_steps",
+   "input": "With nutpie installed, pm.sample(nuts={\"step_scale\": 0.1}) on a continuous model, with nuts_sampler left as None",
+   "now": "nutpie is selected and the pymc-only option is forwarded to nutpie.sample(**nuts_kwargs), which I expect to reject it (nutpie source not checked).",
+   "should": "Fall back to the pymc sampler when the nuts options are pymc-specific.",
+   "why": "step_scale is a documented NUTS option, and the automatic choice is meant to use nutpie only when no setting is at odds with it."
+  },
+  {
+   "where": "idata = pymc_jax.sample_jax_nuts(",
+   "input": "pm.sample(nuts_sampler=\"numpyro\", discard_tuned_samples=False), or the same with blackjax",
+   "now": "discard_tuned_samples is not passed on and sample_jax_nuts has no such option, so the result has no warmup draws and no warning is given.",
+   "should": "Return the warmup draws, or raise or warn that this is unsupported.",
+   "why": "The user explicitly asked to keep the tuning samples."
+  },
+  {
+   "where": "if random_seed == -1:",
+   "input": "pm.sample(random_seed=np.array([1, 2, 3]))",
+   "now": "The comparison gives a boolean array and `if` raises ValueError (truth value of an array is ambiguous).",
+   "should": "Accept the array as a seed.",
+   "why": "The docstring allows an array-like of int."
+  },
+  {
+   "where": "kwargs[\"nuts\"][\"target_accept\"] = kwargs.pop(\"target_accept\")",
+   "input": "opts = {\"max_treedepth\": 12}; pm.sample(nuts=opts, target_accept=0.9); pm.sample(nuts=opts, target_accept=0.95)",
+   "now": "The first call writes target_accept into opts, and the second raises '`target_accept` was defined twice'. The same happens to a dict passed as nuts_sampler_kwargs.",
+   "should": "Copy the dict before adding to it.",
+   "why": "The caller's object is mutated, which breaks reuse, for example in loops."
+  },
+  {
+   "where": "draw=Draw(chain, i == draws, i, i < tune, stats, point),",
+   "input": "pm.sample(cores=1, callback=cb), where cb acts when draw.is_last is true",
+   "now": "i only runs up to draws - 1, so is_last is always False.",
+   "should": "is_last should be True on the final draw of each chain (i == draws - 1).",
+   "why": "Sequential sampling gives the callback different information from parallel sampling."
+  },
+  {
+   "where": "trace_vars = [v for v in model.unobserved_RVs if v.name in var_names]",
+   "input": "pm.sample(var_names=[\"some_deterministic\"], nuts_sampler=\"pymc\", chains=4, draws=1000)",
+   "now": "run_convergence_checks builds varnames=[] and takes max() over the ess/rhat results; if ArviZ returns an empty set for var_names=[] (not verified), this raises ValueError after sampling and the draws are lost.",
+   "should": "Skip R-hat and ESS when no free variable was stored, and return the trace.",
+   "why": "Storing only derived quantities is a reasonable use of var_names."
+  },
+  {
+   "where": "tune=tune,\n                    chains=chains,\n                    cores=cores,\n                    seed=int(random_seed[0]),",
+   "input": "pm.sample() using nutpie, with tune left as None",
+   "now": "None is passed to nutpie.sample, so nutpie's own default is used, which I believe is not 1000 (nutpie source not checked).",
+   "should": "Resolve None to 1000, as documented.",
+   "why": "The docstring says tune defaults to 1000."
+  },
+  {
+   "where": "initial_points, step = init_nuts(",
+   "input": "pm.sample(init=\"advi+adapt_diag\", quiet=True, nuts_sampler=\"pymc\")",
+   "now": "init_nuts runs outside _quiet_logging, so pm.fit still logs messages such as 'Finished [100%]: Average Loss = ...' or the convergence notice.",
+   "should": "Log nothing when quiet=True.",
+   "why": "The docstring says quiet suppresses all logging output during sampling."
+  }
+ ],
+ "text": "I found 11 bugs in `pm.sample`. I found them by reading the code and ran nothing. Numbers 4, 9 and 10 also depend on how nutpie or ArviZ behave, and I couldn't read their source, so confirm those before acting.\n\n**Most serious**\n\n1. **No convergence checks with nutpie.** The nutpie branch never uses `compute_convergence_checks`. Since nutpie is the default when installed, users get no PyMC divergence, R-hat or ESS warnings.\n2. **Ctrl-C only stops one chain in sequential sampling.** `_sample` swallows the `KeyboardInterrupt`, and `_sample_many` then starts the next chain.\n3. **`callback` is silently ignored by population samplers** such as `DEMetropolis`.\n4. **pymc-only NUTS options can break the default call.** Automatic nutpie selection doesn't look at the contents of `nuts={...}`.\n5. **numpyro and blackjax drop `discard_tuned_samples=False`.** No warmup draws are returned and nothing warns.\n\n**Other bugs**\n\n6. A NumPy array `random_seed` raises `ValueError`.\n7. The caller's `nuts` dict is modified when `target_accept` is also passed.\n8. `draw.is_last` is never `True` in sequential sampling.\n9. `var_names` with no free variables may crash the convergence checks after sampling has finished.\n10. With nutpie, `tune=None` may not mean the documented 1000.\n11. `quiet=True` still logs ADVI messages during initialization.\n\n```json\n[\n{\"where\": \"if sampler == \\\"nutpie\\\":\", \"input\": \"With nutpie installed, pm.sample() on a model that samples badly (divergences, high R-hat); compute_convergence_checks=True by default\", \"now\": \"The nutpie branch never reads compute_convergence_checks, so run_convergence_checks is not called and PyMC emits no convergence or divergence warnings.\", \"should\": \"Run and log the convergence checks on the returned idata, as the pymc and JAX paths do.\", \"why\": \"This is the default sampler path when nutpie is installed, so bad posteriors can go unnoticed.\"},\n{\"where\": \"except KeyboardInterrupt:\\n        pass\", \"input\": \"pm.sample(chains=4, cores=1, callback=cb), where cb raises KeyboardInterrupt (or the user presses Ctrl-C) during chain 0\", \"now\": \"_sample swallows the interrupt and _sample_many goes on to sample chains 1 to 3.\", \"should\": \"Stop all sampling and return what has been drawn, as parallel sampling does.\", \"why\": \"The docstring says sampling can be interrupted by raising KeyboardInterrupt in the callback.\"},\n{\"where\": \"_sample_population(\\n                        initial_points=initial_points, parallelize=cores > 1, **sample_args\\n                    )\", \"input\": \"pm.sample(step=pm.DEMetropolis(), chains=4, callback=cb)\", \"now\": \"callback goes into _sample_population's **kwargs and is never called.\", \"should\": \"Call the callback for every draw, or raise that it is unsupported.\", \"why\": \"The documented callback is silently ignored for population samplers.\"},\n{\"where\": \"can_use_nutpie = (\\n            exclusive_nuts\\n            and not provided_steps\", \"input\": \"With nutpie installed, pm.sample(nuts={\\\"step_scale\\\": 0.1}) on a continuous model, with nuts_sampler left as None\", \"now\": \"nutpie is selected and the pymc-only option is forwarded to nutpie.sample(**nuts_kwargs), which I expect to reject it (nutpie source not checked).\", \"should\": \"Fall back to the pymc sampler when the nuts options are pymc-specific.\", \"why\": \"step_scale is a documented NUTS option, and the automatic choice is meant to use nutpie only when no setting is at odds with it.\"},\n{\"where\": \"idata = pymc_jax.sample_jax_nuts(\", \"input\": \"pm.sample(nuts_sampler=\\\"numpyro\\\", discard_tuned_samples=False), or the same with blackjax\", \"now\": \"discard_tuned_samples is not passed on and sample_jax_nuts has no such option, so the result has no warmup draws and no warning is given.\", \"should\": \"Return the warmup draws, or raise or warn that this is unsupported.\", \"why\": \"The user explicitly asked to keep the tuning samples.\"},\n{\"where\": \"if random_seed == -1:\", \"input\": \"pm.sample(random_seed=np.array([1, 2, 3]))\", \"now\": \"The comparison gives a boolean array and `if` raises ValueError (truth value of an array is ambiguous).\", \"should\": \"Accept the array as a seed.\", \"why\": \"The docstring allows an array-like of int.\"},\n{\"where\": \"kwargs[\\\"nuts\\\"][\\\"target_accept\\\"] = kwargs.pop(\\\"target_accept\\\")\", \"input\": \"opts = {\\\"max_treedepth\\\": 12}; pm.sample(nuts=opts, target_accept=0.9); pm.sample(nuts=opts, target_accept=0.95)\", \"now\": \"The first call writes target_accept into opts, and the second raises '`target_accept` was defined twice'. The same happens to a dict passed as nuts_sampler_kwargs.\", \"should\": \"Copy the dict before adding to it.\", \"why\": \"The caller's object is mutated, which breaks reuse, for example in loops.\"},\n{\"where\": \"draw=Draw(chain, i == draws, i, i < tune, stats, point),\", \"input\": \"pm.sample(cores=1, callback=cb), where cb acts when draw.is_last is true\", \"now\": \"i only runs up to draws - 1, so is_last is always False.\", \"should\": \"is_last should be True on the final draw of each chain (i == draws - 1).\", \"why\": \"Sequential sampling gives the callback different information from parallel sampling.\"},\n{\"where\": \"trace_vars = [v for v in model.unobserved_RVs if v.name in var_names]\", \"input\": \"pm.sample(var_names=[\\\"some_deterministic\\\"], nuts_sampler=\\\"pymc\\\", chains=4, draws=1000)\", \"now\": \"run_convergence_checks builds varnames=[] and takes max() over the ess/rhat results; if ArviZ returns an empty set for var_names=[] (not verified), this raises ValueError after sampling and the draws are lost.\", \"should\": \"Skip R-hat and ESS when no free variable was stored, and return the trace.\", \"why\": \"Storing only derived quantities is a reasonable use of var_names.\"},\n{\"where\": \"tune=tune,\\n                    chains=chains,\\n                    cores=cores,\\n                    seed=int(random_seed[0]),\", \"input\": \"pm.sample() using nutpie, with tune left as None\", \"now\": \"None is passed to nutpie.sample, so nutpie's own default is used, which I believe is not 1000 (nutpie source not checked).\", \"should\": \"Resolve None to 1000, as documented.\", \"why\": \"The docstring says tune defaults to 1000.\"},\n{\"where\": \"initial_points, step = init_nuts(\", \"input\": \"pm.sample(init=\\\"advi+adapt_diag\\\", quiet=True, nuts_sampler=\\\"pymc\\\")\", \"now\": \"init_nuts runs outside _quiet_logging, so pm.fit still logs messages such as 'Finished [100%]: Average Loss = ...' or the convergence notice.\", \"should\": \"Log nothing when quiet=True.\", \"why\": \"The docstring says quiet suppresses all logging output during sampling.\"}\n]\n```",
+ "cost": 0.35863339999999994,
+ "looked": [
+  "{'pattern': '^def |^class |^    def ', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/mcmc.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/mcmc.py'}",
+  "{'pattern': 'def get_random_generator', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/util.py', 'output_mode': 'content', '-A': 50}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/population.py', 'limit': 140}",
+  "{'pattern': 'def sample_jax_nuts', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/jax.py', 'output_mode': 'content', '-A': 300}",
+  "{'pattern': 'blas_cores|Draw = |namedtuple\\\\(\"Draw|class Draw', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/parallel.py', 'output_mode': 'content', '-A': 6}",
+  "{'pattern': '**/nutpie/sample.py', 'path': 'SCRATCH/repos/pymc-devs__pymc'}",
+  "{'pattern': 'def init_traces', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/backends/__init__.py', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': 'def run_convergence_checks', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/stats/convergence.py', 'output_mode': 'content', '-A': 60}",
+  "{'pattern': 'logger\\\\.|_log\\\\.|getLogger|_logger\\\\.', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/variational/inference.py', 'output_mode': 'content'}",
+  "{'pattern': 'callback|KeyboardInterrupt', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/population.py', 'output_mode': 'content'}",
+  "{'pattern': '_n_tune|def to_inference_data|save_warmup|warmup_trace', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/backends/arviz.py', 'output_mode': 'content'}"
+ ]
+}

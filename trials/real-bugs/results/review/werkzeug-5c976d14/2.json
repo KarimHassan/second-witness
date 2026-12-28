@@ -1,0 +1,22 @@
+{
+ "found": [
+  {
+   "where": "self.query_string.decode(),",
+   "input": "Request('GET', 'http', None, '', '/', b'e=\\xcf', Headers(), None).args (equivalently, a WSGI environ with QUERY_STRING='e=\\xcf')",
+   "now": "Raises UnicodeDecodeError, because the bytes are decoded strictly before parse_qsl runs.",
+   "should": "Return MultiDict([('e', '%CF')]), leaving the invalid byte percent encoded.",
+   "why": "The docstring promises that invalid bytes remain percent encoded, but that only happens for bytes already written as %XX. A client sending a raw non-UTF-8 byte can make any handler that reads args fail."
+  }
+ ],
+ "text": "I found one bug in `Request.args`. I traced it through the source; I couldn't run code in this session.\n\n**Raw non-UTF-8 bytes in the query string make `args` raise `UnicodeDecodeError`** (`src/werkzeug/sansio/request.py:166`)\n\n`self.query_string.decode()` uses strict decoding. The `errors=\"werkzeug.url_quote\"` argument only covers bytes that `parse_qsl` percent-decodes, so it never reaches literal high bytes.\n\n- **Trigger:** a WSGI environ with `QUERY_STRING=\"e=\\xcf\"`, which a client can cause by sending an unescaped byte if the server passes it through. The wrapper turns it into `b\"e=\\xcf\"` (`wrappers/request.py:142`).\n- **Expected:** the docstring says \"Invalid bytes remain percent encoded\", so the value should be `\"%CF\"`. `request.url` already does this for the same input (`tests/test_wsgi.py:227`).\n- **Likely fix:** `self.query_string.decode(errors=\"werkzeug.url_quote\")`. The handler is registered in `urls.py`, so make sure that module is imported.\n\n`full_path` (line 217) has the same strict decode. It's outside this review, so I left it out of the list.\n\n[{\"where\": \"self.query_string.decode(),\", \"input\": \"Request('GET', 'http', None, '', '/', b'e=\\\\xcf', Headers(), None).args (equivalently, a WSGI environ with QUERY_STRING='e=\\\\xcf')\", \"now\": \"Raises UnicodeDecodeError, because the bytes are decoded strictly before parse_qsl runs.\", \"should\": \"Return MultiDict([('e', '%CF')]), leaving the invalid byte percent encoded.\", \"why\": \"The docstring promises that invalid bytes remain percent encoded, but that only happens for bytes already written as %XX. A client sending a raw non-UTF-8 byte can make any handler that reads args fail.\"}]",
+ "cost": 0.1206643,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug/sansio/request.py'}",
+  "{'pattern': 'def _?url_decode|def parse_qsl|query_string|max_form_parts|encoding_errors|url_charset|def charset|parameter_storage_class', 'path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before', 'glob': '{src,docs}/**', 'output_mode': 'content'}",
+  "{'pattern': 'werkzeug\\\\.url_quote|_wsgi_decoding_dance|def _wsgi_encoding_dance', 'path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before', 'output_mode': 'content', '-A': 12, 'glob': '*.py'}",
+  "{'pattern': 'percent encoded|query string|Invalid bytes|max_form_memory_size', 'path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before', 'output_mode': 'content', 'glob': '{CHANGES.rst,docs/**,tests/**}', '-i': True}",
+  "{'file_path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/tests/test_wsgi.py', 'offset': 215, 'limit': 30}",
+  "{'file_path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug/urls.py', 'limit': 27}",
+  "{'file_path': 'SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/CHANGES.rst', 'offset': 800, 'limit': 12}"
+ ]
+}

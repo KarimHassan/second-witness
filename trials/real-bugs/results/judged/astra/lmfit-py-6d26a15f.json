@@ -1,0 +1,138 @@
+{
+ "review/2/11": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/4": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/2/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/10": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/9": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/5": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/10": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/1/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/9": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/2": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/0": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "review/2/4": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/2": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "review/1/5": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/2": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/6": {
+  "same": "no",
+  "right": "open"
+ },
+ "tool/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/6": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/7": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/12": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/8": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/2": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/7": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/8": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/0": {
+  "same": "no",
+  "right": "right"
+ }
+}

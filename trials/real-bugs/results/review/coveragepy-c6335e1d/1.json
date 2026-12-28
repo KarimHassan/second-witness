@@ -1,0 +1,52 @@
+{
+ "found": [
+  {
+   "where": "elif self.else_re.match(line):",
+   "input": "`if x:` / `    a = 1` / `else:  # pragma: no cover` / `    a = 2`, run with x true, then annotate. The same happens for any `else:` inside an excluded function or block.",
+   "now": "The `else:` line is written with `> ` or `! `, while its body is written with `- `.",
+   "should": "The `else:` line is written with `- `.",
+   "why": "The `else` special case runs before `lineno in excluded`, but the documentation says excluded lines use `-`."
+  },
+  {
+   "where": "elif lineno in excluded:",
+   "input": "`a = 1` / `if a == 2:  # pragma: no cover` / `    foo(a,` / `        a)`. Also `x = [  # pragma: no cover` / `    1,` / `]`.",
+   "now": "Continuation lines such as `        a)`, `    1,` and `]` are not in `analysis.excluded`, so they get the `covered` state of an earlier statement (`> ` or `! `).",
+   "should": "All lines of an excluded statement are written with `- `.",
+   "why": "The parser reduces excluded lines to first lines of statements, and `annotate_file` carries state forward only for executed or missed status, not for exclusion."
+  },
+  {
+   "where": "for lineno, line in enumerate(source.splitlines(True), start=1):",
+   "input": "A source file with a literal U+2028 (or U+0085, `\\x0b`, `\\x1c`) inside a string or comment, such as `s = \"a\\u2028b\"` typed as the raw character, followed by more code.",
+   "now": "The line is split in two, a marker is inserted into the middle of it, and every later line number is one too high, so later lines get the wrong markers.",
+   "should": "Split only on `\\n`, as the parser and tokenizer do, so that markers match the analysis line numbers.",
+   "why": "`str.splitlines` recognizes more line boundaries than Python source does."
+  },
+  {
+   "where": "elif statements[i] == missing[j]:",
+   "input": "`if x:` / `    a = 1` / `else:` / `    raise AssertionError  # pragma: no cover` / `b = 2`, inside a function that returns before `b = 2` on some path so that `b = 2` is never run.",
+   "now": "`else:` is written with `! ` because the next statement, `b = 2` outside the clause, is missing. If that later statement ran, it gets `> `, even if the `else` was never taken.",
+   "should": "The mark for `else:` should not come from a statement outside its clause; with an entirely excluded body it should be `- ` or neutral.",
+   "why": "The code assumes that the next measured statement after `else:` belongs to the `else` body."
+  },
+  {
+   "where": "with open(dest_file, \"w\", encoding=\"utf-8\") as dest:",
+   "input": "Measure a module imported from `lib.zip`, then call `cov.annotate()` with no directory.",
+   "now": "`dest_file` is `.../lib.zip/mod.py,cover`, and `open` raises an uncaught OSError (NotADirectoryError on POSIX), which stops the whole report.",
+   "should": "The file should be skipped with a clear message or warning, or written somewhere valid, and the other files should still be annotated.",
+   "why": "Zip-imported source is supported for reading by `get_python_source`, but the output path assumes a real directory."
+  }
+ ],
+ "text": "I found four bugs in `AnnotateReporter.annotate_file`. I traced them by reading the code and did not run anything.\n\n1. **Excluded `else:` lines are marked as run or missed.** The `else_re` branch comes before the `excluded` check (`coverage/annotate.py:104-112`), so an excluded `else:` never gets `-`.\n2. **Continuation lines of excluded statements are marked `>` or `!`.** `analysis.excluded` often holds only the first line of a multi-line statement (`coverage/parser.py:239`). The later lines inherit `covered` from an earlier, unrelated statement.\n3. **Some characters shift the line numbering.** `str.splitlines` breaks on U+2028, U+0085, `\\x0b`, `\\x1c` and others, but the parser counts only `\\n`. Every later marker is then off, and a marker is inserted into the middle of the source line.\n4. **An `else:` can take its mark from code outside its clause.** If the `else` body is excluded but the `else:` line isn't, `statements[i]` is the next statement after the whole block.\n\nI also noticed that without `-d`, source loaded from a zip file should make `open()` fail. `get_python_source` can read such files, but the destination path would be inside the archive. I've listed it last because it may be an accepted limitation.\n\n[\n{\"where\": \"elif self.else_re.match(line):\", \"input\": \"`if x:` / `    a = 1` / `else:  # pragma: no cover` / `    a = 2`, run with x true, then annotate. The same happens for any `else:` inside an excluded function or block.\", \"now\": \"The `else:` line is written with `> ` or `! `, while its body is written with `- `.\", \"should\": \"The `else:` line is written with `- `.\", \"why\": \"The `else` special case runs before `lineno in excluded`, but the documentation says excluded lines use `-`.\"},\n{\"where\": \"elif lineno in excluded:\", \"input\": \"`a = 1` / `if a == 2:  # pragma: no cover` / `    foo(a,` / `        a)`. Also `x = [  # pragma: no cover` / `    1,` / `]`.\", \"now\": \"Continuation lines such as `        a)`, `    1,` and `]` are not in `analysis.excluded`, so they get the `covered` state of an earlier statement (`> ` or `! `).\", \"should\": \"All lines of an excluded statement are written with `- `.\", \"why\": \"The parser reduces excluded lines to first lines of statements, and `annotate_file` carries state forward only for executed or missed status, not for exclusion.\"},\n{\"where\": \"for lineno, line in enumerate(source.splitlines(True), start=1):\", \"input\": \"A source file with a literal U+2028 (or U+0085, `\\\\x0b`, `\\\\x1c`) inside a string or comment, such as `s = \\\"a\\\\u2028b\\\"` typed as the raw character, followed by more code.\", \"now\": \"The line is split in two, a marker is inserted into the middle of it, and every later line number is one too high, so later lines get the wrong markers.\", \"should\": \"Split only on `\\\\n`, as the parser and tokenizer do, so that markers match the analysis line numbers.\", \"why\": \"`str.splitlines` recognizes more line boundaries than Python source does.\"},\n{\"where\": \"elif statements[i] == missing[j]:\", \"input\": \"`if x:` / `    a = 1` / `else:` / `    raise AssertionError  # pragma: no cover` / `b = 2`, inside a function that returns before `b = 2` on some path so that `b = 2` is never run.\", \"now\": \"`else:` is written with `! ` because the next statement, `b = 2` outside the clause, is missing. If that later statement ran, it gets `> `, even if the `else` was never taken.\", \"should\": \"The mark for `else:` should not come from a statement outside its clause; with an entirely excluded body it should be `- ` or neutral.\", \"why\": \"The code assumes that the next measured statement after `else:` belongs to the `else` body.\"},\n{\"where\": \"with open(dest_file, \\\"w\\\", encoding=\\\"utf-8\\\") as dest:\", \"input\": \"Measure a module imported from `lib.zip`, then call `cov.annotate()` with no directory.\", \"now\": \"`dest_file` is `.../lib.zip/mod.py,cover`, and `open` raises an uncaught OSError (NotADirectoryError on POSIX), which stops the whole report.\", \"should\": \"The file should be skipped with a clear message or warning, or written somewhere valid, and the other files should still be annotated.\", \"why\": \"Zip-imported source is supported for reading by `get_python_source`, but the output path assumes a real directory.\"}\n]",
+ "cost": 0.1613773,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/annotate.py'}",
+  "{'pattern': 'annotate|def flat_rootname|def get_analysis_to_report|def source_token_lines|def no_branches|def missing_branch_arcs', 'path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before', 'glob': '*.{py,rst}', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/files.py', 'offset': 80, 'limit': 40}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/python.py'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/phystokens.py'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/doc/commands/cmd_annotate.rst'}",
+  "{'pattern': 'def (parse_source|_raw_parse|first_line|first_lines|translate_lines|exit_counts|_analyze_ast)\\\\b|multiline|excluded', 'path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/parser.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/parser.py', 'offset': 140, 'limit': 200}",
+  "{'pattern': 'else|^- ', 'path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/tests/gold/annotate', 'output_mode': 'content'}"
+ ]
+}

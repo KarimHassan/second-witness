@@ -8,7 +8,10 @@ runs the tests it writes against the code, and lists where the two disagree. You
 decide which one is wrong. It is for documented numerical functions in Python,
 and it runs on your own machine with the assistant you already have.
 
-This is an early prototype.
+**To find mistakes, have an assistant read the code instead.** We tried both on [60 real mistakes](https://github.com/KarimHassan/second-witness/blob/main/trials/real-bugs/README.md)
+that 34 projects corrected in December 2026. One review by the same model, with the code in front of it, found 70 %. One run
+of this tool found 6 %, and nothing that the reviews had missed. Most documentation does not say enough to show the mistake. No more
+features are planned. The tool and all its trials stay here for whoever wants to test the idea further.
 
 ## Install
 
@@ -449,7 +452,8 @@ secondwitness pilot --check pilot/results.json
 The pilot used planted mistakes. The next step is real ones, from the public
 histories of research libraries. The
 [draft study plan and 31 candidate bugs](https://github.com/KarimHassan/second-witness/tree/main/study)
-are in `study/`. No results have been collected.
+are in `study/`. No results have been collected. [A trial on other real mistakes](https://github.com/KarimHassan/second-witness/blob/main/trials/real-bugs/README.md)
+asked a different question, whether the tool adds to a review of the code. It did not.
 
 ## Run the project's own tests
 

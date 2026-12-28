@@ -1,0 +1,66 @@
+{
+ "review/2/5": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/1/4": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/6": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/1/7": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/2": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/1/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/2/2": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/2/6": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/2/1": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/2/7": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/2/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/3": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/1/5": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/1": {
+  "same": "no",
+  "right": "open"
+ },
+ "review/2/4": {
+  "same": "yes",
+  "right": "right"
+ }
+}

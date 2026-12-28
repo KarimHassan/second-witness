@@ -1,0 +1,15 @@
+25 agree, 1 disagree (tests saved in SCRATCH/run/tool/pymc-f6fe0aae/2.py)
+checked: SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/mcmc.py
+
+  test_default_chains_follows_cores_when_larger
+    PermissionError: [Errno 1] Operation not permitted
+
+1 were skipped, so they say nothing: test_zarr_trace_is_returned_when_supplied
+
+The author thinks this is stated wrongly. Check it first:
+  - `initvals` keys "should be names of transformed random variables", I would expect model variable names (e.g. "s", not "s_log__") to be accepted, because `Model.initial_values` is defined per random variable.
+  - the Returns section and `return_inferencedata` name `arviz.InferenceData`, while the signature says `DataTree`; I would expect one type to be documented, because code written for one interface may not work on the other.
+
+The author said this is not settled by what it was given:
+  - with `discard_tuned_samples=False` and `return_inferencedata=True`, are tuning draws put in `posterior` or in a separate `warmup_posterior` group, and does this depend on `idata_kwargs`?
+  - are `initvals` values for constrained variables given on the natural scale or on the transformed scale?

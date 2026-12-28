@@ -1,0 +1,28 @@
+{
+ "found": [
+  {
+   "where": "values = np.random.normal(mean, std, size=len(index)).astype(dtype)",
+   "input": "gaussian_timeseries(length=5, std=np.eye(5))",
+   "now": "Raises ValueError from NumPy, because a (5, 5) scale cannot be broadcast to size 5.",
+   "should": "Return a length-5 series drawn from a multivariate gaussian with `std` as its covariance matrix, e.g. using np.random.multivariate_normal(np.broadcast_to(mean, len(index)), std).",
+   "why": "The docstring says a (length, length) array is used as a covariance matrix, but np.random.normal treats it as element-wise standard deviations."
+  },
+  {
+   "where": "if mean.shape != (length,):",
+   "input": "gaussian_timeseries(mean=np.zeros(10), start=pd.Timestamp('2000-01-01'), end=pd.Timestamp('2000-01-10'))",
+   "now": "Raises ValueError saying the vector of means needs the same length as the TimeSeries, although it has that length (10).",
+   "should": "Generate the index first and compare the array shape with (len(index),). The `std` check `std.shape != (length, length)` needs the same change.",
+   "why": "`length` is None when the index is defined by `start` and `end`, so every array of means or covariance matrix is rejected."
+  }
+ ],
+ "text": "I found two bugs in `gaussian_timeseries`. I didn't run any code, so both come from reading it and from NumPy's broadcasting rules.\n\n1. **A covariance matrix for `std` never works.** The docstring says a `(length, length)` array is used as the covariance matrix of a multivariate gaussian. The code checks that shape, then passes the array as the per-element `scale` of `np.random.normal` with `size=len(index)`. A 2-D scale can't broadcast to a 1-D size, so every valid matrix raises. The only array test I saw, in `test_timeseries_generation.py`, passes a wrong shape to check that it is rejected.\n\n2. **Array `mean` or `std` is rejected when the length comes from `start` and `end`.** The shape checks compare against the `length` argument, which is `None` in that case, not against the length of the generated index. A correctly sized array therefore raises `ValueError`. The second check also affects `std` once the first bug is fixed, so the fix is to build the index first and validate against `len(index)`.\n\n[\n  {\n    \"where\": \"values = np.random.normal(mean, std, size=len(index)).astype(dtype)\",\n    \"input\": \"gaussian_timeseries(length=5, std=np.eye(5))\",\n    \"now\": \"Raises ValueError from NumPy, because a (5, 5) scale cannot be broadcast to size 5.\",\n    \"should\": \"Return a length-5 series drawn from a multivariate gaussian with `std` as its covariance matrix, e.g. using np.random.multivariate_normal(np.broadcast_to(mean, len(index)), std).\",\n    \"why\": \"The docstring says a (length, length) array is used as a covariance matrix, but np.random.normal treats it as element-wise standard deviations.\"\n  },\n  {\n    \"where\": \"if mean.shape != (length,):\",\n    \"input\": \"gaussian_timeseries(mean=np.zeros(10), start=pd.Timestamp('2000-01-01'), end=pd.Timestamp('2000-01-10'))\",\n    \"now\": \"Raises ValueError saying the vector of means needs the same length as the TimeSeries, although it has that length (10).\",\n    \"should\": \"Generate the index first and compare the array shape with (len(index),). The `std` check `std.shape != (length, length)` needs the same change.\",\n    \"why\": \"`length` is None when the index is defined by `start` and `end`, so every array of means or covariance matrix is rejected.\"\n  }\n]",
+ "cost": 0.0728573,
+ "looked": [
+  "{'pattern': 'def gaussian_timeseries', 'path': 'darts/utils/timeseries_generation.py', 'output_mode': 'content', '-A': 90}",
+  "{'pattern': 'gaussian_timeseries\\\\(|def _generate_new_dates|def generate_index|def _build_forecast', 'output_mode': 'content', '-A': 4}",
+  "{'pattern': 'def generate_index', 'path': 'darts', 'output_mode': 'content', '-A': 125}",
+  "{'pattern': 'gaussian_timeseries\\\\([^)]*(std|mean)', 'output_mode': 'content', 'multiline': True}",
+  "{'pattern': 'IntoTimeStamp\\\\s*(:\\\\s*\\\\w+\\\\s*)?=|IntoTimeStamp: ', 'path': 'darts', 'output_mode': 'content', '-A': 4}",
+  "{'pattern': 'components\\\\b.*(astype|str\\\\(|isna|None)|def _clean_components|def _preprocess_components', 'path': 'darts/timeseries.py', 'output_mode': 'content', '-A': 5}"
+ ]
+}

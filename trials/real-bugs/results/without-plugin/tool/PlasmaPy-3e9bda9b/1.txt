@@ -1,0 +1,5 @@
+13 agree, 0 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-3e9bda9b/1.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/src/plasmapy/utils/data/downloader.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Files are not verified if ... its rate limit has been exceeded" vs. HTTPError "such as when a rate limit has been exceeded", I would expect the docs to say which operations continue unverified and which raise, because as written they can conflict for a download with validate=True.

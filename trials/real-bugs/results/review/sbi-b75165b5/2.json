@@ -1,0 +1,47 @@
+{
+ "found": [
+  {
+   "where": "x=np.linspace(0, num_posterior_samples, num_bins),",
+   "input": "sbc_rank_plot(np.random.randint(0, 101, (30, 2)), 100, plot_type=\"hist\") (default num_bins = max(30 // 20, 1) = 1), or any call with num_bins=1",
+   "now": "x is [0.], so the fill_between band has zero width and the expected-uniformity region is invisible, although the legend still lists it.",
+   "should": "The band spans [0, num_posterior_samples] for any number of bins.",
+   "why": "np.linspace with one point returns only the start value, so the calibration reference silently vanishes for small SBC runs."
+  },
+  {
+   "where": "fig, ax = plt.subplots(1, 1, figsize=figsize)",
+   "input": "f = plt.figure(); out, ax = sbc_rank_plot(ranks, 100, fig=f) with ax=None (the same happens in the subplot branch)",
+   "now": "A new figure is created and returned, and f stays empty.",
+   "should": "The axes are created in f (e.g. with f.subplots) and f is returned.",
+   "why": "The docstring says `fig` is the figure object to plot in, but it is overwritten whenever `ax` is None."
+  },
+  {
+   "where": "figsize = (num_parameters * 4, num_rows * 5) if params_in_subplots else (8, 5)",
+   "input": "sbc_rank_plot(np.random.randint(0, 101, (100, 10)), 100, plot_type=\"hist\")",
+   "now": "The grid is 3 rows by 4 columns, but the figure is 40 x 15 inches.",
+   "should": "The width follows the number of columns, min(num_parameters, num_cols) * 4, giving 16 x 15 inches.",
+   "why": "When the parameters wrap onto several rows, every subplot is stretched and the figure becomes increasingly wide as parameters are added."
+  },
+  {
+   "where": "show_ylabel=jj == 0,",
+   "input": "sbc_rank_plot(ranks, 100, plot_type=\"cdf\", params_in_subplots=True, show_ylabel=False); likewise the combined plot, which uses show_ylabel=jj == (num_parameters - 1)",
+   "now": "The y-label and tick labels are shown regardless of show_ylabel. show_ylabel=True also does not label the other subplots.",
+   "should": "show_ylabel controls whether y-labels and ticks are shown for CDF and cdf-diff plots, as it does for histograms.",
+   "why": "The documented option is passed only to the histogram helper and is silently ignored for the other two plot types, including the default one."
+  },
+  {
+   "where": "assert isinstance(num_bins, int)",
+   "input": "sbc_rank_plot(ranks, 100, num_bins=np.int64(20))",
+   "now": "Raises AssertionError, because max(np.int64(20), 1) is still an np.int64, which is not an int instance.",
+   "should": "NumPy integers are accepted, e.g. by converting with int(num_bins).",
+   "why": "Bin counts computed with NumPy are a reasonable input and are valid for np.histogram and plt.hist."
+  }
+ ],
+ "text": "I found five bugs in `sbc_rank_plot`. I found them by reading the code; I couldn't run anything here, so none is confirmed by execution.\n\n1. **The histogram uniformity band disappears with one bin.** `np.linspace(0, N, 1)` returns only `[0]`, so the band has zero width. This happens by default for any run with fewer than 40 SBC runs.\n2. **A passed `fig` is ignored when `ax` is not given.** `plt.subplots` creates a new figure and overwrites `fig`, although the docstring says `fig` is the figure to plot in.\n3. **The default figure width grows with the number of parameters, not columns.** With 10 parameters and 4 columns, the figure is 40 inches wide instead of 16.\n4. **`show_ylabel` has no effect on CDF and cdf-diff plots.** The y-label is always shown on one axis, even with the default `False`.\n5. **A NumPy integer for `num_bins` raises `AssertionError`.** `max` keeps the NumPy type, which fails `isinstance(num_bins, int)`.\n\n```json\n[\n{\"where\": \"x=np.linspace(0, num_posterior_samples, num_bins),\", \"input\": \"sbc_rank_plot(np.random.randint(0, 101, (30, 2)), 100, plot_type=\\\"hist\\\") (default num_bins = max(30 // 20, 1) = 1), or any call with num_bins=1\", \"now\": \"x is [0.], so the fill_between band has zero width and the expected-uniformity region is invisible, although the legend still lists it.\", \"should\": \"The band spans [0, num_posterior_samples] for any number of bins.\", \"why\": \"np.linspace with one point returns only the start value, so the calibration reference silently vanishes for small SBC runs.\"},\n{\"where\": \"fig, ax = plt.subplots(1, 1, figsize=figsize)\", \"input\": \"f = plt.figure(); out, ax = sbc_rank_plot(ranks, 100, fig=f) with ax=None (the same happens in the subplot branch)\", \"now\": \"A new figure is created and returned, and f stays empty.\", \"should\": \"The axes are created in f (e.g. with f.subplots) and f is returned.\", \"why\": \"The docstring says `fig` is the figure object to plot in, but it is overwritten whenever `ax` is None.\"},\n{\"where\": \"figsize = (num_parameters * 4, num_rows * 5) if params_in_subplots else (8, 5)\", \"input\": \"sbc_rank_plot(np.random.randint(0, 101, (100, 10)), 100, plot_type=\\\"hist\\\")\", \"now\": \"The grid is 3 rows by 4 columns, but the figure is 40 x 15 inches.\", \"should\": \"The width follows the number of columns, min(num_parameters, num_cols) * 4, giving 16 x 15 inches.\", \"why\": \"When the parameters wrap onto several rows, every subplot is stretched and the figure becomes increasingly wide as parameters are added.\"},\n{\"where\": \"show_ylabel=jj == 0,\", \"input\": \"sbc_rank_plot(ranks, 100, plot_type=\\\"cdf\\\", params_in_subplots=True, show_ylabel=False); likewise the combined plot, which uses show_ylabel=jj == (num_parameters - 1)\", \"now\": \"The y-label and tick labels are shown regardless of show_ylabel. show_ylabel=True also does not label the other subplots.\", \"should\": \"show_ylabel controls whether y-labels and ticks are shown for CDF and cdf-diff plots, as it does for histograms.\", \"why\": \"The documented option is passed only to the histogram helper and is silently ignored for the other two plot types, including the default one.\"},\n{\"where\": \"assert isinstance(num_bins, int)\", \"input\": \"sbc_rank_plot(ranks, 100, num_bins=np.int64(20))\", \"now\": \"Raises AssertionError, because max(np.int64(20), 1) is still an np.int64, which is not an int instance.\", \"should\": \"NumPy integers are accepted, e.g. by converting with int(num_bins).\", \"why\": \"Bin counts computed with NumPy are a reasonable input and are valid for np.histogram and plt.hist.\"}\n]\n```",
+ "cost": 0.1840859,
+ "looked": [
+  "{'pattern': 'def sbc_rank_plot|def _sbc_rank_plot|sbc_rank_plot', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/sbi/analysis/plot.py', 'offset': 1740, 'limit': 600}",
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/tests/plot_test.py', 'offset': 410, 'limit': 250}",
+  "{'pattern': 'def ensure_numpy', 'path': 'sbi', 'output_mode': 'content', '-A': 25}"
+ ]
+}

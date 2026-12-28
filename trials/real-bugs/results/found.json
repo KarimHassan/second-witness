@@ -1,0 +1,1086 @@
+{
+ "pygments-451e68de": {
+  "1": [
+   {
+    "what": "    assert '<div class=\"...code></div>\\n' == '<code>a\\n<br>b\\n<br></code>'",
+    "tests": [
+     "test_subclass_wrap_is_used_by_format"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert ['1a', '3c'] == ['a', 'c']",
+    "tests": [
+     "test_hl_lines_are_relative_to_input[1]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert ['10a', '12c'] == ['a', 'c']",
+    "tests": [
+     "test_hl_lines_are_relative_to_input[10]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "pygments-8c1fe89a": {
+  "1": [
+   {
+    "what": "    AssertionError: assert '#0f0' == '#00ff00'",
+    "tests": [
+     "test_rules_target_classes_used_by_formatter[ttype0-def-color-#00ff00]",
+     "test_string_arg_is_prepended",
+     "test_cssclass_becomes_default_selector",
+     "test_classprefix_applies_to_token_classes"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert '#999' == '#999999'",
+    "tests": [
+     "test_rules_target_classes_used_by_formatter[ttype2-note-color-#999999]",
+     "test_multiple_prefixes_share_each_token_rule[list]",
+     "test_multiple_prefixes_share_each_token_rule[tuple]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert '#0f0' == '#00ff00'",
+    "tests": [
+     "test_string_arg_is_prepended_to_token_class[.code]",
+     "test_string_arg_is_prepended_to_token_class[td .code]",
+     "test_string_arg_is_prepended_to_token_class[div.syntax pre]",
+     "test_sequence_arg_gives_one_rule_with_every_prefix[list]",
+     "test_sequence_arg_gives_one_rule_with_every_prefix[tuple]",
+     "test_cssclass_is_default_selector",
+     "test_classprefix_is_applied_to_token_classes"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert '#999' == '#999999'",
+    "tests": [
+     "test_comment_rule_uses_style_color"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert '#f00' == '#ff0000'",
+    "tests": [
+     "test_definitions_follow_the_current_style"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "dspy-a2b11f7e": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "numpyro-38c8ddea": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "sympy-0e98924a": {
+  "1": [
+   {
+    "what": "    assert None is not None",
+    "tests": [
+     "test_integer_field_constant_denominator_into_rational_ring"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert False\n    False = of_type(None) + where of_type = QQ[x].of_type",
+    "tests": [
+     "test_integer_fraction_field_into_rational_ring"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "sympy-870cf027": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "sympy-21556d58": {
+  "1": [
+   {
+    "what": "    sympy.physics.vector.vector.VectorTypeError:",
+    "tests": [
+     "test_body_accepted_as_reference",
+     "test_rigid_body_with_body_as_reference"
+    ],
+    "found": [
+     "test_body_accepted_as_reference",
+     "test_rigid_body_with_body_as_reference"
+    ]
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    sympy.physics.vector.vector.VectorTypeError:",
+    "tests": [
+     "test_body_as_reference_argument"
+    ],
+    "found": [
+     "test_body_as_reference_argument"
+    ]
+   },
+   {
+    "what": "    ValueError: No connecting orientation path found between M and b.",
+    "tests": [
+     "test_energy_depends_on_reference_frame"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "requests-411597ae": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pygments-1ab18185": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "dspy-fd3cfbc8": {
+  "1": [],
+  "errors 1": {},
+  "2": null
+ },
+ "PyPSA-bd5a96d7": {
+  "1": [
+   {
+    "what": "    assert np.float64(400.0) >= (np.float64(435.92501899908456) - 1e-06)",
+    "tests": [
+     "test_loss_bound_overestimates_quadratic_curve",
+     "test_loss_values_at_selected_flows[200-400-440]",
+     "test_loss_values_at_selected_flows[-200-400-440]"
+    ],
+    "found": [
+     "test_loss_bound_overestimates_quadratic_curve",
+     "test_loss_values_at_selected_flows[200-400-440]",
+     "test_loss_values_at_selected_flows[-200-400-440]"
+    ]
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 2 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_capped[1]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 6 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_capped[3]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 40 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_capped[20]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert 12 == 18",
+    "tests": [
+     "test_secants_independent_of_s_nom_max"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert 'warning' == 'ok'",
+    "tests": [
+     "test_secants_never_underestimate_quadratic_loss[Line]",
+     "test_secants_never_underestimate_quadratic_loss[Transformer]",
+     "test_default_tolerances_are_met[Line]",
+     "test_default_tolerances_are_met[Transformer]",
+     "test_tight_absolute_tolerance_is_met"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ACTUAL: array([396.420963, 396.420963,  40.615282,  40.615282,   1.788854,\n    DESIRED: array([nan, nan, nan, nan, nan, nan])",
+    "tests": [
+     "test_loss_is_independent_of_flow_direction"
+    ],
+    "found": []
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 2 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_respects_segment_cap[1]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 6 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_respects_segment_cap[3]",
+     "test_capped_segments_still_overestimate"
+    ],
+    "found": []
+   },
+   {
+    "what": "    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 14 additional constraints per line",
+    "tests": [
+     "test_number_of_constraints_respects_segment_cap[7]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "numpyro-c8fd7373": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pyscf-2f552330": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pyscf-4f6d51b0": {
+  "1": [
+   {
+    "what": "    AttributeError: 'dict' object has no attribute 'upper'",
+    "tests": [
+     "test_single_s_primitive",
+     "test_nonorthogonal_basis_uses_metric",
+     "test_function_inside_span_is_reproduced",
+     "test_contracted_reference_inside_span",
+     "test_p_shell",
+     "test_angular_momentum_absent_from_basis_projects_to_zero",
+     "test_cartesian_basis",
+     "test_molecule_columns_follow_atom_order",
+     "test_dict_reference_with_two_elements"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert (5, 5) == (5, 1)",
+    "tests": [
+     "test_named_reference_on_single_atom[He]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert (14, 14) == (14, 5)",
+    "tests": [
+     "test_named_reference_on_single_atom[Ne]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AttributeError: 'dict' object has no attribute 'upper'",
+    "tests": [
+     "test_single_s_function_projection_value",
+     "test_s_and_p_projection_values",
+     "test_nonorthogonal_basis_uses_inverse_overlap",
+     "test_reference_inside_basis_is_reproduced",
+     "test_molecule_reference_equal_to_basis_gives_identity",
+     "test_projected_norm_follows_projector"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "PyPSA-91a16bd9": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pyjanitor-7d94e036": {
+  "1": [
+   {
+    "what": "    AssertionError: DataFrame.index are different",
+    "tests": [
+     "test_complete_unsorted_data_is_returned_unmodified"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: DataFrame.index are different",
+    "tests": [
+     "test_complete_unsorted_frame_is_returned_unmodified"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "pypdf-4b6ca7cb": {
+  "1": [
+   {
+    "what": "    pypdf.errors.PdfStreamError: LZW code 392 out of range with empty base at table index 265.",
+    "tests": [
+     "test_early_change_zero"
+    ],
+    "found": [
+     "test_early_change_zero"
+    ]
+   }
+  ],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pypdf-5f5074a4": {
+  "1": [
+   {
+    "what": "    pypdf.errors.PdfReadError: Invalid Elementary Object starting with b' ' @0: b'  \\n42 '",
+    "tests": [
+     "test_leading_white_space_is_skipped"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert False\n    False = isinstance(12, IndirectObject)",
+    "tests": [
+     "test_indirect_reference"
+    ],
+    "found": []
+   },
+   {
+    "what": "    pypdf.errors.PdfReadError: Invalid Elementary Object starting with b' ' @6: b'/First /Second'",
+    "tests": [
+     "test_successive_calls_read_successive_objects"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "PlasmaPy-7cbb87ab": {
+  "1": null,
+  "2": null
+ },
+ "PlasmaPy-3e9bda9b": {
+  "1": null,
+  "2": null
+ },
+ "PlasmaPy-18d1799b": {
+  "1": null,
+  "2": null
+ },
+ "darts-1988fe2b": {
+  "1": [
+   {
+    "what": "    TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'",
+    "tests": [
+     "test_args_and_kwargs_are_forwarded"
+    ],
+    "found": []
+   },
+   {
+    "what": "    KeyError: 'insample'",
+    "tests": [
+     "test_insample_is_passed_for_single_series",
+     "test_insample_is_matched_to_series_in_sequence",
+     "test_insample_is_shared_within_inner_list"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.",
+    "tests": [
+     "test_single_series_is_inverted",
+     "test_round_trip_recovers_original",
+     "test_positional_args_are_forwarded",
+     "test_sequence_returns_list_in_order[1]",
+     "test_nested_sequence_uses_parameters_of_outer_index",
+     "test_parallel_params_by_name",
+     "test_series_idx_int_selects_parameters",
+     "test_series_idx_sequence_selects_parameters",
+     "test_component_mask_keeps_unmasked_components",
+     "test_columns_restricts_inverse_transform[y]",
+     "test_columns_restricts_inverse_transform[columns1]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "darts-17a382b6": {
+  "1": [
+   {
+    "what": "    ValueError: Output size (1000,) is not compatible with broadcast dimensions of inputs (1000, 1000).",
+    "tests": [
+     "test_covariance_matrix_diagonal_entries_are_variances"
+    ],
+    "found": [
+     "test_covariance_matrix_diagonal_entries_are_variances"
+    ]
+   },
+   {
+    "what": "    ValueError: Output size (20,) is not compatible with broadcast dimensions of inputs (20, 20).",
+    "tests": [
+     "test_covariance_matrix_correlates_steps"
+    ],
+    "found": [
+     "test_covariance_matrix_correlates_steps"
+    ]
+   },
+   {
+    "what": "    ValueError: Output size (3,) is not compatible with broadcast dimensions of inputs (3, 3).",
+    "tests": [
+     "test_array_mean_with_covariance_matrix"
+    ],
+    "found": [
+     "test_array_mean_with_covariance_matrix"
+    ]
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    ValueError: Output size (1000,) is not compatible with broadcast dimensions of inputs (1000, 1000).",
+    "tests": [
+     "test_diagonal_covariance_matrix_uses_variances"
+    ],
+    "found": [
+     "test_diagonal_covariance_matrix_uses_variances"
+    ]
+   },
+   {
+    "what": "    ValueError: Output size (10,) is not compatible with broadcast dimensions of inputs (10, 10).",
+    "tests": [
+     "test_fully_correlated_covariance_matrix"
+    ],
+    "found": [
+     "test_fully_correlated_covariance_matrix"
+    ]
+   }
+  ],
+  "errors 2": {}
+ },
+ "pypdf-6aa7e18d": {
+  "1": null,
+  "2": null
+ },
+ "sbi-f1948403": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert nan == 1.0 \u00b1 0.001",
+    "tests": [
+     "test_very_negative_log_potential_of_perfect_q_gives_one"
+    ],
+    "found": [
+     "test_very_negative_log_potential_of_perfect_q_gives_one"
+    ]
+   }
+  ],
+  "errors 2": {}
+ },
+ "werkzeug-5c976d14": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "numpyro-46bc7a74": {
+  "1": [
+   {
+    "what": "    AssertionError: assert np.False_\n    np.False_ = <function all at 0x1077dc230>(array([[nan],\\n [n ... type=float32)) + where <ufunc 'absolute'> = np.abs",
+    "tests": [
+     "test_zero_density_region_is_never_sampled"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "sbi-b75165b5": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "attrs-35eb9d15": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "music21-24b0c1ef": {
+  "1": [
+   {
+    "what": "    AssertionError: assert {'mxPart': 43...98316256, ...} == {'mxPart': 43...98316256, ...}",
+    "tests": [
+     "test_none_on_fresh_parser_does_nothing"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert {'mxPart': 44...98531152, ...} == {'mxPart': 44...98531152, ...}",
+    "tests": [
+     "test_none_on_configured_parser_does_nothing"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert {'mxPart': 43...98141760, ...} == {'mxPart': 43...98141760, ...}",
+    "tests": [
+     "test_direct_call_with_none_after_building_interval_keeps_argument_type"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert {'mxPart': 45...41634880, ...} == {'mxPart': 45...41634880, ...}",
+    "tests": [
+     "test_none_on_fresh_parser_does_nothing"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert []",
+    "tests": [
+     "test_new_transposition_reaches_part_instruments[M-2--2]",
+     "test_new_transposition_reaches_part_instruments[M-6--9]",
+     "test_new_transposition_reaches_part_instruments[P5-7]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "coveragepy-c6335e1d": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "openai-python-2e6187e2": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "gammapy-e5228d85": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert not np.True_\n    np.True_ = <function any at 0x1075061b0>(array([[[ True, Tru ... ])) + where <function any at 0x1075061b0> = np.any",
+    "tests": [
+     "test_kernel_mask_follows_reco_energy_selection"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "photutils-48ed0647": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "xarray-0476ce15": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pyparsing-7f38fbed": {
+  "1": [
+   {
+    "what": "    AssertionError: assert ['a', '<', 'b'] == ['a', '<>', 'b']",
+    "tests": [
+     "test_multi_token_separator_includes_whole_matching_text"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert ['a', '<', 'b'] == ['a', '<>', 'b']",
+    "tests": [
+     "test_composite_separator_includes_all_matching_text"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "pyparsing-322dc793": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    pyparsing.exceptions.ParseException: Invalid date/time: year 0 is out of range, found 'month'  (at char 0), (line:1, col:1)",
+    "tests": [
+     "test_custom_expression_with_only_month_defaults_other_fields"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "pymc-f6fe0aae": {
+  "1": [
+   {
+    "what": "    PermissionError: [Errno 1] Operation not permitted",
+    "tests": [
+     "test_default_chains_equals_cores_when_larger_than_two"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert 55 == 5",
+    "tests": [
+     "test_keyboard_interrupt_in_callback_stops_sampling"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    PermissionError: [Errno 1] Operation not permitted",
+    "tests": [
+     "test_default_chains_follows_cores_when_larger"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "pymc-7b5c062f": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "sktime-ea1bbd6c": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "music21-e590aaf6": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "beets-c7422d19": {
+  "1": [
+   {
+    "what": "    FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/tmprqgh5o9u/pytest-of-USER/pytest-0/test_source_file_is_left_uncha0/song.wav'",
+    "tests": [
+     "test_source_file_is_left_unchanged"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/tmp27pkbhq3/pytest-of-USER/pytest-0/test_source_wav_is_left_unchan0/song.wav'",
+    "tests": [
+     "test_source_wav_is_left_unchanged"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "bambi-9475408a": {
+  "1": [
+   {
+    "what": "    assert \"Prior('Norma...140334003628)\" == \"Prior('Norma...058237290333)\"",
+    "tests": [
+     "test_priors_updates_named_term_only"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert \"Prior('Norma...511743197716)\" == \"Prior('Norma...058237290333)\"",
+    "tests": [
+     "test_common_applies_to_all_common_terms_but_not_intercept"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert \"Prior('Norma...11743197716))\" == \"Prior('Norma...85047421838))\"",
+    "tests": [
+     "test_common_does_not_change_group_specific_terms"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ACTUAL: array(1.)\n    DESIRED: array(7)",
+    "tests": [
+     "test_group_specific_applies_across_components"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AssertionError: assert {'Intercept':...igma: 2.48))'} == {'Intercept':...igma: 2.48))'}",
+    "tests": [
+     "test_priors_dict_updates_only_named_term",
+     "test_common_applies_to_common_terms_excluding_intercept"
+    ],
+    "found": []
+   },
+   {
+    "what": "    AssertionError: assert 'Normal(mu: -..., sigma: 2.8)' == 'Normal(mu: -... sigma: 3.03)'",
+    "tests": [
+     "test_priors_common_and_group_specific_keys"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ACTUAL: array(1.)\n    DESIRED: array(3)",
+    "tests": [
+     "test_group_specific_argument_affects_every_parameter"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "tox-467fb3ad": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "gammapy-311ea29e": {
+  "1": [
+   {
+    "what": "    KeyError: \"Keyword 'AXCOLS1' not found.\"",
+    "tests": [
+     "test_from_table_returns_label_map_axis",
+     "test_from_table_labels",
+     "test_from_table_nbin",
+     "test_from_table_name_round_trip",
+     "test_from_table_label_indices",
+     "test_from_table_single_label",
+     "test_from_table_axis_index[0]",
+     "test_from_table_selects_requested_axis[0-dataset-labels0]",
+     "test_from_table_selects_requested_axis[1-model-labels1]",
+     "test_from_table_does_not_modify_table"
+    ],
+    "found": []
+   },
+   {
+    "what": "    KeyError: \"Keyword 'AXCOLS2' not found.\"",
+    "tests": [
+     "test_from_table_axis_index[1]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    KeyError: \"Keyword 'AXCOLS3' not found.\"",
+    "tests": [
+     "test_from_table_axis_index[2]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "gammapy-227ba151": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "lmfit-py-6d26a15f": {
+  "1": [
+   {
+    "what": "    assert (91, 2) == (130, 2)",
+    "tests": [
+     "test_default_tol_is_1e_minus_7"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: NaN values detected in your input data or the output of your objective/model function - fitting algorithms cannot handle this! Please read https://lmfit.github.io/lmfit-py/faq.html#i-get-errors-from-nan-in-my-fit-what-can-i-do for more information.",
+    "tests": [
+     "test_fixed_parameter_is_not_varied"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    KeyError: 0",
+    "tests": [
+     "test_derivative_methods_find_quadratic_minimum[Newton-CG]",
+     "test_derivative_methods_find_quadratic_minimum[trust-ncg]",
+     "test_derivative_methods_find_quadratic_minimum[trust-exact]",
+     "test_derivative_methods_find_quadratic_minimum[trust-krylov]",
+     "test_derivative_methods_find_quadratic_minimum[dogleg]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert 40 == 60",
+    "tests": [
+     "test_default_tol_is_1e_minus_7"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert 923 == 4000 \u00b1 3",
+    "tests": [
+     "test_default_max_nfev[1-4000]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "sqlglot-a9982280": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "pyjanitor-74867436": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "starlette-a021cf82": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "nbconvert-6153a9b2": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "networkx-d95fe96a": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert 2 in NodeView(())\n    NodeView(()) = <networkx.classes.graph.Graph object at 0x10c3e5260>.nodes",
+    "tests": [
+     "test_single_terminal_is_spanned[kou]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    assert 2 in NodeView(())\n    NodeView(()) = <networkx.classes.graph.Graph object at 0x10c3e57b0>.nodes",
+    "tests": [
+     "test_single_terminal_is_spanned[mehlhorn]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "xarray-6e744ed3": {
+  "1": [
+   {
+    "what": "    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?",
+    "tests": [
+     "test_dataarray_input"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.",
+    "tests": [
+     "test_non_dimension_coordinate_by_name",
+     "test_dataarray_as_coordinate"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?",
+    "tests": [
+     "test_exact_line_is_recovered",
+     "test_noisy_line_coefficients_and_covariance",
+     "test_other_dimensions_are_fitted_independently",
+     "test_reduce_dims_pools_all_points",
+     "test_two_coordinates_follow_function_argument_order",
+     "test_skipna_drops_missing_values",
+     "test_skipna_with_reduce_dims",
+     "test_param_names_for_variadic_function",
+     "test_p0_selects_the_solution[1.5-2.0]",
+     "test_p0_selects_the_solution[-1.5--2.0]",
+     "test_p0_as_dataarray_is_broadcast",
+     "test_partial_p0",
+     "test_partial_bounds_constrain_only_named_parameter",
+     "test_bounds_as_dataarray_are_broadcast",
+     "test_kwargs_are_passed_to_curve_fit",
+     "test_errors_raise_by_default",
+     "test_errors_ignore_gives_nan",
+     "test_errors_ignore_keeps_successful_fits"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.",
+    "tests": [
+     "test_coordinate_supplied_as_dataarray",
+     "test_non_dimension_coordinate_by_name"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "mne-python-b3e8883c": {
+  "1": null,
+  "2": null
+ },
+ "mne-python-1463e9aa": {
+  "1": null,
+  "2": null
+ },
+ "sunpy-4ed2d6ad": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "virtualenv-12933bfb": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "virtualenv-f2142c31": {
+  "1": [],
+  "errors 1": {},
+  "2": [],
+  "errors 2": {}
+ },
+ "virtualenv-5110bff2": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'",
+    "tests": [
+     "test_run_skips_disabled_package[no_setuptools-pip--setuptools-]",
+     "test_run_skips_disabled_package[no_pip-setuptools--pip-]",
+     "test_run_raises_runtime_error_when_download_fails",
+     "test_run_installs_nothing_when_all_packages_disabled",
+     "test_run_raises_runtime_error_when_image_cannot_be_built",
+     "test_run_installs_each_enabled_seed_package"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "tox-a1e28163": {
+  "1": [
+   {
+    "what": "    AttributeError: 'Parsed' object has no attribute 'result_json'",
+    "tests": [
+     "test_returns_exit_code[/bin/bash]",
+     "test_returns_exit_code[/bin/zsh]",
+     "test_returns_exit_code[/usr/bin/fish]",
+     "test_shows_information_about_man_page[/bin/bash]",
+     "test_shows_information_about_man_page[/bin/zsh]",
+     "test_shows_information_about_man_page[/usr/bin/fish]",
+     "test_only_shows_instructions_without_installing[/bin/bash]",
+     "test_only_shows_instructions_without_installing[/bin/zsh]",
+     "test_only_shows_instructions_without_installing[/usr/bin/fish]",
+     "test_repeated_calls_give_same_exit_code[/bin/bash]",
+     "test_repeated_calls_give_same_exit_code[/bin/zsh]",
+     "test_repeated_calls_give_same_exit_code[/usr/bin/fish]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    AttributeError: 'Parsed' object has no attribute 'result_json'",
+    "tests": [
+     "test_returns_integer_exit_code[/bin/bash]",
+     "test_returns_integer_exit_code[/bin/zsh]",
+     "test_returns_integer_exit_code[/usr/bin/fish]",
+     "test_shows_information_about_man_page[/bin/bash]",
+     "test_shows_information_about_man_page[/bin/zsh]",
+     "test_shows_information_about_man_page[/usr/bin/fish]",
+     "test_exit_code_is_repeatable[/bin/bash]",
+     "test_exit_code_is_repeatable[/bin/zsh]",
+     "test_exit_code_is_repeatable[/usr/bin/fish]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ }
+}

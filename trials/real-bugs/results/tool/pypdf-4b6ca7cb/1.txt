@@ -1,0 +1,12 @@
+46 agree, 1 disagree (tests saved in SCRATCH/run/tool/pypdf-4b6ca7cb/1.py)
+checked: SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py
+
+  test_early_change_zero
+    pypdf.errors.PdfStreamError: LZW code 392 out of range with empty base at table index 265.
+
+The author thinks this is stated wrongly. Check it first:
+  - `data` is documented as "bytes or str", I would expect only bytes, because the signature says `data: bytes` and LZW input is binary.
+
+The author said this is not settled by what it was given:
+  - Predictor handling: should `decode` undo a /Predictor (with /Columns, /Colors, /BitsPerComponent) given in decode_parms, or return the raw LZW output?
+  - "Unsupported parameters" are not listed: which keys or values of decode_parms does `decode` support?

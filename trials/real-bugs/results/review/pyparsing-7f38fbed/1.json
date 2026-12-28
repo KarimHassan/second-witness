@@ -1,0 +1,32 @@
+{
+ "found": [
+  {
+   "where": "for t, s, e in self.scan_string(instring, max_matches=maxsplit):",
+   "input": "list(Literal(\",\").split(\"a\\tb,c\"))",
+   "now": "Returns ['a\\tb,c', '']. The offsets come from the tab-expanded string (comma at index 9) but are used to slice the original string.",
+   "should": "Return ['a\\tb', 'c'].",
+   "why": "scan_string calls expandtabs() unless keepTabs is set, so any tab before a separator silently produces wrong pieces."
+  },
+  {
+   "where": "yield t[0]",
+   "input": "list(Suppress(\",\").split(\"a,b\", include_separators=True)); also list((Literal(\"-\") + \">\").split(\"a->b\", include_separators=True))",
+   "now": "The first call raises IndexError. The second returns ['a', '-', 'b'], losing '>'. A parse action that changes the token also changes the reported separator.",
+   "should": "Yield the matched separator text: ['a', ',', 'b'] and ['a', '->', 'b'].",
+   "why": "The docstring says the separating matching text is included, but t[0] is only the first parsed token and may not exist."
+  },
+  {
+   "where": "for t, s, e in self.scan_string(instring, max_matches=maxsplit):",
+   "input": "list(Literal(\" - \").leave_whitespace().split(\"a - b\"))",
+   "now": "Returns ['a - b']. The scanner skips the leading space before trying the match, so the separator never matches.",
+   "should": "Return ['a', 'b'].",
+   "why": "split leaves scan_string's always_skip_whitespace=True in effect, which overrides the separator's leave_whitespace() setting."
+  }
+ ],
+ "text": "I found three bugs in `ParserElement.split` (`pyparsing/core.py:1599`), some of which come from how it calls `scan_string`. I traced these by reading the code; I couldn't run anything here.\n\n1. **Tabs corrupt the output.** `scan_string` expands tabs unless `keepTabs` is set, so the match offsets refer to the expanded string. `split` then uses them to slice the original string. `transform_string` avoids this by forcing `keepTabs = True`.\n2. **`include_separators=True` doesn't return the matched text.** It yields `t[0]`, the first result token. This raises `IndexError` for suppressed separators and returns the wrong text for multi-token or parse-action-modified ones. Yielding `instring[s:e]` fixes it, once the tab offsets are also fixed.\n3. **Separators with `leave_whitespace()` that start with whitespace are never found.** `scan_string` skips the leading whitespace by default before trying the match. `search_string` turns this off with `always_skip_whitespace=False`, but `split` doesn't.\n\n```json\n[\n  {\n    \"where\": \"for t, s, e in self.scan_string(instring, max_matches=maxsplit):\",\n    \"input\": \"list(Literal(\\\",\\\").split(\\\"a\\\\tb,c\\\"))\",\n    \"now\": \"Returns ['a\\\\tb,c', '']. The offsets come from the tab-expanded string (comma at index 9) but are used to slice the original string.\",\n    \"should\": \"Return ['a\\\\tb', 'c'].\",\n    \"why\": \"scan_string calls expandtabs() unless keepTabs is set, so any tab before a separator silently produces wrong pieces.\"\n  },\n  {\n    \"where\": \"yield t[0]\",\n    \"input\": \"list(Suppress(\\\",\\\").split(\\\"a,b\\\", include_separators=True)); also list((Literal(\\\"-\\\") + \\\">\\\").split(\\\"a->b\\\", include_separators=True))\",\n    \"now\": \"The first call raises IndexError. The second returns ['a', '-', 'b'], losing '>'. A parse action that changes the token also changes the reported separator.\",\n    \"should\": \"Yield the matched separator text: ['a', ',', 'b'] and ['a', '->', 'b'].\",\n    \"why\": \"The docstring says the separating matching text is included, but t[0] is only the first parsed token and may not exist.\"\n  },\n  {\n    \"where\": \"for t, s, e in self.scan_string(instring, max_matches=maxsplit):\",\n    \"input\": \"list(Literal(\\\" - \\\").leave_whitespace().split(\\\"a - b\\\"))\",\n    \"now\": \"Returns ['a - b']. The scanner skips the leading space before trying the match, so the separator never matches.\",\n    \"should\": \"Return ['a', 'b'].\",\n    \"why\": \"split leaves scan_string's always_skip_whitespace=True in effect, which overrides the separator's leave_whitespace() setting.\"\n  }\n]\n```",
+ "cost": 0.08656470000000001,
+ "looked": [
+  "{'pattern': 'def split\\\\b|def scan_string|def _trim_traceback|def transform_string', 'path': 'pyparsing/core.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py', 'offset': 1370, 'limit': 280}",
+  "{'pattern': 'def leave_whitespace|def preParse|def _skipIgnorables|always_skip_whitespace|class White\\\\b|class LineStart', 'path': 'pyparsing', 'output_mode': 'content', '-A': 30}"
+ ]
+}

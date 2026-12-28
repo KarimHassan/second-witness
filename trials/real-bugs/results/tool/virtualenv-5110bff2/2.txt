@@ -1,0 +1,22 @@
+0 agree, 6 disagree (tests saved in SCRATCH/run/tool/virtualenv-5110bff2/2.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/via_app_data.py
+
+  test_run_skips_disabled_package[no_setuptools-pip--setuptools-]
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+  test_run_skips_disabled_package[no_pip-setuptools--pip-]
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+  test_run_raises_runtime_error_when_download_fails
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+  test_run_installs_nothing_when_all_packages_disabled
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+  test_run_raises_runtime_error_when_image_cannot_be_built
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+  test_run_installs_each_enabled_seed_package
+    AttributeError: 'VirtualEnvOptions' object has no attribute 'env'
+
+The author named nothing that looks wrong or is left open.

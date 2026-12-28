@@ -1,0 +1,6 @@
+20 agree, 0 disagree (tests saved in SCRATCH/run/tool/werkzeug-5c976d14/2.py)
+checked: SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug/sansio/request.py
+
+The author said this is not settled by what it was given:
+  - a literal "+" in the query string (e.g. "q=a+b") could be a space (form encoding) or a plus sign (plain URI decoding); which should args return?
+  - a parameter with no value (e.g. "flag" or "flag=" in "a=1&flag") could be kept as "" or dropped; which should args do?

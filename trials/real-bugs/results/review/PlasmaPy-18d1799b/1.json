@@ -1,0 +1,73 @@
+{
+ "found": [
+  {
+   "where": "d_type = [bool(hasattr(var, \"__len__\")) for var in variables]",
+   "input": "temp_ratio(r_0=0.1*u.au, r_n=1*u.au, n_1=300*u.cm**-3, n_2=12*u.cm**-3, v_1=450*u.km/u.s, T_1=1.5e5*u.K, T_2=2.5e6*u.K)",
+   "now": "Scalar Quantities have a __len__ attribute, so the array branch runs. len() raises TypeError, which is re-raised as ValueError 'Argument(s) are of unequal lengths'. Mixing scalar and array inputs fails the same way.",
+   "should": "Return a single float for scalar inputs (e.g. test with np.isscalar or .isscalar, and broadcast mixed inputs).",
+   "why": "The most basic use of the function, a single parcel of plasma, always fails."
+  },
+  {
+   "where": "n_1 = n_1_0 * (r / r_n) ** density",
+   "input": "r_0=0.1 au, r_n=1 au with n_1, v_1, T_1 measured at r_0",
+   "now": "n_1, v_1 (velocity_scale) and T_1 (temperature_scale) are scaled as (r/r_n)**k. At r=r_0 the density is about 63 times the input, and the input values are only reached at r_n.",
+   "should": "Scale as (r / r_0)**k for all three, so the inputs apply at the starting position.",
+   "why": "r_0 is documented as the starting position of the plasma, so the whole integration uses the wrong density, speed and temperature profiles."
+  },
+  {
+   "where": "eta = n_2 / n_1",
+   "input": "Any run with r_n != r_0, e.g. 0.1 au to 1 au",
+   "now": "n_1 changes with radius as r**-1.8 while n_2 stays at its input value, so n_2/n_1 changes by about a factor of 63. The same unscaled n_2 is passed to the Coulomb logarithm.",
+   "should": "Scale n_2 with the same radial law as n_1, keeping the abundance ratio constant.",
+   "why": "Both species expand together, and an abundance ratio that drifts with distance corrupts both (1 + eta*theta) and the logarithm."
+  },
+  {
+   "where": "return 9 + np.log(B * a * b * c)",
+   "input": "Protons and alphas with theta = 2 and any T_1, n_1",
+   "now": "ln \u039b = 9 + ln[B (T1^3/n1)^0.5 * Z1 Z2 (\u03bc1+\u03bc2)/(\u03b8+\u03bc2/\u03bc1) * (n2 Z2^2/(n1 Z1^2) + \u03b8)^0.5].",
+   "should": "From the NRL mixed ion-ion formula: 9 + ln[B (T1^3/n1)^0.5 * (\u03b8+\u03bc2/\u03bc1)/(Z1 Z2 (\u03bc1+\u03bc2)) * (\u03b8/(n2 Z2^2/(n1 Z1^2) + \u03b8))^0.5], up to the \u03bc1 factor, which is 1 for protons.",
+   "why": "The last two factors are inverted and the sqrt(\u03b8) is missing, so the collision rate is wrong. The docstring equation repeats the error although it cites NRL."
+  },
+  {
+   "where": "c = np.sqrt((n_2 * z_2**2 / n_1 * z_1**2) + theta)",
+   "input": "ions=('He-4++', 'p+'), or any primary ion with charge number above 1",
+   "now": "Evaluates (n_2 Z_2^2 / n_1) * Z_1^2.",
+   "should": "(n_2 * z_2**2) / (n_1 * z_1**2)",
+   "why": "Operator precedence makes Z_1^2 multiply where the documented formula divides, an error of Z_1^4 in that term."
+  },
+  {
+   "where": "all(len(variables[0]) == len(z) for z in variables[1:])",
+   "input": "r_0 and r_n of length 2 while n_1, n_2, v_1, T_1, T_2 have length 3",
+   "now": "The boolean result is discarded. The loop runs over len(r_0) and silently returns 2 results, ignoring the extra data.",
+   "should": "Raise ValueError for unequal lengths.",
+   "why": "An error is raised only when a later array happens to be shorter than r_0, so otherwise mismatched data passes unnoticed."
+  },
+  {
+   "where": ") / (np.sqrt((mu_2 / mu_1) + theta) ** 3)",
+   "input": "ions=('He-4++', 'O-16 6+')",
+   "now": "The rate uses sqrt(\u03bc1 \u03bc2)/(\u03bc2/\u03bc1+\u03b8)^1.5, which is 8 times too large when \u03bc1 = 4.",
+   "should": "Include the factor \u03bc1**-1.5, i.e. use sqrt(\u03bc1 \u03bc2)/(\u03bc2 + \u03bc1 \u03b8)^1.5 with A, which is normalised to the proton mass.",
+   "why": "The formula is only correct for a proton primary, but any pair of ions is accepted."
+  },
+  {
+   "where": "d_r = (r_n - r_0) / n_step",
+   "input": "n_step=0 or n_step=-10 with array inputs",
+   "now": "The loop does not run and the initial T_2/T_1 is returned as the prediction, with at most a divide-by-zero warning for 0.",
+   "should": "Raise ValueError, since n_step is documented as 'Must be positive'.",
+   "why": "An invalid step count silently gives a result that ignores all collisions."
+  }
+ ],
+ "text": "I found 7 bugs. The most serious is that all-scalar inputs raise instead of returning a result, followed by the radial scaling being anchored at the wrong distance. I couldn't run any code, so these come from reading the source. Bug 1 also relies on how `astropy` behaves, which I couldn't check in its installed source.\n\n1. **Scalar inputs raise `ValueError`.** Every `astropy` `Quantity`, scalar or not, has a `__len__` attribute, so the scalar branch is never taken. `len()` then raises `TypeError`, which is reported as \"unequal lengths\".\n2. **Scaling is anchored at `r_n` instead of `r_0`.** The inputs describe the plasma at `r_0`, but the code applies them unchanged at `r_n`.\n3. **`n_2` is never scaled radially.** The ratio `n_2/n_1` therefore drifts by orders of magnitude along the path.\n4. **Coulomb logarithm has the wrong form.** It doesn't match the NRL mixed ion\u2013ion formula that the docstring cites. The docstring's own equation has the same error. This comes from my own derivation from the NRL expression, so check it against the formulary.\n5. **Operator precedence in the logarithm.** `Z_1\u00b2` multiplies where it should divide.\n6. **Mismatched array lengths can be silently truncated.** The result of the length check is thrown away.\n7. **Missing factor for a primary ion other than a proton.** The rate lacks `\u03bc_1^(-3/2)`.\n8. **Non-positive `n_step` is accepted.** The input ratio comes back as if it were a prediction.\n\nThat makes 8 items in total, not the 7 I said at the top.\n\n```json\n[\n{\"where\": \"d_type = [bool(hasattr(var, \\\"__len__\\\")) for var in variables]\", \"input\": \"temp_ratio(r_0=0.1*u.au, r_n=1*u.au, n_1=300*u.cm**-3, n_2=12*u.cm**-3, v_1=450*u.km/u.s, T_1=1.5e5*u.K, T_2=2.5e6*u.K)\", \"now\": \"Scalar Quantities have a __len__ attribute, so the array branch runs. len() raises TypeError, which is re-raised as ValueError 'Argument(s) are of unequal lengths'. Mixing scalar and array inputs fails the same way.\", \"should\": \"Return a single float for scalar inputs (e.g. test with np.isscalar or .isscalar, and broadcast mixed inputs).\", \"why\": \"The most basic use of the function, a single parcel of plasma, always fails.\"},\n{\"where\": \"n_1 = n_1_0 * (r / r_n) ** density\", \"input\": \"r_0=0.1 au, r_n=1 au with n_1, v_1, T_1 measured at r_0\", \"now\": \"n_1, v_1 (velocity_scale) and T_1 (temperature_scale) are scaled as (r/r_n)**k. At r=r_0 the density is about 63 times the input, and the input values are only reached at r_n.\", \"should\": \"Scale as (r / r_0)**k for all three, so the inputs apply at the starting position.\", \"why\": \"r_0 is documented as the starting position of the plasma, so the whole integration uses the wrong density, speed and temperature profiles.\"},\n{\"where\": \"eta = n_2 / n_1\", \"input\": \"Any run with r_n != r_0, e.g. 0.1 au to 1 au\", \"now\": \"n_1 changes with radius as r**-1.8 while n_2 stays at its input value, so n_2/n_1 changes by about a factor of 63. The same unscaled n_2 is passed to the Coulomb logarithm.\", \"should\": \"Scale n_2 with the same radial law as n_1, keeping the abundance ratio constant.\", \"why\": \"Both species expand together, and an abundance ratio that drifts with distance corrupts both (1 + eta*theta) and the logarithm.\"},\n{\"where\": \"return 9 + np.log(B * a * b * c)\", \"input\": \"Protons and alphas with theta = 2 and any T_1, n_1\", \"now\": \"ln \u039b = 9 + ln[B (T1^3/n1)^0.5 * Z1 Z2 (\u03bc1+\u03bc2)/(\u03b8+\u03bc2/\u03bc1) * (n2 Z2^2/(n1 Z1^2) + \u03b8)^0.5].\", \"should\": \"From the NRL mixed ion-ion formula: 9 + ln[B (T1^3/n1)^0.5 * (\u03b8+\u03bc2/\u03bc1)/(Z1 Z2 (\u03bc1+\u03bc2)) * (\u03b8/(n2 Z2^2/(n1 Z1^2) + \u03b8))^0.5], up to the \u03bc1 factor, which is 1 for protons.\", \"why\": \"The last two factors are inverted and the sqrt(\u03b8) is missing, so the collision rate is wrong. The docstring equation repeats the error although it cites NRL.\"},\n{\"where\": \"c = np.sqrt((n_2 * z_2**2 / n_1 * z_1**2) + theta)\", \"input\": \"ions=('He-4++', 'p+'), or any primary ion with charge number above 1\", \"now\": \"Evaluates (n_2 Z_2^2 / n_1) * Z_1^2.\", \"should\": \"(n_2 * z_2**2) / (n_1 * z_1**2)\", \"why\": \"Operator precedence makes Z_1^2 multiply where the documented formula divides, an error of Z_1^4 in that term.\"},\n{\"where\": \"all(len(variables[0]) == len(z) for z in variables[1:])\", \"input\": \"r_0 and r_n of length 2 while n_1, n_2, v_1, T_1, T_2 have length 3\", \"now\": \"The boolean result is discarded. The loop runs over len(r_0) and silently returns 2 results, ignoring the extra data.\", \"should\": \"Raise ValueError for unequal lengths.\", \"why\": \"An error is raised only when a later array happens to be shorter than r_0, so otherwise mismatched data passes unnoticed.\"},\n{\"where\": \") / (np.sqrt((mu_2 / mu_1) + theta) ** 3)\", \"input\": \"ions=('He-4++', 'O-16 6+')\", \"now\": \"The rate uses sqrt(\u03bc1 \u03bc2)/(\u03bc2/\u03bc1+\u03b8)^1.5, which is 8 times too large when \u03bc1 = 4.\", \"should\": \"Include the factor \u03bc1**-1.5, i.e. use sqrt(\u03bc1 \u03bc2)/(\u03bc2 + \u03bc1 \u03b8)^1.5 with A, which is normalised to the proton mass.\", \"why\": \"The formula is only correct for a proton primary, but any pair of ions is accepted.\"},\n{\"where\": \"d_r = (r_n - r_0) / n_step\", \"input\": \"n_step=0 or n_step=-10 with array inputs\", \"now\": \"The loop does not run and the initial T_2/T_1 is returned as the prediction, with at most a divide-by-zero warning for 0.\", \"should\": \"Raise ValueError, since n_step is documented as 'Must be positive'.\", \"why\": \"An invalid step count silently gives a result that ignores all collisions.\"}\n]\n```",
+ "cost": 0.2229059,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/18d1799b20-before/src/plasmapy/formulary/collisions/helio/collisional_analysis.py'}",
+  "{'pattern': 'temp_ratio|collisional_analysis', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/18d1799b20-before/tests/formulary/collisions/helio/test_collisional_analysis.py'}",
+  "{'pattern': 'src/plasmapy/utils/decorators/validators.py'}",
+  "{'pattern': 'def mass_number|def is_category|def charge_number', 'path': 'src/plasmapy/particles', 'output_mode': 'content', '-A': 40}",
+  "{'pattern': 'def is_category', 'path': 'src/plasmapy/particles/particle_collections.py', 'output_mode': 'content', '-A': 75}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/18d1799b20-before/src/plasmapy/utils/decorators/validators.py'}",
+  "{'pattern': 'maruca|johnson:2023a|hellinger:2011', 'path': 'docs', 'output_mode': 'content', '-A': 10, 'glob': '*.bib'}",
+  "{'pattern': 'def __len__', 'path': 'SCRATCH/repos/PlasmaPy__PlasmaPy', 'glob': '**/astropy/units/quantity.py', 'output_mode': 'content', '-A': 8}"
+ ]
+}

@@ -1,0 +1,9 @@
+7 agree, 0 disagree (tests saved in SCRATCH/run/tool/openai-python-2e6187e2/2.py)
+checked: SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/lib/responses_tool_runner.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the docs for the synchronous `iterate` mention `aclose/aclosing`, but it returns a plain `Generator`, which has only `close` and works with `contextlib.closing`; the async names presumably belong to an async counterpart.
+
+The author said this is not settled by what it was given:
+  - `max_steps` has no stated unit or limit behaviour; does it count model requests or tool-execution rounds, and does reaching it raise or just end the generator?
+  - `supply_outputs` replaces the supplied-result set; on advancing, are calls with no supplied result executed locally or left unanswered?

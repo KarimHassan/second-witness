@@ -1,0 +1,9 @@
+16 agree, 1 disagree (tests saved in SCRATCH/run/tool/sympy-0e98924a/2.py)
+checked: SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/polynomialring.py
+
+  test_integer_fraction_field_into_rational_ring
+    assert False
+    False = of_type(None) + where of_type = QQ[x].of_type
+
+The author thinks this is stated wrongly. Check it first:
+  - from_ComplexField is documented as converting an mpmath `mpf`, I would expect `mpc`, since `mpf` is the real type already named for from_RealField.

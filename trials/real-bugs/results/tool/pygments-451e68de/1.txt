@@ -1,0 +1,15 @@
+39 agree, 1 disagree (tests saved in SCRATCH/run/tool/pygments-451e68de/1.py)
+checked: SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatters/html.py
+
+  test_subclass_wrap_is_used_by_format
+    assert '<div class="...code></div>\n' == '<code>a\n<br>b\n<br></code>'
+
+The author thinks this is stated wrongly. Check it first:
+  - the subclass example defines `wrap(self, source, *, include_div)`, but the class outline gives `wrap(self, source)`; one signature is stale, and an override copied from the wrong one could fail when called.
+  - the HTML example uses token classes `Ke` and `NaFu`, while the CSS examples use `.kw` and `.cm`; I would expect one short-name scheme matching the classes actually emitted, or the CSS would not style the HTML.
+  - the table example shows `title="click to toggle"` and an `onclick` handler on the line-number cell, but no option or text describes them; I would expect a plain `<td class="linenos">`.
+  - `nobackground` refers to a `get_syntax_defs` method; I would expect `get_style_defs`, since no method of the former name is listed.
+
+The author said this is not settled by what it was given:
+  - with `linenostart` other than 1, do `linenostep` and `linenospecial` pick numbers divisible by n, or every nth line counted from the first line?
+  - do the `lineanchors` and `linespans` numbers follow `linenostart`, or always the input line as `hl_lines` does?

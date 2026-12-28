@@ -1,0 +1,12 @@
+21 agree, 1 disagree (tests saved in SCRATCH/run2/tool/mne-python-b3e8883c/2.py)
+checked: SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/multitaper.py
+
+  test_average_none_without_segmentation_adds_segment_axis
+    assert 2 == 3
+
+The author thinks this is stated wrongly. Check it first:
+  - `average` "Must be None when output='complex'" but defaults to 'mean', so I would expect the docs to say complex output overrides or ignores the default, since `output='complex'` alone would otherwise be invalid.
+
+The author said this is not settled by what it was given:
+  - the default bandwidth with `n_per_seg` set could be 8 * sfreq / n_times or 8 * sfreq / n_per_seg; which length is meant?
+  - the absolute PSD scaling is not defined; is the spectrum one-sided with power doubled, and if so are the DC and Nyquist bins excluded from doubling?

@@ -1,0 +1,8 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/numpyro-c8fd7373/2.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/c8fd7373ef-before/numpyro/contrib/tfp/mcmc.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `model` is described as containing "Pyro" primitives, I would expect "NumPyro" primitives, because the link given is numpyro.primitives.
+
+The author said this is not settled by what it was given:
+  - `sample` takes model_args and model_kwargs that may differ from those given to `init`; should the next step target the posterior for the new arguments or the original ones?

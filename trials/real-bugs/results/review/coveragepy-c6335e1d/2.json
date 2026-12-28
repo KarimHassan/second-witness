@@ -1,0 +1,53 @@
+{
+ "found": [
+  {
+   "where": "elif self.else_re.match(line):",
+   "input": "Source `a = 1\\nif a:\\n    b = 1\\nelse:  # pragma: no cover\\n    b = 2\\n`, run and then annotated. An `else:` inside an excluded function or block behaves the same way.",
+   "now": "The excluded `else:` line is written as `> `, or `! ` if the next statement after the excluded clause is missing.",
+   "should": "It should be written as `- `.",
+   "why": "The else branch is tested before `lineno in excluded`, although the parser does put this line in `excluded`. The documentation says excluded lines use `-`."
+  },
+  {
+   "where": "elif lineno in excluded:",
+   "input": "Source `a = 1\\nif a == 99:  # pragma: no cover\\n    b = (1,\\n         2)\\n`",
+   "now": "Lines 2 and 3 get `- `, but line 4 gets `> `, inherited from line 1. After an unexecuted statement it would get `! `.",
+   "should": "Every line of an excluded multi-line statement should get `- `.",
+   "why": "`analysis.excluded` usually holds only the first line of a multi-line statement. The `covered` flag is carried over from an unrelated earlier statement."
+  },
+  {
+   "where": "for lineno, line in enumerate(source.splitlines(True), start=1):",
+   "input": "A .py file with a literal U+2028 (or U+0085, \\x0b, \\x1c) inside a comment or string on line 1, followed by a mix of executed and missed statements.",
+   "now": "That line is split in two, with a marker inserted in the middle of it. Every later line number is off by one, so `>`, `!` and `-` land on the wrong lines.",
+   "should": "Lines should be split only where Python splits them (on `\\n`), so the numbers match the analysis.",
+   "why": "`str.splitlines` treats more characters as line breaks than the tokenizer and compiler that produced the statement numbers."
+  },
+  {
+   "where": "covered = j >= len(missing) or missing[j] > lineno",
+   "input": "`try:\\n    x = 1\\nexcept ValueError:\\n    x = 2\\nfinally:\\n    x = 3\\n`, run with no exception.",
+   "now": "`finally:` is written as `! `, inherited from the unexecuted `x = 2`, although its body ran.",
+   "should": "`finally:` should not be marked as missed when its block executed. It should reflect the following statement, as `else:` does.",
+   "why": "`finally:` is not in `statements`, so it keeps the previous `covered` value and reports executed code as not executed."
+  },
+  {
+   "where": "dest_file = fr.filename",
+   "input": "`coverage annotate` with no `-d`, where a measured module was imported from a zip file (for example `lib.zip/mod.py`).",
+   "now": "`open(\"lib.zip/mod.py,cover\", \"w\")` raises NotADirectoryError (an OSError subclass, platform dependent), which aborts the whole report.",
+   "should": "The file should be skipped with a warning or clear error, or written somewhere valid, and the other files should still be annotated.",
+   "why": "`PythonFileReporter` explicitly supports reading source from zip files, but this path assumes the source sits in a real, writable directory."
+  }
+ ],
+ "text": "I found five bugs in `annotate_file`. I traced them through the code and the parser but didn't run anything.\n\n1. **Excluded `else:` lines are never marked `-`.** The `else_re` branch (`coverage/annotate.py:104`) runs before the `excluded` check. It marks the line `>` or `!` based on whatever statement comes next.\n2. **Continuation lines of excluded statements are not marked `-`.** The parser usually records only the first line of an excluded multi-line statement. The other lines take the status of the last non-excluded statement.\n3. **Some characters shift every later marker.** `str.splitlines` breaks on U+2028, U+0085, `\\x0b`, `\\x1c` and similar, but Python's parser doesn't. The marker also gets inserted in the middle of the source line.\n4. **`finally:` can be marked `!` although its block ran.** It isn't a statement, so it takes the status of the line above, often an `except` body that didn't run.\n5. **Zip-imported modules crash `annotate` without `-d`.** The source can be read from the zip, but the output path is inside the archive and can't be opened. This is the least important of the five.\n\n```json\n[\n  {\n    \"where\": \"elif self.else_re.match(line):\",\n    \"input\": \"Source `a = 1\\\\nif a:\\\\n    b = 1\\\\nelse:  # pragma: no cover\\\\n    b = 2\\\\n`, run and then annotated. An `else:` inside an excluded function or block behaves the same way.\",\n    \"now\": \"The excluded `else:` line is written as `> `, or `! ` if the next statement after the excluded clause is missing.\",\n    \"should\": \"It should be written as `- `.\",\n    \"why\": \"The else branch is tested before `lineno in excluded`, although the parser does put this line in `excluded`. The documentation says excluded lines use `-`.\"\n  },\n  {\n    \"where\": \"elif lineno in excluded:\",\n    \"input\": \"Source `a = 1\\\\nif a == 99:  # pragma: no cover\\\\n    b = (1,\\\\n         2)\\\\n`\",\n    \"now\": \"Lines 2 and 3 get `- `, but line 4 gets `> `, inherited from line 1. After an unexecuted statement it would get `! `.\",\n    \"should\": \"Every line of an excluded multi-line statement should get `- `.\",\n    \"why\": \"`analysis.excluded` usually holds only the first line of a multi-line statement. The `covered` flag is carried over from an unrelated earlier statement.\"\n  },\n  {\n    \"where\": \"for lineno, line in enumerate(source.splitlines(True), start=1):\",\n    \"input\": \"A .py file with a literal U+2028 (or U+0085, \\\\x0b, \\\\x1c) inside a comment or string on line 1, followed by a mix of executed and missed statements.\",\n    \"now\": \"That line is split in two, with a marker inserted in the middle of it. Every later line number is off by one, so `>`, `!` and `-` land on the wrong lines.\",\n    \"should\": \"Lines should be split only where Python splits them (on `\\\\n`), so the numbers match the analysis.\",\n    \"why\": \"`str.splitlines` treats more characters as line breaks than the tokenizer and compiler that produced the statement numbers.\"\n  },\n  {\n    \"where\": \"covered = j >= len(missing) or missing[j] > lineno\",\n    \"input\": \"`try:\\\\n    x = 1\\\\nexcept ValueError:\\\\n    x = 2\\\\nfinally:\\\\n    x = 3\\\\n`, run with no exception.\",\n    \"now\": \"`finally:` is written as `! `, inherited from the unexecuted `x = 2`, although its body ran.\",\n    \"should\": \"`finally:` should not be marked as missed when its block executed. It should reflect the following statement, as `else:` does.\",\n    \"why\": \"`finally:` is not in `statements`, so it keeps the previous `covered` value and reports executed code as not executed.\"\n  },\n  {\n    \"where\": \"dest_file = fr.filename\",\n    \"input\": \"`coverage annotate` with no `-d`, where a measured module was imported from a zip file (for example `lib.zip/mod.py`).\",\n    \"now\": \"`open(\\\"lib.zip/mod.py,cover\\\", \\\"w\\\")` raises NotADirectoryError (an OSError subclass, platform dependent), which aborts the whole report.\",\n    \"should\": \"The file should be skipped with a warning or clear error, or written somewhere valid, and the other files should still be annotated.\",\n    \"why\": \"`PythonFileReporter` explicitly supports reading source from zip files, but this path assumes the source sits in a real, writable directory.\"\n  }\n]\n```",
+ "cost": 0.1772706,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/annotate.py'}",
+  "{'pattern': 'flat_rootname|def relative_filename|def source\\\\b|def source\\\\(|annotate', 'glob': '**/*.{py,rst}', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/results.py', 'limit': 180}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/python.py'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/files.py', 'offset': 40, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/doc/commands/cmd_annotate.rst'}",
+  "{'pattern': 'def (lines|excluded_lines|translate_lines|_parse_raw|parse_source|_raw_parse|first_lines|_multiline|first_line)\\\\b|_multiline|splitlines|expandtabs|replace\\\\(\"\\\\\\\\f|\\\\\\\\x0c', 'path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/parser.py', 'limit': 320}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/plugin.py', 'offset': 400, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/report_core.py'}"
+ ]
+}

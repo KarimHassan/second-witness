@@ -1,0 +1,9 @@
+11 agree, 0 disagree (tests saved in SCRATCH/run/tool/pymc-7b5c062f/2.py)
+checked: SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model_graph.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the Returns section states a dict mapping plate labels to sets of strings, I would expect a list of Plate objects holding DimInfo and NodeInfo, because the signature says list[Plate].
+
+The author said this is not settled by what it was given:
+  - "groups by shape" suggests equal lengths merge, while DimInfo also carries names; should different dims of the same length (e.g. city=3 and fruit=3) share one plate?
+  - var_names has no description; should get_plates(var_names=[child]) also include the child's ancestors or descendants?

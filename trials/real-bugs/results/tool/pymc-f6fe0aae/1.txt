@@ -1,0 +1,17 @@
+22 agree, 2 disagree (tests saved in SCRATCH/run/tool/pymc-f6fe0aae/1.py)
+checked: SCRATCH/repos/pymc-devs__pymc/w/f6fe0aae39-before/pymc/sampling/mcmc.py
+
+  test_default_chains_equals_cores_when_larger_than_two
+    PermissionError: [Errno 1] Operation not permitted
+
+  test_keyboard_interrupt_in_callback_stops_sampling
+    assert 55 == 5
+
+1 were skipped, so they say nothing: test_zarr_trace_receives_the_samples
+
+The author thinks this is stated wrongly. Check it first:
+  - `return_inferencedata` is said to select either InferenceData (True) or MultiTrace (False), but I would expect it to mention the ZarrTrace exception, because the Returns section says a ZarrTrace can be returned.
+  - `jitter_max_retries` is described as creating an initial "matrix" with uniform jitter that yields a finite probability, but I would expect initial "point", because a probability is evaluated at parameter values.
+
+The author said this is not settled by what it was given:
+  - With a ZarrTrace passed as `trace` and the default `return_inferencedata=True`, should `sample` return the ZarrTrace or an InferenceData/DataTree?

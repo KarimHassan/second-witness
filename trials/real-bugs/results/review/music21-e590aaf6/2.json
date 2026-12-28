@@ -1,0 +1,19 @@
+{
+ "found": [],
+ "text": "I found no bugs in `MeasureParser.xmlForward` that I would raise in a code review. I checked this by reading the code only; I didn't run anything.\n\nWhat I traced:\n- **Offset:** a missing or empty `<duration>` is ignored. Otherwise the duration is divided by the current `divisions` and added through `opFrac`, so tuplet fractions stay exact.\n- **Finale hidden rests:** the rest is inserted at the offset before the move. It takes its staff from `<staff>`, and its voice from `<voice>` or else the last voice seen.\n- **Trailing rest cleanup:** `xmlToNote` clears `lastForwardTagCreatedByFinale`, so `removeFinaleIncorrectEndingForwardRest` only removes a forward that no later note followed. It also skips measures with multiple voices, as its documentation says.\n\nOne limit sits outside this method. `parse` doesn't count forward-created rests in `restAndNoteCount`, while `xmlMeasureToMeasure` takes the first `Rest` in the measure as the full-measure rest. In an unusual Finale measure with one real rest preceded by a hidden one, it could therefore pick the hidden rest. I couldn't point to a realistic input that gives a wrong result, so I haven't listed it.\n\n[]",
+ "cost": 0.22642570000000004,
+ "looked": [
+  "{'pattern': 'def xmlForward|xmlForward|def xmlBackup|class MeasureParser|def parseMeasureElements|def __init__\\\\(|def parse\\\\(self|offsetMeasureNote|endedWithForwardTag|lastForwardTag|useVoices|fullMeasureRest', 'path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 2357, 'limit': 560}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 1780, 'limit': 290}",
+  "{'pattern': 'forward|Forward', 'path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml', 'glob': '*.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 5040, 'limit': 70}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 6555, 'limit': 70}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 765, 'limit': 40}",
+  "{'pattern': 'applyFinaleWorkarounds|def strippedText|self\\\\.divisions =|lastDivisions', 'path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'output_mode': 'content', '-A': 6}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/test_xmlToM21.py', 'offset': 1470, 'limit': 90}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 5108, 'limit': 25}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 1340, 'limit': 20}",
+  "{'pattern': 'def adjustTimeAttributesFromMeasure', 'path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'output_mode': 'content', '-A': 90}"
+ ]
+}

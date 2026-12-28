@@ -1,0 +1,47 @@
+{
+ "found": [
+  {
+   "where": "self._validate = False",
+   "input": "d = Downloader(dir); d.get_file('my_local_file.txt')  # exists locally, not in the repo; then d.get_file('data.txt') where the local data.txt is corrupted or outdated",
+   "now": "The first call sets _validate to False on the instance, so the second call returns the bad local data.txt without verification or re-download.",
+   "should": "Skip validation only for the file that is not in the repository; later calls should still be validated.",
+   "why": "validate=True promises that local files not matching the repository are downloaded again, and one unrelated lookup silently removes that guarantee."
+  },
+  {
+   "where": "except requests.ConnectionError:  # coverage: ignore",
+   "input": "Downloader(dir, api_token='expired-token').get_file('data.txt') with a valid local data.txt (the rate_limit request returns 401; a 5xx response behaves the same)",
+   "now": "raise_for_status() raises requests.HTTPError, which _api_connected does not catch, so get_file fails.",
+   "should": "Treat the API as unavailable for validation and return the local file, or download it without validation, ideally with a warning.",
+   "why": "The class documentation says files are not verified if the GitHub API cannot be reached; a failed availability check should not block access to a file already on disk."
+  },
+  {
+   "where": "except requests.ConnectionError:  # coverage: ignore",
+   "input": "get_file('data.txt') with a local copy, on a slow network or proxy where https://api.github.com/rate_limit connects but does not respond within 10 s",
+   "now": "requests.ReadTimeout propagates out of get_file, because it is not a subclass of requests.ConnectionError.",
+   "should": "Count the API as unreachable and use the unvalidated path, as _api_connection_established already does.",
+   "why": "The documentation says files are not verified when the API cannot be reached, and a read timeout is such a case."
+  },
+  {
+   "where": "dl_url = urljoin(self._RAW_BASE_URL, filename)",
+   "input": "Downloader(dir, validate=False).get_file('data.txt#v2') or get_file('data.txt?v2'), with no such local file",
+   "now": "The '#v2' or '?v2' part is treated as a fragment or query, so the contents of data.txt are downloaded and saved as the requested name. A real repository file containing '#' or '?' would also fetch the wrong path.",
+   "should": "Percent-encode the filename (urllib.parse.quote) before joining, so that exactly that file is fetched or ValueError is raised.",
+   "why": "_validate_filename accepts these characters, and the result is wrong data returned as a success and then reused from disk."
+  },
+  {
+   "where": "for item in info:",
+   "input": "A file that was once listed in RESOURCE_BLOB_SHA.json is later removed or renamed in the repository, and the user keeps their own or an edited file under that name, then calls get_file(name) with validation",
+   "now": "The old repo_sha and download_url are never removed, so the mismatch triggers a download from the dead URL and raises ValueError (404) although the file exists locally.",
+   "should": "Drop or clear entries that are missing from the new listing, so the file is treated as not in the repository and the local copy is returned unverified.",
+   "why": "The documentation says files that are not in the data repository are not verified."
+  }
+ ],
+ "text": "I found five bugs in `Downloader.get_file`. I traced them by reading the code and did not run any of it.\n\n1. **Validation gets switched off for good** (`downloader.py:526`). This is the most serious one. After one request for a file that isn't in the repository, the same `Downloader` stops verifying every later file. A modified or outdated copy of a real data file is then returned without any check.\n\n2. **A GitHub error on the preliminary check blocks local files** (`downloader.py:187`). `_api_connected` handles only `ConnectionError`. An expired token (401) or a 5xx response makes `get_file` raise, even when a good local copy exists.\n\n3. **A read timeout escapes the same check** (`downloader.py:187`). `requests.ReadTimeout` is not a subclass of `ConnectionError`, so a slow API raises an error instead of falling back to unverified retrieval.\n\n4. **`#` or `?` in a filename fetches a different file** (`downloader.py:485`). On the unvalidated path, the text after these characters is treated as a URL fragment or query. The wrong content is saved under the requested name.\n\n5. **Files removed from the repository stay in the cache** (`downloader.py:271`). Their old hashes are still enforced, so a local file with that name can trigger a failing download.\n\nI also noticed a less certain case that I left out of the list. If the repository root contains a subdirectory, passing its name would reach a `download_url` of `None` and fail with an unhelpful error. I did not check what the data repository contains.\n\n```json\n[\n{\"where\": \"self._validate = False\", \"input\": \"d = Downloader(dir); d.get_file('my_local_file.txt')  # exists locally, not in the repo; then d.get_file('data.txt') where the local data.txt is corrupted or outdated\", \"now\": \"The first call sets _validate to False on the instance, so the second call returns the bad local data.txt without verification or re-download.\", \"should\": \"Skip validation only for the file that is not in the repository; later calls should still be validated.\", \"why\": \"validate=True promises that local files not matching the repository are downloaded again, and one unrelated lookup silently removes that guarantee.\"},\n{\"where\": \"except requests.ConnectionError:  # coverage: ignore\", \"input\": \"Downloader(dir, api_token='expired-token').get_file('data.txt') with a valid local data.txt (the rate_limit request returns 401; a 5xx response behaves the same)\", \"now\": \"raise_for_status() raises requests.HTTPError, which _api_connected does not catch, so get_file fails.\", \"should\": \"Treat the API as unavailable for validation and return the local file, or download it without validation, ideally with a warning.\", \"why\": \"The class documentation says files are not verified if the GitHub API cannot be reached; a failed availability check should not block access to a file already on disk.\"},\n{\"where\": \"except requests.ConnectionError:  # coverage: ignore\", \"input\": \"get_file('data.txt') with a local copy, on a slow network or proxy where https://api.github.com/rate_limit connects but does not respond within 10 s\", \"now\": \"requests.ReadTimeout propagates out of get_file, because it is not a subclass of requests.ConnectionError.\", \"should\": \"Count the API as unreachable and use the unvalidated path, as _api_connection_established already does.\", \"why\": \"The documentation says files are not verified when the API cannot be reached, and a read timeout is such a case.\"},\n{\"where\": \"dl_url = urljoin(self._RAW_BASE_URL, filename)\", \"input\": \"Downloader(dir, validate=False).get_file('data.txt#v2') or get_file('data.txt?v2'), with no such local file\", \"now\": \"The '#v2' or '?v2' part is treated as a fragment or query, so the contents of data.txt are downloaded and saved as the requested name. A real repository file containing '#' or '?' would also fetch the wrong path.\", \"should\": \"Percent-encode the filename (urllib.parse.quote) before joining, so that exactly that file is fetched or ValueError is raised.\", \"why\": \"_validate_filename accepts these characters, and the result is wrong data returned as a success and then reused from disk.\"},\n{\"where\": \"for item in info:\", \"input\": \"A file that was once listed in RESOURCE_BLOB_SHA.json is later removed or renamed in the repository, and the user keeps their own or an edited file under that name, then calls get_file(name) with validation\", \"now\": \"The old repo_sha and download_url are never removed, so the mismatch triggers a download from the dead URL and raises ValueError (404) although the file exists locally.\", \"should\": \"Drop or clear entries that are missing from the new listing, so the file is treated as not in the repository and the local copy is returned unverified.\", \"why\": \"The documentation says files that are not in the data repository are not verified.\"}\n]\n```",
+ "cost": 0.1329577,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/src/plasmapy/utils/data/downloader.py'}",
+  "{'pattern': 'get_file|Downloader\\\\b', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/tests/utils/data/test_downloader.py'}",
+  "{'pattern': 'changelog/34*.rst'}"
+ ]
+}

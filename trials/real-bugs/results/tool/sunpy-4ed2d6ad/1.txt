@@ -1,0 +1,11 @@
+18 agree, 0 disagree (tests saved in SCRATCH/run/tool/sunpy-4ed2d6ad/1.py)
+checked: SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class example uses {{month:2d}} between hour and second (datetime_pattern `%H%m%S`), I would expect {{minute:2d}} and `%H%M%S`, since month is not the minute of the hour.
+  - kwargs are "ignored if ``regex`` is `True`", but the signature `__init__(self, format, **kwargs)` has no `regex` parameter, so the statement appears outdated.
+  - `format` is said to default to `None`, but the signature gives it no default, so I would expect it to be documented as required.
+  - the `now` attribute is typed `datetime.datetime`, but it is described and shown as the pattern filled with the current time, so I would expect `str`.
+
+The author said this is not settled by what it was given:
+  - the form of each returned directory is not stated; should every string returned by `range` end with a trailing slash?

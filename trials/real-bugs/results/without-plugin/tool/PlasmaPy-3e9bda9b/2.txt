@@ -1,0 +1,11 @@
+11 agree, 2 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-3e9bda9b/2.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/src/plasmapy/utils/data/downloader.py
+
+  test_local_file_returned_when_rate_limited
+    requests.exceptions.HTTPError: 403 Client Error: Error for url: https://api.github.com/rate_limit
+
+  test_local_file_not_in_repository_is_returned
+    ValueError: URL returned 404: https://api.github.com/rate_limit
+
+The author thinks this is stated wrongly. Check it first:
+  - the default directory is given as `/~//.plasmapy//downloads//`, I would expect `~/.plasmapy/downloads/`, because a leading slash makes `~` a folder under the filesystem root and the doubled slashes look like a markup error.

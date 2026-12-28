@@ -1,0 +1,13 @@
+11 agree, 1 disagree (tests saved in SCRATCH/run/tool/gammapy-e5228d85/2.py)
+checked: SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/datasets/map.py
+
+  test_kernel_mask_follows_reco_energy_selection
+    assert not np.True_
+    np.True_ = <function any at 0x1075061b0>(array([[[ True, Tru ... ])) + where <function any at 0x1075061b0> = np.any
+
+The author thinks this is stated wrongly. Check it first:
+  - the class example shows "Predicted counts : 91507.69" against "Predicted background counts : 91507.70" with no models, where I would expect identical values, since there is no signal to add (possibly a summation precision effect).
+
+The author said this is not settled by what it was given:
+  - for a migra-based EDispMap, the safe mask is in reconstructed energy but the map is in true energy; should a pixel be safe if any reco bin is safe, only if all are, or should the selection depend on true energy?
+  - when the edisp spatial grid differs from the counts grid, should a partly safe or uncovered edisp pixel be True or False (nearest pixel, any overlap, or full overlap)?

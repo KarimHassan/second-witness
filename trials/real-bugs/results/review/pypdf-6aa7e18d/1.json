@@ -1,0 +1,34 @@
+{
+ "found": [
+  {
+   "where": "if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \" \\n\":",
+   "input": "BT /F1 12 Tf 10 700 Td (Hello) Tj 0 -20 Td [-500 (world)] TJ ET. The horizontal variant is `100 0 Td [-500 (world)] TJ`.",
+   "now": "The check sees 'o' before the pending move is applied. The move then adds a newline or a space, and the synthetic space is added after it, giving 'Hello\\n world', or 'Hello  world' in the horizontal case.",
+   "should": "'Hello\\nworld', or 'Hello world' in the horizontal case. The pending move should be applied before testing whether the text already ends in a space or newline.",
+   "why": "The guard against doubled or leading spaces looks at stale text, because the line or space insertion for the move is deferred until the inner Tj."
+  },
+  {
+   "where": "self.process_operation(b\"Tj\", [\" \"])",
+   "input": "A TJ array in a right-to-left font, e.g. [<code for Hebrew alef> -500 <code for Hebrew bet>] TJ",
+   "now": "The space is appended to the end of the logical string (alef + ' '), and bet is then prepended, giving bet, alef, ' '. The two words are merged and there is a stray trailing space.",
+   "should": "bet, ' ', alef: the space should sit between the two words, as a real space glyph would, since get_display_str treats it as neutral and prepends it in right-to-left runs.",
+   "why": "A str operand takes the `text += text_operands` path in _handle_tj, which ignores rtl_dir."
+  },
+  {
+   "where": "str_widths = self._actual_str_size[\"str_widths\"] - offset * self.font_size * self.char_scale",
+   "input": "extract_text(orientations=(0,)): horizontal (Hello) Tj, then rotated text shown with [(a) -5000 (b)] TJ, then a Tm back to horizontal text followed by a small real word gap and another move and Tj",
+   "now": "The rotated strings add no width, but their TJ offsets are still added to str_widths. The next horizontal move inherits this large width, so `moved_width >= spacewidth + str_widths` can be false and the space is dropped.",
+   "should": "Offsets in a TJ array whose orientation is not extracted should add no width, just like its strings.",
+   "why": "_handle_tj explicitly gives non-extracted strings no width, and process_tj_offset does not apply the same orientation filter."
+  }
+ ],
+ "text": "I found three bugs in `process_tj_offset`. I traced them by reading the code; I had no way to run anything here, so none is confirmed by execution.\n\n1. **Double space, or a space at the start of a line, after a move (most important).** The function checks the previous character (line 244) before the pending `Td`/`Tm`/`T*` has been applied. Applying it happens inside the `process_operation(b\"Tj\", [\" \"])` call, and that step may itself add `\" \"` or `\"\\n\"`. The synthetic space then goes on top of it.\n\n2. **Word gaps are misplaced in right-to-left text.** The synthetic space is a `str`, so `_handle_tj` appends it to the end of `text` and skips `get_display_str`. In a right-to-left run, new characters are prepended, so the space ends up at the wrong end and the two words merge.\n\n3. **Offsets count towards the width even in orientations that are not extracted (minor).** `_handle_tj` deliberately adds no width for such strings, but this function still adds their `TJ` offsets. That extra width can hide a real word gap after the next move.\n\n```json\n[\n  {\n    \"where\": \"if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \\\" \\\\n\\\":\",\n    \"input\": \"BT /F1 12 Tf 10 700 Td (Hello) Tj 0 -20 Td [-500 (world)] TJ ET. The horizontal variant is `100 0 Td [-500 (world)] TJ`.\",\n    \"now\": \"The check sees 'o' before the pending move is applied. The move then adds a newline or a space, and the synthetic space is added after it, giving 'Hello\\\\n world', or 'Hello  world' in the horizontal case.\",\n    \"should\": \"'Hello\\\\nworld', or 'Hello world' in the horizontal case. The pending move should be applied before testing whether the text already ends in a space or newline.\",\n    \"why\": \"The guard against doubled or leading spaces looks at stale text, because the line or space insertion for the move is deferred until the inner Tj.\"\n  },\n  {\n    \"where\": \"self.process_operation(b\\\"Tj\\\", [\\\" \\\"])\",\n    \"input\": \"A TJ array in a right-to-left font, e.g. [<code for Hebrew alef> -500 <code for Hebrew bet>] TJ\",\n    \"now\": \"The space is appended to the end of the logical string (alef + ' '), and bet is then prepended, giving bet, alef, ' '. The two words are merged and there is a stray trailing space.\",\n    \"should\": \"bet, ' ', alef: the space should sit between the two words, as a real space glyph would, since get_display_str treats it as neutral and prepends it in right-to-left runs.\",\n    \"why\": \"A str operand takes the `text += text_operands` path in _handle_tj, which ignores rtl_dir.\"\n  },\n  {\n    \"where\": \"str_widths = self._actual_str_size[\\\"str_widths\\\"] - offset * self.font_size * self.char_scale\",\n    \"input\": \"extract_text(orientations=(0,)): horizontal (Hello) Tj, then rotated text shown with [(a) -5000 (b)] TJ, then a Tm back to horizontal text followed by a small real word gap and another move and Tj\",\n    \"now\": \"The rotated strings add no width, but their TJ offsets are still added to str_widths. The next horizontal move inherits this large width, so `moved_width >= spacewidth + str_widths` can be false and the space is dropped.\",\n    \"should\": \"Offsets in a TJ array whose orientation is not extracted should add no width, just like its strings.\",\n    \"why\": \"_handle_tj explicitly gives non-extracted strings no width, and process_tj_offset does not apply the same orientation filter.\"\n  }\n]\n```",
+ "cost": 0.1757668,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/_text_extraction/_text_extractor.py'}",
+  "{'pattern': 'process_tj_offset|_handle_tj|handle_tj|_actual_str_size|_space_width|TJ', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/_text_extraction/__init__.py'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/generic/_font.py', 'offset': 340, 'limit': 420}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/generic/_font.py', 'offset': 1060}"
+ ]
+}

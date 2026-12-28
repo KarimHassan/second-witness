@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "atom_boundary_max[atom_boundary_max > 1] = 1\n    atom_boundary_min[atom_boundary_min <-1] = -1",
+   "input": "cell = pbc.gto.M(a=numpy.eye(3)*4, atom='He 0 0 0; He 12 0 0', basis='6-31g'); cell.pbc_eval_gto('GTOval_sph', coords)",
+   "now": "The bound along a0 is ceil(rcut/4 + 1), but the atom at fractional coordinate 3 needs shifts down to about -(rcut/4 + 3.5). Images within rcut of the cell are never generated.",
+   "should": "Return every translation needed for every atom, giving the same AO values as the equivalent wrapped geometry.",
+   "why": "Clipping the atom extents makes the search range too small, while the later distance filter uses the unclipped positions."
+  },
+  {
+   "where": "grids_edge = lib.cartesian_prod([[-.5, 1.]] * dimension).dot(a[:dimension])",
+   "input": "cell = pbc.gto.M(a=numpy.eye(3)*4, atom='He 0 0 0', basis='6-31g'); cell.pbc_eval_gto('GTOval_sph', [[0,0,0],[40,0,0]])",
+   "now": "Only translations relevant to the box from fractional -0.5 to 1 are kept. The value at (40,0,0), ten lattice vectors away, is zero or badly truncated instead of equal to the value at the origin.",
+   "should": "Gamma-point values should be periodic for any coords passed to eval_gto, so the translation list must account for the grid extent, or coords must be folded into the cell.",
+   "why": "eval_gto calls this function without passing the coords and places no documented restriction on them, yet the discard step assumes they lie near the home cell."
+  },
+  {
+   "where": "Ls_mask = (np.linalg.norm(grids2atm[:,:,:dimension], axis=2) < rcut).any(axis=0)",
+   "input": "A 1D cell with low_dim_ft_type='inf_vacuum', periodic a[0] along z (a=[[0,0,4],[20,0,0],[0,20,0]]), and an atom at x=30 Bohr with rcut < 30",
+   "now": "Only the x component is compared, against a box of zero width in x. All translations are discarded, so the AOs evaluate to zero.",
+   "should": "Measure distance along the periodic lattice directions (or ignore the vacuum offset), so the result does not depend on rigid rotation or vacuum placement.",
+   "why": "Slicing Cartesian components by `dimension` assumes the periodic vectors lie along x, or in the xy plane."
+  },
+  {
+   "where": "atom_boundary_max = scaled_atom_coords[:,:dimension].max(axis=0)",
+   "input": "get_lattice_Ls(cell) for a 3D cell built with atom=[] (natm == 0), e.g. an empty or model cell",
+   "now": "ValueError: zero-size array to reduction operation maximum which has no identity.",
+   "should": "Return np.zeros((1, 3)), as pyscf.pbc.tools.pbc.get_lattice_Ls does.",
+   "why": "There is no guard for an empty atom list."
+  }
+ ],
+ "text": "I found four bugs in `get_lattice_Ls` (`pyscf/pbc/gto/eval_gto.py:192`). I couldn't run code here, so these come from reading it and working through the bounds by hand.\n\n1. **Atoms spread over more than one cell lose images** (lines 213\u2013216). The fractional atom extents are clipped to [-1, 1] before the search bounds are computed. The later filter still uses the true atom positions, but it can only keep translations that were generated. Unwrapped geometries can therefore give wrong AO values.\n\n2. **Grid points outside the cell get truncated sums** (lines 241\u2013256). Translations are kept only if they bring an atom within `rcut` of a box covering fractional coordinates [-0.5, 1]. `eval_gto` accepts any `coords`, so points well outside that box get wrong values, eventually all zeros.\n\n3. **Low-dimensional cells depend on their Cartesian orientation** (line 255). The distance uses the Cartesian components `[:dimension]`, not the periodic directions. If the periodic axes aren't x (1D) or x and y (2D), a vacuum coordinate is tested against a zero-width box, and every translation can be discarded.\n\n4. **A cell with no atoms raises** (lines 211\u2013212). `max` over an empty array fails. The sibling `pyscf.pbc.tools.pbc.get_lattice_Ls` handles this with a `cell.natm == 0` check.\n\n```json\n[\n{\"where\": \"atom_boundary_max[atom_boundary_max > 1] = 1\\n    atom_boundary_min[atom_boundary_min <-1] = -1\", \"input\": \"cell = pbc.gto.M(a=numpy.eye(3)*4, atom='He 0 0 0; He 12 0 0', basis='6-31g'); cell.pbc_eval_gto('GTOval_sph', coords)\", \"now\": \"The bound along a0 is ceil(rcut/4 + 1), but the atom at fractional coordinate 3 needs shifts down to about -(rcut/4 + 3.5). Images within rcut of the cell are never generated.\", \"should\": \"Return every translation needed for every atom, giving the same AO values as the equivalent wrapped geometry.\", \"why\": \"Clipping the atom extents makes the search range too small, while the later distance filter uses the unclipped positions.\"},\n{\"where\": \"grids_edge = lib.cartesian_prod([[-.5, 1.]] * dimension).dot(a[:dimension])\", \"input\": \"cell = pbc.gto.M(a=numpy.eye(3)*4, atom='He 0 0 0', basis='6-31g'); cell.pbc_eval_gto('GTOval_sph', [[0,0,0],[40,0,0]])\", \"now\": \"Only translations relevant to the box from fractional -0.5 to 1 are kept. The value at (40,0,0), ten lattice vectors away, is zero or badly truncated instead of equal to the value at the origin.\", \"should\": \"Gamma-point values should be periodic for any coords passed to eval_gto, so the translation list must account for the grid extent, or coords must be folded into the cell.\", \"why\": \"eval_gto calls this function without passing the coords and places no documented restriction on them, yet the discard step assumes they lie near the home cell.\"},\n{\"where\": \"Ls_mask = (np.linalg.norm(grids2atm[:,:,:dimension], axis=2) < rcut).any(axis=0)\", \"input\": \"A 1D cell with low_dim_ft_type='inf_vacuum', periodic a[0] along z (a=[[0,0,4],[20,0,0],[0,20,0]]), and an atom at x=30 Bohr with rcut < 30\", \"now\": \"Only the x component is compared, against a box of zero width in x. All translations are discarded, so the AOs evaluate to zero.\", \"should\": \"Measure distance along the periodic lattice directions (or ignore the vacuum offset), so the result does not depend on rigid rotation or vacuum placement.\", \"why\": \"Slicing Cartesian components by `dimension` assumes the periodic vectors lie along x, or in the xy plane.\"},\n{\"where\": \"atom_boundary_max = scaled_atom_coords[:,:dimension].max(axis=0)\", \"input\": \"get_lattice_Ls(cell) for a 3D cell built with atom=[] (natm == 0), e.g. an empty or model cell\", \"now\": \"ValueError: zero-size array to reduction operation maximum which has no identity.\", \"should\": \"Return np.zeros((1, 3)), as pyscf.pbc.tools.pbc.get_lattice_Ls does.\", \"why\": \"There is no guard for an empty atom list.\"}\n]\n```",
+ "cost": 0.1693598,
+ "looked": [
+  "{'pattern': 'get_lattice_Ls', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/gto/eval_gto.py'}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/tools/pbc.py', 'offset': 730, 'limit': 180}",
+  "{'pattern': 'dimension ?(:|=|<|is)|periodic (direction|dimension|boundary)|lattice_Ls', 'path': 'pyscf/pbc/gto/cell.py', 'output_mode': 'content', '-A': 4}"
+ ]
+}

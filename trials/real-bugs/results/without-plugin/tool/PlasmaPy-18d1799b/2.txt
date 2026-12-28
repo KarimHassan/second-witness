@@ -1,0 +1,53 @@
+3 agree, 14 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-18d1799b/2.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/18d1799b20-before/src/plasmapy/formulary/collisions/helio/collisional_analysis.py
+
+  test_single_euler_step_proton_proton
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_single_euler_step_proton_deuteron
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_two_euler_steps_update_theta
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_change_is_proportional_to_step_length
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_change_is_inversely_proportional_to_speed
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equal_temperatures_remain_equal[ions0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equal_temperatures_remain_equal[ions1]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_zero_distance_returns_initial_ratio
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_ratio_moves_toward_unity[400000.0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_ratio_moves_toward_unity[50000.0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_very_dense_slow_long_transit_thermalizes
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equivalent_units_give_same_result
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_defaults_match_documented_values
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_array_input_matches_scalar_calls
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+The author thinks this is stated wrongly. Check it first:
+  - the rate has Z_1 Z_2, I would expect Z_1^2 Z_2^2, because the NRL thermal equilibration rate uses the squared charges and A = 2.60e7 follows from that rate.
+  - lambda multiplies by Z_1 Z_2 (mu_1 + mu_2)/(theta + mu_2/mu_1), I would expect to divide by it (with a further factor mu_1), because NRL gives lambda = 23 - ln[...] and that factor is inside the subtracted logarithm.
+  - lambda contains (n_2 Z_2^2/(n_1 Z_1^2) + theta)^(1/2), I would expect division by (Z_1^2 + n_2 Z_2^2/(n_1 theta))^(1/2), which follows from NRL's (n_1 Z_1^2/T_1 + n_2 Z_2^2/T_2)^(1/2).
+  - the rate has (mu_1 mu_2)^(1/2)/(mu_2/mu_1 + theta)^(3/2), I would expect an extra factor mu_1^(-3/2), which comes from factoring mu_1 T_1 out of the NRL denominator (no effect when the primary ion is a proton).
+
+The author said this is not settled by what it was given:
+  - whether n_1, n_2, v_1, T_1 and T_2 are the values at r_0 or at r_n when the radial exponents are nonzero; at which radius is each input measured, and are they all scaled from there?

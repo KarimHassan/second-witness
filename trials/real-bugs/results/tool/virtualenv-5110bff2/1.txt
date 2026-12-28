@@ -1,0 +1,7 @@
+0 agree, 0 disagree (tests saved in SCRATCH/run/tool/virtualenv-5110bff2/1.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/via_app_data.py
+
+8 were stopped by the protection, so they say nothing: starting ['PYTHON/python3.13', '/private/tmp/claude-501/s/588181966757/scratchpad/r...
+
+The author said this is not settled by what it was given:
+  - the documentation does not say what happens when the environment already holds a different version of a seed package; should run replace it or keep it?

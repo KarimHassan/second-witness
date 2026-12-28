@@ -1,0 +1,11 @@
+141 agree, 0 disagree (tests saved in SCRATCH/run/tool/networkx-d95fe96a/1.py)
+checked: SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before/networkx/algorithms/approximation/steinertree.py
+
+The author thinks this is stated wrongly. Check it first:
+  - Mehlhorn builds a complete terminal graph weighted by shortest path distances; I would expect only pairs with adjacent closest-terminal regions, weighted by the shortest connecting path through those regions, as in the cited paper.
+  - the function returns a Steiner "tree", yet mehlhorn supports terminals in several components; I would expect "forest" there, since no tree can span disconnected nodes.
+  - Kou is described as ending at the MST of the metric closure; I would expect the further steps of expanding to paths in G, taking an MST and pruning non-terminal leaves, or the result need not lie within G.
+  - l is the minimum leaf count over "all possible Steiner trees"; I would expect over all minimum Steiner trees, which is what the Kou bound refers to.
+
+The author said this is not settled by what it was given:
+  - the returned graph's contents beyond its structure; should it keep G's graph, node and edge attributes and, for multigraphs, the original edge keys?

@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "log_weights_ = jnp.where(jnp.isfinite(log_weights_), log_weights_, -jnp.inf)",
+   "input": "SA(potential_fn=lambda x: jnp.where(x > 0, x, jnp.inf), dense_mass=False) with init_params=jnp.array(1.0); any proposal with x <= 0",
+   "now": "The proposal's log weight is +inf and gets masked to -inf, so it is never the rejected point. It enters zs with pe=inf, can never be removed afterwards, is returned as a sample, and accept_prob is 1.",
+   "should": "A zero-density (inf or NaN energy) point should be rejected with certainty, or removed first if it is already in zs.",
+   "why": "The removal weight is q/pi, which is infinite when pi=0, so mapping +inf to -inf inverts the decision and samples land outside the support."
+  },
+  {
+   "where": "if self._sample_fn is None:\n            self._sample_fn = sample_fn",
+   "input": "mcmc = MCMC(SA(model), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized'); mcmc.run(random.key(0)); mcmc.run(random.key(1))",
+   "now": "The second init finds _sample_fn already set to the vmapped function and wraps it in vmap again, so sample raises a shape/rank error. Reusing the kernel for a single chain afterwards also fails.",
+   "should": "Each init should install a fresh sample function, vmapped exactly once when the keys are batched.",
+   "why": "init unconditionally does vmap(self._sample_fn), while _init_state never replaces an existing _sample_fn."
+  },
+  {
+   "where": "if self._sample_fn is None:\n            self._sample_fn = sample_fn",
+   "input": "kernel = SA(model); run it in MCMC(kernel, num_warmup=1000, ...), then in MCMC(kernel, num_warmup=10, ...)",
+   "now": "sample still uses the first closure's wa_steps=1000, so after the second warmup n = sa_state.i + 1 keeps counting from the start and mean_accept_prob still includes warmup. In the reverse order, n = itr - wa_steps can be zero or negative during warmup, giving inf or nonsense values.",
+   "should": "sample should use the num_warmup passed to the most recent init.",
+   "why": "wa_steps is a nonlocal of each _sa() closure; later init calls set it in a new closure whose sample_kernel is discarded."
+  },
+  {
+   "where": "pe_fn = potential_fn_gen(*model_args, **model_kwargs)",
+   "input": "kernel = SA(model); state = kernel.init(random.key(0), 10, model_args=(), model_kwargs=None); kernel.sample(state, (), None)",
+   "now": "TypeError, because None cannot be unpacked with **.",
+   "should": "Treat None as {}, as init_kernel does.",
+   "why": "init accepts model_kwargs=None and the kernel interface types it as optional, but sample_kernel does not guard it."
+  }
+ ],
+ "text": "I found four bugs in `SA.sample`. I read the code but didn't run any of it, so the failure cases below come from tracing it.\n\n1. **Zero-density proposals are always accepted (most serious).** A proposal with `pe = inf` or NaN (converted to `inf`) has an infinite removal weight. The mask at `sa.py:221` turns that weight into `-inf`, so the point can never be removed. It stays in the adaptation set and is returned as a sample again and again, and `accept_prob` reads 1. Initial points with non-finite energy at line 151 get stuck the same way.\n2. **Re-initialising a vectorized kernel breaks `sample`.** Each `init` wraps the existing `_sample_fn` in another `vmap`, so a second `mcmc.run` should fail on array rank.\n3. **`sample` keeps the first run's `num_warmup`.** `_sample_fn` is only assigned once, so later `init` calls don't update the warmup count it uses for `mean_accept_prob`.\n4. **`model_kwargs=None` raises for model-based kernels.** `init` accepts it, but `sample` does `**None`.\n\nA lower-confidence concern, left out of the list: with `dense_mass=True` and `adapt_state_size` no larger than the latent dimension, the covariance of `zs` is singular. The fallback at line 193 then keeps a scale that doesn't match `zs`, or rounding lets a near-degenerate factor through. Either could bias results. I'd check this by running it.\n\n[{\"where\": \"log_weights_ = jnp.where(jnp.isfinite(log_weights_), log_weights_, -jnp.inf)\", \"input\": \"SA(potential_fn=lambda x: jnp.where(x > 0, x, jnp.inf), dense_mass=False) with init_params=jnp.array(1.0); any proposal with x <= 0\", \"now\": \"The proposal's log weight is +inf and gets masked to -inf, so it is never the rejected point. It enters zs with pe=inf, can never be removed afterwards, is returned as a sample, and accept_prob is 1.\", \"should\": \"A zero-density (inf or NaN energy) point should be rejected with certainty, or removed first if it is already in zs.\", \"why\": \"The removal weight is q/pi, which is infinite when pi=0, so mapping +inf to -inf inverts the decision and samples land outside the support.\"}, {\"where\": \"if self._sample_fn is None:\\n            self._sample_fn = sample_fn\", \"input\": \"mcmc = MCMC(SA(model), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized'); mcmc.run(random.key(0)); mcmc.run(random.key(1))\", \"now\": \"The second init finds _sample_fn already set to the vmapped function and wraps it in vmap again, so sample raises a shape/rank error. Reusing the kernel for a single chain afterwards also fails.\", \"should\": \"Each init should install a fresh sample function, vmapped exactly once when the keys are batched.\", \"why\": \"init unconditionally does vmap(self._sample_fn), while _init_state never replaces an existing _sample_fn.\"}, {\"where\": \"if self._sample_fn is None:\\n            self._sample_fn = sample_fn\", \"input\": \"kernel = SA(model); run it in MCMC(kernel, num_warmup=1000, ...), then in MCMC(kernel, num_warmup=10, ...)\", \"now\": \"sample still uses the first closure's wa_steps=1000, so after the second warmup n = sa_state.i + 1 keeps counting from the start and mean_accept_prob still includes warmup. In the reverse order, n = itr - wa_steps can be zero or negative during warmup, giving inf or nonsense values.\", \"should\": \"sample should use the num_warmup passed to the most recent init.\", \"why\": \"wa_steps is a nonlocal of each _sa() closure; later init calls set it in a new closure whose sample_kernel is discarded.\"}, {\"where\": \"pe_fn = potential_fn_gen(*model_args, **model_kwargs)\", \"input\": \"kernel = SA(model); state = kernel.init(random.key(0), 10, model_args=(), model_kwargs=None); kernel.sample(state, (), None)\", \"now\": \"TypeError, because None cannot be unpacked with **.\", \"should\": \"Treat None as {}, as init_kernel does.\", \"why\": \"init accepts model_kwargs=None and the kernel interface types it as optional, but sample_kernel does not guard it.\"}]",
+ "cost": 0.18672339999999998,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/sa.py'}",
+  "{'pattern': '\\\\bSA\\\\b', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/mcmc.py'}",
+  "{'pattern': 'def cholesky_update', 'path': 'numpyro/distributions/util.py', 'output_mode': 'content', '-A': 55}",
+  "{'pattern': 'def initialize_model', 'path': 'numpyro/infer/util.py', 'output_mode': 'content', '-A': 200}"
+ ]
+}

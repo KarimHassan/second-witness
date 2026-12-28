@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in SCRATCH/run/tool/sunpy-4ed2d6ad/2.py)
+checked: SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class example uses {{month:2d}} between hour and second (shown as %H%m%S), I would expect {{minute:2d}} and %H%M%S, because month would repeat 12 where the sample `now` output shows minute 24.
+  - `kwargs` is said to be ignored if `regex` is True, but I would expect no mention of it, because the constructor signature shows no `regex` parameter.
+
+The author said this is not settled by what it was given:
+  - the form of each returned directory is not stated; should every entry end with a trailing "/"?
+  - the ordering of the returned list is not stated; is it guaranteed to be chronological?

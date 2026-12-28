@@ -1,0 +1,8 @@
+14 agree, 1 disagree (tests saved in SCRATCH/run/tool/sbi-f1948403/2.py)
+checked: SCRATCH/repos/sbi-dev__sbi/w/f1948403f5-before/sbi/samplers/vi/vi_quality_control.py
+
+  test_very_negative_log_potential_of_perfect_q_gives_one
+    assert nan == 1.0 ± 0.001
+
+The author said this is not settled by what it was given:
+  - "fit a line" and "R2 statistic" do not say whether the line has an intercept or is forced through the origin, or which R2 (centered or uncentered) is used; which definition should an imperfect q be scored with?

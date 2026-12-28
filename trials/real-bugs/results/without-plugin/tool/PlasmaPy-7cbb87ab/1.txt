@@ -1,0 +1,28 @@
+22 agree, 6 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-7cbb87ab/1.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/lengths.py
+
+  test_lorentzfactor_array
+    ValueError: Inferring velocity(s) from more than one Lorentz factor is not currently supported
+
+  test_wrong_units_raise[B0-kwargs0]
+    astropy.units.errors.UnitTypeError: The argument 'B' to function gyroradius() should be an astropy Quantity with the following unit: T
+
+  test_wrong_units_raise[B1-kwargs1]
+    astropy.units.errors.UnitTypeError: The argument 'Vperp' to function gyroradius() should be an astropy Quantity with the following unit: m / s
+
+  test_wrong_units_raise[B2-kwargs2]
+    astropy.units.errors.UnitTypeError: The argument 'T' to function gyroradius() should be an astropy Quantity with the following unit: Kor None
+
+  test_invalid_arguments_raise[kwargs1]
+    Failed: DID NOT RAISE ValueError
+
+  test_invalid_arguments_raise[kwargs2]
+    Failed: DID NOT RAISE ValueError
+
+The author thinks this is stated wrongly. Check it first:
+  - lorentzfactor is the one "corresponding to the direction perpendicular to the magnetic field" (and is inferred from Vperp), I would expect gamma from the total speed, because relativistic momentum p_perp = gamma_total m V_perp depends on any parallel velocity too.
+  - T sets Vperp to the most probable thermal speed (the examples imply sqrt(2kT/m), the 3D speed), I would expect sqrt(kT/m) for a perpendicular component, because V_perp follows a 2D Maxwellian.
+
+The author said this is not settled by what it was given:
+  - lorentzfactor with relativistic=False could give m V/(|q|B) with V derived from the Lorentz factor or be rejected; which is intended?
+  - a negative Vperp could be treated as a speed (positive radius) or as invalid; which is intended?

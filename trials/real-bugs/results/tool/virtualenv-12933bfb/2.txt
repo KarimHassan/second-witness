@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run/tool/virtualenv-12933bfb/2.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/convert.py
+
+The author said this is not settled by what it was given:
+  - whether surrounding whitespace is ignored (e.g. " yes "), should such text convert or raise ValueError?
+  - the "usual" spellings are not listed beyond yes and no, which others (e.g. true/false, on/off, 1/0, y/n) must be accepted?

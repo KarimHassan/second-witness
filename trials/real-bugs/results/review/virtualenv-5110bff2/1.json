@@ -1,0 +1,29 @@
+{
+ "found": [],
+ "text": "I found no bug in `FromAppData.run` that I'd raise in review. This comes from reading the code only; I didn't run anything.\n\nI traced `run` through wheel lookup, installer choice, image building and locking, install, error collection and worker cancellation. I didn't open the bundled-wheel tables or the `python_discovery` package.\n\nTwo behaviours look odd but are intended:\n- **Pinned versions with `--no-download`:** a pinned version that isn't available locally is still downloaded. `docs/how-to/usage.rst` says this.\n- **`--symlink-app-data` with `--no-pip`:** the packages are copied, because symlinking requires a seeded pip 19.3 or later.\n\nOne limitation I didn't count: the cached image is keyed by Python `major.minor`, wheel hash and installer type, not by implementation or directory layout. Its `RECORD` can therefore carry entries from whichever interpreter built it first. I didn't find a realistic case where that causes a wrong result.\n\n[]",
+ "cost": 0.369772,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/via_app_data.py'}",
+  "{'pattern': 'src/virtualenv/{seed,app_data,util}/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/base_embed.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/base.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/symlink.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/copy.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/acquire.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/util.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/__init__.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/util/lock.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/app_data/via_disk_folder.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/app_data/read_only.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/bundle.py'}",
+  "{'pattern': 'no-download|never-download|symlink-app-data|extra-search-dir|symlink_app_data', 'path': '.', 'glob': '{docs/**,README*,src/**/*.py}', 'output_mode': 'content'}",
+  "{'pattern': 'def version_release_str', 'path': 'SCRATCH', 'output_mode': 'content', '-A': 4}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/periodic_update.py', 'limit': 140}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/docs/how-to/usage.rst', 'offset': 440, 'limit': 75}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/docs/explanation.rst', 'offset': 395, 'limit': 110}",
+  "{'pattern': 'def version_release_str', 'path': '.', 'output_mode': 'content', '-A': 4}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/app_data/base.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/util/path/_sync.py'}",
+  "{'pattern': 'def make_tree_read_only|def set_tree', 'path': 'src/virtualenv/util/path', 'output_mode': 'content', '-A': 25}"
+ ]
+}

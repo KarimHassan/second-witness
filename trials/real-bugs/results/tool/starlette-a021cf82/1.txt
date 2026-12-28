@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in SCRATCH/run/tool/starlette-a021cf82/1.py)
+checked: SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/routing.py
+
+The author said this is not settled by what it was given:
+  - the example regex has no ^ or $ anchors; should regex.match() on "/tom/extra" fail, or match the prefix "/tom"?
+  - for a host string with a port, such as "{subdomain}.mydomain.org:8000", should the port be part of the regex and format, or be ignored?

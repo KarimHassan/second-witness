@@ -1,0 +1,43 @@
+{
+ "found": [
+  {
+   "where": "if self._table_index == 511:",
+   "input": "LZWDecode.decode(stream, DictionaryObject({NameObject('/EarlyChange'): NumberObject(0)})), where stream was encoded with EarlyChange 0 and is long enough to need 10-bit codes",
+   "now": "/EarlyChange is never read. The decoder widens codes one code too early, so it returns corrupted data or raises a misleading error.",
+   "should": "Widen codes at 512, 1024 and 2048 when /EarlyChange is 0, or at least raise PdfReadError for the unsupported parameter.",
+   "why": "/EarlyChange is a standard LZWDecode parameter, and the docstring says unsupported parameters raise PdfReadError."
+  },
+  {
+   "where": "bpp = row_length // columns",
+   "input": "LZWDecode.decode(LzwCodec().encode(b'\\x11\\x11'), {/Predictor: 2, /Columns: 4, /BitsPerComponent: 4})",
+   "now": "bpp is 0, so each byte is added to itself and the result is b'\\x22\\x22'.",
+   "should": "Sum individual 4-bit samples and return b'\\x12\\x34'.",
+   "why": "TIFF prediction works on samples, not bytes, so 1, 2 and 4 bits per component are decoded wrongly without any error."
+  },
+  {
+   "where": "predictor = self._parameters.get(\"/Predictor\", 1)",
+   "input": "decode_parms read from a PDF containing << /Predictor 7 0 R >>, where object 7 is 12",
+   "now": "dict.get returns the IndirectObject. It matches neither 1 nor 2, and `10 <= predictor` raises TypeError.",
+   "should": "Resolve the reference with .get_object() and apply predictor 12.",
+   "why": "PDF allows indirect objects as dictionary values, and the neighbouring /Columns, /Colors and /BitsPerComponent are already resolved."
+  },
+  {
+   "where": "data: ``bytes`` or ``str`` text to decode.",
+   "input": "LZWDecode.decode('\\x80\\x10\\x60\\x20')",
+   "now": "Raises TypeError in _next_code_decode, because data[i] is a str and is OR-ed with an int.",
+   "should": "Convert str input to bytes before decoding, or remove str from the documented types.",
+   "why": "The documentation says str input is accepted."
+  }
+ ],
+ "text": "I found four bugs in `LZWDecode.decode`. I found them by reading the code and did not run anything.\n\n1. **`/EarlyChange 0` is ignored** (`pypdf/_codecs/_codecs.py:287`). The code width always switches one code early, which is the `/EarlyChange 1` behaviour. `EARLY_CHANGE` is defined in `constants.py` but never read. Valid streams that use 0 decode incorrectly once the table is large enough to need 10-bit codes. No error is raised, although the docstring promises `PdfReadError` for unsupported parameters.\n\n2. **TIFF predictor gives wrong data below 8 bits per component** (`pypdf/_codecs/_predictors.py:79`). `/Predictor 2` adds whole bytes rather than individual samples. With 4-bit data, `bpp` can be 0, so each byte is added to itself.\n\n3. **An indirect `/Predictor` value raises `TypeError`** (`pypdf/_codecs/_predictors.py:56`). The other predictor parameters are resolved with `.get_object()`, but this one is not.\n\n4. **`str` input fails despite being documented** (`pypdf/filters.py:380`). The docstring accepts `bytes` or `str`, but a `str` raises `TypeError`. This is minor, since the type hint says `bytes` only.\n\nBugs 2 and 3 are in the shared `Predictor` class, so `FlateDecode` is likely affected too.\n\n[\n{\"where\": \"if self._table_index == 511:\", \"input\": \"LZWDecode.decode(stream, DictionaryObject({NameObject('/EarlyChange'): NumberObject(0)})), where stream was encoded with EarlyChange 0 and is long enough to need 10-bit codes\", \"now\": \"/EarlyChange is never read. The decoder widens codes one code too early, so it returns corrupted data or raises a misleading error.\", \"should\": \"Widen codes at 512, 1024 and 2048 when /EarlyChange is 0, or at least raise PdfReadError for the unsupported parameter.\", \"why\": \"/EarlyChange is a standard LZWDecode parameter, and the docstring says unsupported parameters raise PdfReadError.\"},\n{\"where\": \"bpp = row_length // columns\", \"input\": \"LZWDecode.decode(LzwCodec().encode(b'\\\\x11\\\\x11'), {/Predictor: 2, /Columns: 4, /BitsPerComponent: 4})\", \"now\": \"bpp is 0, so each byte is added to itself and the result is b'\\\\x22\\\\x22'.\", \"should\": \"Sum individual 4-bit samples and return b'\\\\x12\\\\x34'.\", \"why\": \"TIFF prediction works on samples, not bytes, so 1, 2 and 4 bits per component are decoded wrongly without any error.\"},\n{\"where\": \"predictor = self._parameters.get(\\\"/Predictor\\\", 1)\", \"input\": \"decode_parms read from a PDF containing << /Predictor 7 0 R >>, where object 7 is 12\", \"now\": \"dict.get returns the IndirectObject. It matches neither 1 nor 2, and `10 <= predictor` raises TypeError.\", \"should\": \"Resolve the reference with .get_object() and apply predictor 12.\", \"why\": \"PDF allows indirect objects as dictionary values, and the neighbouring /Columns, /Colors and /BitsPerComponent are already resolved.\"},\n{\"where\": \"data: ``bytes`` or ``str`` text to decode.\", \"input\": \"LZWDecode.decode('\\\\x80\\\\x10\\\\x60\\\\x20')\", \"now\": \"Raises TypeError in _next_code_decode, because data[i] is a str and is OR-ed with an int.\", \"should\": \"Convert str input to bytes before decoding, or remove str from the documented types.\", \"why\": \"The documentation says str input is accepted.\"}\n]",
+ "cost": 0.13212000000000002,
+ "looked": [
+  "{'pattern': 'LZW|lzw', 'output_mode': 'content', 'glob': '**/*.{py,md,rst}'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py', 'offset': 300, 'limit': 100}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/_codecs/_codecs.py'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/_codecs/_predictors.py'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py', 'offset': 900, 'limit': 110}",
+  "{'pattern': 'def get\\\\b|def get\\\\(|def __lt__|def __le__|def __eq__|def __getattr__|^class (IndirectObject|DictionaryObject|PdfObject)', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/generic', 'output_mode': 'content'}",
+  "{'pattern': 'EarlyChange|EARLY_CHANGE', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before', 'output_mode': 'content'}"
+ ]
+}

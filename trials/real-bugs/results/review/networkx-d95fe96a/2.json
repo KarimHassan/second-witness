@@ -1,0 +1,45 @@
+{
+ "found": [
+  {
+   "where": "(u, v, min(G[u][v], key=lambda k: G[u][v][k][weight])) for u, v in edges",
+   "input": "G = nx.MultiGraph([(1, 2), (2, 3)]); steiner_tree(G, [1, 3]) (either method)",
+   "now": "Raises KeyError: 'weight'.",
+   "should": "Return the tree with edges (1,2) and (2,3), treating a missing weight as 1.",
+   "why": "The documentation says a missing edge attribute defaults to 1. This line indexes the attribute directly instead of using .get(weight, 1)."
+  },
+  {
+   "where": "T = G.edge_subgraph(edges)",
+   "input": "steiner_tree(nx.path_graph(3), [1]) (either method); or mehlhorn on nx.Graph([(1, 2), (3, 4)]) with terminals [1, 2, 3]",
+   "now": "The single-terminal call returns a graph with no nodes. In the disconnected call, terminal 3 is missing from the result.",
+   "should": "Every terminal should be a node of the returned graph, so a lone terminal gives a one-node tree.",
+   "why": "The tree is documented to span the terminals, but an edge-induced subgraph drops any terminal that has no tree edge."
+  },
+  {
+   "where": "G_3.add_edge(n1, n2, weight=G[n1][n2].get(weight, 1))",
+   "input": "mehlhorn on a weighted MultiGraph where the shortest paths chosen between terminal pairs together form a cycle (equal-length alternative routes)",
+   "now": "For multigraphs, G[n1][n2] maps edge keys to data, so .get(weight, 1) returns 1. The MST of G_3 is effectively unweighted and may keep a heavy edge while dropping a lighter one.",
+   "should": "Store the minimum weight over the parallel edges, e.g. min(d.get(weight, 1) for d in G[n1][n2].values()).",
+   "why": "The second MST step depends on real edge weights, so the returned tree can be heavier than the algorithm should produce."
+  },
+  {
+   "where": "G_3_mst = list(nx.minimum_spanning_edges(G_3, data=False, weight=weight))",
+   "input": "steiner_tree(G, terminals, weight=\"distance\", method=\"mehlhorn\") where the shortest paths chosen between terminal pairs form a cycle",
+   "now": "G_3 edges carry only the attribute \"weight\", so reading \"distance\" finds nothing and every edge counts as 1.",
+   "should": "Compute the MST on the stored values, either by using weight=\"weight\" here or by storing them under the caller's attribute name.",
+   "why": "With any non-default weight name, the second MST ignores the weights and can return a heavier tree."
+  },
+  {
+   "where": "T_S = nx.minimum_spanning_edges(G_S, weight=\"weight\", data=False)",
+   "input": "steiner_tree(G, terminals, weight=\"distance\", method=\"kou\") where the union of the shortest paths contains a cycle",
+   "now": "The MST uses the \"weight\" attribute (1 if absent, or unrelated values if present) instead of \"distance\".",
+   "should": "Use weight=weight.",
+   "why": "The caller's chosen edge weight is ignored in this step, so the wrong cycle edge can be removed."
+  }
+ ],
+ "text": "I found five bugs. I traced these by reading the code and didn't run anything. The crash and the single-terminal case follow directly from the code. The three weight-handling bugs are certain as code errors, but they only change the output when the union of shortest paths contains a cycle, typically from equal-length alternative routes. I haven't built a concrete graph that shows a heavier tree for those three.\n\n1. **Multigraphs with unweighted edges crash.** The final key selection in `steiner_tree` indexes `[weight]` directly. The documentation says a missing attribute defaults to 1, and both helpers follow that when they pick keys. This affects both methods.\n2. **A single terminal gives an empty graph.** The result is built only from edges, so a terminal with no tree edge is dropped. The same happens with `mehlhorn` to a component that holds only one terminal.\n3. **`mehlhorn` on multigraphs ignores edge weights in the second MST.** `G[n1][n2]` is the dictionary of parallel edges keyed by edge key, so `.get(weight, 1)` normally returns 1 for every edge.\n4. **`mehlhorn` ignores edge weights when `weight` isn't `\"weight\"`.** `G_3` stores the value under `\"weight\"` but the MST reads the caller's attribute name.\n5. **`kou` ignores the `weight` argument in the second MST.** It always reads `\"weight\"`.\n\n[\n{\"where\": \"(u, v, min(G[u][v], key=lambda k: G[u][v][k][weight])) for u, v in edges\", \"input\": \"G = nx.MultiGraph([(1, 2), (2, 3)]); steiner_tree(G, [1, 3]) (either method)\", \"now\": \"Raises KeyError: 'weight'.\", \"should\": \"Return the tree with edges (1,2) and (2,3), treating a missing weight as 1.\", \"why\": \"The documentation says a missing edge attribute defaults to 1. This line indexes the attribute directly instead of using .get(weight, 1).\"},\n{\"where\": \"T = G.edge_subgraph(edges)\", \"input\": \"steiner_tree(nx.path_graph(3), [1]) (either method); or mehlhorn on nx.Graph([(1, 2), (3, 4)]) with terminals [1, 2, 3]\", \"now\": \"The single-terminal call returns a graph with no nodes. In the disconnected call, terminal 3 is missing from the result.\", \"should\": \"Every terminal should be a node of the returned graph, so a lone terminal gives a one-node tree.\", \"why\": \"The tree is documented to span the terminals, but an edge-induced subgraph drops any terminal that has no tree edge.\"},\n{\"where\": \"G_3.add_edge(n1, n2, weight=G[n1][n2].get(weight, 1))\", \"input\": \"mehlhorn on a weighted MultiGraph where the shortest paths chosen between terminal pairs together form a cycle (equal-length alternative routes)\", \"now\": \"For multigraphs, G[n1][n2] maps edge keys to data, so .get(weight, 1) returns 1. The MST of G_3 is effectively unweighted and may keep a heavy edge while dropping a lighter one.\", \"should\": \"Store the minimum weight over the parallel edges, e.g. min(d.get(weight, 1) for d in G[n1][n2].values()).\", \"why\": \"The second MST step depends on real edge weights, so the returned tree can be heavier than the algorithm should produce.\"},\n{\"where\": \"G_3_mst = list(nx.minimum_spanning_edges(G_3, data=False, weight=weight))\", \"input\": \"steiner_tree(G, terminals, weight=\\\"distance\\\", method=\\\"mehlhorn\\\") where the shortest paths chosen between terminal pairs form a cycle\", \"now\": \"G_3 edges carry only the attribute \\\"weight\\\", so reading \\\"distance\\\" finds nothing and every edge counts as 1.\", \"should\": \"Compute the MST on the stored values, either by using weight=\\\"weight\\\" here or by storing them under the caller's attribute name.\", \"why\": \"With any non-default weight name, the second MST ignores the weights and can return a heavier tree.\"},\n{\"where\": \"T_S = nx.minimum_spanning_edges(G_S, weight=\\\"weight\\\", data=False)\", \"input\": \"steiner_tree(G, terminals, weight=\\\"distance\\\", method=\\\"kou\\\") where the union of the shortest paths contains a cycle\", \"now\": \"The MST uses the \\\"weight\\\" attribute (1 if absent, or unrelated values if present) instead of \\\"distance\\\".\", \"should\": \"Use weight=weight.\", \"why\": \"The caller's chosen edge weight is ignored in this step, so the wrong cycle edge can be removed.\"}\n]",
+ "cost": 0.08527109999999999,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before/networkx/algorithms/approximation/steinertree.py'}",
+  "{'pattern': 'steiner_tree|metric_closure', 'path': 'SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before', 'output_mode': 'content'}"
+ ]
+}

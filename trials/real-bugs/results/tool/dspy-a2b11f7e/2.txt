@@ -1,0 +1,8 @@
+13 agree, 0 disagree (tests saved in SCRATCH/run/tool/dspy-a2b11f7e/2.py)
+checked: SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/history.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class says every message entry should have keys from the signature, I would expect it to also allow recorded events such as REPL events, because `format` says those own their own action/observation representation.
+
+The author said this is not settled by what it was given:
+  - a turn lacking some signature fields or carrying extra keys has no stated rendering; should those be omitted, filled with a placeholder, shown as they are, or rejected?

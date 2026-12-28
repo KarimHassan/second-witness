@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run/tool/tox-467fb3ad/2.py)
+checked: SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/replacer.py
+
+The author said this is not settled by what it was given:
+  - a positional argument containing spaces or shell characters could be quoted in several ways (POSIX or Windows rules, inside or outside existing quotes); which quoting should the result use?
+  - an escaped token such as \{posargs\} is inactive, but should the returned string keep the backslashes or remove them?

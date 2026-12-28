@@ -1,0 +1,5 @@
+38 agree, 0 disagree (tests saved in SCRATCH/run/tool/xarray-0476ce15/2.py)
+checked: SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/utils.py
+
+The author said this is not settled by what it was given:
+  - the dtype for pandas extension dtypes (categorical, tz-aware datetime, nullable, string) is not stated; should each become object, or the closest numpy dtype such as the categories' dtype or datetime64 in UTC?

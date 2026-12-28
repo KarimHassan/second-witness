@@ -1,0 +1,42 @@
+1 agree, 11 disagree (tests saved in SCRATCH/run/tool/pyscf-4f6d51b0/1.py)
+checked: SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/lo/orth.py
+
+  test_single_s_primitive
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_nonorthogonal_basis_uses_metric
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_function_inside_span_is_reproduced
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_contracted_reference_inside_span
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_p_shell
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_angular_momentum_absent_from_basis_projects_to_zero
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_cartesian_basis
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_named_reference_on_single_atom[He]
+    assert (5, 5) == (5, 1)
+
+  test_named_reference_on_single_atom[Ne]
+    assert (14, 14) == (14, 5)
+
+  test_molecule_columns_follow_atom_order
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_dict_reference_with_two_elements
+    AttributeError: 'dict' object has no attribute 'upper'
+
+The author thinks this is stated wrongly. Check it first:
+  - "projected AO = |bas><bas|ANO>" omits the metric; I would expect |bas> S^-1 <bas|ANO>, because |bas><bas| is not a projector for a non-orthogonal basis.
+
+The author said this is not settled by what it was given:
+  - projection space in a molecule. Is each atom's reference function projected onto only that atom's basis functions, or onto the whole molecular basis?
+  - atoms with an ECP. Should reference functions for the core electrons replaced by the ECP be left out of the result?

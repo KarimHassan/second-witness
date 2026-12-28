@@ -1,0 +1,58 @@
+{
+ "found": [
+  {
+   "where": "break  # end of the time segment   (mne/utils/numerics.py, reached from `_, inds = _reject_data_segments(` in _clean_rerp_input)",
+   "input": "A 100 Hz raw of 1050 samples with a large spike at sample 1020, events near the end, reject=dict(eeg=100e-6), tstep=1.0. Or any clean raw shorter than tstep with reject or flat set.",
+   "now": "The final partial window is never checked or added to drop_inds, so the spike is included in the regression. For a recording shorter than tstep, RuntimeError 'No clean segment found' is raised.",
+   "should": "The trailing samples should be checked against reject/flat and dropped only if they fail, and clean short recordings should be fitted.",
+   "why": "Data the user asked to have rejected silently contaminates the estimates, and clean data can raise."
+  },
+  {
+   "where": "onsets = -(events[np.where(covs != 0), 0] + tmin_)[0]",
+   "input": "covariates=dict(intensity=[1.0, 2.0, 0.0, 3.0]) with four events",
+   "now": "For a list or tuple, `covs != 0` is the single value True, not an elementwise mask. np.where then raises on recent NumPy; on older NumPy it selects only index 0, which leads to wrong onsets or a shape error.",
+   "should": "Convert with np.asarray(covs) first and fit the same model as for an array.",
+   "why": "The documentation says covariate values only need to be array-like."
+  },
+  {
+   "where": "onsets = -(events[np.isin(events[:, 2], ids), 0] + tmin_)",
+   "input": "event_id=dict(aud={1, 2})",
+   "now": "np.isin treats a set as a single object, so no events match. The condition's columns are all zero and the default solver fails with a singular-matrix error; a regularized custom solver would return zeros with nave=0.",
+   "should": "All events with code 1 or 2 should be assigned to the condition, for example by converting ids to a list.",
+   "why": "The documentation allows any iterable of integers as an event_id value."
+  },
+  {
+   "where": "if isinstance(tmin, float | int):   (and the matching tmax line)",
+   "input": "tmin=np.float32(-0.1), or tmax=np.int64(1)",
+   "now": "The value is treated as a dict and raises AttributeError: object has no attribute 'get'.",
+   "should": "Any real scalar should apply to all conditions.",
+   "why": "NumPy scalars are reasonable values for a parameter documented as float, for example when taken from a times array."
+  },
+  {
+   "where": "if len(set(events[:, 0])) < len(events[:, 0]):",
+   "input": "event_id=dict(stim=1), no covariates, decim=4, and an unmodelled trigger (code 5) falling in the same decimated sample as a stim event",
+   "now": "ValueError about duplicate time points, although the code-5 event is not part of the model.",
+   "should": "Without covariates, only the events selected by event_id should be checked for duplicates, and the fit should proceed.",
+   "why": "An event that contributes nothing to the design matrix blocks a valid analysis."
+  },
+  {
+   "where": "coefs = solver(X, data.T)",
+   "input": "A custom solver written to the docstring, which says y has shape (n_channels, n_times), e.g. one that loops over y's rows as channels",
+   "now": "The solver receives y with shape (n_times, n_channels), so it fails or treats time points as channels.",
+   "should": "The documentation should state (n_times, n_channels), matching the existing behaviour that current solvers rely on.",
+   "why": "The documented interface for user-supplied solvers does not match what is actually passed."
+  }
+ ],
+ "text": "I found six bugs in `linear_regression_raw` and its helpers. I had no way to execute code here, so these come from reading the source and nothing was reproduced.\n\n1. **Artifacts at the end of the recording are never rejected** (the only one that silently gives a wrong result from ordinary input). `_reject_data_segments` stops at the last incomplete `tstep` window, so that tail is never marked bad and goes into the fit. If the whole recording is shorter than `tstep`, it raises \"No clean segment found\" even for clean data. The fix is in `mne/utils/numerics.py`, which `ica.py` also uses, so check that caller too.\n2. **Plain-list covariates fail**, although the docs say \"array-like\".\n3. **A `set` of event codes in `event_id` matches no events**, although the docs say \"iterables of integers\".\n4. **NumPy scalars such as `np.float32` or `np.int64` for `tmin`/`tmax` raise `AttributeError`.**\n5. **Events that aren't modelled can trigger the duplicate-time-point error**, typically after `decim`.\n6. **The documented shape of `y` for a custom `solver` is transposed.** The code passes `(n_times, n_channels)`.\n\n[\n{\"where\": \"break  # end of the time segment   (mne/utils/numerics.py, reached from `_, inds = _reject_data_segments(` in _clean_rerp_input)\", \"input\": \"A 100 Hz raw of 1050 samples with a large spike at sample 1020, events near the end, reject=dict(eeg=100e-6), tstep=1.0. Or any clean raw shorter than tstep with reject or flat set.\", \"now\": \"The final partial window is never checked or added to drop_inds, so the spike is included in the regression. For a recording shorter than tstep, RuntimeError 'No clean segment found' is raised.\", \"should\": \"The trailing samples should be checked against reject/flat and dropped only if they fail, and clean short recordings should be fitted.\", \"why\": \"Data the user asked to have rejected silently contaminates the estimates, and clean data can raise.\"},\n{\"where\": \"onsets = -(events[np.where(covs != 0), 0] + tmin_)[0]\", \"input\": \"covariates=dict(intensity=[1.0, 2.0, 0.0, 3.0]) with four events\", \"now\": \"For a list or tuple, `covs != 0` is the single value True, not an elementwise mask. np.where then raises on recent NumPy; on older NumPy it selects only index 0, which leads to wrong onsets or a shape error.\", \"should\": \"Convert with np.asarray(covs) first and fit the same model as for an array.\", \"why\": \"The documentation says covariate values only need to be array-like.\"},\n{\"where\": \"onsets = -(events[np.isin(events[:, 2], ids), 0] + tmin_)\", \"input\": \"event_id=dict(aud={1, 2})\", \"now\": \"np.isin treats a set as a single object, so no events match. The condition's columns are all zero and the default solver fails with a singular-matrix error; a regularized custom solver would return zeros with nave=0.\", \"should\": \"All events with code 1 or 2 should be assigned to the condition, for example by converting ids to a list.\", \"why\": \"The documentation allows any iterable of integers as an event_id value.\"},\n{\"where\": \"if isinstance(tmin, float | int):   (and the matching tmax line)\", \"input\": \"tmin=np.float32(-0.1), or tmax=np.int64(1)\", \"now\": \"The value is treated as a dict and raises AttributeError: object has no attribute 'get'.\", \"should\": \"Any real scalar should apply to all conditions.\", \"why\": \"NumPy scalars are reasonable values for a parameter documented as float, for example when taken from a times array.\"},\n{\"where\": \"if len(set(events[:, 0])) < len(events[:, 0]):\", \"input\": \"event_id=dict(stim=1), no covariates, decim=4, and an unmodelled trigger (code 5) falling in the same decimated sample as a stim event\", \"now\": \"ValueError about duplicate time points, although the code-5 event is not part of the model.\", \"should\": \"Without covariates, only the events selected by event_id should be checked for duplicates, and the fit should proceed.\", \"why\": \"An event that contributes nothing to the design matrix blocks a valid analysis.\"},\n{\"where\": \"coefs = solver(X, data.T)\", \"input\": \"A custom solver written to the docstring, which says y has shape (n_channels, n_times), e.g. one that loops over y's rows as channels\", \"now\": \"The solver receives y with shape (n_times, n_channels), so it fails or treats time points as channels.\", \"should\": \"The documentation should state (n_times, n_channels), matching the existing behaviour that current solvers rely on.\", \"why\": \"The documented interface for user-supplied solvers does not match what is actually passed.\"}\n]",
+ "cost": 0.16848960000000002,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/regression.py'}",
+  "{'pattern': 'linear_regression_raw|_reject_data_segments|_prepare_rerp', 'output_mode': 'content'}",
+  "{'pattern': 'def _reject_data_segments', 'path': 'mne/utils', 'output_mode': 'content', '-A': 60}",
+  "{'pattern': 'def _picks_to_idx', 'path': 'mne/_fiff/pick.py', 'output_mode': 'content', '-A': 110}",
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/tests/test_regression.py'}",
+  "{'pattern': 'def _is_good\\\\b', 'path': 'mne/epochs.py', 'output_mode': 'content', '-A': 100}",
+  "{'pattern': 'def (channel_indices_by_type|pick_info)\\\\b', 'path': 'mne/_fiff/pick.py', 'output_mode': 'content', '-A': 75}",
+  "{'pattern': 'class EvokedArray', 'path': 'mne/evoked.py', 'output_mode': 'content', '-A': 140}"
+ ]
+}

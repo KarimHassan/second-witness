@@ -1,0 +1,38 @@
+{
+ "found": [
+  {
+   "where": "return 0",
+   "input": "pd.Series([5, 5, 5], index=['a','b','c'], name='x').z_score()",
+   "now": "Returns the Python int 0, not a Series.",
+   "should": "Return a Series with the same length, index and name, filled with 0 (or NaN, if undefined z-scores are preferred).",
+   "why": "The documented return is the transformed Series. A scalar breaks chaining and index access, and assigning it to a column hides missing values by writing 0 into those rows too."
+  },
+  {
+   "where": "if std == 0:",
+   "input": "pd.Series([0.1, 0.1, 0.1]).z_score()",
+   "now": "The computed mean is 0.10000000000000002, so std is about 1.7e-17 rather than 0, and every element gets a z-score of about -0.82.",
+   "should": "Treat the Series as constant and give the same result as for any other constant Series.",
+   "why": "An exact comparison with 0 misses floating-point rounding residue, so identical values are reported as lying well below their own mean."
+  },
+  {
+   "where": "if std == 0:\n        return 0",
+   "input": "d = {}; pd.Series([5, 5, 5]).z_score(moments_dict=d)",
+   "now": "d stays empty, so a later d['mean'] raises KeyError. A reused dict keeps stale values from an earlier call.",
+   "should": "Store d['mean'] = 5.0 and d['std'] = 0.0 before returning.",
+   "why": "The documentation says the mean and standard deviation are saved whenever moments_dict is not None."
+  },
+  {
+   "where": "if std == 0:",
+   "input": "pd.Series([5], dtype='Int64').z_score(), or an all-missing Float64 Series",
+   "now": "std is pd.NA, and the if statement raises TypeError: boolean value of NA is ambiguous.",
+   "should": "Return a Series of missing values, as the NumPy float dtypes do when std is NaN.",
+   "why": "Nullable dtypes are ordinary input, for example after convert_dtypes(), and an undefined std should not crash the method."
+  }
+ ],
+ "text": "I found three bugs in `z_score` (`janitor/math.py:287-330`). I had no way to run code here, so these come from reading the source and from how pandas and floating-point arithmetic behave.\n\n1. **A constant Series returns the scalar `0`.** The method is documented to return a Series, so the index, name and length are lost.\n2. **A constant float Series can slip past the `std == 0` check.** Rounding in the mean can leave a tiny non-zero std, and identical values then get non-zero z-scores.\n3. **The same early return skips `moments_dict`.** The documentation says the moments are saved whenever a dict is passed.\n\nA fourth, lower-priority case is included in the list: with nullable dtypes, an undefined std is `pd.NA`, so `if std == 0` raises.\n\n```json\n[\n  {\n    \"where\": \"return 0\",\n    \"input\": \"pd.Series([5, 5, 5], index=['a','b','c'], name='x').z_score()\",\n    \"now\": \"Returns the Python int 0, not a Series.\",\n    \"should\": \"Return a Series with the same length, index and name, filled with 0 (or NaN, if undefined z-scores are preferred).\",\n    \"why\": \"The documented return is the transformed Series. A scalar breaks chaining and index access, and assigning it to a column hides missing values by writing 0 into those rows too.\"\n  },\n  {\n    \"where\": \"if std == 0:\",\n    \"input\": \"pd.Series([0.1, 0.1, 0.1]).z_score()\",\n    \"now\": \"The computed mean is 0.10000000000000002, so std is about 1.7e-17 rather than 0, and every element gets a z-score of about -0.82.\",\n    \"should\": \"Treat the Series as constant and give the same result as for any other constant Series.\",\n    \"why\": \"An exact comparison with 0 misses floating-point rounding residue, so identical values are reported as lying well below their own mean.\"\n  },\n  {\n    \"where\": \"if std == 0:\\n        return 0\",\n    \"input\": \"d = {}; pd.Series([5, 5, 5]).z_score(moments_dict=d)\",\n    \"now\": \"d stays empty, so a later d['mean'] raises KeyError. A reused dict keeps stale values from an earlier call.\",\n    \"should\": \"Store d['mean'] = 5.0 and d['std'] = 0.0 before returning.\",\n    \"why\": \"The documentation says the mean and standard deviation are saved whenever moments_dict is not None.\"\n  },\n  {\n    \"where\": \"if std == 0:\",\n    \"input\": \"pd.Series([5], dtype='Int64').z_score(), or an all-missing Float64 Series\",\n    \"now\": \"std is pd.NA, and the if statement raises TypeError: boolean value of NA is ambiguous.\",\n    \"should\": \"Return a Series of missing values, as the NumPy float dtypes do when std is NaN.\",\n    \"why\": \"Nullable dtypes are ordinary input, for example after convert_dtypes(), and an undefined std should not crash the method.\"\n  }\n]\n```",
+ "cost": 0.0518238,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/74867436b7-before/janitor/math.py'}",
+  "{'pattern': 'z_score|zscore', 'output_mode': 'content'}"
+ ]
+}

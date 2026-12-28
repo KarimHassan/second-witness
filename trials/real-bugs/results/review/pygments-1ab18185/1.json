@@ -1,0 +1,21 @@
+{
+ "found": [
+  {
+   "where": "self.content_type = None",
+   "input": "lx = HttpLexer(); a = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\nContent-Type: application/json\\n\\n{}'); b = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\n\\n{\"a\": 1}'); list(a); list(b)",
+   "now": "b's body is lexed as JSON, because the reset for b ran before a was consumed and a left content_type set to 'application/json'.",
+   "should": "b has no Content-Type header, so its body should be a single Text token, whatever order the streams are created and consumed in.",
+   "why": "The reset runs when the method is called, but lexing happens later in a lazy generator, and the content type is kept in shared instance state."
+  }
+ ],
+ "text": "I found one bug, and it is low severity. I could only read the code, not run it, so this comes from tracing it by hand.\n\n**The `Content-Type` of one message can leak into another** (`pygments/lexers/textfmts.py:130`)\n\n`get_tokens_unprocessed` resets `self.content_type` as soon as it is called. `RegexLexer.get_tokens_unprocessed` is a generator, though, so no lexing happens until the result is iterated. If you create two token streams from one lexer instance and then consume them in order:\n\n1. The first stream sets `self.content_type` while lexing its headers.\n2. The second stream is not reset again when it starts.\n3. If the second message has no `Content-Type` header, its body is lexed with the first message's type.\n\nThe same shared attribute also lets interleaved or multithreaded use of one instance overwrite the type between a message's headers and its body. Keeping the content type per call would fix both cases. Moving the reset into a generator would fix only the sequential case.\n\nThe ordinary pattern of consuming each result before asking for the next is not affected.\n\n[{\"where\": \"self.content_type = None\", \"input\": \"lx = HttpLexer(); a = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\\\nContent-Type: application/json\\\\n\\\\n{}'); b = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\\\n\\\\n{\\\"a\\\": 1}'); list(a); list(b)\", \"now\": \"b's body is lexed as JSON, because the reset for b ran before a was consumed and a left content_type set to 'application/json'.\", \"should\": \"b has no Content-Type header, so its body should be a single Text token, whatever order the streams are created and consumed in.\", \"why\": \"The reset runs when the method is called, but lexing happens later in a lazy generator, and the content type is kept in shared instance state.\"}]",
+ "cost": 0.11351660000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/textfmts.py', 'limit': 230}",
+  "{'pattern': 'def get_tokens_unprocessed|def get_tokens\\\\b|def do_insertions|def get_lexer_for_mimetype|def analyse_text|def _preprocess_lexer_input', 'path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments', 'glob': '{lexer.py,lexers/__init__.py}', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexer.py', 'offset': 200, 'limit': 600}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/__init__.py', 'offset': 225, 'limit': 50}",
+  "{'pattern': \"HttpLexer|'http'\", 'path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before', 'glob': '*.{py,rst}', 'output_mode': 'content'}",
+  "{'pattern': 'tests/**/*http*'}"
+ ]
+}

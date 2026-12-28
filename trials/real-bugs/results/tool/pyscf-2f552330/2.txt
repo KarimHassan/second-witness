@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in SCRATCH/run/tool/pyscf-2f552330/2.py)
+checked: SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/gto/eval_gto.py
+
+The author said this is not settled by what it was given:
+  - nimgs and rcut have no stated definition or precedence; does nimgs count images per side of each axis, is rcut (in Bohr) a bound on |L| or on atom-image distance, and which wins if both are given?
+  - discard has no stated criterion; which vectors does discard=True remove, measured from which reference point and with what threshold?

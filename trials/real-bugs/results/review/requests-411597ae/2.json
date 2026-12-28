@@ -1,0 +1,27 @@
+{
+ "found": [
+  {
+   "where": "if name and isinstance(name, (str, bytes)) and name[0] != \"<\" and name[-1] != \">\":",
+   "input": "requests.post(url, files={'upload': open('<draft> notes.txt', 'rb')}), or an object with name='a->b>'",
+   "now": "guess_filename returns None because the name starts with '<' or ends with '>', so the multipart filename silently becomes the field name 'upload'.",
+   "should": "Return the basename ('<draft> notes.txt'). Only skip pseudo-names that are wrapped in both '<' and '>', such as '<stdin>'.",
+   "why": "These are legal filenames on POSIX systems, but the condition rejects a name that has just one of the two markers."
+  },
+  {
+   "where": "if name and isinstance(name, (str, bytes)) and name[0] != \"<\" and name[-1] != \">\":",
+   "input": "guess_filename(obj) where obj.name == b'<stdin>'",
+   "now": "Returns b'<stdin>', because name[0] and name[-1] are integers for bytes and never equal '<' or '>'.",
+   "should": "Return None, as it does for the str '<stdin>'.",
+   "why": "The function explicitly accepts bytes names, but its pseudo-name filter only works for str."
+  }
+ ],
+ "text": "I found two bugs, both minor and both in the pseudo-name check at `src/requests/utils.py:286`. I didn't run any code; these come from reading it and its caller.\n\n1. **Real filenames are rejected.** The check returns `None` if the name starts with `<` **or** ends with `>`. Pseudo-names such as `<stdin>` have both. The check also looks at the whole path rather than the basename, so a relative directory beginning with `<` rejects every file under it. In a `files=` upload, `_encode_files` then falls back to the form field name (`models.py:233`), so the filename and extension are lost without any error.\n\n2. **The check does nothing for `bytes` names.** Indexing `bytes` gives an integer, which never equals `\"<\"` or `\">\"`. A `bytes` pseudo-name such as `b\"<stdin>\"` is therefore returned as a filename, although the same name as `str` is rejected.\n\n```json\n[\n  {\n    \"where\": \"if name and isinstance(name, (str, bytes)) and name[0] != \\\"<\\\" and name[-1] != \\\">\\\":\",\n    \"input\": \"requests.post(url, files={'upload': open('<draft> notes.txt', 'rb')}), or an object with name='a->b>'\",\n    \"now\": \"guess_filename returns None because the name starts with '<' or ends with '>', so the multipart filename silently becomes the field name 'upload'.\",\n    \"should\": \"Return the basename ('<draft> notes.txt'). Only skip pseudo-names that are wrapped in both '<' and '>', such as '<stdin>'.\",\n    \"why\": \"These are legal filenames on POSIX systems, but the condition rejects a name that has just one of the two markers.\"\n  },\n  {\n    \"where\": \"if name and isinstance(name, (str, bytes)) and name[0] != \\\"<\\\" and name[-1] != \\\">\\\":\",\n    \"input\": \"guess_filename(obj) where obj.name == b'<stdin>'\",\n    \"now\": \"Returns b'<stdin>', because name[0] and name[-1] are integers for bytes and never equal '<' or '>'.\",\n    \"should\": \"Return None, as it does for the str '<stdin>'.\",\n    \"why\": \"The function explicitly accepts bytes names, but its pseudo-name filter only works for str.\"\n  }\n]\n```",
+ "cost": 0.053071999999999994,
+ "looked": [
+  "{'pattern': 'guess_filename', 'output_mode': 'content'}",
+  "{'pattern': 'def guess_filename|^from|^import|basestring|builtin_str', 'path': 'src/requests', 'glob': '{utils,compat,models}.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/psf__requests/w/411597aec6-before/src/requests/utils.py', 'offset': 270, 'limit': 40}",
+  "{'file_path': 'SCRATCH/repos/psf__requests/w/411597aec6-before/src/requests/models.py', 'offset': 150, 'limit': 125}",
+  "{'file_path': 'SCRATCH/repos/psf__requests/w/411597aec6-before/tests/test_utils.py', 'offset': 315, 'limit': 30}"
+ ]
+}

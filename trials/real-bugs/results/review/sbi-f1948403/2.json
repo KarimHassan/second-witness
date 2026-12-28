@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "Y = log_potential.exp().unsqueeze(-1)",
+   "input": "q = Normal(0, 1) wrapped in Independent over 1 dim, potential_function = lambda t: q.log_prob(t) - 200 (q exactly proportional to the target); or any posterior with many iid observations. A +100 offset shows the overflow case.",
+   "now": "Y underflows to all zeros (or its squares do), so R2 = 1 - 0/0 = nan. For large positive log potentials Y is inf and the result is nan or an error.",
+   "should": "Return about 1.0. The score should not depend on an additive constant in the log potential, for example by using (log_potential - log_potential.max()).exp().",
+   "why": "The potential is an unnormalized log density with arbitrary offset, and exponentiating it directly in float32 leaves the representable range for ordinary values."
+  },
+  {
+   "where": "X = log_q.exp().unsqueeze(-1)",
+   "input": "q = Independent(Normal(zeros(200), ones(200)), 1) with potential_function = q.log_prob (log_q is about -280)",
+   "now": "X is all zeros, so X.T @ X is singular and torch.linalg.solve raises. A very concentrated high-dimensional q overflows X to inf and gives nan.",
+   "should": "Return about 1.0, for example by using (log_q - log_q.max()).exp().",
+   "why": "Densities of high-dimensional, very wide or very narrow distributions are not representable in float32, although R2 is unaffected by rescaling X."
+  },
+  {
+   "where": "r2 = 1 - var_res / var_tot  # R2 statistic to evaluate fit",
+   "input": "q = BoxUniform(zeros(1), ones(1)), potential_function = lambda t: torch.zeros(t.shape[0]) (flat posterior, q exact)",
+   "now": "var_tot is 0, so the result is nan (0/0), or -inf if rounding leaves a nonzero residual.",
+   "should": "Return 1.0 when the residuals are zero up to rounding, since q is exactly proportional to the target.",
+   "why": "R2 is undefined for a constant target, and the function does not handle that case, so a perfect q gets no valid score."
+  }
+ ],
+ "text": "I found three bugs in `proportional_to_joint_diagnostics`. The first two come from exponentiating log densities before the regression. I found them by reading the code; I couldn't run anything here, so the numerical outcomes come from float32 limits.\n\n1. **The potential is exponentiated without rescaling.** `potential_function` returns an unnormalized log posterior, often in the hundreds below zero, for example with many iid observations.\n   - `exp` then underflows, or the squared sums do, and the result is `nan`. Large positive values overflow to `inf`.\n   - This happens even when `q` is exact.\n   - R\u00b2 doesn't change when `Y` is scaled, so subtracting `log_potential.max()` before `exp` fixes it without changing the metric.\n\n2. **`log_q` is exponentiated the same way.** In high dimensions, or with a very wide or very narrow `q`, `X` becomes all zeros or `inf`. With all zeros, `X.T @ X` is singular and `torch.linalg.solve` raises. Subtracting `log_q.max()` fixes this too, because the slope absorbs the constant and isn't returned.\n\n3. **A constant target gives no valid score.** If `exp(potential)` is the same at every sample (a flat posterior with a uniform `q`), `var_tot` is zero. A perfect `q` then scores `nan` or `-inf` instead of 1. This is an edge case and much less likely than the first two.\n\nThe `prop` and `prop_prior` metrics both call this function, so all three affect them.\n\n```json\n[\n  {\n    \"where\": \"Y = log_potential.exp().unsqueeze(-1)\",\n    \"input\": \"q = Normal(0, 1) wrapped in Independent over 1 dim, potential_function = lambda t: q.log_prob(t) - 200 (q exactly proportional to the target); or any posterior with many iid observations. A +100 offset shows the overflow case.\",\n    \"now\": \"Y underflows to all zeros (or its squares do), so R2 = 1 - 0/0 = nan. For large positive log potentials Y is inf and the result is nan or an error.\",\n    \"should\": \"Return about 1.0. The score should not depend on an additive constant in the log potential, for example by using (log_potential - log_potential.max()).exp().\",\n    \"why\": \"The potential is an unnormalized log density with arbitrary offset, and exponentiating it directly in float32 leaves the representable range for ordinary values.\"\n  },\n  {\n    \"where\": \"X = log_q.exp().unsqueeze(-1)\",\n    \"input\": \"q = Independent(Normal(zeros(200), ones(200)), 1) with potential_function = q.log_prob (log_q is about -280)\",\n    \"now\": \"X is all zeros, so X.T @ X is singular and torch.linalg.solve raises. A very concentrated high-dimensional q overflows X to inf and gives nan.\",\n    \"should\": \"Return about 1.0, for example by using (log_q - log_q.max()).exp().\",\n    \"why\": \"Densities of high-dimensional, very wide or very narrow distributions are not representable in float32, although R2 is unaffected by rescaling X.\"\n  },\n  {\n    \"where\": \"r2 = 1 - var_res / var_tot  # R2 statistic to evaluate fit\",\n    \"input\": \"q = BoxUniform(zeros(1), ones(1)), potential_function = lambda t: torch.zeros(t.shape[0]) (flat posterior, q exact)\",\n    \"now\": \"var_tot is 0, so the result is nan (0/0), or -inf if rounding leaves a nonzero residual.\",\n    \"should\": \"Return 1.0 when the residuals are zero up to rounding, since q is exactly proportional to the target.\",\n    \"why\": \"R2 is undefined for a constant target, and the function does not handle that case, so a perfect q gets no valid score.\"\n  }\n]\n```",
+ "cost": 0.06350299999999999,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/f1948403f5-before/sbi/samplers/vi/vi_quality_control.py'}",
+  "{'pattern': 'proportional_to_joint_diagnostics|get_quality_metric|\"prop\"|prop_prior|quality_control', 'output_mode': 'content'}"
+ ]
+}

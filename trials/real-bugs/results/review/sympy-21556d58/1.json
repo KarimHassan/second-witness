@@ -1,0 +1,20 @@
+{
+ "found": [
+  {
+   "where": "frame = Body.frame",
+   "input": "N = Body('N'); P = Body('P', mass=m); P.masscenter.set_vel(N.frame, v*N.x); P.kinetic_energy(N)  (likewise for a rigid Body)",
+   "now": "Raises TypeError, because `frame` becomes the class-level `property` object `Body.frame` instead of a ReferenceFrame.",
+   "should": "Use the passed body's frame (`frame = frame.frame`) and return the same result as P.kinetic_energy(N.frame), here m*v**2/2.",
+   "why": "The docstring says `frame` may be a ReferenceFrame or a Body, but every call with a Body fails."
+  }
+ ],
+ "text": "I found one bug in `Body.kinetic_energy`. I found it by reading the code; I didn't run anything.\n\n**Passing a `Body` as `frame` always raises** (`sympy/physics/mechanics/body.py:256`). The docstring says `frame` may be a `ReferenceFrame` or a `Body`. When it is a `Body`, the code assigns `Body.frame`, which reads the attribute from the class rather than from the argument. That gives the `property` object itself, not a `ReferenceFrame`, so the later velocity or angular velocity lookup rejects it with a `TypeError`. This affects both the particle and rigid-body forms. The fix is `frame = frame.frame`.\n\nThe rest of the method looks right for a `ReferenceFrame` argument, in both the particle and rigid-body branches.\n\n[{\"where\": \"frame = Body.frame\", \"input\": \"N = Body('N'); P = Body('P', mass=m); P.masscenter.set_vel(N.frame, v*N.x); P.kinetic_energy(N)  (likewise for a rigid Body)\", \"now\": \"Raises TypeError, because `frame` becomes the class-level `property` object `Body.frame` instead of a ReferenceFrame.\", \"should\": \"Use the passed body's frame (`frame = frame.frame`) and return the same result as P.kinetic_energy(N.frame), here m*v**2/2.\", \"why\": \"The docstring says `frame` may be a ReferenceFrame or a Body, but every call with a Body fails.\"}]",
+ "cost": 0.1082644,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body.py'}",
+  "{'pattern': 'def (kinetic_energy|linear_momentum|angular_momentum)\\\\b', 'path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/rigidbody.py'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/particle.py', 'limit': 180}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body_base.py'}"
+ ]
+}

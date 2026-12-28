@@ -1,0 +1,6 @@
+18 agree, 0 disagree (tests saved in SCRATCH/run/tool/numpyro-46bc7a74/2.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/sa.py
+
+The author said this is not settled by what it was given:
+  - the proposal covariance normalisation is unstated; should the N adaptation points be normalised by N or N-1?
+  - the returned SAState's diagnostics are not defined here; is mean_accept_prob averaged over all iterations or restarted after warmup?

@@ -1,0 +1,44 @@
+{
+ "found": [
+  {
+   "where": "stat_array = stat_array[dataset.mask.data]",
+   "input": "MapDatasetOnOff with 3 energy bins (data shape (3,1,1)), boolean or no mask_safe, and mask_fit = Map.from_geom(geom, data=np.array([1,0,1]).reshape(3,1,1)) as int (or float, the default dtype of Map.from_geom); then dataset.stat_sum_likelihood()",
+   "now": "An int mask is used as integer fancy indices along axis 0, so it sums copies of bins 1, 0 and 1 instead of bins 0 and 2. A float mask raises IndexError.",
+   "should": "Treat nonzero as included (dataset.mask.data.astype(bool)) and return stat[0] + stat[2], as CashFitStatistic does.",
+   "why": "The mask setters do not enforce a boolean dtype, and mask_safe * mask_fit keeps the int or float dtype. The result is silently wrong or the call crashes."
+  },
+  {
+   "where": "return np.nan_to_num(on_stat_)",
+   "input": "An unmasked bin with acceptance=0 and acceptance_off>0 (so alpha=0), counts=5, counts_off=3, npred_signal=2; then dataset.stat_sum_likelihood()",
+   "now": "get_wstat_mu_bkg computes 0/0 = NaN, the bin's statistic is NaN, and nan_to_num makes it 0. The bin contributes 0 for any model value.",
+   "should": "Use the alpha -> 0 limit, where the ON region has no background: 2*(mu_sig - n_on + n_on*log(n_on/mu_sig)), about 3.16 for this input.",
+   "why": "ON counts in such bins are silently ignored by the likelihood, so they do not constrain the fit."
+  }
+ ],
+ "text": "I found two bugs in `WStatFitStatistic.stat_sum_dataset` and the per-bin function it calls. I traced both by reading the code; I had no way to run it here.\n\n1. **Non-boolean masks are used as indices** (`fit_statistics.py:360`). `stat_array[dataset.mask.data]` only filters correctly if the mask is boolean. An integer 0/1 `mask_fit` silently gives a wrong sum, and a float one raises `IndexError`. `CashFitStatistic` casts the mask to bool, so the same mask works there.\n\n2. **Bins with `alpha == 0` drop out of the statistic** (`fit_statistics.py:350`, reached from line 358). `mu_bkg` evaluates to 0/0, and `np.nan_to_num` turns the resulting NaN into 0. Those bins then add nothing, whatever the counts or model. This only matters if such bins, for example with zero ON acceptance, are not already masked out.\n\n```json\n[\n  {\n    \"where\": \"stat_array = stat_array[dataset.mask.data]\",\n    \"input\": \"MapDatasetOnOff with 3 energy bins (data shape (3,1,1)), boolean or no mask_safe, and mask_fit = Map.from_geom(geom, data=np.array([1,0,1]).reshape(3,1,1)) as int (or float, the default dtype of Map.from_geom); then dataset.stat_sum_likelihood()\",\n    \"now\": \"An int mask is used as integer fancy indices along axis 0, so it sums copies of bins 1, 0 and 1 instead of bins 0 and 2. A float mask raises IndexError.\",\n    \"should\": \"Treat nonzero as included (dataset.mask.data.astype(bool)) and return stat[0] + stat[2], as CashFitStatistic does.\",\n    \"why\": \"The mask setters do not enforce a boolean dtype, and mask_safe * mask_fit keeps the int or float dtype. The result is silently wrong or the call crashes.\"\n  },\n  {\n    \"where\": \"return np.nan_to_num(on_stat_)\",\n    \"input\": \"An unmasked bin with acceptance=0 and acceptance_off>0 (so alpha=0), counts=5, counts_off=3, npred_signal=2; then dataset.stat_sum_likelihood()\",\n    \"now\": \"get_wstat_mu_bkg computes 0/0 = NaN, the bin's statistic is NaN, and nan_to_num makes it 0. The bin contributes 0 for any model value.\",\n    \"should\": \"Use the alpha -> 0 limit, where the ON region has no background: 2*(mu_sig - n_on + n_on*log(n_on/mu_sig)), about 3.16 for this input.\",\n    \"why\": \"ON counts in such bins are silently ignored by the likelihood, so they do not constrain the fit.\"\n  }\n]\n```",
+ "cost": 0.3666639,
+ "looked": [
+  "{'pattern': 'class \\\\w*FitStatistic|def stat_sum_dataset|WStatFitStatistic|def wstat\\\\b|def get_wstat', 'path': 'gammapy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/stats/fit_statistics.py'}",
+  "{'pattern': 'stat_sum_dataset|stat_array_dataset|loglikelihood_dataset|_stat_sum_likelihood|def stat_sum\\\\b|def stat_array\\\\b|def mask\\\\b|def mask_safe|_fit_statistic|stat_type', 'path': 'gammapy', 'glob': '!**/tests/**', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/stats/tests/test_fit_statistics.py', 'offset': 280}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/datasets/map.py', 'offset': 2600, 'limit': 500}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/datasets/core.py', 'limit': 110}",
+  "{'pattern': 'def mask\\\\(self\\\\)|def mask_safe|def mask_fit|def excess|def alpha|def npred_signal|def npred_background|def npred_off|def _counts_statistic|def stat_sum|def stat_array', 'path': 'gammapy/datasets', 'output_mode': 'content', '-A': 25, 'glob': '{map,spectrum,core}.py'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/stats/tests/test_fit_statistics.py', 'limit': 280}",
+  "{'pattern': 'mask_fit|mask_safe.*dtype|astype\\\\(.?bool|def _read_mask|MASK_SAFE|MASK_FIT', 'path': 'gammapy/datasets/map.py', 'output_mode': 'content'}",
+  "{'pattern': 'alpha|acceptance', 'path': 'docs/user-guide/stats', 'output_mode': 'content'}",
+  "{'pattern': 'stat_array|WStat|wstat', 'path': 'gammapy/datasets', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/datasets/map.py', 'offset': 3165, 'limit': 65}",
+  "{'pattern': 'class LazyFitsData|def __set__|def __get__', 'path': 'gammapy/utils/fits.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'def from_hdulist|astype\\\\(bool\\\\)|dtype == .?bool|\\\\\"bool\\\\\"|is_mask|uint8', 'path': 'gammapy/maps', 'glob': '{core,geom}.py', 'output_mode': 'content', '-A': 4}",
+  "{'pattern': 'uint8|astype\\\\(int\\\\)|dtype=bool|astype\\\\(bool\\\\)|is_mask', 'path': 'gammapy/maps', 'output_mode': 'content', 'glob': '!**/tests/**'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/maps/wcs/ndmap.py', 'offset': 95, 'limit': 35}",
+  "{'pattern': 'is_mask|astype\\\\(bool\\\\)|def from_hdulist', 'path': 'gammapy/maps/region/ndmap.py', 'output_mode': 'content', '-A': 12}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/datasets/map.py', 'offset': 1645, 'limit': 25}",
+  "{'pattern': 'mask_safe|mask_fit|from_hdulist', 'path': 'gammapy/datasets/spectrum.py', 'output_mode': 'content'}",
+  "{'pattern': 'mask_safe|QUALITY|quality', 'path': 'gammapy/datasets/io.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/maps/region/ndmap.py', 'offset': 595, 'limit': 112}",
+  "{'pattern': 'def mask_fit|mask_fit = LazyFitsData|def mask_safe\\\\b', 'path': 'gammapy/datasets', 'output_mode': 'content', '-A': 8}"
+ ]
+}

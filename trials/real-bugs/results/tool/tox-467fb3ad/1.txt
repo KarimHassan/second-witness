@@ -1,0 +1,6 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/tox-467fb3ad/1.py)
+checked: SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/replacer.py
+
+The author said this is not settled by what it was given:
+  - positional arguments containing spaces or quotes can be inserted raw or shell-quoted; should each remain one argument in the resulting command, and with which quoting style?
+  - escaped braces such as \{env:X\} are not active tokens, but should the returned command keep the backslashes or remove them?

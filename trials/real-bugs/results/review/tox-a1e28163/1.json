@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "man_in_wheel = Path(sys.prefix) / \"share\" / \"man\" / \"man1\" / \"tox.1\"",
+   "input": "`pip install --user tox` with a system Python (sys.prefix=/usr), then `tox man`",
+   "now": "Looks only at /usr/share/man/man1/tox.1, prints 'Man page not found' and returns 1, although the page is at ~/.local/share/man/man1/tox.1.",
+   "should": "Find the page under the user base (site.getuserbase()), skip linking the file onto itself, give the MANPATH guidance if needed and return 0.",
+   "why": "User installs put wheel data files under the user base, not sys.prefix, and the install docs describe exactly this location."
+  },
+  {
+   "where": "if user_man_file.is_symlink() and user_man_file.resolve() == man_in_wheel:",
+   "input": "Run `tox man` twice with a venv reached through a symlinked directory (e.g. sys.prefix=/home/u/venvs/tox where /home/u/venvs -> /data/venvs), while `man tox` does not yet work",
+   "now": "The second run prints 'File already exists ... Remove it manually' and returns 1, although the link is the one tox created.",
+   "should": "Report that the symlink already exists and return 0.",
+   "why": "Only the left side is resolved; compare with man_in_wheel.resolve() or use samefile."
+  },
+  {
+   "where": "if str(Path.home() / \".local\" / \"share\" / \"man\") in os.environ.get(\"MANPATH\", \"\"):",
+   "input": "MANPATH=/home/u/.local/share/manual: (or /backup/home/u/.local/share/man:) with HOME=/home/u",
+   "now": "Prints 'MANPATH already includes ~/.local/share/man' and omits the setup instructions.",
+   "should": "Warn that MANPATH does not include the directory and print the instructions.",
+   "why": "This is a substring test on the whole string; it should split on os.pathsep and compare whole entries."
+  },
+  {
+   "where": "user_man_file.symlink_to(man_in_wheel)",
+   "input": "`tox man` on Windows without Developer Mode or administrator rights, with tox installed from the wheel",
+   "now": "An uncaught OSError (WinError 1314) ends the command with a traceback.",
+   "should": "Print a message that setup is not possible or not supported there and return a non-zero exit code, or copy the file.",
+   "why": "Creating symlinks on Windows needs privileges, and nothing guards or handles this."
+  }
+ ],
+ "text": "I found four bugs in `setup_man`, including its helper `_create_symlink`. I found them by reading the code and docs; I didn't run anything.\n\n1. **`pip install --user` installs are reported as missing.** The function only looks under `sys.prefix`. A user install puts the wheel's data files under the user base (`~/.local`), which is also where `docs/how-to/install.rst` says the page goes. `tox man` then prints \"Man page not found\" and returns 1. The fix should also check `site.getuserbase()`. When the page found there is already `~/.local/share/man/man1/tox.1`, it should skip the symlink step, or it will report \"File already exists\".\n\n2. **A second run can fail on the link the first run made.** `user_man_file.resolve()` follows every symlink, but `man_in_wheel` is left unresolved. If any part of `sys.prefix` is a symlink, the two never compare equal, and the command returns 1.\n\n3. **The `MANPATH` check matches substrings.** An entry such as `~/.local/share/manual` counts as `~/.local/share/man`. The command then says setup is done and leaves out the instructions.\n\n4. **Windows can get a traceback.** Without symlink privileges, `symlink_to` raises an `OSError` that nothing catches. The tests skip Windows for this reason, but the command itself has no guard.\n\n[{\"where\": \"man_in_wheel = Path(sys.prefix) / \\\"share\\\" / \\\"man\\\" / \\\"man1\\\" / \\\"tox.1\\\"\", \"input\": \"`pip install --user tox` with a system Python (sys.prefix=/usr), then `tox man`\", \"now\": \"Looks only at /usr/share/man/man1/tox.1, prints 'Man page not found' and returns 1, although the page is at ~/.local/share/man/man1/tox.1.\", \"should\": \"Find the page under the user base (site.getuserbase()), skip linking the file onto itself, give the MANPATH guidance if needed and return 0.\", \"why\": \"User installs put wheel data files under the user base, not sys.prefix, and the install docs describe exactly this location.\"}, {\"where\": \"if user_man_file.is_symlink() and user_man_file.resolve() == man_in_wheel:\", \"input\": \"Run `tox man` twice with a venv reached through a symlinked directory (e.g. sys.prefix=/home/u/venvs/tox where /home/u/venvs -> /data/venvs), while `man tox` does not yet work\", \"now\": \"The second run prints 'File already exists ... Remove it manually' and returns 1, although the link is the one tox created.\", \"should\": \"Report that the symlink already exists and return 0.\", \"why\": \"Only the left side is resolved; compare with man_in_wheel.resolve() or use samefile.\"}, {\"where\": \"if str(Path.home() / \\\".local\\\" / \\\"share\\\" / \\\"man\\\") in os.environ.get(\\\"MANPATH\\\", \\\"\\\"):\", \"input\": \"MANPATH=/home/u/.local/share/manual: (or /backup/home/u/.local/share/man:) with HOME=/home/u\", \"now\": \"Prints 'MANPATH already includes ~/.local/share/man' and omits the setup instructions.\", \"should\": \"Warn that MANPATH does not include the directory and print the instructions.\", \"why\": \"This is a substring test on the whole string; it should split on os.pathsep and compare whole entries.\"}, {\"where\": \"user_man_file.symlink_to(man_in_wheel)\", \"input\": \"`tox man` on Windows without Developer Mode or administrator rights, with tox installed from the wheel\", \"now\": \"An uncaught OSError (WinError 1314) ends the command with a traceback.\", \"should\": \"Print a message that setup is not possible or not supported there and return a non-zero exit code, or copy the file.\", \"why\": \"Creating symlinks on Windows needs privileges, and nothing guards or handles this.\"}]",
+ "cost": 0.0845639,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/a1e28163e8-before/src/tox/session/cmd/man.py'}",
+  "{'pattern': 'setup_man|tox man|\\\\bman\\\\b|MANPATH|tox\\\\.1', 'output_mode': 'content', 'glob': '!*.svg'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/a1e28163e8-before/tests/session/cmd/test_man.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/a1e28163e8-before/docs/how-to/install.rst', 'offset': 80, 'limit': 65}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/a1e28163e8-before/docs/changelog.rst', 'offset': 1725, 'limit': 25}"
+ ]
+}

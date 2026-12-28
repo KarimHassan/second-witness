@@ -1,0 +1,35 @@
+{
+ "found": [
+  {
+   "where": "return isinstance(after, _Replaced) or bool(after.partition(\"\\n\")[0].strip())",
+   "input": "[base] commands = two lines, `echo one` and `echo two`; [testenv] commands = `{[base]commands} {posargs:-v}`, run with no positional arguments (also `{env:X:-v}` with X unset, or `{tty:--color}` in a terminal)",
+   "now": "The default is flattened into plain text after the reference, so _shares_line returns True and the referenced lines are joined into one command: `echo one echo two -v`.",
+   "should": "Two commands, `echo one` and `echo two -v`, the same as when the value is supplied by posargs or the environment variable.",
+   "why": "The docs say a substitution later on the line adds its value to the last referenced command. Whether commands get merged should not depend on whether the value or its default was used; merged commands silently skip every command after the first."
+  },
+  {
+   "where": "and any(isinstance(match, MatchExpression) and not match.literal for match in find_replace_expr(replaced))",
+   "input": "[base] commands = python -c 'print(\"\\{\\}\")'; [testenv] commands = {[base]commands}",
+   "now": "The referenced text has no live expression, so it is inserted unparsed. Inside the single quotes shlex keeps the backslashes, and Python receives `print(\"\\{\\}\")`.",
+   "should": "Python receives `print(\"{}\")`, as when the same line is written directly in [testenv] commands.",
+   "why": "The documented backslash escapes are processed for direct text, and for referenced text only if it also happens to contain another substitution, so sharing a command through a reference changes its arguments."
+  }
+ ],
+ "text": "I found two bugs. I traced both through the code but did not run either one.\n\n1. **A default on the same line merges referenced commands into one (most important).** The docs say a later substitution on the line, as in `{[base]commands} {posargs}`, adds its value to the last referenced command. That works when `posargs` is supplied. When a default is used instead, `_default_parts` returns it as ordinary text. `_shares_line` then treats it as authored text right after the reference, and joins every referenced line with spaces. The same happens with `{env:X:-v}` when `X` is unset, and with `{tty:--color}`.\n\n2. **Backslash escapes survive in a referenced value that has no substitution.** `_expand_raw` only re-parses referenced text if it contains a live `{...}` expression. A value holding only `\\{`, `\\}`, `\\[`, `\\]` or `\\:` is inserted with its backslashes, so it behaves differently from the same text written directly. The other replacer's `_replace_args` has the same condition, so a fix should probably cover both.\n\n```json\n[\n{\"where\": \"return isinstance(after, _Replaced) or bool(after.partition(\\\"\\\\n\\\")[0].strip())\", \"input\": \"[base] commands = two lines, `echo one` and `echo two`; [testenv] commands = `{[base]commands} {posargs:-v}`, run with no positional arguments (also `{env:X:-v}` with X unset, or `{tty:--color}` in a terminal)\", \"now\": \"The default is flattened into plain text after the reference, so _shares_line returns True and the referenced lines are joined into one command: `echo one echo two -v`.\", \"should\": \"Two commands, `echo one` and `echo two -v`, the same as when the value is supplied by posargs or the environment variable.\", \"why\": \"The docs say a substitution later on the line adds its value to the last referenced command. Whether commands get merged should not depend on whether the value or its default was used; merged commands silently skip every command after the first.\"},\n{\"where\": \"and any(isinstance(match, MatchExpression) and not match.literal for match in find_replace_expr(replaced))\", \"input\": \"[base] commands = python -c 'print(\\\"\\\\{\\\\}\\\")'; [testenv] commands = {[base]commands}\", \"now\": \"The referenced text has no live expression, so it is inserted unparsed. Inside the single quotes shlex keeps the backslashes, and Python receives `print(\\\"\\\\{\\\\}\\\")`.\", \"should\": \"Python receives `print(\\\"{}\\\")`, as when the same line is written directly in [testenv] commands.\", \"why\": \"The documented backslash escapes are processed for direct text, and for referenced text only if it also happens to contain another substitution, so sharing a command through a reference changes its arguments.\"}\n]\n```",
+ "cost": 0.3875713,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/replacer.py'}",
+  "{'pattern': 'replace_command_lines|posargs|\\\\{env:|\\\\{tty|\\\\{/\\\\}|interactive', 'path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before', 'glob': '{src,docs,tests/config}/**/*.{py,rst,md}', 'output_mode': 'content'}",
+  "{'pattern': 'replace_command_lines', 'output_mode': 'content', '-n': True}",
+  "{'pattern': 'substitut|posargs|\\\\{env|\\\\{tty|\\\\{\\\\[', 'path': 'docs/reference/config.rst', 'output_mode': 'content', 'head_limit': 150}",
+  "{'pattern': 'src/tox/config/{loader/**/*.py,types.py,main.py}'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/ini/__init__.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/types.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/ini/replace.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/str_convert.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/docs/reference/config.rst', 'offset': 3420, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/docs/reference/config.rst', 'offset': 3810, 'limit': 200}",
+  "{'pattern': 'reject_package_discovery', 'path': 'src/tox', 'output_mode': 'content', '-A': 12}",
+  "{'pattern': 'def stringify_reference', 'path': 'src/tox/config/loader/stringify.py', 'output_mode': 'content', '-A': 50}"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "found": [
+  {
+   "where": "path_regex += re.escape(path[idx:]) + \"$\"",
+   "input": "Route(\"/admin\", ep) or Route(\"/users/{id:int}\", ep) with a request for /admin%0A or /users/1%0A (scope[\"path\"] ends in \"\\n\"); also Mount(\"/static\", app) with /static/a%0A",
+   "now": "The route matches, because `$` also matches before a final newline. Under the Mount, path is \"a\" and the computed root_path is \"/static/\", which is wrong.",
+   "should": "The pattern should be anchored at the true end of the string (\\Z), so /admin\\n does not match /admin and no character is silently dropped.",
+   "why": "Code that compares the exact path, such as access-control middleware, can be bypassed while the protected endpoint still runs. Mounted apps also receive an inconsistent root_path."
+  },
+  {
+   "where": "return re.compile(path_regex, flags), path_format, param_convertors",
+   "input": "Route(\"/files/{p:path}\", ep) or Mount(\"/files\", app) with a request for /files/a%0Ab",
+   "now": "No match (404), because the path convertor's `.*` does not match a newline without DOTALL.",
+   "should": "It should match and capture \"a\\nb\" as the rest of the path, for example by using `(?s:.*)` for the path convertor.",
+   "why": "The docs say `path` returns the rest of the path, and `str` parameters already accept newlines. Every Mount relies on this convertor, so such requests never reach the mounted app."
+  }
+ ],
+ "text": "I found two bugs in `compile_path` (`starlette/routing.py:116`), both about newlines in the path. A request containing `%0A` reaches routing as a real `\\n`. I worked these out from the code and Python's `re` rules; I didn't run anything.\n\n1. **A trailing newline is accepted (`routing.py:167`).** In Python, `$` also matches just before a final `\\n`.\n   - `Route(\"/admin\", ...)` matches `/admin%0A`, and so do static or `int` routes such as `/users/1%0A`.\n   - Anything that checks `scope[\"path\"] == \"/admin\"`, such as auth middleware, sees a different string while the admin endpoint still runs.\n   - On a `Mount`, the newline also shifts the slice that computes `root_path`, so the mounted app gets a wrong value.\n   - Ending the pattern with `\\Z` fixes it. The host branch at line 165 should change too for consistency.\n\n2. **`{x:path}` can't capture a newline (`routing.py:173`).** The `path` convertor's regex is `.*`, and the pattern is compiled without `re.DOTALL`.\n   - `/files/a%0Ab` returns 404 for `/files/{p:path}`, although the docs say `path` returns the rest of the path. A `{p}` (`str`) parameter accepts the same newline.\n   - Every `Mount` uses `{path:path}`, so mounted apps never see these requests.\n   - Changing the `path` convertor's regex to `(?s:.*)` fixes this without affecting custom convertors. It needs the `\\Z` fix alongside it.\n\n[{\"where\": \"path_regex += re.escape(path[idx:]) + \\\"$\\\"\", \"input\": \"Route(\\\"/admin\\\", ep) or Route(\\\"/users/{id:int}\\\", ep) with a request for /admin%0A or /users/1%0A (scope[\\\"path\\\"] ends in \\\"\\\\n\\\"); also Mount(\\\"/static\\\", app) with /static/a%0A\", \"now\": \"The route matches, because `$` also matches before a final newline. Under the Mount, path is \\\"a\\\" and the computed root_path is \\\"/static/\\\", which is wrong.\", \"should\": \"The pattern should be anchored at the true end of the string (\\\\Z), so /admin\\\\n does not match /admin and no character is silently dropped.\", \"why\": \"Code that compares the exact path, such as access-control middleware, can be bypassed while the protected endpoint still runs. Mounted apps also receive an inconsistent root_path.\"}, {\"where\": \"return re.compile(path_regex, flags), path_format, param_convertors\", \"input\": \"Route(\\\"/files/{p:path}\\\", ep) or Mount(\\\"/files\\\", app) with a request for /files/a%0Ab\", \"now\": \"No match (404), because the path convertor's `.*` does not match a newline without DOTALL.\", \"should\": \"It should match and capture \\\"a\\\\nb\\\" as the rest of the path, for example by using `(?s:.*)` for the path convertor.\", \"why\": \"The docs say `path` returns the rest of the path, and `str` parameters already accept newlines. Every Mount relies on this convertor, so such requests never reach the mounted app.\"}]",
+ "cost": 0.11827330000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/routing.py', 'limit': 450}",
+  "{'pattern': 'compile_path|param_convertors|path_format|CONVERTOR_TYPES|register_url_convertor|\\\\{host|Host\\\\(', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/convertors.py'}",
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/routing.py', 'offset': 475, 'limit': 60}",
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/docs/routing.md'}",
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/_utils.py', 'offset': 80}"
+ ]
+}

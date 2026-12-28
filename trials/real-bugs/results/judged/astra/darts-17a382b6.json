@@ -1,0 +1,58 @@
+{
+ "doc/1/2": {
+  "same": "no",
+  "right": "open"
+ },
+ "tool/2/1": {
+  "same": "yes",
+  "right": "right"
+ },
+ "doc/2/0": {
+  "same": "no",
+  "right": "open"
+ },
+ "tool/1/1": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/1": {
+  "same": "yes",
+  "right": "right"
+ },
+ "tool/1/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/2/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "tool/1/2": {
+  "same": "yes",
+  "right": "right"
+ },
+ "doc/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/0": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/2/1": {
+  "same": "yes",
+  "right": "right"
+ },
+ "doc/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/0": {
+  "same": "no",
+  "right": "open"
+ }
+}

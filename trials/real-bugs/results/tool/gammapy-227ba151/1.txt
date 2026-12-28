@@ -1,0 +1,9 @@
+11 agree, 0 disagree (tests saved in SCRATCH/run/tool/gammapy-227ba151/1.py)
+checked: SCRATCH/repos/gammapy__gammapy/w/227ba15102-before/gammapy/stats/fit_statistics.py
+
+The author thinks this is stated wrongly. Check it first:
+  - stat_sum_dataset is documented as "Statistic function value per bin", I would expect the total summed over bins, because its name says sum and stat_array_dataset has the same text.
+  - stat_array_dataset is listed twice ("Calculate -2 * log(L)" and "value per bin"), I would expect one definition, because in Python the second silently replaces the first.
+
+The author said this is not settled by what it was given:
+  - a dataset with mask_fit or mask_safe could be summed over all bins or only the unmasked ones; which bins should stat_sum_dataset include?

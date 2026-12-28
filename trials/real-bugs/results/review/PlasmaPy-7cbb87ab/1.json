@@ -1,0 +1,48 @@
+{
+ "found": [
+  {
+   "where": "if not relativistic and not np.isnan(lorentzfactor):",
+   "input": "gyroradius(1*u.T, \"p+\", Vperp=[1e5, 2e5]*u.m/u.s, relativistic=False)",
+   "now": "Raises ValueError because the truth value of an array is ambiguous. The same happens with an array T or a particle list.",
+   "should": "Return two non-relativistic gyroradii, raising only if a Lorentz factor was actually supplied.",
+   "why": "lorentzfactor has been broadcast to the target shape, so np.isnan returns an array. A check such as `not np.all(np.isnan(lorentzfactor))` handles this."
+  },
+  {
+   "where": "Vperp[~isfinite_Vperp] = RelativisticBody(\n            particle,\n            lorentz_factor=lorentzfactor_in,\n        ).velocity",
+   "input": "gyroradius(10*u.uG, \"p+\", lorentzfactor=1e11)",
+   "now": "Returns nan. c*sqrt(1-\u03b3**-2) rounds to c, the momentum becomes inf, and the velocity becomes inf/inf.",
+   "should": "Return about \u03b3\u00b7m\u00b7c/(|q|B), a large finite radius.",
+   "why": "The docstring recommends lorentzfactor for very high \u03b3. The radius should use the supplied \u03b3 with a speed of about c, without round-tripping through momentum."
+  },
+  {
+   "where": "Vperp[isfinite_T] = speeds.thermal_speed(T[isfinite_T], particle=particle)",
+   "input": "gyroradius(1*u.T, [\"p+\", \"e-\"], T=[np.nan, 100]*u.K); similarly Vperp=[np.nan, 1e5]*u.m/u.s with the same list",
+   "now": "Raises a shape-mismatch error, because results for both particles are assigned into one masked slot (the Vperp case fails at the RelativisticBody assignment on the following lines). With 2-D T such as [[100, nan], [100, nan]] K, with Vperp filling the nan positions, the counts match and the second e- or p+ entry is silently computed with the other particle's mass.",
+   "should": "Compute each position with its own particle and return nan where no speed is available.",
+   "why": "Masking T or Vperp does not apply the same mask to the broadcast particle list."
+  },
+  {
+   "where": "if np.any(~isfinite_Vperp & ~isfinite_T) and not np.isscalar(lorentzfactor_in):",
+   "input": "gyroradius(1*u.T, \"p+\", lorentzfactor=np.array([2.0, 3.0]))",
+   "now": "Raises ValueError (\"not currently supported\"). A 0-d array such as np.array(2.0) is rejected too.",
+   "should": "Return one gyroradius per Lorentz factor, as the documented `float` or `~numpy.ndarray` type implies, or document that only a scalar is accepted.",
+   "why": "An array lorentzfactor cannot be combined with Vperp or T according to the docs, so the documented array form has no valid use."
+  }
+ ],
+ "text": "I found four bugs in `gyroradius`. I traced them by reading the code and its helpers; I couldn't execute anything here, so none are confirmed by a run.\n\n1. **`relativistic=False` fails with array inputs** (`lengths.py:266`). `lorentzfactor` has already been broadcast to the output shape, so `not np.isnan(lorentzfactor)` raises \"truth value of an array is ambiguous\" whenever that shape has more than one element. This happens even though no Lorentz factor was given.\n\n2. **Very large Lorentz factors give `nan`** (`lengths.py:297`). Above about \u03b3 = 1e8 on float64 platforms (higher with 80-bit `longdouble`), `c*sqrt(1-\u03b3**-2)` rounds to exactly `c`. `RelativisticBody` then computes an infinite momentum and a velocity of inf/inf. The docstring specifically recommends `lorentzfactor` for very high values. `Vperp=c` also gives `nan` for the same reason.\n\n3. **Particle lists break when only some positions are filled** (`lengths.py:292` and `:297`). The speeds are computed for the whole particle list, or paired against a masked subset of `T`, and then assigned into the masked slots. This usually raises a shape mismatch. If the counts happen to match, `T` values can be paired with the wrong particle.\n\n4. **Array `lorentzfactor` is rejected** (`lengths.py:284`). The docstring allows an `ndarray`, and also says it can't be combined with `Vperp` or `T`. Used alone, though, any array raises `ValueError`. The error message suggests this limit is deliberate, so the fix may be to the documented type instead.\n\n[\n{\"where\": \"if not relativistic and not np.isnan(lorentzfactor):\", \"input\": \"gyroradius(1*u.T, \\\"p+\\\", Vperp=[1e5, 2e5]*u.m/u.s, relativistic=False)\", \"now\": \"Raises ValueError because the truth value of an array is ambiguous. The same happens with an array T or a particle list.\", \"should\": \"Return two non-relativistic gyroradii, raising only if a Lorentz factor was actually supplied.\", \"why\": \"lorentzfactor has been broadcast to the target shape, so np.isnan returns an array. A check such as `not np.all(np.isnan(lorentzfactor))` handles this.\"},\n{\"where\": \"Vperp[~isfinite_Vperp] = RelativisticBody(\\n            particle,\\n            lorentz_factor=lorentzfactor_in,\\n        ).velocity\", \"input\": \"gyroradius(10*u.uG, \\\"p+\\\", lorentzfactor=1e11)\", \"now\": \"Returns nan. c*sqrt(1-\u03b3**-2) rounds to c, the momentum becomes inf, and the velocity becomes inf/inf.\", \"should\": \"Return about \u03b3\u00b7m\u00b7c/(|q|B), a large finite radius.\", \"why\": \"The docstring recommends lorentzfactor for very high \u03b3. The radius should use the supplied \u03b3 with a speed of about c, without round-tripping through momentum.\"},\n{\"where\": \"Vperp[isfinite_T] = speeds.thermal_speed(T[isfinite_T], particle=particle)\", \"input\": \"gyroradius(1*u.T, [\\\"p+\\\", \\\"e-\\\"], T=[np.nan, 100]*u.K); similarly Vperp=[np.nan, 1e5]*u.m/u.s with the same list\", \"now\": \"Raises a shape-mismatch error, because results for both particles are assigned into one masked slot (the Vperp case fails at the RelativisticBody assignment on the following lines). With 2-D T such as [[100, nan], [100, nan]] K, with Vperp filling the nan positions, the counts match and the second e- or p+ entry is silently computed with the other particle's mass.\", \"should\": \"Compute each position with its own particle and return nan where no speed is available.\", \"why\": \"Masking T or Vperp does not apply the same mask to the broadcast particle list.\"},\n{\"where\": \"if np.any(~isfinite_Vperp & ~isfinite_T) and not np.isscalar(lorentzfactor_in):\", \"input\": \"gyroradius(1*u.T, \\\"p+\\\", lorentzfactor=np.array([2.0, 3.0]))\", \"now\": \"Raises ValueError (\\\"not currently supported\\\"). A 0-d array such as np.array(2.0) is rejected too.\", \"should\": \"Return one gyroradius per Lorentz factor, as the documented `float` or `~numpy.ndarray` type implies, or document that only a scalar is accepted.\", \"why\": \"An array lorentzfactor cannot be combined with Vperp or T according to the docs, so the documented array form has no valid use.\"}\n]",
+ "cost": 0.39729119999999996,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/lengths.py'}",
+  "{'pattern': 'class RelativisticBody', 'path': 'src/plasmapy/formulary/relativity.py', 'output_mode': 'content', '-A': 420}",
+  "{'pattern': 'def (thermal_speed|thermal_speed_coefficients)\\\\b', 'path': 'src/plasmapy/formulary', 'output_mode': 'content', '-B': 15, '-A': 200}",
+  "{'pattern': 'def gyrofrequency', 'path': 'src/plasmapy/formulary/frequencies.py', 'output_mode': 'content', '-B': 15, '-A': 130}",
+  "{'pattern': 'gyroradius', 'path': 'tests', 'output_mode': 'files_with_matches'}",
+  "{'pattern': 'src/plasmapy/**/{particle_input,decorators,quantity_input*,validators,checks}*.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/relativity.py', 'offset': 430}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/particles/decorators.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/utils/decorators/validators.py'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/utils/decorators/checks.py', 'offset': 350}",
+  "{'pattern': 'gyroradius', 'path': 'tests/formulary/test_lengths.py', 'output_mode': 'content', '-C': 8}",
+  "{'pattern': 'def Lorentz_factor', 'path': 'src/plasmapy/formulary/relativity.py', 'output_mode': 'content', '-B': 8, '-A': 100}"
+ ]
+}

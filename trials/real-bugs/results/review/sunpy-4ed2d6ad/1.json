@@ -1,0 +1,34 @@
+{
+ "found": [
+  {
+   "where": "timestep = extract_timestep(directorypattern)",
+   "input": "Scraper('http://example.com/{{year:4d}}/{{week_number:2d}}/f.txt').range(TimeRange('2020-03-01', '2020-03-20'))",
+   "now": "extract_timestep ignores %W and steps by years, so it returns only ['http://example.com/2020/00/'].",
+   "should": "Return the directories for the weeks covering the range (2020/08/ to 2020/11/).",
+   "why": "week_number is a supported field, but the directories that hold the requested data are never listed, so files are silently missed."
+  },
+  {
+   "where": "if '/' in self.datetime_pattern:",
+   "input": "Scraper('{{year:4d}}{{month:2d}}{{day:2d}}.fits').range(TimeRange('2020-01-01', '2020-01-02'))",
+   "now": "Raises UnboundLocalError because directorypattern is never assigned.",
+   "should": "Return the current or empty directory (for example [''] or ['./']), with no crash.",
+   "why": "A bare filename pattern is a reasonable input, and there is no else branch for it."
+  },
+  {
+   "where": "directories.append(cur.strftime(directorypattern))",
+   "input": "Scraper('http://example.com/my%20data/{{year:4d}}/f.txt').range(TimeRange('2020-01-01', '2020-01-02'))",
+   "now": "strftime treats %20d (from '%20data') as a format directive, so the 'my%20data' segment comes out garbled, in a platform-dependent way.",
+   "should": "Return ['http://example.com/my%20data/2020/'].",
+   "why": "Percent-encoding is normal in URLs, and literal % characters are not escaped before strftime, so the generated directory does not exist."
+  }
+ ],
+ "text": "I found three bugs in `Scraper.range`. I traced them by reading the code and did not run anything.\n\n1. **Week-numbered directories are silently skipped.** `{week_number:2d}` is an accepted field and becomes `%W`, but `extract_timestep` in `sunpy/net/scraper_utils.py` doesn't recognise `%W`. The step falls back to years, or to nothing if there is no other date field, so `filelist` searches the wrong directories.\n2. **A pattern with no `/` crashes.** `directorypattern` is only assigned inside the `if`, so `range` raises `UnboundLocalError`.\n3. **Percent-encoded URLs get corrupted.** A literal `%20` in the directory part is passed to `strftime` as if it were a format directive. The exact garbled output depends on the platform. This only happens when the directory part also has a date field.\n\n[{\"where\": \"timestep = extract_timestep(directorypattern)\", \"input\": \"Scraper('http://example.com/{{year:4d}}/{{week_number:2d}}/f.txt').range(TimeRange('2020-03-01', '2020-03-20'))\", \"now\": \"extract_timestep ignores %W and steps by years, so it returns only ['http://example.com/2020/00/'].\", \"should\": \"Return the directories for the weeks covering the range (2020/08/ to 2020/11/).\", \"why\": \"week_number is a supported field, but the directories that hold the requested data are never listed, so files are silently missed.\"}, {\"where\": \"if '/' in self.datetime_pattern:\", \"input\": \"Scraper('{{year:4d}}{{month:2d}}{{day:2d}}.fits').range(TimeRange('2020-01-01', '2020-01-02'))\", \"now\": \"Raises UnboundLocalError because directorypattern is never assigned.\", \"should\": \"Return the current or empty directory (for example [''] or ['./']), with no crash.\", \"why\": \"A bare filename pattern is a reasonable input, and there is no else branch for it.\"}, {\"where\": \"directories.append(cur.strftime(directorypattern))\", \"input\": \"Scraper('http://example.com/my%20data/{{year:4d}}/f.txt').range(TimeRange('2020-01-01', '2020-01-02'))\", \"now\": \"strftime treats %20d (from '%20data') as a format directive, so the 'my%20data' segment comes out garbled, in a platform-dependent way.\", \"should\": \"Return ['http://example.com/my%20data/2020/'].\", \"why\": \"Percent-encoding is normal in URLs, and literal % characters are not escaped before strftime, so the generated directory does not exist.\"}]",
+ "cost": 0.1207782,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper.py'}",
+  "{'pattern': 'Scraper\\\\(|\\\\.range\\\\(', 'path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper_utils.py'}",
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/tests/test_scraper.py', 'limit': 110}",
+  "{'pattern': 'pattern *=|baseurl|\\\\{\\\\{(year|month|day|week)', 'path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/dataretriever', 'output_mode': 'content', 'glob': '!**/tests/**'}"
+ ]
+}

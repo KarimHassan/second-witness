@@ -1,0 +1,46 @@
+{
+ "found": [
+  {
+   "where": "if not model_deps[name].isdisjoint(guide_desc[name]):",
+   "input": "guide: z1 ~ Normal(a, 1), z2 ~ Normal(z1, 1). model: z2 ~ Normal(0, 1), z1 ~ Normal(z2, 1). Loss is TraceEnum_ELBO().loss(key, {}, model, config_kl(guide, {'z1'})).",
+   "now": "model_deps and guide_desc come from get_nonreparam_deps, which records only non-reparameterizable sites, so the check passes. KL(q(z1) || p(z1|z2)) is then evaluated with a z2 that was drawn conditional on a z1 sample, which gives a biased loss and gradient. With a = 0, the expected (z1 - z2)^2 term becomes 3 instead of 1.",
+   "should": "Detect dependencies through reparameterized sites too and raise the AssertionError, or fall back to the Monte Carlo log p - log q.",
+   "why": "The analytic KL form is only valid if no model parent of z is a guide descendant of z, whether or not that descendant is reparameterizable."
+  },
+  {
+   "where": "if is_model and model_trace[name][\"infer\"].get(\"kl\") == \"analytic\":",
+   "input": "TraceEnum_ELBO().loss(key, {}, config_kl(model), guide), where z is a latent in both model and guide. This is the usage shown in config_kl's documentation.",
+   "now": "replay sets the model site's infer to a copy of the guide site's infer, which discards the model's kl flag, so a Monte Carlo estimate is used silently. Only flags set on the guide take effect. A model-only site flagged this way raises instead.",
+   "should": "Honour a kl flag set on either the model or the guide site for latents present in both, or raise or warn that it is being ignored.",
+   "why": "config_kl says it configures sites in a model, and that analytic KL is either attempted or an error is raised. Here neither happens."
+  },
+  {
+   "where": "if not site[\"infer\"].get(\"enumerate\") == \"parallel\":",
+   "input": "A guide with numpyro.sample('z', dist.Poisson(rate), infer={'enumerate': 'parallel'}), or a Normal site marked the same way.",
+   "now": "The enum handler skips the site because it has no enumerate support, so z is just sampled. This line still treats it as enumerated and leaves log_measure = log q(z) without subtracting the detached value. Every cost depending on z, including -log q(z), is then multiplied by q(z) (or by the density, for a Normal), giving a wrong loss and gradient with no error.",
+   "should": "Raise an error for a site that cannot be enumerated, or apply the DiCE factor log_measure - detach(log_measure) because the value was sampled.",
+   "why": "Whether to detach is decided by the requested flag rather than by whether enumeration actually happened. The same mismatch occurs when infer['expand'] is true."
+  }
+ ],
+ "text": "I found three bugs. I had no way to run code here, so all three come from reading the source, and none is confirmed by execution.\n\n1. **Analytic KL can silently give a biased loss.** The guard at line 957 only sees non-reparameterizable descendants. A reparameterized descendant gets through.\n2. **`config_kl` applied to the model is ignored.** `replay` overwrites each replayed model site's `infer` with the guide's, so the `kl` flag is lost.\n3. **`enumerate=\"parallel\"` on a site that can't be enumerated gives a wrong loss.** The site is sampled rather than enumerated, but it is still weighted as if it had been enumerated.\n\n[\n  {\n    \"where\": \"if not model_deps[name].isdisjoint(guide_desc[name]):\",\n    \"input\": \"guide: z1 ~ Normal(a, 1), z2 ~ Normal(z1, 1). model: z2 ~ Normal(0, 1), z1 ~ Normal(z2, 1). Loss is TraceEnum_ELBO().loss(key, {}, model, config_kl(guide, {'z1'})).\",\n    \"now\": \"model_deps and guide_desc come from get_nonreparam_deps, which records only non-reparameterizable sites, so the check passes. KL(q(z1) || p(z1|z2)) is then evaluated with a z2 that was drawn conditional on a z1 sample, which gives a biased loss and gradient. With a = 0, the expected (z1 - z2)^2 term becomes 3 instead of 1.\",\n    \"should\": \"Detect dependencies through reparameterized sites too and raise the AssertionError, or fall back to the Monte Carlo log p - log q.\",\n    \"why\": \"The analytic KL form is only valid if no model parent of z is a guide descendant of z, whether or not that descendant is reparameterizable.\"\n  },\n  {\n    \"where\": \"if is_model and model_trace[name][\\\"infer\\\"].get(\\\"kl\\\") == \\\"analytic\\\":\",\n    \"input\": \"TraceEnum_ELBO().loss(key, {}, config_kl(model), guide), where z is a latent in both model and guide. This is the usage shown in config_kl's documentation.\",\n    \"now\": \"replay sets the model site's infer to a copy of the guide site's infer, which discards the model's kl flag, so a Monte Carlo estimate is used silently. Only flags set on the guide take effect. A model-only site flagged this way raises instead.\",\n    \"should\": \"Honour a kl flag set on either the model or the guide site for latents present in both, or raise or warn that it is being ignored.\",\n    \"why\": \"config_kl says it configures sites in a model, and that analytic KL is either attempted or an error is raised. Here neither happens.\"\n  },\n  {\n    \"where\": \"if not site[\\\"infer\\\"].get(\\\"enumerate\\\") == \\\"parallel\\\":\",\n    \"input\": \"A guide with numpyro.sample('z', dist.Poisson(rate), infer={'enumerate': 'parallel'}), or a Normal site marked the same way.\",\n    \"now\": \"The enum handler skips the site because it has no enumerate support, so z is just sampled. This line still treats it as enumerated and leaves log_measure = log q(z) without subtracting the detached value. Every cost depending on z, including -log q(z), is then multiplied by q(z) (or by the density, for a Normal), giving a wrong loss and gradient with no error.\",\n    \"should\": \"Raise an error for a site that cannot be enumerated, or apply the DiCE factor log_measure - detach(log_measure) because the value was sampled.\",\n    \"why\": \"Whether to detach is decided by the requested flag rather than by whether enumeration actually happened. The same mismatch occurs when infer['expand'] is true.\"\n  }\n]",
+ "cost": 0.42672679999999996,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py', 'offset': 700}",
+  "{'pattern': 'get_importance_trace_enum|def plate_to_enum_plate|def _get_log_prob_sum|def get_importance_trace|def _trace_provenance|def compute_log_probs', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/contrib/funsor/infer_util.py'}",
+  "{'pattern': '_without_rsample_stop_gradient|kl_divergence|^from|^import|^    [A-Z]\\\\w+Distribution,', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py', 'output_mode': 'content'}",
+  "{'pattern': 'numpyro/contrib/funsor/*.py'}",
+  "{'pattern': 'TraceEnum_ELBO|analytic', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before', 'output_mode': 'content', 'glob': '*.py'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/contrib/funsor/enum_messenger.py'}",
+  "{'pattern': 'def get_importance_trace\\\\b|def _without_rsample_stop_gradient', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/util.py', 'output_mode': 'content', '-A': 50}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py', 'offset': 340, 'limit': 130}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/test/infer/test_gradient.py', 'offset': 300}",
+  "{'pattern': '^class (replay|substitute|scale|mask|trace)\\\\b', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/handlers.py', 'output_mode': 'content', '-A': 70}",
+  "{'pattern': 'def process_message|def _subsample|class plate\\\\b', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/primitives.py', 'output_mode': 'content', '-A': 50}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/kl.py', 'limit': 160}",
+  "{'pattern': 'class (ExpandedDistribution|MaskedDistribution)\\\\b', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/distribution.py', 'output_mode': 'content', '-A': 170}",
+  "{'pattern': 'MaskedDistribution|Independent|def scale_and_mask', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/kl.py', 'output_mode': 'content', '-A': 3}",
+  "{'pattern': 'def log_prob\\\\(self, value, intermediates|def log_prob\\\\(.*intermediates', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions', 'output_mode': 'content'}",
+  "{'pattern': 'def log_prob', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/distributions/distribution.py', 'output_mode': 'content', '-A': 25}"
+ ]
+}

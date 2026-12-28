@@ -1,0 +1,30 @@
+26 agree, 7 disagree (tests saved in SCRATCH/run/tool/lmfit-py-6d26a15f/2.py)
+checked: SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/lmfit/minimizer.py
+
+  test_derivative_methods_find_quadratic_minimum[Newton-CG]
+    KeyError: 0
+
+  test_derivative_methods_find_quadratic_minimum[trust-ncg]
+    KeyError: 0
+
+  test_derivative_methods_find_quadratic_minimum[trust-exact]
+    KeyError: 0
+
+  test_derivative_methods_find_quadratic_minimum[trust-krylov]
+    KeyError: 0
+
+  test_derivative_methods_find_quadratic_minimum[dogleg]
+    KeyError: 0
+
+  test_default_tol_is_1e_minus_7
+    assert 40 == 60
+
+  test_default_max_nfev[1-4000]
+    assert 923 == 4000 ± 3
+
+The author thinks this is stated wrongly. Check it first:
+  - "If the objective function returns non-finite values then a ValueError will be raised", I would expect this only for nan_policy='raise', because 'propagate' and 'omit' are documented to handle such values differently.
+  - "the sum-of-squares of the array will be used", I would expect "unless reduce_fcn is given", because reduce_fcn is documented to replace the sum of squares for scalar minimizers.
+
+The author said this is not settled by what it was given:
+  - reaching max_nfev during scalar_minimize; should it return a result flagged as aborted or raise an error?

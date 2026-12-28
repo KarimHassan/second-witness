@@ -1,0 +1,29 @@
+{
+ "found": [
+  {
+   "where": "check_consistent_length(y_true, y_pred)",
+   "input": "mean_squared_log_error(pd.Series([1.0, 2.0, 3.0]), pd.DataFrame({'a': [1.0, 2.0, 3.0]}))",
+   "now": "Arrays of shape (3,) and (3, 1) broadcast to (3, 3), so it returns about 0.162 for identical values.",
+   "should": "Return 0.0 by treating both as (3, 1), and raise ValueError when the numbers of output columns differ.",
+   "why": "Only the lengths are checked, so every true value is compared with every prediction and the result is silently wrong."
+  },
+  {
+   "where": "y_true_np = np.maximum(y_true_np, 0)\ny_pred_np = np.maximum(y_pred_np, 0)",
+   "input": "mean_squared_log_error([-5.0], [0.0]), or mean_squared_log_error([-0.5], [0.0])",
+   "now": "Both return 0.0, a perfect score.",
+   "should": "Raise ValueError for values of -1 or below. For values in (-1, 0), use log1p on the actual value (about 0.480 for the second call), or raise if negative targets are not supported.",
+   "why": "Undocumented clipping changes the data being scored and hides bad forecasts, such as negative predictions for a zero or negative target."
+  }
+ ],
+ "text": "I found two bugs in `mean_squared_log_error`. Both return a plausible number with no error. I found them by reading the code and did not run anything, so the example values are calculated by hand.\n\n1. **Mismatched shapes broadcast against each other.** The function only checks that the lengths match. A `Series` for `y_true` and a one-column `DataFrame` for `y_pred` become arrays of shape `(n,)` and `(n, 1)`. Subtracting them gives an `(n, n)` matrix that compares every true value with every prediction, so a perfect forecast scores above zero. The same check also lets `(n, 2)` against `(n, 1)` through.\n\n2. **Negative values are silently replaced with 0.** The docstring says nothing about this. A forecast of 0 for a true value of -5 scores as perfect. Values between -1 and 0 are also clipped, although `log(1 + y)` is defined for them. The inline comment shows the clipping is deliberate, but it still gives a wrong score. If you want to keep it, document it and at least warn.\n\nThe fix for the first is to validate and reshape both inputs with `_check_reg_targets`, as the neighbouring metrics do. For the second, remove the clipping and raise for values of -1 or below.\n\n`MeanSquaredLogError._evaluate_by_index` in `_msle.py` repeats the same clipping, so change it there too.\n\n[\n{\"where\": \"check_consistent_length(y_true, y_pred)\", \"input\": \"mean_squared_log_error(pd.Series([1.0, 2.0, 3.0]), pd.DataFrame({'a': [1.0, 2.0, 3.0]}))\", \"now\": \"Arrays of shape (3,) and (3, 1) broadcast to (3, 3), so it returns about 0.162 for identical values.\", \"should\": \"Return 0.0 by treating both as (3, 1), and raise ValueError when the numbers of output columns differ.\", \"why\": \"Only the lengths are checked, so every true value is compared with every prediction and the result is silently wrong.\"},\n{\"where\": \"y_true_np = np.maximum(y_true_np, 0)\\ny_pred_np = np.maximum(y_pred_np, 0)\", \"input\": \"mean_squared_log_error([-5.0], [0.0]), or mean_squared_log_error([-0.5], [0.0])\", \"now\": \"Both return 0.0, a perfect score.\", \"should\": \"Raise ValueError for values of -1 or below. For values in (-1, 0), use log1p on the actual value (about 0.480 for the second call), or raise if negative targets are not supported.\", \"why\": \"Undocumented clipping changes the data being scored and hides bad forecasts, such as negative predictions for a zero or negative target.\"}\n]",
+ "cost": 0.18421310000000002,
+ "looked": [
+  "{'pattern': 'def mean_squared_log_error|class MeanSquaredLogError|mean_squared_log_error|MeanSquaredLogError', 'path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py', 'offset': 2740, 'limit': 200}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_msle.py'}",
+  "{'pattern': '^from|^import|^def _|^    from', 'path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py', 'offset': 55, 'limit': 420}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_base.py'}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/tests/test_metrics.py', 'offset': 640}"
+ ]
+}

@@ -1,0 +1,5 @@
+22 agree, 0 disagree (tests saved in SCRATCH/run/tool/sympy-870cf027/1.py)
+checked: SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/sdm.py
+
+The author said this is not settled by what it was given:
+  - mixed domains (e.g. a ZZ matrix stacked on a QQ matrix) are not covered, so should vstack reject them or convert to a common domain?

@@ -1,0 +1,57 @@
+{
+ "found": [
+  {
+   "where": "mp3_path = syspath.with_suffix(\".mp3\")",
+   "input": "remux_mpeglayer3_wav(Path(\"/music/song.mp3\")) where song.mp3 is really a RIFF/WAVE file with format tag 0x55 (also \"song.MP3\" on a case-insensitive filesystem)",
+   "now": "mp3_path is the same file as the input. write_bytes overwrites it, then util.remove(path) deletes it, and the returned path does not exist.",
+   "should": "The audio is kept: write to a temporary file and replace the original, or choose a distinct name, and never remove the file just written.",
+   "why": "This loses the user's only copy of the audio. mutagen.wave.WAVE parses the content regardless of the extension, so misnamed files reach this code."
+  },
+  {
+   "where": "mp3_path.write_bytes(mp3_data)",
+   "input": "A directory with song.wav (MPEGLAYER3) and an unrelated or better-quality song.mp3, then remux_mpeglayer3_wav(\"song.wav\")",
+   "now": "song.mp3 is silently overwritten with the WAV's stream, and song.wav is deleted.",
+   "should": "The existing file is left alone, for example by writing to util.unique_path(mp3_path) or returning None.",
+   "why": "An import irreversibly destroys a file it was not asked to modify."
+  },
+  {
+   "where": "data_offset = data.find(b\"data\")",
+   "input": "An MPEGLAYER3 WAV whose LIST/INFO or other chunk before the data chunk contains the bytes \"data\", e.g. a title of \"metadata\"",
+   "now": "Extraction starts inside the metadata, writes a corrupt or junk-prefixed .mp3, and deletes the original WAV.",
+   "should": "Walk the RIFF chunk headers and take the payload of the chunk whose ID is \"data\".",
+   "why": "A plain byte search cannot tell a chunk ID from the same bytes inside another chunk's contents."
+  },
+  {
+   "where": "mp3_data = data[data_offset + 8 :]",
+   "input": "An MPEGLAYER3 WAV with a LIST, id3 or other chunk after the data chunk",
+   "now": "Everything to the end of the file, including the trailing chunks and any pad byte, is written into the .mp3.",
+   "should": "Read the 4-byte little-endian chunk size and extract only that many bytes.",
+   "why": "The output is not just the MP3 stream the docstring promises; it carries RIFF junk after the audio."
+  },
+  {
+   "where": "mp3_path.write_bytes(mp3_data)",
+   "input": "An MPEGLAYER3 WAV in a read-only directory or on a full disk",
+   "now": "PermissionError or OSError propagates to the caller (read_item does not catch it). A full disk can leave a partial .mp3, and if util.remove fails, FilesystemError is raised with both files left behind.",
+   "should": "Return None when extraction fails, as documented, after cleaning up any partial output, so the original WAV is imported.",
+   "why": "The docstring says failure returns None, but one unwritable file can instead abort the import."
+  },
+  {
+   "where": "syspath = Path(util.syspath(path))",
+   "input": "On Windows, remux_mpeglayer3_wav(b\"C:\\\\Music\\\\song.wav\")",
+   "now": "The returned path is \\\\?\\C:\\Music\\song.mp3, because the OS-only prefix added by util.syspath is carried into the result.",
+   "should": "Build mp3_path from the original path (Path(os.fsdecode(path))) and apply util.syspath only at filesystem calls, returning C:\\Music\\song.mp3.",
+   "why": "The importer uses the returned value as the item's path, so the prefix can end up in the library and in path comparisons when files are not copied or moved."
+  }
+ ],
+ "text": "I found six bugs in `remux_mpeglayer3_wav`. The first two can permanently destroy user files, and `remux_mp3_in_wav` defaults to `yes`, so I would block the release on them. These come from reading the code; I didn't run anything.\n\n1. **A WAV-format file named `.mp3` is deleted.** `with_suffix(\".mp3\")` returns the input path, so the function overwrites the file and then removes it. `X.MP3` on a case-insensitive filesystem (macOS or Windows by default) ends the same way.\n2. **An existing `.mp3` with the same name is silently overwritten.** Importing `song.wav` next to `song.mp3` destroys the latter.\n3. **The wrong `data` marker can be picked.** The search matches the first occurrence of those bytes anywhere in the file, including inside metadata ahead of the audio. The original is then deleted.\n4. **The data chunk's size is ignored.** Any chunks after the audio are appended to the MP3.\n5. **Filesystem errors are raised instead of returning `None`.** The docstring promises `None` when extraction fails.\n6. **On Windows, the returned path keeps the `\\\\?\\` prefix.** The importer then uses that prefixed path as the item's path.\n\n```json\n[\n  {\n    \"where\": \"mp3_path = syspath.with_suffix(\\\".mp3\\\")\",\n    \"input\": \"remux_mpeglayer3_wav(Path(\\\"/music/song.mp3\\\")) where song.mp3 is really a RIFF/WAVE file with format tag 0x55 (also \\\"song.MP3\\\" on a case-insensitive filesystem)\",\n    \"now\": \"mp3_path is the same file as the input. write_bytes overwrites it, then util.remove(path) deletes it, and the returned path does not exist.\",\n    \"should\": \"The audio is kept: write to a temporary file and replace the original, or choose a distinct name, and never remove the file just written.\",\n    \"why\": \"This loses the user's only copy of the audio. mutagen.wave.WAVE parses the content regardless of the extension, so misnamed files reach this code.\"\n  },\n  {\n    \"where\": \"mp3_path.write_bytes(mp3_data)\",\n    \"input\": \"A directory with song.wav (MPEGLAYER3) and an unrelated or better-quality song.mp3, then remux_mpeglayer3_wav(\\\"song.wav\\\")\",\n    \"now\": \"song.mp3 is silently overwritten with the WAV's stream, and song.wav is deleted.\",\n    \"should\": \"The existing file is left alone, for example by writing to util.unique_path(mp3_path) or returning None.\",\n    \"why\": \"An import irreversibly destroys a file it was not asked to modify.\"\n  },\n  {\n    \"where\": \"data_offset = data.find(b\\\"data\\\")\",\n    \"input\": \"An MPEGLAYER3 WAV whose LIST/INFO or other chunk before the data chunk contains the bytes \\\"data\\\", e.g. a title of \\\"metadata\\\"\",\n    \"now\": \"Extraction starts inside the metadata, writes a corrupt or junk-prefixed .mp3, and deletes the original WAV.\",\n    \"should\": \"Walk the RIFF chunk headers and take the payload of the chunk whose ID is \\\"data\\\".\",\n    \"why\": \"A plain byte search cannot tell a chunk ID from the same bytes inside another chunk's contents.\"\n  },\n  {\n    \"where\": \"mp3_data = data[data_offset + 8 :]\",\n    \"input\": \"An MPEGLAYER3 WAV with a LIST, id3 or other chunk after the data chunk\",\n    \"now\": \"Everything to the end of the file, including the trailing chunks and any pad byte, is written into the .mp3.\",\n    \"should\": \"Read the 4-byte little-endian chunk size and extract only that many bytes.\",\n    \"why\": \"The output is not just the MP3 stream the docstring promises; it carries RIFF junk after the audio.\"\n  },\n  {\n    \"where\": \"mp3_path.write_bytes(mp3_data)\",\n    \"input\": \"An MPEGLAYER3 WAV in a read-only directory or on a full disk\",\n    \"now\": \"PermissionError or OSError propagates to the caller (read_item does not catch it). A full disk can leave a partial .mp3, and if util.remove fails, FilesystemError is raised with both files left behind.\",\n    \"should\": \"Return None when extraction fails, as documented, after cleaning up any partial output, so the original WAV is imported.\",\n    \"why\": \"The docstring says failure returns None, but one unwritable file can instead abort the import.\"\n  },\n  {\n    \"where\": \"syspath = Path(util.syspath(path))\",\n    \"input\": \"On Windows, remux_mpeglayer3_wav(b\\\"C:\\\\\\\\Music\\\\\\\\song.wav\\\")\",\n    \"now\": \"The returned path is \\\\\\\\?\\\\C:\\\\Music\\\\song.mp3, because the OS-only prefix added by util.syspath is carried into the result.\",\n    \"should\": \"Build mp3_path from the original path (Path(os.fsdecode(path))) and apply util.syspath only at filesystem calls, returning C:\\\\Music\\\\song.mp3.\",\n    \"why\": \"The importer uses the returned value as the item's path, so the prefix can end up in the library and in path comparisons when files are not copied or moved.\"\n  }\n]\n```",
+ "cost": 0.08640980000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/beetbox__beets/w/c7422d1933-before/beets/util/extension.py'}",
+  "{'pattern': 'remux_mpeglayer3_wav|fix_extension|util\\\\.extension|from \\\\.extension|MPEGLAYER3|mpeglayer3', 'output_mode': 'content', '-i': True}",
+  "{'file_path': 'SCRATCH/repos/beetbox__beets/w/c7422d1933-before/beets/importer/tasks.py', 'offset': 1420, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/beetbox__beets/w/c7422d1933-before/docs/reference/config.rst', 'offset': 980, 'limit': 45}",
+  "{'pattern': 'def (remove|as_path_like|syspath|unique_path|move|copy)\\\\b', 'path': 'SCRATCH/repos/beetbox__beets/w/c7422d1933-before/beets/util/__init__.py', 'output_mode': 'content', '-A': 45}",
+  "{'pattern': '**/mutagen/wave.py'}",
+  "{'file_path': 'SCRATCH/repos/beetbox__beets/w/c7422d1933-before/test/util/test_extension.py'}"
+ ]
+}

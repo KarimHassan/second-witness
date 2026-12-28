@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run/tool/sktime-ea1bbd6c/2.py)
+checked: SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py
+
+The author said this is not settled by what it was given:
+  - The logarithmic error has no formula (for example log(1 + y) or log(y), and which base), so no absolute value is tested; which is intended?
+  - With square_root=True and multioutput='uniform_average', is the result the mean of each output's RMSLE or the square root of the averaged MSLE?

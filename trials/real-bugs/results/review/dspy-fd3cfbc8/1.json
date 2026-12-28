@@ -1,0 +1,54 @@
+{
+ "found": [
+  {
+   "where": "while progress.completed < len(results) and not self.cancel_jobs.is_set():",
+   "input": "ParallelExecutor(num_threads=4, timeout=0.2, max_errors=10).execute(f, [0, 1, 2]), where f(1) raises, f(0) hangs on its first call and returns at once on the retry",
+   "now": "The retry fills results[0], but completed stays at 2 of 3 because item 1 failed. The loop keeps waiting for the hung first call, forever if it never returns.",
+   "should": "Return once every index has either succeeded or failed, without waiting for superseded duplicate attempts.",
+   "why": "Failed items never increment progress.completed, so a single failure defeats the straggler retry."
+  },
+  {
+   "where": "if results[index] is _UNSET:\n    self._process_outcome(results, index, outcome, progress)",
+   "input": "A straggler item is resubmitted and either both attempts raise, or one attempt raises and the other succeeds (e.g. max_errors=2 with both attempts on one item raising, or max_errors=1 with the retry succeeding first and the original raising while other items are still running)",
+   "now": "safe_func increments error_count for every attempt, so one item can trip max_errors and cancel the run. A failed attempt leaves results[idx] unset, so the index can be appended to failed_indices twice (dspy.Parallel then returns duplicate failed_examples), or stay in failed_indices/exceptions_map after the other attempt succeeds.",
+   "should": "Count and record at most one final outcome per item, and do not report an item as failed if one of its attempts succeeded.",
+   "why": "Resubmission creates two futures for one index, but the error accounting assumes one attempt per item."
+  },
+  {
+   "where": "return self._execute_parallel(function, data)",
+   "input": "ex = ParallelExecutor(num_threads=2, max_errors=5); ex.execute(f_fails_on_item_0, [0, 1]); ex.execute(str, [0, 1]). Or any second call after a first call that was cancelled.",
+   "now": "The second call still reports failed_indices == [0] and the old exception, and errors accumulate across calls towards max_errors. After a cancelled call, every later call raises 'Execution cancelled' without running anything.",
+   "should": "Reset error_count, cancel_jobs, failed_indices and exceptions_map at the start of each execute call, so they describe only that call.",
+   "why": "This per-run state is initialised only in __init__, yet the docstring tells callers to use failed_indices and exceptions_map to identify this call's failures."
+  },
+  {
+   "where": "if isinstance(outcome, Exception):",
+   "input": "ParallelExecutor(num_threads=2).execute(lambda s: ValueError(s), ['a', 'b'])",
+   "now": "Returns [None, None] and lists both indices in failed_indices, although no task raised. error_count is not incremented.",
+   "should": "Return the two ValueError objects as ordinary results, with failed_indices empty.",
+   "why": "Returned and raised exceptions are indistinguishable because safe_func passes a caught exception back as the return value."
+  },
+  {
+   "where": "outcome = safe_function(item)",
+   "input": "with dspy.context(usage_tracker=tracker): ParallelExecutor(num_threads=1).execute(lambda _: dspy.settings.usage_tracker.add_usage('m', {'prompt_tokens': 1}), [1, 2])",
+   "now": "Tasks run directly against the caller's overrides and usage_tracker, so tracker receives both entries. With num_threads=2 each task gets a copy and tracker stays empty.",
+   "should": "Apply the same per-task override copy and usage_tracker deepcopy in the sequential path as in the worker.",
+   "why": "The constructor docstring promises that task-local changes are isolated whether num_threads is 1 or greater."
+  }
+ ],
+ "text": "I found five bugs in `ParallelExecutor.execute`. I traced them by reading the code and did not run any of it.\n\n1. **A hung straggler still blocks the run if any other item failed.** The loop exits only when `progress.completed` reaches `len(data)`, and failed items never count towards it. It therefore keeps waiting on the original hung call even after the retry has succeeded.\n2. **A straggler's two attempts are counted as separate items on failure.** This can cancel a run too early, list one index twice, or report an item that succeeded as failed.\n3. **State carries over between `execute` calls on one executor.** `error_count`, `cancel_jobs`, `failed_indices` and `exceptions_map` are never reset. `dspy.Parallel` and `Evaluate` build a new executor each time, so this affects direct reuse only.\n4. **An exception object returned as a normal value is treated as a failure.**\n5. **`num_threads=1` does not isolate task-local settings**, although the constructor docstring says it does. For example, usage reaches the parent `usage_tracker` with one thread but not with several.\n\n```json\n[\n  {\n    \"where\": \"while progress.completed < len(results) and not self.cancel_jobs.is_set():\",\n    \"input\": \"ParallelExecutor(num_threads=4, timeout=0.2, max_errors=10).execute(f, [0, 1, 2]), where f(1) raises, f(0) hangs on its first call and returns at once on the retry\",\n    \"now\": \"The retry fills results[0], but completed stays at 2 of 3 because item 1 failed. The loop keeps waiting for the hung first call, forever if it never returns.\",\n    \"should\": \"Return once every index has either succeeded or failed, without waiting for superseded duplicate attempts.\",\n    \"why\": \"Failed items never increment progress.completed, so a single failure defeats the straggler retry.\"\n  },\n  {\n    \"where\": \"if results[index] is _UNSET:\\n    self._process_outcome(results, index, outcome, progress)\",\n    \"input\": \"A straggler item is resubmitted and either both attempts raise, or one attempt raises and the other succeeds (e.g. max_errors=2 with both attempts on one item raising, or max_errors=1 with the retry succeeding first and the original raising while other items are still running)\",\n    \"now\": \"safe_func increments error_count for every attempt, so one item can trip max_errors and cancel the run. A failed attempt leaves results[idx] unset, so the index can be appended to failed_indices twice (dspy.Parallel then returns duplicate failed_examples), or stay in failed_indices/exceptions_map after the other attempt succeeds.\",\n    \"should\": \"Count and record at most one final outcome per item, and do not report an item as failed if one of its attempts succeeded.\",\n    \"why\": \"Resubmission creates two futures for one index, but the error accounting assumes one attempt per item.\"\n  },\n  {\n    \"where\": \"return self._execute_parallel(function, data)\",\n    \"input\": \"ex = ParallelExecutor(num_threads=2, max_errors=5); ex.execute(f_fails_on_item_0, [0, 1]); ex.execute(str, [0, 1]). Or any second call after a first call that was cancelled.\",\n    \"now\": \"The second call still reports failed_indices == [0] and the old exception, and errors accumulate across calls towards max_errors. After a cancelled call, every later call raises 'Execution cancelled' without running anything.\",\n    \"should\": \"Reset error_count, cancel_jobs, failed_indices and exceptions_map at the start of each execute call, so they describe only that call.\",\n    \"why\": \"This per-run state is initialised only in __init__, yet the docstring tells callers to use failed_indices and exceptions_map to identify this call's failures.\"\n  },\n  {\n    \"where\": \"if isinstance(outcome, Exception):\",\n    \"input\": \"ParallelExecutor(num_threads=2).execute(lambda s: ValueError(s), ['a', 'b'])\",\n    \"now\": \"Returns [None, None] and lists both indices in failed_indices, although no task raised. error_count is not incremented.\",\n    \"should\": \"Return the two ValueError objects as ordinary results, with failed_indices empty.\",\n    \"why\": \"Returned and raised exceptions are indistinguishable because safe_func passes a caught exception back as the return value.\"\n  },\n  {\n    \"where\": \"outcome = safe_function(item)\",\n    \"input\": \"with dspy.context(usage_tracker=tracker): ParallelExecutor(num_threads=1).execute(lambda _: dspy.settings.usage_tracker.add_usage('m', {'prompt_tokens': 1}), [1, 2])\",\n    \"now\": \"Tasks run directly against the caller's overrides and usage_tracker, so tracker receives both entries. With num_threads=2 each task gets a copy and tracker stays empty.\",\n    \"should\": \"Apply the same per-task override copy and usage_tracker deepcopy in the sequential path as in the worker.\",\n    \"why\": \"The constructor docstring promises that task-local changes are isolated whether num_threads is 1 or greater.\"\n  }\n]\n```",
+ "cost": 0.20477910000000002,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/utils/parallelizer.py'}",
+  "{'pattern': 'ParallelExecutor|dspy\\\\.Parallel\\\\b|class Parallel', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/predict/parallel.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/utils/callback_context.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/tests/utils/test_parallelizer.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/evaluate/evaluate.py', 'offset': 150, 'limit': 110}",
+  "{'pattern': 'max_errors|num_threads|provide_traceback|thread_local_overrides', 'path': 'dspy/dsp/utils/settings.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/dsp/utils/settings.py', 'offset': 45, 'limit': 230}",
+  "{'pattern': 'usage_tracker|track_usage', 'path': 'dspy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/utils/usage_tracker.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/tests/utils/test_usage_tracker.py', 'offset': 340}"
+ ]
+}

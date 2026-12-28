@@ -1,0 +1,35 @@
+{
+ "found": [
+  {
+   "where": "d_k = psd_iter / (\n                eigvals[:, np.newaxis] * psd_iter + (1 - eigvals[:, np.newaxis]) * var\n            )",
+   "input": "psd_array_multitaper(np.zeros((1, 1000)), 1000.0, adaptive=True); or a signal with one all-zero stretch, using adaptive=True and n_per_seg so that one segment is flat",
+   "now": "psd_iter and var are both 0, so the weights are 0/0 and the PSD is NaN, with a non-convergence warning. When segmented, nanmean/nanmedian silently drops the flat segments and overestimates the power.",
+   "should": "Return 0 power for flat data, as adaptive=False does, and include those segments in the average.",
+   "why": "The weight update does not guard against a zero denominator, and the NaNs it creates look like bad-data NaNs to the segment averaging."
+  },
+  {
+   "where": "if n_overlap >= n_per_seg:",
+   "input": "psd_array_multitaper(np.random.randn(500), 100.0, n_per_seg=1000, n_overlap=500)",
+   "now": "Raises ValueError 'n_overlap (500) must be less than n_per_seg (500)', although the caller passed n_per_seg=1000.",
+   "should": "Use the whole signal as a single segment, adjusting or ignoring n_overlap as the docstring says ('Will be adjusted to be < n_per_seg').",
+   "why": "n_per_seg is clipped to n_times before n_overlap is validated, so a consistent pair of arguments fails on short data."
+  },
+  {
+   "where": "if np.max(np.mean(err**2, axis=0)) < 1e-10:",
+   "input": "psd_array_multitaper(np.random.randn(1000), 1000.0, fmin=10.2, fmax=10.8, adaptive=True)",
+   "now": "freq_mask is empty, so np.max of an empty array raises 'zero-size array to reduction operation maximum which has no identity'.",
+   "should": "Return empty PSD and frequency arrays as adaptive=False does, or raise a clear 'no frequencies found' error for both.",
+   "why": "The adaptive convergence test does not handle an empty frequency selection."
+  }
+ ],
+ "text": "I found three bugs in `psd_array_multitaper`. I could only read the code, not run it, so these come from tracing it by hand.\n\n1. **Adaptive weighting returns NaN for flat signals.** An all-zero channel or segment, or a constant one that becomes exactly zero after DC removal, gives 0/0 in the weight update. With `adaptive=False` the same input gives 0. With segmentation, `nanmean` or `nanmedian` then silently drops the flat segments, so the average comes out too high.\n2. **A valid `n_overlap` is rejected when `n_per_seg` is longer than the signal.** `n_per_seg` is shortened to `n_times` first, and `n_overlap` is checked against the shortened value. The docstring also says `n_overlap` \"will be adjusted\", but the code never adjusts it.\n3. **`adaptive=True` crashes when no frequency bin falls between `fmin` and `fmax`.** The non-adaptive path returns empty arrays instead. This is a minor edge case.\n\n[\n{\"where\": \"d_k = psd_iter / (\\n                eigvals[:, np.newaxis] * psd_iter + (1 - eigvals[:, np.newaxis]) * var\\n            )\", \"input\": \"psd_array_multitaper(np.zeros((1, 1000)), 1000.0, adaptive=True); or a signal with one all-zero stretch, using adaptive=True and n_per_seg so that one segment is flat\", \"now\": \"psd_iter and var are both 0, so the weights are 0/0 and the PSD is NaN, with a non-convergence warning. When segmented, nanmean/nanmedian silently drops the flat segments and overestimates the power.\", \"should\": \"Return 0 power for flat data, as adaptive=False does, and include those segments in the average.\", \"why\": \"The weight update does not guard against a zero denominator, and the NaNs it creates look like bad-data NaNs to the segment averaging.\"},\n{\"where\": \"if n_overlap >= n_per_seg:\", \"input\": \"psd_array_multitaper(np.random.randn(500), 100.0, n_per_seg=1000, n_overlap=500)\", \"now\": \"Raises ValueError 'n_overlap (500) must be less than n_per_seg (500)', although the caller passed n_per_seg=1000.\", \"should\": \"Use the whole signal as a single segment, adjusting or ignoring n_overlap as the docstring says ('Will be adjusted to be < n_per_seg').\", \"why\": \"n_per_seg is clipped to n_times before n_overlap is validated, so a consistent pair of arguments fails on short data.\"},\n{\"where\": \"if np.max(np.mean(err**2, axis=0)) < 1e-10:\", \"input\": \"psd_array_multitaper(np.random.randn(1000), 1000.0, fmin=10.2, fmax=10.8, adaptive=True)\", \"now\": \"freq_mask is empty, so np.max of an empty array raises 'zero-size array to reduction operation maximum which has no identity'.\", \"should\": \"Return empty PSD and frequency arrays as adaptive=False does, or raise a clear 'no frequencies found' error for both.\", \"why\": \"The adaptive convergence test does not handle an empty frequency selection.\"}\n]",
+ "cost": 0.2298606,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/multitaper.py'}",
+  "{'pattern': '_check_return_generator|def _median_biases', 'path': 'mne/time_frequency/psd.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'psd_array_multitaper|_psd_from_mt|_mt_spectra', 'path': 'mne', 'output_mode': 'content', '-A': 12, 'glob': '*.py'}",
+  "{'pattern': 'numpy|scipy', 'path': 'pyproject.toml', 'output_mode': 'content'}",
+  "{'pattern': 'n_per_seg|n_overlap|median|adaptive|nan', 'path': 'mne/time_frequency/tests/test_psd.py', 'output_mode': 'content'}",
+  "{'pattern': 'multitaper|reject_by_annotation|nan', 'path': 'mne/time_frequency/spectrum.py', 'output_mode': 'content', '-C': 3}"
+ ]
+}

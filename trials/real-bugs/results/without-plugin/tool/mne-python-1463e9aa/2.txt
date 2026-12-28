@@ -1,0 +1,14 @@
+14 agree, 1 disagree (tests saved in SCRATCH/run2/tool/mne-python-1463e9aa/2.py)
+checked: SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/regression.py
+
+  test_callable_solver
+    assert (10601, 2) == (12000, 2)
+
+The author thinks this is stated wrongly. Check it first:
+  - `y` has shape (n_channels, n_times) and is solved with dot(X.T, y), expected y of shape (n_times, n_channels), because X.T has n_times columns.
+  - the model is written Y = bX with X of shape (n_times, n_features), expected Y = Xb (or Y.T = X b.T), because the dimensions of bX do not conform.
+  - the reject example gives grad=4000e-12, mag=4e-11, eeg=40e-5, eog=250e-5, expected about 4000e-13, 4e-12, 40e-6 to 150e-6 and 250e-6, because these are roughly ten times usual M/EEG rejection thresholds.
+
+The author said this is not settled by what it was given:
+  - whether the first column of `events` includes raw.first_samp; should samples be counted from the start of the recording or of this Raw object?
+  - how covariates apply to event rows whose codes are not in `event_id`; should those rows still contribute to the covariate predictors or be ignored?

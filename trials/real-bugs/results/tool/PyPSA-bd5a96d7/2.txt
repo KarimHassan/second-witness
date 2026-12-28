@@ -1,0 +1,36 @@
+1 agree, 10 disagree (tests saved in SCRATCH/run/tool/PyPSA-bd5a96d7/2.py)
+checked: SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/constraints.py
+
+  test_secants_never_underestimate_quadratic_loss[Line]
+    AssertionError: assert 'warning' == 'ok'
+
+  test_secants_never_underestimate_quadratic_loss[Transformer]
+    AssertionError: assert 'warning' == 'ok'
+
+  test_default_tolerances_are_met[Line]
+    AssertionError: assert 'warning' == 'ok'
+
+  test_default_tolerances_are_met[Transformer]
+    AssertionError: assert 'warning' == 'ok'
+
+  test_tight_absolute_tolerance_is_met
+    AssertionError: assert 'warning' == 'ok'
+
+  test_loss_is_independent_of_flow_direction
+    ACTUAL: array([396.420963, 396.420963,  40.615282,  40.615282,   1.788854,
+    DESIRED: array([nan, nan, nan, nan, nan, nan])
+
+  test_number_of_constraints_respects_segment_cap[1]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 2 additional constraints per line
+
+  test_number_of_constraints_respects_segment_cap[3]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 6 additional constraints per line
+
+  test_number_of_constraints_respects_segment_cap[7]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 14 additional constraints per line
+
+  test_capped_segments_still_overestimate
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 6 additional constraints per line
+
+The author said this is not settled by what it was given:
+  - the docs say the secants are independent of s_nom_max but not what flow range they cover, so which maximum flow sets the breakpoints for extendable branches?

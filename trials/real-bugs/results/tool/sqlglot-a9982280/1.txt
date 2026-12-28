@@ -1,0 +1,4 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/sqlglot-a9982280/1.py)
+checked: SCRATCH/repos/tobymao__sqlglot/w/a998228089-before/sqlglot/dialects/dialect.py
+
+The author named nothing that looks wrong or is left open.

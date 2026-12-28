@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "self.output_mimetype = langinfo.get(\"mimetype\", \"text/plain\")",
+   "input": "e = ScriptExporter(); e.from_notebook_node(nb_julia)  # mimetype 'text/x-julia'\ne.from_notebook_node(nb_r)  # mimetype 'text/x-r-source', with a raw cell whose metadata is raw_mimetype='text/x-r-source'",
+   "now": "raw_mimetypes stays cached as ['text/x-julia', ''] from the first call, so the R raw cell is silently dropped, and a 'text/x-julia' raw cell in the R notebook would be included.",
+   "should": "Each export should filter raw cells by the current notebook's mimetype, here ['text/x-r-source', ''], giving the same output as a fresh exporter.",
+   "why": "The raw_mimetypes dynamic default is computed from output_mimetype once and cached, while from_notebook_node changes output_mimetype on each call. NbConvertApp reuses one exporter for all notebooks."
+  },
+  {
+   "where": "self.file_extension = langinfo.get(\"file_extension\", \".txt\")",
+   "input": "c = Config(); c.ScriptExporter.file_extension = '.foo'; ScriptExporter(config=c).from_notebook_node(v4.new_notebook())",
+   "now": "resources['output_extension'] is '.txt' (or the notebook's language extension), so the configured value is ignored.",
+   "should": "resources['output_extension'] should be '.foo'.",
+   "why": "file_extension is a config=True trait documented as overridable through config, but the fallback path assigns over it unconditionally."
+  }
+ ],
+ "text": "I found two bugs, both in the plain-script fallback (lines 69\u201372). I traced them by reading the code; I didn't run anything.\n\n**1. A reused exporter keeps the first notebook's raw-cell mimetype** (`script.py:71`)\n\n`raw_mimetypes` defaults to `[self.output_mimetype, \"\"]` (`templateexporter.py:335-337`). traitlets computes that default once and caches it. Later calls change `output_mimetype`, but the list stays the same.\n\nSo if you export a Julia notebook and then an R notebook with one instance, the R export drops its `text/x-r-source` raw cells and keeps any `text/x-julia` ones. `jupyter nbconvert --to script a.ipynb b.ipynb` reuses one instance this way. The content is lost or added without any warning.\n\nA fix is to derive the list for each call and pass it in `resources`, while still respecting a `raw_mimetypes` the user configured.\n\n**2. A configured `file_extension` is overwritten** (`script.py:70`)\n\n`file_extension` is a configurable trait, and the `TemplateExporter` docstring says to override it through config. The fallback replaces it unconditionally with the notebook's `language_info.file_extension`, or `.txt` if there is none. A user's setting therefore has no effect.\n\nA fix is to apply the notebook's value only when the user hasn't set one. Record that at construction, because the trait is also assigned by earlier exports.\n\n```json\n[\n  {\n    \"where\": \"self.output_mimetype = langinfo.get(\\\"mimetype\\\", \\\"text/plain\\\")\",\n    \"input\": \"e = ScriptExporter(); e.from_notebook_node(nb_julia)  # mimetype 'text/x-julia'\\ne.from_notebook_node(nb_r)  # mimetype 'text/x-r-source', with a raw cell whose metadata is raw_mimetype='text/x-r-source'\",\n    \"now\": \"raw_mimetypes stays cached as ['text/x-julia', ''] from the first call, so the R raw cell is silently dropped, and a 'text/x-julia' raw cell in the R notebook would be included.\",\n    \"should\": \"Each export should filter raw cells by the current notebook's mimetype, here ['text/x-r-source', ''], giving the same output as a fresh exporter.\",\n    \"why\": \"The raw_mimetypes dynamic default is computed from output_mimetype once and cached, while from_notebook_node changes output_mimetype on each call. NbConvertApp reuses one exporter for all notebooks.\"\n  },\n  {\n    \"where\": \"self.file_extension = langinfo.get(\\\"file_extension\\\", \\\".txt\\\")\",\n    \"input\": \"c = Config(); c.ScriptExporter.file_extension = '.foo'; ScriptExporter(config=c).from_notebook_node(v4.new_notebook())\",\n    \"now\": \"resources['output_extension'] is '.txt' (or the notebook's language extension), so the configured value is ignored.\",\n    \"should\": \"resources['output_extension'] should be '.foo'.\",\n    \"why\": \"file_extension is a config=True trait documented as overridable through config, but the fallback path assigns over it unconditionally.\"\n  }\n]\n```",
+ "cost": 0.2036093,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/script.py'}",
+  "{'pattern': 'ScriptExporter|script_exporter|nbconvert_exporter|exporters\\\\.script', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/base.py'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/templateexporter.py'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/exporter.py'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/tests/exporters/test_script.py'}",
+  "{'pattern': 'share/templates/{script,python}/**'}",
+  "{'pattern': 'nbconvert_exporter|exporters\\\\.script|ScriptExporter|file_extension', 'path': 'docs', 'output_mode': 'content', 'glob': '*.{rst,md}'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/share/templates/script/script.j2'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/share/templates/script/conf.json'}",
+  "{'pattern': 'output_extension|output_mimetype|file_extension', 'path': 'nbconvert', 'output_mode': 'content', 'glob': '*.py'}",
+  "{'pattern': '**/nbconvert/exporters/python.py'}",
+  "{'pattern': 'raw_mimetype', 'path': 'share/templates', 'output_mode': 'content', '-C': 3}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/nbconvertapp.py', 'offset': 420, 'limit': 270}"
+ ]
+}

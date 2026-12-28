@@ -1,0 +1,25 @@
+{
+ "found": [
+  {
+   "where": "self.offsetMeasureNote = opFrac(self.offsetMeasureNote + change)",
+   "input": "A non-Finale score in 4/4 where measure 2 is a quarter note followed by <forward><duration>(3 quarters)</duration></forward> and nothing else, then measure 3.",
+   "now": "The forward advances only the parser cursor, so measure 2 has highestTime 1.0. It gets paddingRight 3.0 and measure 3 is placed at offset 5.0. The same content in measure 1 is treated as a pickup with paddingLeft 3.0.",
+   "should": "The skipped time should count toward the measure's length (for example with a hidden spacer), so measure 3 starts at offset 8.0 and measure 1 is not treated as a pickup.",
+   "why": "<forward> moves musical time forward, but when it is the last timed item that time is lost, which shifts all later measures and misaligns the parts."
+  }
+ ],
+ "text": "I found one bug. I traced it through the code but didn't run it.\n\n**A trailing `<forward>` in a non-Finale file shortens the measure** (`music21/musicxml/xmlToM21.py:2740`)\n\nWhen Finale workarounds are off, `xmlForward` only moves `offsetMeasureNote` and inserts nothing. If nothing else is inserted after the gap, the measure's `highestTime` never includes it. `PartParser.adjustTimeAttributesFromMeasure` then treats the measure as incomplete:\n\n- **Later measures:** in 4/4, suppose measure 2 is a quarter note followed by `<forward>` for three quarters. It gets `paddingRight = 3.0`, and measure 3 starts at offset 5.0 instead of 8.0. This part then falls out of alignment with parts that fill the bar.\n- **First measure:** the same content is wrongly treated as a pickup, with `paddingLeft = 3.0`.\n\nThe gap counts correctly when a note follows it, so only trailing gaps are lost. Any fix should keep the existing behaviour of adding no visible rests for non-Finale files (`testHiddenRests` checks that no rests are added).\n\n[{\"where\": \"self.offsetMeasureNote = opFrac(self.offsetMeasureNote + change)\", \"input\": \"A non-Finale score in 4/4 where measure 2 is a quarter note followed by <forward><duration>(3 quarters)</duration></forward> and nothing else, then measure 3.\", \"now\": \"The forward advances only the parser cursor, so measure 2 has highestTime 1.0. It gets paddingRight 3.0 and measure 3 is placed at offset 5.0. The same content in measure 1 is treated as a pickup with paddingLeft 3.0.\", \"should\": \"The skipped time should count toward the measure's length (for example with a hidden spacer), so measure 3 starts at offset 8.0 and measure 1 is not treated as a pickup.\", \"why\": \"<forward> moves musical time forward, but when it is the last timed item that time is lost, which shifts all later measures and misaligns the parts.\"}]",
+ "cost": 0.18668090000000004,
+ "looked": [
+  "{'pattern': 'def xmlForward|xmlForward|def xmlBackup|class MeasureParser|def insertInMeasureOrVoice|offsetMeasureNote|endedWithForwardTag|def fullMeasureRest|def parse\\\\(self\\\\)|def xmlToDuration|lastForwardTagCreatedRest|def updateTransposition|def setLastMeasureInfo', 'path': 'music21/musicxml/xmlToM21.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 2420, 'limit': 500}",
+  "{'pattern': 'forward|divisions|lastMeasureOffset|highestTime|lastMeasureWasShort|fullMeasure|paddingRight', 'path': 'music21/musicxml/xmlToM21.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 5040, 'limit': 60}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 1795, 'limit': 270}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 6555, 'limit': 70}",
+  "{'pattern': 'applyFinaleWorkarounds|def strippedText', 'path': 'music21', 'output_mode': 'content', '-A': 8}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 2200, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py', 'offset': 5094, 'limit': 40}",
+  "{'pattern': 'forward|Forward', 'path': 'music21/musicxml/test_xmlToM21.py', 'output_mode': 'content', '-B': 5, '-A': 25}"
+ ]
+}

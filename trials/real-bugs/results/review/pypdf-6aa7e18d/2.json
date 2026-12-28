@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "self.process_operation(b\"Tj\", [\" \"])",
+   "input": "A Hebrew or Arabic font, [<alef bet> -500 <gimel dalet>] TJ, with glyphs shown left to right in visual order",
+   "now": "The space is appended with text += \" \" while the right-to-left run is built by prepending, giving \"DCBA \" (A to D being the glyphs in show order): the words are glued together and the space trails.",
+   "should": "\"DC BA\", with the space between the two words.",
+   "why": "A str operand skips get_display_str, so the synthetic space ignores rtl_dir. The previous[-1] check also looks at the wrong end of a right-to-left run."
+  },
+  {
+   "where": "if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \" \\n\":",
+   "input": "BT /F1 12 Tf 72 700 Td (Hello) Tj 0 -20 Td [-500 (World)] TJ ET (or 100 0 Td for a move along the same line)",
+   "now": "The check sees \"Hello\". process_operation then applies the pending move, which adds \"\\n\" (or \" \"), and appends another space, giving \"Hello\\n World\" (or \"Hello  World\").",
+   "should": "\"Hello\\nWorld\" (or \"Hello World\"): the pending move should be applied before checking whether a space is needed.",
+   "why": "Td, Tm and T* are now deferred until the next Tj, so the last character tested here is stale."
+  },
+  {
+   "where": "if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \" \\n\":",
+   "input": "/F1 12 Tf (space width 278, threshold 132), then q /F2 12 Tf (space width 600, threshold 285) Q, then [(Hello) -200 (World)] TJ",
+   "now": "Q restores F1, but the threshold stays at F2's 285, so the result is \"HelloWorld\". The reverse font order can insert spurious spaces.",
+   "should": "\"Hello World\", using the threshold of the restored F1.",
+   "why": "_handle_save_graphics_state and _handle_restore_graphics_state save and restore the font but not _synthetic_space_threshold."
+  },
+  {
+   "where": "str_widths = self._actual_str_size[\"str_widths\"] - offset * self.font_size * self.char_scale",
+   "input": "extract_text(orientations=(0,)) on horizontal \"Hello\", then rotated text [(a) -20000 (b)] TJ, then horizontal \"World\" placed by Tm a word gap to the right of \"Hello\" on the same line",
+   "now": "The rotated strings add no width, but their offsets do. The inflated width is carried into the next move's gap test and can suppress the space, giving \"HelloWorld\".",
+   "should": "Offsets in a non-extracted orientation should add no width, giving \"Hello World\".",
+   "why": "_handle_tj states that a string in a non-extracted orientation adds no text and no width, but process_tj_offset has no orientation check."
+  }
+ ],
+ "text": "I found four bugs in `process_tj_offset`. I traced them through the code but didn't run any of them, so the outputs below are expected from reading it.\n\n1. **Right-to-left text:** the gap space is appended to the end of the string instead of going through the direction handling, so it ends up at the wrong end of the run.\n2. **After a move:** the \"is a space already there?\" check runs before the pending `Td`/`Tm`/`T*` is applied. This can produce a leading space on a new line, or a double space.\n3. **After `q`/`Q`:** the font is restored but the space threshold isn't, so the gap is judged against the wrong font. The fix belongs in the save and restore handlers.\n4. **Excluded orientations:** offsets still add to the text width, although strings in those orientations add none. This can swallow a later space.\n\n```json\n[\n{\"where\": \"self.process_operation(b\\\"Tj\\\", [\\\" \\\"])\", \"input\": \"A Hebrew or Arabic font, [<alef bet> -500 <gimel dalet>] TJ, with glyphs shown left to right in visual order\", \"now\": \"The space is appended with text += \\\" \\\" while the right-to-left run is built by prepending, giving \\\"DCBA \\\" (A to D being the glyphs in show order): the words are glued together and the space trails.\", \"should\": \"\\\"DC BA\\\", with the space between the two words.\", \"why\": \"A str operand skips get_display_str, so the synthetic space ignores rtl_dir. The previous[-1] check also looks at the wrong end of a right-to-left run.\"},\n{\"where\": \"if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \\\" \\\\n\\\":\", \"input\": \"BT /F1 12 Tf 72 700 Td (Hello) Tj 0 -20 Td [-500 (World)] TJ ET (or 100 0 Td for a move along the same line)\", \"now\": \"The check sees \\\"Hello\\\". process_operation then applies the pending move, which adds \\\"\\\\n\\\" (or \\\" \\\"), and appends another space, giving \\\"Hello\\\\n World\\\" (or \\\"Hello  World\\\").\", \"should\": \"\\\"Hello\\\\nWorld\\\" (or \\\"Hello World\\\"): the pending move should be applied before checking whether a space is needed.\", \"why\": \"Td, Tm and T* are now deferred until the next Tj, so the last character tested here is stale.\"},\n{\"where\": \"if -offset >= self._synthetic_space_threshold and previous and previous[-1] not in \\\" \\\\n\\\":\", \"input\": \"/F1 12 Tf (space width 278, threshold 132), then q /F2 12 Tf (space width 600, threshold 285) Q, then [(Hello) -200 (World)] TJ\", \"now\": \"Q restores F1, but the threshold stays at F2's 285, so the result is \\\"HelloWorld\\\". The reverse font order can insert spurious spaces.\", \"should\": \"\\\"Hello World\\\", using the threshold of the restored F1.\", \"why\": \"_handle_save_graphics_state and _handle_restore_graphics_state save and restore the font but not _synthetic_space_threshold.\"},\n{\"where\": \"str_widths = self._actual_str_size[\\\"str_widths\\\"] - offset * self.font_size * self.char_scale\", \"input\": \"extract_text(orientations=(0,)) on horizontal \\\"Hello\\\", then rotated text [(a) -20000 (b)] TJ, then horizontal \\\"World\\\" placed by Tm a word gap to the right of \\\"Hello\\\" on the same line\", \"now\": \"The rotated strings add no width, but their offsets do. The inflated width is carried into the next move's gap test and can suppress the space, giving \\\"HelloWorld\\\".\", \"should\": \"Offsets in a non-extracted orientation should add no width, giving \\\"Hello World\\\".\", \"why\": \"_handle_tj states that a string in a non-extracted orientation adds no text and no width, but process_tj_offset has no orientation check.\"}\n]\n```",
+ "cost": 0.1546592,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/_text_extraction/_text_extractor.py'}",
+  "{'pattern': 'process_tj_offset|_space_width|space_width|TJ', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before', 'glob': '*.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf/_text_extraction/__init__.py'}",
+  "{'pattern': 'def measure_shown_string|def text_advance|def get_width|def space_width|def _add_space_width', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/6aa7e18dc8-before/pypdf', 'output_mode': 'content', '-A': 40}"
+ ]
+}

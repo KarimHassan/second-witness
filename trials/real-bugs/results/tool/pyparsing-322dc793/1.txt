@@ -1,0 +1,6 @@
+16 agree, 0 disagree (tests saved in SCRATCH/run/tool/pyparsing-322dc793/1.py)
+checked: SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/pyparsing/common.py
+
+The author said this is not settled by what it was given:
+  - "Omitted fields will default to fields from Jan 1, 00:00:00" names no year; which year should be used when the year is omitted?
+  - ISO8601 datetimes may carry "Z" or a UTC offset; should the result be timezone-aware, converted to UTC, or naive with the offset ignored?

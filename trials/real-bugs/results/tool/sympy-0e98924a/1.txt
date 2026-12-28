@@ -1,0 +1,7 @@
+19 agree, 1 disagree (tests saved in SCRATCH/run/tool/sympy-0e98924a/1.py)
+checked: SCRATCH/repos/sympy__sympy/w/0e98924aa6-before/sympy/polys/domains/polynomialring.py
+
+  test_integer_field_constant_denominator_into_rational_ring
+    assert None is not None
+
+The author named nothing that looks wrong or is left open.

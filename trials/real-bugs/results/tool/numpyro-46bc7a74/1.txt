@@ -1,0 +1,10 @@
+17 agree, 1 disagree (tests saved in SCRATCH/run/tool/numpyro-46bc7a74/1.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/sa.py
+
+  test_zero_density_region_is_never_sampled
+    AssertionError: assert np.False_
+    np.False_ = <function all at 0x1077dc230>(array([[nan],\n [n ... type=float32)) + where <ufunc 'absolute'> = np.abs
+
+The author said this is not settled by what it was given:
+  - the acceptance probability of the proposal is named but has no formula here, so only its range and running mean are tested; which expression should `accept_prob` equal?
+  - no threshold or reference energy for `diverging` is given; how large an energy increase, measured from which state, should set it to True?

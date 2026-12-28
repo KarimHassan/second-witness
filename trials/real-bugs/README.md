@@ -72,3 +72,48 @@ mistakes they are rough. It is reported whatever comes out.
 - The review here is one request to one model, not a product such as CodeRabbit, which sees what a pull request changed,
   may run code, and has been tuned. The result is no verdict on such products.
 - Whoever wrote this built the tool.
+
+## Result
+
+```bash
+python trials/real-bugs/count.py trials/real-bugs/results -v
+```
+
+**The first condition does not hold. Beside a review, the tool added nothing: every mistake it found, a review found too.**
+
+| 60 mistakes in 34 projects | Found | 95 % interval |
+|---|---|---|
+| One review of the code | 70.0 % | 59 to 81 |
+| One run of the tool | 5.8 % | 2 to 11 |
+| Two reviews | 71.7 % | 60 to 83 |
+| **A review and the tool** | **70.0 %** | 59 to 81 |
+| One run of the tool, with its remarks on the documentation | 7.5 % | 3 to 13 |
+
+In either of its two runs the tool found 5 of the 60, and the reviews 43. No mistake was found by the tool alone, 38 by a review alone, and 17
+by neither. So by the rule no more features are added.
+
+**Why.** Both judges say for 40 of the 60 that the documentation is silent on what was wrong, and for 13 that it settles it.
+Where it is silent the author has nothing to go by. But that is not all: of the 13, one run of the tool found 15 %, and a review 85 %.
+
+**The price.** Beside the mistake, a review leaves 2.9 other points for each function, and the tool 0.6 and another 0.8 about the documentation. Almost none of the
+review's were judged wrong (0.04 for each function, against 0.23 for the tool's tests). Most of these were read by one judge only, and nobody ran them.
+The 120 reviews came to $25 at list prices.
+
+**How much it can check.** Of 2136 commits that change code and a test and say in their first line that they fix something, 706 (33 %) change one function that the tool can check.
+
+**What did not go as written.**
+
+- GLM was stopped after 12 of the 60 because it was slow, once the outcome was clear. For the other 48 Astra judged alone. On the 12 they agreed on 119 of 122
+  remarks. Claude Opus 5.6 settled the other three, all against the review. It also read the verdicts on 14 mistakes drawn at random and agreed with them.
+- In 5 of the 60 functions the tool never ran: `pytest-rerunfailures` opens a socket as pytest starts, and the protection stopped that. This counts against the tool above. Corrected in 0.13.1.
+  Without the plugin it finds 2 more, 7 of 60 in either run, and both had been found by a review: a review with the tool stays at 70.0 %.
+- For another function its tests could not be loaded, and once no answer came in time.
+- Commits before 10 December were collected but not needed: the 60 go back to 17 December. Five projects could not be installed, among them
+  langchain and hypothesis, and the tests of some others did not run ([collected.json](results/collected.json)). At most 8 commits of a project were tried.
+- The judge GLM was only asked whether a commit corrects a bug when Astra had said so, since both had to.
+
+**What it does not show.**
+
+- At least 14 of the 60 commits name an AI model. If a model reading code found those mistakes, another one will find them more easily. This favours the review.
+- The reviewer was pointed at the function. On a whole pull request it would have more to read.
+- It says nothing about tests that guard code against later changes, nor about the question of the [study](../../study/PLAN.md), which compares tests with tests. It does lower what we expect of it.

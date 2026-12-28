@@ -1,0 +1,42 @@
+{
+ "found": [
+  {
+   "where": "if np.all(data == data.flat[0]):",
+   "input": "data = np.ones((5, 5)); data[2, 2] = np.nan; find_peaks(data, 0.5). The same happens with a constant image plus a mask, or when the only differing pixel is masked.",
+   "now": "The check sees non-constant data. The masked pixel is then replaced by the minimum, the image becomes constant, and all 24 unmasked pixels are returned as peaks.",
+   "should": "Return None with the 'Input data is constant' NoDetectionsWarning, as for a fully unmasked constant image. The check should apply to the unmasked values.",
+   "why": "A flat image has no local peaks, and one bad pixel should not turn every pixel into a detection."
+  },
+  {
+   "where": "if not np.isscalar(threshold):\n        threshold = validate_array(threshold, 'threshold', shape=data.shape)",
+   "input": "find_peaks(data, np.array(5.0))",
+   "now": "Raises ValueError: 'threshold must be a 2D array', because np.isscalar is False for a 0-d array.",
+   "should": "Treat a 0-d array as a scalar threshold, for example by testing np.ndim(threshold) != 0.",
+   "why": "The documentation accepts a float or array_like threshold, and a 0-d array is a valid scalar value."
+  },
+  {
+   "where": "data_max = maximum_filter(data, size=box_size, mode='constant',\n                                  cval=0.0)",
+   "input": "find_peaks(data.astype(np.float16), 1.0), with data non-constant. The footprint and min_separation paths pass the data to the same filter.",
+   "now": "scipy.ndimage raises RuntimeError because the float16 array type is not supported.",
+   "should": "Convert float16 data to float32 before filtering and return the peaks.",
+   "why": "float16 is an ordinary real-valued 2D image that the documentation does not exclude."
+  },
+  {
+   "where": "validate_number(min_separation, 'min_separation',\n                        allow_zero=True)",
+   "input": "find_peaks(data, threshold, min_separation=np.uint8(16))",
+   "now": "The returned float is discarded and np.uint8(16) ** 2 wraps to 0. The circular footprint keeps only its center pixel and diagonal plateau connectivity is turned off, so peaks closer than 16 pixels can be returned.",
+   "should": "Assign the result (min_separation = validate_number(...)) so the radius behaves like 16.0.",
+   "why": "validate_number explicitly accepts NumPy integer scalars, but using them unconverted silently gives wrong detections."
+  }
+ ],
+ "text": "I found four bugs in `find_peaks`. I traced them by reading the code and couldn't run anything here, so none is confirmed by execution. The float16 one depends most on SciPy's behaviour, which I didn't check in the installed version.\n\n1. **Constant images with a masked or NaN pixel** (most important). The constant-data check runs before masking. An otherwise flat image with one NaN or masked pixel passes it, and every unmasked pixel above the threshold is returned as a peak.\n2. **0-d array thresholds are rejected.** `np.isscalar` is `False` for them, so they are treated as 2D images and raise.\n3. **float16 images fail.** The data goes to `scipy.ndimage.maximum_filter` without conversion, and SciPy doesn't support that dtype.\n4. **Small NumPy integer `min_separation` overflows.** The validated float is thrown away, so `radius ** 2` wraps around for types such as `uint8`. The result is wrong, with no error.\n\n```json\n[\n  {\n    \"where\": \"if np.all(data == data.flat[0]):\",\n    \"input\": \"data = np.ones((5, 5)); data[2, 2] = np.nan; find_peaks(data, 0.5). The same happens with a constant image plus a mask, or when the only differing pixel is masked.\",\n    \"now\": \"The check sees non-constant data. The masked pixel is then replaced by the minimum, the image becomes constant, and all 24 unmasked pixels are returned as peaks.\",\n    \"should\": \"Return None with the 'Input data is constant' NoDetectionsWarning, as for a fully unmasked constant image. The check should apply to the unmasked values.\",\n    \"why\": \"A flat image has no local peaks, and one bad pixel should not turn every pixel into a detection.\"\n  },\n  {\n    \"where\": \"if not np.isscalar(threshold):\\n        threshold = validate_array(threshold, 'threshold', shape=data.shape)\",\n    \"input\": \"find_peaks(data, np.array(5.0))\",\n    \"now\": \"Raises ValueError: 'threshold must be a 2D array', because np.isscalar is False for a 0-d array.\",\n    \"should\": \"Treat a 0-d array as a scalar threshold, for example by testing np.ndim(threshold) != 0.\",\n    \"why\": \"The documentation accepts a float or array_like threshold, and a 0-d array is a valid scalar value.\"\n  },\n  {\n    \"where\": \"data_max = maximum_filter(data, size=box_size, mode='constant',\\n                                  cval=0.0)\",\n    \"input\": \"find_peaks(data.astype(np.float16), 1.0), with data non-constant. The footprint and min_separation paths pass the data to the same filter.\",\n    \"now\": \"scipy.ndimage raises RuntimeError because the float16 array type is not supported.\",\n    \"should\": \"Convert float16 data to float32 before filtering and return the peaks.\",\n    \"why\": \"float16 is an ordinary real-valued 2D image that the documentation does not exclude.\"\n  },\n  {\n    \"where\": \"validate_number(min_separation, 'min_separation',\\n                        allow_zero=True)\",\n    \"input\": \"find_peaks(data, threshold, min_separation=np.uint8(16))\",\n    \"now\": \"The returned float is discarded and np.uint8(16) ** 2 wraps to 0. The circular footprint keeps only its center pixel and diagonal plateau connectivity is turned off, so peaks closer than 16 pixels can be returned.\",\n    \"should\": \"Assign the result (min_separation = validate_number(...)) so the radius behaves like 16.0.\",\n    \"why\": \"validate_number explicitly accepts NumPy integer scalars, but using them unconverted silently gives wrong detections.\"\n  }\n]\n```",
+ "cost": 0.2352405,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/detection/peakfinder.py'}",
+  "{'pattern': 'photutils/{detection,utils,centroids}/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_validation.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_quantity_helpers.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_misc.py'}",
+  "{'pattern': 'def centroid_sources', 'path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/centroids', 'output_mode': 'content', '-A': 320}"
+ ]
+}

@@ -1,0 +1,33 @@
+0 agree, 9 disagree (tests saved in SCRATCH/run/tool/tox-a1e28163/2.py)
+checked: SCRATCH/repos/tox-dev__tox/w/a1e28163e8-before/src/tox/session/cmd/man.py
+
+  test_returns_integer_exit_code[/bin/bash]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_returns_integer_exit_code[/bin/zsh]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_returns_integer_exit_code[/usr/bin/fish]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_shows_information_about_man_page[/bin/bash]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_shows_information_about_man_page[/bin/zsh]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_shows_information_about_man_page[/usr/bin/fish]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_exit_code_is_repeatable[/bin/bash]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_exit_code_is_repeatable[/bin/zsh]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+  test_exit_code_is_repeatable[/usr/bin/fish]
+    AttributeError: 'Parsed' object has no attribute 'result_json'
+
+The author said this is not settled by what it was given:
+  - the exit code is not defined, so which value means success, and what should be returned if the man page cannot be found?
+  - "current shell" is not defined, so is it taken from $SHELL or the parent process, and what should each shell's instructions say?

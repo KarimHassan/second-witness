@@ -1,0 +1,70 @@
+1 agree, 20 disagree (tests saved in SCRATCH/run/tool/xarray-6e744ed3/2.py)
+checked: SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/computation/fit.py
+
+  test_exact_line_is_recovered
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_noisy_line_coefficients_and_covariance
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_other_dimensions_are_fitted_independently
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_reduce_dims_pools_all_points
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_two_coordinates_follow_function_argument_order
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_coordinate_supplied_as_dataarray
+    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.
+
+  test_non_dimension_coordinate_by_name
+    ValueError: No arguments to `coords` were identified as a dimension on the calling object, and no dims were supplied to `reduce_dims`. This would result in fitting on scalar data.
+
+  test_skipna_drops_missing_values
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_skipna_with_reduce_dims
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_param_names_for_variadic_function
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_p0_selects_the_solution[1.5-2.0]
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_p0_selects_the_solution[-1.5--2.0]
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_p0_as_dataarray_is_broadcast
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_partial_p0
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_partial_bounds_constrain_only_named_parameter
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_bounds_as_dataarray_are_broadcast
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_kwargs_are_passed_to_curve_fit
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_errors_raise_by_default
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_errors_ignore_gives_nan
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+  test_errors_ignore_keeps_successful_fits
+    AttributeError: 'DataArray' object has no attribute 'data_vars'. Did you mean: 'drop_vars'?
+
+The author thinks this is stated wrongly. Check it first:
+  - `func` returns an array "of length `len(x)`", I would expect one value per data point, because when `x` is a sequence of coordinates `len(x)` is the number of coordinates.
+  - errors come from `scipy.optimize_curve_fit`, I would expect `scipy.optimize.curve_fit`, because that is the function named elsewhere in the documentation.
+
+The author said this is not settled by what it was given:
+  - the outputs are named "[var]_curvefit_coefficients", but a DataArray may be unnamed. What are the output variables called for named and unnamed DataArray input?
+  - the parameter dimension of the coefficients and the two covariance dimensions are not named. What are these dimensions called?

@@ -1,0 +1,10 @@
+12 agree, 0 disagree (tests saved in SCRATCH/run/tool/numpyro-38c8ddea/2.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the documentation says traces are returned, but the signature returns a third frozenset[str]; I would expect it to be described, because callers cannot otherwise know which names it holds.
+  - the summary names the guide trace before the model trace, while the arguments are model first and the return type does not say which is which; I would expect the return order to be stated, because swapping two TraceT values passes type checks.
+
+The author said this is not settled by what it was given:
+  - the contents of the third return value; does it hold the model-only enumerated variables, all enumerated variables, or something else, and does it include plate names?
+  - handling of numpyro.handlers.scale and mask; does the stored log probability include the site's scale, or is it the unscaled distribution log density?

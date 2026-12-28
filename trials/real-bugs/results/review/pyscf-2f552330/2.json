@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "atom_boundary_max[atom_boundary_max > 1] = 1\n    atom_boundary_min[atom_boundary_min <-1] = -1",
+   "input": "cell = pbc.gto.M(a=np.eye(3)*4, atom='He 12 12 12', basis='6-31g'), which is fractional coordinate (3,3,3); then cell.pbc_eval_gto('GTOval_sph', cell.get_uniform_grids([10]*3))",
+   "now": "The search bounds assume atoms lie within one cell of the origin, so some of the negative translations needed to bring images near the grid are never generated. The AO values are truncated.",
+   "should": "Give the same Bloch AOs (up to the k-point phase) as the equivalent cell with He at the origin, by using the true fractional extents or wrapping the atoms consistently.",
+   "why": "The bounds are computed from clipped coordinates, while the images and the distance filter use the real atom positions."
+  },
+  {
+   "where": "Ls_mask = (np.linalg.norm(grids2atm[:,:,:dimension], axis=2) < rcut).any(axis=0)",
+   "input": "A 1D cell periodic along z: a=[[0,0,4],[20,0,0],[0,20,0]], dimension=1, with an atom whose x coordinate (a vacuum direction) exceeds rcut; then get_lattice_Ls(cell)",
+   "now": "Only the Cartesian x component is tested, and the box has zero width in x. Every translation is rejected and Ls is empty, so the AOs evaluate to zero. The periodic z distance is never screened. 2D cells in the xz or yz planes have the same problem.",
+   "should": "Measure distance relative to the actual periodic directions, whatever their Cartesian orientation, and keep the images near the atom.",
+   "why": "`dimension` counts lattice vectors, but here it is used to select Cartesian axes."
+  },
+  {
+   "where": "grids_edge = lib.cartesian_prod([[-.5, 1.]] * dimension).dot(a[:dimension])",
+   "input": "cell.pbc_eval_gto('GTOval_sph', coords + 5*cell.lattice_vectors()[0]) for coords inside the unit cell",
+   "now": "Images are selected only for grid points in fractional [-0.5, 1], so points outside it get missing contributions, possibly near-zero values.",
+   "should": "At the gamma point, return the same values as at coords, since Bloch AOs are periodic. Either account for the actual grid extent or wrap the points and apply the phase.",
+   "why": "eval_gto takes arbitrary coordinates and documents no restriction, but the lattice vectors are chosen without looking at them."
+  },
+  {
+   "where": "def get_lattice_Ls(cell, nimgs=None, rcut=None, dimension=None, discard=True):",
+   "input": "eval_gto.get_lattice_Ls(cell, discard=False)",
+   "now": "The distance filter is still applied, and the result is identical to discard=True.",
+   "should": "Return the unfiltered set of translations, as pbc.tools.get_lattice_Ls does.",
+   "why": "The `discard` argument is accepted but never read."
+  }
+ ],
+ "text": "I found four bugs in `get_lattice_Ls` (`pyscf/pbc/gto/eval_gto.py:192`). I traced these by reading the code; I did not run anything.\n\n1. **Atoms more than one cell from the origin lose images.** Fractional atom coordinates are clipped to [-1, 1] before the search bounds are computed, but the unclipped positions are still used for filtering. Translations that bring a far atom back to the cell are never generated, so AO values and lattice sums are silently wrong.\n\n2. **Low-dimensional cells that are not Cartesian-aligned can drop every image.** The distance filter takes Cartesian components `[:dimension]` as if they were the periodic directions. For a 1D cell periodic along z, it measures the atom's vacuum-direction x offset and ignores z. An atom far enough along x gets an empty `Ls`, so all AOs are zero.\n\n3. **Grid points outside fractional [-0.5, 1] get truncated sums.** Images are screened against that fixed box, not against the caller's `coords`. `eval_gto` accepts arbitrary points and does not wrap them.\n\n4. **`discard=False` is ignored.** Images are filtered regardless. No in-repo caller of this copy passes it, so the impact is small.\n\nI left out two minor points. `nimgs` is also unused. A cell with no atoms would raise on `.max()`, whereas the version in `pbc/tools/pbc.py` guards against that.\n\n[\n{\"where\": \"atom_boundary_max[atom_boundary_max > 1] = 1\\n    atom_boundary_min[atom_boundary_min <-1] = -1\", \"input\": \"cell = pbc.gto.M(a=np.eye(3)*4, atom='He 12 12 12', basis='6-31g'), which is fractional coordinate (3,3,3); then cell.pbc_eval_gto('GTOval_sph', cell.get_uniform_grids([10]*3))\", \"now\": \"The search bounds assume atoms lie within one cell of the origin, so some of the negative translations needed to bring images near the grid are never generated. The AO values are truncated.\", \"should\": \"Give the same Bloch AOs (up to the k-point phase) as the equivalent cell with He at the origin, by using the true fractional extents or wrapping the atoms consistently.\", \"why\": \"The bounds are computed from clipped coordinates, while the images and the distance filter use the real atom positions.\"},\n{\"where\": \"Ls_mask = (np.linalg.norm(grids2atm[:,:,:dimension], axis=2) < rcut).any(axis=0)\", \"input\": \"A 1D cell periodic along z: a=[[0,0,4],[20,0,0],[0,20,0]], dimension=1, with an atom whose x coordinate (a vacuum direction) exceeds rcut; then get_lattice_Ls(cell)\", \"now\": \"Only the Cartesian x component is tested, and the box has zero width in x. Every translation is rejected and Ls is empty, so the AOs evaluate to zero. The periodic z distance is never screened. 2D cells in the xz or yz planes have the same problem.\", \"should\": \"Measure distance relative to the actual periodic directions, whatever their Cartesian orientation, and keep the images near the atom.\", \"why\": \"`dimension` counts lattice vectors, but here it is used to select Cartesian axes.\"},\n{\"where\": \"grids_edge = lib.cartesian_prod([[-.5, 1.]] * dimension).dot(a[:dimension])\", \"input\": \"cell.pbc_eval_gto('GTOval_sph', coords + 5*cell.lattice_vectors()[0]) for coords inside the unit cell\", \"now\": \"Images are selected only for grid points in fractional [-0.5, 1], so points outside it get missing contributions, possibly near-zero values.\", \"should\": \"At the gamma point, return the same values as at coords, since Bloch AOs are periodic. Either account for the actual grid extent or wrap the points and apply the phase.\", \"why\": \"eval_gto takes arbitrary coordinates and documents no restriction, but the lattice vectors are chosen without looking at them.\"},\n{\"where\": \"def get_lattice_Ls(cell, nimgs=None, rcut=None, dimension=None, discard=True):\", \"input\": \"eval_gto.get_lattice_Ls(cell, discard=False)\", \"now\": \"The distance filter is still applied, and the result is identical to discard=True.\", \"should\": \"Return the unfiltered set of translations, as pbc.tools.get_lattice_Ls does.\", \"why\": \"The `discard` argument is accepted but never read.\"}\n]",
+ "cost": 0.1426981,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/gto/eval_gto.py'}",
+  "{'pattern': 'get_lattice_Ls', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/tools/pbc.py', 'offset': 740, 'limit': 150}",
+  "{'pattern': 'def lattice_vectors|def atom_coords|low_dim_ft_type|def rcut\\\\b|def dimension', 'path': 'pyscf/pbc/gto/cell.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/2f552330b9-before/pyscf/pbc/dft/gen_grid.py', 'offset': 30, 'limit': 230}"
+ ]
+}

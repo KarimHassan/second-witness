@@ -1,0 +1,11 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run2/tool/mne-python-1463e9aa/1.py)
+checked: SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/regression.py
+
+The author thinks this is stated wrongly. Check it first:
+  - y has shape (n_channels, n_times), I would expect (n_times, n_channels), because X has n_times rows and the stated solve of dot(X.T, y) needs matching rows.
+  - the model is Y = bX with X of shape (n_times, n_predictors * window), I would expect Y = Xb (or Y = b X.T), because the stated dimensions do not conform and the normal equations given are those of Y = Xb.
+  - the reject example uses eeg=40e-5 V and eog=250e-5 V, I would expect about 40e-5 / 10 = 40e-6 V or a few hundred microvolts for EEG and 250e-6 V for EOG, because 2.5 mV would hardly reject any ocular artifact.
+
+The author said this is not settled by what it was given:
+  - the orientation of b returned by a callable solver; should it be (n_channels, n_predictors * window) as Y = bX suggests, or its transpose as the stated solve returns?
+  - whether the sample at tmax is part of the estimated window; is tmax inclusive, as in Epochs?

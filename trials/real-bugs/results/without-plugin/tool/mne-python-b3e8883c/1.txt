@@ -1,0 +1,16 @@
+25 agree, 2 disagree (tests saved in SCRATCH/run2/tool/mne-python-b3e8883c/1.py)
+checked: SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/multitaper.py
+
+  test_too_large_overlap_is_adjusted[100]
+    ValueError: n_overlap (100) must be less than n_per_seg (100).
+
+  test_too_large_overlap_is_adjusted[150]
+    ValueError: n_overlap (150) must be less than n_per_seg (100).
+
+The author thinks this is stated wrongly. Check it first:
+  - `average` must be None when output="complex", yet it defaults to "mean" and Returns gives a complex shape for "mean"; I would expect one consistent rule, since output="complex" alone would break the stated requirement.
+  - the default normalization="length" is returned as a "power spectral density", but I would expect a density to be divided by sfreq (units of signal**2/Hz), as only "full" does.
+
+The author said this is not settled by what it was given:
+  - with n_per_seg set, is the default bandwidth 8 * sfreq / n_times computed from the whole signal length or from the segment length?
+  - where is the segment axis when average=None, before or after the frequency (and taper) axes?

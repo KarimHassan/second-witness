@@ -1,0 +1,12 @@
+13 agree, 2 disagree (tests saved in SCRATCH/run/tool/darts-17a382b6/2.py)
+checked: SCRATCH/repos/unit8co__darts/w/17a382b675-before/darts/utils/timeseries_generation.py
+
+  test_diagonal_covariance_matrix_uses_variances
+    ValueError: Output size (1000,) is not compatible with broadcast dimensions of inputs (1000, 1000).
+
+  test_fully_correlated_covariance_matrix
+    ValueError: Output size (10,) is not compatible with broadcast dimensions of inputs (10, 10).
+
+The author thinks this is stated wrongly. Check it first:
+  - `std` is documented as a standard deviation but a (length, length) array is used as a covariance matrix, I would expect consistent units or a separate `cov` argument, since a covariance holds variances (diagonal 4 means std 2).
+  - the summary says all values are sampled independently, I would expect this to be limited to scalar or diagonal cases, since a covariance matrix with non-zero off-diagonal entries makes the values dependent.

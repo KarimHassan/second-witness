@@ -1,0 +1,76 @@
+{
+ "found": [
+  {
+   "where": "self._build_priors()",
+   "input": "m = bmb.Model('y ~ x', df); m.build(); m.set_priors(common=1)",
+   "now": "ValueError is raised only after current.terms and self.parameter_graph have been replaced. The term 'x' keeps prior 1 and m.built stays True, so fit() uses the old backend while the model object holds the invalid prior.",
+   "should": "A rejected update should leave the model exactly as it was.",
+   "why": "Only the update_priors and graph steps work on copies; prior validation and scaling in _build_priors run after the originals are mutated, contrary to the code comment."
+  },
+  {
+   "where": "raise ValueError(\"'prior' must be instance of Prior or `None`.\")",
+   "input": "bmb.Model('y ~ x', df).set_priors(common=0), or set_priors(group_specific=1) on 'y ~ x + (1|g)'",
+   "now": "Raises ValueError from Conditional.build_priors.",
+   "should": "Accept the number as documented ('Prior, int, float or None'), or reject it up front and remove it from the documented types.",
+   "why": "update_priors and the term setters accept numbers, but build_priors rejects every non-Prior on common, intercept and group-specific terms."
+  },
+  {
+   "where": "self.automatic_priors = self.prior is None",
+   "input": "m = bmb.Model('y ~ hsgp(x, m=10, c=1.5)', df); m.set_priors({'hsgp(x, m=10, c=1.5)': {'sigma': bmb.Prior('Exponential', lam=1), 'ell': bmb.Prior('InverseGamma', alpha=3, beta=2)}})",
+   "now": "automatic_priors stays True from construction, so with scale=None the predictor is still rescaled and the user's lengthscale prior applies to the scaled x.",
+   "should": "Match Model(priors=...), where custom HSGP priors turn predictor scaling off.",
+   "why": "The flag is set once in HSGPTerm.__init__ and set_priors only replaces term.prior, so the same specification defines a different model."
+  },
+  {
+   "where": "if name in owners or name in priors:",
+   "input": "m = bmb.Model('y ~ x + z', df, priors={'x': bmb.R2D2()}); m.set_priors({'x': bmb.Prior('Normal', mu=0, sigma=1)})",
+   "now": "Raises \"Overlapping priors for 'x'\". The related case of an R2D2 given as 'common' and then set_priors({'common': Normal}) silently keeps R2D2.",
+   "should": "The new prior replaces the R2D2 prior set under the same key.",
+   "why": "_normalize_block_priors stores the string key as Block(key), but a later non-R2D2 prior under that string is not converted, so it never replaces the block."
+  },
+  {
+   "where": "term.prior = priors[name]",
+   "input": "bmb.Model('y ~ x', df).set_priors({'x': bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1))}), and likewise for 'Intercept' or common=",
+   "now": "The call succeeds, and the nested Prior object is later passed to the distribution as an argument, so build() fails with an unrelated error.",
+   "should": "Raise \"Can't set a hyperprior on common effects or the intercept\", as Model(priors=...) does.",
+   "why": "The hyperprior check exists only in add_intercept and add_common_terms, which update_priors bypasses."
+  },
+  {
+   "where": "raise ValueError(f\"'{self.prior}' is not a valid prior.\")",
+   "input": "bmb.Model('y ~ x', df_ordinal, family='cumulative').set_priors({'threshold': np.array([-1.0, 1.0])}) with a three-level ordered response",
+   "now": "Raises ValueError, and the array has already been assigned to the parameter. NumPy scalars such as np.int64(1) for sigma are rejected the same way.",
+   "should": "Use the array or number as a constant, as the priors specification says ('a Prior, a number, or an array').",
+   "why": "Marginal.build_priors, and the backend's constant branch, only recognise Prior, int and float."
+  }
+ ],
+ "text": "I found six bugs in `Model.set_priors`. I traced them by reading the code and couldn't run anything, so none is confirmed by execution.\n\n1. **A failed update still changes the model.** The new priors are written into the live quantities before `_build_priors()` runs. If that raises, the bad priors stay in place and `built` stays `True`.\n2. **Numbers for `common` and `group_specific` always raise**, although the docstring lists `int` and `float`. This applies whenever there is a matching term.\n3. **Custom HSGP priors set this way are applied on a different scale** than the same priors passed to `Model(...)`, with no warning.\n4. **An `R2D2` prior set by term name can't be replaced by that name.** The call raises an \"Overlapping priors\" error.\n5. **Hyperpriors on common terms or the intercept are accepted**, although the constructor rejects them. The problem only shows up later, at build time.\n6. **Array constants for marginal parameters raise**, although the `priors` specification allows them. The constructor has the same problem.\n\n[{\"where\": \"self._build_priors()\", \"input\": \"m = bmb.Model('y ~ x', df); m.build(); m.set_priors(common=1)\", \"now\": \"ValueError is raised only after current.terms and self.parameter_graph have been replaced. The term 'x' keeps prior 1 and m.built stays True, so fit() uses the old backend while the model object holds the invalid prior.\", \"should\": \"A rejected update should leave the model exactly as it was.\", \"why\": \"Only the update_priors and graph steps work on copies; prior validation and scaling in _build_priors run after the originals are mutated, contrary to the code comment.\"}, {\"where\": \"raise ValueError(\\\"'prior' must be instance of Prior or `None`.\\\")\", \"input\": \"bmb.Model('y ~ x', df).set_priors(common=0), or set_priors(group_specific=1) on 'y ~ x + (1|g)'\", \"now\": \"Raises ValueError from Conditional.build_priors.\", \"should\": \"Accept the number as documented ('Prior, int, float or None'), or reject it up front and remove it from the documented types.\", \"why\": \"update_priors and the term setters accept numbers, but build_priors rejects every non-Prior on common, intercept and group-specific terms.\"}, {\"where\": \"self.automatic_priors = self.prior is None\", \"input\": \"m = bmb.Model('y ~ hsgp(x, m=10, c=1.5)', df); m.set_priors({'hsgp(x, m=10, c=1.5)': {'sigma': bmb.Prior('Exponential', lam=1), 'ell': bmb.Prior('InverseGamma', alpha=3, beta=2)}})\", \"now\": \"automatic_priors stays True from construction, so with scale=None the predictor is still rescaled and the user's lengthscale prior applies to the scaled x.\", \"should\": \"Match Model(priors=...), where custom HSGP priors turn predictor scaling off.\", \"why\": \"The flag is set once in HSGPTerm.__init__ and set_priors only replaces term.prior, so the same specification defines a different model.\"}, {\"where\": \"if name in owners or name in priors:\", \"input\": \"m = bmb.Model('y ~ x + z', df, priors={'x': bmb.R2D2()}); m.set_priors({'x': bmb.Prior('Normal', mu=0, sigma=1)})\", \"now\": \"Raises \\\"Overlapping priors for 'x'\\\". The related case of an R2D2 given as 'common' and then set_priors({'common': Normal}) silently keeps R2D2.\", \"should\": \"The new prior replaces the R2D2 prior set under the same key.\", \"why\": \"_normalize_block_priors stores the string key as Block(key), but a later non-R2D2 prior under that string is not converted, so it never replaces the block.\"}, {\"where\": \"term.prior = priors[name]\", \"input\": \"bmb.Model('y ~ x', df).set_priors({'x': bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1))}), and likewise for 'Intercept' or common=\", \"now\": \"The call succeeds, and the nested Prior object is later passed to the distribution as an argument, so build() fails with an unrelated error.\", \"should\": \"Raise \\\"Can't set a hyperprior on common effects or the intercept\\\", as Model(priors=...) does.\", \"why\": \"The hyperprior check exists only in add_intercept and add_common_terms, which update_priors bypasses.\"}, {\"where\": \"raise ValueError(f\\\"'{self.prior}' is not a valid prior.\\\")\", \"input\": \"bmb.Model('y ~ x', df_ordinal, family='cumulative').set_priors({'threshold': np.array([-1.0, 1.0])}) with a three-level ordered response\", \"now\": \"Raises ValueError, and the array has already been assigned to the parameter. NumPy scalars such as np.int64(1) for sigma are rejected the same way.\", \"should\": \"Use the array or number as a constant, as the priors specification says ('a Prior, a number, or an array').\", \"why\": \"Marginal.build_priors, and the backend's constant branch, only recognise Prior, int and float.\"}]",
+ "cost": 0.5735049,
+ "looked": [
+  "{'pattern': 'set_priors|_set_priors|class PriorScaler|def build\\\\(|auto_scale|def set_alias', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/models.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/parameters.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/scaling.py'}",
+  "{'pattern': 'bambi/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/prior.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/r2d2.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/selection.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/smooth.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/group_specific.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/common.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/hsgp.py', 'limit': 120}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/tests/integration/build/test_dependent_priors.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/tests/integration/build/test_model.py', 'offset': 320, 'limit': 120}",
+  "{'pattern': 'automatic_priors|term\\\\.prior|\\\\.prior\\\\.args|hyperprior_alias|scale_factors|_hsgp_attributes|\\\\.hsgp\\\\b', 'path': 'bambi', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/defaults/utils.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/base.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/intercept.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/offset.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/hsgp.py', 'offset': 140, 'limit': 55}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/backend/pymc/terms/hsgp.py', 'offset': 150}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/backend/pymc/terms/common.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/backend/pymc/terms/intercept.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/tests/integration/build/test_r2d2.py', 'offset': 20, 'limit': 135}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/backend/pymc/parameters/marginal.py'}",
+  "{'pattern': 'set_priors', 'path': 'docs', 'output_mode': 'content', 'head_limit': 20}"
+ ]
+}

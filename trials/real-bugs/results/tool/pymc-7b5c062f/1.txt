@@ -1,0 +1,10 @@
+11 agree, 0 disagree (tests saved in SCRATCH/run/tool/pymc-7b5c062f/1.py)
+checked: SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model_graph.py
+
+The author thinks this is stated wrongly. Check it first:
+  - The docstring says it returns a dict mapping plate labels to sets of strings, but it should say a list of Plate objects holding DimInfo and NodeInfo, because the signature is list[Plate].
+  - It says plates are grouped by shape alone and are wrong when two plates share a shape, but I would expect grouping by dim names and lengths, because DimInfo carries both and can tell such plates apart.
+
+The author said this is not settled by what it was given:
+  - With var_names, should the plates also include ancestors or descendants of the named variables, or only the named variables?
+  - What should DimInfo.names hold for an axis given by shape without a named dim: None or a generated label?

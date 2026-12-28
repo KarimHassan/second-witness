@@ -1,0 +1,19 @@
+18 agree, 3 disagree (tests saved in SCRATCH/run/tool/darts-17a382b6/1.py)
+checked: SCRATCH/repos/unit8co__darts/w/17a382b675-before/darts/utils/timeseries_generation.py
+
+  test_covariance_matrix_diagonal_entries_are_variances
+    ValueError: Output size (1000,) is not compatible with broadcast dimensions of inputs (1000, 1000).
+
+  test_covariance_matrix_correlates_steps
+    ValueError: Output size (20,) is not compatible with broadcast dimensions of inputs (20, 20).
+
+  test_array_mean_with_covariance_matrix
+    ValueError: Output size (3,) is not compatible with broadcast dimensions of inputs (3, 3).
+
+The author thinks this is stated wrongly. Check it first:
+  - an array `std` of shape (length, length) is used as a covariance matrix, but a parameter named standard deviation would suggest standard deviations; its diagonal holds variances, unlike the scalar `std`.
+  - the result is called "white noise", but an array `mean` or a non-diagonal covariance gives a series with changing mean or correlated steps, which is not white noise.
+  - `end` is said to work with either `start` or `length`, but `start` defaults to '2000-01-01', so passing only `end` and `length` supplies all three unless `start=None` is also passed.
+
+The author said this is not settled by what it was given:
+  - the type allows any array for `std`, but only (length, length) is described; is a 1-D array of length `length` accepted as per-step standard deviations?

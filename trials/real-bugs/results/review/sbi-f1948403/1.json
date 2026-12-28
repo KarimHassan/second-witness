@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "Y = log_potential.exp().unsqueeze(-1)",
+   "input": "q = MultivariateNormal(zeros(2), eye(2)); proportional_to_joint_diagnostics(lambda t: q.log_prob(t) - 1000, q) (or + 100)",
+   "now": "Y is all zeros (or contains inf) in float32, so the function returns nan although q is exactly proportional to the target.",
+   "should": "Return about 1.0. Compute Y as (log_potential - log_potential.max()).exp().",
+   "why": "The potential is unnormalised, so its additive constant is arbitrary and must not affect the result. R2 is invariant to rescaling Y."
+  },
+  {
+   "where": "X = log_q.exp().unsqueeze(-1)",
+   "input": "q = MultivariateNormal(zeros(100), eye(100)) with potential_function=q.log_prob; or a concentrated q = MultivariateNormal(zeros(10), 1e-6 * eye(10))",
+   "now": "In 100 dimensions X underflows to zero and torch.linalg.solve raises a singular-matrix error. For the concentrated q, X.T @ X overflows to inf, giving nan or a meaningless value.",
+   "should": "Return about 1.0. Shift log_q by its maximum before exponentiating (and fit in log-safe or double precision).",
+   "why": "Ordinary densities in moderate or high dimensions fall outside what float32 can hold once exponentiated and squared. R2 does not depend on the scale of X."
+  },
+  {
+   "where": "r2 = 1 - var_res / var_tot  # R2 statistic to evaluate fit",
+   "input": "q = Independent(Uniform(zeros(2), ones(2)), 1); potential_function = lambda t: torch.zeros(len(t))",
+   "now": "var_tot is 0, so the result is nan (0/0), or -inf if rounding leaves a nonzero residual, although q matches the target exactly.",
+   "should": "Return 1.0 when the residuals are negligible and the target values are constant.",
+   "why": "The documentation says a perfect q is measured by how well the line fits, but the centred total sum of squares vanishes for a flat target."
+  }
+ ],
+ "text": "I found three bugs. I traced them by reading the code and working out the float32 arithmetic; I didn't run anything.\n\n1. **The log-potential is exponentiated without normalising (most serious).** `potential_function` returns an unnormalised log density, so its offset is arbitrary and often in the hundreds or thousands, for example with many iid observations. In float32, `exp` then becomes all zeros or `inf`, and the metric comes out as `nan` even when `q` is exact. R\u00b2 doesn't change when `Y` is rescaled, so subtracting `log_potential.max()` before `exp` fixes this without changing the metric.\n\n2. **`q`'s density is also exponentiated directly.** In higher dimensions, `X.T @ X` underflows to zero and `torch.linalg.solve` raises a singular-matrix error. For a concentrated `q` it overflows to `inf`, which gives a meaningless value. Subtracting `log_q.max()` fixes this, again without changing R\u00b2.\n\n3. **A constant target gives `0/0`.** If the potential is the same at every sample, as with a uniform `q` that matches a flat target, `var_tot` is zero. A perfect fit then doesn't score 1.\n\nThe same code serves the `prop` and `prop_prior` metrics of `VIPosterior.evaluate`, so these failures reach users through that method.\n\n[\n  {\"where\": \"Y = log_potential.exp().unsqueeze(-1)\", \"input\": \"q = MultivariateNormal(zeros(2), eye(2)); proportional_to_joint_diagnostics(lambda t: q.log_prob(t) - 1000, q) (or + 100)\", \"now\": \"Y is all zeros (or contains inf) in float32, so the function returns nan although q is exactly proportional to the target.\", \"should\": \"Return about 1.0. Compute Y as (log_potential - log_potential.max()).exp().\", \"why\": \"The potential is unnormalised, so its additive constant is arbitrary and must not affect the result. R2 is invariant to rescaling Y.\"},\n  {\"where\": \"X = log_q.exp().unsqueeze(-1)\", \"input\": \"q = MultivariateNormal(zeros(100), eye(100)) with potential_function=q.log_prob; or a concentrated q = MultivariateNormal(zeros(10), 1e-6 * eye(10))\", \"now\": \"In 100 dimensions X underflows to zero and torch.linalg.solve raises a singular-matrix error. For the concentrated q, X.T @ X overflows to inf, giving nan or a meaningless value.\", \"should\": \"Return about 1.0. Shift log_q by its maximum before exponentiating (and fit in log-safe or double precision).\", \"why\": \"Ordinary densities in moderate or high dimensions fall outside what float32 can hold once exponentiated and squared. R2 does not depend on the scale of X.\"},\n  {\"where\": \"r2 = 1 - var_res / var_tot  # R2 statistic to evaluate fit\", \"input\": \"q = Independent(Uniform(zeros(2), ones(2)), 1); potential_function = lambda t: torch.zeros(len(t))\", \"now\": \"var_tot is 0, so the result is nan (0/0), or -inf if rounding leaves a nonzero residual, although q matches the target exactly.\", \"should\": \"Return 1.0 when the residuals are negligible and the target values are constant.\", \"why\": \"The documentation says a perfect q is measured by how well the line fits, but the centred total sum of squares vanishes for a flat target.\"}\n]",
+ "cost": 0.061302899999999994,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/f1948403f5-before/sbi/samplers/vi/vi_quality_control.py'}",
+  "{'pattern': 'proportional_to_joint_diagnostics|get_quality_metric|quality_control_fn|def evaluate\\\\b|def evaluate\\\\(', 'output_mode': 'content'}"
+ ]
+}

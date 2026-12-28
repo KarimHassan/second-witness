@@ -1,0 +1,38 @@
+{
+ "found": [
+  {
+   "where": "upper_limit = r_pu_eff * (s_max_pu * s_nom_max) ** 2",
+   "input": "Line with r=1 ohm, v_nom=380 kV, s_nom=500, serving a 450 MW load from the other bus, with n.optimize(transmission_losses=True). Here r_pu_eff\u22486.9e-6 and the first breakpoint is p_1\u2248760 MW. The same happens in snapshots with a low time-varying s_max_pu.",
+   "now": "The only secant requires loss >= r*760*|p|, while loss <= r*500^2. So |p| <= about 329 MW, and the model is infeasible or redispatches even though the line is rated 500 MW. Longer segments cause a smaller cut in capacity whenever rated flow lies between breakpoints and this bound is tighter than the s + loss limit.",
+   "should": "Flow should be limited only by the rating less losses (about 498 MW here). The loss upper bound should be no lower than the secant approximation at the maximum flow, for example the secant value at s_max_pu*s_nom_max.",
+   "why": "The upper bound uses the exact quadratic while the lower bounds deliberately overestimate it, so together they silently restrict the flow. The bound was suited to tangents, which underestimate."
+  },
+  {
+   "where": "if not isfinite(s_nom_max).all():",
+   "input": "A network with a normal lossy line plus a second line with active=False, s_nom_extendable=True and the default s_nom_max=inf, with n.optimize(transmission_losses=True). Similarly, an inactive line with a very large s_nom and nonzero r.",
+   "now": "It raises ValueError for the inactive line. A large inactive line also enters target.max(...)/p_1, so it adds segments to every branch and can raise RuntimeError for max_segments.",
+   "should": "Inactive branches should be left out of the finiteness check and the breakpoint count (restrict s_nom_max, s_max_pu and r_pu_eff to c.active_assets).",
+   "why": "Inactive assets are documented as excluded from the model entirely, but only the constraint mask uses active_assets here."
+  },
+  {
+   "where": "if k >= max_segments:",
+   "input": "max_segments=2 with default atol and rtol, and a line whose s_nom*s_max_pu is between p_1 and 2*p_1, so exactly 2 segments are needed. The same happens at the default of 20 when exactly 20 are needed.",
+   "now": "After the k-th segment is appended (k == max_segments), it raises RuntimeError without checking whether that segment already covers the target.",
+   "should": "It should succeed with exactly max_segments segments and raise only if more are required.",
+   "why": "The docstring defines max_segments as the cap on segments per direction, with up to 2*max_segments constraints per branch, so reaching the cap is allowed."
+  }
+ ],
+ "text": "I found three bugs. I worked them out by reading the code and doing the arithmetic; I didn't run anything.\n\n1. **Flow is capped far below the line rating (most serious).** The secants lie above the true loss curve, but the loss variable is still capped at the true quadratic value at rated flow, `r\u00b7p\u0304\u00b2`. Unless rated flow falls exactly on a breakpoint, the two constraints conflict near the rating. For a short or lightly rated line, where rated flow is below the first breakpoint `p_1`, flow is limited to about `p\u0304\u00b2/p_1`. In the example below, a 500 MW line can carry only about 329 MW.\n\n2. **Inactive branches are still checked and counted.** A line with `active=False` can make the whole optimisation raise. It can do so through the finite `s_nom_max` check or through the segment count.\n\n3. **`max_segments` is off by one.** A case that needs exactly `max_segments` segments is rejected.\n\n[{\"where\": \"upper_limit = r_pu_eff * (s_max_pu * s_nom_max) ** 2\", \"input\": \"Line with r=1 ohm, v_nom=380 kV, s_nom=500, serving a 450 MW load from the other bus, with n.optimize(transmission_losses=True). Here r_pu_eff\u22486.9e-6 and the first breakpoint is p_1\u2248760 MW. The same happens in snapshots with a low time-varying s_max_pu.\", \"now\": \"The only secant requires loss >= r*760*|p|, while loss <= r*500^2. So |p| <= about 329 MW, and the model is infeasible or redispatches even though the line is rated 500 MW. Longer segments cause a smaller cut in capacity whenever rated flow lies between breakpoints and this bound is tighter than the s + loss limit.\", \"should\": \"Flow should be limited only by the rating less losses (about 498 MW here). The loss upper bound should be no lower than the secant approximation at the maximum flow, for example the secant value at s_max_pu*s_nom_max.\", \"why\": \"The upper bound uses the exact quadratic while the lower bounds deliberately overestimate it, so together they silently restrict the flow. The bound was suited to tangents, which underestimate.\"}, {\"where\": \"if not isfinite(s_nom_max).all():\", \"input\": \"A network with a normal lossy line plus a second line with active=False, s_nom_extendable=True and the default s_nom_max=inf, with n.optimize(transmission_losses=True). Similarly, an inactive line with a very large s_nom and nonzero r.\", \"now\": \"It raises ValueError for the inactive line. A large inactive line also enters target.max(...)/p_1, so it adds segments to every branch and can raise RuntimeError for max_segments.\", \"should\": \"Inactive branches should be left out of the finiteness check and the breakpoint count (restrict s_nom_max, s_max_pu and r_pu_eff to c.active_assets).\", \"why\": \"Inactive assets are documented as excluded from the model entirely, but only the constraint mask uses active_assets here.\"}, {\"where\": \"if k >= max_segments:\", \"input\": \"max_segments=2 with default atol and rtol, and a line whose s_nom*s_max_pu is between p_1 and 2*p_1, so exactly 2 segments are needed. The same happens at the default of 20 when exactly 20 are needed.\", \"now\": \"After the k-th segment is appended (k == max_segments), it raises RuntimeError without checking whether that segment already covers the target.\", \"should\": \"It should succeed with exactly max_segments segments and raise only if more are required.\", \"why\": \"The docstring defines max_segments as the cap on segments per direction, with up to 2*max_segments constraints per branch, so reaching the cap is allowed.\"}]",
+ "cost": 0.2140674,
+ "looked": [
+  "{'pattern': 'secant|define_secant|transmission_loss|loss_approx|define_tangent_loss|define_loss', 'output_mode': 'content', 'glob': '**/*.{py,md,rst}'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/constraints.py', 'offset': 2770, 'limit': 280}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/docs/user-guide/optimization/power-flow.md', 'offset': 100, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/optimize.py', 'offset': 880, 'limit': 120}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/variables.py', 'offset': 460, 'limit': 30}",
+  "{'pattern': 'Loss|s_max_pu|r_pu_eff|s_nom_max|s_nom_extendable|loss', 'path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization', 'output_mode': 'content'}",
+  "{'pattern': 'def active_assets|def inactive_assets|def _scaling|def da\\\\b|def _as_xarray|def get_active_assets', 'path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': '^from|^import|^    where|^    maximum|^    tile|r_pu_eff', 'path': 'SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/constraints.py', 'output_mode': 'content'}",
+  "{'pattern': '**/linopy/expressions.py', 'path': 'SCRATCH'}"
+ ]
+}

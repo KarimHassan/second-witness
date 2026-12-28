@@ -1,0 +1,9 @@
+15 agree, 1 disagree (tests saved in SCRATCH/run/tool/pyparsing-322dc793/2.py)
+checked: SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/pyparsing/common.py
+
+  test_custom_expression_with_only_month_defaults_other_fields
+    pyparsing.exceptions.ParseException: Invalid date/time: year 0 is out of range, found 'month'  (at char 0), (line:1, col:1)
+
+The author said this is not settled by what it was given:
+  - "Jan 1" gives no default year; which year should be used when the year is omitted?
+  - a parsed timezone such as "Z" or "+05:30" could be ignored, applied as an offset or kept as tzinfo; should the result be naive or aware, and in which time?

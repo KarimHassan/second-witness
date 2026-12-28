@@ -1,0 +1,6 @@
+6 agree, 0 disagree (tests saved in SCRATCH/run/tool/virtualenv-f2142c31/1.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/src/virtualenv/app_data/cache_migration.py
+
+The author said this is not settled by what it was given:
+  - "whether the caller needs an existing directory" does not say what happens if none exists, so should a read-only call on a clean profile create it, return a nonexistent path, or return None?
+  - the legacy and new locations and the meaning of "incomplete" are not given, so which path should each mode return when legacy data is present or only partly migrated?

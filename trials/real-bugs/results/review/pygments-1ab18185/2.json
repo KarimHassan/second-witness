@@ -1,0 +1,46 @@
+{
+ "found": [
+  {
+   "where": "(r'([^\\s:]+)( *)(:)( *)([^\\r\\n]*)(\\r?\\n|\\Z)', header_callback),",
+   "input": "list(HttpLexer().get_tokens('HTTP/2 200\\n:status: 200\\ncontent-type: text/plain\\n\\nhi')), or a request copied with ':authority: example.com'",
+   "now": "The leading ':' matches no rule and is emitted as Error. The rest ('status: 200') is then lexed as an ordinary header without the colon in its name.",
+   "should": "':status' or ':authority' should be lexed as the header name, with no Error token.",
+   "why": "HTTP/2 and HTTP/3 pseudo-headers start with a colon, and the lexer explicitly accepts those protocol versions."
+  },
+  {
+   "where": "(r'[^\\s:]+', Error),",
+   "input": "list(HttpLexer().get_tokens('HTTP/1.1 200 OK\\nServer: x\\n...\\nContent-Type: application/json\\n\\n{\"a\": 1}'))",
+   "now": "'...' is an Error, then its line-ending newline matches the `\\r?\\n` rule and enters 'content'. The Content-Type header, the blank line and the JSON all become one plain Text body.",
+   "should": "Only the bad line should be marked. Lexing should stay in 'headers' until a real blank line, so later headers and the JSON body are highlighted.",
+   "why": "The newline ending a colonless line is mistaken for the empty line that separates headers from the body."
+  },
+  {
+   "where": "self.content_type = None",
+   "input": "lx = HttpLexer(); a = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\nContent-Type: application/json\\n\\n{}'); b = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\n\\n{\"x\": 1}'); list(a); list(b)",
+   "now": "Both resets run before either generator is consumed, so b's body is lexed as JSON using a's Content-Type. Interleaved or multithreaded use of one instance can likewise pick the wrong body lexer.",
+   "should": "b has no Content-Type, so its body should be a single Text token. Each token stream should keep its own content type.",
+   "why": "Per-message state is stored on the shared lexer instance and reset at call time, while headers are processed lazily during iteration."
+  },
+  {
+   "where": "r'(HTTP)(/)(1\\.[01]|2(?:\\.0)?|3)(\\r?\\n|\\Z)',",
+   "input": "list(HttpLexer().get_tokens('GET /index.html HTTP/3.0\\nHost: example.com\\n\\n')), and likewise the status line 'HTTP/3.0 200 OK'",
+   "now": "The start line is not recognised. For the request, 'GET' is an Error and the rest of the line is lexed as a header continuation Literal.",
+   "should": "'HTTP/3.0' should be recognised like 'HTTP/2.0', in both request and status lines.",
+   "why": "The version pattern allows an optional '.0' for 2 but not for 3; the status-line rule has the same pattern."
+  }
+ ],
+ "text": "I found four bugs, all edge cases. I couldn't run code here, so these come from tracing the regexes in `pygments/lexers/textfmts.py` and the lexing loop in `pygments/lexer.py`.\n\n1. **HTTP/2 and HTTP/3 pseudo-headers produce error tokens.** No `headers` rule can start at `:`, so `:authority: example.com` yields an `Error` for the first colon. The lexer accepts `HTTP/2` and `HTTP/3` start lines, and browser tools show headers in this form.\n2. **A header line with no colon turns the remaining headers into body.** After the `Error` rule takes the word, that line's own newline matches the blank-line rule. A `...` elision in a documentation sample is enough to trigger this.\n3. **The content type can leak between two token streams from one instance.** `content_type` is reset when `get_tokens_unprocessed` is called, but it is written later, as the generator runs, and it lives on the lexer instance. This only happens if the streams are created before being consumed, or are consumed interleaved or concurrently.\n4. **`HTTP/3.0` is not recognised**, although `HTTP/2.0` is. Some servers log the protocol this way (nginx's `$server_protocol`, for example).\n\n[\n{\"where\": \"(r'([^\\\\s:]+)( *)(:)( *)([^\\\\r\\\\n]*)(\\\\r?\\\\n|\\\\Z)', header_callback),\", \"input\": \"list(HttpLexer().get_tokens('HTTP/2 200\\\\n:status: 200\\\\ncontent-type: text/plain\\\\n\\\\nhi')), or a request copied with ':authority: example.com'\", \"now\": \"The leading ':' matches no rule and is emitted as Error. The rest ('status: 200') is then lexed as an ordinary header without the colon in its name.\", \"should\": \"':status' or ':authority' should be lexed as the header name, with no Error token.\", \"why\": \"HTTP/2 and HTTP/3 pseudo-headers start with a colon, and the lexer explicitly accepts those protocol versions.\"},\n{\"where\": \"(r'[^\\\\s:]+', Error),\", \"input\": \"list(HttpLexer().get_tokens('HTTP/1.1 200 OK\\\\nServer: x\\\\n...\\\\nContent-Type: application/json\\\\n\\\\n{\\\"a\\\": 1}'))\", \"now\": \"'...' is an Error, then its line-ending newline matches the `\\\\r?\\\\n` rule and enters 'content'. The Content-Type header, the blank line and the JSON all become one plain Text body.\", \"should\": \"Only the bad line should be marked. Lexing should stay in 'headers' until a real blank line, so later headers and the JSON body are highlighted.\", \"why\": \"The newline ending a colonless line is mistaken for the empty line that separates headers from the body.\"},\n{\"where\": \"self.content_type = None\", \"input\": \"lx = HttpLexer(); a = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\\\nContent-Type: application/json\\\\n\\\\n{}'); b = lx.get_tokens_unprocessed('HTTP/1.1 200 OK\\\\n\\\\n{\\\"x\\\": 1}'); list(a); list(b)\", \"now\": \"Both resets run before either generator is consumed, so b's body is lexed as JSON using a's Content-Type. Interleaved or multithreaded use of one instance can likewise pick the wrong body lexer.\", \"should\": \"b has no Content-Type, so its body should be a single Text token. Each token stream should keep its own content type.\", \"why\": \"Per-message state is stored on the shared lexer instance and reset at call time, while headers are processed lazily during iteration.\"},\n{\"where\": \"r'(HTTP)(/)(1\\\\.[01]|2(?:\\\\.0)?|3)(\\\\r?\\\\n|\\\\Z)',\", \"input\": \"list(HttpLexer().get_tokens('GET /index.html HTTP/3.0\\\\nHost: example.com\\\\n\\\\n')), and likewise the status line 'HTTP/3.0 200 OK'\", \"now\": \"The start line is not recognised. For the request, 'GET' is an Error and the rest of the line is lexed as a header continuation Literal.\", \"should\": \"'HTTP/3.0' should be recognised like 'HTTP/2.0', in both request and status lines.\", \"why\": \"The version pattern allows an optional '.0' for 2 but not for 3; the status-line rule has the same pattern.\"}\n]",
+ "cost": 0.1808698,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/textfmts.py', 'limit': 200}",
+  "{'pattern': 'HttpLexer|def get_tokens_unprocessed|def do_insertions|def get_lexer_for_mimetype|def get_tokens\\\\b', 'output_mode': 'content', 'glob': '*.{py,rst,md}'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexer.py', 'offset': 200, 'limit': 570}",
+  "{'pattern': '(?i)http', 'path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/tests', 'output_mode': 'files_with_matches', 'glob': '**/*http*'}",
+  "{'pattern': 'tests/**/*http*'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/__init__.py', 'offset': 230, 'limit': 40}",
+  "{'pattern': '(?i)http', 'path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/CHANGES', 'output_mode': 'content', 'head_limit': 60}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/CHANGES', 'offset': 140, 'limit': 250}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexer.py', 'offset': 765, 'limit': 30}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/1ab1818555-before/tests/test_basic_api.py', 'offset': 340, 'limit': 30}"
+ ]
+}

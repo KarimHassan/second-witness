@@ -1,0 +1,4 @@
+10 agree, 0 disagree (tests saved in SCRATCH/run/tool/pyjanitor-74867436/2.py)
+checked: SCRATCH/repos/pyjanitor-devs__pyjanitor/w/74867436b7-before/janitor/math.py
+
+The author named nothing that looks wrong or is left open.

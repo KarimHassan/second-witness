@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in SCRATCH/run/tool/music21-e590aaf6/1.py)
+checked: SCRATCH/repos/cuthbertLab__music21/w/e590aaf654-before/music21/musicxml/xmlToM21.py
+
+The author said this is not settled by what it was given:
+  - the documentation mentions only the offset change; should a <forward> also insert an object (such as a hidden rest) into the measure or voice to fill the gap?

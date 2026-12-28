@@ -1,0 +1,16 @@
+{
+ "found": [],
+ "text": "I found no bug in `BoolType.convert` (`src/virtualenv/config/convert.py:66-79`). This comes from reading the code and its callers; I didn't run anything.\n\n- **Accepted values:** `1/yes/true/on` give `True` and `0/no/false/off` give `False`, ignoring case. Anything else raises `ValueError`, as the docstring says. This also matches the list documented for `VIRTUALENV_PERIODIC_UPDATE_INSECURE` in `docs/how-to/usage.rst`.\n- **Empty values:** an empty environment variable is treated as unset before it reaches the converter (`env_var.py:33`). An empty ini value raises, and `ini.py` then treats it as unset.\n- **Surrounding whitespace:** a value such as `\"1 \"` from an environment variable is rejected, which can happen with `set VAR=1 && ...` in Windows `cmd`. The function never promises to strip whitespace, and the failed conversion is logged as a warning, so I don't count it as a bug.\n\n[]",
+ "cost": 0.1033484,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/convert.py'}",
+  "{'pattern': 'BoolType|convert\\\\(|as_type|VIRTUALENV_', 'output_mode': 'content', 'glob': '*.{py,rst,md,ini}'}",
+  "{'pattern': 'convert\\\\b|convert\\\\(|get_type|BoolType|BOOLEAN', 'output_mode': 'content', 'path': 'src'}",
+  "{'pattern': '(?i)boolean|truthy|=(true|false|yes|no|)\\\\b', 'output_mode': 'content', 'path': 'docs'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/env_var.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/ini.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/seed/wheels/periodic_update.py', 'offset': 575, 'limit': 30}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/docs/how-to/usage.rst', 'offset': 365, 'limit': 20}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/cli/parser.py', 'offset': 100, 'limit': 60}"
+ ]
+}

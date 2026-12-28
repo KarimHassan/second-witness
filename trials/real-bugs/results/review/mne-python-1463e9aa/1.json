@@ -1,0 +1,50 @@
+{
+ "found": [
+  {
+   "where": "onsets = -(events[np.where(covs != 0), 0] + tmin_)[0]",
+   "input": "linear_regression_raw(raw, events, event_id, covariates={'x': list(range(len(events)))})",
+   "now": "`covs != 0` evaluates to the single value True. np.where(True) raises on recent NumPy, and on older NumPy it selects only event 0, so building `values` fails with a shape mismatch.",
+   "should": "Convert with np.asarray(covs) first, so lists and tuples work like arrays.",
+   "why": "The documentation says covariate values only have to be array-like and the same length as events."
+  },
+  {
+   "where": "X, data = _clean_rerp_input(X, data, reject, flat, decim, info, tstep)",
+   "input": "A 10.5 s recording with reject=dict(eeg=100e-6), tstep=1.0 and a large artifact at 10.2 s. Also any recording shorter than tstep with reject or flat set.",
+   "now": "_reject_data_segments breaks out at the incomplete final window, so it is never added to the drop list and the artifact is fitted. If the recording is shorter than tstep, it raises RuntimeError 'No clean segment found' even for clean data.",
+   "should": "Check the final partial window against reject and flat too, and drop it only if it fails.",
+   "why": "Contaminated samples silently bias the estimated evoked responses, although the user asked for them to be rejected."
+  },
+  {
+   "where": "data = data[picks, ::decim]",
+   "input": "linear_regression_raw(raw, events, event_id, reject=dict(eog=250e-6)) with an EOG channel in raw and the default picks=None",
+   "now": "The EOG channel is removed before rejection. _is_good finds no EOG indices and skips the criterion without any message, so blink segments stay in the fit.",
+   "should": "Apply reject and flat to the EOG and ECG channels even when they are not modelled, or raise an error when a rejection key matches no picked channel.",
+   "why": "The documentation explicitly lists eog and ecg as rejection keys, including an eog example, but with default picks they have no effect."
+  },
+  {
+   "where": "if isinstance(tmin, float | int):",
+   "input": "linear_regression_raw(raw, events, tmin=0, tmax=np.int64(1)), or tmin=np.float32(-0.2)",
+   "now": "The NumPy scalar goes to the dict branch and raises AttributeError because it has no attribute 'get'. The tmax check on the isinstance line below it behaves the same way.",
+   "should": "Treat any real scalar as a single time limit for all conditions, for example with isinstance(tmin, numbers.Real).",
+   "why": "NumPy scalars are ordinary numeric inputs, for example when taken from an array such as epochs.times or a parameter grid."
+  },
+  {
+   "where": "onsets = -(events[np.isin(events[:, 2], ids), 0] + tmin_)",
+   "input": "linear_regression_raw(raw, events, event_id={'aud': {1, 2}})",
+   "now": "np.isin treats the set as one object and matches nothing. The condition gets no events, so the default solver raises LinAlgError on a singular matrix, and a ridge-type custom solver returns zeros with nave=0.",
+   "should": "Convert the iterable to a list before np.isin so that events 1 and 2 are selected.",
+   "why": "The documentation says event_id values may be integers or iterables of integers."
+  }
+ ],
+ "text": "I found five bugs. I traced them by reading the code and did not run any of it.\n\n1. **List or tuple covariates fail.** The docs allow any array-like value, but `covs != 0` on a list is just `True`, not an element-by-element comparison. On recent NumPy, `np.where(True)` raises. On older versions, only event 0 is found and the shapes don't match.\n2. **Artifacts at the end of the recording are never rejected.** `_reject_data_segments` stops at the last window shorter than `tstep`, so those samples go into the fit unchecked. If `tstep` is longer than the whole recording, it raises \"No clean segment found\" even for clean data.\n3. **EOG and ECG rejection is silently ignored with the default `picks`.** The data is cut down to data channels before rejection runs, so the documented `eog=` and `ecg=` thresholds match no channels.\n4. **NumPy scalar `tmin`/`tmax` crash.** Values such as `np.int64(1)` or `np.float32(0.5)` are not instances of `float` or `int`, so they are treated as dicts.\n5. **A set of codes in `event_id` matches no events.** `np.isin` does not iterate over a set. The default solver then fails on a singular matrix, and a regularized custom solver would return zeros without any error.\n\nBugs 2 and 3 matter most in practice if you weigh silent wrong results above crashes. I put 1 first because it breaks an ordinary, documented input.\n\n[\n{\"where\": \"onsets = -(events[np.where(covs != 0), 0] + tmin_)[0]\", \"input\": \"linear_regression_raw(raw, events, event_id, covariates={'x': list(range(len(events)))})\", \"now\": \"`covs != 0` evaluates to the single value True. np.where(True) raises on recent NumPy, and on older NumPy it selects only event 0, so building `values` fails with a shape mismatch.\", \"should\": \"Convert with np.asarray(covs) first, so lists and tuples work like arrays.\", \"why\": \"The documentation says covariate values only have to be array-like and the same length as events.\"},\n{\"where\": \"X, data = _clean_rerp_input(X, data, reject, flat, decim, info, tstep)\", \"input\": \"A 10.5 s recording with reject=dict(eeg=100e-6), tstep=1.0 and a large artifact at 10.2 s. Also any recording shorter than tstep with reject or flat set.\", \"now\": \"_reject_data_segments breaks out at the incomplete final window, so it is never added to the drop list and the artifact is fitted. If the recording is shorter than tstep, it raises RuntimeError 'No clean segment found' even for clean data.\", \"should\": \"Check the final partial window against reject and flat too, and drop it only if it fails.\", \"why\": \"Contaminated samples silently bias the estimated evoked responses, although the user asked for them to be rejected.\"},\n{\"where\": \"data = data[picks, ::decim]\", \"input\": \"linear_regression_raw(raw, events, event_id, reject=dict(eog=250e-6)) with an EOG channel in raw and the default picks=None\", \"now\": \"The EOG channel is removed before rejection. _is_good finds no EOG indices and skips the criterion without any message, so blink segments stay in the fit.\", \"should\": \"Apply reject and flat to the EOG and ECG channels even when they are not modelled, or raise an error when a rejection key matches no picked channel.\", \"why\": \"The documentation explicitly lists eog and ecg as rejection keys, including an eog example, but with default picks they have no effect.\"},\n{\"where\": \"if isinstance(tmin, float | int):\", \"input\": \"linear_regression_raw(raw, events, tmin=0, tmax=np.int64(1)), or tmin=np.float32(-0.2)\", \"now\": \"The NumPy scalar goes to the dict branch and raises AttributeError because it has no attribute 'get'. The tmax check on the isinstance line below it behaves the same way.\", \"should\": \"Treat any real scalar as a single time limit for all conditions, for example with isinstance(tmin, numbers.Real).\", \"why\": \"NumPy scalars are ordinary numeric inputs, for example when taken from an array such as epochs.times or a parameter grid.\"},\n{\"where\": \"onsets = -(events[np.isin(events[:, 2], ids), 0] + tmin_)\", \"input\": \"linear_regression_raw(raw, events, event_id={'aud': {1, 2}})\", \"now\": \"np.isin treats the set as one object and matches nothing. The condition gets no events, so the default solver raises LinAlgError on a singular matrix, and a ridge-type custom solver returns zeros with nave=0.\", \"should\": \"Convert the iterable to a list before np.isin so that events 1 and 2 are selected.\", \"why\": \"The documentation says event_id values may be integers or iterables of integers.\"}\n]",
+ "cost": 0.15909030000000002,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/regression.py'}",
+  "{'pattern': 'linear_regression_raw|_prepare_rerp|_clean_rerp', 'output_mode': 'content'}",
+  "{'pattern': 'def _reject_data_segments', 'output_mode': 'content', '-A': 75}",
+  "{'pattern': 'def _picks_to_idx', 'output_mode': 'content', '-A': 100}",
+  "{'pattern': 'def _is_good\\\\(', 'path': 'mne/epochs.py', 'output_mode': 'content', '-A': 90}",
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/mne/stats/tests/test_regression.py', 'offset': 95}",
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/1463e9aa1a-before/examples/stats/linear_regression_raw.py'}"
+ ]
+}

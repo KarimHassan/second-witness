@@ -1,0 +1,49 @@
+{
+ "found": [
+  {
+   "where": "rv[a.name] = cf(items)",
+   "input": "P = namedtuple('P', ['x', 'y'], defaults=[0]); attr.asdict(C(P(1, 2)), retain_collection_types=True). The same happens with a one-field namedtuple Q(1).",
+   "now": "Returns P(x=[1, 2], y=0), or Q(x=[1]) for the one-field case, with no error.",
+   "should": "Return P(x=1, y=2), or Q(x=1).",
+   "why": "The namedtuple workaround only runs on TypeError, but these constructors accept the list as the first field, so data is silently corrupted."
+  },
+  {
+   "where": "rv = cf(",
+   "input": "P = namedtuple('P', 'x y'); attrs.asdict(C([P(1, 2)])) or attrs.asdict(C({'k': P(1, 2)}))",
+   "now": "Raises TypeError for the missing argument 'y'. A one-field or defaulted namedtuple is silently turned into P([...]).",
+   "should": "Rebuild the namedtuple from its items, giving [P(1, 2)] or {'k': P(1, 2)}.",
+   "why": "_asdict_anything lacks the namedtuple handling that the top-level branch has, although retain_collection_types is meant to support these types."
+  },
+  {
+   "where": "rv[a.name] = cf(items)",
+   "input": "@attrs.frozen class F: x: int; attrs.asdict(C({F(1)})). A frozenset, or a set nested in a list, does the same through `rv = cf(` in _asdict_anything.",
+   "now": "Raises TypeError: unhashable type: 'dict'.",
+   "should": "Return a result, for example with the set converted to a list of dicts when its converted elements are not hashable.",
+   "why": "A set of frozen attrs instances is a valid value, but recursion turns its elements into dicts that cannot go back into a set."
+  },
+  {
+   "where": "is_key=False,",
+   "input": "attr.asdict(C({((1, 2), 3): 'v'})), or a key such as (frozenset({1}), 2)",
+   "now": "The outer key is built as a tuple, but its inner collection becomes a list, so it raises TypeError: unhashable type: 'list'.",
+   "should": "Return {'a': {((1, 2), 3): 'v'}}, keeping nested collections in keys hashable.",
+   "why": "is_key is not propagated to the elements of a key, which defeats the documented rule that collection keys are serialized as tuples."
+  },
+  {
+   "where": "rv = asdict(",
+   "input": "@attrs.frozen class K: x: int; attrs.asdict(C({K(1): 'v'}))",
+   "now": "The key is converted to a dict and building the result raises TypeError: unhashable type: 'dict'.",
+   "should": "Produce a result with a hashable key, for example by leaving the attrs instance as the key or converting it to a hashable form.",
+   "why": "Frozen attrs instances are legitimate dict keys, and _asdict_anything ignores is_key when converting them."
+  }
+ ],
+ "text": "I found four bugs in `asdict`. They all involve `namedtuple`s or values that must stay hashable. I traced them by reading the code and did not run anything. The `attrs.asdict` wrapper always passes `retain_collection_types=True`, so the first three are reachable through the default modern API.\n\n1. **A `namedtuple` can be silently corrupted** (`_funcs.py:115`). The fallback to `cf(*items)` only runs if `cf(items)` raises `TypeError`. A `namedtuple` with one field, or with defaults, accepts the list as its first field, so no error is raised.\n2. **A nested `namedtuple` crashes or is corrupted** (`_funcs.py:186`). `_asdict_anything` has no `namedtuple` handling at all, so a `namedtuple` inside a list, dict or tuple fails.\n3. **Sets of `attrs` instances raise** (`_funcs.py:115`, and the same pattern at line 186). Each element becomes an unhashable dict, and the code then tries to rebuild the set.\n4. **Some dict keys raise** (`_funcs.py:190` and `:170`). Nested tuples inside a key become lists, and `attrs` instances used as keys become dicts.\n\n[\n{\"where\": \"rv[a.name] = cf(items)\", \"input\": \"P = namedtuple('P', ['x', 'y'], defaults=[0]); attr.asdict(C(P(1, 2)), retain_collection_types=True). The same happens with a one-field namedtuple Q(1).\", \"now\": \"Returns P(x=[1, 2], y=0), or Q(x=[1]) for the one-field case, with no error.\", \"should\": \"Return P(x=1, y=2), or Q(x=1).\", \"why\": \"The namedtuple workaround only runs on TypeError, but these constructors accept the list as the first field, so data is silently corrupted.\"},\n{\"where\": \"rv = cf(\", \"input\": \"P = namedtuple('P', 'x y'); attrs.asdict(C([P(1, 2)])) or attrs.asdict(C({'k': P(1, 2)}))\", \"now\": \"Raises TypeError for the missing argument 'y'. A one-field or defaulted namedtuple is silently turned into P([...]).\", \"should\": \"Rebuild the namedtuple from its items, giving [P(1, 2)] or {'k': P(1, 2)}.\", \"why\": \"_asdict_anything lacks the namedtuple handling that the top-level branch has, although retain_collection_types is meant to support these types.\"},\n{\"where\": \"rv[a.name] = cf(items)\", \"input\": \"@attrs.frozen class F: x: int; attrs.asdict(C({F(1)})). A frozenset, or a set nested in a list, does the same through `rv = cf(` in _asdict_anything.\", \"now\": \"Raises TypeError: unhashable type: 'dict'.\", \"should\": \"Return a result, for example with the set converted to a list of dicts when its converted elements are not hashable.\", \"why\": \"A set of frozen attrs instances is a valid value, but recursion turns its elements into dicts that cannot go back into a set.\"},\n{\"where\": \"is_key=False,\", \"input\": \"attr.asdict(C({((1, 2), 3): 'v'})), or a key such as (frozenset({1}), 2)\", \"now\": \"The outer key is built as a tuple, but its inner collection becomes a list, so it raises TypeError: unhashable type: 'list'.\", \"should\": \"Return {'a': {((1, 2), 3): 'v'}}, keeping nested collections in keys hashable.\", \"why\": \"is_key is not propagated to the elements of a key, which defeats the documented rule that collection keys are serialized as tuples.\"},\n{\"where\": \"rv = asdict(\", \"input\": \"@attrs.frozen class K: x: int; attrs.asdict(C({K(1): 'v'}))\", \"now\": \"The key is converted to a dict and building the result raises TypeError: unhashable type: 'dict'.\", \"should\": \"Produce a result with a hashable key, for example by leaving the attrs instance as the key or converting it to a hashable form.\", \"why\": \"Frozen attrs instances are legitimate dict keys, and _asdict_anything ignores is_key when converting them.\"}\n]",
+ "cost": 0.11680750000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/src/attr/_funcs.py'}",
+  "{'pattern': 'asdict|retain_collection_types|dict_factory|value_serializer', 'glob': '*.{py,pyi,md,rst}', 'output_mode': 'content', 'head_limit': 200}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/docs/extending.md', 'offset': 270, 'limit': 70}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/tests/test_hooks.py', 'offset': 370}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/tests/test_funcs.py', 'offset': 225, 'limit': 75}",
+  "{'pattern': 'def get_generic_base', 'path': 'src/attr/_compat.py', 'output_mode': 'content', '-A': 15}"
+ ]
+}

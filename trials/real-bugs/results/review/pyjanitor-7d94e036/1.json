@@ -1,0 +1,33 @@
+{
+ "found": [
+  {
+   "where": "return df.reindex(expected_timestamps)",
+   "input": "df indexed at 2021-01-01 00:00, 01:00, 01:30, 03:00 (values 1, 2, 3, 4); df.fill_missing_timestamps(frequency=\"1h\"). The same happens with month-start frequency \"MS\" when the first stamp is 2021-01-15.",
+   "now": "Returns 00:00, 01:00, 02:00, 03:00. The 01:30 row and its value are silently discarded. With \"MS\", the grid starts at 02-01, so the 01-15 row is lost and off-grid rows become NaN.",
+   "should": "Keep every existing in-range row and add the missing stamps (for example, reindex on the union of df.index and the expected range), or raise an error saying the data does not fit the frequency.",
+   "why": "The documentation says the function fills missing timestamps and leaves complete data unmodified. Jittered or coarser-than-data input instead loses real observations without warning."
+  },
+  {
+   "where": "return df.reindex(expected_timestamps)",
+   "input": "df indexed at 2021-01-01 00:00, 00:00, 02:00; df.fill_missing_timestamps(frequency=\"1h\")",
+   "now": "Raises pandas' ValueError: cannot reindex on an axis with duplicate labels.",
+   "should": "Add the 01:00 row and keep both 00:00 rows, or raise a clear, documented error about duplicate timestamps.",
+   "why": "Duplicate readings are common in time series data, and nothing in the documentation requires a unique index."
+  },
+  {
+   "where": "expected_timestamps = pd.date_range(\n        start=first_time_stamp, end=last_time_stamp, freq=frequency\n    )",
+   "input": "df with df.index.name = \"timestamp\", with or without gaps; df.fill_missing_timestamps(frequency=\"1h\")",
+   "now": "The result's index.name is None, because reindex takes the name of the unnamed date_range.",
+   "should": "Keep the name \"timestamp\", for example by passing name=df.index.name to pd.date_range.",
+   "why": "The documentation says complete data is returned unmodified, and dropping the index name breaks later reset_index or column lookups by name."
+  }
+ ],
+ "text": "I found three bugs in `fill_missing_timestamps`. I traced these from the source and pandas' `reindex` behaviour and did not run any code. The existing test only covers clean, evenly spaced hourly data, so it exercises none of them.\n\n1. **Rows are silently lost.** Any row whose timestamp isn't on the generated grid is dropped and replaced by `NaN` rows. This is the most serious, because it destroys data without any error.\n2. **Duplicate timestamps raise an error.** A repeated timestamp combined with a gap makes `reindex` fail with a pandas error that doesn't explain the problem.\n3. **The index name is lost.** An index named something like `timestamp` comes back unnamed, even when no timestamps were missing. This breaks later code that relies on the name, such as `reset_index()` followed by `[\"timestamp\"]`.\n\n[\n  {\n    \"where\": \"return df.reindex(expected_timestamps)\",\n    \"input\": \"df indexed at 2021-01-01 00:00, 01:00, 01:30, 03:00 (values 1, 2, 3, 4); df.fill_missing_timestamps(frequency=\\\"1h\\\"). The same happens with month-start frequency \\\"MS\\\" when the first stamp is 2021-01-15.\",\n    \"now\": \"Returns 00:00, 01:00, 02:00, 03:00. The 01:30 row and its value are silently discarded. With \\\"MS\\\", the grid starts at 02-01, so the 01-15 row is lost and off-grid rows become NaN.\",\n    \"should\": \"Keep every existing in-range row and add the missing stamps (for example, reindex on the union of df.index and the expected range), or raise an error saying the data does not fit the frequency.\",\n    \"why\": \"The documentation says the function fills missing timestamps and leaves complete data unmodified. Jittered or coarser-than-data input instead loses real observations without warning.\"\n  },\n  {\n    \"where\": \"return df.reindex(expected_timestamps)\",\n    \"input\": \"df indexed at 2021-01-01 00:00, 00:00, 02:00; df.fill_missing_timestamps(frequency=\\\"1h\\\")\",\n    \"now\": \"Raises pandas' ValueError: cannot reindex on an axis with duplicate labels.\",\n    \"should\": \"Add the 01:00 row and keep both 00:00 rows, or raise a clear, documented error about duplicate timestamps.\",\n    \"why\": \"Duplicate readings are common in time series data, and nothing in the documentation requires a unique index.\"\n  },\n  {\n    \"where\": \"expected_timestamps = pd.date_range(\\n        start=first_time_stamp, end=last_time_stamp, freq=frequency\\n    )\",\n    \"input\": \"df with df.index.name = \\\"timestamp\\\", with or without gaps; df.fill_missing_timestamps(frequency=\\\"1h\\\")\",\n    \"now\": \"The result's index.name is None, because reindex takes the name of the unnamed date_range.\",\n    \"should\": \"Keep the name \\\"timestamp\\\", for example by passing name=df.index.name to pd.date_range.\",\n    \"why\": \"The documentation says complete data is returned unmodified, and dropping the index name breaks later reset_index or column lookups by name.\"\n  }\n]",
+ "cost": 0.0687278,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/janitor/timeseries.py'}",
+  "{'pattern': 'fill_missing_timestamps|_get_missing_timestamps', 'output_mode': 'content'}",
+  "{'pattern': '**/pandas/core/indexes/base.py', 'path': 'SCRATCH'}",
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/tests/timeseries/test_fill_missing_timestamps.py'}"
+ ]
+}

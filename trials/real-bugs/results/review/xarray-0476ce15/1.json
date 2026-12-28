@@ -1,0 +1,23 @@
+{
+ "found": [
+  {
+   "where": "dtype = array.categories.dtype",
+   "input": "midx = pd.MultiIndex.from_arrays([pd.CategoricalIndex([10, None, 20]), ['a', 'b', 'c']], names=['k', 'l']); ds = xr.Dataset(coords=xr.Coordinates.from_pandas_multiindex(midx, 'x')); ds['k'].values",
+   "now": "The dtype is int64 (the categories' dtype), so the missing entry is cast from NaN to an arbitrary integer, typically with only a RuntimeWarning. With boolean categories the missing entry becomes True.",
+   "should": "Return a dtype that can represent the missing value (e.g. float64 or object), so the entry stays NaN.",
+   "why": "The categories' dtype ignores codes of -1, so the returned dtype cannot hold all the values of the categorical and data is silently corrupted."
+  }
+ ],
+ "text": "I found one bug. I worked it out by reading the code; I had no way to run it here, so the example below is unverified.\n\n**Categoricals with missing values get a dtype that can't hold them** (`xarray/core/utils.py:171`)\n\nFor anything with `.categories`, `get_valid_numpy_dtype` returns the categories' dtype and never checks for missing entries (code `-1`). A categorical with integer or boolean categories therefore gets `int64` or `bool`, although its values include `NaN`.\n\nThe clearest route to wrong output is a `MultiIndex` level:\n\n- `indexes.py:1109` stores this dtype for each level.\n- Reading the level coordinate then casts the values, including the `NaN`, to that dtype.\n- Integers come out as an arbitrary number (platform-dependent, usually with only a `RuntimeWarning`).\n- Booleans turn `NaN` into `True`.\n\nA fix is to promote the dtype when the categorical has missing values (`(array.codes == -1).any()`), for example to `float64` for integers and `object` for booleans.\n\n[{\"where\": \"dtype = array.categories.dtype\", \"input\": \"midx = pd.MultiIndex.from_arrays([pd.CategoricalIndex([10, None, 20]), ['a', 'b', 'c']], names=['k', 'l']); ds = xr.Dataset(coords=xr.Coordinates.from_pandas_multiindex(midx, 'x')); ds['k'].values\", \"now\": \"The dtype is int64 (the categories' dtype), so the missing entry is cast from NaN to an arbitrary integer, typically with only a RuntimeWarning. With boolean categories the missing entry becomes True.\", \"should\": \"Return a dtype that can represent the missing value (e.g. float64 or object), so the entry stays NaN.\", \"why\": \"The categories' dtype ignores codes of -1, so the returned dtype cannot hold all the values of the categorical and data is silently corrupted.\"}]",
+ "cost": 0.12312880000000001,
+ "looked": [
+  "{'pattern': 'get_valid_numpy_dtype', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/utils.py', 'offset': 90, 'limit': 130}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/indexing.py', 'offset': 2010, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/indexes.py', 'offset': 690, 'limit': 40}",
+  "{'pattern': 'def is_valid_numpy_dtype|is_allowed_extension_array_dtype|def is_allowed_extension_array\\\\b', 'output_mode': 'content', '-A': 20}",
+  "{'pattern': 'def is_valid_numpy_dtype', 'output_mode': 'content', '-A': 20}",
+  "{'pattern': 'get_valid_numpy_dtype|StringDtype|CategoricalIndex|IntervalIndex|categories\\\\.dtype', 'path': 'xarray', 'output_mode': 'content'}",
+  "{'pattern': '**/site-packages/pandas/version*'}"
+ ]
+}

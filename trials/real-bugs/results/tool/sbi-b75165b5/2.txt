@@ -1,0 +1,8 @@
+41 agree, 0 disagree (tests saved in SCRATCH/run/tool/sbi-b75165b5/2.py)
+checked: SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/sbi/analysis/plot.py
+
+The author thinks this is stated wrongly. Check it first:
+  - default figsize is stated as (len(ranks) * 4, 5), I would expect a width based on the number of subplots or parameters, because for a single tensor len(ranks) is num_sbc_runs, and no condition says when this applies instead of (8, 5).
+
+The author said this is not settled by what it was given:
+  - the sign of "cdf-diff" is not stated; is it the empirical CDF minus the uniform CDF, or the reverse?

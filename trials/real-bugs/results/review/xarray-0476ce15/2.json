@@ -1,0 +1,29 @@
+{
+ "found": [
+  {
+   "where": "dtype = array.categories.dtype",
+   "input": "idx = pd.CategoricalIndex([True, False, None]); xr.Dataset(coords={'x': idx})['x'].values  (also pd.CategoricalIndex([1, 2, None]))",
+   "now": "get_valid_numpy_dtype returns bool (or int64), and the values are cast to it. The missing bool becomes True; the missing int becomes a garbage integer or the cast raises.",
+   "should": "When the categorical has missing values and the categories' dtype cannot represent them, return a dtype that can (float64 for ints, object for bools), so missing entries stay missing.",
+   "why": "Missing values are stored as code -1 and are not part of `categories`, so the categories' dtype alone does not describe the array."
+  },
+  {
+   "where": "idx.name: get_valid_numpy_dtype(idx) for idx in self.index.levels",
+   "input": "midx = pd.MultiIndex(levels=[[1, 2], ['a', 'b']], codes=[[0, -1], [0, 1]], names=['n', 's']); xr.Dataset(coords=xr.Coordinates.from_pandas_multiindex(midx, 'x'))['n'].values",
+   "now": "The level dtype is recorded as int64, so get_level_values('n'), which contains NaN, is cast to int64 and gives a garbage integer or raises.",
+   "should": "The coordinate should keep the NaN, for example as float64.",
+   "why": "`levels` never contain missing values, so a dtype derived from the level alone is wrong when the codes include -1."
+  }
+ ],
+ "text": "I found one bug in `get_valid_numpy_dtype` and a related one in how `PandasMultiIndex` uses it. I traced both by reading the code and did not run either. I also found no pandas install in the repository to check against, so the NumPy and pandas casting behaviour below comes from my knowledge of those libraries.\n\n1. **Categoricals with missing values** (`xarray/core/utils.py:171`). The function returns the categories' dtype and ignores missing entries (code `-1`).\n   - For integer or boolean categories, that dtype cannot hold NaN.\n   - `PandasIndexingAdapter._get_numpy_dtype` then passes it to `np.asarray`.\n   - Booleans would silently turn missing values into `True`. Integers would become arbitrary numbers (with at most a `RuntimeWarning`) or raise.\n\n2. **MultiIndex levels with missing values** (`xarray/core/indexes.py:1109`). This is the same problem, but the fix belongs in the caller. pandas leaves missing values out of `levels`, so the function only sees a clean `int64` level and cannot know that the full column needs to hold NaN. This takes a less common construction, such as explicit `-1` codes.\n\n```json\n[\n  {\n    \"where\": \"dtype = array.categories.dtype\",\n    \"input\": \"idx = pd.CategoricalIndex([True, False, None]); xr.Dataset(coords={'x': idx})['x'].values  (also pd.CategoricalIndex([1, 2, None]))\",\n    \"now\": \"get_valid_numpy_dtype returns bool (or int64), and the values are cast to it. The missing bool becomes True; the missing int becomes a garbage integer or the cast raises.\",\n    \"should\": \"When the categorical has missing values and the categories' dtype cannot represent them, return a dtype that can (float64 for ints, object for bools), so missing entries stay missing.\",\n    \"why\": \"Missing values are stored as code -1 and are not part of `categories`, so the categories' dtype alone does not describe the array.\"\n  },\n  {\n    \"where\": \"idx.name: get_valid_numpy_dtype(idx) for idx in self.index.levels\",\n    \"input\": \"midx = pd.MultiIndex(levels=[[1, 2], ['a', 'b']], codes=[[0, -1], [0, 1]], names=['n', 's']); xr.Dataset(coords=xr.Coordinates.from_pandas_multiindex(midx, 'x'))['n'].values\",\n    \"now\": \"The level dtype is recorded as int64, so get_level_values('n'), which contains NaN, is cast to int64 and gives a garbage integer or raises.\",\n    \"should\": \"The coordinate should keep the NaN, for example as float64.\",\n    \"why\": \"`levels` never contain missing values, so a dtype derived from the level alone is wrong when the codes include -1.\"\n  }\n]\n```",
+ "cost": 0.1122958,
+ "looked": [
+  "{'pattern': 'get_valid_numpy_dtype|def is_valid_numpy_dtype|class PandasIndex\\\\b|class PandasIndexingAdapter', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/utils.py', 'offset': 100, 'limit': 320}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/indexing.py', 'offset': 2000, 'limit': 180}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/indexes.py', 'offset': 690, 'limit': 200}",
+  "{'pattern': '**/site-packages/pandas/core/arrays/categorical.py'}",
+  "{'pattern': 'categor|get_valid_numpy_dtype', 'path': 'xarray/tests/test_indexing.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/0476ce15fe-before/xarray/core/indexes.py', 'offset': 1090, 'limit': 40}"
+ ]
+}

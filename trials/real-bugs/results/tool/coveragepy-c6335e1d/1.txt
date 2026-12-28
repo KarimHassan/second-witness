@@ -1,0 +1,5 @@
+8 agree, 0 disagree (tests saved in SCRATCH/run/tool/coveragepy-c6335e1d/1.py)
+checked: SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/annotate.py
+
+The author said this is not settled by what it was given:
+  - the margin for non-statement lines (blank, comment, "else:") is not defined; should they follow the previous statement, the next one, or have their own marker (for example, "else:" when its body never ran)?

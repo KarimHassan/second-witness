@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/dspy-a2b11f7e/1.py)
+checked: SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/history.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the capture example calls predict(question=...) with no history, I would expect history=dspy.History(messages=[]), since MySignature declares history as an input field.
+
+The author said this is not settled by what it was given:
+  - an entry with a missing signature field or an extra key could be skipped, shown with a placeholder, or rejected; how should format render it?
+  - the documentation names REPL events and a native-tool policy without defining them; which entry keys mark each event type, and what messages should each produce?

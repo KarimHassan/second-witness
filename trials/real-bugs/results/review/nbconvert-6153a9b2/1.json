@@ -1,0 +1,44 @@
+{
+ "found": [
+  {
+   "where": "self.output_mimetype = langinfo.get(\"mimetype\", \"text/plain\")",
+   "input": "e = ScriptExporter(); e.from_notebook_node(julia_nb) with mimetype 'text/x-julia'; then e.from_notebook_node(r_nb) with mimetype 'text/x-r-source', where r_nb has a raw cell with metadata raw_mimetype 'text/x-r-source'",
+   "now": "raw_mimetypes was cached as ['text/x-julia', ''] on the first call, so the R raw cell is silently dropped. A raw cell marked 'text/x-julia' in the second notebook would be included.",
+   "should": "Each export should filter raw cells by the current notebook's mimetype, giving the same output as a fresh exporter, while still respecting an explicitly configured raw_mimetypes.",
+   "why": "The raw_mimetypes default depends on output_mimetype and is computed only once, but this method changes output_mimetype on every call."
+  },
+  {
+   "where": "self.file_extension = langinfo.get(\"file_extension\", \".txt\")",
+   "input": "c = Config(); c.ScriptExporter.file_extension = '.sh'; ScriptExporter(config=c).from_notebook_node(nb), where nb has no nbconvert_exporter and no language-specific exporter",
+   "now": "The configured value is overwritten with the notebook's file_extension, or '.txt', and resources['output_extension'] follows it.",
+   "should": "An explicitly configured file_extension should win; the notebook metadata should only supply the default.",
+   "why": "file_extension is a config=True trait, and the TemplateExporter documentation says it can be overridden from a config file."
+  },
+  {
+   "where": "self.file_extension = langinfo.get(\"file_extension\", \".txt\")",
+   "input": "nb.metadata.language_info = {'name': 'scala', 'file_extension': 'scala'}; ScriptExporter().from_notebook_node(nb) with no scala script exporter installed",
+   "now": "Raises TraitError: FileExtension trait 'file_extension' does not begin with a dot.",
+   "should": "Export the script, adding the missing dot (or falling back to a default extension).",
+   "why": "The value comes from kernel-written notebook metadata and is passed unchecked to a trait that rejects it. The kernel spec expects a dot, so this only occurs with non-conforming kernels."
+  }
+ ],
+ "text": "I found three bugs in `ScriptExporter.from_notebook_node`. I traced them by reading the code and did not run anything.\n\n1. **Raw cells are filtered using the first notebook's language.** `raw_mimetypes` is a lazy traitlet default built from `output_mimetype` (`templateexporter.py:335-337`). It is computed on the first export and then cached. Line 71 changes `output_mimetype` for each notebook, but the cached list doesn't follow. A reused exporter, such as `nbconvert --to script a.ipynb b.ipynb`, can therefore silently drop raw cells from later notebooks, or include ones it shouldn't.\n\n2. **A configured `file_extension` is ignored.** Line 70 overwrites it unconditionally in the fallback path, even though `file_extension` is a configurable trait. The `TemplateExporter` docstring says to override it through a config file.\n\n3. **A `file_extension` without a leading dot crashes the export.** The notebook's value is assigned straight to a trait that rejects it. This is the least important, because the Jupyter kernel spec says the dot should be included, so it only affects non-conforming metadata.\n\n[{\"where\": \"self.output_mimetype = langinfo.get(\\\"mimetype\\\", \\\"text/plain\\\")\", \"input\": \"e = ScriptExporter(); e.from_notebook_node(julia_nb) with mimetype 'text/x-julia'; then e.from_notebook_node(r_nb) with mimetype 'text/x-r-source', where r_nb has a raw cell with metadata raw_mimetype 'text/x-r-source'\", \"now\": \"raw_mimetypes was cached as ['text/x-julia', ''] on the first call, so the R raw cell is silently dropped. A raw cell marked 'text/x-julia' in the second notebook would be included.\", \"should\": \"Each export should filter raw cells by the current notebook's mimetype, giving the same output as a fresh exporter, while still respecting an explicitly configured raw_mimetypes.\", \"why\": \"The raw_mimetypes default depends on output_mimetype and is computed only once, but this method changes output_mimetype on every call.\"}, {\"where\": \"self.file_extension = langinfo.get(\\\"file_extension\\\", \\\".txt\\\")\", \"input\": \"c = Config(); c.ScriptExporter.file_extension = '.sh'; ScriptExporter(config=c).from_notebook_node(nb), where nb has no nbconvert_exporter and no language-specific exporter\", \"now\": \"The configured value is overwritten with the notebook's file_extension, or '.txt', and resources['output_extension'] follows it.\", \"should\": \"An explicitly configured file_extension should win; the notebook metadata should only supply the default.\", \"why\": \"file_extension is a config=True trait, and the TemplateExporter documentation says it can be overridden from a config file.\"}, {\"where\": \"self.file_extension = langinfo.get(\\\"file_extension\\\", \\\".txt\\\")\", \"input\": \"nb.metadata.language_info = {'name': 'scala', 'file_extension': 'scala'}; ScriptExporter().from_notebook_node(nb) with no scala script exporter installed\", \"now\": \"Raises TraitError: FileExtension trait 'file_extension' does not begin with a dot.\", \"should\": \"Export the script, adding the missing dot (or falling back to a default extension).\", \"why\": \"The value comes from kernel-written notebook metadata and is passed unchecked to a trait that rejects it. The kernel spec expects a dot, so this only occurs with non-conforming kernels.\"}]",
+ "cost": 0.2038584,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/script.py'}",
+  "{'pattern': 'ScriptExporter|script\\\\.j2|nbconvert_exporter|exporters\\\\.script|get_exporter\\\\b', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/base.py'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/templateexporter.py'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/exporter.py'}",
+  "{'pattern': 'share/templates/{script,python}/**'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/tests/exporters/test_script.py'}",
+  "{'pattern': 'nbconvert_exporter|exporters\\\\.script|ScriptExporter|script exporter', 'path': 'docs', 'output_mode': 'content', '-C': 5}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/share/templates/script/script.j2'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/share/templates/script/conf.json'}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/share/templates/python/index.py.j2'}",
+  "{'pattern': 'file_extension|output_extension|output_mimetype', 'path': 'nbconvert', 'output_mode': 'content'}",
+  "{'pattern': '**/traitlets/traitlets.py'}",
+  "{'pattern': 'raw_mimetype', 'path': '.', 'glob': '*.{j2,py}', 'output_mode': 'content', '-C': 3}",
+  "{'file_path': 'SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/nbconvertapp.py', 'offset': 580, 'limit': 40}"
+ ]
+}

@@ -1,0 +1,29 @@
+8 agree, 7 disagree (tests saved in SCRATCH/run/tool/PyPSA-bd5a96d7/1.py)
+checked: SCRATCH/repos/PyPSA__PyPSA/w/bd5a96d75b-before/pypsa/optimization/constraints.py
+
+  test_loss_bound_overestimates_quadratic_curve
+    assert np.float64(400.0) >= (np.float64(435.92501899908456) - 1e-06)
+
+  test_loss_values_at_selected_flows[200-400-440]
+    assert np.float64(400.0) >= (np.float64(435.92501899908456) - 1e-06)
+
+  test_loss_values_at_selected_flows[-200-400-440]
+    assert np.float64(400.0) >= (np.float64(435.92501899908456) - 1e-06)
+
+  test_number_of_constraints_capped[1]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 2 additional constraints per line
+
+  test_number_of_constraints_capped[3]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 6 additional constraints per line
+
+  test_number_of_constraints_capped[20]
+    RuntimeError: Secant loop hit max_segments; check atol/rtol or line parameters; current inputs would result in 40 additional constraints per line
+
+  test_secants_independent_of_s_nom_max
+    assert 12 == 18
+
+The author thinks this is stated wrongly. Check it first:
+  - secants are stated to overestimate losses while max_segments caps their number, I would expect a stated condition, because a capped set cannot both meet atol/rtol and cover arbitrarily large flows, and secants extrapolated past their last breakpoint underestimate.
+
+The author said this is not settled by what it was given:
+  - when max_segments is too small to meet atol and rtol over the whole flow range, should the author give up accuracy (wider segments) or range coverage (and with it overestimation)?

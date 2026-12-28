@@ -1,0 +1,5 @@
+24 agree, 0 disagree (tests saved in SCRATCH/run/tool/pygments-1ab18185/2.py)
+checked: SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/textfmts.py
+
+The author said this is not settled by what it was given:
+  - "Reset the content-type state" does not say when the reset happens within a session, so should a second message without Content-Type in the same text inherit the first message's type?

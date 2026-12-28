@@ -1,0 +1,38 @@
+4 agree, 9 disagree (tests saved in SCRATCH/run/tool/pygments-8c1fe89a/2.py)
+checked: SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py
+
+  test_string_arg_is_prepended_to_token_class[.code]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_string_arg_is_prepended_to_token_class[td .code]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_string_arg_is_prepended_to_token_class[div.syntax pre]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_comment_rule_uses_style_color
+    AssertionError: assert '#999' == '#999999'
+
+  test_sequence_arg_gives_one_rule_with_every_prefix[list]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_sequence_arg_gives_one_rule_with_every_prefix[tuple]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_cssclass_is_default_selector
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_classprefix_is_applied_to_token_classes
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_definitions_follow_the_current_style
+    AssertionError: assert '#f00' == '#ff0000'
+
+The author thinks this is stated wrongly. Check it first:
+  - `nobackground` "automatically defaults to False" when there is no wrapping element, I would expect True (background omitted), since False is already its default.
+  - `nobackground` refers to a `get_syntax_defs` method, I would expect `get_style_defs`, which is the method listed for this class.
+  - the class text gives the signature as `get_style_defs(arg='')`, I would expect `arg=None` as in the outline, since None and '' can differ when `cssclass` supplies the default.
+  - the CSS examples use token classes `.kw` and `.cm` while the HTML example uses `Ke` and `NaFu`, I would expect one naming scheme in both because the CSS must match the spans.
+
+The author said this is not settled by what it was given:
+  - with no `arg` and no explicit `cssclass`, should token selectors be unprefixed or prefixed with the default `.highlight`?

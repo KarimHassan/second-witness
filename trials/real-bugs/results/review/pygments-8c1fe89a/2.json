@@ -1,0 +1,50 @@
+{
+ "found": [
+  {
+   "where": "arg = ('cssclass' in self.options and '.'+self.cssclass or '')",
+   "input": "HtmlFormatter(cssclass='').get_style_defs()",
+   "now": "The prefix is '.', so rules are emitted as '. .hll {...}' and '. .k {...}', which are invalid CSS.",
+   "should": "An empty cssclass should give no prefix: '.hll {...}', '.k {...}'.",
+   "why": "'.' + '' is a non-empty string. The formatter otherwise supports an empty cssclass by omitting the class attribute on the div."
+  },
+  {
+   "where": "if arg and not self.nobackground and bg_color is not None:",
+   "input": "HtmlFormatter(style='monokai', nobackground=True).get_style_defs('.highlight'), or a style with background_color = None and styles = {Token: '#f8f8f2'} with get_style_defs('.highlight')",
+   "now": "The whole wrapper rule is skipped, including the Text foreground colour and font styles, which no other rule carries.",
+   "should": "Only the background declaration should be omitted. The '.highlight { color: ... }' rule should still be emitted.",
+   "why": "nobackground is documented to suppress only the background colour. Text has an empty class name and is filtered out of the token rules, so unclassed text loses its style colour."
+  },
+  {
+   "where": "arg = ('cssclass' in self.options and '.'+self.cssclass or '')",
+   "input": "HtmlFormatter(cssclass='highlight dark').get_style_defs()",
+   "now": "Selectors are '.highlight dark .k', and the background rule is '.highlight dark { ... }' (built by the similar line arg = '.' + self.cssclass). They do not match the generated <div class=\"highlight dark\">.",
+   "should": "The default selector should target the wrapper's classes, for example '.highlight.dark .k'.",
+   "why": "A space-separated class value is valid in the HTML class attribute, but concatenating it after '.' turns the later names into descendant element selectors."
+  },
+  {
+   "where": "style_lines.extend(self.get_linenos_style_defs())",
+   "input": "HtmlFormatter().get_style_defs('.highlight')",
+   "now": "Emits unscoped 'pre { line-height: 125%; }', 'td.linenos .normal {...}' and 'span.linenos {...}' rules.",
+   "should": "These rules should be scoped under the given selector or selectors, for example '.highlight pre {...}'. For table line numbers, the scoping must also cover the '<cssclass>table' wrapper.",
+   "why": "arg is documented as selectors used to limit the CSS, but these rules affect every <pre> on the page and collide between styles scoped to different containers."
+  },
+  {
+   "where": "if ndef.underline:",
+   "input": "A style with {Name.Function: 'underline', Name.Function.Custom: 'nounderline #f00'}, formatting a Name.Function.Custom token and using get_style_defs()",
+   "now": "The span has classes 'nf nf-Custom' and the .nf-Custom rule has no text-decoration reset, so the text is underlined.",
+   "should": "The .nf-Custom rule should include 'text-decoration: none'.",
+   "why": "Explicit nobold and noitalic are emitted as resets to override parent CSS, but nounderline is not."
+  }
+ ],
+ "text": "I found five bugs in `HtmlFormatter.get_style_defs` and the helpers it calls. I traced these by reading the code and did not run anything.\n\n1. **`cssclass=''` produces invalid CSS** (`html.py:598`). The wrapper supports an empty class by omitting the attribute. The default prefix becomes a bare `.`, so token and highlight rules come out as `. .k { \u2026 }`, which browsers drop.\n2. **The default text colour is lost without a background** (`html.py:569`). `Text` has an empty class name, so its style only appears in the wrapper rule. That whole rule is skipped when `nobackground=True` or the style's `background_color` is `None`. On a dark style with a transparent background, plain text takes the page's colour.\n3. **A multi-class `cssclass` gives selectors that match nothing** (`html.py:598`, also line 562). `\"highlight dark\"` becomes `.highlight dark .k`, which looks for a `<dark>` element.\n4. **The `pre` and line number rules ignore `arg`** (`html.py:537`). `get_style_defs('.highlight')` still emits a bare `pre { \u2026 }` rule that restyles every `<pre>` on the page.\n5. **`nounderline` has no effect on custom subtypes** (`html.py:505`). This is a narrow case. `nobold` and `noitalic` emit explicit resets, but `nounderline` does not, so the parent class's underline still applies.\n\n[\n{\"where\": \"arg = ('cssclass' in self.options and '.'+self.cssclass or '')\", \"input\": \"HtmlFormatter(cssclass='').get_style_defs()\", \"now\": \"The prefix is '.', so rules are emitted as '. .hll {...}' and '. .k {...}', which are invalid CSS.\", \"should\": \"An empty cssclass should give no prefix: '.hll {...}', '.k {...}'.\", \"why\": \"'.' + '' is a non-empty string. The formatter otherwise supports an empty cssclass by omitting the class attribute on the div.\"},\n{\"where\": \"if arg and not self.nobackground and bg_color is not None:\", \"input\": \"HtmlFormatter(style='monokai', nobackground=True).get_style_defs('.highlight'), or a style with background_color = None and styles = {Token: '#f8f8f2'} with get_style_defs('.highlight')\", \"now\": \"The whole wrapper rule is skipped, including the Text foreground colour and font styles, which no other rule carries.\", \"should\": \"Only the background declaration should be omitted. The '.highlight { color: ... }' rule should still be emitted.\", \"why\": \"nobackground is documented to suppress only the background colour. Text has an empty class name and is filtered out of the token rules, so unclassed text loses its style colour.\"},\n{\"where\": \"arg = ('cssclass' in self.options and '.'+self.cssclass or '')\", \"input\": \"HtmlFormatter(cssclass='highlight dark').get_style_defs()\", \"now\": \"Selectors are '.highlight dark .k', and the background rule is '.highlight dark { ... }' (built by the similar line arg = '.' + self.cssclass). They do not match the generated <div class=\\\"highlight dark\\\">.\", \"should\": \"The default selector should target the wrapper's classes, for example '.highlight.dark .k'.\", \"why\": \"A space-separated class value is valid in the HTML class attribute, but concatenating it after '.' turns the later names into descendant element selectors.\"},\n{\"where\": \"style_lines.extend(self.get_linenos_style_defs())\", \"input\": \"HtmlFormatter().get_style_defs('.highlight')\", \"now\": \"Emits unscoped 'pre { line-height: 125%; }', 'td.linenos .normal {...}' and 'span.linenos {...}' rules.\", \"should\": \"These rules should be scoped under the given selector or selectors, for example '.highlight pre {...}'. For table line numbers, the scoping must also cover the '<cssclass>table' wrapper.\", \"why\": \"arg is documented as selectors used to limit the CSS, but these rules affect every <pre> on the page and collide between styles scoped to different containers.\"},\n{\"where\": \"if ndef.underline:\", \"input\": \"A style with {Name.Function: 'underline', Name.Function.Custom: 'nounderline #f00'}, formatting a Name.Function.Custom token and using get_style_defs()\", \"now\": \"The span has classes 'nf nf-Custom' and the .nf-Custom rule has no text-decoration reset, so the text is underlined.\", \"should\": \"The .nf-Custom rule should include 'text-decoration: none'.\", \"why\": \"Explicit nobold and noitalic are emitted as resets to override parent CSS, but nounderline is not.\"}\n]",
+ "cost": 0.1787611,
+ "looked": [
+  "{'pattern': 'def get_style_defs|def _get_css_classes|def _get_css_class\\\\b|def _get_ttype_class|def get_token_style_defs|def get_background_style_defs|def get_linenos_style_defs|def _get_linenos|def _create_stylesheet|def __init__|def _get_css_inline|def get_css_classes', 'path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py', 'limit': 640}",
+  "{'pattern': 'get_style_defs|get_background_style_defs|get_linenos_style_defs|get_token_style_defs', 'path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py', 'offset': 640, 'limit': 420}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/style.py'}",
+  "{'pattern': 'def escape_option|def html_escape', 'path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/util.py', 'output_mode': 'content', '-A': 20}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/cmdline.py', 'offset': 295, 'limit': 40}"
+ ]
+}

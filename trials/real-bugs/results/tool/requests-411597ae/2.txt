@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in SCRATCH/run/tool/requests-411597ae/2.py)
+checked: SCRATCH/repos/psf__requests/w/411597aec6-before/src/requests/utils.py
+
+The author said this is not settled by what it was given:
+  - an object's name may be a full path such as "/tmp/a/report.txt", and should the result be that path or only "report.txt"?
+  - a name may be a placeholder such as "<stdin>" rather than a real file, and should that be returned as is or give None?

@@ -1,0 +1,32 @@
+{
+ "found": [
+  {
+   "where": "return self.sql(result)",
+   "input": "sqlglot.transpile(\"SELECT MONTHS_BETWEEN(d1, d2) / 12 FROM t\", read=\"snowflake\", write=\"duckdb\"); the same applies to `x - MONTHS_BETWEEN(d1, d2)` or `MONTHS_BETWEEN(d1, d2) * 2`",
+   "now": "The output is `DATE_DIFF('MONTH', ...) + CASE ... END / 12`, so only the fractional CASE is divided. In `x - ...`, the fraction is added instead of subtracted.",
+   "should": "The whole expansion should be parenthesized: `(DATE_DIFF(...) + CASE ... END) / 12`.",
+   "why": "A single function call is replaced by an addition with no enclosing Paren, so operator precedence silently changes the result."
+  },
+  {
+   "where": "date1_cast = exp.cast(date1, exp.DType.DATE, copy=False)",
+   "input": "sqlglot.transpile(\"SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30')\", read=\"spark\", write=\"duckdb\")",
+   "now": "Both values are truncated to DATE, giving 4 - 2/31 = 3.93548387...",
+   "should": "Spark returns 3.94959677, so for Spark or Hive sources the time-of-day difference should be included in the fraction (when the days of month differ and they are not both month ends), with rounding to 8 digits according to `roundoff`.",
+   "why": "The expansion applies Snowflake-style date-only semantics to every source dialect, so Spark timestamp inputs silently produce different values."
+  }
+ ],
+ "text": "I found two bugs in `months_between_sql`. I traced both by reading the code and didn't run anything. The function is currently registered only for DuckDB (`sqlglot/generators/duckdb.py:1793`).\n\n1. **The result isn't parenthesized (most serious).** The function returns a bare `a + CASE ... END` in place of what was a single function call. A surrounding `*`, `/` or binary `-` therefore binds to only part of it. For example, `MONTHS_BETWEEN(a, b) / 12` divides only the fractional `CASE` by 12, so the query runs but returns the wrong number.\n\n2. **Time of day is lost for Spark and Hive input.** Both arguments are cast to `DATE`, which matches the Snowflake behaviour in the docstring. But Spark's `MONTHS_BETWEEN` parses to the same node, and Spark counts the time of day in the fraction. I'm relying on my knowledge of Spark's behaviour here, not on anything in this repository. Spark also rounds to 8 digits by default, and the `roundoff` argument is ignored here.\n\n[{\"where\": \"return self.sql(result)\", \"input\": \"sqlglot.transpile(\\\"SELECT MONTHS_BETWEEN(d1, d2) / 12 FROM t\\\", read=\\\"snowflake\\\", write=\\\"duckdb\\\"); the same applies to `x - MONTHS_BETWEEN(d1, d2)` or `MONTHS_BETWEEN(d1, d2) * 2`\", \"now\": \"The output is `DATE_DIFF('MONTH', ...) + CASE ... END / 12`, so only the fractional CASE is divided. In `x - ...`, the fraction is added instead of subtracted.\", \"should\": \"The whole expansion should be parenthesized: `(DATE_DIFF(...) + CASE ... END) / 12`.\", \"why\": \"A single function call is replaced by an addition with no enclosing Paren, so operator precedence silently changes the result.\"}, {\"where\": \"date1_cast = exp.cast(date1, exp.DType.DATE, copy=False)\", \"input\": \"sqlglot.transpile(\\\"SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30')\\\", read=\\\"spark\\\", write=\\\"duckdb\\\")\", \"now\": \"Both values are truncated to DATE, giving 4 - 2/31 = 3.93548387...\", \"should\": \"Spark returns 3.94959677, so for Spark or Hive sources the time-of-day difference should be included in the fraction (when the days of month differ and they are not both month ends), with rounding to 8 digits according to `roundoff`.\", \"why\": \"The expansion applies Snowflake-style date-only semantics to every source dialect, so Spark timestamp inputs silently produce different values.\"}]",
+ "cost": 0.0887346,
+ "looked": [
+  "{'pattern': 'months_between', '-i': True, 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/tobymao__sqlglot/w/a998228089-before/sqlglot/dialects/dialect.py', 'offset': 1880, 'limit': 90}",
+  "{'pattern': 'MonthsBetween|MONTHS_BETWEEN', 'path': 'sqlglot', 'output_mode': 'content'}",
+  "{'pattern': 'MONTHS_BETWEEN', 'path': 'tests/dialects/test_snowflake.py', 'output_mode': 'content', '-C': 20}",
+  "{'file_path': 'SCRATCH/repos/tobymao__sqlglot/w/a998228089-before/sqlglot/expressions/temporal.py', 'offset': 105, 'limit': 25}",
+  "{'pattern': 'def _date_diff_sql|def _datediff|exp\\\\.DateDiff|exp\\\\.LastDay|exp\\\\.Day\\\\b|exp\\\\.Day:|def lastday_sql|def datediff_sql|def _last_day|def cast_sql', 'path': 'sqlglot/generators/duckdb.py', 'output_mode': 'content', '-A': 3}",
+  "{'pattern': 'def cast\\\\(', 'path': 'sqlglot/expressions', 'output_mode': 'content', '-A': 50}",
+  "{'file_path': 'SCRATCH/repos/tobymao__sqlglot/w/a998228089-before/sqlglot/generators/duckdb.py', 'offset': 1010, 'limit': 60}",
+  "{'pattern': 'def binary\\\\(|def div_sql|def add_sql|def paren_sql|def not_sql|def neg_sql', 'path': 'sqlglot/generator.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'MonthsBetween|MONTHS_BETWEEN|TYPED_DIVISION|SAFE_DIVISION', 'path': 'sqlglot/dialects', 'output_mode': 'content'}"
+ ]
+}

@@ -1,0 +1,11 @@
+31 agree, 0 disagree (tests saved in SCRATCH/run/tool/attrs-35eb9d15/2.py)
+checked: SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/src/attr/_funcs.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Raises ... If *cls* is not an *attrs* class", I would expect "If *inst* is not an instance of an *attrs* class", because the function has no cls parameter.
+  - filter decides on "an attribute or element", I would expect attributes only or a stated element signature, because filter takes an attrs.Attribute and a plain collection element has none.
+  - collection dict keys becoming tuples is marked "versionadded:: 21.3.0", I would expect "versionchanged", because it describes changed behaviour and not a new parameter or function.
+
+The author said this is not settled by what it was given:
+  - value_serializer is called for dict keys and values, so what instance and field does it receive for them, and is it also called for list, tuple and set elements?
+  - only tuple and set are named for conversion to list, so should a frozenset or other collection value become a list, and keep its type under retain_collection_types=True?

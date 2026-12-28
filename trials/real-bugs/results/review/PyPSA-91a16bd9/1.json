@@ -1,0 +1,48 @@
+{
+ "found": [
+  {
+   "where": "factors.append(branch_factor.where(C_branch != 0).max(\"name\"))",
+   "input": "Buses a, b, c, d; lines a-b, b-c, c-a with x>0; n.add('Transformer', 't', bus0='a', bus1='d', x=0.1, s_nom=100, active=False), the only transformer; then n.optimize() or n.optimize.create_model().",
+   "now": "The cycle matrix contains a Transformer row, active_names is empty, and the max reduction over the zero-length 'name' dimension should raise ValueError (zero-size array to reduction operation).",
+   "should": "The inactive transformer is ignored and the KVL constraint is built for the line cycle.",
+   "why": "Deactivating a component is a normal input, and a type with no active branches must contribute nothing rather than break model building."
+  },
+  {
+   "where": "check_sub_networks(n)",
+   "input": "multi_investment_periods=True with periods 2020 and 2030: a meshed sub-network in 2020 includes buses with different Bus.scaling, and the line joining the differently scaled bus is retired before 2030.",
+   "now": "No error is raised, because only the topology of the last period (2030) is checked, while the 2020 KVL rows are built over the mixed-scaling sub-network.",
+   "should": "Raise the ValueError for mixed Bus.scaling in any period's sub-network, for example by checking inside the period loop after cycle_matrix.",
+   "why": "cycle_matrix rebuilds n.c.buses.static.sub_network on every call, so a check after the loop depends only on the final period."
+  }
+ ],
+ "text": "I found two bugs. I traced both by reading the code; I couldn't run anything here, so neither is reproduced.\n\n1. **Crash when every branch of one type is inactive (most important).** This applies to a meshed network where all `Transformer`s (or all `Line`s) have `active=False`, and at least one of them has its `bus0` in a meshed sub-network. The inactive branch still gets a row in the cycle matrix. `active_names` is then empty, and `.max(\"name\")` over an empty dimension should raise `ValueError`. It happens even when all `Bus.scaling` values are 1.\n\n2. **The `Bus.scaling` check only sees the last investment period (minor).** `check_sub_networks(n)` runs after the period loop, so it only checks the topology left by the final `cycle_matrix` call. Mixed factors in an earlier period's sub-network are accepted. I expect the solution itself to stay correct, since scaling is only numerical; what's lost is the documented error.\n\n[{\"where\": \"factors.append(branch_factor.where(C_branch != 0).max(\\\"name\\\"))\", \"input\": \"Buses a, b, c, d; lines a-b, b-c, c-a with x>0; n.add('Transformer', 't', bus0='a', bus1='d', x=0.1, s_nom=100, active=False), the only transformer; then n.optimize() or n.optimize.create_model().\", \"now\": \"The cycle matrix contains a Transformer row, active_names is empty, and the max reduction over the zero-length 'name' dimension should raise ValueError (zero-size array to reduction operation).\", \"should\": \"The inactive transformer is ignored and the KVL constraint is built for the line cycle.\", \"why\": \"Deactivating a component is a normal input, and a type with no active branches must contribute nothing rather than break model building.\"}, {\"where\": \"check_sub_networks(n)\", \"input\": \"multi_investment_periods=True with periods 2020 and 2030: a meshed sub-network in 2020 includes buses with different Bus.scaling, and the line joining the differently scaled bus is retired before 2030.\", \"now\": \"No error is raised, because only the topology of the last period (2030) is checked, while the 2020 KVL rows are built over the mixed-scaling sub-network.\", \"should\": \"Raise the ValueError for mixed Bus.scaling in any period's sub-network, for example by checking inside the period loop after cycle_matrix.\", \"why\": \"cycle_matrix rebuilds n.c.buses.static.sub_network on every call, so a check after the loop depends only on the final period.\"}]",
+ "cost": 0.40029039999999994,
+ "looked": [
+  "{'pattern': 'define_kirchhoff_voltage_constraints|cycle_matrix|def cycles', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/constraints.py', 'offset': 1770, 'limit': 170}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/networks.py', 'offset': 1340, 'limit': 170}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/network/graph.py'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/optimize.py', 'offset': 700, 'limit': 280}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/docs/user-guide/optimization/power-flow.md'}",
+  "{'pattern': 'def find_cycles|def apply_weights|def calculate_dependent_values|x_pu_eff|def _scaling|def check_sub_networks|def branches\\\\b|def branches\\\\(|def active_assets|def get_active_assets', 'path': 'pypsa', 'output_mode': 'content'}",
+  "{'pattern': 'class SnapshotWindow', 'path': 'pypsa', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/window.py'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/scaling.py'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/components/descriptors.py', 'offset': 75, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/network/power_flow.py', 'offset': 690, 'limit': 200}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/networks.py', 'offset': 1220, 'limit': 125}",
+  "{'pattern': 'PHASE_SHIFT|def define_phase_shift_variables', 'path': 'pypsa/optimization/variables.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'def define_operational_variables', 'path': 'pypsa/optimization/variables.py', 'output_mode': 'content', '-A': 55}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/components/components.py', 'offset': 1060, 'limit': 40}",
+  "{'pattern': 'def branches', 'path': 'pypsa/networks.py', 'output_mode': 'content', '-A': 60}",
+  "{'pattern': '_multi_invest|cycle_matrix|sub_networks?\\\\b.*empty|define_kirchhoff', 'path': 'pypsa/optimization', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/components/components.py', 'offset': 1098, 'limit': 40}",
+  "{'pattern': 'def _empty_components|def passive_branches', 'path': 'pypsa', 'output_mode': 'content', '-A': 35}",
+  "{'pattern': 'def _active_names', 'path': 'pypsa/components/descriptors.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'scenario_invariant|def check_scenario|invariant.*(x|r|active|tap_ratio|bus0)|_invariant_attrs|INVARIANT', 'path': 'pypsa', 'output_mode': 'content', '-A': 8, 'head_limit': 80}",
+  "{'pattern': 'C\\\\.size|skip_isolated_buses|investment_period', 'path': 'test/test_network_cycles.py', 'output_mode': 'content'}",
+  "{'pattern': 'RE_INVARIANT_ATTRS', 'path': 'pypsa/constants.py', 'output_mode': 'content', '-A': 5, '-B': 3}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/consistency.py', 'offset': 1436, 'limit': 40}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/constants.py', 'offset': 26, 'limit': 40}"
+ ]
+}

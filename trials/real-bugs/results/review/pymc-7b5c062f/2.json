@@ -1,0 +1,42 @@
+{
+ "found": [
+  {
+   "where": "for var_name in self.vars_to_plot(var_names):",
+   "input": "ModelGraph(model).get_plates(var_names=(n for n in [\"a\"])), or var_names=iter([\"a\"]), where \"a\" is a variable in the model",
+   "now": "The dict comprehension consumes the iterator in its vars_to_plot call. The loop's second call then sees an empty selection, and the method returns [].",
+   "should": "Return the same plates as var_names=[\"a\"].",
+   "why": "var_names is annotated Iterable[str] but is iterated twice. Calling vars_to_plot once and reusing the result fixes it."
+  },
+  {
+   "where": "var_shapes: dict[str, tuple[int, ...]] = {\n            var_name: tuple(map(int, fast_eval(self.model[var_name].shape)))\n            for var_name in self.vars_to_plot(var_names)\n        }",
+   "input": "with pm.Model() as m: x = pm.Data(\"x\", np.array([1.0, 2.0])); pm.Normal(\"y\", observed=x * 2)\nModelGraph(m).get_plates(var_names=[\"y\"])",
+   "now": "vars_to_plot adds the unnamed observed expression in rvs_to_values[y], get_var_name turns it into the string \"None\", and self.model[\"None\"] raises KeyError.",
+   "should": "Return the plates for y and its data ancestor x, skipping the unnamed intermediate value.",
+   "why": "Derived or dtype-cast observed data is accepted by the model and plots fine without var_names, so selecting a subset should not crash. The fix belongs in vars_to_plot, which should add only named model variables."
+  },
+  {
+   "where": "lengths.append(dim_lengths.get(dname, shape[d]))",
+   "input": "with pm.Model(coords={\"g\": range(3)}) as m: pm.Deterministic(\"m\", pt.ones((1,)), dims=\"g\")\nModelGraph(m).get_plates()",
+   "now": "The plate reports lengths=(3,), although the variable has shape (1,). The same happens with a stale dim length, for example when set_data resizes an undimmed Data that feeds a Deterministic with dims.",
+   "should": "Report the variable's evaluated length, lengths=(1,), keeping the dim name.",
+   "why": "The method says it groups by the shape of the distribution, and shape[d] is already computed but is ignored for every named dim. This gives wrong labels and can group differently shaped variables together."
+  }
+ ],
+ "text": "I found three bugs in `ModelGraph.get_plates` (`pymc/model_graph.py:326`). I had no way to run code here, so all three come from reading the source and none is confirmed by execution.\n\n1. **A one-shot `var_names` iterable gives an empty result.** `get_plates` calls `vars_to_plot(var_names)` twice, at lines 350 and 353. The first call uses up a generator, so the second returns nothing and the result is `[]`, with no error.\n2. **Selecting variables can raise `KeyError: 'None'`.** This happens when the selection pulls in an observed RV whose observed value is an unnamed expression, such as `data * 2` or an integer `pm.Data` cast to float. The bad name comes from `vars_to_plot` (lines 292\u2013297), but it surfaces in `get_plates`.\n3. **Plate lengths can disagree with the variable's real shape.** For named dims, the stored dim length takes priority over the computed shape. A length-1 or resized variable is then labelled and grouped with the wrong size.\n\nThe docstring also says the method returns a dict, but it returns a list of `Plate`. I treated that as wording and left it out of the list.\n\n[{\"where\": \"for var_name in self.vars_to_plot(var_names):\", \"input\": \"ModelGraph(model).get_plates(var_names=(n for n in [\\\"a\\\"])), or var_names=iter([\\\"a\\\"]), where \\\"a\\\" is a variable in the model\", \"now\": \"The dict comprehension consumes the iterator in its vars_to_plot call. The loop's second call then sees an empty selection, and the method returns [].\", \"should\": \"Return the same plates as var_names=[\\\"a\\\"].\", \"why\": \"var_names is annotated Iterable[str] but is iterated twice. Calling vars_to_plot once and reusing the result fixes it.\"}, {\"where\": \"var_shapes: dict[str, tuple[int, ...]] = {\\n            var_name: tuple(map(int, fast_eval(self.model[var_name].shape)))\\n            for var_name in self.vars_to_plot(var_names)\\n        }\", \"input\": \"with pm.Model() as m: x = pm.Data(\\\"x\\\", np.array([1.0, 2.0])); pm.Normal(\\\"y\\\", observed=x * 2)\\nModelGraph(m).get_plates(var_names=[\\\"y\\\"])\", \"now\": \"vars_to_plot adds the unnamed observed expression in rvs_to_values[y], get_var_name turns it into the string \\\"None\\\", and self.model[\\\"None\\\"] raises KeyError.\", \"should\": \"Return the plates for y and its data ancestor x, skipping the unnamed intermediate value.\", \"why\": \"Derived or dtype-cast observed data is accepted by the model and plots fine without var_names, so selecting a subset should not crash. The fix belongs in vars_to_plot, which should add only named model variables.\"}, {\"where\": \"lengths.append(dim_lengths.get(dname, shape[d]))\", \"input\": \"with pm.Model(coords={\\\"g\\\": range(3)}) as m: pm.Deterministic(\\\"m\\\", pt.ones((1,)), dims=\\\"g\\\")\\nModelGraph(m).get_plates()\", \"now\": \"The plate reports lengths=(3,), although the variable has shape (1,). The same happens with a stale dim length, for example when set_data resizes an undimmed Data that feeds a Deterministic with dims.\", \"should\": \"Report the variable's evaluated length, lengths=(1,), keeping the dim name.\", \"why\": \"The method says it groups by the shape of the distribution, and shape[d] is already computed but is ignored for every named dim. This gives wrong labels and can group differently shaped variables together.\"}]",
+ "cost": 0.2410418,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model_graph.py'}",
+  "{'pattern': 'named_vars_to_dims|def add_named_variable|def add_coord|def set_dim|def set_data|_dim_lengths\\\\[', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc', 'output_mode': 'content'}",
+  "{'pattern': 'get_plates|Plate\\\\(|DimInfo\\\\(', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 930, 'limit': 140}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 2225, 'limit': 45}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/tests/test_model_graph.py', 'offset': 420, 'limit': 250}",
+  "{'pattern': 'def Data\\\\b|def Data\\\\(|dims', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/data.py', 'output_mode': 'content'}",
+  "{'pattern': 'def get_var_name|def get_default_varnames', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/util.py', 'output_mode': 'content', '-A': 20}",
+  "{'pattern': 'def make_obs_var|def register_rv|def create_value_var|rvs_to_values\\\\[rv_var\\\\] =|observed\\\\.name|\\\\.name = ', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'output_mode': 'content', '-A': 12}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 2080, 'limit': 135}",
+  "{'pattern': 'var_names', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/tests/test_model_graph.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/model/core.py', 'offset': 2018, 'limit': 64}",
+  "{'pattern': 'def convert_observed_data', 'path': 'SCRATCH/repos/pymc-devs__pymc/w/7b5c062f03-before/pymc/pytensorf.py', 'output_mode': 'content', '-A': 55}"
+ ]
+}

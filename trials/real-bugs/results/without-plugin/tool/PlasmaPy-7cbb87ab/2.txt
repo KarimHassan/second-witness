@@ -1,0 +1,25 @@
+18 agree, 5 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-7cbb87ab/2.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/7cbb87abe4-before/src/plasmapy/formulary/lengths.py
+
+  test_lorentzfactor_array
+    ValueError: Inferring velocity(s) from more than one Lorentz factor is not currently supported
+
+  test_vperp_array
+    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+  test_wrong_B_units_raises
+    astropy.units.errors.UnitTypeError: The argument 'B' to function gyroradius() should be an astropy Quantity with the following unit: T
+
+  test_conflicting_inputs_raise[kwargs1]
+    Failed: DID NOT RAISE any of (ValueError, TypeError)
+
+  test_conflicting_inputs_raise[kwargs2]
+    Failed: DID NOT RAISE any of (ValueError, TypeError)
+
+The author thinks this is stated wrongly. Check it first:
+  - `T` sets Vperp to the most probable Maxwellian speed (the examples match sqrt(2kT/m)), I would expect sqrt(kT/m) for a perpendicular speed, because that is the mode of the two-dimensional perpendicular Maxwellian while sqrt(2kT/m) is that of the 3D speed.
+  - `lorentzfactor` is described as corresponding to the direction perpendicular to B, I would expect the Lorentz factor of the total speed, because relativistic mass depends on all velocity components, including the parallel one.
+
+The author said this is not settled by what it was given:
+  - `lorentzfactor` with `relativistic=False`; should this use the speed derived from the Lorentz factor in m V / (|q| B), or be rejected?
+  - negative `Vperp`; is it a signed component whose magnitude should be used, a value giving a negative radius, or invalid input?

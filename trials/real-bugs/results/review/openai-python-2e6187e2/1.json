@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "and self.history[-1].get(\"type\") == \"compaction_trigger\"",
+   "input": "ResponsesToolRunner(functions=[record]).iterate(client, {\"model\": m, \"input\": [{\"role\": \"user\", \"content\": \"go\"}, {\"type\": \"compaction_trigger\"}]}) with no context_budget or ledger, where the first response calls record",
+   "now": "The trigger is removed only when context_budget is set and ledger is None, so the second request sends [user, compaction_trigger, ..., function_call, function_call_output].",
+   "should": "The one-shot trigger should be removed from history before appending the turn's items, whether or not a budget is set.",
+   "why": "The API type requires compaction_trigger to be the final input item, so the follow-up request is invalid after the tool has already had its effect."
+  },
+  {
+   "where": "except (Exception, asyncio.CancelledError) as exc:",
+   "input": "iterate(..., stream=True, eager=True, on_diagnostic=cb) where an eagerly run function raises, or on_event raises, or cancelled() becomes True during the stream",
+   "now": "cb receives stage \"request\" with reason \"api_failed\", including for a cancellation through the cancelled predicate, which surfaces as ToolRunnerError.",
+   "should": "Local tool or callback failures should not be reported as API failures, and predicate cancellation should be reported as \"cancelled\".",
+   "why": "The try block wraps local dispatch and user callbacks as well as the HTTP request, so diagnostics blame the API for local errors."
+  }
+ ],
+ "text": "I found two bugs in `ResponsesToolRunner.iterate`. I found both by reading the code, its docs and the tests; I didn't run anything.\n\n1. **A `compaction_trigger` is replayed in the middle of later requests.** This happens when the input ends with the trigger, there's no `context_budget`, and the model calls a tool. `finish` only removes the trigger when a budget is set without a ledger (`src/openai/lib/responses_tool_runner.py:1976`). The next request then has the trigger before the new call and output, although the type says it \"Must be the final input item\". The local tool has already run by then. With a ledger and no budget, the same input is instead rejected before the first request, as an unsupported item.\n\n2. **Minor: local failures are reported as API failures.** With `stream=True`, the `except` around the request also covers `on_event`, cancellation checks and eagerly run tools (`:2291`). If any of these raises, `on_diagnostic` gets a `request` / `api_failed` event even though the API didn't fail. A stop through the `cancelled` predicate is also labelled `api_failed` rather than `cancelled`.\n\n[{\"where\": \"and self.history[-1].get(\\\"type\\\") == \\\"compaction_trigger\\\"\", \"input\": \"ResponsesToolRunner(functions=[record]).iterate(client, {\\\"model\\\": m, \\\"input\\\": [{\\\"role\\\": \\\"user\\\", \\\"content\\\": \\\"go\\\"}, {\\\"type\\\": \\\"compaction_trigger\\\"}]}) with no context_budget or ledger, where the first response calls record\", \"now\": \"The trigger is removed only when context_budget is set and ledger is None, so the second request sends [user, compaction_trigger, ..., function_call, function_call_output].\", \"should\": \"The one-shot trigger should be removed from history before appending the turn's items, whether or not a budget is set.\", \"why\": \"The API type requires compaction_trigger to be the final input item, so the follow-up request is invalid after the tool has already had its effect.\"}, {\"where\": \"except (Exception, asyncio.CancelledError) as exc:\", \"input\": \"iterate(..., stream=True, eager=True, on_diagnostic=cb) where an eagerly run function raises, or on_event raises, or cancelled() becomes True during the stream\", \"now\": \"cb receives stage \\\"request\\\" with reason \\\"api_failed\\\", including for a cancellation through the cancelled predicate, which surfaces as ToolRunnerError.\", \"should\": \"Local tool or callback failures should not be reported as API failures, and predicate cancellation should be reported as \\\"cancelled\\\".\", \"why\": \"The try block wraps local dispatch and user callbacks as well as the HTTP request, so diagnostics blame the API for local errors.\"}]",
+ "cost": 0.6722685999999999,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/lib/responses_tool_runner.py'}",
+  "{'pattern': 'ResponsesToolRunner|responses_tool_runner|tool_runner|BaseToolRunner', 'output_mode': 'content', 'glob': '*.{py,md}'}",
+  "{'file_path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/docs/browser.md', 'offset': 380, 'limit': 400}",
+  "{'pattern': 'def (rotated_idempotency_headers|invoke)\\\\b', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/lib/_tool_lifecycle.py', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': 'def (_snapshot_response|_snapshot_call|_snapshot_request|_is_tool_update|_valid_native_message|_valid_native_reasoning|_same_replay_fields)\\\\b', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/lib/computer.py', 'output_mode': 'content', '-A': 45}",
+  "{'pattern': 'compaction_trigger', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before', 'output_mode': 'content', '-C': 4, 'glob': '{tests/lib/*,src/openai/lib/**,docs/*,src/openai/types/responses/*compaction_trigger*}'}",
+  "{'pattern': 'supply_outputs|append_user_text|_overrides|allow_output_override', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/docs', 'output_mode': 'content', '-C': 4}",
+  "{'pattern': '(?i)reconcil|ledger', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/docs/browser.md', 'output_mode': 'content'}",
+  "{'pattern': 'requires reconciliation|browser_failed|ok.*False.*ledger', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/tests/lib', 'output_mode': 'content'}",
+  "{'pattern': 'compaction_trigger|class CompactionTrigger|must be the (final|last)', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/types/responses', 'output_mode': 'content', '-B': 6}",
+  "{'pattern': 'final|def test_|no completed', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/tests/lib/test_runner_clock.py', 'output_mode': 'content', '-C': 3}",
+  "{'pattern': 'no completed final message|commentary', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/tests/lib', 'output_mode': 'content', '-C': 8, 'head_limit': 80}",
+  "{'pattern': 'def test_.*(browser.*(ledger|recover|fail)|ledger.*browser|server.*(history|final)|approv.*(history|refresh|import)|context_management|supply|append)', 'path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/tests/lib', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/openai__openai-python/w/2e6187e213-before/tests/lib/test_responses_tool_runner.py', 'offset': 6645, 'limit': 45}"
+ ]
+}

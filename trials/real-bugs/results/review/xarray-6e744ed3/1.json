@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "mask = np.all([np.any(~np.isnan(x), axis=0), ~np.isnan(y)], axis=0)",
+   "input": "da.curvefit(coords=[x0, x1], func=f, reduce_dims=['i'], skipna=True), where x0 is NaN at one point and x1 is finite there",
+   "now": "The point is kept because at least one coordinate is finite, so curve_fit receives a NaN and raises ValueError (array must not contain infs or NaNs).",
+   "should": "Drop any point where any coordinate or y is NaN, using np.all(~np.isnan(x), axis=0).",
+   "why": "skipna=True promises to skip missing values, but this only works when there is a single coordinate or all coordinates are missing together."
+  },
+  {
+   "where": "except RuntimeError:",
+   "input": "da.curvefit('t', lambda t, a, b: a*t + b, errors='ignore'), where one x-slice of da has only one non-NaN value and the others are complete",
+   "now": "curve_fit raises TypeError (number of parameters must not exceed number of data points), and the whole call fails. Other failures raised as ValueError, such as inf in the data, also escape.",
+   "should": "Return NaN coefficients and covariance for that slice and fit the others.",
+   "why": "The documentation says that with errors='ignore', coordinates where the fitting failed are NaN."
+  },
+  {
+   "where": "elif isinstance(reduce_dims, str) or not isinstance(reduce_dims, Iterable):",
+   "input": "da.curvefit('time', func, reduce_dims=...)",
+   "now": "reduce_dims_ becomes [Ellipsis] plus 'time', and apply_ufunc fails because the data has no dimension named Ellipsis.",
+   "should": "Expand ... to all of obj's dimensions, as other reductions that take Dims do.",
+   "why": "The parameter is annotated as Dims, which includes the ellipsis."
+  },
+  {
+   "where": "params = list(func_args)[1:]",
+   "input": "def f(t, a, b, *, scale=1.0): return scale * (a*t + b); da.curvefit('t', f)",
+   "now": "'scale' is counted as a third fit parameter, and curve_fit calls f with three positional parameters, raising TypeError.",
+   "should": "Fit only a and b, leaving keyword-only arguments at their defaults.",
+   "why": "Keyword-only arguments cannot be passed positionally, so they can never be fit parameters in the f(x, *params) form."
+  }
+ ],
+ "text": "I found four problems in `curvefit`. I traced them by reading the code and did not run anything, so the SciPy and runtime behaviour described here is from my knowledge of those libraries.\n\n1. **NaN in one of several coordinates** (`fit.py:472`): the mask keeps a point if *any* coordinate is finite, so NaNs still reach `curve_fit` even with `skipna=True`.\n2. **`errors=\"ignore\"` still raises** (`fit.py:483`): only `RuntimeError` is caught. A series with fewer valid points than parameters raises `TypeError` and aborts the whole fit.\n3. **`reduce_dims=...` fails** (`fit.py:397`): the `Dims` annotation allows it, but it is treated as a dimension literally named `Ellipsis`. The docstring's type list omits `...`, so this is a lesser issue.\n4. **Keyword-only arguments are treated as fit parameters** (`fit.py:46`): they are then passed positionally to `func`, which raises.\n\n```json\n[\n  {\n    \"where\": \"mask = np.all([np.any(~np.isnan(x), axis=0), ~np.isnan(y)], axis=0)\",\n    \"input\": \"da.curvefit(coords=[x0, x1], func=f, reduce_dims=['i'], skipna=True), where x0 is NaN at one point and x1 is finite there\",\n    \"now\": \"The point is kept because at least one coordinate is finite, so curve_fit receives a NaN and raises ValueError (array must not contain infs or NaNs).\",\n    \"should\": \"Drop any point where any coordinate or y is NaN, using np.all(~np.isnan(x), axis=0).\",\n    \"why\": \"skipna=True promises to skip missing values, but this only works when there is a single coordinate or all coordinates are missing together.\"\n  },\n  {\n    \"where\": \"except RuntimeError:\",\n    \"input\": \"da.curvefit('t', lambda t, a, b: a*t + b, errors='ignore'), where one x-slice of da has only one non-NaN value and the others are complete\",\n    \"now\": \"curve_fit raises TypeError (number of parameters must not exceed number of data points), and the whole call fails. Other failures raised as ValueError, such as inf in the data, also escape.\",\n    \"should\": \"Return NaN coefficients and covariance for that slice and fit the others.\",\n    \"why\": \"The documentation says that with errors='ignore', coordinates where the fitting failed are NaN.\"\n  },\n  {\n    \"where\": \"elif isinstance(reduce_dims, str) or not isinstance(reduce_dims, Iterable):\",\n    \"input\": \"da.curvefit('time', func, reduce_dims=...)\",\n    \"now\": \"reduce_dims_ becomes [Ellipsis] plus 'time', and apply_ufunc fails because the data has no dimension named Ellipsis.\",\n    \"should\": \"Expand ... to all of obj's dimensions, as other reductions that take Dims do.\",\n    \"why\": \"The parameter is annotated as Dims, which includes the ellipsis.\"\n  },\n  {\n    \"where\": \"params = list(func_args)[1:]\",\n    \"input\": \"def f(t, a, b, *, scale=1.0): return scale * (a*t + b); da.curvefit('t', f)\",\n    \"now\": \"'scale' is counted as a third fit parameter, and curve_fit calls f with three positional parameters, raising TypeError.\",\n    \"should\": \"Fit only a and b, leaving keyword-only arguments at their defaults.\",\n    \"why\": \"Keyword-only arguments cannot be passed positionally, so they can never be fit parameters in the f(x, *params) form.\"\n  }\n]\n```",
+ "cost": 0.1373782,
+ "looked": [
+  "{'pattern': 'def curvefit|def _initialize_curvefit|def _get_func_args|curvefit', 'path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/computation/fit.py'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/core/dataset.py', 'offset': 10390, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/core/dataarray.py', 'offset': 6915, 'limit': 185}",
+  "{'pattern': 'def apply_ufunc|exclude_dims|def _calc_idxminmax|def broadcast\\\\b', 'path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/computation/apply_ufunc.py', 'output_mode': 'content'}"
+ ]
+}

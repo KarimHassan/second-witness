@@ -30,7 +30,7 @@ def judge(who, text, good):
         with tempfile.TemporaryDirectory() as empty:
             try:
                 p = subprocess.run(command, input=text if who == "astra" else "", capture_output=True, text=True,
-                                   cwd=empty, timeout=900)
+                                   cwd=empty, timeout=2400)
             except subprocess.TimeoutExpired:
                 continue
         said = last_json(p.stdout, "{")

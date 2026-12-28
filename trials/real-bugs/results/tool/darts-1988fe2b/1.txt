@@ -1,0 +1,21 @@
+13 agree, 4 disagree (tests saved in SCRATCH/run/tool/darts-1988fe2b/1.py)
+checked: SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/invertible_data_transformer.py
+
+  test_args_and_kwargs_are_forwarded
+    TypeError: unsupported operand type(s) for -: 'float' and 'NoneType'
+
+  test_insample_is_passed_for_single_series
+    KeyError: 'insample'
+
+  test_insample_is_matched_to_series_in_sequence
+    KeyError: 'insample'
+
+  test_insample_is_shared_within_inner_list
+    KeyError: 'insample'
+
+The author thinks this is stated wrongly. Check it first:
+  - `parallel_params` says each parameter sequence's length should equal "the number of parallel jobs", I would expect the number of series, because parallel jobs are set by `n_jobs` (default 1) while parameters are selected per series via `series_idx`.
+
+The author said this is not settled by what it was given:
+  - `columns` together with `component_mask`, should the call transform their intersection, let one override the other, or be rejected?
+  - `insample` with `component_mask` or `columns`, should `insample` be restricted to the same components as `series` before reaching `ts_inverse_transform`?

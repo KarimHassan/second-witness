@@ -1,0 +1,88 @@
+{
+ "found": [
+  {
+   "where": "if (ref_basis.upper() == 'MINAO' and",
+   "input": "project_to_atomic_orbitals(gto.M(atom='H 0 0 0; H 0 0 .74', basis='6-31g'), {'H': 'sto-3g'})",
+   "now": "AttributeError: 'dict' object has no attribute 'upper'. This happens for every non-ghost atom that reaches this line.",
+   "should": "Project onto the reference basis in the dict, as the docstring allows.",
+   "why": "The MINAO check calls a string method on ref_basis without checking its type, although a dict is handled a few lines above."
+  },
+  {
+   "where": "idxp = idxp[ecpcore[l]:]",
+   "input": "An ECP atom whose basis fails the determinant test so it is projected, e.g. Cu with a 10-electron ECP (core 2s1p) and an uncontracted valence basis.",
+   "now": "ecpcore[l] counts shells but idxp indexes AOs. For p, only one core AO is dropped, so the valence columns start with the remaining 2p_y and 2p_z core functions, and d and f are offset the same way.",
+   "should": "Skip ecpcore[l]*degen AOs, as ecp_ano_det_ovlp does with ecpcore[l]*(2*l+1).",
+   "why": "For every l > 0 with core shells, core and mixed m components are placed into valence AO columns, giving wrong pre-orthogonal orbitals without any error."
+  },
+  {
+   "where": "ano = aos[mol.atom_pure_symbol(ia)]",
+   "input": "gto.M(atom='O 0 0 0; ghost-O 0 0 2', basis={'O': 'sto-3g'}), then project_to_atomic_orbitals(mol, 'ano'). The same path is taken by an atom with no basis functions and no ECP.",
+   "now": "make_env gives the ghost the O basis, but 'GHOST-O' is in neither mol._basis nor aos. The KeyError is swallowed and `ano` keeps the previous atom's matrix, or is unbound (UnboundLocalError) if this is the first atom. A different previous element gives a shape error or wrong coefficients.",
+   "should": "Use the basis the ghost actually carries, and skip atoms that have no AOs. Never reuse another atom's matrix.",
+   "why": "The except branch handles only the nelec=0 ECP case and otherwise falls through with a stale or undefined variable."
+  },
+  {
+   "where": "if symb in nelec_ecp_dic and nelec_ecp_dic[symb] > 0:",
+   "input": "gto.M(atom='Cu1 0 0 0', basis={'Cu': 'lanl2dz'}, ecp={'Cu': 'lanl2dz'}, spin=1), then project_to_atomic_orbitals(mol, 'ano')",
+   "now": "nelec_ecp_dic is keyed by the atom label 'Cu1' but looked up with the basis key 'Cu'. The atom is treated as all-electron, so ANO core functions are projected onto the valence basis.",
+   "should": "Find the ECP core count of the atoms that use this basis entry and apply the ECP treatment.",
+   "why": "Labelled atoms that share an element-level basis get silently wrong orbitals."
+  },
+  {
+   "where": "gto.charge(stdsymb) > 36 and symb not in nelec_ecp_dic):",
+   "input": "An all-electron heavy atom, e.g. gto.M(atom='Ag 0 0 0', basis='sto-3g', spin=1), with ref_basis='minao'",
+   "now": "nelec_ecp_dic holds every atom in the molecule, including those with 0 core electrons, so the RuntimeError is never raised for them and a result is built from the MINAO basis meant for use with a pseudopotential.",
+   "should": "Raise when nelec_ecp_dic.get(symb, 0) == 0.",
+   "why": "The guard tests whether the key exists rather than whether the atom has an ECP."
+  },
+  {
+   "where": "if not PROJECT_ECP_BASIS:\n                continue",
+   "input": "Config lo_orth_project_ecp_basis = False, with any molecule containing an ECP atom such as Cu/lanl2dz",
+   "now": "The loop skips the atom without setting aos[symb], so the assembly loop raises KeyError or, through the except branch, hits an unbound or stale `ano`.",
+   "should": "Use the ECP basis itself, e.g. aos[symb] = numpy.diag(1./numpy.sqrt(s0.diagonal())), before continuing.",
+   "why": "Turning off the documented configuration switch makes the function unusable for ECP molecules."
+  },
+  {
+   "where": "if nbf_atm_l == 0:\n                    break",
+   "input": "An atom whose basis skips an angular momentum, e.g. a custom H or C basis with s and d shells but no p, with ref_basis='ano'",
+   "now": "The loop stops at the empty l, so higher-l AOs are never assigned projected reference functions and keep the columns of rm_ano (the residual after projecting out the reference).",
+   "should": "Use `continue` so that later angular momenta are still processed.",
+   "why": "A gap in l does not mean that there are no higher-l functions."
+  },
+  {
+   "where": "i0 = ecpcore[l] * (2*l+1)",
+   "input": "mol.cart=True with an ECP atom that has occupied d shells, especially one with a core d shell (28 or more core electrons)",
+   "now": "The determinant test slices Cartesian d AOs (6 per shell) as if there were 5. It omits components, or mixes the core shell's zz with valence components, so the projected-or-unprojected decision can be wrong.",
+   "should": "Use (l+1)*(l+2)//2 AOs per shell when the molecule is Cartesian.",
+   "why": "The helper hard-codes the spherical degeneracy while atm and atmp follow mol.cart."
+  },
+  {
+   "where": "ecp_occ[ecp_idx] = numpy.hstack(ecp_occ_tmp)",
+   "input": "An ECP atom whose basis has fewer shells of some l than the valence occupation needs, e.g. Na with a 10-electron ECP (which needs one p shell by the reference configuration) and an s-only custom basis",
+   "now": "ecp_idx is truncated to the available AOs but the occupation list is not, so NumPy raises a shape-mismatch ValueError.",
+   "should": "Handle the missing shells, for example by treating the basis as lacking AO character and projecting it.",
+   "why": "A small but valid basis crashes inside the diagnostic test."
+  }
+ ],
+ "text": "I found nine bugs in `project_to_atomic_orbitals`. I traced them by reading the code and haven't run any of them.\n\nThe most serious:\n- **Dict `ref_basis`:** the documented dict form always crashes for ordinary atoms.\n- **ECP core offset:** core p, d and f shells are skipped by shell count rather than AO count.\n- **Atoms missing from `mol._basis`:** ghost or basis-less atoms can pick up the previous atom's coefficients.\n- **Lookup keys:** ECP data is keyed by atom label but looked up by basis key, so labels like `Cu1` lose their ECP.\n\nThe last three in the list are edge cases that need unusual input.\n\n```json\n[\n{\"where\": \"if (ref_basis.upper() == 'MINAO' and\", \"input\": \"project_to_atomic_orbitals(gto.M(atom='H 0 0 0; H 0 0 .74', basis='6-31g'), {'H': 'sto-3g'})\", \"now\": \"AttributeError: 'dict' object has no attribute 'upper'. This happens for every non-ghost atom that reaches this line.\", \"should\": \"Project onto the reference basis in the dict, as the docstring allows.\", \"why\": \"The MINAO check calls a string method on ref_basis without checking its type, although a dict is handled a few lines above.\"},\n{\"where\": \"idxp = idxp[ecpcore[l]:]\", \"input\": \"An ECP atom whose basis fails the determinant test so it is projected, e.g. Cu with a 10-electron ECP (core 2s1p) and an uncontracted valence basis.\", \"now\": \"ecpcore[l] counts shells but idxp indexes AOs. For p, only one core AO is dropped, so the valence columns start with the remaining 2p_y and 2p_z core functions, and d and f are offset the same way.\", \"should\": \"Skip ecpcore[l]*degen AOs, as ecp_ano_det_ovlp does with ecpcore[l]*(2*l+1).\", \"why\": \"For every l > 0 with core shells, core and mixed m components are placed into valence AO columns, giving wrong pre-orthogonal orbitals without any error.\"},\n{\"where\": \"ano = aos[mol.atom_pure_symbol(ia)]\", \"input\": \"gto.M(atom='O 0 0 0; ghost-O 0 0 2', basis={'O': 'sto-3g'}), then project_to_atomic_orbitals(mol, 'ano'). The same path is taken by an atom with no basis functions and no ECP.\", \"now\": \"make_env gives the ghost the O basis, but 'GHOST-O' is in neither mol._basis nor aos. The KeyError is swallowed and `ano` keeps the previous atom's matrix, or is unbound (UnboundLocalError) if this is the first atom. A different previous element gives a shape error or wrong coefficients.\", \"should\": \"Use the basis the ghost actually carries, and skip atoms that have no AOs. Never reuse another atom's matrix.\", \"why\": \"The except branch handles only the nelec=0 ECP case and otherwise falls through with a stale or undefined variable.\"},\n{\"where\": \"if symb in nelec_ecp_dic and nelec_ecp_dic[symb] > 0:\", \"input\": \"gto.M(atom='Cu1 0 0 0', basis={'Cu': 'lanl2dz'}, ecp={'Cu': 'lanl2dz'}, spin=1), then project_to_atomic_orbitals(mol, 'ano')\", \"now\": \"nelec_ecp_dic is keyed by the atom label 'Cu1' but looked up with the basis key 'Cu'. The atom is treated as all-electron, so ANO core functions are projected onto the valence basis.\", \"should\": \"Find the ECP core count of the atoms that use this basis entry and apply the ECP treatment.\", \"why\": \"Labelled atoms that share an element-level basis get silently wrong orbitals.\"},\n{\"where\": \"gto.charge(stdsymb) > 36 and symb not in nelec_ecp_dic):\", \"input\": \"An all-electron heavy atom, e.g. gto.M(atom='Ag 0 0 0', basis='sto-3g', spin=1), with ref_basis='minao'\", \"now\": \"nelec_ecp_dic holds every atom in the molecule, including those with 0 core electrons, so the RuntimeError is never raised for them and a result is built from the MINAO basis meant for use with a pseudopotential.\", \"should\": \"Raise when nelec_ecp_dic.get(symb, 0) == 0.\", \"why\": \"The guard tests whether the key exists rather than whether the atom has an ECP.\"},\n{\"where\": \"if not PROJECT_ECP_BASIS:\\n                continue\", \"input\": \"Config lo_orth_project_ecp_basis = False, with any molecule containing an ECP atom such as Cu/lanl2dz\", \"now\": \"The loop skips the atom without setting aos[symb], so the assembly loop raises KeyError or, through the except branch, hits an unbound or stale `ano`.\", \"should\": \"Use the ECP basis itself, e.g. aos[symb] = numpy.diag(1./numpy.sqrt(s0.diagonal())), before continuing.\", \"why\": \"Turning off the documented configuration switch makes the function unusable for ECP molecules.\"},\n{\"where\": \"if nbf_atm_l == 0:\\n                    break\", \"input\": \"An atom whose basis skips an angular momentum, e.g. a custom H or C basis with s and d shells but no p, with ref_basis='ano'\", \"now\": \"The loop stops at the empty l, so higher-l AOs are never assigned projected reference functions and keep the columns of rm_ano (the residual after projecting out the reference).\", \"should\": \"Use `continue` so that later angular momenta are still processed.\", \"why\": \"A gap in l does not mean that there are no higher-l functions.\"},\n{\"where\": \"i0 = ecpcore[l] * (2*l+1)\", \"input\": \"mol.cart=True with an ECP atom that has occupied d shells, especially one with a core d shell (28 or more core electrons)\", \"now\": \"The determinant test slices Cartesian d AOs (6 per shell) as if there were 5. It omits components, or mixes the core shell's zz with valence components, so the projected-or-unprojected decision can be wrong.\", \"should\": \"Use (l+1)*(l+2)//2 AOs per shell when the molecule is Cartesian.\", \"why\": \"The helper hard-codes the spherical degeneracy while atm and atmp follow mol.cart.\"},\n{\"where\": \"ecp_occ[ecp_idx] = numpy.hstack(ecp_occ_tmp)\", \"input\": \"An ECP atom whose basis has fewer shells of some l than the valence occupation needs, e.g. Na with a 10-electron ECP (which needs one p shell by the reference configuration) and an s-only custom basis\", \"now\": \"ecp_idx is truncated to the available AOs but the occupation list is not, so NumPy raises a shape-mismatch ValueError.\", \"should\": \"Handle the missing shells, for example by treating the basis as lacking AO character and projecting it.\", \"why\": \"A small but valid basis crashes inside the diagnostic test.\"}\n]\n```",
+ "cost": 0.2408612,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/lo/orth.py'}",
+  "{'pattern': 'project_to_atomic_orbitals|_nao_sub\\\\b|_prenao_sub', 'output_mode': 'content'}",
+  "{'pattern': 'def (_generate_basis_converter|make_env|atom_nelec_core|is_ghost_atom|_std_symbol|format_basis|format_ecp|atom_pure_symbol|make_atm_env|make_bas_env|build)\\\\b', 'path': 'pyscf/gto/mole.py', 'output_mode': 'content'}",
+  "{'pattern': 'def (project_mo_nr2nr)\\\\b', 'path': 'pyscf/scf/addons.py', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': 'def (frac_occ)\\\\b', 'path': 'pyscf/scf/atom_hf.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'def core_configuration', 'path': 'pyscf/gto/ecp.py', 'output_mode': 'content', '-A': 40}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/gto/mole.py', 'offset': 380, 'limit': 150}",
+  "{'pattern': 'self\\\\._basis\\\\b|self\\\\._basis =|self\\\\._ecp =|def atom_nelec_core|def atom_pure_symbol|def atom_symbol|def is_ghost_atom|def _std_symbol|def _parse_nuc_mod|def charge\\\\(', 'path': 'pyscf/gto/mole.py', 'output_mode': 'content', '-A': 8}",
+  "{'pattern': 'project_to_atomic|pre_orth_ao|pre_orth_project_ano|orth_ao\\\\(.*(minao|MINAO)', 'path': '.', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/gto/mole.py', 'offset': 1074, 'limit': 80}",
+  "{'pattern': 'def (_parse_default_basis|classify_ecp_pseudo)|def format_basis\\\\(self', 'path': 'pyscf/gto/mole.py', 'output_mode': 'content', '-A': 30}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/lo/test/test_orth.py', 'offset': 110}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/gto/mole.py', 'offset': 2585, 'limit': 30}",
+  "{'file_path': 'SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/gto/mole.py', 'offset': 3247, 'limit': 25}",
+  "{'pattern': 'def (_rm_digit|_std_symbol\\\\w*|is_ghost_atom|_atom_symbol)\\\\b', 'path': 'pyscf', 'output_mode': 'content', '-A': 15}",
+  "{'pattern': '_std_symbol|_atom_symbol|ghost', 'path': 'pyscf/gto/mole.py', 'output_mode': 'content', 'head_limit': 50}",
+  "{'pattern': 'PROJECT_ECP_BASIS|lo_orth_project', 'path': '.', 'output_mode': 'content'}"
+ ]
+}

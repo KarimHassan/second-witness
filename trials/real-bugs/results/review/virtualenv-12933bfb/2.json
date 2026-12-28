@@ -1,0 +1,15 @@
+{
+ "found": [],
+ "text": "I found no bugs in `BoolType.convert` (`src/virtualenv/config/convert.py:66-79`). I checked this by reading the code; I didn't run anything.\n\n- **Behaviour matches the docstring:** all eight spellings map correctly, case is ignored, and anything else raises `ValueError`. That also matches the accepted values listed for `VIRTUALENV_PERIODIC_UPDATE_INSECURE` in `docs/how-to/usage.rst`.\n- **Empty values:** an empty environment variable is treated as unset before it reaches the converter (`env_var.py:33`).\n- **Invalid values:** the converter's error is logged as a warning and the setting is then ignored, both for environment variables and for the ini file.\n\nOne behaviour I considered and didn't count as a bug: surrounding whitespace is not stripped, so an environment value of `\"1 \"` is rejected with a warning. This can happen with `set VAR=1 && ...` in Windows `cmd`. Neither the docstring nor the docs promise to tolerate whitespace, and ini values are already stripped by `configparser`.\n\n[]",
+ "cost": 0.08512159999999999,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/convert.py'}",
+  "{'pattern': 'BoolType|convert\\\\(|as_type|VIRTUALENV_', 'output_mode': 'content', 'glob': '*.{py,rst,md,ini}'}",
+  "{'pattern': 'BoolType|BOOLEAN_STATES|as_type|get_type|convert\\\\(', 'path': 'src', 'output_mode': 'content'}",
+  "{'pattern': '(?i)boolean|BoolType|VIRTUALENV_[A-Z_]+=', 'path': '.', 'glob': '{docs,src,tests}/**', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/env_var.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/ini.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/cli/parser.py', 'offset': 100, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/docs/how-to/usage.rst', 'offset': 365, 'limit': 20}"
+ ]
+}

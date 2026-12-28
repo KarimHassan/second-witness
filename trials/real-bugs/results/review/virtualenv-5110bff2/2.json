@@ -1,0 +1,32 @@
+{
+ "found": [
+  {
+   "where": "wheel_img = self.app_data.wheel_image(\n    creator.interpreter.version_release_str, Path(installer_class.__name__) / wheel.sha256\n)",
+   "input": "On Windows, with shared app data: seed an environment from python.org CPython 3.12.x, then one from MSYS2/MinGW CPython of the same 3.12.x, both using the same pip wheel and copy mode. Then run `pip uninstall pip` in the second environment.",
+   "now": "The second environment reuses the first one's image. Its RECORD lists console scripts at paths relative to the first layout (Scripts next to Lib), not at this environment's script directory, so the generated launchers are not listed correctly and are left behind.",
+   "should": "Each environment's RECORD should list the scripts actually created in it, either by including the layout and implementation in the image key or by writing the creator-specific RECORD entries at install time.",
+   "why": "The image contents depend on the creator's script_dir, purelib and implementation, but the cache key holds only the X.Y.Z version, installer class and wheel hash. Found by reading the code, not reproduced."
+  }
+ ],
+ "text": "I found one bug, and it's low severity. I traced it from the code but didn't run it.\n\n**Seed images are shared between interpreters that shouldn't share them** (`via_app_data.py:121`)\n\nThe image cache key is made of the Python `X.Y.Z` version, the installer class and the wheel hash. The image contents also depend on the creator:\n\n- **Script paths:** `PipInstall._generate_new_files` writes the console script paths into `RECORD` relative to that creator's `script_dir` and `purelib`.\n- **Bytecode names:** `CopyPipInstall` also records `.pyc` names that include the implementation.\n\nThe first interpreter to build the image therefore decides `RECORD` for every later interpreter with the same version number.\n\nThe clearest case is python.org CPython and MSYS2/MinGW CPython of the same patch version sharing app data on Windows. Their script directories sit in different places relative to `site-packages`. A later `pip uninstall` in the second environment would look for the launchers in the wrong place and leave them behind. This depends on MinGW's usual layout, which I haven't checked on a real install.\n\nI didn't count the fallback to downloading when downloads are off. The comment and `docs/explanation.rst` (\"Wheel acquisition\") describe it as intended, although the flowchart there could be read the other way.\n\n```json\n[\n  {\n    \"where\": \"wheel_img = self.app_data.wheel_image(\\n    creator.interpreter.version_release_str, Path(installer_class.__name__) / wheel.sha256\\n)\",\n    \"input\": \"On Windows, with shared app data: seed an environment from python.org CPython 3.12.x, then one from MSYS2/MinGW CPython of the same 3.12.x, both using the same pip wheel and copy mode. Then run `pip uninstall pip` in the second environment.\",\n    \"now\": \"The second environment reuses the first one's image. Its RECORD lists console scripts at paths relative to the first layout (Scripts next to Lib), not at this environment's script directory, so the generated launchers are not listed correctly and are left behind.\",\n    \"should\": \"Each environment's RECORD should list the scripts actually created in it, either by including the layout and implementation in the image key or by writing the creator-specific RECORD entries at install time.\",\n    \"why\": \"The image contents depend on the creator's script_dir, purelib and implementation, but the cache key holds only the X.Y.Z version, installer class and wheel hash. Found by reading the code, not reproduced.\"\n  }\n]\n```",
+ "cost": 0.3416829,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/via_app_data.py'}",
+  "{'pattern': 'src/virtualenv/seed/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/base_embed.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/base.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/symlink.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/embed/via_app_data/pip_install/copy.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/acquire.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/util.py'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/seed/wheels/bundle.py'}",
+  "{'pattern': 'def wheel_image|def transient|def read_only|class ReadOnly|def non_reentrant_lock_for_key|def __truediv__|def __div__', 'path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv', 'output_mode': 'content', '-A': 6}",
+  "{'pattern': 'never.download|symlink-app-data|symlink.app.data|wheel image|app.data.*image|fallback to download|PyPy.*app.data', 'path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before', 'output_mode': 'content', 'glob': '*.{rst,md,py}', 'head_limit': 80}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/app_data/via_disk_folder.py', 'offset': 200, 'limit': 50}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/docs/explanation.rst', 'offset': 370, 'limit': 135}",
+  "{'pattern': 'def symlink\\\\b|def symlink\\\\(|def copy\\\\(|def fs_supports_symlink|def version_release_str', 'path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'AppDataDisabled\\\\(|TempAppData\\\\(|def version_release_str', 'path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src', 'output_mode': 'content', '-B': 8}",
+  "{'pattern': 'def script_dir|def purelib|def bin_name|def script\\\\b|def stdlib|site-packages|\"Scripts\"', 'path': 'SCRATCH/repos/pypa__virtualenv/w/5110bff212-before/src/virtualenv/create', 'output_mode': 'content', '-A': 4}",
+  "{'pattern': '**/python_discovery/_py_info.py', 'path': 'SCRATCH/repos/pypa__virtualenv'}"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "found": [
+  {
+   "where": "insample_list += [insample[idx] if use_insample else None] * len(",
+   "input": "Diff fitted on [a, b], then inverse_transform([[fc_b1, fc_b2]], series_idx=[1], insample=[hist_b]). Also series_idx=[1, 0] with series=[[fc_b], [fc_a]] and insample=[hist_b, hist_a].",
+   "now": "The first call raises IndexError because it reads insample[1] from a length-1 list. The second gives fc_b the history of a and fc_a the history of b, which silently gives wrong values when their time indexes are compatible.",
+   "should": "Take insample by the inner list's position in `series`, and use series_idx only to select the transformer parameters.",
+   "why": "`insample` is documented, and length-checked, as matching `series` one to one, not the series used to fit."
+  },
+  {
+   "where": "zip(\n                data,\n                self._get_params(\n                    transformer_selector=transformer_selector,\n                    series_specified=series_specified,\n                ),\n                insample_list,\n            ),",
+   "input": "The class docstring's SimpleTransform, defined as ts_inverse_transform(series, params, **kwargs), called with inverse_transform(series, b=3). Or ts_inverse_transform(series, params, factor) called with inverse_transform(series, 5).",
+   "now": "insample (None) is always passed as a third positional argument. The first call raises TypeError. In the second, `factor` would receive None and 5 would be an unexpected extra argument, so it also raises TypeError.",
+   "should": "Pass insample only to transformers that use it (or pass it by keyword to those that accept it), so that *args and the documented signatures work.",
+   "why": "The docs say ts_inverse_transform can be written like ts_transform and receives the caller's extra positional arguments, and the class's own example fails."
+  },
+  {
+   "where": "transformer_selector = self._process_series_idx(series_idx)",
+   "input": "inverse_transform([s0, s1, s2], series_idx=[0]), or inverse_transform([[f0a, f0b], [f1a]], series_idx=0).",
+   "now": "zip stops at the shortest input without an error. The first call returns a list with one series. The second returns [[inverse of f0a, inverse of f0b], []].",
+   "should": "Raise a ValueError when the number of series_idx entries differs from the number of series or inner lists.",
+   "why": "A mistaken series_idx silently loses data, and the output no longer has the input's structure."
+  },
+  {
+   "where": "kwargs[\"component_mask\"] = component_mask",
+   "input": "A custom transformer with uses_insample=True, the default mask_components=True and columns=['a'], applied to a two-component series and two-component insample.",
+   "now": "component_masking reduces `series` to column 'a' but passes `insample` through with both columns, so combining them inside ts_inverse_transform fails on the component mismatch or uses the wrong columns.",
+   "should": "Apply the same component mask to insample before passing it to ts_inverse_transform.",
+   "why": "`insample` is documented as the earlier part of `series`, so it should have the same components as the series the method receives."
+  }
+ ],
+ "text": "I found four bugs. I found them by reading the code and did not run anything.\n\n1. **Wrong `insample` for nested input with `series_idx`.** `insample` is checked to line up with `series` by position, but it is then indexed with the fitted-series index. This raises `IndexError` or, with reordered indices, silently uses another series' history.\n2. **`insample` is always passed positionally.** `ts_inverse_transform` implementations written like the class docstring example raise `TypeError`. Extra `*args` can also land in the wrong parameter.\n3. **A short `series_idx` silently drops data.** `zip` truncates to the shorter input, so some series are never transformed or returned.\n4. **Component masking skips `insample`.** With `columns` or `component_mask`, a custom transformer that uses `insample` receives a masked `series` and an unmasked `insample`. The built-in `Diff` is not affected, because it sets `mask_components=False`.\n\n```json\n[\n  {\n    \"where\": \"insample_list += [insample[idx] if use_insample else None] * len(\",\n    \"input\": \"Diff fitted on [a, b], then inverse_transform([[fc_b1, fc_b2]], series_idx=[1], insample=[hist_b]). Also series_idx=[1, 0] with series=[[fc_b], [fc_a]] and insample=[hist_b, hist_a].\",\n    \"now\": \"The first call raises IndexError because it reads insample[1] from a length-1 list. The second gives fc_b the history of a and fc_a the history of b, which silently gives wrong values when their time indexes are compatible.\",\n    \"should\": \"Take insample by the inner list's position in `series`, and use series_idx only to select the transformer parameters.\",\n    \"why\": \"`insample` is documented, and length-checked, as matching `series` one to one, not the series used to fit.\"\n  },\n  {\n    \"where\": \"zip(\\n                data,\\n                self._get_params(\\n                    transformer_selector=transformer_selector,\\n                    series_specified=series_specified,\\n                ),\\n                insample_list,\\n            ),\",\n    \"input\": \"The class docstring's SimpleTransform, defined as ts_inverse_transform(series, params, **kwargs), called with inverse_transform(series, b=3). Or ts_inverse_transform(series, params, factor) called with inverse_transform(series, 5).\",\n    \"now\": \"insample (None) is always passed as a third positional argument. The first call raises TypeError. In the second, `factor` would receive None and 5 would be an unexpected extra argument, so it also raises TypeError.\",\n    \"should\": \"Pass insample only to transformers that use it (or pass it by keyword to those that accept it), so that *args and the documented signatures work.\",\n    \"why\": \"The docs say ts_inverse_transform can be written like ts_transform and receives the caller's extra positional arguments, and the class's own example fails.\"\n  },\n  {\n    \"where\": \"transformer_selector = self._process_series_idx(series_idx)\",\n    \"input\": \"inverse_transform([s0, s1, s2], series_idx=[0]), or inverse_transform([[f0a, f0b], [f1a]], series_idx=0).\",\n    \"now\": \"zip stops at the shortest input without an error. The first call returns a list with one series. The second returns [[inverse of f0a, inverse of f0b], []].\",\n    \"should\": \"Raise a ValueError when the number of series_idx entries differs from the number of series or inner lists.\",\n    \"why\": \"A mistaken series_idx silently loses data, and the output no longer has the input's structure.\"\n  },\n  {\n    \"where\": \"kwargs[\\\"component_mask\\\"] = component_mask\",\n    \"input\": \"A custom transformer with uses_insample=True, the default mask_components=True and columns=['a'], applied to a two-component series and two-component insample.\",\n    \"now\": \"component_masking reduces `series` to column 'a' but passes `insample` through with both columns, so combining them inside ts_inverse_transform fails on the component mismatch or uses the wrong columns.\",\n    \"should\": \"Apply the same component mask to insample before passing it to ts_inverse_transform.\",\n    \"why\": \"`insample` is documented as the earlier part of `series`, so it should have the same components as the series the method receives.\"\n  }\n]\n```",
+ "cost": 0.2436293,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/invertible_data_transformer.py'}",
+  "{'pattern': 'darts/dataprocessing/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/base_data_transformer.py'}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/fittable_data_transformer.py'}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/diff.py'}",
+  "{'pattern': 'inverse_transform\\\\(|_uses_insample|uses_insample', 'path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts', 'glob': '*.py', 'output_mode': 'content'}",
+  "{'pattern': 'def _parallel_apply', 'path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/utils', 'output_mode': 'content', '-A': 40}",
+  "{'pattern': 'def ts_inverse_transform', 'path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before', 'output_mode': 'content', '-A': 7}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/pipeline.py', 'offset': 180, 'limit': 80}"
+ ]
+}

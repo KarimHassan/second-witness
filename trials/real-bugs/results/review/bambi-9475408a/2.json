@@ -1,0 +1,68 @@
+{
+ "found": [
+  {
+   "where": "self.automatic_priors = self.prior is None",
+   "input": "m = bmb.Model('y ~ 0 + hsgp(x, m=10, c=1.5)', df); m.set_priors({'hsgp(x, m=10, c=1.5)': {'sigma': bmb.Prior('Exponential', lam=1), 'ell': bmb.Prior('InverseGamma', alpha=3, beta=2)}}); m.build()",
+   "now": "automatic_priors stays True, so with scale=None the predictor is still divided by maximum_distance. Passing the same dict to Model(priors=...) does not rescale it. Setting a custom HSGP prior back to None has the reverse problem.",
+   "should": "set_priors should give the same model as passing the same priors at construction, with scale_predictors following the current prior.",
+   "why": "update_priors replaces term.prior but never updates automatic_priors, so the lengthscale prior is silently interpreted on a different predictor scale."
+  },
+  {
+   "where": "self._build_priors()",
+   "input": "m.build(); m.set_priors(common=1), or m.set_priors({'sigma': 'abc'})",
+   "now": "A ValueError is raised after the parameter graph, terms and priors have already been replaced. The invalid prior remains and m.built is still True.",
+   "should": "A rejected update should leave the model unchanged, as the comment 'until validation passes' intends.",
+   "why": "Prior type validation and scaling run in _build_priors, after the changes are committed to the original quantity objects."
+  },
+  {
+   "where": "parent_priors[\"group_specific\"] = deepcopy(group_specific)",
+   "input": "m = bmb.Model(bmb.Formula('y ~ x + (1|g)', 'sigma ~ (1|g)'), df); m.set_priors(group_specific=bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1)))",
+   "now": "Only the group-specific terms of mu are updated. Those of sigma, and of any nonlinear coefficient, keep their old priors without a warning.",
+   "should": "Apply the prior to all group-specific terms in the model, as the docstring says.",
+   "why": "The argument is placed only in the parent parameter's update dictionary."
+  },
+  {
+   "where": "parent_priors[\"common\"] = deepcopy(common)",
+   "input": "bmb.Model('y ~ x', df).set_priors(common=1), or set_priors(group_specific=0.5) on a model with (1|g)",
+   "now": "Raises ValueError: 'prior' must be instance of Prior or `None`. The model is also left with the number assigned to the terms.",
+   "should": "Accept int and float as documented, or reject them before changing anything and correct the documented types.",
+   "why": "The docstring says 'Prior, int, float or None', but Conditional.build_priors rejects any non-Prior on these terms."
+  },
+  {
+   "where": "term.prior = priors[name]",
+   "input": "bmb.Model('y ~ x', df).set_priors({'x': bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1))}); the same applies to 'Intercept' and to common=",
+   "now": "The prior is accepted by set_priors, although Model(..., priors=...) raises \"Can't set a hyperprior on common effects or the intercept.\"",
+   "should": "Raise the same ValueError before changing the model.",
+   "why": "The check exists only in add_intercept and add_common_terms, and update_priors bypasses both."
+  },
+  {
+   "where": "if isinstance(node, Conditional) and node.design is not None:",
+   "input": "m = bmb.Model(bmb.Formula('y ~ a * x', nlpars=('a',)), df); m.set_priors({'mu': {'typo': bmb.Prior('Normal', mu=0, sigma=1)}})",
+   "now": "The entry is ignored with no warning, even with UNUSED_PRIORS='error'.",
+   "should": "Report 'mu.typo' as an unused name.",
+   "why": "Nested names are checked only for quantities that have a design, although the docstring says unmatched names are reported."
+  }
+ ],
+ "text": "I found six bugs in `Model.set_priors`. I traced them by reading the code and did not run any of it.\n\n1. **HSGP priors behave differently through `set_priors`.** `HSGPTerm.automatic_priors` is set once, when the term is created (`bambi/terms/hsgp.py:53`), and never updated. With `scale=None`, custom priors set later are applied to rescaled predictors, although the same priors passed to `Model()` are not. Resetting custom priors to `None` has the reverse problem.\n2. **A failed call can leave the model half-updated.** The new priors are committed at `bambi/models.py:735-744`, before `_build_priors()` validates them. After the exception, the bad prior stays in place and `model.built` can still be `True`.\n3. **`group_specific=` only updates the parent parameter.** The docstring says it applies to all group-specific terms in the model.\n4. **Numbers for `common=` or `group_specific=` raise.** The docstring lists `int` and `float` as accepted.\n5. **Hyperpriors on the intercept or common terms are accepted.** `Model(priors=...)` rejects them.\n6. **Some unknown names are silently ignored.** This happens for priors nested under a parameter that has only a nonlinear expression. It is the least serious of the six.\n\n```json\n[\n{\"where\": \"self.automatic_priors = self.prior is None\", \"input\": \"m = bmb.Model('y ~ 0 + hsgp(x, m=10, c=1.5)', df); m.set_priors({'hsgp(x, m=10, c=1.5)': {'sigma': bmb.Prior('Exponential', lam=1), 'ell': bmb.Prior('InverseGamma', alpha=3, beta=2)}}); m.build()\", \"now\": \"automatic_priors stays True, so with scale=None the predictor is still divided by maximum_distance. Passing the same dict to Model(priors=...) does not rescale it. Setting a custom HSGP prior back to None has the reverse problem.\", \"should\": \"set_priors should give the same model as passing the same priors at construction, with scale_predictors following the current prior.\", \"why\": \"update_priors replaces term.prior but never updates automatic_priors, so the lengthscale prior is silently interpreted on a different predictor scale.\"},\n{\"where\": \"self._build_priors()\", \"input\": \"m.build(); m.set_priors(common=1), or m.set_priors({'sigma': 'abc'})\", \"now\": \"A ValueError is raised after the parameter graph, terms and priors have already been replaced. The invalid prior remains and m.built is still True.\", \"should\": \"A rejected update should leave the model unchanged, as the comment 'until validation passes' intends.\", \"why\": \"Prior type validation and scaling run in _build_priors, after the changes are committed to the original quantity objects.\"},\n{\"where\": \"parent_priors[\\\"group_specific\\\"] = deepcopy(group_specific)\", \"input\": \"m = bmb.Model(bmb.Formula('y ~ x + (1|g)', 'sigma ~ (1|g)'), df); m.set_priors(group_specific=bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1)))\", \"now\": \"Only the group-specific terms of mu are updated. Those of sigma, and of any nonlinear coefficient, keep their old priors without a warning.\", \"should\": \"Apply the prior to all group-specific terms in the model, as the docstring says.\", \"why\": \"The argument is placed only in the parent parameter's update dictionary.\"},\n{\"where\": \"parent_priors[\\\"common\\\"] = deepcopy(common)\", \"input\": \"bmb.Model('y ~ x', df).set_priors(common=1), or set_priors(group_specific=0.5) on a model with (1|g)\", \"now\": \"Raises ValueError: 'prior' must be instance of Prior or `None`. The model is also left with the number assigned to the terms.\", \"should\": \"Accept int and float as documented, or reject them before changing anything and correct the documented types.\", \"why\": \"The docstring says 'Prior, int, float or None', but Conditional.build_priors rejects any non-Prior on these terms.\"},\n{\"where\": \"term.prior = priors[name]\", \"input\": \"bmb.Model('y ~ x', df).set_priors({'x': bmb.Prior('Normal', mu=0, sigma=bmb.Prior('HalfNormal', sigma=1))}); the same applies to 'Intercept' and to common=\", \"now\": \"The prior is accepted by set_priors, although Model(..., priors=...) raises \\\"Can't set a hyperprior on common effects or the intercept.\\\"\", \"should\": \"Raise the same ValueError before changing the model.\", \"why\": \"The check exists only in add_intercept and add_common_terms, and update_priors bypasses both.\"},\n{\"where\": \"if isinstance(node, Conditional) and node.design is not None:\", \"input\": \"m = bmb.Model(bmb.Formula('y ~ a * x', nlpars=('a',)), df); m.set_priors({'mu': {'typo': bmb.Prior('Normal', mu=0, sigma=1)}})\", \"now\": \"The entry is ignored with no warning, even with UNUSED_PRIORS='error'.\", \"should\": \"Report 'mu.typo' as an unused name.\", \"why\": \"Nested names are checked only for quantities that have a design, although the docstring says unmatched names are reported.\"}\n]\n```",
+ "cost": 0.5564034,
+ "looked": [
+  "{'pattern': 'set_priors|def _set_priors|class PriorScaler|def get_group_effect|auto_scale|def build\\\\b|def _build', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/models.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/parameters.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/scaling.py'}",
+  "{'pattern': 'bambi/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/group_specific.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/common.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/intercept.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/hsgp.py', 'limit': 200}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/smooth.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/selection.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/prior.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/priors/r2d2.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/tests/integration/build/test_dependent_priors.py'}",
+  "{'file_path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/terms/base.py'}",
+  "{'pattern': 'set_priors|common=|group_specific=', 'path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before', 'glob': '*.{py,md,qmd}', 'output_mode': 'content', '-A': 3}",
+  "{'pattern': 'scale_predictors|automatic_priors|maximum_distance', 'path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi', 'output_mode': 'content', '-C': 4}",
+  "{'pattern': '\\\\.built\\\\b|def run\\\\(|def compute_log_prior|self\\\\.spec\\\\.parameters|hyperprior_alias', 'path': 'SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi', 'output_mode': 'content'}"
+ ]
+}

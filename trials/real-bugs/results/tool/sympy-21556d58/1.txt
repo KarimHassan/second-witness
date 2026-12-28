@@ -1,0 +1,11 @@
+9 agree, 2 disagree (tests saved in SCRATCH/run/tool/sympy-21556d58/1.py)
+checked: SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body.py
+
+  test_body_accepted_as_reference
+    sympy.physics.vector.vector.VectorTypeError:
+
+  test_rigid_body_with_body_as_reference
+    sympy.physics.vector.vector.VectorTypeError:
+
+The author thinks this is stated wrongly. Check it first:
+  - the class attribute says `inertia` is "around its center of mass", I would expect "about a stated point", because the property says it is about a point and is stored as (Dyadic, Point).

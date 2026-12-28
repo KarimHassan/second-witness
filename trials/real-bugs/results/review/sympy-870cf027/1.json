@@ -1,0 +1,20 @@
+{
+ "found": [
+  {
+   "where": "Anew[i + rows] = Bki",
+   "input": "A = SDM({0: {0: ZZ(1)}}, (1, 1), ZZ); B = SDM({0: {0: ZZ(2)}}, (1, 1), ZZ); C = A.vstack(B); C.setitem(1, 0, ZZ(9))  (or C.setitem(1, 0, ZZ(0)))",
+   "now": "B's row dict is shared with C, so B becomes {0: {0: 9}}. With ZZ(0), B is left as {0: {}}, an invalid SDM with a stored empty row. In A.vstack(B, B), the two stacked blocks also share rows with each other.",
+   "should": "The result should own copies of all rows (Anew[i + rows] = Bki.copy()), so that changing it leaves B and the other blocks unchanged.",
+   "why": "SDM is mutable and setitem edits row dicts in place, so this aliasing silently corrupts inputs. A's rows and DDM.vstack's rows are copied."
+  }
+ ],
+ "text": "I found one bug in `SDM.vstack`: the stacked result shares row dictionaries with its inputs. I found it by reading the code; I didn't run anything.\n\n**`vstack` doesn't copy the rows of the later matrices** (`sympy/polys/matrices/sdm.py:1424`)\n\n`A`'s rows are copied through `A.copy()`, but each row of every matrix in `B` is inserted into the result by reference. `SDM` is mutable (`setitem` changes row dicts in place), so this has these effects:\n\n- **Inputs change:** writing to the lower part of the result also changes the source matrix, and writing to the source changes the result.\n- **Invalid input left behind:** setting the only entry of a shared row to zero removes the row from the result, but leaves an empty `{}` row in the source. `SDM` otherwise strips empty rows, so the source no longer compares equal to the zero matrix.\n- **Repeated arguments:** in `A.vstack(B, B)`, the two copies of `B` also share rows with each other, so editing one edits the other.\n\n`DDM.vstack` copies the rows (`Bk.copy()`). The fix here is `Anew[i + rows] = Bki.copy()`.\n\nThe other paths looked correct by reading: row offsets (including all-zero rows and zero-row matrices), the resulting shape, and calling it with no other matrices.\n\n```json\n[\n  {\n    \"where\": \"Anew[i + rows] = Bki\",\n    \"input\": \"A = SDM({0: {0: ZZ(1)}}, (1, 1), ZZ); B = SDM({0: {0: ZZ(2)}}, (1, 1), ZZ); C = A.vstack(B); C.setitem(1, 0, ZZ(9))  (or C.setitem(1, 0, ZZ(0)))\",\n    \"now\": \"B's row dict is shared with C, so B becomes {0: {0: 9}}. With ZZ(0), B is left as {0: {}}, an invalid SDM with a stored empty row. In A.vstack(B, B), the two stacked blocks also share rows with each other.\",\n    \"should\": \"The result should own copies of all rows (Anew[i + rows] = Bki.copy()), so that changing it leaves B and the other blocks unchanged.\",\n    \"why\": \"SDM is mutable and setitem edits row dicts in place, so this aliasing silently corrupts inputs. A's rows and DDM.vstack's rows are copied.\"\n  }\n]\n```",
+ "cost": 0.07289309999999999,
+ "looked": [
+  "{'pattern': 'def vstack|def hstack|\\\\.vstack\\\\(|def __init__|def new\\\\(|def copy', 'path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/sdm.py', 'offset': 60, 'limit': 300}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/sdm.py', 'offset': 1340, 'limit': 90}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/ddm.py', 'offset': 760, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/domainmatrix.py', 'offset': 1370, 'limit': 45}"
+ ]
+}

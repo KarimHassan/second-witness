@@ -1,0 +1,63 @@
+{
+ "found": [
+  {
+   "where": "mask = np.all([np.any(~np.isnan(x), axis=0), ~np.isnan(y)], axis=0)",
+   "input": "da.curvefit([xc, yc], plane, reduce_dims=['x','y']) with skipna=True, where xc has a NaN at a position where yc and the data are finite",
+   "now": "The point is kept because at least one coordinate is not NaN, so curve_fit receives a NaN in xdata and raises ValueError (array must not contain infs or NaNs).",
+   "should": "Drop any point where any coordinate or y is NaN: np.all(~np.isnan(x), axis=0) & ~np.isnan(y).",
+   "why": "skipna=True promises to skip missing values, but this only skips points where all coordinates are missing."
+  },
+  {
+   "where": "except RuntimeError:",
+   "input": "da.curvefit('time', lambda t, a, b: a*t + b, errors='ignore'), where one pixel of da has only one non-NaN value",
+   "now": "curve_fit raises TypeError because there are more parameters than data points. It is not caught, so the whole call fails even with errors='ignore'.",
+   "should": "With errors='ignore', that pixel's coefficients and covariance should be NaN and the other pixels should be fitted.",
+   "why": "The documentation says coordinates where fitting failed become NaN. The all-NaN case is handled, but the partly-NaN, underdetermined case is not."
+  },
+  {
+   "where": "for name, da in obj.data_vars.items():",
+   "input": "xr.Dataset({'a': (('x','time'), arr), 'elev': ('x', e)}, coords={'time': t}).curvefit('time', linear)",
+   "now": "apply_ufunc raises ValueError for 'elev' because it lacks the core dimension 'time', so no results are returned for 'a' either. A variable with only some of the reduce_dims fails the same way.",
+   "should": "Skip variables that don't depend on the fitted dimension, as polyfit does, and handle variables that have only some of the reduce dimensions.",
+   "why": "Datasets commonly contain static or auxiliary variables, and one of them makes the whole Dataset unfittable."
+  },
+  {
+   "where": "params = list(func_args)[1:]",
+   "input": "def f(t, a, b, *, offset=0.0): return a*t + b + offset; da.curvefit('time', f)",
+   "now": "'offset' is counted as a fit parameter, and curve_fit calls f with three positional parameters, raising TypeError. A functools.partial that binds a parameter by keyword fails similarly.",
+   "should": "Only positional parameters after x should be fit parameters (a and b), and keyword-only arguments should keep their defaults.",
+   "why": "The function satisfies the documented f(x, *params) form, but keyword-only arguments can never be passed positionally."
+  },
+  {
+   "where": "popt, pcov = curve_fit(func, x, y, p0=p0_, bounds=(lb, ub), **kwargs)",
+   "input": "da.curvefit('time', linear, kwargs={'sigma': s}) with len(s) == da.sizes['time'], skipna=True and one NaN in da",
+   "now": "x and y are masked but sigma is not, so curve_fit raises because the shape of sigma doesn't match the data.",
+   "should": "Apply the same mask to a pointwise sigma (both axes if it is a covariance matrix) before calling curve_fit.",
+   "why": "kwargs are documented as being passed to curve_fit, and weighted fitting stops working as soon as the data has a missing value."
+  },
+  {
+   "where": "elif isinstance(reduce_dims, str) or not isinstance(reduce_dims, Iterable):",
+   "input": "da.curvefit('time', linear, reduce_dims=...)",
+   "now": "Ellipsis is wrapped as a literal dimension name, [..., 'time'], and apply_ufunc raises.",
+   "should": "... should expand to all dimensions of the object.",
+   "why": "The parameter is typed as Dims, which includes ellipsis and means all dimensions elsewhere in xarray."
+  },
+  {
+   "where": "obj[coord] if isinstance(coord, str) else coord for coord in coords",
+   "input": "da = xr.DataArray(y, dims=[0], coords={0: t}); da.curvefit(0, linear)",
+   "now": "The integer name is passed through as if it were a DataArray and fails in broadcast. A tuple name is split into its elements.",
+   "should": "Any hashable coordinate name should be looked up in obj.",
+   "why": "The documentation says coords may be a hashable or a sequence of hashables, not only strings."
+  }
+ ],
+ "text": "I found 7 bugs in `curvefit`. I could only read the code, not run it, so none of these is confirmed by execution. The SciPy and `apply_ufunc` behaviour they depend on is from my knowledge of those libraries.\n\n1. **NaN mask with several coordinates** (most important). A point is kept if *any* coordinate is valid, so a NaN in one coordinate reaches `curve_fit` despite `skipna=True`.\n2. **`errors=\"ignore\"` with too few valid points.** `curve_fit` raises `TypeError`, which isn't caught, so one sparse slice aborts the whole fit.\n3. **Datasets with mixed dimensions.** A variable that lacks a reduce dimension, such as a static field, makes the whole call raise.\n4. **Keyword-only arguments** of `func` are treated as fit parameters.\n5. **`sigma` in `kwargs`** isn't filtered along with NaN data, so the lengths no longer match.\n6. **`reduce_dims=...`** is allowed by the `Dims` type hint but fails.\n7. **Non-string coordinate names** fail, although the docs say `hashable`.\n\n```json\n[\n  {\n    \"where\": \"mask = np.all([np.any(~np.isnan(x), axis=0), ~np.isnan(y)], axis=0)\",\n    \"input\": \"da.curvefit([xc, yc], plane, reduce_dims=['x','y']) with skipna=True, where xc has a NaN at a position where yc and the data are finite\",\n    \"now\": \"The point is kept because at least one coordinate is not NaN, so curve_fit receives a NaN in xdata and raises ValueError (array must not contain infs or NaNs).\",\n    \"should\": \"Drop any point where any coordinate or y is NaN: np.all(~np.isnan(x), axis=0) & ~np.isnan(y).\",\n    \"why\": \"skipna=True promises to skip missing values, but this only skips points where all coordinates are missing.\"\n  },\n  {\n    \"where\": \"except RuntimeError:\",\n    \"input\": \"da.curvefit('time', lambda t, a, b: a*t + b, errors='ignore'), where one pixel of da has only one non-NaN value\",\n    \"now\": \"curve_fit raises TypeError because there are more parameters than data points. It is not caught, so the whole call fails even with errors='ignore'.\",\n    \"should\": \"With errors='ignore', that pixel's coefficients and covariance should be NaN and the other pixels should be fitted.\",\n    \"why\": \"The documentation says coordinates where fitting failed become NaN. The all-NaN case is handled, but the partly-NaN, underdetermined case is not.\"\n  },\n  {\n    \"where\": \"for name, da in obj.data_vars.items():\",\n    \"input\": \"xr.Dataset({'a': (('x','time'), arr), 'elev': ('x', e)}, coords={'time': t}).curvefit('time', linear)\",\n    \"now\": \"apply_ufunc raises ValueError for 'elev' because it lacks the core dimension 'time', so no results are returned for 'a' either. A variable with only some of the reduce_dims fails the same way.\",\n    \"should\": \"Skip variables that don't depend on the fitted dimension, as polyfit does, and handle variables that have only some of the reduce dimensions.\",\n    \"why\": \"Datasets commonly contain static or auxiliary variables, and one of them makes the whole Dataset unfittable.\"\n  },\n  {\n    \"where\": \"params = list(func_args)[1:]\",\n    \"input\": \"def f(t, a, b, *, offset=0.0): return a*t + b + offset; da.curvefit('time', f)\",\n    \"now\": \"'offset' is counted as a fit parameter, and curve_fit calls f with three positional parameters, raising TypeError. A functools.partial that binds a parameter by keyword fails similarly.\",\n    \"should\": \"Only positional parameters after x should be fit parameters (a and b), and keyword-only arguments should keep their defaults.\",\n    \"why\": \"The function satisfies the documented f(x, *params) form, but keyword-only arguments can never be passed positionally.\"\n  },\n  {\n    \"where\": \"popt, pcov = curve_fit(func, x, y, p0=p0_, bounds=(lb, ub), **kwargs)\",\n    \"input\": \"da.curvefit('time', linear, kwargs={'sigma': s}) with len(s) == da.sizes['time'], skipna=True and one NaN in da\",\n    \"now\": \"x and y are masked but sigma is not, so curve_fit raises because the shape of sigma doesn't match the data.\",\n    \"should\": \"Apply the same mask to a pointwise sigma (both axes if it is a covariance matrix) before calling curve_fit.\",\n    \"why\": \"kwargs are documented as being passed to curve_fit, and weighted fitting stops working as soon as the data has a missing value.\"\n  },\n  {\n    \"where\": \"elif isinstance(reduce_dims, str) or not isinstance(reduce_dims, Iterable):\",\n    \"input\": \"da.curvefit('time', linear, reduce_dims=...)\",\n    \"now\": \"Ellipsis is wrapped as a literal dimension name, [..., 'time'], and apply_ufunc raises.\",\n    \"should\": \"... should expand to all dimensions of the object.\",\n    \"why\": \"The parameter is typed as Dims, which includes ellipsis and means all dimensions elsewhere in xarray.\"\n  },\n  {\n    \"where\": \"obj[coord] if isinstance(coord, str) else coord for coord in coords\",\n    \"input\": \"da = xr.DataArray(y, dims=[0], coords={0: t}); da.curvefit(0, linear)\",\n    \"now\": \"The integer name is passed through as if it were a DataArray and fails in broadcast. A tuple name is split into its elements.\",\n    \"should\": \"Any hashable coordinate name should be looked up in obj.\",\n    \"why\": \"The documentation says coords may be a hashable or a sequence of hashables, not only strings.\"\n  }\n]\n```",
+ "cost": 0.16947479999999998,
+ "looked": [
+  "{'pattern': 'def curvefit|def _get_func_args|def _initialize_curvefit|def _wrapper|curvefit\\\\(', 'path': 'xarray', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/computation/fit.py'}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/core/dataset.py', 'offset': 10390, 'limit': 140}",
+  "{'file_path': 'SCRATCH/repos/pydata__xarray/w/6e744ed3d3-before/xarray/core/dataarray.py', 'offset': 6920, 'limit': 185}",
+  "{'pattern': 'curvefit', 'path': 'xarray/tests', 'output_mode': 'content'}",
+  "{'pattern': 'def _ensure_numeric', 'path': 'xarray/computation/computation.py', 'output_mode': 'content', '-A': 35}"
+ ]
+}

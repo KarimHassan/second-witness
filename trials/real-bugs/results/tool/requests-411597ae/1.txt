@@ -1,0 +1,6 @@
+18 agree, 0 disagree (tests saved in SCRATCH/run/tool/requests-411597ae/1.py)
+checked: SCRATCH/repos/psf__requests/w/411597aec6-before/src/requests/utils.py
+
+The author said this is not settled by what it was given:
+  - placeholder names such as "<stdin>" on standard streams, should these return None or the placeholder text?
+  - a bytes value in obj.name, should it be decoded to str, returned as bytes despite the str | None annotation, or give None?

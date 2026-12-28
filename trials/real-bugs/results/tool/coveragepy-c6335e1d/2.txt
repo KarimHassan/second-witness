@@ -1,0 +1,6 @@
+9 agree, 0 disagree (tests saved in SCRATCH/run/tool/coveragepy-c6335e1d/2.py)
+checked: SCRATCH/repos/nedbat__coveragepy/w/c6335e1d5c-before/coverage/annotate.py
+
+The author said this is not settled by what it was given:
+  - non-statement lines such as comments or an `else:` whose block never ran have no stated marker rule, so which marker (or blank margin) should each get?
+  - with branch coverage, an executed line with an untaken branch has no stated marker, so should it be ">" or "!"?

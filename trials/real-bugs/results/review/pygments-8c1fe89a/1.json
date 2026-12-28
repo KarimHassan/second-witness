@@ -1,0 +1,58 @@
+{
+ "found": [
+  {
+   "where": "arg = ('cssclass' in self.options and '.'+self.cssclass or '')",
+   "input": "HtmlFormatter(cssclass='').get_style_defs()",
+   "now": "The prefix is '.', so rules read '. .hll { ... }' and '. .k { ... }', which is invalid CSS.",
+   "should": "An empty cssclass should give no prefix: '.hll { ... }', '.k { ... }'.",
+   "why": "'.' + '' is a truthy string, so the fallback to '' never applies. The wrapper explicitly supports an empty cssclass by omitting the class attribute."
+  },
+  {
+   "where": "if arg and not self.nobackground and bg_color is not None:",
+   "input": "HtmlFormatter(style='monokai', nobackground=True).get_style_defs('.highlight'), or a Style with background_color = None and a Text colour",
+   "now": "The whole wrapper rule is omitted, including the Text color and font styles.",
+   "should": "Omit only the 'background:' declaration and still emit the Text style for the prefix.",
+   "why": "nobackground is documented to suppress only the background color. get_token_style_defs skips the empty class, so the default text style is emitted nowhere else."
+  },
+  {
+   "where": "style_lines.extend(self.get_linenos_style_defs())",
+   "input": "HtmlFormatter(style='monokai', linenos='inline').get_style_defs('.dark')",
+   "now": "'pre', 'td.linenos .normal', 'span.linenos' and the '.special' rules are emitted without the '.dark' prefix.",
+   "should": "These rules should be scoped by the given selector or selectors, for example '.dark span.linenos'.",
+   "why": "The class documentation says arg is prepended to the classes. Unscoped rules restyle every pre on the page, and a second style's line-number rules override the first's."
+  },
+  {
+   "where": "arg = ('cssclass' in self.options and '.'+self.cssclass or '')",
+   "input": "HtmlFormatter(cssclass='highlight dark').get_style_defs()",
+   "now": "Selectors are '.highlight dark .k', which match nothing in the generated <div class=\"highlight dark\">.",
+   "should": "Selectors should match the wrapper, for example '.highlight.dark .k'.",
+   "why": "A space-separated class list is valid in the HTML attribute but becomes a descendant selector here. get_background_style_defs builds its prefix the same way with arg = '.' + self.cssclass."
+  },
+  {
+   "where": "return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'",
+   "input": "A Style subclass with line_number_background_color = None (or ''), then HtmlFormatter(style=S).get_style_defs()",
+   "now": "The output contains 'background-color: None'.",
+   "should": "Omit the unset declaration or use a valid default such as 'transparent'.",
+   "why": "global_colors() returns None for an unset color, and it is interpolated unchecked. _linenos_special_style has the same problem."
+  },
+  {
+   "where": "elif self._has_style_reset(ttype, 'noitalic'):",
+   "input": "styles = {Name: 'underline', Name.Custom: 'nounderline'}, then get_style_defs() for a span with class 'n n-Custom'",
+   "now": "No rule is emitted for .n-Custom, so the underline from .n still applies, although noclasses=True shows no underline.",
+   "should": "Emit '.n-Custom { text-decoration: none }'.",
+   "why": "Explicit resets are written for bold and italic but not for underline, so CSS cascading contradicts the style."
+  }
+ ],
+ "text": "I found six bugs. I traced them by reading the code and did not run any of it.\n\n1. **An empty `cssclass` produces invalid CSS.** With `cssclass=''` (or `None`), which the div wrapper supports, the default prefix becomes a bare `.`. Every token rule and the `.hll` rule then comes out as `. .k { \u2026 }`, which browsers drop.\n2. **The default text style disappears along with the background.** `nobackground=True`, or a style with `background_color = None`, also removes the `Text` foreground colour and font styles. Token rules skip the empty class, so nothing else emits them.\n3. **The selector prefix is ignored for line-number and `pre` rules.** `get_style_defs('.dark')` still emits global `pre`, `span.linenos` and `td.linenos` rules. Two scoped themes on one page therefore overwrite each other's line-number colours. The method's docstring mentions only token classes, but the class documentation says the selectors are prepended to \"the classes\".\n4. **A multi-class `cssclass` gives the wrong selector.** `cssclass='highlight dark'` yields `.highlight dark .k`, which looks for a `<dark>` element.\n5. **Unset line-number colours are written as `None`.** The output contains `color: None`.\n6. **`nounderline` is lost for custom token subtypes (edge case).** `nobold` and `noitalic` get explicit CSS resets, but `nounderline` does not, so the parent class's underline still applies.\n\n[\n{\"where\": \"arg = ('cssclass' in self.options and '.'+self.cssclass or '')\", \"input\": \"HtmlFormatter(cssclass='').get_style_defs()\", \"now\": \"The prefix is '.', so rules read '. .hll { ... }' and '. .k { ... }', which is invalid CSS.\", \"should\": \"An empty cssclass should give no prefix: '.hll { ... }', '.k { ... }'.\", \"why\": \"'.' + '' is a truthy string, so the fallback to '' never applies. The wrapper explicitly supports an empty cssclass by omitting the class attribute.\"},\n{\"where\": \"if arg and not self.nobackground and bg_color is not None:\", \"input\": \"HtmlFormatter(style='monokai', nobackground=True).get_style_defs('.highlight'), or a Style with background_color = None and a Text colour\", \"now\": \"The whole wrapper rule is omitted, including the Text color and font styles.\", \"should\": \"Omit only the 'background:' declaration and still emit the Text style for the prefix.\", \"why\": \"nobackground is documented to suppress only the background color. get_token_style_defs skips the empty class, so the default text style is emitted nowhere else.\"},\n{\"where\": \"style_lines.extend(self.get_linenos_style_defs())\", \"input\": \"HtmlFormatter(style='monokai', linenos='inline').get_style_defs('.dark')\", \"now\": \"'pre', 'td.linenos .normal', 'span.linenos' and the '.special' rules are emitted without the '.dark' prefix.\", \"should\": \"These rules should be scoped by the given selector or selectors, for example '.dark span.linenos'.\", \"why\": \"The class documentation says arg is prepended to the classes. Unscoped rules restyle every pre on the page, and a second style's line-number rules override the first's.\"},\n{\"where\": \"arg = ('cssclass' in self.options and '.'+self.cssclass or '')\", \"input\": \"HtmlFormatter(cssclass='highlight dark').get_style_defs()\", \"now\": \"Selectors are '.highlight dark .k', which match nothing in the generated <div class=\\\"highlight dark\\\">.\", \"should\": \"Selectors should match the wrapper, for example '.highlight.dark .k'.\", \"why\": \"A space-separated class list is valid in the HTML attribute but becomes a descendant selector here. get_background_style_defs builds its prefix the same way with arg = '.' + self.cssclass.\"},\n{\"where\": \"return f'color: {color}; background-color: {background_color}; padding-left: 5px; padding-right: 5px;'\", \"input\": \"A Style subclass with line_number_background_color = None (or ''), then HtmlFormatter(style=S).get_style_defs()\", \"now\": \"The output contains 'background-color: None'.\", \"should\": \"Omit the unset declaration or use a valid default such as 'transparent'.\", \"why\": \"global_colors() returns None for an unset color, and it is interpolated unchecked. _linenos_special_style has the same problem.\"},\n{\"where\": \"elif self._has_style_reset(ttype, 'noitalic'):\", \"input\": \"styles = {Name: 'underline', Name.Custom: 'nounderline'}, then get_style_defs() for a span with class 'n n-Custom'\", \"now\": \"No rule is emitted for .n-Custom, so the underline from .n still applies, although noclasses=True shows no underline.\", \"should\": \"Emit '.n-Custom { text-decoration: none }'.\", \"why\": \"Explicit resets are written for bold and italic but not for underline, so CSS cascading contradicts the style.\"}\n]",
+ "cost": 0.2230769,
+ "looked": [
+  "{'pattern': 'def get_style_defs|def _get_css|def get_linenos|def get_background|def _create_stylesheet|def get_token_style|def __init__|def _get_ttype|def _get_css_class|def _get_css_classes|def get_css_prefix|_pre_style|_linenos_style|def _decodeif', 'path': 'pygments/formatters/html.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py', 'limit': 660}",
+  "{'pattern': 'def escape_option|def html_escape|def global_colors|def iter_styles|def colorformat|def style_for_token|get_style_defs|_background_style_defs|_token_style_defs|line_number_\\\\w+ =|background_color =|highlight_color =', 'output_mode': 'content', '-n': True}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/style.py'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/util.py', 'offset': 425, 'limit': 50}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/cmdline.py', 'offset': 295, 'limit': 35}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py', 'offset': 660, 'limit': 330}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/tests/test_html_formatter.py', 'offset': 180, 'limit': 125}"
+ ]
+}

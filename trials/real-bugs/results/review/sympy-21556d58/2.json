@@ -1,0 +1,20 @@
+{
+ "found": [
+  {
+   "where": "frame = Body.frame",
+   "input": "N = Body('N'); P = Body('P', mass=m); P.masscenter.set_vel(N.frame, v*N.x); P.kinetic_energy(N)  (a rigid-body Body fails the same way)",
+   "now": "frame is replaced by the class-level property object Body.frame, so the velocity or angular velocity lookup raises TypeError because it is not a ReferenceFrame.",
+   "should": "Use the passed body's frame (frame = frame.frame) and return the kinetic energy, here m*v**2/2.",
+   "why": "The docstring says `frame` may be a ReferenceFrame or a Body, but every Body argument fails."
+  }
+ ],
+ "text": "I found one bug in `Body.kinetic_energy`: passing a `Body` as `frame`, which the docstring says is allowed, always raises. I traced this by reading the code and did not run it.\n\n`frame = Body.frame` reads the attribute from the class rather than from the argument. `Body` inherits `frame` as a property from `RigidBody`, so `Body.frame` is the `property` object itself, not a `ReferenceFrame`. The line should be `frame = frame.frame`. Both the rigid-body and particle paths are affected.\n\nWith a `ReferenceFrame` argument, both paths delegate to `RigidBody.kinetic_energy` or `Particle.kinetic_energy` with the body's own data, and I found no other bug there.\n\n[{\"where\": \"frame = Body.frame\", \"input\": \"N = Body('N'); P = Body('P', mass=m); P.masscenter.set_vel(N.frame, v*N.x); P.kinetic_energy(N)  (a rigid-body Body fails the same way)\", \"now\": \"frame is replaced by the class-level property object Body.frame, so the velocity or angular velocity lookup raises TypeError because it is not a ReferenceFrame.\", \"should\": \"Use the passed body's frame (frame = frame.frame) and return the kinetic energy, here m*v**2/2.\", \"why\": \"The docstring says `frame` may be a ReferenceFrame or a Body, but every Body argument fails.\"}]",
+ "cost": 0.12363650000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body.py'}",
+  "{'pattern': 'def kinetic_energy', 'path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics', 'output_mode': 'content', '-A': 60}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/rigidbody.py', 'limit': 230}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body_base.py'}",
+  "{'pattern': 'kinetic_energy|Body\\\\.frame', 'path': 'SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/tests/test_body.py', 'output_mode': 'content', '-B': 10}"
+ ]
+}

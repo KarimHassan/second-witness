@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "d_k = psd_iter / (\n                eigvals[:, np.newaxis] * psd_iter + (1 - eigvals[:, np.newaxis]) * var\n            )",
+   "input": "psd_array_multitaper(np.zeros((2, 1000)), 1000.0, adaptive=True), or any recording with one flat channel",
+   "now": "psd_iter and var are both 0, so d_k is 0/0. The flat channel's PSD is NaN, the loop runs to max_iter, and NumPy and non-convergence warnings are emitted.",
+   "should": "Return a PSD of 0 for the flat signal, as adaptive=False does, without a convergence warning.",
+   "why": "Flat or zeroed channels are realistic input, and the NaN can spread into later averages."
+  },
+  {
+   "where": "if n_overlap >= n_per_seg:",
+   "input": "psd_array_multitaper(np.random.randn(100), 100.0, n_per_seg=256, n_overlap=128)",
+   "now": "n_per_seg is clipped to 100, then a ValueError says n_overlap (128) must be less than n_per_seg (100), although the caller passed 256.",
+   "should": "Use the whole signal as one segment, adjusting n_overlap as needed, or at least validate it against the requested n_per_seg.",
+   "why": "A valid segment and overlap pair fails only because the data are short, and the docstring says n_overlap will be adjusted to be < n_per_seg."
+  },
+  {
+   "where": "if n_per_seg is not None:  # even if n_segments == 1, for a consistent shape",
+   "input": "psd_array_multitaper(np.random.randn(2, 1000), 1000.0, average=None)",
+   "now": "psds has shape (2, n_freqs), with no segment axis. With n_per_seg=1000 it has shape (2, n_freqs, 1).",
+   "should": "Return (2, n_freqs, 1) as the Returns section describes for average=None, or document that the axis exists only when n_per_seg is given.",
+   "why": "Code that indexes or averages the last axis as segments would operate on frequencies instead."
+  },
+  {
+   "where": "if half_nbw < 0.5:",
+   "input": "psd_array_multitaper(np.random.randn(49), 1.0, bandwidth=1.0 / 49)",
+   "now": "half_nbw evaluates to 0.49999999999999994, so it raises ValueError and tells the caller to use at least the value just passed.",
+   "should": "Accept the documented minimum bandwidth sfreq / n_times, using a floating-point tolerance.",
+   "why": "Rounding error rejects a boundary value that the error message itself declares valid."
+  }
+ ],
+ "text": "I found four bugs in `psd_array_multitaper`. I worked these out by reading the code; I couldn't run anything, so none is confirmed by execution.\n\n1. **Flat channels give NaN with `adaptive=True`.** A zero channel, or a constant one with `remove_dc=True`, makes both the PSD estimate and the variance zero. The weight formula then computes 0/0. The result is NaN, with a misleading non-convergence warning, while `adaptive=False` returns 0.\n\n2. **A long `n_per_seg` with overlap raises on short signals.** `n_per_seg` is silently shortened to `n_times`, but `n_overlap` is then checked against the shortened value. The docstring says the overlap \"will be adjusted to be < n_per_seg\", but the code raises instead. An existing test expects a raise when the caller's own `n_overlap >= n_per_seg`. That case can keep raising if you correct the docstring, but the shortened case should work.\n\n3. **`average=None` without `n_per_seg` has no segment axis.** The Returns section promises one for `average=None`, and you get one when `n_per_seg=n_times`. If the current shape is intended for backward compatibility, fix the docstring instead.\n\n4. **The minimum bandwidth can be rejected through rounding (edge case).** For some lengths, passing exactly `sfreq / n_times` raises, even though the error message recommends that value.\n\n```json\n[\n{\"where\": \"d_k = psd_iter / (\\n                eigvals[:, np.newaxis] * psd_iter + (1 - eigvals[:, np.newaxis]) * var\\n            )\", \"input\": \"psd_array_multitaper(np.zeros((2, 1000)), 1000.0, adaptive=True), or any recording with one flat channel\", \"now\": \"psd_iter and var are both 0, so d_k is 0/0. The flat channel's PSD is NaN, the loop runs to max_iter, and NumPy and non-convergence warnings are emitted.\", \"should\": \"Return a PSD of 0 for the flat signal, as adaptive=False does, without a convergence warning.\", \"why\": \"Flat or zeroed channels are realistic input, and the NaN can spread into later averages.\"},\n{\"where\": \"if n_overlap >= n_per_seg:\", \"input\": \"psd_array_multitaper(np.random.randn(100), 100.0, n_per_seg=256, n_overlap=128)\", \"now\": \"n_per_seg is clipped to 100, then a ValueError says n_overlap (128) must be less than n_per_seg (100), although the caller passed 256.\", \"should\": \"Use the whole signal as one segment, adjusting n_overlap as needed, or at least validate it against the requested n_per_seg.\", \"why\": \"A valid segment and overlap pair fails only because the data are short, and the docstring says n_overlap will be adjusted to be < n_per_seg.\"},\n{\"where\": \"if n_per_seg is not None:  # even if n_segments == 1, for a consistent shape\", \"input\": \"psd_array_multitaper(np.random.randn(2, 1000), 1000.0, average=None)\", \"now\": \"psds has shape (2, n_freqs), with no segment axis. With n_per_seg=1000 it has shape (2, n_freqs, 1).\", \"should\": \"Return (2, n_freqs, 1) as the Returns section describes for average=None, or document that the axis exists only when n_per_seg is given.\", \"why\": \"Code that indexes or averages the last axis as segments would operate on frequencies instead.\"},\n{\"where\": \"if half_nbw < 0.5:\", \"input\": \"psd_array_multitaper(np.random.randn(49), 1.0, bandwidth=1.0 / 49)\", \"now\": \"half_nbw evaluates to 0.49999999999999994, so it raises ValueError and tells the caller to use at least the value just passed.\", \"should\": \"Accept the documented minimum bandwidth sfreq / n_times, using a floating-point tolerance.\", \"why\": \"Rounding error rejects a boundary value that the error message itself declares valid.\"}\n]\n```",
+ "cost": 0.22084540000000003,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/multitaper.py'}",
+  "{'pattern': 'psd_array_multitaper|_psd_multitaper|_check_return_generator|_median_biases', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/psd.py'}",
+  "{'pattern': 'numpy\\\\s*(>=|>|==|~=)', 'glob': '{pyproject.toml,environment.yml,README*,tools/**}', 'output_mode': 'content'}",
+  "{'pattern': 'n_per_seg|psd_array_multitaper|multitaper|nan|reject_by_annotation', 'path': 'SCRATCH/repos/mne-tools__mne-python/w/b3e8883c9d-before/mne/time_frequency/spectrum.py', 'output_mode': 'content'}"
+ ]
+}

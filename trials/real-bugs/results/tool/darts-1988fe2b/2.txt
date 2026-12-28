@@ -1,0 +1,44 @@
+4 agree, 11 disagree (tests saved in SCRATCH/run/tool/darts-1988fe2b/2.py)
+checked: SCRATCH/repos/unit8co__darts/w/1988fe2b9e-before/darts/dataprocessing/transformers/invertible_data_transformer.py
+
+  test_single_series_is_inverted
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_round_trip_recovers_original
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_positional_args_are_forwarded
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_sequence_returns_list_in_order[1]
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_nested_sequence_uses_parameters_of_outer_index
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_parallel_params_by_name
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_series_idx_int_selects_parameters
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_series_idx_sequence_selects_parameters
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_component_mask_keeps_unmasked_components
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_columns_restricts_inverse_transform[y]
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+  test_columns_restricts_inverse_transform[columns1]
+    TypeError: unsupported operand type(s) for - or sub(): 'TimeSeries' and 'NoneType'.
+
+1 were stopped by the protection, so they say nothing: sending a signal to process 32466
+
+The author thinks this is stated wrongly. Check it first:
+  - `parallel_params` says each parameter Sequence's length should equal the number of parallel jobs, I would expect the number of series, because `n_jobs` defaults to 1 and `series_idx` retrieves parameters by series position.
+
+The author said this is not settled by what it was given:
+  - `component_mask` or `columns` with `insample`, should the same component selection also be applied to `insample` before it reaches `ts_inverse_transform`?
+  - a single series with per-series parameters and no `series_idx`, should the parameters of the first series be used or must `series_idx` be given?

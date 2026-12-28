@@ -1,0 +1,18 @@
+13 agree, 4 disagree (tests saved in SCRATCH/run/tool/bambi-9475408a/2.py)
+checked: SCRATCH/repos/bambinos__bambi/w/9475408a79-before/bambi/models.py
+
+  test_priors_dict_updates_only_named_term
+    AssertionError: assert {'Intercept':...igma: 2.48))'} == {'Intercept':...igma: 2.48))'}
+
+  test_common_applies_to_common_terms_excluding_intercept
+    AssertionError: assert {'Intercept':...igma: 2.48))'} == {'Intercept':...igma: 2.48))'}
+
+  test_priors_common_and_group_specific_keys
+    AssertionError: assert 'Normal(mu: -..., sigma: 2.8)' == 'Normal(mu: -... sigma: 3.03)'
+
+  test_group_specific_argument_affects_every_parameter
+    ACTUAL: array(1.)
+    DESIRED: array(3)
+
+The author said this is not settled by what it was given:
+  - `common` and `group_specific` accept an int or float, but should that number be read as a scale, a scaling factor for the automatic prior, or a fixed value?

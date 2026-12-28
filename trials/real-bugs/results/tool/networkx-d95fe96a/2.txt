@@ -1,0 +1,15 @@
+82 agree, 2 disagree (tests saved in SCRATCH/run/tool/networkx-d95fe96a/2.py)
+checked: SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before/networkx/algorithms/approximation/steinertree.py
+
+  test_single_terminal_is_spanned[kou]
+    assert 2 in NodeView(())
+    NodeView(()) = <networkx.classes.graph.Graph object at 0x10c3e5260>.nodes
+
+  test_single_terminal_is_spanned[mehlhorn]
+    assert 2 in NodeView(())
+    NodeView(()) = <networkx.classes.graph.Graph object at 0x10c3e57b0>.nodes
+
+The author thinks this is stated wrongly. Check it first:
+  - "l is the minimum number of leaf nodes across all possible Steiner trees", I would expect leaves of an optimal (minimum) Steiner tree, because over all spanning trees l can be 2 (a path), giving a factor of 1 that these approximations cannot guarantee.
+  - the function is said to return a tree spanning the terminals, but mehlhorn is said to support multiple components, where I would expect a forest to be documented because no single tree can span terminals in different components.
+  - "kou" is described as computing the MST of the terminal metric closure, I would also expect expansion into shortest paths in G, a second MST and pruning of non-terminal leaves, because closure edges need not be edges of G.

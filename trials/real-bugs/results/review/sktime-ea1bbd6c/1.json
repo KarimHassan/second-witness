@@ -1,0 +1,30 @@
+{
+ "found": [
+  {
+   "where": "check_consistent_length(y_true, y_pred)",
+   "input": "mean_squared_log_error(pd.Series([1, 2, 3]), pd.DataFrame({'y': [1, 2, 3]}))",
+   "now": "The (3,) and (3, 1) arrays broadcast to a 3x3 difference matrix, so a perfect forecast returns a non-zero error. Mismatched column counts such as (3, 2) and (3, 1) are also broadcast silently.",
+   "should": "Return 0 for the (3,) and (3, 1) case, and raise ValueError when the number of outputs differs, for example by using _check_reg_targets.",
+   "why": "Only the number of rows is checked, so NumPy broadcasting silently produces a wrong score for ordinary Series and one-column DataFrame inputs."
+  },
+  {
+   "where": "y_pred_np = np.maximum(y_pred_np, 0)",
+   "input": "mean_squared_log_error(np.array([0.0, 0.0]), np.array([-5.0, -100.0]))",
+   "now": "Returns 0.0, a perfect score, because negative values in y_pred (and likewise y_true) are clipped to 0.",
+   "should": "Raise ValueError for values outside the supported domain, or, if clipping is intended, document it and warn.",
+   "why": "The documentation does not mention clipping, and it can make a badly wrong forecast look perfect and mislead model selection."
+  }
+ ],
+ "text": "I found two bugs in `mean_squared_log_error`. I could only read the code, not run it, so the outputs below are worked out by hand.\n\n1. **Mismatched shapes are broadcast and give a wrong score.** `check_consistent_length` only compares row counts. A `(n,)` `y_true` against a `(n, 1)` `y_pred` therefore compares every true value with every prediction. Even a perfect forecast then gets a non-zero error. A column-count mismatch such as `(n, 2)` against `(n, 1)` is also accepted silently. The other metrics here use `_check_reg_targets`, which handles the first case and rejects the second.\n\n2. **Negative values are silently replaced with 0.** The documentation doesn't mention this, and a badly wrong forecast can score as perfect. The clipping looks deliberate (there's a comment for it). If you want to keep it, document it and consider warning; otherwise raise an error.\n\n**Outside the function you asked about, but check it before release:** `MeanSquaredLogError` in `_msle.py` appears to ignore `square_root=True`. It inherits the base `_evaluate`, which averages `_evaluate_by_index`, and that method never reads `self.square_root`. So the class would return MSLE when asked for RMSLE. It isn't included in the JSON.\n\n```json\n[\n  {\n    \"where\": \"check_consistent_length(y_true, y_pred)\",\n    \"input\": \"mean_squared_log_error(pd.Series([1, 2, 3]), pd.DataFrame({'y': [1, 2, 3]}))\",\n    \"now\": \"The (3,) and (3, 1) arrays broadcast to a 3x3 difference matrix, so a perfect forecast returns a non-zero error. Mismatched column counts such as (3, 2) and (3, 1) are also broadcast silently.\",\n    \"should\": \"Return 0 for the (3,) and (3, 1) case, and raise ValueError when the number of outputs differs, for example by using _check_reg_targets.\",\n    \"why\": \"Only the number of rows is checked, so NumPy broadcasting silently produces a wrong score for ordinary Series and one-column DataFrame inputs.\"\n  },\n  {\n    \"where\": \"y_pred_np = np.maximum(y_pred_np, 0)\",\n    \"input\": \"mean_squared_log_error(np.array([0.0, 0.0]), np.array([-5.0, -100.0]))\",\n    \"now\": \"Returns 0.0, a perfect score, because negative values in y_pred (and likewise y_true) are clipped to 0.\",\n    \"should\": \"Raise ValueError for values outside the supported domain, or, if clipping is intended, document it and warn.\",\n    \"why\": \"The documentation does not mention clipping, and it can make a badly wrong forecast look perfect and mislead model selection.\"\n  }\n]\n```",
+ "cost": 0.135132,
+ "looked": [
+  "{'pattern': 'mean_squared_log_error|MeanSquaredLogError|squared_log', 'path': 'sktime', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py', 'offset': 2740, 'limit': 100}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_msle.py'}",
+  "{'pattern': 'def _get_kwarg|def mean_squared_error\\\\b|def _check_y|_check_reg_targets|check_consistent_length|^from|^import', 'path': 'sktime/performance_metrics/forecasting/_functions.py', 'output_mode': 'content', 'head_limit': 40}",
+  "{'pattern': 'mean_squared_log|squared_log|msle|MSLE|negative', 'path': 'sktime/performance_metrics', 'output_mode': 'content', 'glob': '**/tests/*.py', '-i': True}",
+  "{'pattern': 'def _evaluate\\\\b|def _evaluate\\\\(|self\\\\.func|func\\\\(|sample_weight|horizon_weight|def _get_weighted_df|def _handle_multioutput', 'path': 'sktime/performance_metrics/forecasting/_base.py', 'output_mode': 'content', '-A': 6}",
+  "{'pattern': 'def _check_reg_targets', 'path': 'sktime/utils', 'output_mode': 'content', '-A': 60}",
+  "{'file_path': 'SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_base.py', 'offset': 341, 'limit': 40}"
+ ]
+}

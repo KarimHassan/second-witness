@@ -1,0 +1,46 @@
+0 agree, 12 disagree (tests saved in SCRATCH/run/tool/gammapy-311ea29e/1.py)
+checked: SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/axes.py
+
+  test_from_table_returns_label_map_axis
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_labels
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_nbin
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_name_round_trip
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_label_indices
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_single_label
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_axis_index[0]
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_axis_index[1]
+    KeyError: "Keyword 'AXCOLS2' not found."
+
+  test_from_table_axis_index[2]
+    KeyError: "Keyword 'AXCOLS3' not found."
+
+  test_from_table_selects_requested_axis[0-dataset-labels0]
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_selects_requested_axis[1-model-labels1]
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+  test_from_table_does_not_modify_table
+    KeyError: "Keyword 'AXCOLS1' not found."
+
+The author thinks this is stated wrongly. Check it first:
+  - the summary says "Create time map axis from table", I would expect "label map axis", because the method belongs to LabelMapAxis.
+  - the return type is given as `TimeMapAxis` ("Time map axis"), I would expect `LabelMapAxis`, because this is a classmethod of LabelMapAxis.
+  - `table` is typed as `~astropy.table.Table` but described as "Bin table HDU", I would expect "table", because an astropy Table is not a FITS HDU.
+
+The author said this is not settled by what it was given:
+  - rows with repeated or unsorted labels could be kept as they are, deduplicated in first-seen order or sorted; which labels and order should the axis have?

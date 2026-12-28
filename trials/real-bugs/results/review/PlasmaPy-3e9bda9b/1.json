@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "self._validate = False",
+   "input": "d = Downloader(); d.get_file(\"my_local_only.txt\"); then corrupt the local copy of \"NIST_PSTAR_aluminum.txt\" and call d.get_file(\"NIST_PSTAR_aluminum.txt\")",
+   "now": "The first call sets _validate to False for the whole instance, so the corrupted file is returned without being checked or re-downloaded.",
+   "should": "Only the file missing from the repository should skip verification. Later repository files should still be verified and replaced if they differ.",
+   "why": "The documentation says validate=True verifies local files and skips only a file that is not in the data repository."
+  },
+  {
+   "where": "dl_url = urljoin(self._RAW_BASE_URL, filename)",
+   "input": "Downloader(validate=False).get_file(\"data.txt#v2\") (or \"data.txt?x\"), with data.txt in the repository and no such local file",
+   "now": "The part after # or ? is treated as a fragment or query, so data.txt is downloaded and saved under the requested name. Later calls return it as if it were that file.",
+   "should": "The filename should be percent-encoded (urllib.parse.quote), so a nonexistent name raises ValueError and a real name containing these characters fetches the correct file.",
+   "why": "These are accepted plain filenames, but they silently give the wrong contents."
+  },
+  {
+   "where": "except requests.ConnectionError:  # coverage: ignore",
+   "input": "get_file(\"data.txt\") with validate=True and data.txt already local, when the request to https://api.github.com/rate_limit exceeds the 10 s read timeout",
+   "now": "requests.ReadTimeout propagates out of get_file, because it is not a subclass of requests.ConnectionError.",
+   "should": "The API should be treated as unreachable and the local file returned without verification.",
+   "why": "The class documentation says files are not verified if the GitHub API cannot be reached, and _api_connection_established already handles ReadTimeout this way."
+  },
+  {
+   "where": "for item in info:",
+   "input": "\"old.txt\" was cached in RESOURCE_BLOB_SHA.json by an earlier listing, has since been removed from the repository, and the user's local old.txt differs from the cached hash; get_file(\"old.txt\")",
+   "now": "The listing refresh only adds or updates entries, so the stale repo_sha and download_url are used. The download returns 404 and raises ValueError.",
+   "should": "Entries absent from the new listing should have repo_sha and download_url cleared, so the local file is returned unverified.",
+   "why": "The documentation says files that are not in the data repository are not verified."
+  }
+ ],
+ "text": "I found four bugs in `Downloader.get_file`. I traced these through the code but did not run any of them.\n\n1. **One file that isn't in the repository turns off validation for the whole instance** (`downloader.py:526`). Every later `get_file` call on that `Downloader` returns local files unchecked, including stale or corrupted copies of files that are in the repository. The fallback should apply only to the file that needed it.\n\n2. **Unvalidated downloads can save the wrong file** (`downloader.py:485`). The filename goes into `urljoin` without URL encoding, so `#`, `?` and `%xx` are read as URL syntax. For example, `data.txt#v2` would fetch `data.txt` and save it as `data.txt#v2`. There is no hash check on this path to catch it.\n\n3. **A read timeout during the API check raises, even when the file is already local** (`downloader.py:187`). `requests.ReadTimeout` is not a subclass of `requests.ConnectionError`. The documentation says an unreachable API means the file is simply not verified.\n\n4. **Files removed from the repository are never dropped from the cached index** (`downloader.py:271`). The old `repo_sha` and `download_url` stay in `RESOURCE_BLOB_SHA.json`. A local file with that name that differs from the old hash triggers a download from the dead URL and raises `ValueError`, instead of being returned unverified.\n\n[{\"where\": \"self._validate = False\", \"input\": \"d = Downloader(); d.get_file(\\\"my_local_only.txt\\\"); then corrupt the local copy of \\\"NIST_PSTAR_aluminum.txt\\\" and call d.get_file(\\\"NIST_PSTAR_aluminum.txt\\\")\", \"now\": \"The first call sets _validate to False for the whole instance, so the corrupted file is returned without being checked or re-downloaded.\", \"should\": \"Only the file missing from the repository should skip verification. Later repository files should still be verified and replaced if they differ.\", \"why\": \"The documentation says validate=True verifies local files and skips only a file that is not in the data repository.\"}, {\"where\": \"dl_url = urljoin(self._RAW_BASE_URL, filename)\", \"input\": \"Downloader(validate=False).get_file(\\\"data.txt#v2\\\") (or \\\"data.txt?x\\\"), with data.txt in the repository and no such local file\", \"now\": \"The part after # or ? is treated as a fragment or query, so data.txt is downloaded and saved under the requested name. Later calls return it as if it were that file.\", \"should\": \"The filename should be percent-encoded (urllib.parse.quote), so a nonexistent name raises ValueError and a real name containing these characters fetches the correct file.\", \"why\": \"These are accepted plain filenames, but they silently give the wrong contents.\"}, {\"where\": \"except requests.ConnectionError:  # coverage: ignore\", \"input\": \"get_file(\\\"data.txt\\\") with validate=True and data.txt already local, when the request to https://api.github.com/rate_limit exceeds the 10 s read timeout\", \"now\": \"requests.ReadTimeout propagates out of get_file, because it is not a subclass of requests.ConnectionError.\", \"should\": \"The API should be treated as unreachable and the local file returned without verification.\", \"why\": \"The class documentation says files are not verified if the GitHub API cannot be reached, and _api_connection_established already handles ReadTimeout this way.\"}, {\"where\": \"for item in info:\", \"input\": \"\\\"old.txt\\\" was cached in RESOURCE_BLOB_SHA.json by an earlier listing, has since been removed from the repository, and the user's local old.txt differs from the cached hash; get_file(\\\"old.txt\\\")\", \"now\": \"The listing refresh only adds or updates entries, so the stale repo_sha and download_url are used. The download returns 404 and raises ValueError.\", \"should\": \"Entries absent from the new listing should have repo_sha and download_url cleared, so the local file is returned unverified.\", \"why\": \"The documentation says files that are not in the data repository are not verified.\"}]",
+ "cost": 0.1622884,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/src/plasmapy/utils/data/downloader.py'}",
+  "{'pattern': 'get_file|Downloader', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PlasmaPy__PlasmaPy/w/3e9bda9bb6-before/tests/utils/data/test_downloader.py'}",
+  "{'pattern': 'changelog/3479*'}"
+ ]
+}

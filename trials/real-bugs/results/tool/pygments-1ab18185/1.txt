@@ -1,0 +1,5 @@
+28 agree, 0 disagree (tests saved in SCRATCH/run/tool/pygments-1ab18185/1.py)
+checked: SCRATCH/repos/pygments__pygments/w/1ab1818555-before/pygments/lexers/textfmts.py
+
+The author said this is not settled by what it was given:
+  - a single text holding several HTTP messages (a "session"), should the content type reset and a new message be recognised after the first body, or is everything after the first blank line body?

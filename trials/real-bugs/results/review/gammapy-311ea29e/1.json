@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "labels = np.unique(column.data)",
+   "input": "ax = LabelMapAxis([\"b\", \"a\"], name=\"dataset\"); LabelMapAxis.from_table(MapAxes([ax]).to_table(format=\"gadf\") with meta AXCOLS1=\"DATASET\", format=\"gadf\"); or writing and reading a RegionNDMap with this axis",
+   "now": "Returns labels [\"a\", \"b\"], sorted alphabetically, while the map data keeps its original order.",
+   "should": "Return [\"b\", \"a\"], removing repeats but keeping the order of first appearance.",
+   "why": "Label order defines which data slice belongs to which label, so sorting silently assigns data to the wrong labels after a round trip."
+  },
+  {
+   "where": "if not np.issubdtype(column.dtype, np.str_):",
+   "input": "table = Table.read(\"map.fits\", hdu=\"BANDS\") for a file with a label axis, then LabelMapAxis.from_table(table, format=\"gadf\")",
+   "now": "The column has a bytes dtype ('S'), so it raises TypeError: Not a valid dtype for label axis.",
+   "should": "Decode the byte strings and return the label axis.",
+   "why": "Bytes columns are what Astropy normally gives for FITS strings read from a file path, and they are valid labels."
+  }
+ ],
+ "text": "I found two bugs in `LabelMapAxis.from_table` (`gammapy/maps/axes.py:3388`). I only read the code and did not run it.\n\n1. **Label order is lost (most important).** `np.unique` sorts the labels, but the constructor keeps them in the order given, and `to_table` writes them in that order. After a write and read, an axis such as `[\"dataset-2\", \"dataset-1\"]` comes back reversed. The map data is not reordered to match, so values end up under the wrong label with no error. Ordinary names like `run-1, run-2, run-10` are affected too. The existing round-trip test uses labels that are already sorted, so it would not catch this.\n\n2. **Byte-string columns are rejected.** The dtype check accepts only unicode (`np.str_`) columns. As I understand Astropy, `Table.read` on a FITS file path returns string columns as bytes by default, so a valid label column raises `TypeError`. This rests on Astropy's behaviour, which I did not check in its source here.\n\nThe fix is to decode byte columns before the check, then keep the first occurrence of each label: `_, index = np.unique(data, return_index=True)` followed by `labels = data[np.sort(index)]`.\n\n[{\"where\": \"labels = np.unique(column.data)\", \"input\": \"ax = LabelMapAxis([\\\"b\\\", \\\"a\\\"], name=\\\"dataset\\\"); LabelMapAxis.from_table(MapAxes([ax]).to_table(format=\\\"gadf\\\") with meta AXCOLS1=\\\"DATASET\\\", format=\\\"gadf\\\"); or writing and reading a RegionNDMap with this axis\", \"now\": \"Returns labels [\\\"a\\\", \\\"b\\\"], sorted alphabetically, while the map data keeps its original order.\", \"should\": \"Return [\\\"b\\\", \\\"a\\\"], removing repeats but keeping the order of first appearance.\", \"why\": \"Label order defines which data slice belongs to which label, so sorting silently assigns data to the wrong labels after a round trip.\"}, {\"where\": \"if not np.issubdtype(column.dtype, np.str_):\", \"input\": \"table = Table.read(\\\"map.fits\\\", hdu=\\\"BANDS\\\") for a file with a label axis, then LabelMapAxis.from_table(table, format=\\\"gadf\\\")\", \"now\": \"The column has a bytes dtype ('S'), so it raises TypeError: Not a valid dtype for label axis.\", \"should\": \"Decode the byte strings and return the label axis.\", \"why\": \"Bytes columns are what Astropy normally gives for FITS strings read from a file path, and they are valid labels.\"}]",
+ "cost": 0.1660087,
+ "looked": [
+  "{'pattern': 'class LabelMapAxis|def from_table\\\\b|def from_table_hdu|def to_table\\\\b|LabelMapAxis', 'path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/axes.py', 'offset': 3155, 'limit': 430}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/axes.py', 'offset': 1980, 'limit': 170}",
+  "{'pattern': 'MapAxes\\\\.from_table|MapAxes\\\\.from_table_hdu|from_table_hdu\\\\(|convert_bytestring|character_as_bytes|LabelMapAxis\\\\.from_table', 'path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy', 'output_mode': 'content'}",
+  "{'pattern': 'LabelMapAxis|label_axis|label-|AXCOLS', 'path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps', 'glob': '**/test_*.py', 'output_mode': 'content', '-A': 8}",
+  "{'pattern': '**/astropy/io/fits/connect.py', 'path': '/'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/axes.py', 'offset': 2149, 'limit': 50}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/axes.py', 'offset': 1425, 'limit': 50}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/311ea29e0e-before/gammapy/maps/region/tests/test_ndmap.py', 'offset': 134, 'limit': 25}"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "found": [
+  {
+   "where": "Anew[i + rows] = Bki",
+   "input": "A = SDM({0: {0: ZZ(1)}}, (1, 1), ZZ); B = SDM({0: {0: ZZ(5)}}, (1, 1), ZZ); C = A.vstack(B); C.setitem(1, 0, ZZ(99))",
+   "now": "B becomes {0: {0: 99}} because C's row 1 is the same dict object as B's row 0. With C = A.vstack(A), the same write changes A. Setting the value to ZZ(0) instead leaves B as {0: {}}.",
+   "should": "The stacked matrix should own its row dicts (Bki.copy()), so changing it leaves all inputs unchanged.",
+   "why": "setitem mutates row dicts in place, so the aliasing silently corrupts inputs and can break the rule that SDM stores no empty rows. A's rows are copied, but the other operands' rows are not."
+  }
+ ],
+ "text": "I found one bug in `SDM.vstack`: the result shares row dictionaries with the matrices stacked below `A`. I found this by reading the code; I didn't run it.\n\n**Rows from `B` are aliased, not copied** (`sympy/polys/matrices/sdm.py:1424`)\n\n- **Cause:** `A`'s rows are copied by `A.copy()`, but each row of every `Bk` is inserted into the result as the same dict object.\n- **Effect:** `SDM.setitem` changes row dicts in place, so writing to the stacked matrix also changes the input. With `A.vstack(A)`, the lower block is `A`'s own rows, so `A` changes too.\n- **Broken invariant:** setting a shared row's last nonzero entry to zero removes the row from the result. The input is left holding an empty `{}` row, which `SDM` normally never stores.\n- **Comparison:** `hstack` doesn't share rows with its inputs.\n- **Fix:** `Anew[i + rows] = Bki.copy()`.\n\n`DomainMatrix.vstack` converts to dense format first, so this affects code that calls `SDM.vstack` directly.\n\n[\n  {\n    \"where\": \"Anew[i + rows] = Bki\",\n    \"input\": \"A = SDM({0: {0: ZZ(1)}}, (1, 1), ZZ); B = SDM({0: {0: ZZ(5)}}, (1, 1), ZZ); C = A.vstack(B); C.setitem(1, 0, ZZ(99))\",\n    \"now\": \"B becomes {0: {0: 99}} because C's row 1 is the same dict object as B's row 0. With C = A.vstack(A), the same write changes A. Setting the value to ZZ(0) instead leaves B as {0: {}}.\",\n    \"should\": \"The stacked matrix should own its row dicts (Bki.copy()), so changing it leaves all inputs unchanged.\",\n    \"why\": \"setitem mutates row dicts in place, so the aliasing silently corrupts inputs and can break the rule that SDM stores no empty rows. A's rows are copied, but the other operands' rows are not.\"\n  }\n]",
+ "cost": 0.0737797,
+ "looked": [
+  "{'pattern': 'def vstack|def hstack|\\\\.vstack\\\\(|vstack\\\\(', 'path': 'sympy/polys/matrices', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/sdm.py', 'offset': 1280, 'limit': 170}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/ddm.py', 'offset': 760, 'limit': 80}",
+  "{'pattern': 'class SDM|def __init__|def copy\\\\b|def new\\\\b', 'path': 'sympy/polys/matrices/sdm.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'def setitem|def extract_slice|def extract\\\\b|def extract\\\\(', 'path': 'sympy/polys/matrices/sdm.py', 'output_mode': 'content', '-A': 45}",
+  "{'file_path': 'SCRATCH/repos/sympy__sympy/w/870cf02760-before/sympy/polys/matrices/domainmatrix.py', 'offset': 1370, 'limit': 45}"
+ ]
+}

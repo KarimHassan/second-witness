@@ -1,0 +1,35 @@
+{
+ "found": [
+  {
+   "where": "mask_safe_edisp = self.mask_safe.interp_to_geom(geom_same_axes, fill_value=None)",
+   "input": "A WCS MapDataset whose edisp geom extends beyond the counts geom (or has pixel centres outside the outermost counts pixel centres), with mask_safe True at the next-to-edge pixel and False at the edge pixel along lon; then read dataset.mask_safe_edisp or stack the dataset. The migra branch (interp_to_geom of mask_safe_image with fill_value=None) behaves the same way.",
+   "now": "The mask is linearly extrapolated to negative values (e.g. 0 + d*(0 - 1)), and astype(bool) turns them into True, so IRF pixels beyond an unsafe edge are flagged safe.",
+   "should": "IRF pixels outside the mask geometry should take the nearest mask value (False here), or the extrapolated values should be thresholded with > 0 rather than cast to bool.",
+   "why": "Unsafe regions or energies then get non-zero weight in edisp stacking, resampling and downsampling, which biases the combined energy dispersion."
+  },
+  {
+   "where": "return self.mask_safe",
+   "input": "Two SpectrumDatasets (region geom) created with a migra_axis, so edisp is an EDispMap, with e.g. 4 reco-energy bins and a different number of migra bins; then dataset1.stack(dataset2) or dataset.to_masked().",
+   "now": "The weights have shape (n_energy_reco, 1, 1) and are multiplied with EDispMap data of shape (n_energy_true, n_migra, 1, 1), which raises a broadcasting ValueError. The target's edisp data has already been multiplied by its exposure in place.",
+   "should": "For an EDispMap, return mask_safe_image (any safe reco bin) broadcast to the squashed edisp geom, as the WCS migra branch does.",
+   "why": "The region shortcut assumes a reco-energy kernel map, so valid region datasets with an EDispMap cannot be stacked."
+  }
+ ],
+ "text": "I found two bugs in `MapDataset.mask_safe_edisp`. I found them by reading the code and did not run anything.\n\n1. **Spatial extrapolation can mark unsafe IRF pixels as safe** (`gammapy/datasets/map.py:1081`, and the same pattern at `gammapy/datasets/map.py:1073`).\n   - With `fill_value=None`, the boolean mask is interpolated linearly and extrapolated without clipping. The result is then cast with `astype(bool)`, so any non-zero value becomes `True`, including negative ones.\n   - If the mask goes from `True` to `False` towards an edge, an IRF pixel beyond that edge gets a negative value and is marked safe.\n   - This affects the weights used when stacking, and when resampling or downsampling the kernel in reco energy.\n\n2. **Region datasets with an `EDispMap` (migra axis) get weights of the wrong shape** (`gammapy/datasets/map.py:1067`).\n   - The early return hands back `mask_safe` with its reco-energy axis, but an `EDispMap` has `migra` and `energy_true` axes.\n   - Stacking then fails to broadcast. `IRFMap.stack` has already multiplied the IRF data by the exposure in place at that point, so the target is also left corrupted.\n\n```json\n[\n  {\n    \"where\": \"mask_safe_edisp = self.mask_safe.interp_to_geom(geom_same_axes, fill_value=None)\",\n    \"input\": \"A WCS MapDataset whose edisp geom extends beyond the counts geom (or has pixel centres outside the outermost counts pixel centres), with mask_safe True at the next-to-edge pixel and False at the edge pixel along lon; then read dataset.mask_safe_edisp or stack the dataset. The migra branch (interp_to_geom of mask_safe_image with fill_value=None) behaves the same way.\",\n    \"now\": \"The mask is linearly extrapolated to negative values (e.g. 0 + d*(0 - 1)), and astype(bool) turns them into True, so IRF pixels beyond an unsafe edge are flagged safe.\",\n    \"should\": \"IRF pixels outside the mask geometry should take the nearest mask value (False here), or the extrapolated values should be thresholded with > 0 rather than cast to bool.\",\n    \"why\": \"Unsafe regions or energies then get non-zero weight in edisp stacking, resampling and downsampling, which biases the combined energy dispersion.\"\n  },\n  {\n    \"where\": \"return self.mask_safe\",\n    \"input\": \"Two SpectrumDatasets (region geom) created with a migra_axis, so edisp is an EDispMap, with e.g. 4 reco-energy bins and a different number of migra bins; then dataset1.stack(dataset2) or dataset.to_masked().\",\n    \"now\": \"The weights have shape (n_energy_reco, 1, 1) and are multiplied with EDispMap data of shape (n_energy_true, n_migra, 1, 1), which raises a broadcasting ValueError. The target's edisp data has already been multiplied by its exposure in place.\",\n    \"should\": \"For an EDispMap, return mask_safe_image (any safe reco bin) broadcast to the squashed edisp geom, as the WCS migra branch does.\",\n    \"why\": \"The region shortcut assumes a reco-energy kernel map, so valid region datasets with an EDispMap cannot be stacked.\"\n  }\n]\n```",
+ "cost": 0.22726620000000003,
+ "looked": [
+  "{'pattern': 'mask_safe_edisp|def mask_safe_image|def mask_safe_psf|def _geom\\\\b|def _geoms|mask_fit_edisp', 'path': 'gammapy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/datasets/map.py', 'offset': 690, 'limit': 500}",
+  "{'pattern': 'def interp_to_geom|def to_cube|def interp_by_coord|def reduce_over_axes|def is_region|def squash', 'path': 'gammapy/maps', 'output_mode': 'content'}",
+  "{'pattern': 'mask_safe_edisp|def stack\\\\b|class EDispKernelMap|class EDispMap', 'path': 'gammapy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/datasets/map.py', 'offset': 2140, 'limit': 290}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/maps/core.py', 'offset': 990, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/irf/core.py', 'offset': 720, 'limit': 300}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/maps/geom.py', 'offset': 380, 'limit': 70}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/irf/edisp/map.py'}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/maps/wcs/ndmap.py', 'offset': 120, 'limit': 120}",
+  "{'pattern': 'class ScaledRegularGridInterpolator', 'path': 'gammapy/utils/interpolation.py', 'output_mode': 'content', '-A': 140}",
+  "{'file_path': 'SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/maps/region/ndmap.py', 'offset': 710, 'limit': 50}",
+  "{'pattern': 'mask_safe_edisp|mask_safe_image|edisp.*stack', 'path': 'gammapy/datasets/tests', 'output_mode': 'content', '-B': 5, '-A': 5}"
+ ]
+}

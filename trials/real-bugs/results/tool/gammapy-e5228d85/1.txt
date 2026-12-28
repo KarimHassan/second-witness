@@ -1,0 +1,9 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/gammapy-e5228d85/1.py)
+checked: SCRATCH/repos/gammapy__gammapy/w/e5228d8581-before/gammapy/datasets/map.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the class example prints "Predicted counts 91507.69" but "Predicted background counts 91507.70", I would expect them to be equal because the dataset has no models.
+
+The author said this is not settled by what it was given:
+  - if mask_safe differs between reconstructed energy bins, should the edisp mask keep that energy dependence or combine the bins, and if it combines them, with "any" or "all"?
+  - if one coarse edisp pixel covers both safe and unsafe counts pixels, should it be marked safe or unsafe?

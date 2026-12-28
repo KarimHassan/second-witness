@@ -1,0 +1,6 @@
+5 agree, 0 disagree (tests saved in SCRATCH/run/tool/nbconvert-6153a9b2/2.py)
+checked: SCRATCH/repos/jupyter__nbconvert/w/6153a9b20c-before/nbconvert/exporters/script.py
+
+The author said this is not settled by what it was given:
+  - treatment of markdown and raw cells: should they appear in the script as comments or verbatim text, or be omitted?
+  - language selection: which notebook metadata decides the script's language and file extension, and what is the default when it is absent?

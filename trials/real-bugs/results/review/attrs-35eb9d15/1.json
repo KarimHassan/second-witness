@@ -1,0 +1,49 @@
+{
+ "found": [
+  {
+   "where": "rv[a.name] = cf(items)",
+   "input": "N = namedtuple('N', 'x y', defaults=[0]); asdict(C(N(1, 2)), retain_collection_types=True)  (same with a one-field namedtuple)",
+   "now": "Returns N(x=[1, 2], y=0) with no error; a one-field W(1) becomes W(x=[1]).",
+   "should": "Return N(1, 2), or W(1).",
+   "why": "cf(items) succeeds by binding the whole list to the first field, so the cf(*items) fallback never runs and data is silently corrupted."
+  },
+  {
+   "where": "rv = cf(",
+   "input": "P = namedtuple('P', 'x y'); asdict(C([P(1, 2)]), retain_collection_types=True)",
+   "now": "Raises TypeError for the missing argument y. Namedtuples with one field or with defaults are silently corrupted instead.",
+   "should": "Return {'a': [P(1, 2)]}.",
+   "why": "The namedtuple handling exists only for direct attribute values, not for values nested in lists, tuples or dicts."
+  },
+  {
+   "where": "rv = asdict(",
+   "input": "K is a frozen attrs class: asdict(C({K(1): 2})), or asdict(C({K(1)}), retain_collection_types=True)",
+   "now": "Raises TypeError (unhashable type: 'dict'), because the key or set member is converted to a dict and then hashed.",
+   "should": "Return a result without crashing, for example by keeping hashable keys or members in a hashable form, or by falling back to a list for sets.",
+   "why": "Frozen attrs instances are valid dict keys and set members, yet recursing into them makes asdict fail."
+  },
+  {
+   "where": "is_key=False,",
+   "input": "asdict(C({((1, 2), 3): 'v'}))",
+   "now": "The inner tuple of the key becomes a list, so building the dict raises TypeError (unhashable type: 'list').",
+   "should": "Return {'a': {((1, 2), 3): 'v'}}.",
+   "why": "Elements of a collection that is a key are also part of the key, so is_key must be passed down; the changelog says collection keys are serialized as tuples."
+  },
+  {
+   "where": "elif issubclass(val_type, (tuple, list, set, frozenset)):",
+   "input": "asdict(C({'k': {1, 2}}), value_serializer=lambda i, f, v: sorted(v) if isinstance(v, set) else v, retain_collection_types=True)",
+   "now": "The hook is never called with the nested set, so the result still contains {1, 2}. Nested lists, dicts and attrs instances are skipped the same way.",
+   "should": "Call the hook on each dict key and value, including containers and attrs instances, before recursing, giving {'a': {'k': [1, 2]}}.",
+   "why": "The docstring says the hook is called for every attribute or dict key/value, but _asdict_anything calls it only for leaf values."
+  }
+ ],
+ "text": "I found four bugs. I traced them by reading the code and did not run any of the examples.\n\n1. **Namedtuples with one field, or with defaults, are silently corrupted** when `retain_collection_types=True`. This is also the default for `attrs.asdict`. The whole item list becomes the first field. The `cf(*items)` fallback only runs when `cf(items)` raises `TypeError`, and here it doesn't raise.\n2. **Namedtuples nested in a list, dict or tuple fail.** `_asdict_anything` has no namedtuple fallback at all. Multi-field namedtuples raise `TypeError`, and the ones in bug 1 are corrupted.\n3. **Hashable attrs instances used as dict keys or set members raise `TypeError`.** They are turned into unhashable dicts. Keys fail with either setting, and sets fail when collection types are retained.\n4. **Nested tuple keys raise `TypeError`** with the default `retain_collection_types=False`. The outer key becomes a tuple, but the inner ones become lists.\n5. **`value_serializer` is skipped for some nested values.** Lists, sets, dicts and attrs instances inside a collection never reach the hook, although the docstring says every dict key and value does.\n\nThat makes five entries, not four: the two namedtuple problems are separate code paths and need separate fixes.\n\n```json\n[\n{\"where\": \"rv[a.name] = cf(items)\", \"input\": \"N = namedtuple('N', 'x y', defaults=[0]); asdict(C(N(1, 2)), retain_collection_types=True)  (same with a one-field namedtuple)\", \"now\": \"Returns N(x=[1, 2], y=0) with no error; a one-field W(1) becomes W(x=[1]).\", \"should\": \"Return N(1, 2), or W(1).\", \"why\": \"cf(items) succeeds by binding the whole list to the first field, so the cf(*items) fallback never runs and data is silently corrupted.\"},\n{\"where\": \"rv = cf(\", \"input\": \"P = namedtuple('P', 'x y'); asdict(C([P(1, 2)]), retain_collection_types=True)\", \"now\": \"Raises TypeError for the missing argument y. Namedtuples with one field or with defaults are silently corrupted instead.\", \"should\": \"Return {'a': [P(1, 2)]}.\", \"why\": \"The namedtuple handling exists only for direct attribute values, not for values nested in lists, tuples or dicts.\"},\n{\"where\": \"rv = asdict(\", \"input\": \"K is a frozen attrs class: asdict(C({K(1): 2})), or asdict(C({K(1)}), retain_collection_types=True)\", \"now\": \"Raises TypeError (unhashable type: 'dict'), because the key or set member is converted to a dict and then hashed.\", \"should\": \"Return a result without crashing, for example by keeping hashable keys or members in a hashable form, or by falling back to a list for sets.\", \"why\": \"Frozen attrs instances are valid dict keys and set members, yet recursing into them makes asdict fail.\"},\n{\"where\": \"is_key=False,\", \"input\": \"asdict(C({((1, 2), 3): 'v'}))\", \"now\": \"The inner tuple of the key becomes a list, so building the dict raises TypeError (unhashable type: 'list').\", \"should\": \"Return {'a': {((1, 2), 3): 'v'}}.\", \"why\": \"Elements of a collection that is a key are also part of the key, so is_key must be passed down; the changelog says collection keys are serialized as tuples.\"},\n{\"where\": \"elif issubclass(val_type, (tuple, list, set, frozenset)):\", \"input\": \"asdict(C({'k': {1, 2}}), value_serializer=lambda i, f, v: sorted(v) if isinstance(v, set) else v, retain_collection_types=True)\", \"now\": \"The hook is never called with the nested set, so the result still contains {1, 2}. Nested lists, dicts and attrs instances are skipped the same way.\", \"should\": \"Call the hook on each dict key and value, including containers and attrs instances, before recursing, giving {'a': {'k': [1, 2]}}.\", \"why\": \"The docstring says the hook is called for every attribute or dict key/value, but _asdict_anything calls it only for leaf values.\"}\n]\n```",
+ "cost": 0.11705359999999998,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/src/attr/_funcs.py'}",
+  "{'pattern': 'asdict|value_serializer|retain_collection_types|dict_factory', 'glob': '*.{py,pyi,md,rst}', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/docs/extending.md', 'offset': 270, 'limit': 90}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/tests/test_hooks.py', 'offset': 370, 'limit': 95}",
+  "{'pattern': 'def get_generic_base', 'path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/src/attr/_compat.py', 'output_mode': 'content', '-A': 12}",
+  "{'file_path': 'SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/CHANGELOG.md', 'offset': 425, 'limit': 15}"
+ ]
+}

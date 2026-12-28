@@ -1,0 +1,54 @@
+{
+ "found": [
+  {
+   "where": "return df.reindex(expected_timestamps)",
+   "input": "df indexed at 00:00, 01:00:05, 02:00 (or complete 30-minute data), called with frequency=\"1h\"",
+   "now": "Rows not exactly on the generated grid are silently discarded. In the jitter case the 01:00:05 value vanishes and 01:00 appears as NaN. With frequency=\"MS\" on mid-month data, every value is lost.",
+   "should": "Keep all existing rows within the requested range (for example, reindex on the union of the existing index and the expected timestamps), or raise or warn that some rows don't conform to the frequency.",
+   "why": "The function is documented to fill missing timestamps and to leave the DataFrame unmodified when none are missing, not to delete observations."
+  },
+  {
+   "where": "return df.reindex(expected_timestamps)",
+   "input": "A complete hourly df with df.index.name = \"timestamp\", called with frequency=\"1h\"",
+   "now": "The result's index name is None, because the unnamed date_range index replaces the original.",
+   "should": "The index name stays \"timestamp\".",
+   "why": "This breaks later code such as reset_index()[\"timestamp\"] or joins by level name, and contradicts the promise to return complete data unmodified."
+  },
+  {
+   "where": "return df.reindex(expected_timestamps)",
+   "input": "An index of [00:00, 01:00, 01:00, 02:00] with frequency=\"1h\"",
+   "now": "Raises ValueError: cannot reindex on an axis with duplicate labels.",
+   "should": "Return the frame unchanged, since no timestamps are missing. When there are gaps, fill them and keep the duplicates, or raise a clear error that documents unique timestamps as a requirement.",
+   "why": "Repeated timestamps are common in time series data, and the docstring states no uniqueness requirement."
+  },
+  {
+   "where": "first_time_stamp = df.index.min()",
+   "input": "A df with a default RangeIndex and the times in a column: pd.DataFrame({\"time\": times, \"v\": [1, 2, 3]}).fill_missing_timestamps(\"1h\")",
+   "now": "The integers 0 and 2 are treated as nanoseconds after 1970, so the result is a single all-NaN row dated 1970-01-01. All the data is gone and no error is raised.",
+   "should": "Raise a TypeError saying that df must have a DatetimeIndex.",
+   "why": "An easy caller mistake turns into silently destroyed data."
+  },
+  {
+   "where": "expected_timestamps = pd.date_range(",
+   "input": "A UTC-aware index, with both first_time_stamp and last_time_stamp given as naive pd.Timestamp values",
+   "now": "A naive date_range is built that matches none of the aware labels, so the result is entirely NaN. If only one naive bound is given, date_range raises a TypeError instead.",
+   "should": "Localize naive bounds to the index's timezone, or raise a clear error.",
+   "why": "Passing plain timestamps as bounds is natural, and the current result silently loses every value."
+  },
+  {
+   "where": "first_time_stamp = df.index.min()",
+   "input": "An empty DataFrame with an empty DatetimeIndex (e.g. the result of a filter), called with frequency=\"1h\" and no bounds",
+   "now": "min() and max() are NaT, so date_range raises ValueError.",
+   "should": "Return the empty DataFrame.",
+   "why": "There are no timestamps to fill, and pipelines that process filtered chunks would crash."
+  }
+ ],
+ "text": "I found six bugs in `fill_missing_timestamps` (`janitor/timeseries.py`). I found them by reading the code, its docstring and its tests; I didn't run anything, so the behaviour described relies on my knowledge of pandas.\n\n1. **Rows that don't fit the grid are silently lost.** `reindex` keeps only the rows whose timestamps exactly match a generated one. This is the most serious problem, because real data with timestamp jitter loses values without any warning.\n2. **The index name is dropped**, even when nothing was missing.\n3. **Duplicate timestamps raise an unclear pandas error**, even when there are no gaps.\n4. **A non-datetime index gives meaningless output** instead of an error. A common case is leaving the timestamps in a column.\n5. **Naive bounds on a timezone-aware index** can return all-NaN rows.\n6. **An empty frame raises** when no bounds are given.\n\nThe existing tests don't exercise any of these cases.\n\n```json\n[\n  {\n    \"where\": \"return df.reindex(expected_timestamps)\",\n    \"input\": \"df indexed at 00:00, 01:00:05, 02:00 (or complete 30-minute data), called with frequency=\\\"1h\\\"\",\n    \"now\": \"Rows not exactly on the generated grid are silently discarded. In the jitter case the 01:00:05 value vanishes and 01:00 appears as NaN. With frequency=\\\"MS\\\" on mid-month data, every value is lost.\",\n    \"should\": \"Keep all existing rows within the requested range (for example, reindex on the union of the existing index and the expected timestamps), or raise or warn that some rows don't conform to the frequency.\",\n    \"why\": \"The function is documented to fill missing timestamps and to leave the DataFrame unmodified when none are missing, not to delete observations.\"\n  },\n  {\n    \"where\": \"return df.reindex(expected_timestamps)\",\n    \"input\": \"A complete hourly df with df.index.name = \\\"timestamp\\\", called with frequency=\\\"1h\\\"\",\n    \"now\": \"The result's index name is None, because the unnamed date_range index replaces the original.\",\n    \"should\": \"The index name stays \\\"timestamp\\\".\",\n    \"why\": \"This breaks later code such as reset_index()[\\\"timestamp\\\"] or joins by level name, and contradicts the promise to return complete data unmodified.\"\n  },\n  {\n    \"where\": \"return df.reindex(expected_timestamps)\",\n    \"input\": \"An index of [00:00, 01:00, 01:00, 02:00] with frequency=\\\"1h\\\"\",\n    \"now\": \"Raises ValueError: cannot reindex on an axis with duplicate labels.\",\n    \"should\": \"Return the frame unchanged, since no timestamps are missing. When there are gaps, fill them and keep the duplicates, or raise a clear error that documents unique timestamps as a requirement.\",\n    \"why\": \"Repeated timestamps are common in time series data, and the docstring states no uniqueness requirement.\"\n  },\n  {\n    \"where\": \"first_time_stamp = df.index.min()\",\n    \"input\": \"A df with a default RangeIndex and the times in a column: pd.DataFrame({\\\"time\\\": times, \\\"v\\\": [1, 2, 3]}).fill_missing_timestamps(\\\"1h\\\")\",\n    \"now\": \"The integers 0 and 2 are treated as nanoseconds after 1970, so the result is a single all-NaN row dated 1970-01-01. All the data is gone and no error is raised.\",\n    \"should\": \"Raise a TypeError saying that df must have a DatetimeIndex.\",\n    \"why\": \"An easy caller mistake turns into silently destroyed data.\"\n  },\n  {\n    \"where\": \"expected_timestamps = pd.date_range(\",\n    \"input\": \"A UTC-aware index, with both first_time_stamp and last_time_stamp given as naive pd.Timestamp values\",\n    \"now\": \"A naive date_range is built that matches none of the aware labels, so the result is entirely NaN. If only one naive bound is given, date_range raises a TypeError instead.\",\n    \"should\": \"Localize naive bounds to the index's timezone, or raise a clear error.\",\n    \"why\": \"Passing plain timestamps as bounds is natural, and the current result silently loses every value.\"\n  },\n  {\n    \"where\": \"first_time_stamp = df.index.min()\",\n    \"input\": \"An empty DataFrame with an empty DatetimeIndex (e.g. the result of a filter), called with frequency=\\\"1h\\\" and no bounds\",\n    \"now\": \"min() and max() are NaT, so date_range raises ValueError.\",\n    \"should\": \"Return the empty DataFrame.\",\n    \"why\": \"There are no timestamps to fill, and pipelines that process filtered chunks would crash.\"\n  }\n]\n```",
+ "cost": 0.0707632,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/janitor/timeseries.py'}",
+  "{'pattern': 'fill_missing_timestamps|def check\\\\b|def check\\\\(', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/janitor/utils.py', 'limit': 60}",
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/tests/timeseries/test_fill_missing_timestamps.py'}"
+ ]
+}

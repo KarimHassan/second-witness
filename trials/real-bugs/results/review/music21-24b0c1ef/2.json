@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "if (self.activeInstrument.transposition is None\n        and self.firstMeasureParsed is False):",
+   "input": "A part with instrument-name 'Clarinet', midi-program 72, and <transpose><diatonic>-2</diatonic><chromatic>-3</chromatic></transpose> in measure 1, with a key signature there; then call toSoundingPitch().",
+   "now": "The Clarinet already has M-2, so a copy with m-3 is inserted at offset 0 beside it. getInstrument() returns the M-2 one, and toSoundingPitch() transposes the offset-0 key signature (and any grace notes) by both intervals.",
+   "should": "Before any measure has been parsed, the method should set the file's transposition on the existing instrument, leaving one Clarinet with m-3.",
+   "why": "Nothing has used the default transposition yet, so the file's value should replace it, not create a second simultaneous instrument."
+  },
+  {
+   "where": "self.stream.coreInsert(self.lastMeasureOffset, newInst)",
+   "input": "A measure with two half notes, then <attributes><transpose>...</transpose></attributes> with a new interval, then two more beats of notes.",
+   "now": "The new instrument is placed at the start of the measure, so the notes before the change are also treated as using the new transposition and get wrong sounding pitches.",
+   "should": "The new instrument should be inserted at the measure offset plus the position of the <attributes> tag within the measure.",
+   "why": "MusicXML attributes take effect where they appear, including mid-measure or just before the barline."
+  }
+ ],
+ "text": "I found two bugs. I traced both by reading the code; I couldn't run anything here.\n\n**1. A first-measure transposition that differs from the instrument's default leaves two instruments at offset 0.**\n\nThe \"reuse the existing instrument\" branch at `music21/musicxml/xmlToM21.py:2081` requires `transposition is None`. Many instrument classes come with a default, such as Clarinet (M-2) or Horn (P-5). If measure 1 declares something else, such as a clarinet in A, the method copies the instrument and inserts the copy at offset 0 next to the original.\n\n- `getInstrument()` then returns the first one, which has the wrong transposition.\n- `toSoundingPitch()` gives the first instrument zero length. The zero-length offset search still picks up zero-length items at offset 0, so key signatures and grace notes there are transposed twice.\n\n**2. A transposition change partway through a measure is applied from the start of that measure.**\n\nThe new instrument goes in at `self.lastMeasureOffset` (line 2096), which is the barline. Notes before the `<transpose>` in that measure are then converted with the new interval. This includes a change written at the end of a measure to take effect in the next one. Fixing this also means `MeasureParser` has to pass along the change's offset within the measure.\n\n```json\n[\n  {\n    \"where\": \"if (self.activeInstrument.transposition is None\\n        and self.firstMeasureParsed is False):\",\n    \"input\": \"A part with instrument-name 'Clarinet', midi-program 72, and <transpose><diatonic>-2</diatonic><chromatic>-3</chromatic></transpose> in measure 1, with a key signature there; then call toSoundingPitch().\",\n    \"now\": \"The Clarinet already has M-2, so a copy with m-3 is inserted at offset 0 beside it. getInstrument() returns the M-2 one, and toSoundingPitch() transposes the offset-0 key signature (and any grace notes) by both intervals.\",\n    \"should\": \"Before any measure has been parsed, the method should set the file's transposition on the existing instrument, leaving one Clarinet with m-3.\",\n    \"why\": \"Nothing has used the default transposition yet, so the file's value should replace it, not create a second simultaneous instrument.\"\n  },\n  {\n    \"where\": \"self.stream.coreInsert(self.lastMeasureOffset, newInst)\",\n    \"input\": \"A measure with two half notes, then <attributes><transpose>...</transpose></attributes> with a new interval, then two more beats of notes.\",\n    \"now\": \"The new instrument is placed at the start of the measure, so the notes before the change are also treated as using the new transposition and get wrong sounding pitches.\",\n    \"should\": \"The new instrument should be inserted at the measure offset plus the position of the <attributes> tag within the measure.\",\n    \"why\": \"MusicXML attributes take effect where they appear, including mid-measure or just before the barline.\"\n  }\n]\n```",
+ "cost": 0.2578445,
+ "looked": [
+  "{'pattern': 'updateTransposition|atSoundingPitch|def xmlTransposeToInterval|def xmlStaves|transpositionChanged|staffTransposition', 'path': 'music21/musicxml/xmlToM21.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/musicxml/xmlToM21.py', 'offset': 1440, 'limit': 720}",
+  "{'pattern': 'transposition|def xmlTransposeToInterval|def handleTranspose|activeAttributes', 'path': 'music21/musicxml/xmlToM21.py', 'output_mode': 'content'}",
+  "{'pattern': 'def toSoundingPitch|def toWrittenPitch|def _transposeByInstrument|atSoundingPitch', 'path': 'music21/stream/base.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/musicxml/xmlToM21.py', 'offset': 5830, 'limit': 100}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/stream/base.py', 'offset': 5300, 'limit': 310}",
+  "{'pattern': 'transposition', 'path': 'music21/instrument.py', 'output_mode': 'content'}",
+  "{'pattern': 'transpos|updateTransposition', 'path': 'music21/musicxml/test_xmlToM21.py', 'output_mode': 'content'}",
+  "{'pattern': 'def __eq__|def __hash__|class Interval\\\\b|class Interval\\\\(|class IntervalBase', 'path': 'music21/interval.py', 'output_mode': 'content', '-A': 12}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/musicxml/xmlToM21.py', 'offset': 5928, 'limit': 40}",
+  "{'pattern': \"transposition|self\\\\.staves|def parseAttributesTag|def __init__\\\\(self,\\\\s*$|'attributes'|insertCoreAndRef|def updateTransposition|offsetMeasureNote\", 'path': 'music21/musicxml/m21ToXml.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/musicxml/test_xmlToM21.py', 'offset': 500, 'limit': 100}",
+  "{'pattern': 'class OffsetFilter', 'path': 'music21/stream/filters.py', 'output_mode': 'content', '-A': 200}",
+  "{'pattern': 'def extendDuration\\\\b|def extendDurationAndGetBoundaries|def extendDuration\\\\(', 'path': 'music21/stream/base.py', 'output_mode': 'content', '-A': 75}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/instrument.py', 'offset': 965, 'limit': 205}",
+  "{'pattern': 'def adjustTimeAttributesFromMeasure', 'path': 'music21/musicxml/xmlToM21.py', 'output_mode': 'content', '-A': 70}",
+  "{'pattern': 'def getInstrument\\\\(', 'path': 'music21/stream/base.py', 'output_mode': 'content', '-A': 75}",
+  "{'pattern': 'def __eq__', 'path': 'music21/instrument.py', 'output_mode': 'content', '-A': 20}",
+  "{'file_path': 'SCRATCH/repos/cuthbertLab__music21/w/24b0c1ef92-before/music21/interval.py', 'offset': 3098, 'limit': 36}"
+ ]
+}

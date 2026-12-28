@@ -1,0 +1,48 @@
+{
+ "found": [
+  {
+   "where": "year = int(t.year.lstrip(\"0\") or 0)",
+   "input": "(Word(nums)(\"hour\") + \":\" + Word(nums)(\"minute\")).add_parse_action(pyparsing_common.as_datetime).parse_string(\"12:30\")",
+   "now": "Raises ParseException \"Invalid date/time: year 0 is out of range\". Any expression without a year fails this way.",
+   "should": "Return a datetime with a valid default year (e.g. 1900-01-01 12:30:00).",
+   "why": "The docstring says omitted fields are defaulted and that the action works with any expression providing one or more fields, but the year's default of 0 is never valid."
+  },
+  {
+   "where": "year = int(t.year.lstrip(\"0\") or 0)",
+   "input": "(pyparsing_common.integer(\"year\") + \"/\" + pyparsing_common.integer(\"month\") + \"/\" + pyparsing_common.integer(\"day\")).add_parse_action(pyparsing_common.as_datetime).parse_string(\"2024/3/5\")",
+   "now": "Raises AttributeError: 'int' object has no attribute 'lstrip'.",
+   "should": "Return datetime(2024, 3, 5).",
+   "why": "The action is documented for any expression providing these fields, and integer-converted month, day, hour and minute already work."
+  },
+  {
+   "where": "return datetime(year, month, day, hour, minute, int(second)) + timedelta(",
+   "input": "pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\"2023-01-01T12:00:00+05:00\")",
+   "now": "Returns naive datetime(2023, 1, 1, 12, 0), identical to the result for \"...12:00:00Z\" or \"...12:00:00-08:00\".",
+   "should": "Return a timezone-aware datetime with the parsed offset (UTC for Z), or explicitly document that the offset is discarded.",
+   "why": "The expression parses the offset into `tz`, and dropping it silently gives the wrong instant. This also affects iso8601_datetime_validated."
+  },
+  {
+   "where": "except ValueError as ve:",
+   "input": "pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\"9999-12-31T23:59:59.9999999\")",
+   "now": "The timedelta addition raises an uncaught OverflowError (\"date value out of range\").",
+   "should": "Raise ParseException, or clamp to datetime.max.",
+   "why": "The rounding carry can exceed the datetime range, and OverflowError is not a subclass of ValueError, so it escapes the documented ParseException handling."
+  },
+  {
+   "where": "second = float(t.second or 0)",
+   "input": "pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\"2021-06-15T12:30:59.999999999999999\")",
+   "now": "float() yields 60.0, so it raises ParseException \"second must be in 0..59\".",
+   "should": "Return datetime(2021, 6, 15, 12, 31), as for shorter fractions that round up.",
+   "why": "A valid timestamp is rejected because float rounding happens before the whole seconds are separated from the fraction."
+  }
+ ],
+ "text": "I found five bugs in `as_datetime` (`pyparsing/common.py:380-409`). I found them by reading the code and couldn't run anything here, so none of the inputs below has been executed.\n\n1. **A missing year always fails.** The docstring says omitted fields get defaults and that one field is enough. The year defaults to 0, which `datetime` rejects, so month/day-only or time-only expressions always raise.\n2. **An integer year crashes.** `.lstrip` only exists on strings, so a `year` already converted to `int` raises `AttributeError`. The other fields accept integers.\n3. **Time zones are silently dropped.** `iso8601_datetime` captures `tz`, but `as_datetime` ignores it, so different instants come out equal. The docstring doesn't promise time zone handling, and `examples/http_server_log_parser.py` attaches its own. If returning naive datetimes is intentional, document it rather than change it.\n4. **Rounding up at the maximum date leaks `OverflowError`.** The carry added for fractional seconds can go past `datetime.max`, and only `ValueError` is caught.\n5. **Very long fractions just below 60 are rejected.** `float()` rounds them to 60.0 before the carry logic runs. This needs about 15 or more digits, so it is the least likely to matter.\n\nFor bugs 1 and 2, `year = int(t.year or 1900)` would fix both. The choice of 1900 is my suggestion, matching `strptime`.\n\n[\n  {\n    \"where\": \"year = int(t.year.lstrip(\\\"0\\\") or 0)\",\n    \"input\": \"(Word(nums)(\\\"hour\\\") + \\\":\\\" + Word(nums)(\\\"minute\\\")).add_parse_action(pyparsing_common.as_datetime).parse_string(\\\"12:30\\\")\",\n    \"now\": \"Raises ParseException \\\"Invalid date/time: year 0 is out of range\\\". Any expression without a year fails this way.\",\n    \"should\": \"Return a datetime with a valid default year (e.g. 1900-01-01 12:30:00).\",\n    \"why\": \"The docstring says omitted fields are defaulted and that the action works with any expression providing one or more fields, but the year's default of 0 is never valid.\"\n  },\n  {\n    \"where\": \"year = int(t.year.lstrip(\\\"0\\\") or 0)\",\n    \"input\": \"(pyparsing_common.integer(\\\"year\\\") + \\\"/\\\" + pyparsing_common.integer(\\\"month\\\") + \\\"/\\\" + pyparsing_common.integer(\\\"day\\\")).add_parse_action(pyparsing_common.as_datetime).parse_string(\\\"2024/3/5\\\")\",\n    \"now\": \"Raises AttributeError: 'int' object has no attribute 'lstrip'.\",\n    \"should\": \"Return datetime(2024, 3, 5).\",\n    \"why\": \"The action is documented for any expression providing these fields, and integer-converted month, day, hour and minute already work.\"\n  },\n  {\n    \"where\": \"return datetime(year, month, day, hour, minute, int(second)) + timedelta(\",\n    \"input\": \"pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\\\"2023-01-01T12:00:00+05:00\\\")\",\n    \"now\": \"Returns naive datetime(2023, 1, 1, 12, 0), identical to the result for \\\"...12:00:00Z\\\" or \\\"...12:00:00-08:00\\\".\",\n    \"should\": \"Return a timezone-aware datetime with the parsed offset (UTC for Z), or explicitly document that the offset is discarded.\",\n    \"why\": \"The expression parses the offset into `tz`, and dropping it silently gives the wrong instant. This also affects iso8601_datetime_validated.\"\n  },\n  {\n    \"where\": \"except ValueError as ve:\",\n    \"input\": \"pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\\\"9999-12-31T23:59:59.9999999\\\")\",\n    \"now\": \"The timedelta addition raises an uncaught OverflowError (\\\"date value out of range\\\").\",\n    \"should\": \"Raise ParseException, or clamp to datetime.max.\",\n    \"why\": \"The rounding carry can exceed the datetime range, and OverflowError is not a subclass of ValueError, so it escapes the documented ParseException handling.\"\n  },\n  {\n    \"where\": \"second = float(t.second or 0)\",\n    \"input\": \"pyparsing_common.iso8601_datetime().add_parse_action(pyparsing_common.as_datetime).parse_string(\\\"2021-06-15T12:30:59.999999999999999\\\")\",\n    \"now\": \"float() yields 60.0, so it raises ParseException \\\"second must be in 0..59\\\".\",\n    \"should\": \"Return datetime(2021, 6, 15, 12, 31), as for shorter fractions that round up.\",\n    \"why\": \"A valid timestamp is rejected because float rounding happens before the whole seconds are separated from the fraction.\"\n  }\n]",
+ "cost": 0.102133,
+ "looked": [
+  "{'pattern': 'as_datetime|as_date\\\\b|iso8601_date|iso8601_datetime|convert_to_date', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/pyparsing/common.py', 'offset': 300, 'limit': 135}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/examples/http_server_log_parser.py'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/CHANGES', 'limit': 120}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/322dc793af-before/tests/test_unit.py', 'offset': 8570, 'limit': 160}"
+ ]
+}

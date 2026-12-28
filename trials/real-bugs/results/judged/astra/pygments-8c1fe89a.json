@@ -1,0 +1,98 @@
+{
+ "tool/1/1": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "review/1/2": {
+  "same": "yes",
+  "right": "right"
+ },
+ "doc/1/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/4": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/4": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/1": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "tool/1/0": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "review/1/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/3": {
+  "same": "yes",
+  "right": "right"
+ },
+ "review/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/2": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/2": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "doc/2/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "tool/2/0": {
+  "same": "no",
+  "right": "wrong"
+ },
+ "doc/2/2": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/2/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/1/5": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/1": {
+  "same": "no",
+  "right": "right"
+ },
+ "doc/1/3": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/0": {
+  "same": "no",
+  "right": "right"
+ },
+ "review/2/2": {
+  "same": "no",
+  "right": "right"
+ }
+}

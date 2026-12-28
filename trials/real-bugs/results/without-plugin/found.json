@@ -1,0 +1,218 @@
+{
+ "PlasmaPy-7cbb87ab": {
+  "1": [
+   {
+    "what": "    ValueError: Inferring velocity(s) from more than one Lorentz factor is not currently supported",
+    "tests": [
+     "test_lorentzfactor_array"
+    ],
+    "found": []
+   },
+   {
+    "what": "    astropy.units.errors.UnitTypeError: The argument 'B' to function gyroradius() should be an astropy Quantity with the following unit: T",
+    "tests": [
+     "test_wrong_units_raise[B0-kwargs0]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    astropy.units.errors.UnitTypeError: The argument 'Vperp' to function gyroradius() should be an astropy Quantity with the following unit: m / s",
+    "tests": [
+     "test_wrong_units_raise[B1-kwargs1]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    astropy.units.errors.UnitTypeError: The argument 'T' to function gyroradius() should be an astropy Quantity with the following unit: Kor None",
+    "tests": [
+     "test_wrong_units_raise[B2-kwargs2]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    Failed: DID NOT RAISE ValueError",
+    "tests": [
+     "test_invalid_arguments_raise[kwargs1]",
+     "test_invalid_arguments_raise[kwargs2]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    ValueError: Inferring velocity(s) from more than one Lorentz factor is not currently supported",
+    "tests": [
+     "test_lorentzfactor_array"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+    "tests": [
+     "test_vperp_array"
+    ],
+    "found": [
+     "test_vperp_array"
+    ]
+   },
+   {
+    "what": "    astropy.units.errors.UnitTypeError: The argument 'B' to function gyroradius() should be an astropy Quantity with the following unit: T",
+    "tests": [
+     "test_wrong_B_units_raises"
+    ],
+    "found": []
+   },
+   {
+    "what": "    Failed: DID NOT RAISE any of (ValueError, TypeError)",
+    "tests": [
+     "test_conflicting_inputs_raise[kwargs1]",
+     "test_conflicting_inputs_raise[kwargs2]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "PlasmaPy-3e9bda9b": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    requests.exceptions.HTTPError: 403 Client Error: Error for url: https://api.github.com/rate_limit",
+    "tests": [
+     "test_local_file_returned_when_rate_limited"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: URL returned 404: https://api.github.com/rate_limit",
+    "tests": [
+     "test_local_file_not_in_repository_is_returned"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "PlasmaPy-18d1799b": {
+  "1": [
+   {
+    "what": "    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.",
+    "tests": [
+     "test_single_euler_step_hand_calculation",
+     "test_default_radial_scaling[0.8]",
+     "test_default_radial_scaling[1.2]",
+     "test_custom_radial_scaling[0.0-0.0-0.0]",
+     "test_custom_radial_scaling[-2.0--0.2--0.74]",
+     "test_custom_radial_scaling[-1.8-0.3--0.74]",
+     "test_custom_radial_scaling[-1.8--0.2--1.0]",
+     "test_finite_secondary_density_single_step",
+     "test_equal_temperatures_stay_equal[ions0]",
+     "test_equal_temperatures_stay_equal[ions1]",
+     "test_zero_distance_returns_initial_ratio",
+     "test_default_ions_relax_towards_unity[0.5]",
+     "test_default_ions_relax_towards_unity[3.0]",
+     "test_denser_plasma_thermalizes_more",
+     "test_equivalent_units_give_same_result",
+     "test_array_input_matches_elementwise_calls"
+    ],
+    "found": [
+     "test_single_euler_step_hand_calculation",
+     "test_custom_radial_scaling[0.0-0.0-0.0]",
+     "test_finite_secondary_density_single_step",
+     "test_equal_temperatures_stay_equal[ions0]",
+     "test_equal_temperatures_stay_equal[ions1]",
+     "test_zero_distance_returns_initial_ratio",
+     "test_default_ions_relax_towards_unity[0.5]",
+     "test_default_ions_relax_towards_unity[3.0]",
+     "test_denser_plasma_thermalizes_more",
+     "test_equivalent_units_give_same_result",
+     "test_array_input_matches_elementwise_calls"
+    ]
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.",
+    "tests": [
+     "test_single_euler_step_proton_proton",
+     "test_single_euler_step_proton_deuteron",
+     "test_two_euler_steps_update_theta",
+     "test_change_is_proportional_to_step_length",
+     "test_change_is_inversely_proportional_to_speed",
+     "test_equal_temperatures_remain_equal[ions0]",
+     "test_equal_temperatures_remain_equal[ions1]",
+     "test_zero_distance_returns_initial_ratio",
+     "test_ratio_moves_toward_unity[400000.0]",
+     "test_ratio_moves_toward_unity[50000.0]",
+     "test_very_dense_slow_long_transit_thermalizes",
+     "test_equivalent_units_give_same_result",
+     "test_defaults_match_documented_values",
+     "test_array_input_matches_scalar_calls"
+    ],
+    "found": [
+     "test_single_euler_step_proton_proton",
+     "test_single_euler_step_proton_deuteron",
+     "test_two_euler_steps_update_theta",
+     "test_change_is_proportional_to_step_length",
+     "test_change_is_inversely_proportional_to_speed",
+     "test_equal_temperatures_remain_equal[ions0]",
+     "test_equal_temperatures_remain_equal[ions1]",
+     "test_zero_distance_returns_initial_ratio",
+     "test_ratio_moves_toward_unity[400000.0]",
+     "test_ratio_moves_toward_unity[50000.0]",
+     "test_very_dense_slow_long_transit_thermalizes",
+     "test_equivalent_units_give_same_result",
+     "test_defaults_match_documented_values",
+     "test_array_input_matches_scalar_calls"
+    ]
+   }
+  ],
+  "errors 2": {}
+ },
+ "mne-python-b3e8883c": {
+  "1": [
+   {
+    "what": "    ValueError: n_overlap (100) must be less than n_per_seg (100).",
+    "tests": [
+     "test_too_large_overlap_is_adjusted[100]"
+    ],
+    "found": []
+   },
+   {
+    "what": "    ValueError: n_overlap (150) must be less than n_per_seg (100).",
+    "tests": [
+     "test_too_large_overlap_is_adjusted[150]"
+    ],
+    "found": []
+   }
+  ],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert 2 == 3",
+    "tests": [
+     "test_average_none_without_segmentation_adds_segment_axis"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ },
+ "mne-python-1463e9aa": {
+  "1": [],
+  "errors 1": {},
+  "2": [
+   {
+    "what": "    assert (10601, 2) == (12000, 2)",
+    "tests": [
+     "test_callable_solver"
+    ],
+    "found": []
+   }
+  ],
+  "errors 2": {}
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "found": [
+  {
+   "where": "return isinstance(after, _Replaced) or bool(after.partition(\"\\n\")[0].strip())",
+   "input": "[testenv:lint] commands = ruff check . / mypy src (two lines); [testenv:ci] commands = {[testenv:lint]commands} {posargs:--fix}, run with no positional arguments (also {env:UNSET:-v} or {tty:--color})",
+   "now": "The default becomes a plain string merged with the space (\" --fix\"), so the reference counts as sharing its line. Its lines are joined into one command: ruff check . mypy src --fix.",
+   "should": "Two commands, `ruff check .` and `mypy src --fix`, as happens when positional arguments are given.",
+   "why": "The documentation says a substitution later on the line adds its value to the last referenced command. Using a default silently turns several commands into one wrong command."
+  },
+  {
+   "where": "and any(isinstance(match, MatchExpression) and not match.literal for match in find_replace_expr(replaced))",
+   "input": "[vars] fmt = \\{name\\}; [testenv] commands = python -c 'print(\"{[vars]fmt}\")' (or {[vars]fmt} inside a double-quoted argument)",
+   "now": "The referenced text has no substitution, so _expand_raw returns None and the raw text is inserted unparsed. The program receives \\{name\\}. If the same value also holds a substitution such as {env_name}, the backslashes are removed.",
+   "should": "The program receives {name}, as when \\{name\\} is written directly in commands.",
+   "why": "The docs say a backslash before { or } is an escape. Whether it is honoured in referenced configuration text should not depend on whether that text also has a substitution."
+  }
+ ],
+ "text": "I found two bugs in `replace_command_lines`. I traced both by reading the code and did not run either.\n\n1. **A default or literal text later on the line collapses referenced commands into one.** The docs say a substitution later on the line, as in `{[testenv:lint]commands} {posargs}`, adds its value to the last referenced command.\n   - `{posargs}` with arguments does that.\n   - `{posargs:--fix}` with no arguments does not. The default is spliced in as plain text and merged with the preceding space into `\" --fix\"`.\n   - `_shares_line` then reads it as authored text after the reference and joins every referenced line with spaces.\n   - The same happens with `{env:UNSET:-v}` and `{tty:--color}`.\n\n2. **Escapes in a referenced value are only processed if that value also contains a substitution.** `\\{` in a `[vars]` value or another section's commands keeps its backslash when the value has nothing to expand. The same text written directly in `commands` loses it. This changes the argument the program receives, most visibly inside quotes.\n\n[{\"where\": \"return isinstance(after, _Replaced) or bool(after.partition(\\\"\\\\n\\\")[0].strip())\", \"input\": \"[testenv:lint] commands = ruff check . / mypy src (two lines); [testenv:ci] commands = {[testenv:lint]commands} {posargs:--fix}, run with no positional arguments (also {env:UNSET:-v} or {tty:--color})\", \"now\": \"The default becomes a plain string merged with the space (\\\" --fix\\\"), so the reference counts as sharing its line. Its lines are joined into one command: ruff check . mypy src --fix.\", \"should\": \"Two commands, `ruff check .` and `mypy src --fix`, as happens when positional arguments are given.\", \"why\": \"The documentation says a substitution later on the line adds its value to the last referenced command. Using a default silently turns several commands into one wrong command.\"}, {\"where\": \"and any(isinstance(match, MatchExpression) and not match.literal for match in find_replace_expr(replaced))\", \"input\": \"[vars] fmt = \\\\{name\\\\}; [testenv] commands = python -c 'print(\\\"{[vars]fmt}\\\")' (or {[vars]fmt} inside a double-quoted argument)\", \"now\": \"The referenced text has no substitution, so _expand_raw returns None and the raw text is inserted unparsed. The program receives \\\\{name\\\\}. If the same value also holds a substitution such as {env_name}, the backslashes are removed.\", \"should\": \"The program receives {name}, as when \\\\{name\\\\} is written directly in commands.\", \"why\": \"The docs say a backslash before { or } is an escape. Whether it is honoured in referenced configuration text should not depend on whether that text also has a substitution.\"}]",
+ "cost": 0.42529890000000004,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/replacer.py'}",
+  "{'pattern': 'replace_command_lines|MatchRecursionError|replace\\\\(.*chain', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/ini/__init__.py'}",
+  "{'pattern': 'class (Command|InstallCommandText|InstallPlaceholder)\\\\b', 'path': 'src/tox/config/types.py', 'output_mode': 'content', '-A': 110}",
+  "{'pattern': 'def (to_command|_to_command|pos_args|_ini_value|to_list|shlex|_shlex)|\\\\\\\\#|class _?Shlex|def post_process', 'path': 'src/tox', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/toml/__init__.py', 'offset': 120}",
+  "{'pattern': 'posargs|substitution|\\\\{env:', 'path': 'docs/reference/config.rst', 'output_mode': 'content', 'head_limit': 150}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/docs/reference/config.rst', 'offset': 1650, 'limit': 110}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/docs/reference/config.rst', 'offset': 3420, 'limit': 60}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/docs/reference/config.rst', 'offset': 3810, 'limit': 230}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/str_convert.py'}",
+  "{'file_path': 'SCRATCH/repos/tox-dev__tox/w/467fb3adf6-before/src/tox/config/loader/ini/replace.py'}",
+  "{'pattern': 'reject_package_discovery', 'path': 'src/tox', 'output_mode': 'content', '-A': 14}"
+ ]
+}

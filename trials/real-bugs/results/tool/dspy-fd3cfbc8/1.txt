@@ -1,0 +1,6 @@
+19 agree, 0 disagree (tests saved in SCRATCH/run/tool/dspy-fd3cfbc8/1.py)
+checked: SCRATCH/repos/stanfordnlp__dspy/w/fd3cfbc8ef-before/dspy/utils/parallelizer.py
+
+The author said this is not settled by what it was given:
+  - the docs do not say what exceptions_map is keyed by; are the keys zero-based input positions, the input items, or something else?
+  - the docs do not say what execute does once task errors reach max_errors; should it raise, or return a list with None for the unfinished items?

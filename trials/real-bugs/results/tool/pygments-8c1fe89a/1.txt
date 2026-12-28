@@ -1,0 +1,32 @@
+8 agree, 7 disagree (tests saved in SCRATCH/run/tool/pygments-8c1fe89a/1.py)
+checked: SCRATCH/repos/pygments__pygments/w/8c1fe89a3d-before/pygments/formatters/html.py
+
+  test_rules_target_classes_used_by_formatter[ttype0-def-color-#00ff00]
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_rules_target_classes_used_by_formatter[ttype2-note-color-#999999]
+    AssertionError: assert '#999' == '#999999'
+
+  test_string_arg_is_prepended
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_multiple_prefixes_share_each_token_rule[list]
+    AssertionError: assert '#999' == '#999999'
+
+  test_multiple_prefixes_share_each_token_rule[tuple]
+    AssertionError: assert '#999' == '#999999'
+
+  test_cssclass_becomes_default_selector
+    AssertionError: assert '#0f0' == '#00ff00'
+
+  test_classprefix_applies_to_token_classes
+    AssertionError: assert '#0f0' == '#00ff00'
+
+The author thinks this is stated wrongly. Check it first:
+  - the class documentation gives the signature get_style_defs(arg=''), I would expect arg=None as in the method itself, because None and '' differ once cssclass is set.
+  - nobackground "automatically defaults to False when there is no wrapping element", I would expect the background to be omitted (effectively True) when no arg is given, because there is no element to colour.
+  - the nobackground text refers to a `get_syntax_defs` method, I would expect `get_style_defs`, because no method of the former name is listed.
+  - the CSS examples use classes .kw and .cm, I would expect .k and .c, because those are the usual Pygments short names for Keyword and Comment.
+
+The author said this is not settled by what it was given:
+  - whether arg also scopes the non-token rules such as line-number styles: should these be prefixed with the given selectors or stay global?

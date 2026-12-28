@@ -1,0 +1,9 @@
+8 agree, 0 disagree (tests saved in SCRATCH/run/tool/numpyro-38c8ddea/1.py)
+checked: SCRATCH/repos/pyro-ppl__numpyro/w/38c8ddeafe-before/numpyro/infer/elbo.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the documentation says the function returns the guide and model traces, but the signature returns a third frozenset[str]; I would expect the docstring to say which site names it holds, since callers cannot otherwise check it.
+
+The author said this is not settled by what it was given:
+  - the value of "log_measure"; should it equal the site's log_prob, a zero (counting measure) term or something else, and which sites count as "measure vars"?
+  - under handlers.scale or plate subsampling, should the stored "log_prob" include the scale factor or be the unscaled density?

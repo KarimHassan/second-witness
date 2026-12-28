@@ -1,0 +1,17 @@
+58 agree, 2 disagree (tests saved in SCRATCH/run/tool/pygments-451e68de/2.py)
+checked: SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatters/html.py
+
+  test_hl_lines_are_relative_to_input[1]
+    AssertionError: assert ['1a', '3c'] == ['a', 'c']
+
+  test_hl_lines_are_relative_to_input[10]
+    AssertionError: assert ['10a', '12c'] == ['a', 'c']
+
+The author thinks this is stated wrongly. Check it first:
+  - the table example uses token classes "Ke" and "NaFu", I would expect short names such as "k" and "nf", as the CSS examples use another scheme again (".kw", ".cm")
+  - the subclassing example defines wrap(self, source, *, include_div), but the outline gives wrap(self, source), so a subclass copied from the example would not match that signature
+  - nobackground is described with "get_syntax_defs", I would expect get_style_defs, the method the class actually lists
+
+The author said this is not settled by what it was given:
+  - with linenostart other than 1, are linenostep and linenospecial multiples counted by the displayed number or by the position in the input?
+  - with linenostart other than 1, does "linenumber" in lineanchors and linespans ids mean the displayed number or the input line number?

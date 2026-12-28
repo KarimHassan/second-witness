@@ -1,0 +1,10 @@
+14 agree, 0 disagree (tests saved in SCRATCH/run/tool/PyPSA-91a16bd9/1.py)
+checked: SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/constraints.py
+
+The author thinks this is stated wrongly. Check it first:
+  - "Applies to Line, Transformer, and Link (passive branch components)", I would expect only Line and Transformer, because Links are controllable branches whose flow is not set by impedance and have no x or r for the cycle sum.
+  - reference [3] is given as vol. 158, 2018 with DOI 10.1016/j.epsr.2020.106908, I would expect 10.1016/j.epsr.2017.12.034, because a 2020 DOI does not fit that 2018 article.
+
+The author said this is not settled by what it was given:
+  - x_l and r_l are called "series reactance or resistance" without a unit or base, so are they in ohm, or per-unit values including transformer s_nom and tap ratio?
+  - phase_shift_min and phase_shift_max are inputs while the equation uses radians, so is the optimisable phase shift decision variable expressed in degrees or in radians?

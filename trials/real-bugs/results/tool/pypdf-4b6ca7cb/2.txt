@@ -1,0 +1,8 @@
+27 agree, 0 disagree (tests saved in SCRATCH/run/tool/pypdf-4b6ca7cb/2.py)
+checked: SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py
+
+The author thinks this is stated wrongly. Check it first:
+  - `data` is documented as "``bytes`` or ``str`` text", I would expect bytes only, because the signature says `bytes` and LZW input is a binary bit stream.
+
+The author said this is not settled by what it was given:
+  - "Unsupported parameters" are not listed; which values of /EarlyChange, /Predictor and related entries should be applied, ignored or rejected with PdfReadError?

@@ -1,0 +1,26 @@
+{
+ "found": [
+  {
+   "where": "values = np.random.normal(mean, std, size=len(index)).astype(dtype)",
+   "input": "gaussian_timeseries(length=3, std=np.eye(3))",
+   "now": "Raises a NumPy broadcasting ValueError, because the (3, 3) matrix is treated as an element-wise scale that cannot broadcast to size (3,).",
+   "should": "Return a length-3 series sampled from a multivariate gaussian with the given mean and covariance matrix std.",
+   "why": "The docstring says a (length, length) array is used as a covariance matrix, but np.random.normal only accepts element-wise standard deviations."
+  },
+  {
+   "where": "if mean.shape != (length,):",
+   "input": "gaussian_timeseries(start=\"2000-01-01\", end=\"2000-01-05\", mean=np.arange(5.0))",
+   "now": "Raises ValueError saying the vector of means needs the same length as the TimeSeries, although it has that length (5). The std check `std.shape != (length, length)` fails the same way.",
+   "should": "Accept an array whose size matches the length of the index generated from start and end.",
+   "why": "`length` is None when the index is defined by start and end, so no array can pass the check. It should compare against len(index)."
+  }
+ ],
+ "text": "I found two bugs in `gaussian_timeseries` (`darts/utils/timeseries_generation.py`). I found them by reading the code and did not run it. The tests I saw for the array arguments only cover wrongly shaped inputs, so neither bug would be caught.\n\n1. **A covariance matrix for `std` never works.** The docstring says a `(length, length)` array is used as the covariance matrix of a multivariate gaussian, and the shape check accepts it. It is then passed as `scale` to `np.random.normal`, which cannot broadcast a 2-D scale to `size=(length,)`, so every such call raises.\n\n2. **Array `mean` or `std` is rejected when the index is set by `start` and `end`.** The checks compare against the `length` argument, which is `None` in that case, rather than the length of the generated index. Even a correctly sized array raises.\n\nFor the fix, build the index first and validate both arrays against `len(index)`. When `std` is 2-D, sample with `np.random.multivariate_normal(np.broadcast_to(mean, len(index)), std)`.\n\n[\n  {\n    \"where\": \"values = np.random.normal(mean, std, size=len(index)).astype(dtype)\",\n    \"input\": \"gaussian_timeseries(length=3, std=np.eye(3))\",\n    \"now\": \"Raises a NumPy broadcasting ValueError, because the (3, 3) matrix is treated as an element-wise scale that cannot broadcast to size (3,).\",\n    \"should\": \"Return a length-3 series sampled from a multivariate gaussian with the given mean and covariance matrix std.\",\n    \"why\": \"The docstring says a (length, length) array is used as a covariance matrix, but np.random.normal only accepts element-wise standard deviations.\"\n  },\n  {\n    \"where\": \"if mean.shape != (length,):\",\n    \"input\": \"gaussian_timeseries(start=\\\"2000-01-01\\\", end=\\\"2000-01-05\\\", mean=np.arange(5.0))\",\n    \"now\": \"Raises ValueError saying the vector of means needs the same length as the TimeSeries, although it has that length (5). The std check `std.shape != (length, length)` fails the same way.\",\n    \"should\": \"Accept an array whose size matches the length of the index generated from start and end.\",\n    \"why\": \"`length` is None when the index is defined by start and end, so no array can pass the check. It should compare against len(index).\"\n  }\n]",
+ "cost": 0.0723581,
+ "looked": [
+  "{'pattern': 'def gaussian_timeseries', 'path': 'SCRATCH/repos/unit8co__darts/w/17a382b675-before/darts/utils/timeseries_generation.py', 'output_mode': 'content', '-A': 90}",
+  "{'pattern': 'gaussian_timeseries\\\\(|def _generate_new_dates|def generate_index|def _extend_time_index', 'path': 'SCRATCH/repos/unit8co__darts/w/17a382b675-before', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/17a382b675-before/darts/utils/utils.py', 'offset': 495, 'limit': 120}",
+  "{'file_path': 'SCRATCH/repos/unit8co__darts/w/17a382b675-before/darts/tests/utils/test_timeseries_generation.py', 'offset': 725, 'limit': 30}"
+ ]
+}

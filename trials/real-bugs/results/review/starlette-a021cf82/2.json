@@ -1,0 +1,27 @@
+{
+ "found": [
+  {
+   "where": "path_regex += re.escape(path[idx:]) + \"$\"",
+   "input": "Route(\"/admin\", endpoint) with a request for /admin%0A (scope[\"path\"] == \"/admin\\n\"); also Route(\"/files/{p:path}\", ...) with \"/files/a\\n\", or Mount(\"/a\", ...) with \"/a/x\\n\"",
+   "now": "\"/admin\\n\" matches /admin. The path route captures p == \"a\" and drops the newline. Mount captures \"x\" and sets root_path to \"/a/\" instead of \"/a\".",
+   "should": "The regex should match only the whole path (end with \\Z), so a trailing newline is either not matched or kept as part of a parameter.",
+   "why": "`$` matches before a final newline. This lets a different path reach a route, which can get past exact-path checks in middleware, and it corrupts Mount's prefix slicing."
+  },
+  {
+   "where": "return re.compile(path_regex, flags), path_format, param_convertors",
+   "input": "Route(\"/files/{p:path}\", endpoint) or Mount(\"/static\", app) with scope[\"path\"] == \"/files/a\\nb\" or \"/static/a\\nb\"",
+   "now": "No match, so the request gets a 404.",
+   "should": "The path parameter or Mount should match and keep the whole remainder, \"a\\nb\".",
+   "why": "The path convertor's `.*` is compiled without re.DOTALL, so it stops at a newline, even though the default str convertor accepts one."
+  }
+ ],
+ "text": "I found two bugs in `compile_path`, both about newlines in request paths (`%0A` in a URL). I traced them by reading the code; I didn't run anything.\n\n1. **A trailing newline is accepted (`starlette/routing.py:167`).** In Python, `$` also matches just before a final `\\n`. So `Route(\"/admin\")` matches `/admin\\n`. Any check that compares `scope[\"path\"] == \"/admin\"` won't recognise that request, although it still reaches the admin endpoint. With a `path` parameter or a `Mount`, the newline is also silently dropped from the captured value, and `Mount` then computes the wrong `root_path`. The fix is to end both regexes with `\\Z` instead of `$` (lines 165 and 167).\n\n2. **`{x:path}` can't match a newline inside the path (`starlette/routing.py:173`).** The `.*` regex is compiled without `re.DOTALL`. `/files/a\\nb` returns 404, although a `str` parameter (`[^/]+`) accepts newlines. Every `Mount` uses `{path:path}`, so mounted apps never see these requests. The fix is to compile with `re.DOTALL`, together with the `\\Z` change.\n\n```json\n[\n  {\n    \"where\": \"path_regex += re.escape(path[idx:]) + \\\"$\\\"\",\n    \"input\": \"Route(\\\"/admin\\\", endpoint) with a request for /admin%0A (scope[\\\"path\\\"] == \\\"/admin\\\\n\\\"); also Route(\\\"/files/{p:path}\\\", ...) with \\\"/files/a\\\\n\\\", or Mount(\\\"/a\\\", ...) with \\\"/a/x\\\\n\\\"\",\n    \"now\": \"\\\"/admin\\\\n\\\" matches /admin. The path route captures p == \\\"a\\\" and drops the newline. Mount captures \\\"x\\\" and sets root_path to \\\"/a/\\\" instead of \\\"/a\\\".\",\n    \"should\": \"The regex should match only the whole path (end with \\\\Z), so a trailing newline is either not matched or kept as part of a parameter.\",\n    \"why\": \"`$` matches before a final newline. This lets a different path reach a route, which can get past exact-path checks in middleware, and it corrupts Mount's prefix slicing.\"\n  },\n  {\n    \"where\": \"return re.compile(path_regex, flags), path_format, param_convertors\",\n    \"input\": \"Route(\\\"/files/{p:path}\\\", endpoint) or Mount(\\\"/static\\\", app) with scope[\\\"path\\\"] == \\\"/files/a\\\\nb\\\" or \\\"/static/a\\\\nb\\\"\",\n    \"now\": \"No match, so the request gets a 404.\",\n    \"should\": \"The path parameter or Mount should match and keep the whole remainder, \\\"a\\\\nb\\\".\",\n    \"why\": \"The path convertor's `.*` is compiled without re.DOTALL, so it stops at a newline, even though the default str convertor accepts one.\"\n  }\n]\n```",
+ "cost": 0.11694660000000001,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/routing.py'}",
+  "{'pattern': 'compile_path|path_regex|param_convertors|path_format', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/convertors.py'}",
+  "{'pattern': 'def parse_host_header|def get_route_path', 'path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/starlette/_utils.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'Host\\\\(|port|convertor', 'path': 'SCRATCH/repos/encode__starlette/w/a021cf82f5-before/docs/routing.md', 'output_mode': 'content', '-C': 3}"
+ ]
+}

@@ -1,0 +1,10 @@
+10 agree, 2 disagree (tests saved in SCRATCH/run/tool/sympy-21556d58/2.py)
+checked: SCRATCH/repos/sympy__sympy/w/21556d58c2-before/sympy/physics/mechanics/body.py
+
+  test_body_as_reference_argument
+    sympy.physics.vector.vector.VectorTypeError:
+
+  test_energy_depends_on_reference_frame
+    ValueError: No connecting orientation path found between M and b.
+
+The author named nothing that looks wrong or is left open.

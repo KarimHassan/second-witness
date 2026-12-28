@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "timestep = extract_timestep(directorypattern)",
+   "input": "Scraper(format='https://a.org/{{year:4d}}/{{week_number:2d}}/f_{{year:4d}}{{month:2d}}{{day:2d}}.fits').range(TimeRange('2020-03-01', '2020-03-20'))",
+   "now": "The step is one year (%W is not recognised), so the start is floored to 1 January and the result is ['https://a.org/2020/00/'].",
+   "should": "Return each week directory overlapping the range (weeks 08 to 11).",
+   "why": "week_number is a listed field, but the directories returned are for the wrong week, so filelist silently misses the files."
+  },
+  {
+   "where": "if '/' in self.datetime_pattern:",
+   "input": "Scraper(format='{{year:4d}}.fits').range(TimeRange('2020-01-01', '2020-01-02'))",
+   "now": "Raises UnboundLocalError because directorypattern is never assigned.",
+   "should": "Return the empty or current directory, e.g. [''], without raising.",
+   "why": "A pattern without a directory part is valid input to the constructor, and there is no else branch."
+  },
+  {
+   "where": "directories.append(cur.strftime(directorypattern))",
+   "input": "Scraper(format='https://a.org/{{month:2d}}/f_{{year:4d}}{{month:2d}}{{day:2d}}.txt').range(TimeRange('2019-01-01', '2020-01-31'))",
+   "now": "'https://a.org/01/' appears twice (January 2019 and January 2020), so filelist scans it twice and returns duplicate file URLs.",
+   "should": "Return each distinct directory once.",
+   "why": "When the directory omits a larger time unit, different time steps format to the same string and nothing removes the repeats."
+  },
+  {
+   "where": "directories.append(cur.strftime(directorypattern))",
+   "input": "Scraper(format='https://a.org/my%20Data/{{year:4d}}/f.fits').range(TimeRange('2020-01-01', '2020-01-02'))",
+   "now": "strftime interprets the literal '%20D' as a directive (on glibc, a width-padded date), so the URL is corrupted.",
+   "should": "Return ['https://a.org/my%20Data/2020/'].",
+   "why": "Literal percent signs in the URL are not escaped before strftime, while patterns without date fields return them untouched."
+  }
+ ],
+ "text": "I found four bugs in `Scraper.range`. I traced these by reading `scraper.py` and `scraper_utils.py`; I did not run any code.\n\n1. **Weekly directories are skipped.** `{week_number:2d}` is an accepted field and converts to `%W`, but `extract_timestep` doesn't recognise `%W`. The step falls back to a year or month, so most weeks are never listed and `filelist` silently misses their files.\n2. **A pattern with no `/` crashes.** `directorypattern` is only assigned inside the `if '/'` block, so the next line raises `UnboundLocalError`.\n3. **Directories can repeat.** If the directory part omits a larger unit, such as month folders with no year, a long time range returns the same directory more than once. `filelist` then returns those files more than once.\n4. **Percent-encoded URLs get corrupted.** A literal `%20` in a dated directory path is passed to `strftime`, which treats it as a format directive. The exact output depends on the platform.\n\n[\n{\"where\": \"timestep = extract_timestep(directorypattern)\", \"input\": \"Scraper(format='https://a.org/{{year:4d}}/{{week_number:2d}}/f_{{year:4d}}{{month:2d}}{{day:2d}}.fits').range(TimeRange('2020-03-01', '2020-03-20'))\", \"now\": \"The step is one year (%W is not recognised), so the start is floored to 1 January and the result is ['https://a.org/2020/00/'].\", \"should\": \"Return each week directory overlapping the range (weeks 08 to 11).\", \"why\": \"week_number is a listed field, but the directories returned are for the wrong week, so filelist silently misses the files.\"},\n{\"where\": \"if '/' in self.datetime_pattern:\", \"input\": \"Scraper(format='{{year:4d}}.fits').range(TimeRange('2020-01-01', '2020-01-02'))\", \"now\": \"Raises UnboundLocalError because directorypattern is never assigned.\", \"should\": \"Return the empty or current directory, e.g. [''], without raising.\", \"why\": \"A pattern without a directory part is valid input to the constructor, and there is no else branch.\"},\n{\"where\": \"directories.append(cur.strftime(directorypattern))\", \"input\": \"Scraper(format='https://a.org/{{month:2d}}/f_{{year:4d}}{{month:2d}}{{day:2d}}.txt').range(TimeRange('2019-01-01', '2020-01-31'))\", \"now\": \"'https://a.org/01/' appears twice (January 2019 and January 2020), so filelist scans it twice and returns duplicate file URLs.\", \"should\": \"Return each distinct directory once.\", \"why\": \"When the directory omits a larger time unit, different time steps format to the same string and nothing removes the repeats.\"},\n{\"where\": \"directories.append(cur.strftime(directorypattern))\", \"input\": \"Scraper(format='https://a.org/my%20Data/{{year:4d}}/f.fits').range(TimeRange('2020-01-01', '2020-01-02'))\", \"now\": \"strftime interprets the literal '%20D' as a directive (on glibc, a width-padded date), so the URL is corrupted.\", \"should\": \"Return ['https://a.org/my%20Data/2020/'].\", \"why\": \"Literal percent signs in the URL are not escaped before strftime, while patterns without date fields return them untouched.\"}\n]",
+ "cost": 0.1320307,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper.py'}",
+  "{'pattern': 'Scraper\\\\(|\\\\.range\\\\(|extract_timestep|get_timerange_from_exdict', 'path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/scraper_utils.py'}",
+  "{'file_path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net/tests/test_scraper.py', 'limit': 215}",
+  "{'pattern': 'pattern\\\\s*=|baseurl\\\\s*=|week_number|%W', 'path': 'SCRATCH/repos/sunpy__sunpy/w/4ed2d6ad16-before/sunpy/net', 'output_mode': 'content', 'glob': '**/sources/*.py'}"
+ ]
+}

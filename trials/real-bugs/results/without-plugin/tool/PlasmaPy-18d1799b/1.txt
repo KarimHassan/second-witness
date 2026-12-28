@@ -1,0 +1,60 @@
+12 agree, 16 disagree (tests saved in SCRATCH/run2/tool/PlasmaPy-18d1799b/1.py)
+checked: SCRATCH/repos/PlasmaPy__PlasmaPy/w/18d1799b20-before/src/plasmapy/formulary/collisions/helio/collisional_analysis.py
+
+  test_single_euler_step_hand_calculation
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_default_radial_scaling[0.8]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_default_radial_scaling[1.2]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_custom_radial_scaling[0.0-0.0-0.0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_custom_radial_scaling[-2.0--0.2--0.74]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_custom_radial_scaling[-1.8-0.3--0.74]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_custom_radial_scaling[-1.8--0.2--1.0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_finite_secondary_density_single_step
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equal_temperatures_stay_equal[ions0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equal_temperatures_stay_equal[ions1]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_zero_distance_returns_initial_ratio
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_default_ions_relax_towards_unity[0.5]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_default_ions_relax_towards_unity[3.0]
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_denser_plasma_thermalizes_more
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_equivalent_units_give_same_result
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+  test_array_input_matches_elementwise_calls
+    ValueError: Argument(s) are of unequal lengths, the following arguments should be of equal length: 'r_0', 'r_n', 'n_1', 'n_2', 'v_1', 'T_1' and 'T_2'.
+
+The author thinks this is stated wrongly. Check it first:
+  - the rate has Z1 Z2, but I expect Z1^2 Z2^2, because NRL energy exchange scales that way and A = 2.60e7 contains no charge factor (factor of 2 for p+ with He-4++).
+  - lambda adds ln of Z1Z2(mu1+mu2)/(theta+mu2/mu1) times (n2Z2^2/(n1Z1^2)+theta)^0.5, but NRL gives 9 + ln of (T1^3/n1)^0.5 (theta+mu2/mu1) mu1/(Z1Z2(mu1+mu2)) (Z1^2+n2Z2^2/(n1 theta))^-0.5.
+  - the example returns 2.79, 1.04, 1.07, but my rough hand integration of the stated equations from r_0 to r_n leaves the first ratio near 13 (near 10 with Z^2), so the example or the equations disagree.
+  - the rate has (mu1 mu2)^0.5 over (mu2/mu1+theta)^1.5, but I expect mu2^0.5/mu1, because factoring mu1 T1 out of (mu1 T2 + mu2 T1)^1.5 gives that (same only when mu1 = 1).
+
+The author said this is not settled by what it was given:
+  - only the primary ion's density is said to scale with radius; does n_2 scale the same way, keeping n_2/n_1 constant?
+  - mu is never defined; is it the ion mass divided by the proton mass or by the atomic mass unit?

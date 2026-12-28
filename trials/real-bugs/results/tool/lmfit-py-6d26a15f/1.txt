@@ -1,0 +1,17 @@
+25 agree, 2 disagree (tests saved in SCRATCH/run/tool/lmfit-py-6d26a15f/1.py)
+checked: SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/lmfit/minimizer.py
+
+  test_default_tol_is_1e_minus_7
+    assert (91, 2) == (130, 2)
+
+  test_fixed_parameter_is_not_varied
+    ValueError: NaN values detected in your input data or the output of your objective/model function - fitting algorithms cannot handle this! Please read https://lmfit.github.io/lmfit-py/faq.html#i-get-errors-from-nan-in-my-fit-what-can-i-do for more information.
+
+The author thinks this is stated wrongly. Check it first:
+  - non-finite objective values are said to raise ValueError; I would expect this only for nan_policy='raise', since 'propagate' and 'omit' are documented to handle them differently.
+  - an array return is said to be reduced by its sum of squares; I would expect this only when reduce_fcn is None, since reduce_fcn replaces that reduction.
+  - 'differential_evolution' is listed under methods supported by scipy.optimize.minimize; I would expect it to be described separately, since it is scipy.optimize.differential_evolution.
+
+The author said this is not settled by what it was given:
+  - reaching max_nfev could raise or return a result marked as aborted; which should the caller expect?
+  - the goodness-of-fit statistics have no stated formulas; when reduce_fcn is set, are they computed from the raw residual or from the reduced value?

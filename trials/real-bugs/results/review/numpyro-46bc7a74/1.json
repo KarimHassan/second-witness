@@ -1,0 +1,33 @@
+{
+ "found": [
+  {
+   "where": "log_weights_ = jnp.where(jnp.isfinite(log_weights_), log_weights_, -jnp.inf)",
+   "input": "SA(potential_fn=lambda x: jnp.where(x > 0, x, jnp.inf)) with init_params=jnp.array(1.0), or a model using numpyro.factor to return -inf outside a region; any proposal or initial point falls outside the support.",
+   "now": "The point's log weight +inf becomes -inf, so it is never chosen for removal. An invalid proposal is always accepted (accept_prob = 1), invalid points stay in zs, and they are returned as samples. If every weight is masked, accept_prob and mean_accept_prob become NaN.",
+   "should": "A point with infinite potential energy (zero density) should be the one removed, so an invalid proposal is rejected with accept_prob 0.",
+   "why": "The removal weight is q/p, which is infinite for a zero-density point; masking it to zero weight inverts the decision and corrupts the target distribution."
+  },
+  {
+   "where": "sample_fn = vmap(self._sample_fn, in_axes=(0, None, None))",
+   "input": "mcmc = MCMC(SA(model), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized'); mcmc.run(random.key(0)); mcmc.run(random.key(1))",
+   "now": "The second init wraps the already vmapped _sample_fn in another vmap, so SA.sample raises a shape or rank error on the scalar per-chain fields. Reusing the kernel for a single chain afterwards also fails, because _sample_fn stays vmapped.",
+   "should": "Each init should build a fresh sample function and apply vmap to it exactly once, or not at all for a single chain.",
+   "why": "_sample_fn is only assigned when it is None, but it is re-wrapped on every vectorized init."
+  },
+  {
+   "where": "if self._sample_fn is None:\n            self._sample_fn = sample_fn",
+   "input": "kernel = SA(model); run it in MCMC(kernel, num_warmup=1000, num_samples=100), then in MCMC(kernel, num_warmup=100, num_samples=100).",
+   "now": "The second run's state comes from the new _init_fn, but sample uses the first closure, with wa_steps=1000 and the first potential function generator. mean_accept_prob is not reset at the end of warmup (or, with a larger num_warmup, is reset partway through it).",
+   "should": "sample should use the closure that matches the latest init, with its num_warmup and potential function.",
+   "why": "_init_fn is replaced on every init while _sample_fn is kept, so the two no longer share wa_steps."
+  }
+ ],
+ "text": "I found three bugs in `SA.sample` and the code it dispatches to. I traced these by reading the code and did not run anything.\n\n1. **Points with infinite potential energy are always accepted and never removed** (`numpyro/infer/sa.py:221`). This is the most serious, because it silently gives wrong posterior samples. SA removes a point with probability proportional to `q/p`, so a zero-density point has infinite weight and should be the one removed. The mask turns that `+inf` into `-inf`, so it can never be removed. A NaN potential takes the same path, since line 204 converts it to `+inf`.\n\n2. **A second run with `chain_method=\"vectorized\"` breaks sampling** (`sa.py:365-366`, together with `sa.py:326-327`). `init` wraps the existing `_sample_fn` in `vmap` again each time it is called.\n\n3. **A reused kernel keeps the first run's sampling function** (`sa.py:326`). `_init_fn` is rebuilt on every `init`, but `_sample_fn` is not. `sample` therefore keeps the old `num_warmup`, so `mean_accept_prob` is wrong. It also keeps the old potential function closure. Fixing this by always reassigning `_sample_fn` also fixes bug 2.\n\nA smaller point, left out of the list: the `SAState` docs say `i` is reset to 0 after warmup, but `sample` only ever increments it.\n\n[{\"where\": \"log_weights_ = jnp.where(jnp.isfinite(log_weights_), log_weights_, -jnp.inf)\", \"input\": \"SA(potential_fn=lambda x: jnp.where(x > 0, x, jnp.inf)) with init_params=jnp.array(1.0), or a model using numpyro.factor to return -inf outside a region; any proposal or initial point falls outside the support.\", \"now\": \"The point's log weight +inf becomes -inf, so it is never chosen for removal. An invalid proposal is always accepted (accept_prob = 1), invalid points stay in zs, and they are returned as samples. If every weight is masked, accept_prob and mean_accept_prob become NaN.\", \"should\": \"A point with infinite potential energy (zero density) should be the one removed, so an invalid proposal is rejected with accept_prob 0.\", \"why\": \"The removal weight is q/p, which is infinite for a zero-density point; masking it to zero weight inverts the decision and corrupts the target distribution.\"}, {\"where\": \"sample_fn = vmap(self._sample_fn, in_axes=(0, None, None))\", \"input\": \"mcmc = MCMC(SA(model), num_warmup=10, num_samples=10, num_chains=2, chain_method='vectorized'); mcmc.run(random.key(0)); mcmc.run(random.key(1))\", \"now\": \"The second init wraps the already vmapped _sample_fn in another vmap, so SA.sample raises a shape or rank error on the scalar per-chain fields. Reusing the kernel for a single chain afterwards also fails, because _sample_fn stays vmapped.\", \"should\": \"Each init should build a fresh sample function and apply vmap to it exactly once, or not at all for a single chain.\", \"why\": \"_sample_fn is only assigned when it is None, but it is re-wrapped on every vectorized init.\"}, {\"where\": \"if self._sample_fn is None:\\n            self._sample_fn = sample_fn\", \"input\": \"kernel = SA(model); run it in MCMC(kernel, num_warmup=1000, num_samples=100), then in MCMC(kernel, num_warmup=100, num_samples=100).\", \"now\": \"The second run's state comes from the new _init_fn, but sample uses the first closure, with wa_steps=1000 and the first potential function generator. mean_accept_prob is not reset at the end of warmup (or, with a larger num_warmup, is reset partway through it).\", \"should\": \"sample should use the closure that matches the latest init, with its num_warmup and potential function.\", \"why\": \"_init_fn is replaced on every init while _sample_fn is kept, so the two no longer share wa_steps.\"}]",
+ "cost": 0.1865431,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/sa.py'}",
+  "{'file_path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/infer/mcmc.py'}",
+  "{'pattern': 'def cholesky_update', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before/numpyro/distributions/util.py', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': '\\\\bSA\\\\b|SA\\\\(', 'path': 'SCRATCH/repos/pyro-ppl__numpyro/w/46bc7a7464-before', 'glob': '*.py', 'output_mode': 'content'}"
+ ]
+}

@@ -1,0 +1,24 @@
+2 agree, 6 disagree (tests saved in SCRATCH/run/tool/pyscf-4f6d51b0/2.py)
+checked: SCRATCH/repos/pyscf__pyscf/w/4f6d51b094-before/pyscf/lo/orth.py
+
+  test_single_s_function_projection_value
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_s_and_p_projection_values
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_nonorthogonal_basis_uses_inverse_overlap
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_reference_inside_basis_is_reproduced
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_molecule_reference_equal_to_basis_gives_identity
+    AttributeError: 'dict' object has no attribute 'upper'
+
+  test_projected_norm_follows_projector
+    AttributeError: 'dict' object has no attribute 'upper'
+
+The author said this is not settled by what it was given:
+  - whether <bas| spans all AOs of the molecule or only those on the same atom as each reference function, which gives different results for overlapping atoms; which is intended?
+  - when the reference and molecular bases have different numbers of shells for an atom and angular momentum, which columns are returned (all reference functions, or one per molecular AO, and filled how)?

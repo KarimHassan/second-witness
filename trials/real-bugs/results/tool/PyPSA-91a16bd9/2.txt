@@ -1,0 +1,9 @@
+12 agree, 0 disagree (tests saved in SCRATCH/run/tool/PyPSA-91a16bd9/2.py)
+checked: SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/constraints.py
+
+The author thinks this is stated wrongly. Check it first:
+  - reference [3] gives DOI 10.1016/j.epsr.2020.106908, I would expect 10.1016/j.epsr.2017.12.034, because the cited article is in volume 158 from 2018 and the stated DOI is of a 2020 series.
+  - Link is listed as a passive branch component to which KVL applies, I would expect only Line and Transformer, because a Link is a controllable branch whose flow is not set by impedance.
+
+The author said this is not settled by what it was given:
+  - the equation gives phase shifts in radians but not the unit of the inputs or the optimised variable; are phase_shift_min, phase_shift_max and the decision variable in degrees or radians?

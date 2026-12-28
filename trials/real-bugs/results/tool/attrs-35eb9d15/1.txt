@@ -1,0 +1,8 @@
+22 agree, 0 disagree (tests saved in SCRATCH/run/tool/attrs-35eb9d15/1.py)
+checked: SCRATCH/repos/python-attrs__attrs/w/35eb9d15f8-before/src/attr/_funcs.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the error is raised "if *cls* is not an attrs class", I would expect "if the class of *inst*", because the function has no cls parameter.
+
+The author said this is not settled by what it was given:
+  - value_serializer gets "the current instance, field and value" even for dict keys and values, so what instance and field should it receive for those?

@@ -1,0 +1,9 @@
+11 agree, 1 disagree (tests saved in SCRATCH/run/tool/beets-c7422d19/2.py)
+checked: SCRATCH/repos/beetbox__beets/w/c7422d1933-before/beets/util/extension.py
+
+  test_source_wav_is_left_unchanged
+    FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/44/vt0k2fns51392jzddwxs3hv80000gn/T/tmp27pkbhq3/pytest-of-USER/pytest-0/test_source_wav_is_left_unchan0/song.wav'
+
+The author said this is not settled by what it was given:
+  - an .mp3 with the same stem may already exist beside the WAV; should it be preserved under another name, overwritten, or cause None?
+  - the location of the new file is unstated; should it be beside the source WAV or in a temporary directory?

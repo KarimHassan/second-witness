@@ -1,0 +1,44 @@
+{
+ "found": [
+  {
+   "where": "data_max = maximum_filter(data, size=box_size, mode='constant',",
+   "input": "data = np.zeros((11, 11), dtype=np.float16); data[5, 5] = 10; find_peaks(data, 1.0)",
+   "now": "scipy.ndimage raises RuntimeError for the unsupported float16 type. The footprint and min_separation paths pass the same array to maximum_filter.",
+   "should": "Return the peak at (5, 5), for example by converting float16 data to float32 or float64 before filtering.",
+   "why": "float16 images are valid 2D array_like input, and nothing in the documentation excludes them."
+  },
+  {
+   "where": "if not np.isscalar(threshold):",
+   "input": "find_peaks(data, np.array(5.0)) with any non-constant 2D data",
+   "now": "Raises ValueError('threshold must be a 2D array').",
+   "should": "Treat the 0-d array as a scalar threshold, the same as 5.0.",
+   "why": "np.isscalar is False for 0-d arrays, although they are scalar array_like values that the documented threshold type covers."
+  },
+  {
+   "where": "if np.all(data == data.flat[0]):",
+   "input": "data = np.full((5, 5), 10.0); data[0, 0] = np.nan; find_peaks(data, 1.0). The same happens with a masked pixel of a different value.",
+   "now": "The check fails because of the excluded pixel. That pixel is then replaced by the minimum (10), and the unmasked pixels are returned as peaks. With the default 3x3 box and positive data, that is all 24 of them.",
+   "should": "Apply the constant-data check to the unmasked, finite values, then warn with NoDetectionsWarning and return None.",
+   "why": "Masked and nonfinite pixels are supposed to take no part in detection, but here they decide whether the result is None or a table of every pixel."
+  },
+  {
+   "where": "return (xx ** 2 + yy ** 2) <= radius ** 2",
+   "input": "find_peaks(data, 1.0, min_separation=np.uint8(20))",
+   "now": "radius ** 2 is computed in uint8 and wraps to 144, so the footprint has an effective radius of 12. Unequal peaks 13 to 20 pixels apart are both returned.",
+   "should": "Behave as min_separation=20, for example by using the float returned by validate_number.",
+   "why": "NumPy integer scalars pass validation, but the result then breaks the guarantee that returned peaks are more than min_separation apart."
+  }
+ ],
+ "text": "I found four bugs in `find_peaks`. I couldn't execute code here, so all of them come from reading it. The float16 one also relies on my knowledge of `scipy.ndimage`, which I didn't check against the installed version.\n\n1. **`float16` images fail (`peakfinder.py:669`, also 347\u2013366 and 665).** The data goes to `scipy.ndimage.maximum_filter` with its original dtype, and `ndimage` doesn't support half precision.\n2. **A 0-d array `threshold` is rejected (`peakfinder.py:639`).** `np.isscalar(np.array(5.0))` is `False`, so a scalar value is treated as a 2D threshold image.\n3. **The constant-data check ignores the mask and NaNs (`peakfinder.py:634`).** An image whose usable pixels are all equal passes the check. Every one of those pixels above the threshold can then be reported as a peak.\n4. **Small NumPy integer types for `min_separation` overflow (`peakfinder.py:309`).** `radius ** 2` wraps around, so the search circle has the wrong size. This is the least likely of the four to happen.\n\n```json\n[\n  {\n    \"where\": \"data_max = maximum_filter(data, size=box_size, mode='constant',\",\n    \"input\": \"data = np.zeros((11, 11), dtype=np.float16); data[5, 5] = 10; find_peaks(data, 1.0)\",\n    \"now\": \"scipy.ndimage raises RuntimeError for the unsupported float16 type. The footprint and min_separation paths pass the same array to maximum_filter.\",\n    \"should\": \"Return the peak at (5, 5), for example by converting float16 data to float32 or float64 before filtering.\",\n    \"why\": \"float16 images are valid 2D array_like input, and nothing in the documentation excludes them.\"\n  },\n  {\n    \"where\": \"if not np.isscalar(threshold):\",\n    \"input\": \"find_peaks(data, np.array(5.0)) with any non-constant 2D data\",\n    \"now\": \"Raises ValueError('threshold must be a 2D array').\",\n    \"should\": \"Treat the 0-d array as a scalar threshold, the same as 5.0.\",\n    \"why\": \"np.isscalar is False for 0-d arrays, although they are scalar array_like values that the documented threshold type covers.\"\n  },\n  {\n    \"where\": \"if np.all(data == data.flat[0]):\",\n    \"input\": \"data = np.full((5, 5), 10.0); data[0, 0] = np.nan; find_peaks(data, 1.0). The same happens with a masked pixel of a different value.\",\n    \"now\": \"The check fails because of the excluded pixel. That pixel is then replaced by the minimum (10), and the unmasked pixels are returned as peaks. With the default 3x3 box and positive data, that is all 24 of them.\",\n    \"should\": \"Apply the constant-data check to the unmasked, finite values, then warn with NoDetectionsWarning and return None.\",\n    \"why\": \"Masked and nonfinite pixels are supposed to take no part in detection, but here they decide whether the result is None or a table of every pixel.\"\n  },\n  {\n    \"where\": \"return (xx ** 2 + yy ** 2) <= radius ** 2\",\n    \"input\": \"find_peaks(data, 1.0, min_separation=np.uint8(20))\",\n    \"now\": \"radius ** 2 is computed in uint8 and wraps to 144, so the footprint has an effective radius of 12. Unequal peaks 13 to 20 pixels apart are both returned.\",\n    \"should\": \"Behave as min_separation=20, for example by using the float returned by validate_number.\",\n    \"why\": \"NumPy integer scalars pass validation, but the result then breaks the guarantee that returned peaks are more than min_separation apart.\"\n  }\n]\n```",
+ "cost": 0.33129790000000003,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/detection/peakfinder.py'}",
+  "{'pattern': 'photutils/{detection,utils,centroids}/**/*.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_validation.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_quantity_helpers.py'}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_misc.py'}",
+  "{'pattern': 'def centroid_sources', 'path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/centroids/core.py', 'output_mode': 'content', '-A': 320}",
+  "{'file_path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/utils/_deprecation.py'}",
+  "{'pattern': 'find_peaks\\\\(', 'path': 'SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils', 'output_mode': 'content', '-A': 2}"
+ ]
+}

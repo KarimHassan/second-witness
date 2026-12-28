@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run/tool/sktime-ea1bbd6c/1.py)
+checked: SCRATCH/repos/sktime__sktime/w/ea1bbd6c2e-before/sktime/performance_metrics/forecasting/_functions.py
+
+The author said this is not settled by what it was given:
+  - the logarithm's argument and base are not given; is MSLE computed with ln(1 + y), as in scikit-learn, or with another form such as ln(y)?
+  - with several outputs, square_root=True and 'uniform_average' could mean the average of per-output RMSLEs or the root of the average MSLE; which is intended?

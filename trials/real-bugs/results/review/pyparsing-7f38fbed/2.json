@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "for t, s, e in self.scan_string(instring, max_matches=maxsplit):",
+   "input": "list(Literal(\",\").split(\"a\\tb,c\"))",
+   "now": "['a\\tb,c', ''] because s=9 and e=10 index the tab-expanded string but are used to slice the original.",
+   "should": "['a\\tb', 'c']",
+   "why": "scan_string calls expandtabs() unless keepTabs is set, so its offsets don't match the string split slices. Any tab before a separator silently gives wrong pieces."
+  },
+  {
+   "where": "yield t[0]",
+   "input": "list((Literal(\"-\") + Literal(\">\")).split(\"a->b\", include_separators=True)); or list(Suppress(\",\").split(\"a,b\", include_separators=True))",
+   "now": "The first call gives ['a', '-', 'b'], losing the '>'. The second raises IndexError. A parse action on the separator also replaces the yielded text with its return value.",
+   "should": "Yield the matched separator text, instring[s:e] taken from the same string that was scanned: ['a', '->', 'b'] and ['a', ',', 'b'].",
+   "why": "The docstring says the separating matching text is included, but t[0] is only the first result token and may not exist."
+  },
+  {
+   "where": "for t, s, e in self.scan_string(instring, max_matches=maxsplit):",
+   "input": "list((Literal(\";\") | White(\"\\n\")).split(\"a;b\\nc\")); or list(Literal(\"\\n\").leave_whitespace().split(\"a\\nb\"))",
+   "now": "['a', 'b\\nc'] and ['a\\nb']. The pre-scan skips the newline before the separator is tried.",
+   "should": "['a', 'b', 'c'] and ['a', 'b']",
+   "why": "With always_skip_whitespace=True, scan_string skips self.whiteChars even when the expression has skipWhitespace=False, so the separator never sees the characters it should match."
+  }
+ ],
+ "text": "I found three bugs in `ParserElement.split`. I traced them through the code but didn't run anything, so the outputs below are worked out by hand.\n\n1. **Tabs corrupt the output.** `scan_string` expands tabs before matching unless `keepTabs` is set, so the offsets it returns refer to the expanded string. `split` uses them to slice the original string (`pyparsing/core.py:1630-1635`). Any tab before a separator gives wrong pieces, with no error.\n\n2. **`include_separators=True` yields `t[0]`, not the matched separator** (`core.py:1633`). A multi-token separator is truncated, a parse action changes what comes out, and a separator with no tokens raises `IndexError`.\n\n3. **Whitespace that belongs to the separator can be skipped before matching.** `split` uses the default `always_skip_whitespace=True`. This builds a helper that skips `self.whiteChars` even when the expression itself has `skipWhitespace` off, so newline or leading-space separators can be silently missed. The root cause is in `scan_string` (`core.py:1433-1437`). `search_string` avoids it by passing `always_skip_whitespace=False`.\n\n```json\n[\n{\"where\": \"for t, s, e in self.scan_string(instring, max_matches=maxsplit):\", \"input\": \"list(Literal(\\\",\\\").split(\\\"a\\\\tb,c\\\"))\", \"now\": \"['a\\\\tb,c', ''] because s=9 and e=10 index the tab-expanded string but are used to slice the original.\", \"should\": \"['a\\\\tb', 'c']\", \"why\": \"scan_string calls expandtabs() unless keepTabs is set, so its offsets don't match the string split slices. Any tab before a separator silently gives wrong pieces.\"},\n{\"where\": \"yield t[0]\", \"input\": \"list((Literal(\\\"-\\\") + Literal(\\\">\\\")).split(\\\"a->b\\\", include_separators=True)); or list(Suppress(\\\",\\\").split(\\\"a,b\\\", include_separators=True))\", \"now\": \"The first call gives ['a', '-', 'b'], losing the '>'. The second raises IndexError. A parse action on the separator also replaces the yielded text with its return value.\", \"should\": \"Yield the matched separator text, instring[s:e] taken from the same string that was scanned: ['a', '->', 'b'] and ['a', ',', 'b'].\", \"why\": \"The docstring says the separating matching text is included, but t[0] is only the first result token and may not exist.\"},\n{\"where\": \"for t, s, e in self.scan_string(instring, max_matches=maxsplit):\", \"input\": \"list((Literal(\\\";\\\") | White(\\\"\\\\n\\\")).split(\\\"a;b\\\\nc\\\")); or list(Literal(\\\"\\\\n\\\").leave_whitespace().split(\\\"a\\\\nb\\\"))\", \"now\": \"['a', 'b\\\\nc'] and ['a\\\\nb']. The pre-scan skips the newline before the separator is tried.\", \"should\": \"['a', 'b', 'c'] and ['a', 'b']\", \"why\": \"With always_skip_whitespace=True, scan_string skips self.whiteChars even when the expression has skipWhitespace=False, so the separator never sees the characters it should match.\"}\n]\n```",
+ "cost": 0.1029139,
+ "looked": [
+  "{'pattern': 'def split\\\\b|def scan_string|def _trim_traceback|def transform_string|def search_string', 'path': 'pyparsing/core.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py', 'offset': 1370, 'limit': 280}",
+  "{'pattern': 'def preParse|def _skipIgnorables|def leave_whitespace|whiteChars|skipWhitespace =|class MatchFirst|class And\\\\(|class Or\\\\(|class White|class LineEnd|class LineStart|class StringEnd', 'path': 'pyparsing/core.py', 'output_mode': 'content'}",
+  "{'pattern': '\\\\.split\\\\(.*include_?[sS]eparators|def test.*[sS]plit', 'path': 'tests', 'output_mode': 'content', '-A': 25}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py', 'offset': 885, 'limit': 80}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py', 'offset': 3984, 'limit': 230}",
+  "{'file_path': 'SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py', 'offset': 4863, 'limit': 60}"
+ ]
+}

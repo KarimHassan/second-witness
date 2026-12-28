@@ -1,0 +1,6 @@
+17 agree, 0 disagree (tests saved in SCRATCH/run/tool/werkzeug-5c976d14/1.py)
+checked: SCRATCH/repos/pallets__werkzeug/w/5c976d14bf-before/src/werkzeug/sansio/request.py
+
+The author said this is not settled by what it was given:
+  - "+" in the query string (e.g. "q=a+b"), should it decode to a space (form encoding) or stay a literal "+" (generic URI syntax)?
+  - a key with a blank value (e.g. "a&b=1" or "a=&b=1"), should "a" be kept with the value "" or be dropped?

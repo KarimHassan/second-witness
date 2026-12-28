@@ -1,0 +1,45 @@
+{
+ "found": [
+  {
+   "where": "(u, v, min(G[u][v], key=lambda k: G[u][v][k][weight])) for u, v in edges",
+   "input": "G = nx.MultiGraph([(1, 2), (2, 3)]); steiner_tree(G, [1, 3])",
+   "now": "Raises KeyError: 'weight' (with either method).",
+   "should": "Return the path 1-2-3, treating each missing weight as 1.",
+   "why": "The documentation says a missing edge attribute defaults to 1. This line indexes the attribute directly, unlike lines 97 and 134, which use .get(weight, 1)."
+  },
+  {
+   "where": "G_3.add_edge(n1, n2, weight=G[n1][n2].get(weight, 1))",
+   "input": "steiner_tree(M, terminals, method='mehlhorn') where M is a weighted MultiGraph and the union of the chosen shortest paths contains a cycle with unequal edge weights.",
+   "now": "G[n1][n2] is the key-to-attributes mapping, so the lookup normally returns the default 1 for every edge. The second MST is effectively unweighted and may drop a light edge while keeping a heavy one.",
+   "should": "Use the minimum weight among the parallel edges, e.g. min(d.get(weight, 1) for d in G[n1][n2].values()).",
+   "why": "The second MST is chosen without the real weights, so the returned tree can be heavier than it should be."
+  },
+  {
+   "where": "G_3_mst = list(nx.minimum_spanning_edges(G_3, data=False, weight=weight))",
+   "input": "steiner_tree(G, terminals, weight='cost', method='mehlhorn') where the union of the chosen shortest paths contains a cycle with unequal costs.",
+   "now": "G_3 stores costs under the key 'weight' (line 92) but the MST reads 'cost'. Every edge counts as 1, so which cycle edge is dropped does not depend on cost.",
+   "should": "Store and read the same key, so the MST of G_3 is minimal by cost.",
+   "why": "With any weight name other than 'weight', the second MST is unweighted and can return a heavier tree."
+  },
+  {
+   "where": "T_S = nx.minimum_spanning_edges(G_S, weight=\"weight\", data=False)",
+   "input": "steiner_tree(G, terminals, weight='cost', method='kou') where the union of the metric-closure paths contains a cycle with unequal costs.",
+   "now": "The MST uses the 'weight' attribute, or 1 if it is absent, instead of 'cost'. It can keep expensive edges, or be steered by an unrelated 'weight' attribute.",
+   "should": "Pass weight=weight to minimum_spanning_edges.",
+   "why": "The documentation says the named attribute is used as the edge weight."
+  },
+  {
+   "where": "T = G.edge_subgraph(edges)",
+   "input": "steiner_tree(nx.path_graph(3), [1])",
+   "now": "Returns a graph with no nodes and no edges (with either method).",
+   "should": "Return a tree containing only node 1.",
+   "why": "The result is documented as a tree spanning the terminal nodes, but building it only from edges loses a lone terminal. The same happens to a component with only one terminal in a disconnected graph under mehlhorn."
+  }
+ ],
+ "text": "I found five bugs in `steiner_tree` and its helpers in `networkx/algorithms/approximation/steinertree.py`. I traced these by reading the code and did not run anything.\n\n1. **Multigraph edges without the weight attribute raise `KeyError`** (line 271). The documentation says a missing attribute counts as 1, and both helpers follow that rule, but the final key selection does not.\n2. **The default `mehlhorn` method ignores multigraph weights in its second spanning tree** (line 92). `G[n1][n2]` is the dictionary of parallel edges, so `.get(weight, 1)` doesn't read an edge's weight and normally returns 1.\n3. **`mehlhorn` ignores a custom `weight` name in that same step** (lines 92\u201394). The value is stored under `\"weight\"` but read back under `weight`.\n4. **`kou` ignores a custom `weight` name in its second spanning tree** (line 140), because `\"weight\"` is hardcoded.\n5. **A single terminal gives an empty graph** (line 273), so the terminal is not spanned.\n\nBugs 2\u20134 only change the result when the union of the shortest paths contains a cycle, for example when tied shortest paths are broken differently. The spanning tree can then drop the wrong edge and return a heavier tree. I haven't built or run a specific graph that triggers this.\n\n[\n{\"where\": \"(u, v, min(G[u][v], key=lambda k: G[u][v][k][weight])) for u, v in edges\", \"input\": \"G = nx.MultiGraph([(1, 2), (2, 3)]); steiner_tree(G, [1, 3])\", \"now\": \"Raises KeyError: 'weight' (with either method).\", \"should\": \"Return the path 1-2-3, treating each missing weight as 1.\", \"why\": \"The documentation says a missing edge attribute defaults to 1. This line indexes the attribute directly, unlike lines 97 and 134, which use .get(weight, 1).\"},\n{\"where\": \"G_3.add_edge(n1, n2, weight=G[n1][n2].get(weight, 1))\", \"input\": \"steiner_tree(M, terminals, method='mehlhorn') where M is a weighted MultiGraph and the union of the chosen shortest paths contains a cycle with unequal edge weights.\", \"now\": \"G[n1][n2] is the key-to-attributes mapping, so the lookup normally returns the default 1 for every edge. The second MST is effectively unweighted and may drop a light edge while keeping a heavy one.\", \"should\": \"Use the minimum weight among the parallel edges, e.g. min(d.get(weight, 1) for d in G[n1][n2].values()).\", \"why\": \"The second MST is chosen without the real weights, so the returned tree can be heavier than it should be.\"},\n{\"where\": \"G_3_mst = list(nx.minimum_spanning_edges(G_3, data=False, weight=weight))\", \"input\": \"steiner_tree(G, terminals, weight='cost', method='mehlhorn') where the union of the chosen shortest paths contains a cycle with unequal costs.\", \"now\": \"G_3 stores costs under the key 'weight' (line 92) but the MST reads 'cost'. Every edge counts as 1, so which cycle edge is dropped does not depend on cost.\", \"should\": \"Store and read the same key, so the MST of G_3 is minimal by cost.\", \"why\": \"With any weight name other than 'weight', the second MST is unweighted and can return a heavier tree.\"},\n{\"where\": \"T_S = nx.minimum_spanning_edges(G_S, weight=\\\"weight\\\", data=False)\", \"input\": \"steiner_tree(G, terminals, weight='cost', method='kou') where the union of the metric-closure paths contains a cycle with unequal costs.\", \"now\": \"The MST uses the 'weight' attribute, or 1 if it is absent, instead of 'cost'. It can keep expensive edges, or be steered by an unrelated 'weight' attribute.\", \"should\": \"Pass weight=weight to minimum_spanning_edges.\", \"why\": \"The documentation says the named attribute is used as the edge weight.\"},\n{\"where\": \"T = G.edge_subgraph(edges)\", \"input\": \"steiner_tree(nx.path_graph(3), [1])\", \"now\": \"Returns a graph with no nodes and no edges (with either method).\", \"should\": \"Return a tree containing only node 1.\", \"why\": \"The result is documented as a tree spanning the terminal nodes, but building it only from edges loses a lone terminal. The same happens to a component with only one terminal in a disconnected graph under mehlhorn.\"}\n]",
+ "cost": 0.0729479,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before/networkx/algorithms/approximation/steinertree.py'}",
+  "{'pattern': 'steiner', 'path': 'SCRATCH/repos/networkx__networkx/w/d95fe96a2a-before', '-i': True}"
+ ]
+}

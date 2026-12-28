@@ -1,0 +1,9 @@
+60 agree, 0 disagree (tests saved in SCRATCH/run/tool/photutils-48ed0647/2.py)
+checked: SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/detection/peakfinder.py
+
+The author thinks this is stated wrongly. Check it first:
+  - pixels outside the image are treated as zero, so edge peaks in all-negative images may be suppressed; I would expect outside pixels to be ignored, because a peak is defined as a maximum above the threshold within the local region of the image.
+
+The author said this is not settled by what it was given:
+  - when equal-valued peaks tie for the last place allowed by n_peaks, which of them should be returned?
+  - for an even box_size or footprint dimension, toward which side of the pixel does the local region extend?

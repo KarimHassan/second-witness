@@ -1,0 +1,49 @@
+{
+ "found": [
+  {
+   "where": "fig, ax = plt.subplots(\n                num_rows,\n                min(num_parameters, num_cols),\n                figsize=figsize,\n                sharey=sharey,\n            )",
+   "input": "f = plt.figure(); sbc_rank_plot(ranks, 100, fig=f)  # no ax; the single-axes branch `fig, ax = plt.subplots(1, 1, figsize=figsize)` does the same",
+   "now": "A new figure is created and returned, and the passed figure `f` is left empty.",
+   "should": "Create the subplots inside the passed figure and return it.",
+   "why": "`fig` is documented as the \"figure object to plot in\", but it is silently overwritten whenever `ax` is None."
+  },
+  {
+   "where": "show_ylabel=jj == 0,",
+   "input": "sbc_rank_plot(ranks, 100, plot_type=\"cdf\", show_ylabel=False), or show_ylabel=True with params_in_subplots=True",
+   "now": "The argument is ignored: the first subplot always shows the y-label and tick labels, and the others never do. The single-axes path (`show_ylabel=jj == (num_parameters - 1)`) also always shows them.",
+   "should": "Show or hide the y-labels and ticks according to `show_ylabel`.",
+   "why": "`show_ylabel` is documented as \"whether to show ylabels and ticks\", but only the histogram path uses it."
+  },
+  {
+   "where": "figsize = (num_parameters * 4, num_rows * 5) if params_in_subplots else (8, 5)",
+   "input": "sbc_rank_plot(ranks_with_10_parameters, 100, plot_type=\"hist\")  # num_cols=4",
+   "now": "The figure is 40 x 15 inches for a 3 x 4 grid, so each panel is about 10 inches wide, and it keeps widening with more parameters.",
+   "should": "Base the width on the number of columns, `min(num_parameters, num_cols) * 4`, giving 16 x 15 inches.",
+   "why": "The number of columns is capped at `num_cols`, but the width is not."
+  },
+  {
+   "where": "x=np.linspace(0, num_posterior_samples, num_bins),",
+   "input": "sbc_rank_plot(ranks_with_30_runs, 100, plot_type=\"hist\")  # default num_bins = max(30 // 20, 1) = 1; also an explicit num_bins=1",
+   "now": "`linspace` returns only [0], so `fill_between` draws a zero-width band that is invisible, although `show_uniform_region=True`.",
+   "should": "The band should span [0, num_posterior_samples], for example by using at least two x points.",
+   "why": "With fewer than 40 SBC runs, the default histogram silently loses its uniformity region."
+  },
+  {
+   "where": "plt.sca(ax.flat[jj])",
+   "input": "from matplotlib.figure import Figure; f = Figure(); a = f.subplots(); sbc_rank_plot(ranks_1_parameter, 100, fig=f, ax=a)  # `plt.sca(ax)` on the single-axes path too",
+   "now": "It raises, because `plt.sca` requires a figure managed by pyplot.",
+   "should": "Draw on the given axes using Axes methods, without going through pyplot's current-axes state.",
+   "why": "A valid Axes that the documentation says can be passed in is rejected."
+  }
+ ],
+ "text": "I found five bugs in `sbc_rank_plot` (through `_sbc_rank_plot`, in `sbi/analysis/plot.py`). I found them by reading the code and existing tests; I did not run anything.\n\n1. **`fig` is ignored when `ax` is not given.** `plt.subplots` creates a new figure and overwrites `fig`, so the caller's figure stays empty.\n2. **`show_ylabel` has no effect for `cdf` and `cdf-diff`.** The first subplot (or the single shared axes) always gets a y-label and tick labels, and the others never do. These are the default plot types.\n3. **The default figure width grows with the number of parameters, not columns.** With 10 parameters and 4 columns, the figure is 40 \u00d7 15 inches. The docstring's `(len(ranks) * 4, 5)` also doesn't match the code.\n4. **The histogram uniformity band disappears when there is one bin.** This happens by default with fewer than 40 SBC runs.\n5. **An `ax` from a figure not managed by pyplot raises.** This affects object-oriented `matplotlib.figure.Figure()` use, common in GUIs and servers. It comes from `plt.sca`, and the exact error depends on the Matplotlib version.\n\n[{\"where\": \"fig, ax = plt.subplots(\\n                num_rows,\\n                min(num_parameters, num_cols),\\n                figsize=figsize,\\n                sharey=sharey,\\n            )\", \"input\": \"f = plt.figure(); sbc_rank_plot(ranks, 100, fig=f)  # no ax; the single-axes branch `fig, ax = plt.subplots(1, 1, figsize=figsize)` does the same\", \"now\": \"A new figure is created and returned, and the passed figure `f` is left empty.\", \"should\": \"Create the subplots inside the passed figure and return it.\", \"why\": \"`fig` is documented as the \\\"figure object to plot in\\\", but it is silently overwritten whenever `ax` is None.\"}, {\"where\": \"show_ylabel=jj == 0,\", \"input\": \"sbc_rank_plot(ranks, 100, plot_type=\\\"cdf\\\", show_ylabel=False), or show_ylabel=True with params_in_subplots=True\", \"now\": \"The argument is ignored: the first subplot always shows the y-label and tick labels, and the others never do. The single-axes path (`show_ylabel=jj == (num_parameters - 1)`) also always shows them.\", \"should\": \"Show or hide the y-labels and ticks according to `show_ylabel`.\", \"why\": \"`show_ylabel` is documented as \\\"whether to show ylabels and ticks\\\", but only the histogram path uses it.\"}, {\"where\": \"figsize = (num_parameters * 4, num_rows * 5) if params_in_subplots else (8, 5)\", \"input\": \"sbc_rank_plot(ranks_with_10_parameters, 100, plot_type=\\\"hist\\\")  # num_cols=4\", \"now\": \"The figure is 40 x 15 inches for a 3 x 4 grid, so each panel is about 10 inches wide, and it keeps widening with more parameters.\", \"should\": \"Base the width on the number of columns, `min(num_parameters, num_cols) * 4`, giving 16 x 15 inches.\", \"why\": \"The number of columns is capped at `num_cols`, but the width is not.\"}, {\"where\": \"x=np.linspace(0, num_posterior_samples, num_bins),\", \"input\": \"sbc_rank_plot(ranks_with_30_runs, 100, plot_type=\\\"hist\\\")  # default num_bins = max(30 // 20, 1) = 1; also an explicit num_bins=1\", \"now\": \"`linspace` returns only [0], so `fill_between` draws a zero-width band that is invisible, although `show_uniform_region=True`.\", \"should\": \"The band should span [0, num_posterior_samples], for example by using at least two x points.\", \"why\": \"With fewer than 40 SBC runs, the default histogram silently loses its uniformity region.\"}, {\"where\": \"plt.sca(ax.flat[jj])\", \"input\": \"from matplotlib.figure import Figure; f = Figure(); a = f.subplots(); sbc_rank_plot(ranks_1_parameter, 100, fig=f, ax=a)  # `plt.sca(ax)` on the single-axes path too\", \"now\": \"It raises, because `plt.sca` requires a figure managed by pyplot.\", \"should\": \"Draw on the given axes using Axes methods, without going through pyplot's current-axes state.\", \"why\": \"A valid Axes that the documentation says can be passed in is rejected.\"}]",
+ "cost": 0.1878895,
+ "looked": [
+  "{'pattern': 'def sbc_rank_plot|def _sbc_rank_plot|sbc_rank_plot', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/sbi/analysis/plot.py', 'offset': 1700, 'limit': 600}",
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/sbi/analysis/plot.py', 'offset': 2298, 'limit': 80}",
+  "{'pattern': 'def ensure_numpy', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'def run_sbc|def _run_sbc|ranks = |reduce_fns|def check_sbc', 'path': 'sbi/diagnostics/sbc.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/sbi-dev__sbi/w/b75165b541-before/tests/plot_test.py', 'offset': 415, 'limit': 240}"
+ ]
+}

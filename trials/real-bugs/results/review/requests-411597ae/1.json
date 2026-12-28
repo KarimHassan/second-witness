@@ -1,0 +1,26 @@
+{
+ "found": [
+  {
+   "where": "if name and isinstance(name, (str, bytes)) and name[0] != \"<\" and name[-1] != \">\":",
+   "input": "guess_filename(obj) where obj.name == b\"<stdin>\"",
+   "now": "Returns b\"<stdin>\", because name[0] and name[-1] are ints for bytes and never equal \"<\" or \">\". In a files= upload, this becomes the filename.",
+   "should": "Return None, as it does for the str \"<stdin>\".",
+   "why": "The function explicitly accepts bytes names, but the placeholder filter has no effect on them."
+  },
+  {
+   "where": "if name and isinstance(name, (str, bytes)) and name[0] != \"<\" and name[-1] != \">\":",
+   "input": "requests.post(url, files={\"upload\": open(\"<draft> notes.txt\", \"rb\")}) on a filesystem that allows these characters",
+   "now": "guess_filename returns None, so the file is uploaded with the filename \"upload\".",
+   "should": "Return \"<draft> notes.txt\". Only names wrapped in both \"<\" and \">\" should be treated as placeholders.",
+   "why": "A legitimate filename that only starts with \"<\" or only ends with \">\" is silently replaced by the form field name."
+  }
+ ],
+ "text": "I found two bugs in `guess_filename` (`src/requests/utils.py:283-287`), both in the check that is meant to skip placeholder names such as `<stdin>`. I found them by reading the code and did not run anything.\n\n1. **Bytes placeholders are not filtered.** Indexing `bytes` gives an `int`, so `name[0] != \"<\"` and `name[-1] != \">\"` are always true for a bytes name. A name of `b\"<stdin>\"` is returned as a filename, while `\"<stdin>\"` gives `None`.\n2. **Real filenames with a bracket at one end are rejected (minor, edge case).** A name is discarded if it starts with `<` *or* ends with `>`, although a `<...>` placeholder has both. The check also runs on the whole path before `basename`. `prepare_body` then silently uploads the file under the form field's name (`models.py:233`).\n\n[\n  {\n    \"where\": \"if name and isinstance(name, (str, bytes)) and name[0] != \\\"<\\\" and name[-1] != \\\">\\\":\",\n    \"input\": \"guess_filename(obj) where obj.name == b\\\"<stdin>\\\"\",\n    \"now\": \"Returns b\\\"<stdin>\\\", because name[0] and name[-1] are ints for bytes and never equal \\\"<\\\" or \\\">\\\". In a files= upload, this becomes the filename.\",\n    \"should\": \"Return None, as it does for the str \\\"<stdin>\\\".\",\n    \"why\": \"The function explicitly accepts bytes names, but the placeholder filter has no effect on them.\"\n  },\n  {\n    \"where\": \"if name and isinstance(name, (str, bytes)) and name[0] != \\\"<\\\" and name[-1] != \\\">\\\":\",\n    \"input\": \"requests.post(url, files={\\\"upload\\\": open(\\\"<draft> notes.txt\\\", \\\"rb\\\")}) on a filesystem that allows these characters\",\n    \"now\": \"guess_filename returns None, so the file is uploaded with the filename \\\"upload\\\".\",\n    \"should\": \"Return \\\"<draft> notes.txt\\\". Only names wrapped in both \\\"<\\\" and \\\">\\\" should be treated as placeholders.\",\n    \"why\": \"A legitimate filename that only starts with \\\"<\\\" or only ends with \\\">\\\" is silently replaced by the form field name.\"\n  }\n]",
+ "cost": 0.0416436,
+ "looked": [
+  "{'pattern': 'guess_filename', 'output_mode': 'content'}",
+  "{'pattern': 'def guess_filename|def super_len', 'path': 'src/requests/utils.py', 'output_mode': 'content', '-A': 20}",
+  "{'file_path': 'SCRATCH/repos/psf__requests/w/411597aec6-before/tests/test_utils.py', 'offset': 315, 'limit': 30}",
+  "{'file_path': 'SCRATCH/repos/psf__requests/w/411597aec6-before/src/requests/models.py', 'offset': 215, 'limit': 40}"
+ ]
+}

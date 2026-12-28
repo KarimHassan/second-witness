@@ -1,0 +1,5 @@
+16 agree, 0 disagree (tests saved in SCRATCH/run/tool/sbi-f1948403/1.py)
+checked: SCRATCH/repos/sbi-dev__sbi/w/f1948403f5-before/sbi/samplers/vi/vi_quality_control.py
+
+The author said this is not settled by what it was given:
+  - "fit a line" and "R2" do not say whether the line has a free intercept or passes through the origin (nor how R2 is then centred), so which fit should be used for an imperfect q?

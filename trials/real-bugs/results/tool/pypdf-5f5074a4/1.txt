@@ -1,0 +1,9 @@
+43 agree, 1 disagree (tests saved in SCRATCH/run/tool/pypdf-5f5074a4/1.py)
+checked: SCRATCH/repos/py-pdf__pypdf/w/5f5074a45f-before/pypdf/generic/_data_structures.py
+
+  test_leading_white_space_is_skipped
+    pypdf.errors.PdfReadError: Invalid Elementary Object starting with b' ' @0: b'  \n42 '
+
+The author said this is not settled by what it was given:
+  - the unit of the parsing budget is not stated; what does one unit pay for (a byte, a token, an element), and do nested containers or stream data cost extra?
+  - the meaning of a list or dict forced_encoding is not stated; is it indexed by byte value, and what happens to bytes it does not cover?

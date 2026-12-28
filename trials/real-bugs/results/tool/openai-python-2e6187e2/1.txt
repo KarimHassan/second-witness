@@ -1,0 +1,9 @@
+6 agree, 0 disagree (tests saved in SCRATCH/run/tool/openai-python-2e6187e2/1.py)
+checked: SCRATCH/repos/openai__openai-python/w/2e6187e213-before/src/openai/lib/responses_tool_runner.py
+
+The author thinks this is stated wrongly. Check it first:
+  - the docstring says to use "close/aclose or contextlib.closing/aclosing", but this method returns a synchronous Generator, so only close and contextlib.closing should apply.
+
+The author said this is not settled by what it was given:
+  - max_steps has no definition here; does it count model responses, rounds of tool execution, or individual tool calls?
+  - when supply_outputs covers only some of a turn's calls, does the runner execute the omitted calls, or must the caller supply all of them?

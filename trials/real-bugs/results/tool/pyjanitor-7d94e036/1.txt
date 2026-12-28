@@ -1,0 +1,11 @@
+11 agree, 1 disagree (tests saved in SCRATCH/run/tool/pyjanitor-7d94e036/1.py)
+checked: SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/janitor/timeseries.py
+
+  test_complete_unsorted_data_is_returned_unmodified
+    AssertionError: DataFrame.index are different
+
+The author thinks this is stated wrongly. Check it first:
+  - the defaults are taken from "the minimum/maximum value in `time_series`", I would expect "in the DataFrame's DatetimeIndex", because no `time_series` argument exists in the signature.
+
+The author said this is not settled by what it was given:
+  - existing rows that fall between grid points or outside a supplied first/last timestamp, should they be kept or dropped?

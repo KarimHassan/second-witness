@@ -1,0 +1,94 @@
+{
+ "found": [
+  {
+   "where": "result.residual = self.__residual(result.x)  (abort branch, after `self._abort = False`)",
+   "input": "Minimizer(res, pars, iter_cb=lambda *a, **k: True).scalar_minimize(method='Nelder-Mead'); or an iter_cb that aborts on a time limit or a parameter threshold",
+   "now": "The evaluation made to fill in the aborted result calls iter_cb again. It returns True again, and AbortFitException propagates to the caller.",
+   "should": "Return a MinimizerResult with aborted=True and success=False.",
+   "why": "Clearing self._abort does not stop the callback from setting it again, and this call is outside any try block."
+  },
+  {
+   "where": "result.residual = self.__residual(result.x)\n            result.nfev -= 1",
+   "input": "Run a fit and note result.nfev = N, then rerun the same deterministic fit with max_nfev=N",
+   "now": "The solver finishes within budget, but the extra final evaluation makes nfev N+1 > max_nfev and raises an uncaught AbortFitException. An iter_cb that first returns True on this call also escapes.",
+   "should": "Return the successful result, since this bookkeeping evaluation should not count against the budget or abort the fit.",
+   "why": "__residual enforces max_nfev and iter_cb on every call, including this one after the try block."
+  },
+  {
+   "where": "_covar_ndt = self._calculate_covariance_matrix(result.x)",
+   "input": "With numdifftools installed, an array-residual fit that converges just under max_nfev (e.g. max_nfev = solver evaluations + 2), or with an iter_cb such as `iter > N` that is first true during the Hessian evaluations",
+   "now": "The Hessian calls penalty, which raises AbortFitException. _calculate_covariance_matrix catches only LinAlgError and ValueError, so the whole fit raises.",
+   "should": "Return the converged result, computing the covariance outside the budget or leaving covar=None.",
+   "why": "A successful fit is lost during optional error estimation. nfev is restored afterwards, but the limit is still enforced during it."
+  },
+  {
+   "where": "self.max_nfev = 5*self.max_nfev",
+   "input": "m = Minimizer(res, pars, max_nfev=100); m.scalar_minimize(method='COBYLA'); m.scalar_minimize(method='COBYLA')  (same with COBYQA)",
+   "now": "The second fit gives the solver a limit of 500, the next one 2500, and later fits with other methods also inherit the inflated limit.",
+   "should": "Every call should honour the user's max_nfev of 100.",
+   "why": "The internal safety margin is written back to the persistent attribute that set_max_nfev reads on the next call."
+  },
+  {
+   "where": "self.jacfcn = fmin_kws.pop('jac')\n            fmin_kws['jac'] = self._jacobian",
+   "input": "minimizer.scalar_minimize(method='BFGS', jac='3-point')  (or jac=None, or jac=True)",
+   "now": "The non-callable value is wrapped and later called, raising TypeError (for example \"'str' object is not callable\").",
+   "should": "Pass non-callable jac values through to scipy.optimize.minimize unchanged.",
+   "why": "The docstring says extra keywords are options for scipy.optimize.minimize, which accepts these values."
+  },
+  {
+   "where": "if 'hess' in fmin_kws and method not in ('Newton-CG', 'dogleg',",
+   "input": "A parameter with min=0, max=10, fitted with scalar_minimize(method='trust-exact', Dfun=grad, hess=hess), where grad and hess are derivatives with respect to the parameter values",
+   "now": "hess is passed to SciPy unwrapped. It receives internal (transformed) values and returns an unscaled Hessian, while the gradient is transformed, so steps are wrong and the fit can converge poorly or fail.",
+   "should": "Evaluate hess at the external parameter values and apply the chain rule for the bounds transformation, including its second-derivative term.",
+   "why": "The docstring states that bounds work with all these methods, but only jac is converted to internal coordinates."
+  },
+  {
+   "where": "fmin_kws = dict(method=method, options={'maxiter': 2*self.max_nfev})",
+   "input": "minimizer.scalar_minimize(method='Nelder-Mead') with no tol argument",
+   "now": "No tol is set, so SciPy's solver defaults apply (and differential_evolution uses tol=0.01).",
+   "should": "Use tol=1.e-7, as the docstring's default-value table says, or correct the table.",
+   "why": "Fits stop at different, typically looser, tolerances than documented."
+  },
+  {
+   "where": "if 'jac' in fmin_kws and method not in ('CG', 'BFGS', 'Newton-CG',\n                                                'L-BFGS-B', 'TNC', 'SLSQP',\n                                                'dogleg', 'trust-ncg',\n                                                'trust-krylov', 'trust-exact'):",
+   "input": "minimizer.scalar_minimize(method='trust-constr', Dfun=grad)",
+   "now": "The gradient is silently discarded and SciPy uses finite differences.",
+   "should": "Pass the wrapped gradient to trust-constr, which supports jac.",
+   "why": "'trust-constr' is missing from this list although it is included in the hess list."
+  },
+  {
+   "where": "if 'jac' in fmin_kws and method not in ('CG', 'BFGS', 'Newton-CG',",
+   "input": "minimizer.scalar_minimize(method='bfgs', Dfun=grad), or method='cobyla' with max_nfev set",
+   "now": "SciPy accepts the lowercase name, but the case-sensitive checks drop jac and hess and skip the COBYLA/COBYQA budget handling. 'differential_Evolution'-style variants also miss the DE branch.",
+   "should": "Compare method names case-insensitively, or normalise them first.",
+   "why": "Minimizer.minimize normalises these names, but a direct scalar_minimize call gets silently different behaviour."
+  },
+  {
+   "where": "fmin_kws.update(kws)",
+   "input": "minimizer.scalar_minimize(method='COBYLA', max_nfev=5000, options={'rhobeg': 0.5})",
+   "now": "The user's options dict replaces the built-in one, dropping maxiter (and maxfun or maxfev), so the solver's own smaller default limit applies.",
+   "should": "Merge the user options into the defaults, keeping the max_nfev-derived limits unless they are explicitly overridden.",
+   "why": "Setting an unrelated solver option silently disables the requested evaluation budget."
+  },
+  {
+   "where": "if k in kwargs:\n                    kwargs[k] = v",
+   "input": "minimizer.scalar_minimize(method='differential_evolution', rng=1)",
+   "now": "rng is not in the whitelist and is silently dropped (seed stays None), so repeated runs are not reproducible.",
+   "should": "Forward rng to differential_evolution where SciPy supports it, or raise for unsupported keywords.",
+   "why": "The docstring says extra keywords are passed to the minimizer, and rng is SciPy's current seeding argument."
+  }
+ ],
+ "text": "I found 11 bugs in `scalar_minimize`, listed below with the most important first. I couldn't run code here and couldn't read SciPy's source, so these come from reading the repository. The claims about SciPy's behaviour (items 4, 5, 7, 9 and 11) rely on my knowledge of it.\n\n1. An `iter_cb` that keeps returning `True` makes the abort handling itself raise.\n2. The final residual evaluation can exceed `max_nfev` and raise after a successful solve.\n3. The covariance step counts against `max_nfev` and `iter_cb`, and doesn't catch the abort.\n4. `COBYLA` and `COBYQA` multiply `self.max_nfev` by 5, and the value carries into later fits.\n5. `jac='2-point'`, `'3-point'` or `None` raises `TypeError`.\n6. A user `hess` isn't adjusted for the bounds transformation.\n7. The documented default `tol=1.e-7` is never applied.\n8. `trust-constr` silently drops a user Jacobian.\n9. Method names in a different case silently lose `jac` and `hess`, and the `COBYLA` budget setup.\n10. Passing `options` replaces the iteration limit derived from `max_nfev`.\n11. `differential_evolution` silently drops `rng`.\n\n[\n{\"where\": \"result.residual = self.__residual(result.x)  (abort branch, after `self._abort = False`)\", \"input\": \"Minimizer(res, pars, iter_cb=lambda *a, **k: True).scalar_minimize(method='Nelder-Mead'); or an iter_cb that aborts on a time limit or a parameter threshold\", \"now\": \"The evaluation made to fill in the aborted result calls iter_cb again. It returns True again, and AbortFitException propagates to the caller.\", \"should\": \"Return a MinimizerResult with aborted=True and success=False.\", \"why\": \"Clearing self._abort does not stop the callback from setting it again, and this call is outside any try block.\"},\n{\"where\": \"result.residual = self.__residual(result.x)\\n            result.nfev -= 1\", \"input\": \"Run a fit and note result.nfev = N, then rerun the same deterministic fit with max_nfev=N\", \"now\": \"The solver finishes within budget, but the extra final evaluation makes nfev N+1 > max_nfev and raises an uncaught AbortFitException. An iter_cb that first returns True on this call also escapes.\", \"should\": \"Return the successful result, since this bookkeeping evaluation should not count against the budget or abort the fit.\", \"why\": \"__residual enforces max_nfev and iter_cb on every call, including this one after the try block.\"},\n{\"where\": \"_covar_ndt = self._calculate_covariance_matrix(result.x)\", \"input\": \"With numdifftools installed, an array-residual fit that converges just under max_nfev (e.g. max_nfev = solver evaluations + 2), or with an iter_cb such as `iter > N` that is first true during the Hessian evaluations\", \"now\": \"The Hessian calls penalty, which raises AbortFitException. _calculate_covariance_matrix catches only LinAlgError and ValueError, so the whole fit raises.\", \"should\": \"Return the converged result, computing the covariance outside the budget or leaving covar=None.\", \"why\": \"A successful fit is lost during optional error estimation. nfev is restored afterwards, but the limit is still enforced during it.\"},\n{\"where\": \"self.max_nfev = 5*self.max_nfev\", \"input\": \"m = Minimizer(res, pars, max_nfev=100); m.scalar_minimize(method='COBYLA'); m.scalar_minimize(method='COBYLA')  (same with COBYQA)\", \"now\": \"The second fit gives the solver a limit of 500, the next one 2500, and later fits with other methods also inherit the inflated limit.\", \"should\": \"Every call should honour the user's max_nfev of 100.\", \"why\": \"The internal safety margin is written back to the persistent attribute that set_max_nfev reads on the next call.\"},\n{\"where\": \"self.jacfcn = fmin_kws.pop('jac')\\n            fmin_kws['jac'] = self._jacobian\", \"input\": \"minimizer.scalar_minimize(method='BFGS', jac='3-point')  (or jac=None, or jac=True)\", \"now\": \"The non-callable value is wrapped and later called, raising TypeError (for example \\\"'str' object is not callable\\\").\", \"should\": \"Pass non-callable jac values through to scipy.optimize.minimize unchanged.\", \"why\": \"The docstring says extra keywords are options for scipy.optimize.minimize, which accepts these values.\"},\n{\"where\": \"if 'hess' in fmin_kws and method not in ('Newton-CG', 'dogleg',\", \"input\": \"A parameter with min=0, max=10, fitted with scalar_minimize(method='trust-exact', Dfun=grad, hess=hess), where grad and hess are derivatives with respect to the parameter values\", \"now\": \"hess is passed to SciPy unwrapped. It receives internal (transformed) values and returns an unscaled Hessian, while the gradient is transformed, so steps are wrong and the fit can converge poorly or fail.\", \"should\": \"Evaluate hess at the external parameter values and apply the chain rule for the bounds transformation, including its second-derivative term.\", \"why\": \"The docstring states that bounds work with all these methods, but only jac is converted to internal coordinates.\"},\n{\"where\": \"fmin_kws = dict(method=method, options={'maxiter': 2*self.max_nfev})\", \"input\": \"minimizer.scalar_minimize(method='Nelder-Mead') with no tol argument\", \"now\": \"No tol is set, so SciPy's solver defaults apply (and differential_evolution uses tol=0.01).\", \"should\": \"Use tol=1.e-7, as the docstring's default-value table says, or correct the table.\", \"why\": \"Fits stop at different, typically looser, tolerances than documented.\"},\n{\"where\": \"if 'jac' in fmin_kws and method not in ('CG', 'BFGS', 'Newton-CG',\\n                                                'L-BFGS-B', 'TNC', 'SLSQP',\\n                                                'dogleg', 'trust-ncg',\\n                                                'trust-krylov', 'trust-exact'):\", \"input\": \"minimizer.scalar_minimize(method='trust-constr', Dfun=grad)\", \"now\": \"The gradient is silently discarded and SciPy uses finite differences.\", \"should\": \"Pass the wrapped gradient to trust-constr, which supports jac.\", \"why\": \"'trust-constr' is missing from this list although it is included in the hess list.\"},\n{\"where\": \"if 'jac' in fmin_kws and method not in ('CG', 'BFGS', 'Newton-CG',\", \"input\": \"minimizer.scalar_minimize(method='bfgs', Dfun=grad), or method='cobyla' with max_nfev set\", \"now\": \"SciPy accepts the lowercase name, but the case-sensitive checks drop jac and hess and skip the COBYLA/COBYQA budget handling. 'differential_Evolution'-style variants also miss the DE branch.\", \"should\": \"Compare method names case-insensitively, or normalise them first.\", \"why\": \"Minimizer.minimize normalises these names, but a direct scalar_minimize call gets silently different behaviour.\"},\n{\"where\": \"fmin_kws.update(kws)\", \"input\": \"minimizer.scalar_minimize(method='COBYLA', max_nfev=5000, options={'rhobeg': 0.5})\", \"now\": \"The user's options dict replaces the built-in one, dropping maxiter (and maxfun or maxfev), so the solver's own smaller default limit applies.\", \"should\": \"Merge the user options into the defaults, keeping the max_nfev-derived limits unless they are explicitly overridden.\", \"why\": \"Setting an unrelated solver option silently disables the requested evaluation budget.\"},\n{\"where\": \"if k in kwargs:\\n                    kwargs[k] = v\", \"input\": \"minimizer.scalar_minimize(method='differential_evolution', rng=1)\", \"now\": \"rng is not in the whitelist and is silently dropped (seed stays None), so repeated runs are not reproducible.\", \"should\": \"Forward rng to differential_evolution where SciPy supports it, or raise for unsupported keywords.\", \"why\": \"The docstring says extra keywords are passed to the minimizer, and rng is SciPy's current seeding argument.\"}\n]",
+ "cost": 0.24756679999999998,
+ "looked": [
+  "{'pattern': 'def scalar_minimize|def _int2ext|def penalty|def __residual|def prepare_fit|def _calculate_uncertainties|def _calculate_covariance|def _abort|class MinimizerResult|class AbortFitException|def coerce_float64|def _handle_nan|def _nan_policy|def minimize\\\\b', 'path': 'lmfit/minimizer.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/lmfit/minimizer.py', 'offset': 170, 'limit': 820}",
+  "{'file_path': 'SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/lmfit/minimizer.py', 'offset': 2340, 'limit': 230}",
+  "{'file_path': 'SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/lmfit/minimizer.py', 'offset': 988, 'limit': 140}",
+  "{'pattern': 'SCALAR_METHODS = |maxeval_warning = |thisfuncname|^from|^import|HAS_NUMDIFF|class AbortFit', 'path': 'lmfit/minimizer.py', 'output_mode': 'content', '-A': 3}",
+  "{'pattern': 'def setup_bounds|def from_internal|def scale_gradient', 'path': 'lmfit/parameter.py', 'output_mode': 'content', '-A': 55}",
+  "{'pattern': \"scalar_minimize|Dfun|'hess'|hess=|jac=|workers\", 'glob': '{lmfit,tests,doc,examples}/**/*.{py,rst}', 'output_mode': 'content'}",
+  "{'pattern': '/{opt,usr,Library,private/tmp/claude-501/s/588181966757}/**/scipy/optimize/{_minimize,_tnc,_trustregion_constr/minimize_trustregion_constr}.py'}",
+  "{'file_path': 'SCRATCH/repos/lmfit__lmfit-py/w/6d26a15fcf-before/tests/test_itercb.py'}"
+ ]
+}

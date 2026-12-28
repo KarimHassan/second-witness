@@ -1,0 +1,6 @@
+39 agree, 0 disagree (tests saved in SCRATCH/run/tool/photutils-48ed0647/1.py)
+checked: SCRATCH/repos/astropy__photutils/w/48ed0647de-before/photutils/detection/peakfinder.py
+
+The author said this is not settled by what it was given:
+  - a plateau such as a 2x2 saturated core has several pixels equally near its centroid; which of them should be returned as the peak?
+  - when equal-valued peaks straddle the n_peaks cutoff, which of them should be kept?

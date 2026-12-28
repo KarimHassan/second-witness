@@ -1,0 +1,6 @@
+5 agree, 0 disagree (tests saved in SCRATCH/run/tool/virtualenv-f2142c31/2.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/src/virtualenv/app_data/cache_migration.py
+
+The author said this is not settled by what it was given:
+  - the cache and legacy locations are not stated, so migration and incomplete migration are not tested here; which paths and overrides define them, and what makes a migration incomplete?
+  - "needs an existing directory" does not say what happens when none exists; should read_only=True then return a not-yet-created path, a legacy path, or create the directory?

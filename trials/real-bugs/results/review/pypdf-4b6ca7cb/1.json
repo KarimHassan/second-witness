@@ -1,0 +1,51 @@
+{
+ "found": [
+  {
+   "where": "if self._table_index == 511:",
+   "input": "LZWDecode.decode(data, DictionaryObject({NameObject('/EarlyChange'): NumberObject(0)})), where data was LZW-encoded with EarlyChange 0 and is long enough to pass table index 511",
+   "now": "/EarlyChange is never read. The code width goes to 10, 11 and 12 bits one code too early, so the output is garbled or an unrelated error is raised.",
+   "should": "With EarlyChange 0, widen the codes one entry later (at 512, 1024 and 2048), or at least raise PdfReadError for the unsupported parameter.",
+   "why": "/EarlyChange is a standard LZWDecode parameter, and the docstring says decode_parms is honoured and that unsupported parameters raise PdfReadError."
+  },
+  {
+   "where": "bpp = row_length // columns",
+   "input": "LZWDecode.decode(LzwCodec().encode(b'\\x11\\x11'), {'/Predictor': 2, '/Columns': 4, '/BitsPerComponent': 4})",
+   "now": "bpp is 0, so every byte is added to itself and the result is b'\\x22\\x22'. Other 1, 2 or 4 bit layouts with a non-zero bpp add whole bytes, which is also wrong.",
+   "should": "Accumulate sample by sample within each row, modulo 2**BitsPerComponent, giving b'\\x12\\x34'.",
+   "why": "TIFF prediction works on colour components, not bytes, so sub-byte images are silently corrupted."
+  },
+  {
+   "where": "predictor = self._parameters.get(\"/Predictor\", 1)",
+   "input": "/DecodeParms << /Predictor 5 0 R >> where object 5 is 12 (or 1), or << /Predictor null >>",
+   "now": "The unresolved IndirectObject or NullObject fails both equality tests, and `10 <= predictor` raises TypeError.",
+   "should": "Resolve the reference with .get_object(), and treat null as the default of 1.",
+   "why": "PDF allows dictionary values to be indirect or null, and the other predictor parameters are already resolved this way."
+  },
+  {
+   "where": "return Predictor(decode_parms).decode(LZWDecode.Decoder(data).decode())",
+   "input": "LZWDecode.decode('abc')",
+   "now": "TypeError from `(self._next_data << 8) | data[self._byte_pointer]`, because indexing a str gives a str.",
+   "should": "Encode str input to bytes before decoding, as ASCIIHexDecode and ASCII85Decode do, or stop documenting str as accepted.",
+   "why": "The docstring says `data: ``bytes`` or ``str`` text to decode`."
+  },
+  {
+   "where": "output_stream.write(decoded := self.decoding_table[code])",
+   "input": "LZWDecode.decode(b'\\x80\\x4b\\x20\\x20') (clear, 300, EOD), or LZWDecode.decode(b'\\x80\\x10\\x65\\x90\\x10') (clear, 65, 300, EOD)",
+   "now": "The first returns b'' and the second returns b'AAA'. The invalid code 300 is accepted without any error or warning.",
+   "should": "Raise PdfStreamError (or at least warn) for a non-literal code right after a clear, and for any code greater than the next table index.",
+   "why": "Corrupt data yields silently wrong output, while the same kind of bad first code without a preceding clear raises PdfStreamError."
+  }
+ ],
+ "text": "I found five bugs in `LZWDecode.decode`. I traced them by reading the code and did not run anything.\n\n1. **`/EarlyChange 0` is ignored** (`pypdf/_codecs/_codecs.py:287-292`). The decoder always widens codes one entry early, which is correct only for the default value of 1. A valid stream that sets 0 is misdecoded once it grows past the 9-bit range, and no error says the parameter is unsupported.\n2. **TIFF predictor is wrong for 1, 2 and 4 bits per component** (`pypdf/_codecs/_predictors.py:79`). It adds whole bytes, not samples, and `bpp` can even be 0, so each byte is added to itself.\n3. **An indirect or null `/Predictor` raises `TypeError`** (`pypdf/_codecs/_predictors.py:56`). `.get()` does not resolve references, unlike the handling of `/Columns` and the other parameters.\n4. **`str` input raises `TypeError`**, although the docstring says `str` is accepted.\n5. **Out-of-range codes in corrupt data are silently accepted** (`pypdf/_codecs/_codecs.py:250` and `:258-268`). The decoder raises for a bad first code only when no clear-table code comes before it. This one matters least.\n\nBugs 2 and 3 are in the shared `Predictor` class, so they should affect `FlateDecode` too.\n\n[\n{\"where\": \"if self._table_index == 511:\", \"input\": \"LZWDecode.decode(data, DictionaryObject({NameObject('/EarlyChange'): NumberObject(0)})), where data was LZW-encoded with EarlyChange 0 and is long enough to pass table index 511\", \"now\": \"/EarlyChange is never read. The code width goes to 10, 11 and 12 bits one code too early, so the output is garbled or an unrelated error is raised.\", \"should\": \"With EarlyChange 0, widen the codes one entry later (at 512, 1024 and 2048), or at least raise PdfReadError for the unsupported parameter.\", \"why\": \"/EarlyChange is a standard LZWDecode parameter, and the docstring says decode_parms is honoured and that unsupported parameters raise PdfReadError.\"},\n{\"where\": \"bpp = row_length // columns\", \"input\": \"LZWDecode.decode(LzwCodec().encode(b'\\\\x11\\\\x11'), {'/Predictor': 2, '/Columns': 4, '/BitsPerComponent': 4})\", \"now\": \"bpp is 0, so every byte is added to itself and the result is b'\\\\x22\\\\x22'. Other 1, 2 or 4 bit layouts with a non-zero bpp add whole bytes, which is also wrong.\", \"should\": \"Accumulate sample by sample within each row, modulo 2**BitsPerComponent, giving b'\\\\x12\\\\x34'.\", \"why\": \"TIFF prediction works on colour components, not bytes, so sub-byte images are silently corrupted.\"},\n{\"where\": \"predictor = self._parameters.get(\\\"/Predictor\\\", 1)\", \"input\": \"/DecodeParms << /Predictor 5 0 R >> where object 5 is 12 (or 1), or << /Predictor null >>\", \"now\": \"The unresolved IndirectObject or NullObject fails both equality tests, and `10 <= predictor` raises TypeError.\", \"should\": \"Resolve the reference with .get_object(), and treat null as the default of 1.\", \"why\": \"PDF allows dictionary values to be indirect or null, and the other predictor parameters are already resolved this way.\"},\n{\"where\": \"return Predictor(decode_parms).decode(LZWDecode.Decoder(data).decode())\", \"input\": \"LZWDecode.decode('abc')\", \"now\": \"TypeError from `(self._next_data << 8) | data[self._byte_pointer]`, because indexing a str gives a str.\", \"should\": \"Encode str input to bytes before decoding, as ASCIIHexDecode and ASCII85Decode do, or stop documenting str as accepted.\", \"why\": \"The docstring says `data: ``bytes`` or ``str`` text to decode`.\"},\n{\"where\": \"output_stream.write(decoded := self.decoding_table[code])\", \"input\": \"LZWDecode.decode(b'\\\\x80\\\\x4b\\\\x20\\\\x20') (clear, 300, EOD), or LZWDecode.decode(b'\\\\x80\\\\x10\\\\x65\\\\x90\\\\x10') (clear, 65, 300, EOD)\", \"now\": \"The first returns b'' and the second returns b'AAA'. The invalid code 300 is accepted without any error or warning.\", \"should\": \"Raise PdfStreamError (or at least warn) for a non-literal code right after a clear, and for any code greater than the next table index.\", \"why\": \"Corrupt data yields silently wrong output, while the same kind of bad first code without a preceding clear raises PdfStreamError.\"}\n]",
+ "cost": 0.1867111,
+ "looked": [
+  "{'pattern': 'LZW|lzw', 'output_mode': 'content', 'glob': '**/*.{py,md,rst}'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py', 'offset': 90, 'limit': 400}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/_codecs/_codecs.py'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/_codecs/_predictors.py'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/filters.py', 'offset': 880, 'limit': 120}",
+  "{'pattern': 'class DictionaryObject|def get\\\\(|def __getitem__|def __eq__|def __le__|def __lt__|class IndirectObject|def __getattr__|EarlyChange', 'path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/_configuration.py', 'limit': 130}",
+  "{'file_path': 'SCRATCH/repos/py-pdf__pypdf/w/4b6ca7cbc4-before/pypdf/generic/_base.py', 'offset': 395, 'limit': 50}"
+ ]
+}

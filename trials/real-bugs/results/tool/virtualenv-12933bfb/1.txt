@@ -1,0 +1,6 @@
+15 agree, 0 disagree (tests saved in SCRATCH/run/tool/virtualenv-12933bfb/1.py)
+checked: SCRATCH/repos/pypa__virtualenv/w/12933bfb27-before/src/virtualenv/config/convert.py
+
+The author said this is not settled by what it was given:
+  - "the usual yes and no spellings" does not list them, so which of inputs such as "y", "n", "t", "f", "1", "0", "on" or "off" must be accepted, and with what value?
+  - it is not said whether surrounding whitespace is ignored, so should " yes " or "no\n" convert or raise ValueError?

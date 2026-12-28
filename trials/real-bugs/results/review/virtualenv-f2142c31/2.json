@@ -1,0 +1,42 @@
+{
+ "found": [
+  {
+   "where": "shutil.move(old_dir, new_dir)\n        return  (in _move_cache, under `if os.path.islink(old_dir):`)",
+   "input": "Linux, no virtualenv.ini, ~/.cache/virtualenv absent, and ~/.local/share/virtualenv is a relative symlink such as ../../big/venv-data; call cache_dir_with_migration(read_only=False).",
+   "now": "The link is renamed to ~/.cache/virtualenv with the same relative text, so it now resolves to a different, usually nonexistent, path. The function returns that dangling path, make_app_data falls back to temporary app-data, and later runs do the same.",
+   "should": "The new link should still point at the original target, for example by recreating it with the resolved path, or the legacy location should be kept.",
+   "why": "A relative symlink target is resolved against the link's parent directory, which the move changes, so the existing cache is lost to virtualenv."
+  },
+  {
+   "where": "shutil.rmtree(old_dir)",
+   "input": "Legacy and cache directories on different filesystems, where part of old_dir cannot be removed (for example a non-writable subdirectory, such as a read-only seed image).",
+   "now": "new_dir has already been published with a full copy, but the rmtree error reaches _first_migration. Because old_dir still exists, it logs \"could not migrate\" and returns old_dir, which may be partly deleted.",
+   "should": "Return new_dir once the copy has been renamed into place, and treat failure to remove the old tree as a cleanup warning.",
+   "why": "The caller gets an incomplete cache although a complete one exists, and the next run silently switches to new_dir, so anything written to old_dir in between is left behind."
+  },
+  {
+   "where": "os.symlink(os.readlink(source), target)  (also shutil.move(source, target) in _move_cache_entry)",
+   "input": "Legacy directory containing virtualenv.ini, where `wheel` is a relative symlink such as ../../store/wheel, and the cache directory is at a different depth or parent.",
+   "now": "The link is copied or moved with the same relative text, so the cache's `wheel` points to the wrong or a nonexistent place. The migration reports success, removes the marker and returns new_dir.",
+   "should": "The migrated link should resolve to the same target as the original, or the migration should be reported as incomplete.",
+   "why": "The returned cache has a broken entry that virtualenv cannot use, and because the migration is marked complete it is never retried."
+  }
+ ],
+ "text": "I found three bugs. I traced them through the code but didn't run anything.\n\n1. **A legacy directory that is a relative symlink ends up dangling.** `shutil.move` moves the link itself with its target text unchanged, so the target now resolves from the new parent. On Linux, `~/.local/share` and `~/.cache` are at different depths, so `../../big/venv-data` points somewhere else afterwards. The function returns the broken path, app data falls back to temporary, and the original location is no longer linked from either default path.\n\n2. **A failed cleanup after a cross-filesystem copy returns a half-deleted directory.** The complete copy is already at `new_dir` when `shutil.rmtree(old_dir)` runs. If it fails partway, `_first_migration` sees that `old_dir` still exists and returns it.\n\n3. **Relative symlinks among the cache entries break when a config-preserving migration moves or copies them.** This is the same cause as the first bug, on the `virtualenv.ini` path, where `_move_cache_entry` or `_copy_linked_entry` handles each entry.\n\nI also noticed that the docstring promises `None` for any incomplete writable migration, but lines 57 and 335 return `old_dir`. The tests expect that fallback for line 335, so I read it as inaccurate documentation and left it out of the list.\n\n[{\"where\": \"shutil.move(old_dir, new_dir)\\n        return  (in _move_cache, under `if os.path.islink(old_dir):`)\", \"input\": \"Linux, no virtualenv.ini, ~/.cache/virtualenv absent, and ~/.local/share/virtualenv is a relative symlink such as ../../big/venv-data; call cache_dir_with_migration(read_only=False).\", \"now\": \"The link is renamed to ~/.cache/virtualenv with the same relative text, so it now resolves to a different, usually nonexistent, path. The function returns that dangling path, make_app_data falls back to temporary app-data, and later runs do the same.\", \"should\": \"The new link should still point at the original target, for example by recreating it with the resolved path, or the legacy location should be kept.\", \"why\": \"A relative symlink target is resolved against the link's parent directory, which the move changes, so the existing cache is lost to virtualenv.\"}, {\"where\": \"shutil.rmtree(old_dir)\", \"input\": \"Legacy and cache directories on different filesystems, where part of old_dir cannot be removed (for example a non-writable subdirectory, such as a read-only seed image).\", \"now\": \"new_dir has already been published with a full copy, but the rmtree error reaches _first_migration. Because old_dir still exists, it logs \\\"could not migrate\\\" and returns old_dir, which may be partly deleted.\", \"should\": \"Return new_dir once the copy has been renamed into place, and treat failure to remove the old tree as a cleanup warning.\", \"why\": \"The caller gets an incomplete cache although a complete one exists, and the next run silently switches to new_dir, so anything written to old_dir in between is left behind.\"}, {\"where\": \"os.symlink(os.readlink(source), target)  (also shutil.move(source, target) in _move_cache_entry)\", \"input\": \"Legacy directory containing virtualenv.ini, where `wheel` is a relative symlink such as ../../store/wheel, and the cache directory is at a different depth or parent.\", \"now\": \"The link is copied or moved with the same relative text, so the cache's `wheel` points to the wrong or a nonexistent place. The migration reports success, removes the marker and returns new_dir.\", \"should\": \"The migrated link should resolve to the same target as the original, or the migration should be reported as incomplete.\", \"why\": \"The returned cache has a broken entry that virtualenv cannot use, and because the migration is marked complete it is never retried.\"}]",
+ "cost": 0.26352359999999997,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/src/virtualenv/app_data/cache_migration.py'}",
+  "{'pattern': 'cache_dir_with_migration|cache_migration|user_cache_dir|user_data_dir|_default_app_data_dir', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/src/virtualenv/app_data/__init__.py'}",
+  "{'pattern': 'migrat|app.data|app_data', '-i': True, 'path': 'docs', 'output_mode': 'content', 'glob': '!changelog.rst'}",
+  "{'pattern': '**/*migrat*'}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/src/virtualenv/util/lock.py'}",
+  "{'pattern': 'def user_dir', 'path': 'src/virtualenv/util', 'output_mode': 'content', '-A': 25}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/docs/how-to/usage.rst', 'offset': 318, 'limit': 50}",
+  "{'pattern': '_CONFIG_NAME|virtualenv\\\\.ini|user_config_dir|VIRTUALENV_CONFIG_FILE', 'path': 'src', 'output_mode': 'content'}",
+  "{'pattern': 'cache_dir_with_migration|_MIGRATION|migration', 'path': 'tests', 'output_mode': 'content', 'head_limit': 100}",
+  "{'file_path': 'SCRATCH/repos/pypa__virtualenv/w/f2142c312f-before/tests/unit/test_util.py', 'offset': 1600, 'limit': 300}",
+  "{'pattern': 'symlink|migrat', 'path': 'docs/changelog.rst', 'output_mode': 'content', 'head_limit': 40}",
+  "{'pattern': 'def reset|def py_info_clear|safe_delete|def __init__', 'path': 'src/virtualenv/app_data/via_disk_folder.py', 'output_mode': 'content', '-A': 8}"
+ ]
+}

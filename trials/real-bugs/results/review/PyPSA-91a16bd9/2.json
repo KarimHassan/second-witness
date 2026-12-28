@@ -1,0 +1,54 @@
+{
+ "found": [
+  {
+   "where": "C_weighted = n.cycle_matrix(\n            investment_period=period,",
+   "input": "Snapshots with investment periods [2020, 2030]; AC triangle of lines a, b, c, where c has build_year=2030; call n.optimize() with the default multi_investment_periods=False.",
+   "now": "period is None, so the triangle's cycle is applied to all snapshots. In 2020 the flow of c is masked out, leaving x_a*s_a + x_b*s_b = 0 on a radial path, which gives wrong flows or infeasibility. Fixed phase shifts of unbuilt transformers are also still added.",
+   "should": "Build the cycles from the branches active in each snapshot's investment period, consistent with the flow variable mask, so that in 2020 there is no cycle constraint.",
+   "why": "Variables are masked per period whenever the network has investment periods, but the KVL topology only follows periods when multi_investment_periods=True."
+  },
+  {
+   "where": "C_weighted = n.cycle_matrix(\n            investment_period=period,\n            apply_weights=True,",
+   "input": "A transformer in a meshed AC network with s_nom=0, s_nom_extendable=True and x=0.1, then n.optimize().",
+   "now": "x_pu = x/s_nom is infinite, so the transformer is left out of the cycle basis. No KVL constraint covers it and its flow is freely controllable, with only a zero-s_nom warning.",
+   "should": "Either enforce KVL with a finite impedance for the transformer, or raise an error saying that the impedance is undefined for s_nom=0.",
+   "why": "The expanded transformer silently behaves like a controllable link, so the optimal flows and capacities can violate Kirchhoff's voltage law."
+  },
+  {
+   "where": "check_sub_networks(n)",
+   "input": "multi_investment_periods=True, buses with different Bus.scaling that are in one meshed sub-network in 2020 but in separate sub-networks in 2030 (a connecting line retires).",
+   "now": "Only the topology of the last period is checked, so no error is raised although the 2020 KVL rows mix flows with different scaling.",
+   "should": "Check the sub-networks of each period inside the loop and raise the ValueError for 2020.",
+   "why": "Each cycle_matrix call overwrites the buses' sub_network assignment, so the check after the loop sees only the final period."
+  }
+ ],
+ "text": "I found three bugs. I could only read the code, not run it, so none of these is confirmed by execution.\n\n1. **Investment periods with `multi_investment_periods=False` (the default) give wrong flows.** Flow variables are still masked by `build_year` and `lifetime` in each period, because the activity mask depends on `n.has_investment_periods`. The cycles, however, are built once with `investment_period=None`, so they include every branch.\n   - In a period where one side of a triangle isn't built yet, its term drops out but the cycle constraint stays.\n   - That forces `x_a\u00b7s_a + x_b\u00b7s_b = 0` on what is really a radial path, which can block all flow on it.\n   - A fixed phase shift on a transformer that isn't built yet is also still added.\n\n2. **A transformer with `s_nom=0` drops out of KVL.** A typical case is a new transformer with `s_nom_extendable=True`. Its `x_pu = x / s_nom` is infinite, so it is left out of the cycles and its flow can be dispatched freely, like a link. The consistency check only warns about zero `s_nom`, and the optimisation still runs.\n\n3. **The `Bus.scaling` check only looks at the last investment period (minor).** `check_sub_networks(n)` runs after the loop, on whatever topology the last `cycle_matrix` call left behind. Mixed scaling in an earlier period's sub-network is therefore not rejected. As far as I can tell this affects validation and conditioning, not the solution.\n\n```json\n[\n  {\n    \"where\": \"C_weighted = n.cycle_matrix(\\n            investment_period=period,\",\n    \"input\": \"Snapshots with investment periods [2020, 2030]; AC triangle of lines a, b, c, where c has build_year=2030; call n.optimize() with the default multi_investment_periods=False.\",\n    \"now\": \"period is None, so the triangle's cycle is applied to all snapshots. In 2020 the flow of c is masked out, leaving x_a*s_a + x_b*s_b = 0 on a radial path, which gives wrong flows or infeasibility. Fixed phase shifts of unbuilt transformers are also still added.\",\n    \"should\": \"Build the cycles from the branches active in each snapshot's investment period, consistent with the flow variable mask, so that in 2020 there is no cycle constraint.\",\n    \"why\": \"Variables are masked per period whenever the network has investment periods, but the KVL topology only follows periods when multi_investment_periods=True.\"\n  },\n  {\n    \"where\": \"C_weighted = n.cycle_matrix(\\n            investment_period=period,\\n            apply_weights=True,\",\n    \"input\": \"A transformer in a meshed AC network with s_nom=0, s_nom_extendable=True and x=0.1, then n.optimize().\",\n    \"now\": \"x_pu = x/s_nom is infinite, so the transformer is left out of the cycle basis. No KVL constraint covers it and its flow is freely controllable, with only a zero-s_nom warning.\",\n    \"should\": \"Either enforce KVL with a finite impedance for the transformer, or raise an error saying that the impedance is undefined for s_nom=0.\",\n    \"why\": \"The expanded transformer silently behaves like a controllable link, so the optimal flows and capacities can violate Kirchhoff's voltage law.\"\n  },\n  {\n    \"where\": \"check_sub_networks(n)\",\n    \"input\": \"multi_investment_periods=True, buses with different Bus.scaling that are in one meshed sub-network in 2020 but in separate sub-networks in 2030 (a connecting line retires).\",\n    \"now\": \"Only the topology of the last period is checked, so no error is raised although the 2020 KVL rows mix flows with different scaling.\",\n    \"should\": \"Check the sub-networks of each period inside the loop and raise the ValueError for 2020.\",\n    \"why\": \"Each cycle_matrix call overwrites the buses' sub_network assignment, so the check after the loop sees only the final period.\"\n  }\n]\n```",
+ "cost": 0.4991867,
+ "looked": [
+  "{'pattern': 'define_kirchhoff_voltage_constraints|cycle_matrix|def cycles', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/constraints.py', 'offset': 1780, 'limit': 150}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/networks.py', 'offset': 1330, 'limit': 170}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/network/graph.py'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/docs/user-guide/optimization/power-flow.md'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/optimization/optimize.py', 'offset': 780, 'limit': 200}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/networks.py', 'offset': 1220, 'limit': 115}",
+  "{'pattern': 'def find_cycles|def branches\\\\b|def branches\\\\(', 'path': 'pypsa', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': 'def _scaling|def active_assets|def get_active_assets|def da\\\\b', 'path': 'pypsa/components', 'output_mode': 'content', '-A': 45}",
+  "{'pattern': 'class SnapshotWindow', 'path': 'pypsa', 'output_mode': 'content', '-A': 170}",
+  "{'pattern': 'def check_sub_networks|def define_phase_shift_variables', 'path': 'pypsa', 'output_mode': 'content', '-A': 50}",
+  "{'pattern': 'x_pu_eff|r_pu_eff|phase_shift', 'path': 'pypsa', 'glob': '*.py', 'output_mode': 'content'}",
+  "{'pattern': 'def check_scenario|invarian|def check_cycle|impedance', 'path': 'pypsa/consistency.py', 'output_mode': 'content', '-A': 30}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/network/power_flow.py', 'offset': 825, 'limit': 60}",
+  "{'pattern': 'def define_operational_variables', 'path': 'pypsa/optimization/variables.py', 'output_mode': 'content', '-A': 45}",
+  "{'pattern': 'define_kirchhoff|Kirchhoff|cycle_matrix|x_pu|scenario.*(impedance|reactance)', 'path': 'docs/user-guide', 'output_mode': 'content'}",
+  "{'pattern': 'x_pu|line_types|type', 'path': 'test/test_stochastic.py', 'output_mode': 'content'}",
+  "{'pattern': 'RE_INVARIANT_ATTRS|INVARIANT_ATTRS', 'path': 'pypsa', 'output_mode': 'content', '-B': 45, '-A': 5}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/constants.py'}",
+  "{'file_path': 'SCRATCH/repos/PyPSA__PyPSA/w/91a16bd9d9-before/pypsa/consistency.py', 'offset': 1463, 'limit': 45}",
+  "{'pattern': 'def apply_transformer_t_model|def apply_transformer_types|def apply_line_types', 'path': 'pypsa/network/power_flow.py', 'output_mode': 'content', '-A': 75}",
+  "{'pattern': 'def _as_dynamic|def _get_active|active_in_periods|has_periods|has_investment_periods|def da\\\\b|\\\\\"active\\\\\"', 'path': 'pypsa/components', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': '_multi_invest|multi_investment_periods and|not multi_investment_periods', 'path': 'pypsa/optimization', 'output_mode': 'content'}",
+  "{'pattern': 'def check_for_zero_s_nom', 'path': 'pypsa/consistency.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'Bus.scaling|sub-network', 'path': 'docs/user-guide/optimization/numerical-scaling.md', 'output_mode': 'content'}"
+ ]
+}

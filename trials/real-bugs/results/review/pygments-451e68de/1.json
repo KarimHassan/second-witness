@@ -1,0 +1,53 @@
+{
+ "found": [
+  {
+   "where": "encoding=self.encoding))",
+   "input": "highlight('x = 1', PythonLexer(), HtmlFormatter(full=True))",
+   "now": "The document contains <meta http-equiv=\"content-type\" content=\"text/html; charset=None\">. The external-CSS header does the same.",
+   "should": "Emit a valid charset (e.g. utf-8), or leave the charset declaration out when no encoding is set.",
+   "why": "self.encoding is None unless encoding or outencoding is given, and it is interpolated directly into both document headers."
+  },
+  {
+   "where": "if not filename or filename[0] == '<':",
+   "input": "HtmlFormatter(full=True, cssfile='s.css').format(tokens, tempfile.TemporaryFile('w+')), or an outfile from os.fdopen(fd, 'w') or open(b'out.html', 'w')",
+   "now": "An integer name raises TypeError: 'int' object is not subscriptable. A bytes name raises TypeError in os.path.join.",
+   "should": "Treat a non-path name as unknown and fall back to the current directory with the printed note, or decode a bytes path.",
+   "why": "Only AttributeError is caught, but a file object's name can be an int or bytes."
+  },
+  {
+   "where": "def wrap(self, source, *, include_div):",
+   "input": "Define CodeHtmlFormatter exactly as in the class docstring and call highlight(code, lexer, CodeHtmlFormatter())",
+   "now": "TypeError: wrap() missing 1 required keyword-only argument: 'include_div'",
+   "should": "The documented example should use def wrap(self, source), matching the call source = self.wrap(source).",
+   "why": "Anyone who follows the subclassing documentation gets a crash on the first format call."
+  },
+  {
+   "where": "'<div class=\"linenodiv\"><pre><span></span>' +",
+   "input": "HtmlFormatter(linenos='table', prestyles='line-height: 200%'), or HtmlFormatter(linenos='table', noclasses=True) used without full",
+   "now": "The code <pre> gets the style (prestyles, or line-height: 125% under noclasses), but the line-number <pre> gets no style, so the two columns can have different line heights.",
+   "should": "The line-number <pre> should receive the same pre styles as the code <pre>.",
+   "why": "prestyles is documented as styling the <pre> tag, and in table mode mismatched line heights put numbers next to the wrong lines."
+  },
+  {
+   "where": "print_line = i % st == 0",
+   "input": "highlight(code, lexer, HtmlFormatter(linenos=True, linenostep=0)); the same happens with linenos='inline'",
+   "now": "ZeroDivisionError",
+   "should": "Treat 0 like 1 and number every line, or reject it in the constructor with a clear option error.",
+   "why": "The documentation only gives n > 1 a special meaning, and the constructor accepts 0 without complaint."
+  },
+  {
+   "where": "yield t, value",
+   "input": "A subclass whose _format_lines yields a (0, '<!-- x -->') piece, used with hl_lines=[2]",
+   "now": "The non-code piece is yielded once as (0, ...) and then again as (1, ...), possibly wrapped in the highlight span. It also counts toward line numbering in hl_lines.",
+   "should": "Pass non-code pieces through once and count only code lines.",
+   "why": "There is no continue or else after the pass-through, and enumerate counts every item, contrary to the (code, text) contract in format_unencoded's docstring."
+  }
+ ],
+ "text": "I found six bugs in `HtmlFormatter.format_unencoded` and the helpers it drives. I found them by reading the code and did not run any of them.\n\n1. **`charset=None` in full documents.** With `full=True` and no `encoding` or `outencoding`, which is the normal way to get a `str` back, the header says `charset=None`.\n2. **Relative `cssfile` can crash.** If `outfile.name` is an integer, as with `os.fdopen(fd, 'w')` or `tempfile.TemporaryFile('w')` on Unix, `filename[0]` raises `TypeError`. A bytes path fails too.\n3. **The documented subclass example doesn't work.** It declares `wrap(self, source, *, include_div)`, but `format_unencoded` calls `self.wrap(source)`.\n4. **Table line numbers can drift from the code.** The line-number `<pre>` gets neither `prestyles` nor the `noclasses` line height that the code `<pre>` gets.\n5. **`linenostep=0` crashes** with `ZeroDivisionError`.\n6. **`_highlight_lines` duplicates non-code pieces.** This only affects subclasses whose `_format_lines` yields `(0, ...)` items.\n\n[{\"where\": \"encoding=self.encoding))\", \"input\": \"highlight('x = 1', PythonLexer(), HtmlFormatter(full=True))\", \"now\": \"The document contains <meta http-equiv=\\\"content-type\\\" content=\\\"text/html; charset=None\\\">. The external-CSS header does the same.\", \"should\": \"Emit a valid charset (e.g. utf-8), or leave the charset declaration out when no encoding is set.\", \"why\": \"self.encoding is None unless encoding or outencoding is given, and it is interpolated directly into both document headers.\"}, {\"where\": \"if not filename or filename[0] == '<':\", \"input\": \"HtmlFormatter(full=True, cssfile='s.css').format(tokens, tempfile.TemporaryFile('w+')), or an outfile from os.fdopen(fd, 'w') or open(b'out.html', 'w')\", \"now\": \"An integer name raises TypeError: 'int' object is not subscriptable. A bytes name raises TypeError in os.path.join.\", \"should\": \"Treat a non-path name as unknown and fall back to the current directory with the printed note, or decode a bytes path.\", \"why\": \"Only AttributeError is caught, but a file object's name can be an int or bytes.\"}, {\"where\": \"def wrap(self, source, *, include_div):\", \"input\": \"Define CodeHtmlFormatter exactly as in the class docstring and call highlight(code, lexer, CodeHtmlFormatter())\", \"now\": \"TypeError: wrap() missing 1 required keyword-only argument: 'include_div'\", \"should\": \"The documented example should use def wrap(self, source), matching the call source = self.wrap(source).\", \"why\": \"Anyone who follows the subclassing documentation gets a crash on the first format call.\"}, {\"where\": \"'<div class=\\\"linenodiv\\\"><pre><span></span>' +\", \"input\": \"HtmlFormatter(linenos='table', prestyles='line-height: 200%'), or HtmlFormatter(linenos='table', noclasses=True) used without full\", \"now\": \"The code <pre> gets the style (prestyles, or line-height: 125% under noclasses), but the line-number <pre> gets no style, so the two columns can have different line heights.\", \"should\": \"The line-number <pre> should receive the same pre styles as the code <pre>.\", \"why\": \"prestyles is documented as styling the <pre> tag, and in table mode mismatched line heights put numbers next to the wrong lines.\"}, {\"where\": \"print_line = i % st == 0\", \"input\": \"highlight(code, lexer, HtmlFormatter(linenos=True, linenostep=0)); the same happens with linenos='inline'\", \"now\": \"ZeroDivisionError\", \"should\": \"Treat 0 like 1 and number every line, or reject it in the constructor with a clear option error.\", \"why\": \"The documentation only gives n > 1 a special meaning, and the constructor accepts 0 without complaint.\"}, {\"where\": \"yield t, value\", \"input\": \"A subclass whose _format_lines yields a (0, '<!-- x -->') piece, used with hl_lines=[2]\", \"now\": \"The non-code piece is yielded once as (0, ...) and then again as (1, ...), possibly wrapped in the highlight span. It also counts toward line numbering in hl_lines.\", \"should\": \"Pass non-code pieces through once and count only code lines.\", \"why\": \"There is no continue or else after the pass-through, and enumerate counts every item, contrary to the (code, text) contract in format_unencoded's docstring.\"}]",
+ "cost": 0.1638383,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatters/html.py'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatter.py'}",
+  "{'pattern': 'charset=None|def wrap\\\\(|include_div|\\\\(HtmlFormatter\\\\)|linenostep=0|outfile\\\\.name|full=True', 'output_mode': 'content'}"
+ ]
+}

@@ -1,0 +1,8 @@
+12 agree, 1 disagree (tests saved in SCRATCH/run/tool/pyparsing-7f38fbed/2.py)
+checked: SCRATCH/repos/pyparsing__pyparsing/w/7f38fbedb7-before/pyparsing/core.py
+
+  test_composite_separator_includes_all_matching_text
+    AssertionError: assert ['a', '<', 'b'] == ['a', '<>', 'b']
+
+The author said this is not settled by what it was given:
+  - tabs in the input (e.g. "a\tb,c"), since parsing can expand tabs to spaces, should the returned pieces keep the original tabs or contain the expanded spaces?

@@ -1,0 +1,12 @@
+11 agree, 1 disagree (tests saved in SCRATCH/run/tool/pyjanitor-7d94e036/2.py)
+checked: SCRATCH/repos/pyjanitor-devs__pyjanitor/w/7d94e03602-before/janitor/timeseries.py
+
+  test_complete_unsorted_frame_is_returned_unmodified
+    AssertionError: DataFrame.index are different
+
+The author thinks this is stated wrongly. Check it first:
+  - the defaults are described as the minimum and maximum of `time_series`, but I would expect the timestamps of `df`, since the signature has no `time_series` parameter.
+
+The author said this is not settled by what it was given:
+  - rows lying before `first_time_stamp` or after `last_time_stamp` could be dropped or kept; should the bounds trim the data or only extend it?
+  - a timestamp off the frequency grid (e.g. 01:30 with "1h" starting at 00:00) could be dropped, kept, or rejected; what should happen to it?

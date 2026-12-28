@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "return 0",
+   "input": "pd.Series([5, 5, 5], index=['a', 'b', 'c'], name='x').z_score()",
+   "now": "Returns the scalar integer 0, losing the Series type, index, name and length.",
+   "should": "Return a Series with the same index and name, for example zeros (with missing values kept as NaN).",
+   "why": "The documentation and annotation promise a transformed Series, so Series operations on the result, such as .index or .iloc, fail."
+  },
+  {
+   "where": "if std == 0:\n        return 0",
+   "input": "d = {}; pd.Series([5, 5, 5]).z_score(moments_dict=d)",
+   "now": "d stays empty.",
+   "should": "d == {'mean': 5.0, 'std': 0.0}, using the names given in `keys`.",
+   "why": "The documentation says the moments are saved whenever moments_dict is not None, but the early return skips this, so reading d['mean'] raises KeyError."
+  },
+  {
+   "where": "if std == 0:",
+   "input": "pd.Series([0.1, 0.1, 0.1]).z_score()",
+   "now": "Rounding makes std about 1.7e-17 instead of 0, so every element is about -0.816.",
+   "should": "Be treated as a constant Series, giving the same result as other constant input (for example all zeros).",
+   "why": "Identical values cannot all lie below their mean; the exact float comparison misses the zero-variance case and returns meaningless scores."
+  }
+ ],
+ "text": "I found three bugs in `z_score` (`janitor/math.py:288`), all in how it handles constant input. I found them by reading the code and did not run anything. The only test I found for it is `tests/math/test_z_score.py`.\n\n1. **A constant Series returns a scalar.** When `std == 0`, the function returns the integer `0` rather than a Series. The index, name and length are lost, even though the signature and docstring promise a transformed Series.\n2. **A constant Series leaves `moments_dict` empty.** The early return happens before the moments are saved, so a later lookup such as `d[\"mean\"]` raises `KeyError`.\n3. **Some constant float Series get non-zero z-scores.** The exact `std == 0` check misses rounding error. For `[0.1, 0.1, 0.1]`, the computed mean is `0.10000000000000002`, so `std` is about `1.7e-17` and every score comes out near `-0.816`.\n\n[\n  {\n    \"where\": \"return 0\",\n    \"input\": \"pd.Series([5, 5, 5], index=['a', 'b', 'c'], name='x').z_score()\",\n    \"now\": \"Returns the scalar integer 0, losing the Series type, index, name and length.\",\n    \"should\": \"Return a Series with the same index and name, for example zeros (with missing values kept as NaN).\",\n    \"why\": \"The documentation and annotation promise a transformed Series, so Series operations on the result, such as .index or .iloc, fail.\"\n  },\n  {\n    \"where\": \"if std == 0:\\n        return 0\",\n    \"input\": \"d = {}; pd.Series([5, 5, 5]).z_score(moments_dict=d)\",\n    \"now\": \"d stays empty.\",\n    \"should\": \"d == {'mean': 5.0, 'std': 0.0}, using the names given in `keys`.\",\n    \"why\": \"The documentation says the moments are saved whenever moments_dict is not None, but the early return skips this, so reading d['mean'] raises KeyError.\"\n  },\n  {\n    \"where\": \"if std == 0:\",\n    \"input\": \"pd.Series([0.1, 0.1, 0.1]).z_score()\",\n    \"now\": \"Rounding makes std about 1.7e-17 instead of 0, so every element is about -0.816.\",\n    \"should\": \"Be treated as a constant Series, giving the same result as other constant input (for example all zeros).\",\n    \"why\": \"Identical values cannot all lie below their mean; the exact float comparison misses the zero-variance case and returns meaningless scores.\"\n  }\n]",
+ "cost": 0.0403747,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pyjanitor-devs__pyjanitor/w/74867436b7-before/janitor/math.py'}",
+  "{'pattern': 'z_score', 'output_mode': 'content'}"
+ ]
+}

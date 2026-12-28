@@ -1,0 +1,49 @@
+{
+ "found": [
+  {
+   "where": "encoding=self.encoding))",
+   "input": "highlight('x = 1', PythonLexer(), HtmlFormatter(full=True))",
+   "now": "The document contains <meta ... content=\"text/html; charset=None\">. The DOC_HEADER_EXTERNALCSS branch does the same.",
+   "should": "Emit a valid charset such as utf-8, or leave the charset out when no encoding is set.",
+   "why": "encoding defaults to None and is interpolated directly, so the default full document declares a nonexistent charset."
+  },
+  {
+   "where": "source = self.wrap(source)",
+   "input": "The docstring's CodeHtmlFormatter, with `def wrap(self, source, *, include_div)`, used to format any code",
+   "now": "TypeError: wrap() missing 1 required keyword-only argument: 'include_div'",
+   "should": "The documented subclass should work: either the docstring should use `wrap(self, source)` or the call should pass include_div.",
+   "why": "The documented extension point does not match the call. The docstring also wrongly says the default wrap() adds the <div>."
+  },
+  {
+   "where": "if not filename or filename[0] == '<':",
+   "input": "HtmlFormatter(full=True, cssfile='s.css').format(tokens, os.fdopen(fd, 'w')), or an outfile from tempfile.TemporaryFile('w') or open(b'/tmp/out.html', 'w')",
+   "now": "An integer name raises TypeError: 'int' object is not subscriptable. A bytes name raises TypeError in os.path.join with the str cssfile.",
+   "should": "For an integer name, print the note and use the current directory. For a bytes path, decode it and place the CSS file next to the output.",
+   "why": "Only AttributeError is handled, and outfile.name is not guaranteed to be a str."
+  },
+  {
+   "where": "cclass = self.ttype2class.get(ttype)",
+   "input": "HtmlFormatter(noclasses=True, style='friendly') formatting a Name.Function.Call token, which the style defines as 'noinherit'",
+   "now": "The resolved style is empty, so the type is missing from ttype2class. The parent lookup then applies Name.Function's colour.",
+   "should": "The token should be unstyled, as it is with CSS classes, where its class 'fc' gets no rule.",
+   "why": "noclasses mode treats a deliberately empty style as 'inherit from the parent', which defeats noinherit."
+  },
+  {
+   "where": "print_line = i % st == 0",
+   "input": "HtmlFormatter(linenos='table', linenostep=0), or linenos='inline' (which uses `num % st`), formatting any non-empty code",
+   "now": "ZeroDivisionError",
+   "should": "Treat 0 like 1 (every line numbered), or reject it with a clear option error when the formatter is constructed.",
+   "why": "The documentation only says that n > 1 thins out the numbers, and 0 is accepted by the constructor but crashes during formatting."
+  }
+ ],
+ "text": "I found five bugs. I traced them by reading the code and didn't run anything.\n\n1. **`full=True` with no encoding writes `charset=None`.** The default string output, such as `highlight(code, lexer, HtmlFormatter(full=True))`, declares a charset that doesn't exist. This affects both the inline-CSS header and the external-CSS header.\n2. **The documented subclass example crashes.** The class docstring defines `wrap(self, source, *, include_div)`, but `format_unencoded` calls `self.wrap(source)`, so copying the example raises `TypeError`. The nearby claim that the default `wrap()` adds the `<div>` is also out of date, because `format_unencoded` adds it separately.\n3. **A non-string `outfile.name` crashes when `full` and a relative `cssfile` are set.** Files from `os.fdopen()` have an integer `name`, and files opened with a bytes path have a bytes `name`. The fallback only covers `<...>` pseudo-names.\n4. **`noclasses=True` ignores `noinherit`.** A token type whose style resolves to nothing picks up its parent's inline style, so the output differs from class-based output. For example, `friendly` sets `Name.Function.Call` to `noinherit`.\n5. **`linenostep=0` raises `ZeroDivisionError`** when line numbers are on. By contrast, `linenospecial=0` is handled as \"off\".\n\n[\n{\"where\": \"encoding=self.encoding))\", \"input\": \"highlight('x = 1', PythonLexer(), HtmlFormatter(full=True))\", \"now\": \"The document contains <meta ... content=\\\"text/html; charset=None\\\">. The DOC_HEADER_EXTERNALCSS branch does the same.\", \"should\": \"Emit a valid charset such as utf-8, or leave the charset out when no encoding is set.\", \"why\": \"encoding defaults to None and is interpolated directly, so the default full document declares a nonexistent charset.\"},\n{\"where\": \"source = self.wrap(source)\", \"input\": \"The docstring's CodeHtmlFormatter, with `def wrap(self, source, *, include_div)`, used to format any code\", \"now\": \"TypeError: wrap() missing 1 required keyword-only argument: 'include_div'\", \"should\": \"The documented subclass should work: either the docstring should use `wrap(self, source)` or the call should pass include_div.\", \"why\": \"The documented extension point does not match the call. The docstring also wrongly says the default wrap() adds the <div>.\"},\n{\"where\": \"if not filename or filename[0] == '<':\", \"input\": \"HtmlFormatter(full=True, cssfile='s.css').format(tokens, os.fdopen(fd, 'w')), or an outfile from tempfile.TemporaryFile('w') or open(b'/tmp/out.html', 'w')\", \"now\": \"An integer name raises TypeError: 'int' object is not subscriptable. A bytes name raises TypeError in os.path.join with the str cssfile.\", \"should\": \"For an integer name, print the note and use the current directory. For a bytes path, decode it and place the CSS file next to the output.\", \"why\": \"Only AttributeError is handled, and outfile.name is not guaranteed to be a str.\"},\n{\"where\": \"cclass = self.ttype2class.get(ttype)\", \"input\": \"HtmlFormatter(noclasses=True, style='friendly') formatting a Name.Function.Call token, which the style defines as 'noinherit'\", \"now\": \"The resolved style is empty, so the type is missing from ttype2class. The parent lookup then applies Name.Function's colour.\", \"should\": \"The token should be unstyled, as it is with CSS classes, where its class 'fc' gets no rule.\", \"why\": \"noclasses mode treats a deliberately empty style as 'inherit from the parent', which defeats noinherit.\"},\n{\"where\": \"print_line = i % st == 0\", \"input\": \"HtmlFormatter(linenos='table', linenostep=0), or linenos='inline' (which uses `num % st`), formatting any non-empty code\", \"now\": \"ZeroDivisionError\", \"should\": \"Treat 0 like 1 (every line numbered), or reject it with a clear option error when the formatter is constructed.\", \"why\": \"The documentation only says that n > 1 thins out the numbers, and 0 is accepted by the constructor but crashes during formatting.\"}\n]",
+ "cost": 0.17687759999999997,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatters/html.py'}",
+  "{'file_path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/formatter.py'}",
+  "{'pattern': 'include_div|charset=None|linenostep|fdopen', 'output_mode': 'content', 'glob': '!pygments/formatters/html.py'}",
+  "{'pattern': ':\\\\s*[\\'\"]\\\\s*noinherit\\\\s*[\\'\"]', 'path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/styles', 'output_mode': 'content'}",
+  "{'pattern': 'Call|Ref|Symbol', 'path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/pygments/token.py', 'output_mode': 'content'}",
+  "{'pattern': 'noinherit|include_div|wrap\\\\(', 'path': 'SCRATCH/repos/pygments__pygments/w/451e68de80-before/doc', 'output_mode': 'content'}"
+ ]
+}

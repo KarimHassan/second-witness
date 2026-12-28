@@ -1,0 +1,65 @@
+{
+ "found": [
+  {
+   "where": "if isinstance(value, ToolCalls) or (isinstance(value, dict) and \"tool_calls\" in value):",
+   "input": "History(messages=[{\"stats\": {\"tool_calls\": 3}, \"answer\": \"ok\"}]).format(dspy.ChatAdapter(), Sig), where `stats: dict` is an input field",
+   "now": "The application dict is validated as ToolCalls and raises a validation error. A ToolCalls-shaped input dict would instead be taken as the turn's tool calls, and the real ToolCalls value later in the message would be ignored.",
+   "should": "Ordinary dict data renders as a normal field value. Only values that really are tool calls, such as those in ToolCalls-typed fields, are treated as such.",
+   "why": "A key name alone decides the type, although callers may store any dict in an input or output field."
+  },
+  {
+   "where": "if adapter.use_native_function_calling and tool_calls is not None:",
+   "input": "dspy.JSONAdapter() with an LM whose supports_function_calling is False, a signature with tools and `tool_calls: dspy.ToolCalls`, and a history turn holding calls with IDs and matching results",
+   "now": "History emits native ToolCallPart and tool-role messages although no tools are declared, and removes the tool_calls field from the assistant text. The signature still asks the model to write tool_calls as text.",
+   "should": "When native calling was not applied to this request (the ToolCalls output field is still in the signature), history should use the adapter's text rendering for calls and results.",
+   "why": "_call_preprocess uses native calling only if the LM supports it, but History looks only at the adapter flag. Providers may reject the request, and the model sees a format different from the one requested."
+  },
+  {
+   "where": "if tool_call_ids != result_ids or not all(tool_call_ids):",
+   "input": "Native mode, calls with IDs [\"call_1\", \"call_2\"] and ToolCallResults listing call_2 then call_1 (for example, parallel tools collected in completion order)",
+   "now": "tool_call_results is set to None, so both the calls and their results silently disappear from the prompt.",
+   "should": "Match results to calls by call_id regardless of order, and drop the exchange only when the set of IDs does not match.",
+   "why": "Every call has its result and tool results are identified by ID, yet the model loses the whole exchange."
+  },
+  {
+   "where": "if field.annotation == ToolCalls or message.get(name) is None:",
+   "input": "use_native_function_calling=True, output fields `answer: str` and `tool_calls: dspy.ToolCalls | None`, and a history turn with calls and matching results",
+   "now": "The optional field is not removed from content_signature, so the calls and results are written into the assistant text and also emitted as ToolCallPart and tool messages.",
+   "should": "Each call and result appears once, with Optional[ToolCalls] handled consistently with how format_tool_calls treats it.",
+   "why": "The equality test misses `ToolCalls | None`, which duplicates the exchange in the prompt."
+  },
+  {
+   "where": "if content or tool_call_results is not None:",
+   "input": "Native mode, a history turn {\"tool_calls\": ToolCalls(tool_calls=[], tool_call_results=ToolCallResults(tool_call_results=[]))}",
+   "now": "Both ID lists are empty, so the results count as matched and Message.assistant([]) raises because a message needs at least one part. If there is assistant text, Message.tool([]) raises instead.",
+   "should": "A turn with no tool calls renders its other content, if any, and emits no tool messages.",
+   "why": "`[] == []` and `all([])` both pass the guard, so an empty exchange is treated as a real one."
+  }
+ ],
+ "text": "I found five bugs in `History.format`, listed most important first. I traced them by reading the code and haven't run any of the examples.\n\n1. **Ordinary data with a `tool_calls` key is treated as tool calls.** Any dict value containing that key is validated as `ToolCalls`. This can make `format` raise, or make it pick up an input dict instead of the turn's real tool calls.\n2. **Native tool parts are sent even when native calling is off for the request.** `format` only checks the adapter flag. With an LM that lacks function calling, the signature still asks for text tool calls, but history sends native ones and removes the text form. `JSONAdapter` enables the flag by default.\n3. **Results in a different order from their calls are dropped.** All the IDs match, but the whole exchange disappears from the prompt without any warning.\n4. **`ToolCalls | None` fields are rendered twice in native mode.** They appear once as text and again as native parts.\n5. **An empty set of calls with empty results raises.** It tries to build a message with no parts.\n\nI also considered partial messages such as `{\"question\": \"Q1\"}`. With the non-native path they produce an assistant turn saying the answer is `None`. I left it out of the list because the documentation says entries should carry the signature's keys, although it's worth confirming that this is intended.\n\n[\n{\"where\": \"if isinstance(value, ToolCalls) or (isinstance(value, dict) and \\\"tool_calls\\\" in value):\", \"input\": \"History(messages=[{\\\"stats\\\": {\\\"tool_calls\\\": 3}, \\\"answer\\\": \\\"ok\\\"}]).format(dspy.ChatAdapter(), Sig), where `stats: dict` is an input field\", \"now\": \"The application dict is validated as ToolCalls and raises a validation error. A ToolCalls-shaped input dict would instead be taken as the turn's tool calls, and the real ToolCalls value later in the message would be ignored.\", \"should\": \"Ordinary dict data renders as a normal field value. Only values that really are tool calls, such as those in ToolCalls-typed fields, are treated as such.\", \"why\": \"A key name alone decides the type, although callers may store any dict in an input or output field.\"},\n{\"where\": \"if adapter.use_native_function_calling and tool_calls is not None:\", \"input\": \"dspy.JSONAdapter() with an LM whose supports_function_calling is False, a signature with tools and `tool_calls: dspy.ToolCalls`, and a history turn holding calls with IDs and matching results\", \"now\": \"History emits native ToolCallPart and tool-role messages although no tools are declared, and removes the tool_calls field from the assistant text. The signature still asks the model to write tool_calls as text.\", \"should\": \"When native calling was not applied to this request (the ToolCalls output field is still in the signature), history should use the adapter's text rendering for calls and results.\", \"why\": \"_call_preprocess uses native calling only if the LM supports it, but History looks only at the adapter flag. Providers may reject the request, and the model sees a format different from the one requested.\"},\n{\"where\": \"if tool_call_ids != result_ids or not all(tool_call_ids):\", \"input\": \"Native mode, calls with IDs [\\\"call_1\\\", \\\"call_2\\\"] and ToolCallResults listing call_2 then call_1 (for example, parallel tools collected in completion order)\", \"now\": \"tool_call_results is set to None, so both the calls and their results silently disappear from the prompt.\", \"should\": \"Match results to calls by call_id regardless of order, and drop the exchange only when the set of IDs does not match.\", \"why\": \"Every call has its result and tool results are identified by ID, yet the model loses the whole exchange.\"},\n{\"where\": \"if field.annotation == ToolCalls or message.get(name) is None:\", \"input\": \"use_native_function_calling=True, output fields `answer: str` and `tool_calls: dspy.ToolCalls | None`, and a history turn with calls and matching results\", \"now\": \"The optional field is not removed from content_signature, so the calls and results are written into the assistant text and also emitted as ToolCallPart and tool messages.\", \"should\": \"Each call and result appears once, with Optional[ToolCalls] handled consistently with how format_tool_calls treats it.\", \"why\": \"The equality test misses `ToolCalls | None`, which duplicates the exchange in the prompt.\"},\n{\"where\": \"if content or tool_call_results is not None:\", \"input\": \"Native mode, a history turn {\\\"tool_calls\\\": ToolCalls(tool_calls=[], tool_call_results=ToolCallResults(tool_call_results=[]))}\", \"now\": \"Both ID lists are empty, so the results count as matched and Message.assistant([]) raises because a message needs at least one part. If there is assistant text, Message.tool([]) raises instead.\", \"should\": \"A turn with no tool calls renders its other content, if any, and emits no tool messages.\", \"why\": \"`[] == []` and `all([])` both pass the guard, so an empty exchange is treated as a real one.\"}\n]",
+ "cost": 0.5122052,
+ "looked": [
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/history.py'}",
+  "{'pattern': 'History|is_repl_event|format_repl_event|_template_key|def _tool_result_content|def user_message|tool_call_results', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy', 'glob': '*.py', 'output_mode': 'content'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/base.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/tool.py', 'offset': 440}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/primitives/repl_types.py', 'offset': 100, 'limit': 235}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/chat_adapter.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/json_adapter.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/utils.py', 'limit': 180}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/xml_adapter.py'}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/predict/react.py', 'offset': 100}",
+  "{'pattern': 'def format_conversation_history|\\\\.format\\\\(self, signature|def format_(user|assistant)_message_content', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy', 'output_mode': 'content'}",
+  "{'pattern': 'History\\\\(|tool_call_results', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before', 'glob': '{tests,docs}/**/*.{py,md}', 'output_mode': 'content', 'head_limit': 100}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/tests/adapters/test_chat_adapter.py', 'offset': 1270, 'limit': 240}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/docs/docs/diving-deeper/adapters.md', 'offset': 120, 'limit': 50}",
+  "{'file_path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/baml_adapter.py', 'offset': 245}",
+  "{'pattern': 'messages=\\\\[\\\\{\"question\": \"Q1\"\\\\}\\\\]', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/tests', 'output_mode': 'content', '-B': 15, '-A': 20}",
+  "{'pattern': 'output-only|missing_field_message|Not supplied for this|\"None\"|\\\\\\\\nNone', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/tests/adapters', 'output_mode': 'content'}",
+  "{'pattern': 'def delete|def fields\\\\b|def output_fields|def _get_fields_with_type', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/signatures/signature.py', 'output_mode': 'content', '-A': 20}",
+  "{'pattern': 'class Message\\\\b|class Message\\\\(', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/_vendor/lm15/types.py', 'output_mode': 'content', '-A': 80}",
+  "{'pattern': 'def tool_result\\\\(|class ToolResultPart|class ToolCallPart|class TextPart', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/_vendor/lm15/types.py', 'output_mode': 'content', '-A': 35}",
+  "{'pattern': 'def _normalize_parts|def _validate_text\\\\(|def _validate_message_parts|def _validate_json_field|def _validate_json_value|def _validate_json_object', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/_vendor/lm15/types.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'def parts_from_text', 'path': 'SCRATCH/repos/stanfordnlp__dspy/w/a2b11f7e0b-before/dspy/adapters/types/base_type.py', 'output_mode': 'content', '-A': 45}"
+ ]
+}
