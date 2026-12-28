@@ -81,6 +81,7 @@ def one(job):
 
 if __name__ == "__main__":
     folder, chosen, results, way = sys.argv[1:]
+    folder, results = str(pathlib.Path(folder).resolve()), str(pathlib.Path(results).resolve())
     rows = json.load(open(chosen))
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(one, [(folder, r, results, way, n) for n in (1, 2) for r in rows]))

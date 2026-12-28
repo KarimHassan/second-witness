@@ -190,7 +190,7 @@ if __name__ == "__main__":
     folder, commits, out, *only = sys.argv[1:]
     per = {}
     for r in json.load(open(commits))["commits"]:
-        if not r["why not"] and (not only or r["repo"] in only):
+        if not r["why not"] and r["repo"] != "Kludex/starlette" and (not only or r["repo"] in only):
             per.setdefault(r["repo"], []).append(r)
     with ThreadPoolExecutor(int(os.environ.get("RB_JOBS", "6"))) as pool:
         got = list(pool.map(project, [(os.path.abspath(folder), n, rows) for n, rows in per.items()]))
