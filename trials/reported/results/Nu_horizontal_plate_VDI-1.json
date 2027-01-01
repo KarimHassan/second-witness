@@ -1,0 +1,16 @@
+{
+ "found": [
+  {
+   "where": "f2 = (1.0 + (0.322/Pr)**(0.55))**(20.0/11.0)",
+   "input": "Nu_horizontal_plate_VDI(5.54, 3.21e8, buoyancy=True); more extreme: Nu_horizontal_plate_VDI(0.01, 3.21e8, buoyancy=True)",
+   "now": "Returns about 203.9 for Pr=5.54 and about 76.5 for Pr=0.01, because f2 is greater than 1 (about 1.41 and 41).",
+   "should": "f2 = (1.0 + (0.322/Pr)**0.55)**(-20.0/11.0), giving about 162.0 for Pr=5.54 and about 6.4 for Pr=0.01.",
+   "why": "The VDI Prandtl function for a heated upward-facing plate has exponent -20/11, like the -16/9 in f1. The wrong sign overpredicts every buoyancy=True result, can select the wrong regime at the 7e4 threshold, and carries into the default method of Nu_free_horizontal_plate."
+  }
+ ],
+ "cost": 0.159659,
+ "looked": [
+  "{'pattern': 'Nu_horizontal_plate_VDI', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/conv_free_immersed.py'}"
+ ]
+}

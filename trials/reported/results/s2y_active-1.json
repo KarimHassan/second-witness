@@ -1,0 +1,32 @@
+{
+ "found": [
+  {
+   "where": "y_act = np.einsum('fp,fp,fp->fp', np.reciprocal(z0), 1 - s_act, np.reciprocal(1 + s_act))",
+   "input": "s2y_active(np.zeros((1, 2, 2), complex), 50, [1, 1]) (also z0=[50, 75] or any other integer impedances)",
+   "now": "Returns all zeros: fix_z0_shape builds an integer array, and np.reciprocal of an integer greater than 1 is 0.",
+   "should": "Return 0.02 S at each port (1/50 and 1/75 for z0=[50, 75]), the same as with z0=50.0.",
+   "why": "z0 is documented as 'complex array-like or number', so an integer is a normal input, and the wrong answer is silent."
+  },
+  {
+   "where": "s_act = s2s_active(s, a)",
+   "input": "a = np.array([1, 0], dtype=complex); s2y_active(s, 50.0, a)",
+   "now": "After the call the caller's a is [1, 1e-12]: s2s_active runs a[a == 0] = 1e-12 on the same array object, because np.asarray does not copy a complex ndarray.",
+   "should": "Leave the caller's a unchanged, for example by using np.array(a, dtype=complex) in s2s_active.",
+   "why": "A function that only computes a result silently changes its input, which affects any later use of the excitation vector."
+  },
+  {
+   "where": "y_act = np.einsum('fp,fp,fp->fp', np.reciprocal(z0), 1 - s_act, np.reciprocal(1 + s_act))",
+   "input": "A one-port Network with s=0, z0=50+50j and the default s_def='power'; call ntwk.y_active([1])",
+   "now": "Returns 1/(50+50j) = 0.01-0.01j, which disagrees with ntwk.y.",
+   "should": "Return 1/(50-50j) = 0.01+0.01j. For power waves, Y_m = (1 - s_act) / (conj(z0) + z0*s_act).",
+   "why": "s2y_active takes no s_def and always applies the traveling/pseudo-wave formula, while Network.y_active passes it S-parameters of any definition."
+  }
+ ],
+ "cost": 0.0771459,
+ "looked": [
+  "{'pattern': 's2y_active|def s2z_active|def s2s_active|def s2y\\\\b|def s2y\\\\(|def fix_z0_shape|def s_active', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 9100, 'limit': 290}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 8845, 'limit': 60}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 4760, 'limit': 140}"
+ ]
+}

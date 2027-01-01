@@ -1,0 +1,28 @@
+{
+ "found": [
+  {
+   "where": "z_act = np.einsum('fp,fp,fp->fp', z0, 1 + s_act, np.reciprocal(1 - s_act))",
+   "input": "s2z_active(np.zeros((1,1,1), dtype=complex), 50+50j, [1]), where s is a power-wave S-matrix (the library default); equivalently Network.z_active([1]) on a power-wave network with complex z0",
+   "now": "Returns 50+50j (z0), while s2z(s, 50+50j, s_def='power') gives 50-50j. Network.z_active disagrees with Network.z.",
+   "should": "For power waves, return (conj(z0) + z0*s_act)/(1 - s_act), here 50-50j, with the S-parameter definition taken into account (for example an s_def argument passed from Network.z_active).",
+   "why": "The formula used is only valid for traveling or pseudo waves (or real z0), but the default definition is power waves and s_def is never considered."
+  },
+  {
+   "where": "a[a == 0] = 1e-12  # solve numerical singularity  (in s2s_active, called by `s_act = s2s_active(s, a)`)",
+   "input": "a = np.array([1, 0], dtype=complex); s2z_active(s, 50, a)",
+   "now": "After the call the caller's array is [1, 1e-12].",
+   "should": "The input excitation should be left unchanged, by working on a copy such as np.array(a, dtype=complex).",
+   "why": "np.asarray does not copy an array that is already complex, so the in-place assignment changes the caller's data and affects later use of it."
+  }
+ ],
+ "cost": 0.1052188,
+ "looked": [
+  "{'pattern': 's2z_active|def s2z\\\\b|def s2s_active|def s2s\\\\b|def s2y_active|def s2z\\\\(|def fix_param_shape|def fix_z0_shape', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 9080, 'limit': 300}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 8810, 'limit': 90}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 4770, 'limit': 130}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 7300, 'limit': 100}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 8898, 'limit': 20}",
+  "{'pattern': '_active|S_DEF_DEFAULT =', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf', 'output_mode': 'content', 'glob': '*.{py,ipynb,rst}', 'head_limit': 80}"
+ ]
+}

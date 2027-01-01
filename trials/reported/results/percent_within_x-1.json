@@ -1,0 +1,20 @@
+{
+ "found": [
+  {
+   "where": "if decimals:",
+   "input": "percent_within_x(xr.DataArray([1.4], dims=['t']), xr.DataArray([0.0], dims=['t']), threshold=1, decimals=0)",
+   "now": "Returns 0.0: rounding is skipped because 0 is falsy, so 1.4 <= 1 is False.",
+   "should": "Return 100.0: the absolute error 1.4 rounds to 1.0, and 1.0 <= 1.",
+   "why": "decimals=0 is a valid request to round to whole numbers and the docstring says errors are rounded to that many digits. The check should be `if decimals is not None:`."
+  }
+ ],
+ "cost": 0.1978202,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/continuous/standard_impl.py'}",
+  "{'pattern': 'percent_within_x', 'output_mode': 'content'}",
+  "{'pattern': 'def (gather_dimensions|gather_dimensions2|angular_difference|broadcast_and_match_nan|aggregate)\\\\b', 'path': 'src/scores', 'output_mode': 'content', '-A': 110}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/tests/continuous/test_standard.py', 'offset': 630}",
+  "{'pattern': '\"source\"|percent|threshold|decimals|NaN', 'path': 'docs/tutorials/Percent_Within_X.ipynb', 'output_mode': 'content'}",
+  "{'pattern': 'def gather_dimensions', 'path': 'src/scores/utils.py', 'output_mode': 'content', '-A': 140}"
+ ]
+}

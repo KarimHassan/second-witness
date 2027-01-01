@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "dp = _pressure_level_thickness(level_array, constants)",
+   "input": "energy_components_lat_lon(ds.isel(level=slice(None, None, -1))), so that level = [1000, 850, ..., 50]",
+   "now": "All layer thicknesses are negative, so Internal, Latent, HorizontalKinetic and VerticalKinetic are returned with the opposite sign and no error. Potential keeps its sign.",
+   "should": "Return the same values as for ascending levels (sort the levels or use the absolute thickness), or raise an ordering error as is done for latitude and longitude.",
+   "why": "The thickness is a signed difference of neighbouring levels, and nothing checks or documents the required level order."
+  },
+  {
+   "where": "L += dp_x * constants.L_F * (qlt_x + qllt_x)",
+   "input": "The same data called with and without liquid_mass_fraction_name='ql' where ql is all zeros, or called with only ice_mass_fraction_name='qi'",
+   "now": "The L_F*q vapour term is included only when a liquid field is supplied. An all-zero ql raises Latent by L_F/L_V (about 13%), and an ice-only call omits the term.",
+   "should": "The vapour term should not depend on whether a liquid field is named. An all-zero condensate field should leave the result unchanged, and the ice-present case should use the same reference state as the liquid case.",
+   "why": "The Eldred et al. formula quoted in the code is q_v*(L_v0 + L_f0) + q_l*L_f0, so q_v*L_f0 does not depend on liquid being present. The docstring gives L_v*q only, so the intended reference state should be settled and documented."
+  },
+  {
+   "where": "data.longitude.values,",
+   "input": "ds has coordinates 'lon', 'lat', 'plev', 'valid_time', and the call passes longitude_name='lon', latitude_name='lat', pressure_level_name='plev', time_name='valid_time'",
+   "now": "Raises AttributeError for data.longitude. data.latitude, data.time, data.level and .sel(time=..., level=...) are also hard-coded, so renaming any one of them fails.",
+   "should": "Use data[longitude_name], data[latitude_name], data[time_name] and data[pressure_level_name], and select with .sel({time_name: ..., pressure_level_name: ...}).",
+   "why": "The docstring says these arguments set the coordinate names, but only the default names work."
+  },
+  {
+   "where": "cpt = constants.C_PV * qlt * tlt",
+   "input": "constants=PlanetConstants(T_0=273.15)",
+   "now": "Internal energy is computed from c*T and is unchanged by T_0, while Latent subtracts R_V*T_0*q.",
+   "should": "Use (tlt - constants.T_0) in all the heat capacity terms, including liquid, ice and dry air, as in the formula quoted in the code.",
+   "why": "T_0 is a user-settable reference temperature, and applying it to only one of the two terms gives an inconsistent energy budget. The default T_0=0 is unaffected."
+  }
+ ],
+ "cost": 0.1739883,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/dynamics/energetics_impl.py'}",
+  "{'pattern': 'energy_components|energetics', 'output_mode': 'content', 'glob': '*.{py,md,rst}'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/dynamics/budgets_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/tests/dynamics/test_energetics.py', 'offset': 850}",
+  "{'pattern': 'src/scores/dynamics/*.py'}"
+ ]
+}

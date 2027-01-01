@@ -1,0 +1,17 @@
+{
+ "found": [
+  {
+   "where": "return 0.19*log10(Re) - 0.49",
+   "input": "Clift(5E5), or drag_sphere(5E5, Method=\"Clift\")",
+   "now": "Returns about 0.593. Cd jumps from about 0.089 just below Re=400000 to about 0.574 at Re=400000.",
+   "should": "Return 0.1*log10(Re) - 0.49, which is about 0.080 at Re=5E5. The docstring formula and the expected value in the test should be corrected to match.",
+   "why": "The coefficient is wrong, so drag is overestimated several times over across 400000 <= Re <= 1E6, which is within the documented range. This would also badly skew any terminal velocity computed with this method in that range."
+  }
+ ],
+ "cost": 0.0791549,
+ "looked": [
+  "{'pattern': 'Clift', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/fluids/drag.py', 'offset': 820, 'limit': 500}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/tests/test_drag.py', 'offset': 115, 'limit': 90}"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "found": [
+  {
+   "where": "if lai_eff == 2:",
+   "input": "pm(tmean, wind, rn=rn, rh=rh, tmax=tmax, tmin=tmin, elevation=100, lai=lai, lai_eff=2) with a Series lai of 3.0 (or 1.0, or 5.0)",
+   "now": "Option 2 applies the Zhang rule (LAI_eff = 2 for lai=3, 1 for lai=1, 2.5 for lai=5). Option 3 applies 0.5*min(LAI, 4).",
+   "should": "Option 2 should give 0.5*min(LAI, 4) (1.5, 0.5, 2.0) and option 3 the Zhang rule, as the pm docstring says.",
+   "why": "The two branches in calc_laieff are swapped relative to both docstrings, so surface resistance and PET are silently wrong."
+  },
+  {
+   "where": "if r_s:",
+   "input": "pm(..., r_s=pandas.Series(70.0, index=tmean.index))",
+   "now": "Raises ValueError: the truth value of a Series is ambiguous. A multi-element DataArray also raises.",
+   "should": "Use the given surface resistance for each time step or cell, e.g. test `if r_s is not None:`.",
+   "why": "r_s is documented as accepting a pandas.Series."
+  },
+  {
+   "where": "if r_s:",
+   "input": "pm(..., r_s=0), e.g. a wet canopy or open water surface",
+   "now": "0 is treated as not given, and r_s is computed from r_l and croph or lai (about 69 s/m with the defaults), so PET is too low.",
+   "should": "Use a surface resistance of 0.",
+   "why": "This is a truthiness test where a None test is needed, and the caller's value is silently discarded."
+  },
+  {
+   "where": "return (log((zw - d) / zom)) * (log((zh - d) / zoh) / (0.41**2) / wind)",
+   "input": "pm(..., ra_method=1, croph=5), or croph=2.7",
+   "now": "zw and zh are fixed at 2 m. For croph of about 3 m or more, d >= 2 and the log of a non-positive number gives NaN PET. For croph of about 2.53 to 2.94 m, one log is negative, so r_a is negative and PET is meaningless.",
+   "should": "Use measurement heights above the canopy (exposed as parameters), or raise a clear error when croph is outside the valid range.",
+   "why": "croph is a documented input with no stated limit, and the failure is silent."
+  },
+  {
+   "where": "laie[(lai > 2) & (lai < 4)] = 2",
+   "input": "lai Series containing exactly 4.0, with the Zhang branch (currently lai_eff=2)",
+   "now": "LAI_eff = 4, because neither `< 4` nor `> 4` matches, while lai=3.99 and lai=4.01 both give about 2.",
+   "should": "LAI_eff = 2 at LAI = 4.",
+   "why": "The boundary value is left unmodified, doubling the effective LAI at that point."
+  },
+  {
+   "where": "laie = lai.copy()",
+   "input": "pm(..., lai=3.0, lai_eff=2 or 3), or a 3-D DataArray lai with lai_eff=2 or 3",
+   "now": "A float raises AttributeError (no .copy). A gridded DataArray fails at the N-dimensional boolean-mask assignment that follows.",
+   "should": "Compute LAI_eff element-wise for floats, Series and DataArrays, e.g. with clip or where.",
+   "why": "pm documents lai as float, Series or DataArray."
+  },
+  {
+   "where": "wind = wind.where(wind != 0, 0.0001)",
+   "input": "pm(tmean_series, 2.0, rn=rn, rh=rh, tmax=tmax, tmin=tmin, elevation=100)",
+   "now": "Raises AttributeError: 'float' object has no attribute 'where'.",
+   "should": "Return PET using a constant wind speed of 2 m/s.",
+   "why": "wind is documented as accepting a float, and ra_method=0 is the default."
+  },
+  {
+   "where": "return pet_out(tmean, pet, \"Penman_Monteith\")",
+   "input": "pm(20.0, wind, rn=10.0, rh=60.0, elevation=100), or a float rs with Series tmean and rn omitted",
+   "now": "A float tmean raises TypeError in pet_out (or earlier, for float wind). A float rs raises AttributeError in calc_rad_long.",
+   "should": "Accept the float inputs as documented, or document that Series or DataArray is required.",
+   "why": "The docstring says tmean is 'float or xarray.DataArray' and rs may be a float."
+  },
+  {
+   "where": "return (esmin * rhmax / 200) + (esmax * rhmin / 200)",
+   "input": "pm(..., tmax=tmax, tmin=tmin, rhmax=rhmax) with no rhmin and no ea",
+   "now": "Raises TypeError from multiplying by None.",
+   "should": "Use FAO-56 eq. 18, ea = e0(tmin)*rhmax/100, or fall back to another method or raise a clear error.",
+   "why": "rhmax and rhmin are documented as independently optional, and having only rhmax is a case FAO-56 covers."
+  }
+ ],
+ "cost": 0.2060686,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/combination.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/rad_utils.py'}",
+  "{'pattern': '\\\\bpm\\\\(|lai_eff|a_sh', 'output_mode': 'content', 'glob': '*.{py,ipynb,rst,md}', 'head_limit': 60}"
+ ]
+}

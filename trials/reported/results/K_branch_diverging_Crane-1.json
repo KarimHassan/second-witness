@@ -1,0 +1,24 @@
+{
+ "found": [
+  {
+   "where": "if angle < 60 or beta <= 2/3.:",
+   "input": "K_branch_diverging_Crane(0.146, 0.146, 0.02525, 0.01583, angle=60)",
+   "now": "Returns about 0.803: a 60\u00b0 wye with beta > 2/3 gets H=0.3, J=0, the 90\u00b0 tee constants. Angles between 60\u00b0 and 75\u00b0 do too, while G on the same call uses the wye branch.",
+   "should": "Use H=1, J=2 at 60\u00b0, giving about 0.587. Between 60\u00b0 and 90\u00b0, H and J should switch at the same 75\u00b0 threshold as G.",
+   "why": "The docstring gives H=0.3, J=0 only for a 90\u00b0 tee and describes 75\u00b0 as the wye/tee split. The strict `< 60` puts the standard 60\u00b0 wye on the tee side."
+  },
+  {
+   "where": "if angle < 60 or beta <= 2/3.:",
+   "input": "K_branch_diverging_Crane(0.146, 0.116, 0.02525, 0.01983, angle=90)  (beta about 0.795)",
+   "now": "Returns about 1.146, using H=0.3, J=0.",
+   "should": "By the docstring (H=0.3, J=0 only when beta = 1, otherwise H=1, J=2) it should return about 1.486. If the code's beta > 2/3 cutoff is intended, the docstring should say so instead.",
+   "why": "The code and its documentation disagree for every 90\u00b0 tee with 2/3 < beta < 1. The existing test expects the code's value, so the intended rule needs to be confirmed against the Crane errata."
+  }
+ ],
+ "cost": 0.0935644,
+ "looked": [
+  "{'pattern': 'K_branch_diverging_Crane|K_run_diverging_Crane|K_branch_converging_Crane', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/fluids/fittings.py', 'offset': 4780, 'limit': 480}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/tests/test_fittings.py', 'offset': 940, 'limit': 70}"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "found": [
+  {
+   "where": "if r_s:",
+   "input": "pm(tmean, wind, rn=rn, rh=rh, elevation=10, r_s=0)",
+   "now": "0 is falsy, so r_s is discarded and computed from r_l, croph or lai (about 69.4 s/m with the defaults). PET is too low, with no warning.",
+   "should": "Use a surface resistance of 0 (test `r_s is not None`).",
+   "why": "Zero is a physically meaningful surface resistance, and the caller's explicit value is silently overridden."
+  },
+  {
+   "where": "if r_s:",
+   "input": "pm(tmean, wind, rn=rn, rh=rh, elevation=10, r_s=pd.Series(70.0, index=tmean.index))",
+   "now": "Raises ValueError because the truth value of a Series is ambiguous. A multi-element DataArray also raises.",
+   "should": "Use the time-varying surface resistance.",
+   "why": "The docstring says r_s may be a pandas.Series."
+  },
+  {
+   "where": "if lai_eff == 2:",
+   "input": "pm(..., lai=pd.Series(6.0, index=tmean.index), lai_eff=2), and the same call with lai_eff=3",
+   "now": "Option 2 gives LAI_eff=3 (it keeps LAI up to 2, uses 2 between 2 and 4, and 0.5*LAI above 4). Option 3 gives LAI_eff=2 (0.5*LAI with LAI capped at 4).",
+   "should": "Option 2 should give 2 (the documented 0.5*LAI with LAI capped at 4). Option 3 should be the Zhang (2008) piecewise method, giving 3, with LAI=4 falling in the 0.5*LAI branch.",
+   "why": "The two implementations are swapped relative to the documentation. Option 2 also leaves LAI exactly 4 unchanged at 4, because it tests only `< 4` and `> 4`."
+  },
+  {
+   "where": "laie = lai.copy()",
+   "input": "pm(..., lai=3.0, lai_eff=2 or 3), or a 3-D xarray lai with lai_eff=2 or 3",
+   "now": "A float raises AttributeError (no .copy). A gridded DataArray fails on the multi-dimensional boolean assignment `laie[lai > 4] = ...`. With lai_eff=2, a 1-D DataArray with some but not all values above 4 also fails with a shape mismatch.",
+   "should": "Compute LAI_eff element-wise (for example with where) for floats, Series and DataArrays.",
+   "why": "lai is documented as float, Series or DataArray, and options 0 and 1 work for all three."
+  },
+  {
+   "where": "wind = wind.where(wind != 0, 0.0001)",
+   "input": "pm(tmean, 2.0, rn=rn, rh=rh, elevation=10)",
+   "now": "Raises AttributeError: 'float' object has no attribute 'where'.",
+   "should": "Return PET using a constant wind speed of 2 m/s.",
+   "why": "wind is documented as float or Series or DataArray, and ra_method=0 is the default."
+  },
+  {
+   "where": "return (log((zw - d) / zom)) * (log((zh - d) / zoh) / (0.41**2) / wind)",
+   "input": "pm(..., croph=2.8, ra_method=1) with wind=2, or croph=3.0",
+   "now": "At croph=2.8, r_a is about -3.8 s/m, so PET is meaningless and may be clipped to 0. At croph=3.0, zh-d is negative and PET is NaN.",
+   "should": "Raise a clear error when the crop is too tall for the 2 m measurement height, or let the caller supply zw and zh.",
+   "why": "pm accepts any croph but always uses zw=zh=2, so the logarithm arguments drop below 1 or below 0 without any warning."
+  },
+  {
+   "where": "rso = rso.where(rso != 0, 0.001)",
+   "input": "pm(tmean, wind, rs=20.0, elevation=10, lat=0.9, rh=rh), or rs as a Series with rso=25.0",
+   "now": "A float rs raises AttributeError in get_index or at rs.shape. A float rso raises AttributeError at rso.where.",
+   "should": "Accept the scalar values and broadcast them over the time index of tmean.",
+   "why": "Both rs and rso are documented as accepting a float."
+  },
+  {
+   "where": "return pet_out(tmean, pet, \"Penman_Monteith\")",
+   "input": "pm(20.0, wind, rn=10.0, rh=60.0, elevation=10) with wind as a Series",
+   "now": "Raises TypeError: Input must be either pandas.Series or xarray.DataArray!",
+   "should": "Return the result, or document that tmean must be a Series or DataArray.",
+   "why": "The pm docstring says `tmean: float or xarray.DataArray`."
+  }
+ ],
+ "cost": 0.1983783,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/combination.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/rad_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/constants.py'}",
+  "{'pattern': '\\\\bpm\\\\(|pyet\\\\.pm\\\\b', 'output_mode': 'content', 'glob': '*.{py,ipynb,rst,md}'}"
+ ]
+}

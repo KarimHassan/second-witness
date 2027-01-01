@@ -1,0 +1,34 @@
+{
+ "found": [
+  {
+   "where": "z_act = np.einsum('fp,fp,fp->fp', z0, 1 + s_act, np.reciprocal(1 - s_act))",
+   "input": "One-port with s = np.array([[[0j]]]), z0 = 50+50j, a = [1], using the default power-wave definition (e.g. Network(..., z0=50+50j).z_active([1])).",
+   "now": "Returns 50+50j. The network's own .z, from s2z with s_def='power', is 50-50j.",
+   "should": "Return conj(z0) = 50-50j. In general, power waves need (conj(z0) + s_act*z0)/(1 - s_act), with s_def passed through from Network.z_active.",
+   "why": "The formula used is valid only for traveling and pseudo waves (or real z0), so results under the default definition are wrong for complex port impedances."
+  },
+  {
+   "where": "a[a == 0] = 1e-12  # solve numerical singularity  (in s2s_active, reached via s_act = s2s_active(s, a))",
+   "input": "a = np.array([1, 0], dtype=complex); s2z_active(s, 50, a)",
+   "now": "After the call, the caller's a is [1, 1e-12]. A read-only complex array containing a zero raises ValueError.",
+   "should": "Leave a unchanged by working on a copy, e.g. np.array(a, dtype=complex).",
+   "why": "np.asarray returns the same object for a complex ndarray, so the in-place replacement leaks to the caller and affects later use of the excitation vector."
+  },
+  {
+   "where": "z_act = np.einsum('fp,fp,fp->fp', z0, 1 + s_act, np.reciprocal(1 - s_act))",
+   "input": "s = np.array([[[0.5, 0.5], [0.5, 0.5]]], dtype=complex); s2z_active(s, 50, [1, 1])",
+   "now": "s_act is exactly 1, so the division by complex zero gives non-finite values with NaN parts and a RuntimeWarning.",
+   "should": "Return an unambiguous open circuit (inf), or a very large finite value as s2z does by nudging the singular matrix.",
+   "why": "In-phase excitation producing an active open is a physically valid case, and NaN propagates into any later calculation."
+  }
+ ],
+ "cost": 0.09679489999999999,
+ "looked": [
+  "{'pattern': 's2z_active|def s2z\\\\b|def s2z\\\\(|def s2y_active|def s2s_active|def s_active\\\\b|def s_active\\\\(|def z_active|def a2z|def fix_z0_shape', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 9130, 'limit': 240}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 4750, 'limit': 130}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 8840, 'limit': 60}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 7300, 'limit': 120}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/circuit.py', 'offset': 1440, 'limit': 200}"
+ ]
+}

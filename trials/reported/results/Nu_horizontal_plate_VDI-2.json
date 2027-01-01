@@ -1,0 +1,17 @@
+{
+ "found": [
+  {
+   "where": "f2 = (1.0 + (0.322/Pr)**(0.55))**(20.0/11.0)",
+   "input": "Nu_horizontal_plate_VDI(5.54, 3.21e8, buoyancy=True)",
+   "now": "f2 is about 1.412 and the function returns 203.897. At low Pr the overprediction is much larger.",
+   "should": "f2 = (1.0 + (0.322/Pr)**0.55)**(-20.0/11.0), about 0.708, giving Nu of about 162.0.",
+   "why": "The exponent's sign is reversed compared with the VDI correlation and with the parallel f1 expression. This inflates every buoyancy-assisted result, including the default of Nu_free_horizontal_plate, and shifts the laminar/turbulent transition."
+  }
+ ],
+ "cost": 0.08288279999999999,
+ "looked": [
+  "{'pattern': 'Nu_horizontal_plate_VDI|def Nu_free_horizontal_plate|horizontal_plate', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/conv_free_immersed.py', 'offset': 190, 'limit': 345}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/tests/test_conv_free_immersed.py', 'offset': 70, 'limit': 42}"
+ ]
+}

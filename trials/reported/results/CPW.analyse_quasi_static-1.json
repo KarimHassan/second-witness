@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "k3 = tanh(pi * a / 4. / h) / tanh(pi * b / 4. / h)",
+   "input": "CPW(frequency=f, w=3e-3, s=0.3e-3, h=100e-6, has_metal_backside=True)",
+   "now": "Both tanh values round to 1.0, so k3 = 1. ellipa(k3) divides by zero and returns inf, qz = 0, and e = 1 + inf*0 = nan. ep_reff, Z0 and the propagation results are all NaN.",
+   "should": "Return finite values, with ep_reff close to ep_r and a low impedance. For example, compute K/K' from the complementary modulus in a numerically stable way, or use an asymptotic form as k3 approaches 1.",
+   "why": "This is a valid geometry (a wide line or pad on a thin grounded laminate), and it fails only because of floating-point saturation. Precision also degrades as k3 approaches 1."
+  },
+  {
+   "where": "if t is not None and t > 0.:",
+   "input": "CPW(frequency=f, w=np.linspace(1e-3, 3e-3, f.npoints), s=0.3e-3), or the same with array s or h, or an array t",
+   "now": "Raises ValueError (ambiguous truth value of an array). An array t fails on this line, and array w, s or h fail at `if k < sqrt(1. / 2.):` in ellipa.",
+   "should": "Evaluate element-wise, for example with np.where for both the ellipa branch and the thickness correction.",
+   "why": "The class documents w, s, h and t as 'number, or array-like'."
+  },
+  {
+   "where": "ke = k1 + (1. - k1 * k1) * d / 2. / s",
+   "input": "CPW(frequency=f, w=100e-6, s=5e-6, t=3e-6, h=500e-6)",
+   "now": "d is about 8.4 um, which exceeds the gap, so ke is about 1.055. ellipa(ke) takes the log of a negative number and zl_eff is silently NaN (only a NumPy RuntimeWarning).",
+   "should": "Detect that the first-order correction is outside its validity range (ke >= 1, or d approaching s) and raise a clear error, or use a thickness model that remains valid there.",
+   "why": "These are ordinary MMIC-scale dimensions with t smaller than s, and the caller gets NaN with no explanation."
+  },
+  {
+   "where": "k2 = sinh((pi / 4.) * a / h) / sinh((pi / 4.) * b / h)",
+   "input": "CPW(frequency=f, w=1e-3, s=0.1e-3, h=1e-6)",
+   "now": "Both sinh calls overflow to inf, so k2 = nan and ep_reff and zl_eff are NaN.",
+   "should": "Compute the ratio in an overflow-safe form, such as exp(x_a - x_b) * (-expm1(-2*x_a)) / (-expm1(-2*x_b)), giving a finite result with ep_reff near 1.",
+   "why": "The true ratio is finite and well defined; only the intermediate values overflow. It needs an extreme w/h, so it is the least likely to be hit."
+  }
+ ],
+ "cost": 0.09234399999999998,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/media/cpw.py'}"
+ ]
+}

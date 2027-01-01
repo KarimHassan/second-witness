@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "alphas = xr.DataArray(\n        cost_loss_ratios,\n        dims=[cost_loss_dim],\n        coords={cost_loss_dim: cost_loss_ratios},\n    )",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), 0.5)",
+   "now": "Raises an xarray ValueError, because 0-dimensional data is given one dimension name.",
+   "should": "Return REV with a cost_loss_ratio dimension of length 1.",
+   "why": "The signature and docstring both say a single float is accepted."
+  },
+  {
+   "where": "alphas = xr.DataArray(",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), [1.5]); also [0.5, 0.1] or [0.5, 0.5]",
+   "now": "No validation is done. [1.5] returns 2.2, and unsorted or duplicate ratios are accepted and returned as coordinates.",
+   "should": "Raise ValueError for values outside [0, 1] or not strictly increasing, as the Raises section states.",
+   "why": "Invalid input silently produces meaningless results, such as an REV above the perfect value of 1."
+  },
+  {
+   "where": "coords={cost_loss_dim: cost_loss_ratios},",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), (0.2, 0.5))",
+   "now": "Raises, because xarray interprets the tuple coordinate as a (dims, data) specification.",
+   "should": "Return the same result as for the list [0.2, 0.5].",
+   "why": "A tuple is a valid Sequence[float], which is the documented and annotated type."
+  }
+ ],
+ "cost": 0.144285,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/plotdata/rev_impl.py'}",
+  "{'pattern': 'def all_same_xarraylike', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/typing.py', 'output_mode': 'content', '-A': 25}",
+  "{'pattern': 'relative_economic_value_from_rates', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores', 'output_mode': 'content', '-A': 6, 'glob': '!**/rev_impl.py'}"
+ ]
+}

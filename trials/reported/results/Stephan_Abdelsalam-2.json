@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "X3 = Hvap*db**2/diffusivity_L**2",
+   "input": "Stephan_Abdelsalam(rhol=957.854, rhog=0.595593, mul=2.79E-4, kl=0.680, Cpl=4217, Hvap=2.257E6, sigma=0.0589, Tsat=373.15, Te=4.9, correlation='water')",
+   "now": "X3 is computed with Hvap, making it identical to X4. For this water case h is about 4 times too high with Te (about 1.6 times with q). The general and cryogenic correlations are also wrong.",
+   "should": "X3 = Cpl*Tsat*db**2/diffusivity_L**2, as documented.",
+   "why": "This is a copy of the X4 line and contradicts the documented definition. It gives wrong results from the default correlation."
+  },
+  {
+   "where": "q: float | None=None, kw: float=401.0, rhow: float=8.96, Cpw: float=384.0, angle: float | None=None,",
+   "input": "Any call with correlation='cryogenic' that leaves rhow at its default.",
+   "now": "Copper density is taken as 8.96 kg/m^3, so X7 is 1000 times too small. h is about 8.6 times too low with Te and about 2.2 times too low with q.",
+   "should": "The default should be 8960 kg/m^3, here and in h_nucleic.",
+   "why": "The parameter is documented in kg/m^3 and the defaults are described as copper's properties; 8.96 is copper's density in g/cm^3."
+  },
+  {
+   "where": "angle = 35.0",
+   "input": "Stephan_Abdelsalam(..., Te=16.2, angle=60), or angle=60 with correlation='water' or 'cryogenic'",
+   "now": "The supplied angle is discarded and replaced by 35, 45 or 1 degrees, so the result is the same whatever angle is passed.",
+   "should": "Use the supplied angle, and choose the per-correlation default only when angle is None. h_nucleic should then not pass 35.0 by default.",
+   "why": "The docstring says that a provided angle takes precedence over the automatic selection."
+  },
+  {
+   "where": "elif True:",
+   "input": "Stephan_Abdelsalam(..., Te=16.2, correlation='Water') or correlation='hydrocarbons'",
+   "now": "No error is raised. The unknown name falls through to the final else and returns the refrigerant correlation's result.",
+   "should": "Raise an exception for any name not in _angles_Stephan_Abdelsalam (the docstring says IndexError).",
+   "why": "A typo silently produces a number from an unrelated correlation, contrary to the documented error."
+  }
+ ],
+ "cost": 0.14907890000000001,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/boiling_nucleic.py'}"
+ ]
+}

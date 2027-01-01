@@ -1,0 +1,31 @@
+{
+ "found": [
+  {
+   "where": "alphas = xr.DataArray(\n        cost_loss_ratios,\n        dims=[cost_loss_dim],\n        coords={cost_loss_dim: cost_loss_ratios},\n    )",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), cost_loss_ratios=0.5)",
+   "now": "Raises ValueError from xarray, because 0-dimensional data is given one dimension name.",
+   "should": "Return REV with a cost_loss_ratio dimension of length 1.",
+   "why": "The signature and docstring both say a single float is accepted."
+  },
+  {
+   "where": "if cost_loss_dim in (set(pod.dims) | set(pofd.dims) | set(base_rate.dims)):",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), cost_loss_ratios=[1.5, 0.5, -0.2])",
+   "now": "No validation happens anywhere in the function, so it returns numbers for ratios that are out of range and out of order. Duplicate ratios also produce duplicate coordinate labels.",
+   "should": "Raise ValueError, for example by calling _validate_cost_loss_ratios(cost_loss_ratios) and also rejecting equal neighbouring values.",
+   "why": "The docstring's Raises section promises this, and callers of this public function otherwise get meaningless REV values without any warning."
+  },
+  {
+   "where": "coords={cost_loss_dim: cost_loss_ratios},",
+   "input": "relative_economic_value_from_rates(xr.DataArray(0.8), xr.DataArray(0.2), xr.DataArray(0.3), cost_loss_ratios=(0.2, 0.5, 0.8))",
+   "now": "Raises an error, because xarray interprets a tuple coordinate value as (dims, data, attrs).",
+   "should": "Return the same result as for the list [0.2, 0.5, 0.8].",
+   "why": "The parameter is typed and documented as a sequence of floats, and a tuple is one."
+  }
+ ],
+ "cost": 0.1184554,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/plotdata/rev_impl.py'}",
+  "{'pattern': 'def all_same_xarraylike', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/typing.py', 'output_mode': 'content', '-A': 30}",
+  "{'pattern': 'relative_economic_value_from_rates', 'output_mode': 'content', '-A': 6, 'glob': '*.{py,md,ipynb}', 'head_limit': 80}"
+ ]
+}

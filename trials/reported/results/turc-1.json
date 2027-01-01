@@ -1,0 +1,25 @@
+{
+ "found": [
+  {
+   "where": "pet = k * c * tmean / (tmean + 15) * (check_rad(rs) * 23.88 + 50)",
+   "input": "turc(tmean, rs, rh) with pandas Series values tmean=-20.0, rs=5.0, rh=70.0",
+   "now": "Returns about +8.8 mm/d: tmean/(tmean+15) = (-20)/(-5) = 4, so clip_zero does not remove it. Values just below -15 \u00b0C are far larger.",
+   "should": "Return 0 for sub-zero temperatures when clip_zero=True, including those below -15 \u00b0C.",
+   "why": "The temperature factor turns positive again below its pole at -15 \u00b0C, giving large, physically impossible evaporation in cold climates."
+  },
+  {
+   "where": "c = tmean / tmean",
+   "input": "turc(tmean, rs, rh) with pandas Series values tmean=0.0, rs=10.0, rh=70.0",
+   "now": "Returns NaN, because c is 0/0 and stays NaN where rh >= 50; clip_zeros keeps nulls. With rh < 50 the same temperature returns 0.",
+   "should": "Return 0.0 mm/d, since tmean/(tmean+15) is 0.",
+   "why": "A common, valid temperature silently produces a missing value, which then corrupts or drops out of sums and means."
+  }
+ ],
+ "cost": 0.0708344,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/radiation.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'pattern': 'turc|Turc', 'output_mode': 'content', 'glob': '*.{py,bib,rst,md}'}"
+ ]
+}

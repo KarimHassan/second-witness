@@ -1,0 +1,32 @@
+{
+ "found": [
+  {
+   "where": "y_act = np.einsum('fp,fp,fp->fp', np.reciprocal(z0), 1 - s_act, np.reciprocal(1 + s_act))",
+   "input": "s2y_active(np.zeros((1, 2, 2), complex), 50, [1, 1]); also z0=[50, 75] or an integer ndarray",
+   "now": "Returns all zeros: z0 stays an integer array and np.reciprocal of an integer greater than 1 is 0.",
+   "should": "Return 0.02 at each port (1/75 for a 75 ohm port).",
+   "why": "z0 is documented as a number or array-like, and integers are the most common way to give it. Converting z0 to a float or complex dtype before taking the reciprocal fixes this."
+  },
+  {
+   "where": "y_act = np.einsum('fp,fp,fp->fp', np.reciprocal(z0), 1 - s_act, np.reciprocal(1 + s_act))",
+   "input": "A one-port Network with s=0, z0=50+50j and the default s_def='power', then ntwk.y_active([1])",
+   "now": "Returns 1/(50+50j) = 0.01-0.01j.",
+   "should": "Return 1/(50-50j) = 0.01+0.01j, matching ntwk.y. In general, power waves give y = (1 - s_act) / (conj(z0) + z0*s_act).",
+   "why": "The formula assumes traveling or pseudo waves, and s_def is neither accepted by s2y_active nor passed by Network.y_active."
+  },
+  {
+   "where": "a[a == 0] = 1e-12  # solve numerical singularity",
+   "input": "a = np.array([1, 0], dtype=complex); s2y_active(s, 50.0, a)",
+   "now": "After the call, the caller's a is [1, 1e-12].",
+   "should": "Leave the input array unchanged.",
+   "why": "This line is in s2s_active, which s2y_active calls. np.asarray does not copy an array that is already complex128, so the assignment writes into the caller's data."
+  }
+ ],
+ "cost": 0.07841689999999998,
+ "looked": [
+  "{'pattern': 's2y_active|def s2z_active|def s2s_active|def s2y\\\\b|def s2y\\\\(|def s2z\\\\(|def s2s_active', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 9100, 'limit': 320}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 4770, 'limit': 130}",
+  "{'pattern': 'def fix_z0_shape', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf', 'output_mode': 'content', '-A': 60}"
+ ]
+}

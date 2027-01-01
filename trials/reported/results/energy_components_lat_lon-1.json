@@ -1,0 +1,41 @@
+{
+ "found": [
+  {
+   "where": "dp = _pressure_level_thickness(level_array, constants)",
+   "input": "energy_components_lat_lon(ds) where ds.level = [1000, 850, 600, 400, 250, 150, 50] (surface-first ordering)",
+   "now": "All layer thicknesses are negative, so Internal, Latent, HorizontalKinetic and VerticalKinetic are silently the negative of the correct values.",
+   "should": "Return the same values as for ascending levels (for example by using the absolute thickness or sorting), or raise an ordering error.",
+   "why": "The documented integral runs from p1 to p0 and does not depend on how the level coordinate is stored, and no ordering requirement is documented or checked."
+  },
+  {
+   "where": "data.longitude.values,\n        data.latitude.values,",
+   "input": "energy_components_lat_lon(ds.rename(latitude='lat', longitude='lon', level='plev', time='t0'), latitude_name='lat', longitude_name='lon', pressure_level_name='plev', time_name='t0')",
+   "now": "Raises AttributeError, because data.longitude, data.latitude, data.time and data.level are hard-coded here and in the following lines (the .sel(time=..., level=...) calls too).",
+   "should": "Use data[longitude_name], data[latitude_name], data[time_name], data[pressure_level_name] and select with those names.",
+   "why": "The four documented coordinate-name arguments cannot be used to name anything other than the defaults."
+  },
+  {
+   "where": "L += dp_x * constants.L_F * (qlt_x + qllt_x)",
+   "input": "The same data run once without liquid_mass_fraction_name and once with liquid_mass_fraction_name='ql' where ql is all zeros; or with only ice_mass_fraction_name='qi'",
+   "now": "An all-zero ql adds L_F*q to Latent (L_S*q instead of L_V*q, about 13% more). With ice only, vapour gets just L_V.",
+   "should": "Use one reference state consistently: zero condensate should not change the result, and the ice-only case should treat vapour the same way as the liquid case.",
+   "why": "The L_F*q_v term belongs to the ice reference state, but it is applied only when a liquid field happens to be supplied."
+  },
+  {
+   "where": "cpt += constants.C_PD * qdlt * tlt",
+   "input": "energy_components_lat_lon(ds, constants=PlanetConstants(T_0=273.15))",
+   "now": "Internal is identical to the T_0=0 result, while Latent changes by the -R_V*T_0*q term.",
+   "should": "Internal should use (T - T_0) for the dry, vapour, liquid and ice heat capacity terms, as in the formula quoted in the code comment.",
+   "why": "T_0 is a user-settable reference temperature, and applying it to only one part of the formula gives an inconsistent energy budget."
+  }
+ ],
+ "cost": 0.17245449999999998,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/dynamics/energetics_impl.py'}",
+  "{'pattern': 'energy_components|energetics', 'output_mode': 'content', 'glob': '!*.ipynb'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/dynamics/budgets_utils.py'}",
+  "{'pattern': 'src/scores/dynamics/*'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/tests/dynamics/test_energetics.py', 'offset': 900}",
+  "{'pattern': 'energy_components', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/tutorials'}"
+ ]
+}

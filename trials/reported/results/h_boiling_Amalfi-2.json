@@ -1,0 +1,16 @@
+{
+ "found": [
+  {
+   "where": "Nu_tp = 18.495*beta_s**0.135*Re_g**0.135*Re_lo**0.351*Bd**0.235*Bo**0.198*rho_s**-0.223",
+   "input": "h_boiling_Amalfi(m=3E-5, x=.4, Dh=0.0172, rhol=567., rhog=18.09, kl=0.086, mul=156E-6, mug=7.11E-6, sigma=0.02, Hvap=9E5, q=1E5, A_channel_flow=0.0003, chevron_angle=30)",
+   "now": "Uses (30/45)**0.135 and returns about 499 W/m^2/K.",
+   "should": "Use beta_s**0.248, as documented, and return about 477 W/m^2/K.",
+   "why": "The chevron angle exponent was apparently copied from the Re_g term, so every Bd >= 4 result with an angle other than 45 degrees is wrong."
+  }
+ ],
+ "cost": 0.09857690000000001,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/boiling_plate.py'}",
+  "{'pattern': 'Amalfi|def Bond\\\\b', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht', 'glob': '*.py', 'output_mode': 'content', '-A': 8}"
+ ]
+}

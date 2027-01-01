@@ -1,0 +1,15 @@
+{
+ "found": [
+  {
+   "where": "return 0.19*log10(Re) - 0.49",
+   "input": "Clift(5e5)",
+   "now": "Returns about 0.593 (0.574 at Re=4e5 against 0.089 just below it, and 0.65 at Re=1e6).",
+   "should": "Return 0.1*log10(Re) - 0.49, about 0.080 at Re=5e5.",
+   "why": "The coefficient is mistyped relative to the Clift, Grace & Weber correlation (recalled, not checked against the book), which causes a roughly 6-fold jump at Re=4e5 and drag several times too high over the documented range up to 1e6."
+  }
+ ],
+ "cost": 0.1405884,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/fluids/drag.py'}"
+ ]
+}

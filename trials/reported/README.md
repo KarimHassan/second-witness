@@ -40,3 +40,22 @@ The number is the share of mistakes that one review finds, averaged over the two
 The tool has 100 % here by construction: only what it led to is in the list. So even a low number for the review shows
 only that the tool *adds* something in such libraries, not that it finds more. And "led to" is generous: in the scans an
 assistant also read the code around each disagreement, and for some points the records do not say which of the two saw it first.
+
+## Result
+
+```bash
+python trials/reported/judge.py trials/reported/results
+```
+
+**One review found all of them: 23 of 23, in both runs.** The rule above says: the tool stays closed.
+
+- Astra's answers are in [results/judged](results/judged). Claude Opus 5.6 read all 117 remarks beside the list and agrees. It
+  saw Astra's answers at the same time, so the two readings were not independent, as the plan had wanted.
+- One of the 23 is found only in part. For `CPW` both reviews describe the nan with metal below, and neither the wrong impedance with air below.
+  Without it, it is 22 of 23.
+- No reviewer read a file outside its project, and the name of this tool occurs in none of the copies.
+- The price: 38 reviews, 117 remarks, about 3 for each function, $4.91 at list prices. The remarks beyond the 23 mistakes were not checked.
+
+100 % is more than a review can be expected to find in general; on the 60 mistakes of others it was 70 %. These 23 had already been seen
+by a model of the same family, and confirmed by another, so they are of the kind that such models see. The result says that the tool was not needed
+for these, and nothing about what neither sees.

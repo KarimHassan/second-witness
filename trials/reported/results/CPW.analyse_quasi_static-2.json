@@ -1,0 +1,29 @@
+{
+ "found": [
+  {
+   "where": "k3 = tanh(pi * a / 4. / h) / tanh(pi * b / 4. / h)",
+   "input": "CPW(frequency=f, w=3e-3, s=0.3e-3, h=1e-4, ep_r=4.5, has_metal_backside=True, diel='frequencyinvariant')",
+   "now": "Both tanh values round to 1.0, so k3 = 1, q3 = ellipa(1) = inf, qz = 0 and e = 1 + inf*0 = nan. The impedance and effective permittivity are NaN.",
+   "should": "Return finite values (about ep_reff = 4.25 and Z0 = 5.5 ohm), for example by computing the complementary modulus or the asymptotic K/K' without forming 1 - k3 from rounded values.",
+   "why": "A wide strip over a thin grounded substrate is a valid geometry, and it fails only because of floating-point saturation."
+  },
+  {
+   "where": "if t is not None and t > 0.:",
+   "input": "CPW(frequency=f, t=np.full(f.npoints, 35e-6)) or CPW(frequency=f, w=np.linspace(2e-3, 3e-3, f.npoints)), with f.npoints > 1",
+   "now": "Raises ValueError (truth value of an array is ambiguous). An array t fails on this line, and an array w, s or h fails at `if k < sqrt(1. / 2.)` in ellipa.",
+   "should": "Evaluate element-wise (np.where or masks) and return arrays, as the documented 'number, or array-like' promises.",
+   "why": "The documented input types for w, s, h and t cannot be used."
+  },
+  {
+   "where": "ke = k1 + (1. - k1 * k1) * d / 2. / s",
+   "input": "CPW(frequency=f, w=0.5e-3, s=50e-6, t=35e-6, h=1.55e-3)",
+   "now": "d is about 86 um, which exceeds the gap, so ke is about 1.10. ellipa takes the log of a negative number and zl_eff is NaN, with only a generic numpy RuntimeWarning.",
+   "should": "Detect ke >= 1 (d too large for the gap) and raise or warn clearly that the thickness correction is out of range, or use a correction that stays valid.",
+   "why": "These are plausible PCB dimensions, and the NaN spreads silently into every network built from this medium."
+  }
+ ],
+ "cost": 0.0918231,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/media/cpw.py'}"
+ ]
+}

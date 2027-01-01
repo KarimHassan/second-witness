@@ -1,0 +1,25 @@
+{
+ "found": [
+  {
+   "where": "if beta2 <= 2/3.:",
+   "input": "K_branch_diverging_Crane(0.146, 0.116, 0.02525, 0.01983, angle=90)  (beta = 0.795, beta2 = 0.631)",
+   "now": "G = 1 (small-branch value) is combined with H = 0.3, J = 0 (large-branch values), giving K of about 1.146.",
+   "should": "The test should be beta <= 2/3, matching the H/J selection, so that G = 1 + 0.3*Q_ratio**2 and K is about 1.212.",
+   "why": "Crane's limit is on the diameter ratio beta, not beta squared (from memory of the table). Every 90\u00b0 tee with 2/3 < beta <= 0.816 gets a mixed set of coefficients and an underestimated K; the docstring and the existing test repeat the error."
+  },
+  {
+   "where": "if angle < 60 or beta <= 2/3.:",
+   "input": "K_branch_diverging_Crane(0.146, 0.146, 0.02525, 0.01583, angle=60)",
+   "now": "H = 0.3, J = 0 (90\u00b0 tee values) are combined with the wye G, giving K of about 0.803.",
+   "should": "A 60\u00b0 wye should use H = 1, J = 2, giving K of about 0.587. The threshold should match the G branch (angle < 75).",
+   "why": "Angles from 60\u00b0 up to 75\u00b0 take H and J from the tee case and G from the wye case. This contradicts the documented 75\u00b0 split and the rule that H = 0.3, J = 0 is for 90\u00b0."
+  }
+ ],
+ "cost": 0.0881893,
+ "looked": [
+  "{'pattern': 'K_branch_diverging_Crane|K_run_diverging_Crane|K_branch_converging_Crane|K_run_converging_Crane', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/fluids/fittings.py', 'offset': 4855, 'limit': 390}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/tests/test_fittings.py', 'offset': 940, 'limit': 70}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/docs/Examples/Crane TP 410 Solved Problems/7.36 Hydraulic Resistance of a Diverging Wye.ipynb'}"
+ ]
+}

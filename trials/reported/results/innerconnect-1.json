@@ -1,0 +1,40 @@
+{
+ "found": [
+  {
+   "where": "ntwkC = innerconnect(ntwkC, k, l - 1, num - 1)",
+   "input": "innerconnect(ntwk6port, 3, 1, num=2), which should connect 3-1 and 4-2",
+   "now": "After connecting 3-1 the remaining original ports are [0,2,4,5]. The recursion uses (3, 0), which connects original ports 5 and 0 and silently returns a 2-port of ports 2 and 4. With (3, 0, num=2) the recursion gets l = -1 and returns a 3-port instead of a 2-port.",
+   "should": "Connect original ports 4 and 2 and return a 2-port of ports 0 and 5. For k > l the recursive indices should be (k - 1, l).",
+   "why": "Removing two ports shifts the next pair differently depending on which of k and l is larger, and the code only handles k < l."
+  },
+  {
+   "where": "if np.allclose(det, 0.0):  (in innerconnect_s, called by innerconnect)",
+   "input": "A 3-port over several frequencies where ports 1 and 2 are an ideal through (S12=S21=1, S11=S22=0) at only one frequency and port 0 is isolated there; innerconnect(ntwk, 1, 2)",
+   "now": "det is 0 at that one frequency, so allclose is False and the direct formula divides by zero, giving NaN at that frequency.",
+   "should": "Use the least-squares solution at the singular frequencies (or for the whole array if any frequency is singular), giving a finite result.",
+   "why": "The singularity check requires every frequency to be singular before using the fallback, but singularities such as resonances or ideal throughs often occur at single points."
+  },
+  {
+   "where": "if (k + num - 1 > ntwkA.nports - 1):",
+   "input": "innerconnect(ntwk3port, 0, -1)",
+   "now": "The negative index passes the check. innerconnect_s does not exclude port -1 from the external ports, so s and z0 end up with different port counts and an AttributeError about broadcasting z0 is raised.",
+   "should": "Either treat -1 as the last port or raise a clear IndexError for negative indices.",
+   "why": "Only the upper bound is checked, and the code downstream handles negative indices inconsistently."
+  }
+ ],
+ "cost": 0.2678454,
+ "looked": [
+  "{'pattern': 'def innerconnect|def connect\\\\b|def connect\\\\(|innerconnect_s\\\\(|def innerconnect_s|def renumber|def interpolate_self|def _interconnect|innerconnect\\\\(', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 5540, 'limit': 620}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 7040, 'limit': 300}",
+  "{'pattern': 'def _port_index|def impedance_mismatch|def copy\\\\(self|def renumber|def assert_z0_at_ports_equal|def renormalize|def port_names|def s\\\\(self, s|def copy_from|def _copy_attrs', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 5463, 'limit': 82}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 2239, 'limit': 100}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 3691, 'limit': 188}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 9060, 'limit': 70}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 1079, 'limit': 30}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 1773, 'limit': 50}",
+  "{'pattern': 'def z0\\\\(self, z0|def fix_z0_shape|port_modes', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'output_mode': 'content', '-A': 22}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 1469, 'limit': 25}"
+ ]
+}

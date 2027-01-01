@@ -1,0 +1,54 @@
+{
+ "found": [
+  {
+   "where": "smoothed_value = sum(\n                block_width\n                * np.interp(",
+   "input": "turbulence_intensity=0.05, block_width=0.5, evaluated at a wind speed of 3 m/s (sigma = 0.15)",
+   "now": "The discrete weights block_width * gauss add up to about 1.34, so the smoothed power is inflated by roughly that factor. The error grows as sigma gets smaller relative to block_width.",
+   "should": "The weights should add up to about 1, for example by dividing by their sum or by integrating the Gaussian over each block.",
+   "why": "A Riemann sum with a step much wider than sigma does not approximate the convolution, so ordinary low turbulence values give wrong power at low wind speeds."
+  },
+  {
+   "where": "maximum_value = power_curve_wind_speeds.iloc[-1] + wind_speed_range",
+   "input": "smooth_power_curve(np.arange(0.0, 26.0), values_array, turbulence_intensity=0.1)",
+   "now": "AttributeError: 'numpy.ndarray' object has no attribute 'iloc'.",
+   "should": "Return the smoothed curve, as the docstring allows numpy.array for both inputs.",
+   "why": "The function relies on pandas-only .iloc, .index and pd.concat without converting its inputs."
+  },
+  {
+   "where": "power_curve_wind_speeds.iloc[5]\n                        - power_curve_wind_speeds.iloc[4]",
+   "input": "A Series curve with 5 points; or one where points 4 and 5 have the same wind speed; or one where that gap is 5 m/s but the spacing at the end is 0.5 m/s",
+   "now": "Respectively: IndexError; an endless loop that keeps appending; and a first appended zero 5 m/s past the last point, so interpolation ramps power down over that whole gap and inflates values near cut-out.",
+   "should": "Extend the curve with a positive step that does not depend on there being six points, such as block_width or the final spacing.",
+   "why": "The spacing between two arbitrary early points is assumed to exist, be positive and represent the end of the curve."
+  },
+  {
+   "where": "and kwargs[\"turbulence_intensity\"] is not np.nan",
+   "input": "turbulence_intensity=float('nan') or np.float64('nan'), e.g. from a calculation with missing data",
+   "now": "The check passes and a curve of NaN values is returned.",
+   "should": "Raise the ValueError saying turbulence intensity must be defined.",
+   "why": "The identity comparison only catches the np.nan object itself, not other NaN values."
+  },
+  {
+   "where": "smoothed_value = 0.0",
+   "input": "turbulence_intensity=0 with the 'turbulence_intensity' method",
+   "now": "Every smoothed power value is 0.",
+   "should": "With no spread, return the original power value at each wind speed (shifted by mean_gauss), or reject the input.",
+   "why": "A Gaussian with zero width is the limit of no smoothing, not of no power."
+  },
+  {
+   "where": "+ \"'Staffell_Pfenninger'\".format(standard_deviation_method)",
+   "input": "standard_deviation_method='misspelled'",
+   "now": "The ValueError message contains a literal '{}' and omits the value that was passed.",
+   "should": "The message should name 'misspelled' as the invalid method.",
+   "why": ".format() binds only to the last string literal, which has no placeholder."
+  }
+ ],
+ "cost": 0.1047592,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/power_curves.py'}",
+  "{'pattern': 'smooth_power_curve|gauss_distribution|estimate_turbulence|def gauss', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/tools.py', 'offset': 140}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/wind_farm.py', 'offset': 290}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/tests/test_power_curves.py'}"
+ ]
+}

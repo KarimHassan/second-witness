@@ -1,0 +1,61 @@
+{
+ "found": [
+  {
+   "where": "maximum_value = power_curve_wind_speeds.iloc[-1] + wind_speed_range",
+   "input": "smooth_power_curve(np.arange(0, 26.0), values_array, turbulence_intensity=0.1)",
+   "now": "Raises AttributeError: 'numpy.ndarray' object has no attribute 'iloc'.",
+   "should": "Return the smoothed curve, as numpy.array is a documented input type.",
+   "why": "The function relies on pandas-only attributes (.iloc, .values, .index) and never converts array inputs to Series."
+  },
+  {
+   "where": "smoothed_value = sum(",
+   "input": "turbulence_intensity=0.05, default block_width=0.5, at a wind speed of 3 m/s (sigma = 0.15)",
+   "now": "The weights block_width * gauss sum to about 1.34, so the smoothed power is about 34 % too high. The error grows as sigma shrinks relative to block_width.",
+   "should": "The weights should sum to 1, for example by dividing by their sum or by integrating the Gaussian over each block.",
+   "why": "A Riemann sum of a narrow Gaussian on a coarse grid does not integrate to 1, so a smoothing step scales the power up."
+  },
+  {
+   "where": "smoothed_value = 0.0",
+   "input": "smooth_power_curve(ws, p, turbulence_intensity=0.0)",
+   "now": "Every value of the returned power curve is 0 W.",
+   "should": "With zero standard deviation, return the unsmoothed value P(v), for example via np.interp at that wind speed (shifted by mean_gauss).",
+   "why": "A Gaussian with zero width is a delta function, meaning no smoothing, not zero power."
+  },
+  {
+   "where": "power_curve_wind_speeds.iloc[5]",
+   "input": "smooth_power_curve(pd.Series([0.0, 5, 10, 15, 25]), pd.Series([0.0, 100, 1000, 1000, 1000]), turbulence_intensity=0.1)",
+   "now": "Raises IndexError because the curve has fewer than six points.",
+   "should": "Smooth the curve, deriving the extension step from points that exist (e.g. the last two).",
+   "why": "The hard-coded positions 4 and 5 impose an undocumented minimum length on the curve."
+  },
+  {
+   "where": "and kwargs[\"turbulence_intensity\"] is not np.nan",
+   "input": "turbulence_intensity=float('nan') or np.float64('nan') (e.g. computed from a NaN roughness length), or turbulence_intensity=None",
+   "now": "A NaN other than the np.nan object passes the check and yields an all-NaN curve. None passes and raises TypeError at the multiplication.",
+   "should": "Raise the intended ValueError saying that turbulence intensity must be defined.",
+   "why": "`is not np.nan` tests object identity, not whether the value is NaN or missing."
+  },
+  {
+   "where": ".. math:: \\sigma=0.6 \\cdot 0.2 \\cdot v_\\text{std}",
+   "input": "standard_deviation_method='Staffell_Pfenninger' at v = 10 m/s",
+   "now": "The code uses sigma = 10 * 0.2 + 0.6 = 2.6 m/s, while the documentation gives 1.2 m/s.",
+   "should": "The documentation should read sigma = 0.6 + 0.2 * v_std, assuming the code correctly follows the cited paper.",
+   "why": "A user relying on the documented formula would expect substantially different smoothing."
+  },
+  {
+   "where": "+ \"'Staffell_Pfenninger'\".format(standard_deviation_method)",
+   "input": "standard_deviation_method='misspelled'",
+   "now": "The ValueError message contains a literal '{}' instead of the rejected value.",
+   "should": "The message should name 'misspelled'.",
+   "why": "Method calls bind tighter than +, so .format applies only to the last fragment, which has no placeholder."
+  }
+ ],
+ "cost": 0.10130829999999999,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/power_curves.py'}",
+  "{'pattern': 'smooth_power_curve|gauss_distribution|estimate_turbulence_intensity', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/tools.py', 'offset': 140}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/tests/test_power_curves.py', 'limit': 100}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/windpowerlib/windpowerlib/wind_farm.py', 'offset': 310, 'limit': 180}"
+ ]
+}

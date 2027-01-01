@@ -1,0 +1,16 @@
+{
+ "found": [
+  {
+   "where": "Nu_tp = 18.495*beta_s**0.135*Re_g**0.135*Re_lo**0.351*Bd**0.235*Bo**0.198*rho_s**-0.223",
+   "input": "h_boiling_Amalfi(m=3E-5, x=.4, Dh=0.0172, rhol=567., rhog=18.09, kl=0.086, mul=156E-6, mug=7.11E-6, sigma=0.02, Hvap=9E5, q=1E5, A_channel_flow=0.0003, chevron_angle=60), where Bd is about 80",
+   "now": "The chevron angle ratio is raised to the power 0.135, so h is about 3.2% too low at 60 degrees (and about 4.7% too high at 30 degrees).",
+   "should": "Use beta_s**0.248, as in the documented equation for Bd >= 4.",
+   "why": "The code contradicts the function's own formula; 0.135 is the Re_g exponent repeated. The error is hidden at the default 45 degrees because beta_s is 1."
+  }
+ ],
+ "cost": 0.0880474,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/boiling_plate.py'}",
+  "{'pattern': 'Amalfi', 'output_mode': 'content'}"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "found": [
+  {
+   "where": "return C*tan(radians(angle)/2)*sqrt(g)*(h1 + k)**2.5",
+   "input": "Q_weir_V_Shen(0.6, angle=45) (any h1 and angle are affected)",
+   "now": "Returns 0.2107 m^3/s, about 1.326 times too high. At 90 degrees it is about 1.81*h1^2.5.",
+   "should": "Return (8/15)*sqrt(2)*C*tan(radians(angle)/2)*sqrt(g)*(h1 + k)**2.5, about 0.1589 m^3/s here (about 1.37*h1^2.5 at 90 degrees). The docstring formula and example should be updated to match.",
+   "why": "The tabulated C values are the Kindsvater-Shen effective discharge coefficients, which belong in Q = (8/15)*sqrt(2g)*Ce*tan(theta/2)*(h+k)^2.5. The (8/15)*sqrt(2) factor is missing."
+  }
+ ],
+ "cost": 0.0518396,
+ "looked": [
+  "{'pattern': 'Q_weir_V_Shen|Shen', 'path': '.', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/fluids/fluids/open_flow.py', 'limit': 200}",
+  "{'pattern': 'def interp\\\\b', 'path': 'fluids/numerics', 'output_mode': 'content', '-A': 45}"
+ ]
+}

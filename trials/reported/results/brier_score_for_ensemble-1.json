@@ -1,0 +1,33 @@
+{
+ "found": [
+  {
+   "where": "binary_obs = binary_discretise(obs, event_thresholds, event_threshold_operator)",
+   "input": "brier_score_for_ensemble(fcst, obs, 'ensemble', [0.1, 0.5], threshold_dim='t')",
+   "now": "binary_obs has dim 'threshold' while member_event_count has dim 't', so they broadcast against each other and the result is a 2x2 array over ('t', 'threshold'). An existing 'threshold' dim in fcst or weights is also wrongly aligned with it.",
+   "should": "Return a result with a single threshold dimension named 't', where each forecast threshold is compared only with the observation at the same threshold.",
+   "why": "binary_discretise hardcodes the dimension name 'threshold' and its output is never renamed to threshold_dim, so the scores are silently wrong."
+  },
+  {
+   "where": "if isinstance(event_thresholds, (float, int)):",
+   "input": "brier_score_for_ensemble(fcst, obs, 'ensemble', np.int64(1)) (also np.float32(0.5))",
+   "now": "The scalar is not wrapped in a list, and xr.DataArray(..., dims=[threshold_dim]) raises a dimension mismatch error.",
+   "should": "Treat it as a single threshold, the same as the Python scalar 1 or 0.5.",
+   "why": "The signature accepts any Real, and NumPy integer and float32 scalars are Real but not instances of int or float. They commonly come from indexing arrays or computing quantiles."
+  },
+  {
+   "where": "binary_obs = binary_discretise(obs, event_thresholds, event_threshold_operator)",
+   "input": "obs (and fcst) with a data dimension called 'threshold', called with threshold_dim='event_threshold'",
+   "now": "binary_discretise raises ValueError: 'threshold' must not be in the supplied data object dimensions.",
+   "should": "Compute the score, keeping or reducing the existing 'threshold' dimension like any other data dimension.",
+   "why": "The documentation only forbids obs from containing the dimension named by threshold_dim, and this function's own check passes before the helper rejects the input."
+  }
+ ],
+ "cost": 0.1505898,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/probability/brier_impl.py'}",
+  "{'pattern': 'def (binary_discretise|comparative_discretise|_binary_discretise|aggregate|gather_dimensions|gather_dimensions2|check_binary)\\\\b', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/processing/discretise.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/processing/aggregation.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/utils.py', 'offset': 190, 'limit': 260}"
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "found": [
+  {
+   "where": "f = fk1[:, newaxis, newaxis] * (tmean / tmean)",
+   "input": "haude(tmean, rh=50) where tmean is a (time, y, x) DataArray containing a cell equal to 0.0 \u00b0C",
+   "now": "0/0 makes f NaN, so PET for that cell is NaN. A Series with the same value returns a number.",
+   "should": "Return k * f_month * (e0 - ea) * 10, about 0.82 mm/d for January at 0 \u00b0C and 50 % RH.",
+   "why": "0 \u00b0C is an ordinary temperature, and the result is silently turned into missing data."
+  },
+  {
+   "where": "f = fk1[:, newaxis, newaxis] * (tmean / tmean)",
+   "input": "haude(tmean, rh) with DataArrays dimensioned (time, station), or (y, x, time)",
+   "now": "The (T,1,1) array does not fit the data, so the call raises a broadcasting or dimension error. For (y, x, time) with matching axis sizes, the monthly factors can be applied along a spatial axis without any error.",
+   "should": "Apply the monthly coefficient along the time dimension by name, for any number and order of dimensions.",
+   "why": "The documentation accepts any xarray.DataArray, but the code assumes a 3D array with time first."
+  },
+  {
+   "where": "ea = check_rh(rh) * e0 / 100",
+   "input": "haude(tmean, rh) where every rh value is NaN, for example a single day or a station chunk with a sensor gap",
+   "now": "check_rh finds nanmax(rh) > 1.0 false and raises an exception saying the humidity must be converted to %.",
+   "should": "Return NaN PET for the missing values.",
+   "why": "Missing data is not a units error, and partially missing series are already accepted."
+  }
+ ],
+ "cost": 0.0950346,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/temperature.py'}",
+  "{'pattern': 'haude|def daylight_hours|def calc_es|def calc_e0|def calc_ea|def clip_zeros|def get_index|def check_rad|def _check|def pivot', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py', 'offset': 150, 'limit': 70}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/tests/testalternative.py', 'offset': 395, 'limit': 45}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/combination.py', 'offset': 1090, 'limit': 120}"
+ ]
+}

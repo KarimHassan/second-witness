@@ -1,0 +1,56 @@
+{
+ "found": [
+  {
+   "where": "ntwkC = innerconnect(ntwkC, k, l - 1, num - 1)",
+   "input": "innerconnect(ntwk_8port, 4, 1, num=2), which should join 4-1 and 5-2",
+   "now": "After joining 4-1 the remaining ports are [0,2,3,5,6,7], and the recursion uses (4, 0), which joins original ports 6 and 0. The result has the expected port count but wrong S-parameters. Other cases, such as (2, 0, num=2) on a 4-port, raise IndexError.",
+   "should": "Join 4-1 and 5-2, leaving ports [0,3,6,7]. When k > l the recursion should use (k - 1, l).",
+   "why": "The index shift after deleting two ports depends on which of k and l is lower, and the code assumes k < l."
+  },
+  {
+   "where": "ntwkC.s = innerconnect_s(ntwkC.s if not z0_equal else ntwkA.s, k, l)",
+   "input": "A 3-port with two frequencies and equal z0. At f0, S00=0.5 and ports 1-2 are an ideal thru (S12=S21=1). At f1, S12=S21=0.5. All other terms are 0. Call innerconnect(ntwk, 1, 2).",
+   "now": "det is 0 at f0 only, so np.allclose(det, 0.0) is False. The direct formula divides 0 by 0 and f0 becomes NaN.",
+   "should": "Return S00=0.5 at f0, handling singular frequencies individually, for example with lstsq.",
+   "why": "The singularity check in innerconnect_s is all-or-nothing across frequencies."
+  },
+  {
+   "where": "l = _port_index(ntwkA, l)",
+   "input": "innerconnect(ntwk_3port, 0, -1)",
+   "now": "innerconnect_s builds ext_i without excluding port -1 and returns a 2-port S matrix, while z0 has both ports deleted. Assigning the 1-column z0 raises a shape error.",
+   "should": "Treat -1 as the last port, as renumber() does, and return a 1-port, or reject negative indices with a clear error.",
+   "why": "Negative indices pass the range check but are compared literally against range(nA) in innerconnect_s."
+  },
+  {
+   "where": "ntwkC.s = innerconnect_s(ntwkC.s if not z0_equal else ntwkA.s, k, l)",
+   "input": "m = ntwk_4port.copy(); m.se2gmm(p=2); innerconnect(m, 0, 1), so the remaining ports are common-mode",
+   "now": "The s setter sees that the port count changed and resets port_modes to ['S','S'].",
+   "should": "Keep the modes of the surviving ports (['C','C']), deleting entries k and l as is done for z0 and port_names.",
+   "why": "innerconnect restores z0 and port_names after shrinking s but not port_modes, so trace labels and mode-dependent behaviour become wrong."
+  },
+  {
+   "where": "if (l + num - 1 > ntwkA.nports - 1):",
+   "input": "innerconnect(ntwk_3port, 1, 1), or the same port given twice by name; also overlapping ranges such as k=0, l=1, num=2",
+   "now": "For k == l, a 2-port is returned with no error: only one port is removed and the numbers correspond to no physical connection.",
+   "should": "Raise an error because a port cannot be connected to itself, and reject overlapping k and l ranges.",
+   "why": "Only the upper bounds are validated, so a caller's mistake silently produces a plausible-looking network."
+  }
+ ],
+ "cost": 0.2530932,
+ "looked": [
+  "{'pattern': 'def (innerconnect|connect|innerconnect_s|connect_s|interpolate|renumber)\\\\b|innerconnect\\\\(', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 5540, 'limit': 630}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 7040, 'limit': 200}",
+  "{'pattern': 'def (copy|copy_from|renormalize|renumber|_fmt_trace_name|port_tuples|_get_port_index|s_def|z0|port_modes|port_names|nports|inv|__init__|subnetwork)\\\\b|def (renormalize_s|fix_z0_shape|s2s)\\\\b|port_modes|_ext_attrs|port_names', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'output_mode': 'content'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 2239, 'limit': 140}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 3739, 'limit': 145}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 5460, 'limit': 50}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 7239, 'limit': 70}",
+  "{'pattern': 'def (impedance_mismatch|assert_z0_at_ports_equal)', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf', 'output_mode': 'content', '-A': 90}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 3691, 'limit': 48}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 1085, 'limit': 25}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'offset': 1429, 'limit': 45}",
+  "{'pattern': 'noise', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/network.py', 'output_mode': 'content', 'head_limit': 30}",
+  "{'pattern': '_ext_attrs|_is_circuit', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scikit-rf/skrf/circuit.py', 'output_mode': 'content', 'head_limit': 20}"
+ ]
+}

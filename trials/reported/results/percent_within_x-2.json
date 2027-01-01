@@ -1,0 +1,18 @@
+{
+ "found": [
+  {
+   "where": "if decimals:",
+   "input": "percent_within_x(xr.DataArray([1.4], dims=['t']), xr.DataArray([0.0], dims=['t']), threshold=1, decimals=0)",
+   "now": "Returns 0.0 because decimals=0 is falsy, so the absolute error 1.4 is compared unrounded against 1.",
+   "should": "Round the absolute error to 0 decimals (1.4 becomes 1.0) and return 100.0.",
+   "why": "The documentation says absolute errors are rounded to `decimals` digits before thresholding, and 0 is a valid number of digits. The test should be `if decimals is not None:`."
+  }
+ ],
+ "cost": 0.1610063,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/src/scores/continuous/standard_impl.py'}",
+  "{'pattern': 'percent_within_x', 'output_mode': 'content'}",
+  "{'pattern': 'def (gather_dimensions|gather_dimensions2|angular_difference|broadcast_and_match_nan|aggregate)\\\\b', 'path': 'src/scores', 'output_mode': 'content', '-A': 110}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/scores/tests/continuous/test_standard.py', 'offset': 636}"
+ ]
+}

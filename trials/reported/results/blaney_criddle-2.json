@@ -1,0 +1,51 @@
+{
+ "found": [
+  {
+   "where": "py = n / nn_sum * 100",
+   "input": "blaney_criddle(tmean, lat, wind=wind, n=0, rhmin=rhmin, method=2), or any call with method=2 and a user-supplied py",
+   "now": "The supplied or daylight-based py is overwritten with n / annual daylight hours. With n=0, py=0, so PET = 0.0043*rhmin - 1.41, which is usually negative and clipped to 0.",
+   "should": "Use the supplied py, or nn / annual daylight hours * 100 if it is not given. n should only enter through n/N.",
+   "why": "py is documented as the percentage of daylight hours, not of actual sunshine hours, so every day with n < N is underestimated."
+  },
+  {
+   "where": "if isinstance(rhmin, DataArray) and len(nn.shape) == 1:",
+   "input": "method=2 with 3-D DataArray tmean, n and wind, a float lat and rhmin=25",
+   "now": "The 1-D nn of shape (time,) broadcasts against the last spatial axis in n / nn. It raises a shape error, or silently pairs days with grid columns when the two sizes are equal.",
+   "should": "Expand nn along the time axis whenever the data are gridded, regardless of the type of rhmin.",
+   "why": "The reshape depends on the type of the wrong variable, and a float rhmin is a documented input."
+  },
+  {
+   "where": "if isinstance(tmean, DataArray) and len(py.shape) == 1:",
+   "input": "blaney_criddle(tmean_xr, lat, py=0.27); similarly method=2 with nn=12.0 and a DataArray rhmin",
+   "now": "AttributeError: 'float' object has no attribute 'shape' (for nn, at the len(nn.shape) check).",
+   "should": "Apply the scalar to all cells and return the PET grid.",
+   "why": "Both py and nn are documented as accepting a float."
+  },
+  {
+   "where": "py = py[:, None, None]",
+   "input": "DataArray tmean with py or nn given as a pandas.Series or a 1-D time DataArray",
+   "now": "Raises an indexing error, because neither a Series nor a 1-D DataArray can be expanded with [:, None, None]. nn[:, None, None] in method 2 has the same problem.",
+   "should": "Convert to a NumPy array, or broadcast by the time dimension, and compute PET.",
+   "why": "Both types are documented inputs for py and nn; only the internally generated NumPy array works."
+  },
+  {
+   "where": "k1 = 0.0043 * rhmin - n / nn - 1.41",
+   "input": "method=2, lat=1.4 (about 80\u00b0N), a December date, n=0",
+   "now": "nn=0, so n/nn is 0/0 and PET is NaN.",
+   "should": "Treat n/N as 0 when there is no daylight, which gives a finite PET (0 after clipping in typical conditions).",
+   "why": "Polar latitudes are valid input and daylight_hours deliberately returns 0 there."
+  }
+ ],
+ "cost": 0.1820242,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/temperature.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/rad_utils.py'}",
+  "{'pattern': 'blaney|Blaney', 'output_mode': 'content', 'glob': '*.{py,rst,bib,md,R,ipynb}', 'head_limit': 80}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/tests/testalternative.py', 'offset': 130, 'limit': 280}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/tests/test_rpackage.py', 'offset': 540, 'limit': 60}",
+  "{'pattern': 'Blaney|worked example 11|0\\\\.2436|py =|S19\\\\.9', 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/docs/examples/06_worked_examples_McMahon_etal_2013.ipynb', 'output_mode': 'content', '-A': 5}"
+ ]
+}

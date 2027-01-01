@@ -1,0 +1,33 @@
+{
+ "found": [
+  {
+   "where": "f = fk1[:, newaxis, newaxis] * (tmean / tmean)",
+   "input": "haude(tmean, rh=50) with tmean a (time, lat, lon) DataArray containing a January cell of exactly 0.0 \u00b0C",
+   "now": "tmean / tmean is 0/0 = NaN, so PET for that cell is NaN.",
+   "should": "About 0.82 mm/d (0.27 * 0.6108 * 0.5 * 10), which is what the 1-D pandas path returns.",
+   "why": "0 \u00b0C is an ordinary temperature, and the division used for broadcasting turns valid data into missing values."
+  },
+  {
+   "where": "pet = k * f * (e0 - ea) * 10  # kPa to hPa",
+   "input": "haude(tmean, rh) with tmean a daily Series for 2000 and rh a daily Series for 2000-2001; or the same dates in both, with tmean in a non-sorted order and rh sorted",
+   "now": "e0 - ea is aligned on the union of the indexes, but f is a plain array in tmean's order. The longer rh raises a length-mismatch ValueError, and the reordered case returns a sorted result with monthly factors assigned to the wrong dates.",
+   "should": "The factor should be matched to each date by label, with NaN (or no row) for dates missing from either input.",
+   "why": "Mixing a positional array with label-aligned Series breaks normal pandas inputs, in one case without any error."
+  },
+  {
+   "where": "f = fk1[:, newaxis, newaxis] * (tmean / tmean)",
+   "input": "haude(tmean, rh) with tmean dims (time, station), or a 3-D DataArray transposed to (lat, lon, time)",
+   "now": "The (ntime, 1, 1) array makes a 3-D result from 2-D data, which raises. With time last it broadcasts against the first spatial axis, which raises or, if the sizes happen to match, applies monthly factors along latitude.",
+   "should": "The factor should be broadcast along the 'time' dimension by name, whatever the number or order of dimensions.",
+   "why": "The documentation accepts any xarray.DataArray, but the code assumes exactly three dimensions with time first."
+  }
+ ],
+ "cost": 0.1062257,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/temperature.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py'}",
+  "{'pattern': 'haude|Haude', 'output_mode': 'content', 'glob': '*.{py,rst,bib,md}'}"
+ ]
+}

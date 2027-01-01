@@ -10,8 +10,8 @@ and it runs on your own machine with the assistant you already have.
 
 **To find mistakes, have an assistant read the code instead.** We tried both on [60 real mistakes](https://github.com/KarimHassan/second-witness/blob/main/trials/real-bugs/README.md)
 that 34 projects corrected in December 2026. One review by the same model, with the code in front of it, found 70 %. One run
-of this tool found 6 %, and nothing that the reviews had missed. Most documentation does not say enough to show the mistake. No more
-features are planned. The tool and all its trials stay here for whoever wants to test the idea further.
+of this tool found 6 %, and nothing that the reviews had missed. Most documentation does not say enough to show the mistake. A review also found all [23 mistakes](https://github.com/KarimHassan/second-witness/blob/main/trials/reported/README.md)
+that this tool had led us to in six libraries. No more features are planned. The tool and all its trials stay here for whoever wants to test the idea further.
 
 ## Install
 

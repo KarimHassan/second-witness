@@ -1,0 +1,43 @@
+{
+ "found": [
+  {
+   "where": "py = n / nn_sum * 100",
+   "input": "blaney_criddle(tmean, lat, method=2, n=n, rhmin=rhmin, wind=wind) with n = 0 on an overcast day, or with an explicit py=0.3",
+   "now": "py is computed from actual sunshine hours n, overwriting any py the caller passed. With n = 0, py = 0, so PET collapses to k1 = 0.0043*rhmin - 1.41, which is negative and clipped to 0.",
+   "should": "Use the caller's py if given; otherwise compute it from daylight hours (nn / annual sum of daylight hours * 100), as for methods 0 and 1.",
+   "why": "py is the day's share of annual daylight hours, and sunshine already enters through n/nn in k1 and bvar. The current test reference values reflect the n-based version, so verify them against FAO-24."
+  },
+  {
+   "where": "if isinstance(tmean, DataArray) and len(py.shape) == 1:",
+   "input": "blaney_criddle(xr.DataArray(values, dims=['time'], coords={'time': dates}), lat=0.9), or a (time, station) DataArray",
+   "now": "py is reshaped to (T,1,1), which does not match the dimensions of tmean, so the call raises a broadcasting or dimension error.",
+   "should": "Return a PET DataArray with the same dimensions as tmean.",
+   "why": "The expansion assumes every DataArray is (time, y, x), but the documentation accepts any xarray.DataArray."
+  },
+  {
+   "where": "if isinstance(rhmin, DataArray) and len(nn.shape) == 1:",
+   "input": "Gridded (time, y, x) tmean and n, scalar lat, method=2, rhmin=40.0, wind=2.0; or rhmin as a DataArray with nn=12.0",
+   "now": "With scalar rhmin, the 1-D nn is not expanded, so n / nn raises a shape error, or aligns time against x if the sizes happen to match. With a float nn and a DataArray rhmin, nn.shape raises AttributeError.",
+   "should": "Expand nn according to the dimensions of tmean or n, and only when nn is a 1-D array.",
+   "why": "rhmin and nn are both documented as accepting floats, and the type of rhmin says nothing about whether nn needs expanding."
+  },
+  {
+   "where": "if isinstance(tmean, DataArray) and len(py.shape) == 1:",
+   "input": "blaney_criddle(tmean_grid, lat, py=0.3), or py as a pandas.Series indexed by date",
+   "now": "A float py raises AttributeError (no .shape). A Series py reaches py[:, None, None], which pandas rejects.",
+   "should": "A scalar py should broadcast over the grid, and a Series py should be applied along time.",
+   "why": "Both types are explicitly documented for py."
+  }
+ ],
+ "cost": 0.16179310000000002,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/temperature.py'}",
+  "{'pattern': '**/*.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/meteo_utils.py'}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/pyet/rad_utils.py'}",
+  "{'pattern': 'blaney|Blaney', 'output_mode': 'content', '-C': 3, 'glob': '*.{py,rst,bib,md,R,csv}', 'head_limit': 100}",
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/tests/test_rpackage.py', 'offset': 540, 'limit': 60}",
+  "{'pattern': 'blaney_criddle', 'output_mode': 'content', '-A': 8, 'path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/pyet/tests/test_all.py'}"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "found": [
+  {
+   "where": "X3 = Hvap*db**2/diffusivity_L**2",
+   "input": "Stephan_Abdelsalam(rhol=957.854, rhog=0.595593, mul=2.79e-4, kl=0.68, Cpl=4217, Hvap=2.257e6, sigma=0.0589, Tsat=373.15, Te=4.9, correlation='water'); 'cryogenic' is also affected",
+   "now": "X3 equals X4 (latent-heat group). For water at 1 atm, h is about 4 times too high with Te and about 1.6 times too high with q.",
+   "should": "For the water and cryogenic correlations, X3 = Cpl*Tsat*db**2/diffusivity_L**2, as documented. The general correlation should keep using the latent-heat group (X4).",
+   "why": "The documented X3 is the sensible-heat group, and the water and cryogenic formulas use X3 and X4 as different quantities."
+  },
+  {
+   "where": "q: float | None=None, kw: float=401.0, rhow: float=8.96, Cpw: float=384.0, angle: float | None=None,",
+   "input": "Any call with correlation='cryogenic' and the default wall properties",
+   "now": "The copper density is taken as 8.96 kg/m^3, so X7 is 1000 times too small. h is low by a factor of about 2.2 with q and about 8.6 with Te.",
+   "should": "The default should be rhow=8960 kg/m^3, here and in h_nucleic.",
+   "why": "The documentation says the defaults are copper's properties and that rhow is in kg/m^3."
+  },
+  {
+   "where": "elif True:\n        angle = 35.0",
+   "input": "Stephan_Abdelsalam(..., Te=16.2, angle=90), with correlation='general'; also any explicit angle with 'water' or 'cryogenic'",
+   "now": "The supplied angle is replaced by 35, 45 or 1 degrees, so the result is the same whatever angle is passed.",
+   "should": "Use the supplied angle, and choose one from the correlation only when angle is None.",
+   "why": "The documentation says that a provided angle overrides the automatic selection."
+  },
+  {
+   "where": "else:\n        if Te is not None:\n            h = (207*X1**0.745*X5**0.581*X6**0.533*kl/db)**(1/0.255)",
+   "input": "correlation='Water', 'hydrocarbons' or any other misspelling",
+   "now": "The refrigerant correlation is silently used and a plausible-looking but wrong h is returned.",
+   "should": "Raise an exception for any name other than 'general', 'water', 'hydrocarbon', 'cryogenic' or 'refrigerant'.",
+   "why": "The documentation promises an exception for an unknown correlation."
+  }
+ ],
+ "cost": 0.1640737,
+ "looked": [
+  "{'file_path': '/private/tmp/claude-501/s/588181966757/scratchpad/old/ht/ht/boiling_nucleic.py'}"
+ ]
+}
